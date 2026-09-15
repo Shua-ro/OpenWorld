@@ -110,3 +110,5 @@ InitTestScene*.unity*
 
 ProjectSettings/ProjectAuditorSettings.asset
 ProjectSettings/Packages/com.unity.learn.iet-framework/Settings.json
+
+.vscode/ .vsconfig ProjectSettings/ProjectAuditorSettings.asset ProjectSettings/Packages/com.unity.learn.iet-framework/Settings.json

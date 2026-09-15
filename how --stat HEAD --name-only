@@ -1,0 +1,11 @@
+[33mcommit 8071bd299f9b17c07663b5436169ee42b39eb7d6[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: Joshua Ramirez <joshua.ramirez.academic@gmail.com>
+Date:   Tue Sep 15 13:15:04 2026 +0800
+
+    Added Follow Camera to the player & Fix the alternating animation for 2 key press. Also expanded tilemap in the Scene
+
+ Assets/Scenes/SampleScene.unity             | 1732 [32m+++++++++++++++++++++++++[m[31m--[m
+ Assets/Scripts/Follow_Player_Camera.cs      |   18 [32m+[m
+ Assets/Scripts/Follow_Player_Camera.cs.meta |    2 [32m+[m
+ Assets/Scripts/PlayerMovement.cs            |   31 [32m+[m[31m-[m
+ 4 files changed, 1650 insertions(+), 133 deletions(-)
