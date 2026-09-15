@@ -107,3 +107,6 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+ProjectSettings/ProjectAuditorSettings.asset
+ProjectSettings/Packages/com.unity.learn.iet-framework/Settings.json
