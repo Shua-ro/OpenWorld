@@ -67,9 +67,9 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.10359728
+  m_TransitionDuration: 0.07080072
   m_TransitionOffset: 0
-  m_ExitTime: 3.582009e-10
+  m_ExitTime: 9.1516766e-10
   m_HasExitTime: 0
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
@@ -138,21 +138,21 @@ AnimatorStateTransition:
   m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions:
+  - m_ConditionMode: 3
+    m_ConditionEvent: MoveY
+    m_EventTreshold: 0.1
   - m_ConditionMode: 1
     m_ConditionEvent: isMoving
     m_EventTreshold: 0
-  - m_ConditionMode: 3
-    m_ConditionEvent: MoveX
-    m_EventTreshold: 0.1
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -1779598652667166047}
   m_Solo: 0
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.009082586
+  m_TransitionDuration: 0.10080534
   m_TransitionOffset: 0
-  m_ExitTime: 0.000000034387295
+  m_ExitTime: 0.00000010656033
   m_HasExitTime: 0
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
