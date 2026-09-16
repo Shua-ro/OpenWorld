@@ -7,13 +7,16 @@ public class PlayerMovement : MonoBehaviour
 {
     public float moveSpeed = 5f;
     private Rigidbody2D rb;
-    private Vector2 movement;
 
+    private Vector2 movement;
+    public Transform swordHitbox;
     private Animator anim;
+    private Vector2 lastDirection;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+
     }
 
     void Update()
@@ -34,16 +37,19 @@ public class PlayerMovement : MonoBehaviour
         {
             anim.SetFloat("MoveY", movement.y);
             anim.SetFloat("MoveX", 0);
+            lastDirection = movement;
         }
         else if (Keyboard.current.sKey.isPressed && Keyboard.current.dKey.isPressed || Keyboard.current.sKey.isPressed && Keyboard.current.aKey.isPressed)
         {
             anim.SetFloat("MoveY", movement.y);
             anim.SetFloat("MoveX", 0);
+            lastDirection = movement;
         }
         else
         {
             anim.SetFloat("MoveX", movement.x);
             anim.SetFloat("MoveY", movement.y);
+            lastDirection = movement;
         }
 
         if (Keyboard.current.shiftKey.isPressed)
@@ -54,6 +60,21 @@ public class PlayerMovement : MonoBehaviour
         {
             moveSpeed = 5f;
         }
+
+        if (lastDirection != Vector2.zero)
+            lastDirection = movement;
+
+        if (lastDirection.y <= -0.1)
+            swordHitbox.localPosition = new Vector2(0, -0.5f);
+        if (lastDirection.y >= 0.1)
+            swordHitbox.localPosition = new Vector2(0, 0.5f);
+        if (lastDirection.x <= -0.1)
+            swordHitbox.localPosition = new Vector2(-0.5f, 0);
+        if (lastDirection.x >= 0.1)
+            swordHitbox.localPosition = new Vector2(0.5f, 0);
+
+
+
         //Swinging Logic
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
@@ -65,7 +86,19 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+
         rb.linearVelocity = movement.normalized * moveSpeed;
 
+    }
+
+    void enableHitbox()
+    {
+        Collider2D hitboxCollider = swordHitbox.gameObject.GetComponent<Collider2D>();
+        hitboxCollider.enabled = true;
+    }
+    void disableHitbox()
+    {
+        Collider2D hitboxCollider = swordHitbox.gameObject.GetComponent<Collider2D>();
+        hitboxCollider.enabled = false;
     }
 }
