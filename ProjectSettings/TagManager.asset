@@ -44,11 +44,17 @@ TagManager:
   - name: Ground
     uniqueID: 3371558133
     locked: 0
+  - name: Ground2
+    uniqueID: 511313967
+    locked: 0
   - name: Buildings
     uniqueID: 1430273531
     locked: 0
   - name: Players
     uniqueID: 3124396699
+    locked: 0
+  - name: FrontObjects
+    uniqueID: 624473755
     locked: 0
   m_RenderingLayers:
   - Default
