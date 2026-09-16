@@ -47,14 +47,26 @@ TagManager:
   - name: Ground2
     uniqueID: 511313967
     locked: 0
-  - name: Buildings
+  - name: HouseBase
     uniqueID: 1430273531
+    locked: 0
+  - name: HouseBase2
+    uniqueID: 3808385121
+    locked: 0
+  - name: FrontObjects
+    uniqueID: 624473755
     locked: 0
   - name: Players
     uniqueID: 3124396699
     locked: 0
-  - name: FrontObjects
-    uniqueID: 624473755
+  - name: TreeTransparentBuildings
+    uniqueID: 938614795
+    locked: 0
+  - name: HouseTransparent
+    uniqueID: 3876451537
+    locked: 0
+  - name: 2ndLayer
+    uniqueID: 302798079
     locked: 0
   m_RenderingLayers:
   - Default
