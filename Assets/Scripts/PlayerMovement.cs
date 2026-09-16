@@ -45,6 +45,14 @@ public class PlayerMovement : MonoBehaviour
             anim.SetFloat("MoveY", movement.y);
         }
 
+        if (Keyboard.current.shiftKey.isPressed)
+        {
+            moveSpeed = 7f;
+        }
+        else
+        {
+            moveSpeed = 5f;
+        }
 
         anim.SetBool("isMoving", movement != Vector2.zero);
     }
