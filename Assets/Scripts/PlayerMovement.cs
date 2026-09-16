@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -53,8 +54,13 @@ public class PlayerMovement : MonoBehaviour
         {
             moveSpeed = 5f;
         }
-
+        //Swinging Logic
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            anim.SetTrigger("Swing");
+        }
         anim.SetBool("isMoving", movement != Vector2.zero);
+
     }
 
     void FixedUpdate()
