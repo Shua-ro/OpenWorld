@@ -12,8 +12,7 @@ public class HotbarManager : MonoBehaviour
         {
             if (slotIcons[i].sprite == null)
             {
-                slotItems[i].itemName = item.itemName;
-                slotItems[i].icon = item.icon;
+                slotItems[i] = item;
                 slotIcons[i].sprite = slotItems[i].icon;
                 slotIcons[i].color = new Color(1f, 1f, 1f, 1f);
 
@@ -25,11 +24,44 @@ public class HotbarManager : MonoBehaviour
 
     public Image[] slotItemHighlight;
     private int currentSelected;
+
+    public Transform playerLocation;
+    public PlayerMovement playerMovement;
+
+    [System.Serializable]
+    public class ItemPrefabEntry
+    {
+        public string itemName;
+        public GameObject prefab;
+    }
+    public ItemPrefabEntry[] itemDatabase;
     public void RemoveItem(int selected)
     {
+        if (slotItems[selected] == null)
+        {
+            Debug.Log("its empty mate");
+            return;
+        }
+
+        GameObject prefabToSpawn = null;
+        foreach (ItemPrefabEntry entry in itemDatabase)
+        {
+            if (entry.itemName == slotItems[selected].itemName)
+            {
+                prefabToSpawn = entry.prefab;
+                break;
+            }
+        }
+        Vector3 dropPosition = playerLocation.position + (Vector3)(playerMovement.lastDirection * 1.5f);
+
         slotIcons[selected].sprite = null;
         slotIcons[selected].color = new Color(1f, 1f, 1f, 0f);
+        slotItems[selected] = null;
+
+        Instantiate(prefabToSpawn, dropPosition, Quaternion.identity);
     }
+
+    public GameObject itemPrefab;
     public void selectedSlot(int select)
     {
         for (int i = 0; i < slotItemHighlight.Length; i++)

@@ -11,7 +11,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 movement;
     public Transform swordHitbox;
     private Animator anim;
-    private Vector2 lastDirection;
+    public Vector2 lastDirection;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -37,19 +37,19 @@ public class PlayerMovement : MonoBehaviour
         {
             anim.SetFloat("MoveY", movement.y);
             anim.SetFloat("MoveX", 0);
-            lastDirection = movement;
+
         }
         else if (Keyboard.current.sKey.isPressed && Keyboard.current.dKey.isPressed || Keyboard.current.sKey.isPressed && Keyboard.current.aKey.isPressed)
         {
             anim.SetFloat("MoveY", movement.y);
             anim.SetFloat("MoveX", 0);
-            lastDirection = movement;
+
         }
         else
         {
             anim.SetFloat("MoveX", movement.x);
             anim.SetFloat("MoveY", movement.y);
-            lastDirection = movement;
+
         }
 
         if (Keyboard.current.shiftKey.isPressed)
@@ -61,7 +61,7 @@ public class PlayerMovement : MonoBehaviour
             moveSpeed = 5f;
         }
 
-        if (lastDirection != Vector2.zero)
+        if (movement != Vector2.zero)
             lastDirection = movement;
 
         if (lastDirection.y <= -0.1)
