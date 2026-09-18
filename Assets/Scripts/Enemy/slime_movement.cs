@@ -14,6 +14,11 @@ public class slime_movement : MonoBehaviour
         anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         ag = GetComponentInChildren<Aggro>();
+
+        if (playerTransform == null)
+        {
+            playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
+        }
     }
 
     void FixedUpdate()

@@ -11,10 +11,25 @@ public class SlimeAttack : MonoBehaviour
     private float cooldown = 0f;
     private float interval = 1.5f;
 
+
+    void Start()
+    {
+        if (player == null)
+        {
+            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+            if (playerObj != null)
+            {
+                player = playerObj.GetComponent<Player>();
+                pm = playerObj.GetComponent<PlayerMovement>();
+            }
+        }
+    }
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
             inArea = true;
+
+
     }
     //! fix this bug where u push the slime then leave the aggro zone, it launches it self towards that Direction
     void OnTriggerStay2D(Collider2D other)
@@ -23,6 +38,8 @@ public class SlimeAttack : MonoBehaviour
 
         if (other.CompareTag("Player") && cooldown <= 0)
         {
+            Die die = other.GetComponent<Die>();
+            die.TakeDamage(data.attackMelee);
             player.health -= data.attackMelee;
             cooldown = interval;
 
@@ -39,4 +56,5 @@ public class SlimeAttack : MonoBehaviour
         if (other.CompareTag("Player"))
             inArea = false;
     }
+
 }
