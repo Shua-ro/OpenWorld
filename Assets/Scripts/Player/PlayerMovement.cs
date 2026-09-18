@@ -82,15 +82,26 @@ public class PlayerMovement : MonoBehaviour
         }
         anim.SetBool("isMoving", movement != Vector2.zero);
 
-    }
+        if (knockbackTimer > 0)
+            knockbackTimer -= Time.deltaTime;
 
+    }
+    private float knockbackTimer = 0f;
+    public float knockbackDuration = 0.02f;
     void FixedUpdate()
     {
+        if (knockbackTimer <= 0)
+        {
 
-        rb.linearVelocity = movement.normalized * moveSpeed;
+            rb.linearVelocity = movement.normalized * moveSpeed;
+
+        }
 
     }
-
+    public void ApplyKnockback()
+    {
+        knockbackTimer = knockbackDuration;
+    }
     void enableHitbox()
     {
         Collider2D hitboxCollider = swordHitbox.gameObject.GetComponent<Collider2D>();
