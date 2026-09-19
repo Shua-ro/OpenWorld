@@ -191,9 +191,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 24
-        y: 387
+        y: 359
         width: 113
-        height: 111
+        height: 139
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -212,10 +212,10 @@ TextureImporter:
       name: TX Plant_1
       rect:
         serializedVersion: 2
-        x: 160
-        y: 387
+        x: 161
+        y: 344
         width: 97
-        height: 108
+        height: 151
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -235,9 +235,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 295
-        y: 386
+        y: 361
         width: 79
-        height: 96
+        height: 120
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -736,72 +736,6 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: TX Plant_25
-      rect:
-        serializedVersion: 2
-        x: 295
-        y: 359
-        width: 79
-        height: 27
-      alignment: 9
-      pivot: {x: 0.5, y: 0.38682726}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ddcd16a64eb90ba49913266e40670bf1
-      internalID: 288483024
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TX Plant_26
-      rect:
-        serializedVersion: 2
-        x: 160
-        y: 357
-        width: 97
-        height: 30
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 62aca42d1e2a5bd4a8a0a09de7df929e
-      internalID: 1454311911
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: TX Plant_27
-      rect:
-        serializedVersion: 2
-        x: 24
-        y: 355
-        width: 113
-        height: 32
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5145807}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9a015754b2a631641973b12e722dd0df
-      internalID: 374695520
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -816,7 +750,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":34.0,"y":34.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       TX Plant_0: 7393824619407222304
       TX Plant_1: -4181601160242843456
@@ -836,9 +770,6 @@ TextureImporter:
       TX Plant_22: -618045075276401279
       TX Plant_23: 2652889518907116015
       TX Plant_24: 3187836368505657787
-      TX Plant_25: 288483024
-      TX Plant_26: 1454311911
-      TX Plant_27: 374695520
       TX Plant_3: 8387603877276295833
       TX Plant_4: 8229732441688533532
       TX Plant_5: 3793301123250259786

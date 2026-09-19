@@ -12,10 +12,9 @@ public class SwordHitbox : MonoBehaviour
     }
     void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("something got hit typeshi");
+
         if (other.tag == "Enemy")
         {
-            Debug.Log("Hit object name: " + other.gameObject.name);
             slime = other.GetComponent<slime_movement>();
             Die die = other.GetComponent<Die>();
             die.TakeDamage(player.meleeAttack);
