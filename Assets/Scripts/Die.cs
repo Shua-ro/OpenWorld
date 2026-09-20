@@ -9,7 +9,7 @@ public class Die : MonoBehaviour
     {
         if (CompareTag("Player"))
         {
-            respawnManager = FindFirstObjectByType<RespawnManager>(FindObjectsInactive.Include);
+            respawnManager = FindAnyObjectByType<RespawnManager>(FindObjectsInactive.Include);
         }
     }
 

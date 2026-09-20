@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Item
   - Enemy
+  - Npc
   layers:
   - Default
   - TransparentFX
@@ -57,6 +58,9 @@ TagManager:
     locked: 0
   - name: FrontObjects
     uniqueID: 624473755
+    locked: 0
+  - name: Npc
+    uniqueID: 2667954785
     locked: 0
   - name: Players
     uniqueID: 3124396699
