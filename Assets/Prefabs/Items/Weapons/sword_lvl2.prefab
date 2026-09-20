@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2539966709265206334}
   - component: {fileID: 6213955558654025834}
   - component: {fileID: 8376215539995400517}
+  - component: {fileID: -3031669972173107859}
   m_Layer: 0
   m_Name: sword_lvl2
   m_TagString: Item
@@ -171,3 +172,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSpin
   bobHeight: 0.1
   bobSpeed: 2
+--- !u!114 &-3031669972173107859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6394776586529296840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30881e821740ffc4b88b799ef7189b54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  weapon:
+    weaponClass: Long Sword
+    meleeAttack: 20
+    magicAttack: 0
+    attackRange: 20

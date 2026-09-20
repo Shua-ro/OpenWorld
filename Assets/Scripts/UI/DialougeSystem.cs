@@ -20,7 +20,6 @@ public class DialougeSystem : MonoBehaviour
         if (DialogueSys != null)
         {
             DialogueSys.SetActive(true);
-            Debug.Log(DialogueSys);
             Time.timeScale = 0f;
         }
         SpriteRenderer npcRenderer = other.GetComponentInParent<SpriteRenderer>();

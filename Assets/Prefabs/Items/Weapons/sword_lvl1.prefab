@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5675200207911764456}
   - component: {fileID: 2097300863207016938}
   - component: {fileID: -2282010872828858180}
+  - component: {fileID: 5699012184315553892}
   m_Layer: 0
   m_Name: sword_lvl1
   m_TagString: Item
@@ -171,3 +172,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSpin
   bobHeight: 0.1
   bobSpeed: 2
+--- !u!114 &5699012184315553892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6514082756573883179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30881e821740ffc4b88b799ef7189b54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  weapon:
+    weaponClass: Short Sword
+    meleeAttack: 10
+    magicAttack: 0
+    attackRange: 5
