@@ -111,6 +111,7 @@ MonoBehaviour:
   item:
     itemName: Sword Level 4
     icon: {fileID: 5467184202298744723, guid: 7df0f695fbc13d34486bdfe04e1ac43e, type: 3}
+    itemType: Weapon
     worldPrefab: {fileID: 7269754460090501036}
 --- !u!61 &1977615550284339705
 BoxCollider2D:

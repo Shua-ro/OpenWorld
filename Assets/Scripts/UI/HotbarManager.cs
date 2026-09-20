@@ -11,9 +11,11 @@ public class HotbarManager : MonoBehaviour
 
         for (int i = 0; i < slotIcons.Length; i++)
         {
+
             if (slotIcons[i].sprite == null)
             {
                 slotItems[i] = item;
+                slotItems[i].itemType = item.itemType;
                 slotIcons[i].sprite = slotItems[i].icon;
                 slotIcons[i].color = new Color(1f, 1f, 1f, 1f);
 
@@ -24,7 +26,7 @@ public class HotbarManager : MonoBehaviour
     }
 
     public Image[] slotItemHighlight;
-    private int currentSelected;
+    public int currentSelected;
 
     public Transform playerLocation;
     public PlayerMovement playerMovement;
@@ -33,6 +35,7 @@ public class HotbarManager : MonoBehaviour
     public class ItemPrefabEntry
     {
         public string itemName;
+        public string itemType;
         public GameObject prefab;
     }
     public ItemPrefabEntry[] itemDatabase;
@@ -58,30 +61,63 @@ public class HotbarManager : MonoBehaviour
         slotIcons[selected].sprite = null;
         slotIcons[selected].color = new Color(1f, 1f, 1f, 0f);
         slotItems[selected] = null;
-
+        /* weaponDamage = 0; */
         Instantiate(prefabToSpawn, dropPosition, Quaternion.identity);
     }
-
+    void Start()
+    {
+        selectedSlot(slotNumber);
+    }
+    public GameObject weaponDataSelected;
     public GameObject itemPrefab;
+    private Weapon weaponDataScript;
+    public int weaponDamage;
+    private int slotNumber = 0;
     public void selectedSlot(int select)
     {
         for (int i = 0; i < slotItemHighlight.Length; i++)
         {
             Color c = slotItemHighlight[i].color;
-            slotItemHighlight[i].color = new Color(c.r, c.b, c.b, 0f);
+            slotItemHighlight[i].color = new Color(c.r, c.b, c.g, 0f);
         }
         Color selected = slotItemHighlight[select].color;
         slotItemHighlight[select].color = new Color(selected.r, selected.g, selected.b, 1f);
         currentSelected = select;
+
+        if (slotItems[currentSelected] != null &&
+     slotItems[currentSelected].itemType == "Weapon")
+        {
+            foreach (var item in itemDatabase)
+            {
+                if (item.itemName == slotItems[currentSelected].itemName)
+                {
+                    weaponDataScript = item.prefab.GetComponent<Weapon>();
+                    weaponDamage = weaponDataScript.weapon.meleeAttack;
+                    break;
+                }
+            }
+        }
+        else
+        {
+            weaponDamage = 0;
+        }
+
+
+        {
+
+        }
+        {
+
+        }
     }
     public InteractablePlayerAreaCollider playerArea;
     void Update()
     {
-        if (Keyboard.current.digit1Key.isPressed) selectedSlot(0);
-        if (Keyboard.current.digit2Key.isPressed) selectedSlot(1);
-        if (Keyboard.current.digit3Key.isPressed) selectedSlot(2);
-        if (Keyboard.current.digit4Key.isPressed) selectedSlot(3);
-        if (Keyboard.current.digit5Key.isPressed) selectedSlot(4);
+        if (Keyboard.current.digit1Key.isPressed) slotNumber = 0;
+        if (Keyboard.current.digit2Key.isPressed) slotNumber = 1;
+        if (Keyboard.current.digit3Key.isPressed) slotNumber = 2;
+        if (Keyboard.current.digit4Key.isPressed) slotNumber = 3;
+        if (Keyboard.current.digit5Key.isPressed) slotNumber = 4;
 
         if (Keyboard.current.gKey.wasPressedThisFrame)
         {
@@ -89,6 +125,11 @@ public class HotbarManager : MonoBehaviour
             RemoveItem(currentSelected);
             playerArea.ItemsOnSlot--;
         }
+
+    }
+    void FixedUpdate()
+    {
+        selectedSlot(slotNumber);
     }
 
 

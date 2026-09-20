@@ -5,20 +5,24 @@ public class SwordHitbox : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public slime_movement slime;
 
-    public Player player;
+    public HotbarManager hotbar;
+    private int weaponSelected;
     void Start()
     {
-        player = GetComponentInParent<Player>();
+
     }
     void OnTriggerEnter2D(Collider2D other)
     {
 
         if (other.tag == "Enemy")
         {
+            Debug.Log(weaponSelected);
+            weaponSelected = hotbar.weaponDamage;
             slime = other.GetComponent<slime_movement>();
             Die die = other.GetComponent<Die>();
-            die.TakeDamage(player.meleeAttack);
-            slime.data.health = slime.data.health - player.meleeAttack;
+            die.TakeDamage(weaponSelected);
+
+            slime.data.health = slime.data.health - weaponSelected;
         }
     }
     // Update is called once per frame
