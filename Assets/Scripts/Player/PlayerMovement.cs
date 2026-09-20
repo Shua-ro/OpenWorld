@@ -11,7 +11,10 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 movement;
     public Transform swordHitbox;
     private Animator anim;
+    public RuntimeAnimatorController swordController;
+    public RuntimeAnimatorController noSwordController;
     public Vector2 lastDirection;
+    public HotbarManager hotbarManager;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -74,12 +77,18 @@ public class PlayerMovement : MonoBehaviour
             swordHitbox.localPosition = new Vector2(0.5f, 0);
 
 
-
+        RuntimeAnimatorController wanted = hotbarManager.weaponDamage > 0 ? swordController : noSwordController;
+        if (anim.runtimeAnimatorController != wanted)
+            anim.runtimeAnimatorController = wanted;
         //Swinging Logic
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (hotbarManager.weaponDamage > 0 &&
+    Mouse.current.leftButton.wasPressedThisFrame)
         {
+
+
             anim.SetTrigger("Swing");
         }
+
         anim.SetBool("isMoving", movement != Vector2.zero);
 
         if (knockbackTimer > 0)

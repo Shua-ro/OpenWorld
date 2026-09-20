@@ -27494,7 +27494,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
   swordHitbox: {fileID: 1896511929}
+  swordController: {fileID: 9100000, guid: bceb01bf6f4484643a4d28df98e74cb6, type: 2}
+  noSwordController: {fileID: 22100000, guid: 2ae2c8389a61ba64b987729bab790fb4, type: 2}
   lastDirection: {x: 0, y: 0}
+  hotbarManager: {fileID: 193370206}
   knockbackDuration: 0.2
 --- !u!70 &960902782
 CapsuleCollider2D:
