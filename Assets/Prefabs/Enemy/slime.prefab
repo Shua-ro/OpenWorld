@@ -205,6 +205,7 @@ GameObject:
   - component: {fileID: 5999665463804968603}
   - component: {fileID: 978157019890332879}
   - component: {fileID: 6299850616020315513}
+  - component: {fileID: -7518094247727984221}
   m_Layer: 6
   m_Name: slime
   m_TagString: Enemy
@@ -414,3 +415,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Die
   health: 100
+  mobdrops: {fileID: -7518094247727984221}
+--- !u!114 &-7518094247727984221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6774475598489554761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82a109c548cbddd47a28455d77fbd3b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MobDrops
+  itemToDrop: {fileID: 2211474141050062187, guid: 32f2c60ec86326f4f89374271f67f409, type: 3}

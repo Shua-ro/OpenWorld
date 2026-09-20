@@ -8,6 +8,7 @@ public class HotbarManager : MonoBehaviour
     public int defaultSlotSelected = 0;
     public void AddItem(Item item)
     {
+
         for (int i = 0; i < slotIcons.Length; i++)
         {
             if (slotIcons[i].sprite == null)
@@ -73,6 +74,7 @@ public class HotbarManager : MonoBehaviour
         slotItemHighlight[select].color = new Color(selected.r, selected.g, selected.b, 1f);
         currentSelected = select;
     }
+    public InteractablePlayerAreaCollider playerArea;
     void Update()
     {
         if (Keyboard.current.digit1Key.isPressed) selectedSlot(0);
@@ -83,8 +85,9 @@ public class HotbarManager : MonoBehaviour
 
         if (Keyboard.current.gKey.wasPressedThisFrame)
         {
-            Debug.Log("Was Clicked");
+
             RemoveItem(currentSelected);
+            playerArea.ItemsOnSlot--;
         }
     }
 

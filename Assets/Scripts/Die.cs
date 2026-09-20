@@ -4,7 +4,7 @@ public class Die : MonoBehaviour
 {
     public float health = 100f;
     private RespawnManager respawnManager;
-
+    public MobDrops mobdrops;
     void Start()
     {
         if (CompareTag("Player"))
@@ -32,6 +32,7 @@ public class Die : MonoBehaviour
         }
         else
         {
+            mobdrops.itemDrop();
             Destroy(gameObject);
         }
     }
