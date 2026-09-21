@@ -5,7 +5,7 @@ public class EquipmentManager : MonoBehaviour
 {
     public InventoryManager inventoryManager;
     public Transform equipment;
-
+    public HotbarManager hotbarManager;
     // These two lists line up: number 0 is the Helmet slot, 1 is Armour, and so on
     // Order: Helmet, Armour, Greaves, Sword, Shield, Ring, Amulet
     Image[] slotIcons;
@@ -13,6 +13,7 @@ public class EquipmentManager : MonoBehaviour
 
     void Start()
     {
+
         int count = equipment.childCount;
         slotIcons = new Image[count];
         slotItems = new Item[count];
@@ -35,9 +36,34 @@ public class EquipmentManager : MonoBehaviour
             int index = i;
             slot.GetComponent<Button>().onClick.AddListener(() => OnSlotClicked(index));
         }
+
+
     }
+    public Weapon weaponDataScript;
+    public GlobalDamageCalculator globalDamageCalculator;
+    void FixedUpdate()
+    {
+        if (slotItems[3] != null)
+        {
+            Item weapon = slotItems[3];
+            foreach (var item in hotbarManager.itemDatabase)
+            {
+                if (item.itemName == weapon.itemName)
+                {
+                    weaponDataScript = item.prefab.GetComponent<Weapon>();
+                    globalDamageCalculator.totalMeleeDamge = weaponDataScript.weapon.meleeAttack;
+                    globalDamageCalculator.totalMagicDamge = weaponDataScript.weapon.magicAttack;
+                    break;
+                }
 
-
+            }
+        }
+        else
+        {
+            globalDamageCalculator.totalMeleeDamge = 0;
+            globalDamageCalculator.totalMagicDamge = 0;
+        }
+    }
     void OnSlotClicked(int index)
     {
         Item inHand = inventoryManager.heldItem;
@@ -72,4 +98,6 @@ public class EquipmentManager : MonoBehaviour
         slotIcons[i].sprite = hasItem ? slotItems[i].icon : null;
         slotIcons[i].enabled = hasItem;
     }
+
+
 }

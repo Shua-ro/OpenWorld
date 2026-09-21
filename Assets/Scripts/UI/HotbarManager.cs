@@ -75,9 +75,9 @@ public class HotbarManager : MonoBehaviour
 
         }
     }
-    public GameObject weaponDataSelected;
+
     public GameObject itemPrefab;
-    private Weapon weaponDataScript;
+
     public int weaponDamage;
     private int slotNumber = 0;
     public void selectedSlot(int select)
@@ -91,31 +91,23 @@ public class HotbarManager : MonoBehaviour
         slotItemHighlight[select].color = new Color(selected.r, selected.g, selected.b, 1f);
         currentSelected = select;
 
-        if (slotItems[currentSelected] != null &&
-     slotItems[currentSelected].itemType == "Weapon")
-        {
-            foreach (var item in itemDatabase)
-            {
-                if (item.itemName == slotItems[currentSelected].itemName)
+        /*         if (slotItems[currentSelected] != null &&
+             slotItems[currentSelected].itemType == "Weapon")
                 {
-                    weaponDataScript = item.prefab.GetComponent<Weapon>();
-                    weaponDamage = weaponDataScript.weapon.meleeAttack;
-                    break;
+                    foreach (var item in itemDatabase)
+                    {
+                        if (item.itemName == slotItems[currentSelected].itemName)
+                        {
+                            weaponDataScript = item.prefab.GetComponent<Weapon>();
+                            weaponDamage = weaponDataScript.weapon.meleeAttack;
+                            break;
+                        }
+                    }
                 }
-            }
-        }
-        else
-        {
-            weaponDamage = 0;
-        }
-
-
-        {
-
-        }
-        {
-
-        }
+                else
+                {
+                    weaponDamage = 0;
+                } */
     }
 
     void Update()

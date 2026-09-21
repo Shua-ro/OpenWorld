@@ -9282,7 +9282,6 @@ MonoBehaviour:
     itemType: Currency
     prefab: {fileID: 2211474141050062187, guid: 32f2c60ec86326f4f89374271f67f409, type: 3}
   slotRow: {fileID: 1027883777}
-  weaponDataSelected: {fileID: 0}
   itemPrefab: {fileID: 0}
   weaponDamage: 0
 --- !u!114 &193370207
@@ -9302,7 +9301,7 @@ MonoBehaviour:
   swordController: {fileID: 9100000, guid: bceb01bf6f4484643a4d28df98e74cb6, type: 2}
   noSwordController: {fileID: 22100000, guid: 2ae2c8389a61ba64b987729bab790fb4, type: 2}
   lastDirection: {x: 0, y: 0}
-  hotbarManager: {fileID: 193370206}
+  globalDamageCalculator: {fileID: 0}
   knockbackDuration: 0.2
 --- !u!1001 &198196197
 PrefabInstance:
@@ -17528,6 +17527,53 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3.53125, y: 4.34375}
   m_EdgeRadius: 0
+--- !u!1 &537173628
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 537173629}
+  - component: {fileID: 537173630}
+  m_Layer: 0
+  m_Name: GlobalDamageCalculator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &537173629
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 537173628}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1287.5443, y: -722.8309, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1117695299}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &537173630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 537173628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abc99281189cfdc4582fc46d1c82d686, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GlobalDamageCalculator
+  totalDamge: 0
+  totalMeleeDamge: 0
+  totalMagicDamge: 0
 --- !u!1001 &538308431
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30181,7 +30227,7 @@ MonoBehaviour:
   swordController: {fileID: 9100000, guid: bceb01bf6f4484643a4d28df98e74cb6, type: 2}
   noSwordController: {fileID: 22100000, guid: 2ae2c8389a61ba64b987729bab790fb4, type: 2}
   lastDirection: {x: 0, y: 0}
-  hotbarManager: {fileID: 193370206}
+  globalDamageCalculator: {fileID: 537173630}
   knockbackDuration: 0.02
 --- !u!1001 &967641746
 PrefabInstance:
@@ -33823,6 +33869,7 @@ RectTransform:
   - {fileID: 204830853}
   - {fileID: 58893645}
   - {fileID: 1443169031}
+  - {fileID: 537173629}
   - {fileID: 1979345650}
   - {fileID: 141008323}
   m_Father: {fileID: 0}
@@ -1126999,6 +1127046,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   slime: {fileID: 0}
   hotbar: {fileID: 193370206}
+  globalDamageCalculator: {fileID: 537173630}
 --- !u!4 &1897267685 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8061465534593070351, guid: 15a12a5344f8cab46afb805ea3b43390, type: 3}
@@ -1128948,6 +1128996,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentManager
   inventoryManager: {fileID: 1443169032}
   equipment: {fileID: 222326811}
+  hotbarManager: {fileID: 193370206}
+  weaponDataScript: {fileID: 0}
+  globalDamageCalculator: {fileID: 537173630}
 --- !u!1001 &1983108536
 PrefabInstance:
   m_ObjectHideFlags: 0

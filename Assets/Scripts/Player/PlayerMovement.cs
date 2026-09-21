@@ -14,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
     public RuntimeAnimatorController swordController;
     public RuntimeAnimatorController noSwordController;
     public Vector2 lastDirection;
-    public HotbarManager hotbarManager;
+    public GlobalDamageCalculator globalDamageCalculator;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -77,11 +77,11 @@ public class PlayerMovement : MonoBehaviour
             swordHitbox.localPosition = new Vector2(0.5f, 0);
 
 
-        RuntimeAnimatorController wanted = hotbarManager.weaponDamage > 0 ? swordController : noSwordController;
+        RuntimeAnimatorController wanted = globalDamageCalculator.totalDamge > 0 ? swordController : noSwordController;
         if (anim.runtimeAnimatorController != wanted)
             anim.runtimeAnimatorController = wanted;
         //Swinging Logic
-        if (hotbarManager.weaponDamage > 0 &&
+        if (globalDamageCalculator.totalDamge > 0 &&
     Mouse.current.leftButton.wasPressedThisFrame)
         {
 

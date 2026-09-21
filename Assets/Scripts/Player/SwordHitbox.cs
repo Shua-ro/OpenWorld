@@ -7,6 +7,7 @@ public class SwordHitbox : MonoBehaviour
 
     public HotbarManager hotbar;
     private int weaponSelected;
+    public GlobalDamageCalculator globalDamageCalculator;
     void Start()
     {
 
@@ -17,7 +18,7 @@ public class SwordHitbox : MonoBehaviour
         if (other.tag == "Enemy")
         {
 
-            weaponSelected = hotbar.weaponDamage;
+            weaponSelected = globalDamageCalculator.totalDamge;
             slime = other.GetComponent<slime_movement>();
             Die die = other.GetComponent<Die>();
             die.TakeDamage(weaponSelected);
