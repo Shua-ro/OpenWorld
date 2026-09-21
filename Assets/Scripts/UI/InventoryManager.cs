@@ -4,20 +4,22 @@ using UnityEngine.UI;
 
 public class InventoryManager : MonoBehaviour
 {
-    public GameObject inventoryPanel;   // the "Inventory" object under Canvas (shown/hidden with I)
-    public Transform slotRow;           // the "SlotRow" object that holds slot_1 ... slot_16
-
-    public HotbarManager hotbarManager; // we reuse its itemDatabase and slot list
+    public GameObject inventoryPanel;
+    public Transform slotRow;
+    public Image heldIcon;
+    private Item heldItem;
+    public HotbarManager hotbarManager;
     public Transform playerLocation;
     public PlayerMovement playerMovement;
     public float dropDistance = 1.5f;
 
-    // Filled automatically in Start() from slotRow's children, so nothing to drag in
+
     private Image[] slotIcons;
     private Item[] slotItems;
 
     void Start()
     {
+        heldIcon.gameObject.SetActive(false);
         int count = slotRow.childCount;
         slotIcons = new Image[count];
         slotItems = new Item[count];
@@ -34,12 +36,11 @@ public class InventoryManager : MonoBehaviour
             }
             slotIcons[i] = iconTransform.GetComponent<Image>();
 
-            // A for-loop reuses the same variable i, so every click handler would see the
-            // FINAL value of i. Copying it into a new variable gives each handler its own.
+
             int index = i;
             slot.GetComponent<Button>().onClick.AddListener(() => OnSlotClicked(index));
 
-            RefreshSlot(i); // start with every icon hidden
+            RefreshSlot(i); // if its empty then its hidden
         }
 
         inventoryPanel.SetActive(false); // start closed
@@ -47,13 +48,25 @@ public class InventoryManager : MonoBehaviour
 
     void Update()
     {
-        // tKey instead of iKey: first press shows the panel, second press hides it
-        if (Keyboard.current.tKey.wasPressedThisFrame)
+        if (Keyboard.current.iKey.wasPressedThisFrame)
+        {
+            if (inventoryPanel.activeSelf && heldItem != null)
+            {
+                if (AddItem(heldItem)) // put the item back if held and closed
+                {
+                    heldItem = null;
+                    RefreshHeld();
+                }
+            }
             inventoryPanel.SetActive(!inventoryPanel.activeSelf);
+        }
 
+
+        if (heldItem != null)
+            heldIcon.transform.position = Mouse.current.position.ReadValue();
     }
 
-    // Returns true if the item fit, false if the inventory is full
+
     public bool AddItem(Item item)
     {
         for (int i = 0; i < slotItems.Length; i++)
@@ -69,12 +82,12 @@ public class InventoryManager : MonoBehaviour
         return false;
     }
 
-    // Drops the item in slot 'index' into the world (not wired to any input yet)
+    // take index and drop it in the ground
     public void RemoveItem(int index)
     {
         if (slotItems[index] == null) return;
 
-        // Look up the world prefab by name in the hotbar's table
+
         GameObject prefabToSpawn = null;
         foreach (var entry in hotbarManager.itemDatabase)
         {
@@ -85,7 +98,7 @@ public class InventoryManager : MonoBehaviour
             }
         }
 
-        // Bail out BEFORE clearing the slot, so a missing table entry doesn't delete the item
+        // If no set prefab then dont delete
         if (prefabToSpawn == null)
         {
             Debug.LogWarning("No prefab in itemDatabase for " + slotItems[index].itemName);
@@ -99,33 +112,32 @@ public class InventoryManager : MonoBehaviour
         Instantiate(prefabToSpawn, dropPosition, Quaternion.identity);
     }
 
-    // Clicking a slot sends its item to the hotbar (if the hotbar has room)
+    // this just swaps the items in the inventory
     void OnSlotClicked(int index)
     {
-        if (slotItems[index] == null) return;
+        Item temp = slotItems[index];
+        slotItems[index] = heldItem;
+        heldItem = temp;
 
-        // Same "is it empty" test the hotbar's own AddItem uses
-        bool hotbarHasSpace = false;
-        foreach (Image icon in hotbarManager.slotIcons)
-        {
-            if (icon.sprite == null)
-            {
-                hotbarHasSpace = true;
-                break;
-            }
-        }
-        if (!hotbarHasSpace) return;
-
-        hotbarManager.AddItem(slotItems[index]);
-        slotItems[index] = null;
         RefreshSlot(index);
+        RefreshHeld();
+    }
+    void RefreshHeld()
+    {
+        // Hand has an item: show the icon. Hand empty: hide the whole object.
+        heldIcon.gameObject.SetActive(heldItem != null);
+
+        if (heldItem != null)
+        {
+            heldIcon.sprite = heldItem.icon;
+            heldIcon.transform.position = Mouse.current.position.ReadValue();
+        }
     }
 
-    // Makes one slot's icon match its data: item present -> show sprite, empty -> hide
     void RefreshSlot(int i)
     {
         bool hasItem = slotItems[i] != null;
         slotIcons[i].sprite = hasItem ? slotItems[i].icon : null;
-        slotIcons[i].enabled = hasItem; // a disabled Image draws nothing (no white square)
+        slotIcons[i].enabled = hasItem;
     }
 }

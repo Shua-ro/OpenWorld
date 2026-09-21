@@ -6,23 +6,22 @@ public class HotbarManager : MonoBehaviour
     public Image[] slotIcons;
     public Item[] slotItems;
     public int defaultSlotSelected = 0;
-    public void AddItem(Item item)
+    public InventoryManager inventoryManager;
+    public bool AddItem(Item item)
     {
-
         for (int i = 0; i < slotIcons.Length; i++)
         {
-
             if (slotIcons[i].sprite == null)
             {
                 slotItems[i] = item;
-                slotItems[i].itemType = item.itemType;
                 slotIcons[i].sprite = slotItems[i].icon;
                 slotIcons[i].color = new Color(1f, 1f, 1f, 1f);
-
-                break;
+                return true;
             }
         }
 
+        if (inventoryManager == null) return false;
+        return inventoryManager.AddItem(item);
     }
 
     public Image[] slotItemHighlight;
@@ -110,7 +109,7 @@ public class HotbarManager : MonoBehaviour
 
         }
     }
-    public InteractablePlayerAreaCollider playerArea;
+
     void Update()
     {
         if (Keyboard.current.digit1Key.isPressed) slotNumber = 0;
@@ -123,7 +122,7 @@ public class HotbarManager : MonoBehaviour
         {
 
             RemoveItem(currentSelected);
-            playerArea.ItemsOnSlot--;
+
         }
 
     }
