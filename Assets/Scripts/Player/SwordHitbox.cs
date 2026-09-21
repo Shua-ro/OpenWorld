@@ -16,7 +16,7 @@ public class SwordHitbox : MonoBehaviour
 
         if (other.tag == "Enemy")
         {
-            Debug.Log(weaponSelected);
+
             weaponSelected = hotbar.weaponDamage;
             slime = other.GetComponent<slime_movement>();
             Die die = other.GetComponent<Die>();

@@ -63,9 +63,17 @@ public class HotbarManager : MonoBehaviour
         /* weaponDamage = 0; */
         Instantiate(prefabToSpawn, dropPosition, Quaternion.identity);
     }
+    public Transform slotRow;
     void Start()
     {
         selectedSlot(slotNumber);
+        for (int i = 0; i < slotRow.childCount; i++)
+        {
+            Transform slot = slotRow.GetChild(i);
+            int index = i;
+            slot.GetComponent<Button>().onClick.AddListener(() => OnSlotClicked(index));
+
+        }
     }
     public GameObject weaponDataSelected;
     public GameObject itemPrefab;
@@ -131,5 +139,24 @@ public class HotbarManager : MonoBehaviour
         selectedSlot(slotNumber);
     }
 
+    void OnSlotClicked(int index)
+    {
 
+        selectedSlot(index);
+        slotNumber = index;
+        if (Keyboard.current.ctrlKey.isPressed)
+        {
+            if (slotItems[index] == null)
+                return;
+
+            if (inventoryManager.AddItem(slotItems[index]))
+            {
+                slotItems[index] = null;
+                slotIcons[index].sprite = null;
+                slotIcons[index].color = new Color(1f, 1f, 1f, 0f);
+            }
+            return;
+        }
+
+    }
 }
