@@ -4,9 +4,11 @@ using UnityEngine.UI;
 public class HotbarManager : MonoBehaviour
 {
     public Image[] slotIcons;
-    public Item[] slotItems;
+    /* [System.NonSerialized] public Item[] slotItems; */
+    private Item[] slotItems;
     public int defaultSlotSelected = 0;
     public InventoryManager inventoryManager;
+
     public bool AddItem(Item item)
     {
         for (int i = 0; i < slotIcons.Length; i++)
@@ -60,12 +62,14 @@ public class HotbarManager : MonoBehaviour
         slotIcons[selected].sprite = null;
         slotIcons[selected].color = new Color(1f, 1f, 1f, 0f);
         slotItems[selected] = null;
-        /* weaponDamage = 0; */
         Instantiate(prefabToSpawn, dropPosition, Quaternion.identity);
     }
     public Transform slotRow;
     void Start()
     {
+        /* slotItems = new Item[5]; */
+        inventoryManager.heldIcon.gameObject.SetActive(false);
+        inventoryManager.heldItem = null;
         selectedSlot(slotNumber);
         for (int i = 0; i < slotRow.childCount; i++)
         {
@@ -91,23 +95,6 @@ public class HotbarManager : MonoBehaviour
         slotItemHighlight[select].color = new Color(selected.r, selected.g, selected.b, 1f);
         currentSelected = select;
 
-        /*         if (slotItems[currentSelected] != null &&
-             slotItems[currentSelected].itemType == "Weapon")
-                {
-                    foreach (var item in itemDatabase)
-                    {
-                        if (item.itemName == slotItems[currentSelected].itemName)
-                        {
-                            weaponDataScript = item.prefab.GetComponent<Weapon>();
-                            weaponDamage = weaponDataScript.weapon.meleeAttack;
-                            break;
-                        }
-                    }
-                }
-                else
-                {
-                    weaponDamage = 0;
-                } */
     }
 
     void Update()
@@ -124,6 +111,8 @@ public class HotbarManager : MonoBehaviour
             RemoveItem(currentSelected);
 
         }
+        if (inventoryManager.heldItem != null)
+            inventoryManager.heldIcon.transform.position = Mouse.current.position.ReadValue();
 
     }
     void FixedUpdate()
@@ -149,6 +138,24 @@ public class HotbarManager : MonoBehaviour
             }
             return;
         }
+        if (inventoryManager.inventoryMain.activeSelf)
+        {
 
+            Item temp = slotItems[index];
+            slotItems[index] = inventoryManager.heldItem;
+            inventoryManager.heldItem = temp;
+
+            RefreshSlot(index);
+            inventoryManager.RefreshHeld();
+
+        }
     }
+
+    void RefreshSlot(int i)
+    {
+        bool hasItem = slotItems[i] != null;
+        slotIcons[i].sprite = hasItem ? slotItems[i].icon : null;
+        slotIcons[i].enabled = hasItem;
+    }
+
 }
