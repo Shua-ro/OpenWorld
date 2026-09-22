@@ -142,6 +142,7 @@ public class InventoryManager : MonoBehaviour
         slotItems[index] = heldItem;
         heldItem = temp;
 
+
         RefreshSlot(index);
         RefreshHeld();
     }
@@ -162,6 +163,7 @@ public class InventoryManager : MonoBehaviour
         bool hasItem = slotItems[i] != null;
         slotIcons[i].sprite = hasItem ? slotItems[i].icon : null;
         slotIcons[i].enabled = hasItem;
+        slotIcons[i].color = new Color(1f, 1f, 1f, 1f);
     }
 
     void CloseInventory()

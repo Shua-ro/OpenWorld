@@ -17,6 +17,7 @@ public class HotbarManager : MonoBehaviour
             {
                 slotItems[i] = item;
                 slotIcons[i].sprite = slotItems[i].icon;
+                slotIcons[i].enabled = true;
                 slotIcons[i].color = new Color(1f, 1f, 1f, 1f);
                 return true;
             }
@@ -67,7 +68,7 @@ public class HotbarManager : MonoBehaviour
     public Transform slotRow;
     void Start()
     {
-        /* slotItems = new Item[5]; */
+        slotItems = new Item[5];
         inventoryManager.heldIcon.gameObject.SetActive(false);
         inventoryManager.heldItem = null;
         selectedSlot(slotNumber);
@@ -156,6 +157,10 @@ public class HotbarManager : MonoBehaviour
         bool hasItem = slotItems[i] != null;
         slotIcons[i].sprite = hasItem ? slotItems[i].icon : null;
         slotIcons[i].enabled = hasItem;
+        if (hasItem)
+        {
+            slotIcons[i].color = new Color(1f, 1f, 1f, 1f);
+        }
     }
 
 }
