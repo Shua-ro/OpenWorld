@@ -96,7 +96,7 @@ public class PlayerMovement : MonoBehaviour
 
     }
     private float knockbackTimer = 0f;
-    public float knockbackDuration = 0.02f;
+    public float knockbackDuration = 0.2f;
     void FixedUpdate()
     {
         if (knockbackTimer <= 0)

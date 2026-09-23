@@ -6,7 +6,7 @@ public class HotbarManager : MonoBehaviour
     public Image[] slotIcons;
     /* [System.NonSerialized] public Item[] slotItems; */
     private Item[] slotItems;
-    public int defaultSlotSelected = 0;
+
     public InventoryManager inventoryManager;
 
     public bool AddItem(Item item)
@@ -81,9 +81,7 @@ public class HotbarManager : MonoBehaviour
         }
     }
 
-    public GameObject itemPrefab;
 
-    public int weaponDamage;
     private int slotNumber = 0;
     public void selectedSlot(int select)
     {

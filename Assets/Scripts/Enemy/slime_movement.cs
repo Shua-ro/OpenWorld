@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class slime_movement : MonoBehaviour
@@ -9,6 +10,7 @@ public class slime_movement : MonoBehaviour
     private Rigidbody2D rb;
     public slime_data data;
     public SlimeAttack attack;
+
     void Start()
     {
         anim = GetComponent<Animator>();

@@ -1,3 +1,4 @@
+using System;
 using Unity.AppUI.UI;
 using UnityEngine;
 
@@ -6,14 +7,15 @@ public class SlimeAttack : MonoBehaviour
     public Player player;
     public PlayerMovement pm;
     public slime_data data;
-    public float knockbackForce = 10f;
+    [NonSerialized]
+    public float knockbackForce = 7f;
     public bool inArea = false;
-    private float cooldown = 0f;
+    public float cooldown = 0f;
     private float interval = 1.5f;
-
-
+    public Collider2D myCollider;
     void Start()
     {
+        myCollider = GetComponent<Collider2D>();
         if (player == null)
         {
             GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
@@ -24,14 +26,7 @@ public class SlimeAttack : MonoBehaviour
             }
         }
     }
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("Player"))
-            inArea = true;
 
-
-    }
-    //! fix this bug where u push the slime then leave the aggro zone, it launches it self towards that Direction
     void OnTriggerStay2D(Collider2D other)
     {
         cooldown -= Time.deltaTime;
@@ -42,19 +37,22 @@ public class SlimeAttack : MonoBehaviour
             die.TakeDamage(data.attackMelee);
             player.health -= data.attackMelee;
             cooldown = interval;
-
+            inArea = true;
             //TODO Fix this later I give up
-            /* Rigidbody2D playerRB = other.GetComponent<Rigidbody2D>();
-            Vector2 knockbackDirection = (other.transform.position - transform.position).normalized;
+            Rigidbody2D playerRB = other.GetComponent<Rigidbody2D>();
+            Vector2 knockbackDirection = ((Vector2)other.transform.position - (Vector2)myCollider.bounds.center).normalized;
             playerRB.AddForce(knockbackDirection * knockbackForce, ForceMode2D.Impulse);
-            pm.ApplyKnockback(); */
+            pm.ApplyKnockback();
+        }
+    }
+    void OnTriggerExit2D(Collider2D other)
+    {
+
+        if (other.CompareTag("Player"))
+        {
+            inArea = false;
         }
     }
 
-    void OnTriggerExit2D(Collider2D other)
-    {
-        if (other.CompareTag("Player"))
-            inArea = false;
-    }
 
 }
