@@ -3,29 +3,17 @@ using UnityEngine;
 public class RespawnManager : MonoBehaviour
 {
     public GameObject respawnScreen;
-    public Player player;
-    public Transform respawnPoint;
+    private Transform respawnPoint;
 
     void Start()
     {
-        if (player == null)
-        {
-            player = GetComponent<Player>();
-        }
+        respawnPoint = GameObject.FindWithTag("RespawnPoint").transform;
 
         if (respawnScreen != null)
         {
             respawnScreen.SetActive(false);
         }
     }
-
-    /* void Update()
-    {
-        if (player.health <= 0)
-        {
-            ShowRespawnScreen();
-        }
-    } */
 
     public void ShowRespawnScreen()
     {
@@ -37,12 +25,11 @@ public class RespawnManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
-
     public void Respawn()
     {
-        player.health = 100f;
+        Player.Instance.health = 100f;
 
-        Die die = player.GetComponent<Die>();
+        Die die = Player.Instance.GetComponent<Die>();
         if (die != null)
         {
             die.health = 100f;
@@ -50,7 +37,7 @@ public class RespawnManager : MonoBehaviour
 
         if (respawnPoint != null)
         {
-            player.transform.position = respawnPoint.position;
+            Player.Instance.transform.position = respawnPoint.position;
         }
         respawnScreen.SetActive(false);
         Time.timeScale = 1f;

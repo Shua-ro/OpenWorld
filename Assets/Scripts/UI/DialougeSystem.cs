@@ -5,7 +5,7 @@ public class DialougeSystem : MonoBehaviour
 {
     public GameObject DialogueSys;
     public Image npcSprite;
-
+    public static DialougeSystem Instance;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -14,6 +14,10 @@ public class DialougeSystem : MonoBehaviour
             DialogueSys.SetActive(false);
 
         }
+    }
+    void Awake()
+    {
+        Instance = this;
     }
     public void EnterDialouge(Collider2D other)
     {

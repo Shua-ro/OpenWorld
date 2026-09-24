@@ -5,6 +5,7 @@ using TMPro;
 public class HotbarManager : MonoBehaviour
 
 {
+    public static HotbarManager Instance;
     public Image[] slotIcons;
     /* [System.NonSerialized] public Item[] slotItems; */
     private Item[] slotItems;
@@ -12,6 +13,10 @@ public class HotbarManager : MonoBehaviour
     private TMP_Text[] slotCountTexts;
     public InventoryManager inventoryManager;
     public Transform slotRow;
+    void Awake()
+    {
+        Instance = this;
+    }
     void Start()
     {
         slotCounts = new int[5];
@@ -51,6 +56,7 @@ public class HotbarManager : MonoBehaviour
     void FixedUpdate()
     {
         selectedSlot(slotNumber);
+        playerLocation = Player.Instance.transform;
     }
     public bool AddItem(Item item, int amount = 1)
     {
@@ -100,7 +106,7 @@ public class HotbarManager : MonoBehaviour
     public int currentSelected;
 
     public Transform playerLocation;
-    public PlayerMovement playerMovement;
+
 
     [System.Serializable]
     public class ItemPrefabEntry
@@ -128,7 +134,7 @@ public class HotbarManager : MonoBehaviour
                 break;
             }
         }
-        Vector3 dropPosition = playerLocation.position + (Vector3)(playerMovement.lastDirection * 1.5f);
+        Vector3 dropPosition = playerLocation.position + (Vector3)(PlayerMovement.Instance.lastDirection * 1.5f);
 
         slotCounts[selected]--;
         if (slotCounts[selected] <= 0)

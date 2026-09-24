@@ -7,18 +7,24 @@ public class PlayerMovement : MonoBehaviour
 {
     public float moveSpeed = 5f;
     private Rigidbody2D rb;
-
+    public static PlayerMovement Instance;
     private Vector2 movement;
     public Transform swordHitbox;
     private Animator anim;
     public RuntimeAnimatorController swordController;
     public RuntimeAnimatorController noSwordController;
     public Vector2 lastDirection;
-    public GlobalDamageCalculator globalDamageCalculator;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+
+    }
+
+    void Awake()
+    {
+        Instance = this;
 
     }
 
@@ -77,11 +83,11 @@ public class PlayerMovement : MonoBehaviour
             swordHitbox.localPosition = new Vector2(0.5f, 0);
 
 
-        RuntimeAnimatorController wanted = globalDamageCalculator.totalDamge > 0 ? swordController : noSwordController;
+        RuntimeAnimatorController wanted = GlobalDamageCalculator.Instance.totalDamge > 0 ? swordController : noSwordController;
         if (anim.runtimeAnimatorController != wanted)
             anim.runtimeAnimatorController = wanted;
         //Swinging Logic
-        if (globalDamageCalculator.totalDamge > 0 &&
+        if (GlobalDamageCalculator.Instance.totalDamge > 0 &&
     Mouse.current.leftButton.wasPressedThisFrame)
         {
 

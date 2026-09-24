@@ -5,9 +5,9 @@ public class SwordHitbox : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public slime_movement slime;
 
-    public HotbarManager hotbar;
+
     private int weaponSelected;
-    public GlobalDamageCalculator globalDamageCalculator;
+
     void Start()
     {
 
@@ -18,7 +18,7 @@ public class SwordHitbox : MonoBehaviour
         if (other.tag == "Enemy")
         {
 
-            weaponSelected = globalDamageCalculator.totalDamge;
+            weaponSelected = GlobalDamageCalculator.Instance.totalDamge;
             slime = other.GetComponent<slime_movement>();
             Die die = other.GetComponent<Die>();
             die.TakeDamage(weaponSelected);

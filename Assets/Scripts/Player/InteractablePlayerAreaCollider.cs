@@ -5,17 +5,17 @@ using UnityEngine.InputSystem;
 public class InteractablePlayerAreaCollider : MonoBehaviour
 {
 
-    public HotbarManager hotbarManager;
+
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Item"))
         {
             ItemPickup pickup = other.GetComponent<ItemPickup>();
-            if (hotbarManager.AddItem(pickup.item))
+            if (HotbarManager.Instance.AddItem(pickup.item))
                 Destroy(other.gameObject);
         }
     }
-    public DialougeSystem dialogue;
+
     void OnTriggerStay2D(Collider2D other)
     {
         if (other.CompareTag("Npc"))
@@ -23,7 +23,7 @@ public class InteractablePlayerAreaCollider : MonoBehaviour
             if (Keyboard.current.fKey.isPressed)
             {
                 Debug.Log("Talking to an NPC");
-                dialogue.EnterDialouge(other);
+                DialougeSystem.Instance.EnterDialouge(other);
 
             }
 
