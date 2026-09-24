@@ -1,15 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using TMPro;
 
 public class InventoryManager : MonoBehaviour
 {
     public Transform slotRow;
     public Image heldIcon;
-
+    private TMP_Text[] slotCountTexts;
 
     [System.NonSerialized] public Item heldItem;
-
+    [System.NonSerialized] public int heldCount;
+    public int maxStack = 32;
     public HotbarManager hotbarManager;
     public Transform playerLocation;
     public PlayerMovement playerMovement;
@@ -18,20 +20,24 @@ public class InventoryManager : MonoBehaviour
     public GameObject inventoryMain;
     private Image[] slotIcons;
     private Item[] slotItems;
+    private int[] slotCounts;
 
     void Start()
     {
         heldItem = null;
+        heldCount = 0;
         heldIcon.gameObject.SetActive(false);
 
         int count = slotRow.childCount;
         slotIcons = new Image[count];
         slotItems = new Item[count];
+        slotCounts = new int[count];
+        slotCountTexts = new TMP_Text[count];
 
         for (int i = 0; i < count; i++)
         {
             Transform slot = slotRow.GetChild(i);
-
+            slotCountTexts[i] = slot.Find("slot_count").GetComponent<TMP_Text>();
             Transform iconTransform = slot.Find("slot_icon");
             if (iconTransform == null)
             {
@@ -56,9 +62,10 @@ public class InventoryManager : MonoBehaviour
         {
             if (inventoryMain.activeSelf && heldItem != null)
             {
-                if (AddItem(heldItem)) // put the item back if held and closed
+                if (AddItem(heldItem, heldCount)) // put the item back if held and closed
                 {
                     heldItem = null;
+                    heldCount = 0;
                     RefreshHeld();
                 }
             }
@@ -68,20 +75,56 @@ public class InventoryManager : MonoBehaviour
         if (heldItem != null)
             heldIcon.transform.position = Mouse.current.position.ReadValue();
     }
-
-    public bool AddItem(Item item)
+    int RoomFor(Item item)
     {
+        int room = 0;
         for (int i = 0; i < slotItems.Length; i++)
         {
             if (slotItems[i] == null)
+                room += maxStack;                          // empty slot: a whole new stack
+            else if (slotItems[i].itemName == item.itemName)
+                room += maxStack - slotCounts[i];          // space left in this stack
+        }
+        return room;
+    }
+
+    public bool AddItem(Item item, int amount = 1)
+    {
+        if (item == null || amount <= 0) return false;     // refuse zero-count items
+
+        if (RoomFor(item) < amount)
+        {
+            Debug.Log("Inventory is full");
+            return false;               // nothing added
+        }
+
+        // 1) fill existing stacks that still have room
+        for (int i = 0; i < slotItems.Length; i++)
+        {
+            if (amount <= 0) break;
+            if (slotItems[i] != null && slotItems[i].itemName == item.itemName && slotCounts[i] < maxStack)
             {
-                slotItems[i] = item;
+                int add = Mathf.Min(maxStack - slotCounts[i], amount);
+                slotCounts[i] += add;
+                amount -= add;
                 RefreshSlot(i);
-                return true;
             }
         }
-        Debug.Log("Inventory is full");
-        return false;
+
+        // 2) leftover goes into empty slots
+        for (int i = 0; i < slotItems.Length; i++)
+        {
+            if (amount <= 0) break;
+            if (slotItems[i] == null)
+            {
+                int add = Mathf.Min(maxStack, amount);
+                slotItems[i] = item;
+                slotCounts[i] = add;
+                amount -= add;
+                RefreshSlot(i);
+            }
+        }
+        return true;
     }
 
     // take index and drop it in the ground
@@ -116,7 +159,7 @@ public class InventoryManager : MonoBehaviour
     // this just swaps the items in the inventory
     void OnSlotClicked(int index)
     {
-        // ctrl + click moves the item to the hotbar
+        // ctrl + click moves the whole stack to the hotbar
         if (Keyboard.current.ctrlKey.isPressed)
         {
             if (slotItems[index] == null) return;
@@ -132,21 +175,44 @@ public class InventoryManager : MonoBehaviour
             }
             if (!hotbarHasSpace) return;
 
-            hotbarManager.AddItem(slotItems[index]);
-            slotItems[index] = null;
-            RefreshSlot(index);
+            // only clear this slot if the hotbar actually accepted the items
+            if (hotbarManager.AddItem(slotItems[index], slotCounts[index]))
+            {
+                slotItems[index] = null;
+                slotCounts[index] = 0;
+                RefreshSlot(index);
+            }
             return;
         }
 
-        Item temp = slotItems[index];
-        slotItems[index] = heldItem;
-        heldItem = temp;
+        if (slotItems[index] != null && heldItem != null && slotItems[index].itemName == heldItem.itemName)
+        {
+            // same item: move only what fits, keep the rest in hand
+            int space = maxStack - slotCounts[index];
+            int moved = Mathf.Min(space, heldCount);
+            slotCounts[index] += moved;
+            heldCount -= moved;
+            if (heldCount <= 0)
+            {
+                heldItem = null;
+                heldCount = 0;
+            }
+        }
+        else
+        {
+            // different item, or one side is empty: swap
+            Item temp = slotItems[index];
+            slotItems[index] = heldItem;
+            heldItem = temp;
 
+            int tempCount = slotCounts[index];
+            slotCounts[index] = heldCount;
+            heldCount = tempCount;
+        }
 
         RefreshSlot(index);
         RefreshHeld();
     }
-
     public void RefreshHeld()
     {
         heldIcon.gameObject.SetActive(heldItem != null);   // show when holding, hide when hand is empty
@@ -164,6 +230,8 @@ public class InventoryManager : MonoBehaviour
         slotIcons[i].sprite = hasItem ? slotItems[i].icon : null;
         slotIcons[i].enabled = hasItem;
         slotIcons[i].color = new Color(1f, 1f, 1f, 1f);
+
+        slotCountTexts[i].text = (hasItem && slotCounts[i] >= 1) ? slotCounts[i].ToString() : "";
     }
 
     void CloseInventory()

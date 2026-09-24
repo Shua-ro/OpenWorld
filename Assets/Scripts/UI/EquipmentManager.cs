@@ -76,7 +76,7 @@ public class EquipmentManager : MonoBehaviour
         Item oldItem = slotItems[index];
         slotItems[index] = inHand;
         inventoryManager.heldItem = oldItem;
-
+        inventoryManager.heldCount = (oldItem != null) ? 1 : 0;
         RefreshSlot(index);
         inventoryManager.RefreshHeld();
     }
