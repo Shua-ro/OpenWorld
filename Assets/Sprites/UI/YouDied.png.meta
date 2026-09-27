@@ -1,0 +1,1333 @@
+fileFormatVersion: 2
+guid: 024f740d1252ea4449c1896b5c065ac4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8759577689947643095
+    second: YouDied_0
+  - first:
+      213: 4975332741264429253
+    second: YouDied_1
+  - first:
+      213: 7912706714162641167
+    second: YouDied_2
+  - first:
+      213: 1683217144494181908
+    second: YouDied_3
+  - first:
+      213: -7859276284834019955
+    second: YouDied_4
+  - first:
+      213: 2888172478940934400
+    second: YouDied_5
+  - first:
+      213: -1214796461877056090
+    second: YouDied_6
+  - first:
+      213: 6528835397934142703
+    second: YouDied_7
+  - first:
+      213: 7340431029950557515
+    second: YouDied_8
+  - first:
+      213: 2867885641677586114
+    second: YouDied_9
+  - first:
+      213: -4184865751790919486
+    second: YouDied_10
+  - first:
+      213: -7806513952590249111
+    second: YouDied_11
+  - first:
+      213: -5135005160370268030
+    second: YouDied_12
+  - first:
+      213: -2859580941693339898
+    second: YouDied_13
+  - first:
+      213: 4390292279886166141
+    second: YouDied_14
+  - first:
+      213: 5860877609585133170
+    second: YouDied_15
+  - first:
+      213: -9195512746753276235
+    second: YouDied_16
+  - first:
+      213: 2235771364902359238
+    second: YouDied_17
+  - first:
+      213: -4087645864801001853
+    second: YouDied_18
+  - first:
+      213: 5900409908433040313
+    second: YouDied_19
+  - first:
+      213: -9083491746793006579
+    second: YouDied_20
+  - first:
+      213: -725543147014933311
+    second: YouDied_21
+  - first:
+      213: 3419218835145986148
+    second: YouDied_22
+  - first:
+      213: -5729001765874895604
+    second: YouDied_23
+  - first:
+      213: -6625604966126744140
+    second: YouDied_24
+  - first:
+      213: 7712395254325982629
+    second: YouDied_25
+  - first:
+      213: 1355121114439704038
+    second: YouDied_26
+  - first:
+      213: 1142866768221142396
+    second: YouDied_27
+  - first:
+      213: 836795159185575036
+    second: YouDied_28
+  - first:
+      213: 5616119666142902538
+    second: YouDied_29
+  - first:
+      213: 257087067041109514
+    second: YouDied_30
+  - first:
+      213: -2554041125860805434
+    second: YouDied_31
+  - first:
+      213: -2109056463084279855
+    second: YouDied_32
+  - first:
+      213: 2983368311362243033
+    second: YouDied_33
+  - first:
+      213: 1417364425340538860
+    second: YouDied_34
+  - first:
+      213: 6730139001294866735
+    second: YouDied_35
+  - first:
+      213: 1436640274877941823
+    second: YouDied_36
+  - first:
+      213: -7829422050083631511
+    second: YouDied_37
+  - first:
+      213: 7805294189899085817
+    second: YouDied_38
+  - first:
+      213: 8388935165747177537
+    second: YouDied_39
+  - first:
+      213: 1018678165006825543
+    second: YouDied_40
+  - first:
+      213: -3125431436044488727
+    second: YouDied_41
+  - first:
+      213: 6185609152963341441
+    second: YouDied_42
+  - first:
+      213: -3782748555518954181
+    second: YouDied_43
+  - first:
+      213: -5793517326413982446
+    second: YouDied_44
+  - first:
+      213: -2920977530586300333
+    second: YouDied_45
+  - first:
+      213: -8714959128377996518
+    second: YouDied_46
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: YouDied_0
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 1061
+        width: 1704
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dc14cfaf75409970800000000000000
+      internalID: 8759577689947643095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_1
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 1077
+        width: 1651
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c0df6a84ceeb0540800000000000000
+      internalID: 4975332741264429253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_2
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 763
+        width: 194
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f09338d45d49fcd60800000000000000
+      internalID: 7912706714162641167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_3
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 758
+        width: 190
+        height: 237
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41e4c69231dfb5710800000000000000
+      internalID: 1683217144494181908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_4
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 758
+        width: 199
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8501d2fbdd3ee290800000000000000
+      internalID: -7859276284834019955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_5
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 763
+        width: 189
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00175514199d41820800000000000000
+      internalID: 2888172478940934400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_6
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 763
+        width: 89
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6adaa6fdd0d242fe0800000000000000
+      internalID: -1214796461877056090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_7
+      rect:
+        serializedVersion: 2
+        x: 1587
+        y: 763
+        width: 162
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe45cd204351b9a50800000000000000
+      internalID: 6528835397934142703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_8
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 763
+        width: 189
+        height: 227
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4d257661237ed560800000000000000
+      internalID: 7340431029950557515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_11
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 535
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9634ab9bbe0b9a390800000000000000
+      internalID: -7806513952590249111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_12
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 535
+        width: 24
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2881558530cccb8b0800000000000000
+      internalID: -5135005160370268030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_13
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 535
+        width: 35
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60734e3c84ab058d0800000000000000
+      internalID: -2859580941693339898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_14
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 577
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7831ca51937dec30800000000000000
+      internalID: 4390292279886166141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_15
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 535
+        width: 35
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 276cc573225065150800000000000000
+      internalID: 5860877609585133170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_16
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 535
+        width: 24
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b6c13270e9f26080800000000000000
+      internalID: -9195512746753276235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_17
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 535
+        width: 24
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c0def3f53e070f10800000000000000
+      internalID: 2235771364902359238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_18
+      rect:
+        serializedVersion: 2
+        x: 1122
+        y: 535
+        width: 34
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38e11f44eb3c547c0800000000000000
+      internalID: -4087645864801001853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_19
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 535
+        width: 33
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b3b85dcc8772e150800000000000000
+      internalID: 5900409908433040313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_20
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 535
+        width: 24
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0ad538f164f0f180800000000000000
+      internalID: -9083491746793006579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_21
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 535
+        width: 35
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c4b4f41a5a5ee5f0800000000000000
+      internalID: -725543147014933311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_22
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 535
+        width: 24
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 460933e2a61837f20800000000000000
+      internalID: 3419218835145986148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_23
+      rect:
+        serializedVersion: 2
+        x: 1647
+        y: 535
+        width: 34
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c05f07b5f3f7e70b0800000000000000
+      internalID: -5729001765874895604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_24
+      rect:
+        serializedVersion: 2
+        x: 1714
+        y: 535
+        width: 23
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bd83f3236f1d04a0800000000000000
+      internalID: -6625604966126744140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_25
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 535
+        width: 34
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a5328d2f9ee70b60800000000000000
+      internalID: 7712395254325982629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_26
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 535
+        width: 33
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ed5fcd497b5ec210800000000000000
+      internalID: 1355121114439704038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_27
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 535
+        width: 10
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d7b6145474cdf00800000000000000
+      internalID: 1142866768221142396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_28
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 535
+        width: 32
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7cc50583c4ec9b00800000000000000
+      internalID: 836795159185575036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_29
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 535
+        width: 35
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a097884b41770fd40800000000000000
+      internalID: 5616119666142902538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_30
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 535
+        width: 33
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a06155b435b519300800000000000000
+      internalID: 257087067041109514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_31
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 535
+        width: 33
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c4f35fb0293e8cd0800000000000000
+      internalID: -2554041125860805434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_32
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 535
+        width: 34
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d7ae9232502bb2e0800000000000000
+      internalID: -2109056463084279855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_33
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 535
+        width: 34
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d947e03cad076920800000000000000
+      internalID: 2983368311362243033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_34
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 535
+        width: 34
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cefc2b17f6d7ba310800000000000000
+      internalID: 1417364425340538860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_35
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 535
+        width: 34
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f29ce2d83c1466d50800000000000000
+      internalID: 6730139001294866735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_36
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 535
+        width: 34
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f388e16e7b8ffe310800000000000000
+      internalID: 1436640274877941823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_37
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 535
+        width: 35
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96e8724a02e485390800000000000000
+      internalID: -7829422050083631511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_38
+      rect:
+        serializedVersion: 2
+        x: 1542
+        y: 524
+        width: 34
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f7fa5426b9f15c60800000000000000
+      internalID: 7805294189899085817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_39
+      rect:
+        serializedVersion: 2
+        x: 1581
+        y: 535
+        width: 34
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 148a426361c7b6470800000000000000
+      internalID: 8388935165747177537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_40
+      rect:
+        serializedVersion: 2
+        x: 1741
+        y: 535
+        width: 35
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 748bda5d462132e00800000000000000
+      internalID: 1018678165006825543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_41
+      rect:
+        serializedVersion: 2
+        x: 1809
+        y: 523
+        width: 34
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9efaabc0bac30a4d0800000000000000
+      internalID: -3125431436044488727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_42
+      rect:
+        serializedVersion: 2
+        x: 1847
+        y: 535
+        width: 35
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18ce8c970c2b7d550800000000000000
+      internalID: 6185609152963341441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_43
+      rect:
+        serializedVersion: 2
+        x: 1886
+        y: 535
+        width: 42
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b35bba90b3af08bc0800000000000000
+      internalID: -3782748555518954181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_44
+      rect:
+        serializedVersion: 2
+        x: 1932
+        y: 535
+        width: 35
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 215160fdfaa499fa0800000000000000
+      internalID: -5793517326413982446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_45
+      rect:
+        serializedVersion: 2
+        x: 1969
+        y: 535
+        width: 32
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3508184796a9677d0800000000000000
+      internalID: -2920977530586300333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_46
+      rect:
+        serializedVersion: 2
+        x: 2006
+        y: 535
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1b4bf8b8de3e0780800000000000000
+      internalID: -8714959128377996518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YouDied_47
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 524
+        width: 1702
+        height: 592
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 24, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ceeb1fa7acadea342980f31aa6bf527f
+      internalID: -377634986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 126f5318b39e7a245912f324b49d3800
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      YouDied_0: 8759577689947643095
+      YouDied_1: 4975332741264429253
+      YouDied_10: -4184865751790919486
+      YouDied_11: -7806513952590249111
+      YouDied_12: -5135005160370268030
+      YouDied_13: -2859580941693339898
+      YouDied_14: 4390292279886166141
+      YouDied_15: 5860877609585133170
+      YouDied_16: -9195512746753276235
+      YouDied_17: 2235771364902359238
+      YouDied_18: -4087645864801001853
+      YouDied_19: 5900409908433040313
+      YouDied_2: 7912706714162641167
+      YouDied_20: -9083491746793006579
+      YouDied_21: -725543147014933311
+      YouDied_22: 3419218835145986148
+      YouDied_23: -5729001765874895604
+      YouDied_24: -6625604966126744140
+      YouDied_25: 7712395254325982629
+      YouDied_26: 1355121114439704038
+      YouDied_27: 1142866768221142396
+      YouDied_28: 836795159185575036
+      YouDied_29: 5616119666142902538
+      YouDied_3: 1683217144494181908
+      YouDied_30: 257087067041109514
+      YouDied_31: -2554041125860805434
+      YouDied_32: -2109056463084279855
+      YouDied_33: 2983368311362243033
+      YouDied_34: 1417364425340538860
+      YouDied_35: 6730139001294866735
+      YouDied_36: 1436640274877941823
+      YouDied_37: -7829422050083631511
+      YouDied_38: 7805294189899085817
+      YouDied_39: 8388935165747177537
+      YouDied_4: -7859276284834019955
+      YouDied_40: 1018678165006825543
+      YouDied_41: -3125431436044488727
+      YouDied_42: 6185609152963341441
+      YouDied_43: -3782748555518954181
+      YouDied_44: -5793517326413982446
+      YouDied_45: -2920977530586300333
+      YouDied_46: -8714959128377996518
+      YouDied_47: -377634986
+      YouDied_5: 2888172478940934400
+      YouDied_6: -1214796461877056090
+      YouDied_7: 6528835397934142703
+      YouDied_8: 7340431029950557515
+      YouDied_9: 2867885641677586114
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -58,7 +58,7 @@ public class InventoryManager : MonoBehaviour
 
     void Update()
     {
-        if (Keyboard.current.iKey.wasPressedThisFrame)
+        if (Keyboard.current.bKey.wasPressedThisFrame)
         {
             if (inventoryMain.activeSelf && heldItem != null)
             {
