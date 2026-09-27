@@ -3,7 +3,6 @@ using UnityEngine;
 public class SwordHitbox : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public slime_movement slime;
 
 
     private int weaponSelected;
@@ -19,11 +18,8 @@ public class SwordHitbox : MonoBehaviour
         {
 
             weaponSelected = GlobalDamageCalculator.Instance.totalDamge;
-            slime = other.GetComponent<slime_movement>();
             Die die = other.GetComponent<Die>();
             die.TakeDamage(weaponSelected);
-
-            slime.data.health = slime.data.health - weaponSelected;
         }
     }
     // Update is called once per frame

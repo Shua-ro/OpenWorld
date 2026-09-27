@@ -13,6 +13,7 @@ public class SlimeAttack : MonoBehaviour
     public float cooldown = 0f;
     private float interval = 1.5f;
     public Collider2D myCollider;
+
     void Start()
     {
         myCollider = GetComponent<Collider2D>();
@@ -35,7 +36,7 @@ public class SlimeAttack : MonoBehaviour
         {
             Die die = other.GetComponent<Die>();
             die.TakeDamage(data.attackMelee);
-            player.health -= data.attackMelee;
+            player.GetComponent<Die>().health -= data.attackMelee;
             cooldown = interval;
             inArea = true;
             //TODO Fix this later I give up

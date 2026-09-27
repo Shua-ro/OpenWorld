@@ -6470,6 +6470,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (9)
@@ -7305,6 +7313,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (5)
@@ -7981,6 +7997,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (36)
@@ -8098,6 +8122,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -9001,6 +9033,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -10381,6 +10421,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -12827,7 +12875,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a8dc8cf7b601b24a92b41e385e5c3f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableCollider
-  dialogue: {fileID: 0}
 --- !u!61 &354138762
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -13540,6 +13587,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -14975,6 +15030,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -17232,6 +17295,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (3)
@@ -17830,6 +17901,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -18509,6 +18588,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -20115,6 +20202,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (29)
@@ -20433,6 +20528,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -27816,6 +27919,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (17)
@@ -29487,6 +29598,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (7)
@@ -29695,6 +29814,7 @@ GameObject:
   - component: {fileID: 960902785}
   - component: {fileID: 960902787}
   - component: {fileID: 960902788}
+  - component: {fileID: 960902789}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -29890,7 +30010,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1e60e61dca2b2749a444f0d023dc5d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  health: 100
   playerPrefab: {fileID: 0}
 --- !u!114 &960902787
 MonoBehaviour:
@@ -29904,8 +30023,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00d029a6f89c741428caa4ab55ee6d32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Die
-  health: 100
+  health: 200
   mobdrops: {fileID: 0}
+  expWhenKilled: 0
+  playerExperience: {fileID: 0}
 --- !u!114 &960902788
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29924,6 +30045,21 @@ MonoBehaviour:
   noSwordController: {fileID: 22100000, guid: 2ae2c8389a61ba64b987729bab790fb4, type: 2}
   lastDirection: {x: 0, y: 0}
   knockbackDuration: 0.2
+--- !u!114 &960902789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 960902777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20f3891146fa5a24fac76aae34462d4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Experience
+  currentExp: 0
+  currentLevel: 1
+  requiredExp: 0
 --- !u!1001 &967641746
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31811,6 +31947,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (18)
@@ -32949,6 +33093,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -34752,6 +34904,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -47758,6 +47918,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (4)
@@ -48199,6 +48367,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -48861,6 +49037,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (20)
@@ -49283,6 +49467,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -50481,6 +50673,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (23)
@@ -51502,6 +51702,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (37)
@@ -52142,6 +52350,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -53337,6 +53553,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (27)
@@ -53449,6 +53673,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -53663,6 +53895,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -1108268,6 +1108508,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (1)
@@ -1108493,6 +1108741,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -1110526,6 +1110782,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (28)
@@ -1110818,6 +1111082,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -1111118,6 +1111390,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (32)
@@ -1111240,6 +1111520,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (34)
@@ -1111361,6 +1111649,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
@@ -1126769,6 +1127065,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime (25)
@@ -1127678,7 +1127982,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4a948c7009192943b1ccffda6706291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  slime: {fileID: 0}
 --- !u!4 &1897267685 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8061465534593070351, guid: 15a12a5344f8cab46afb805ea3b43390, type: 3}
@@ -1129571,6 +1129874,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name
       value: slime
@@ -1131301,6 +1131612,14 @@ PrefabInstance:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: experience
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: expWhenKilled
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Name

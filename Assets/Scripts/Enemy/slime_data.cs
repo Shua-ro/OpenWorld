@@ -5,4 +5,5 @@ public class slime_data
 {
     public float health = 100;
     public float attackMelee = 5;
+
 }

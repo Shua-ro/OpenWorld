@@ -9,12 +9,12 @@ public class healthGlobe : MonoBehaviour
 
     void Start()
     {
-        maxHealth = Player.Instance.health; // CHANGED - was player.health
+        maxHealth = Player.Instance.GetComponent<Die>().health;
     }
 
     void FixedUpdate()
     {
-        currentHealth = Player.Instance.health; // CHANGED - was player.health
+        currentHealth = Player.Instance.GetComponent<Die>().health;
         globeFill.fillAmount = currentHealth / maxHealth;
     }
 }

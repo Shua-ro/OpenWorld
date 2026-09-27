@@ -1,16 +1,31 @@
-using UnityEngine;
 
+
+using UnityEngine;
+using TMPro;
 public class Experience : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public float currentExp;
+    public int currentLevel = 1;
+    public float requiredExp;
+
     void Start()
     {
-        
+        levelUp();
     }
-
-    // Update is called once per frame
-    void Update()
+    public void addExperience(int amount)
     {
-        
+        currentExp += amount;
+        levelUp();
+    }
+    public void levelUp()
+    {
+        requiredExp = 500 * ((float)currentLevel * 1.5f);
+        if (currentExp >= requiredExp)
+        {
+            currentLevel++;
+            currentExp = 0;
+        }
+
+
     }
 }

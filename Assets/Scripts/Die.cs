@@ -2,15 +2,19 @@ using UnityEngine;
 
 public class Die : MonoBehaviour
 {
-    public float health = 100f;
+    public float health;
     private RespawnManager respawnManager;
     public MobDrops mobdrops;
+    public int expWhenKilled;
+    public Experience playerExperience;
     void Start()
     {
         if (CompareTag("Player"))
         {
             respawnManager = FindAnyObjectByType<RespawnManager>(FindObjectsInactive.Include);
+
         }
+        playerExperience = Player.Instance.GetComponent<Experience>();
     }
 
     public void TakeDamage(float amount)
@@ -32,6 +36,7 @@ public class Die : MonoBehaviour
         }
         else
         {
+            playerExperience.addExperience(expWhenKilled);
             mobdrops.itemDrop();
             Destroy(gameObject);
         }

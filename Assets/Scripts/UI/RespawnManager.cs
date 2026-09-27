@@ -27,12 +27,12 @@ public class RespawnManager : MonoBehaviour
 
     public void Respawn()
     {
-        Player.Instance.health = 100f;
+        Player.Instance.GetComponent<Die>().health = 500f;
 
         Die die = Player.Instance.GetComponent<Die>();
         if (die != null)
         {
-            die.health = 100f;
+            die.health = 500f;
         }
 
         if (respawnPoint != null)

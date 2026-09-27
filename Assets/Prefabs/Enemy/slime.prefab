@@ -96,8 +96,9 @@ MonoBehaviour:
   data:
     health: 100
     attackMelee: 5
-  knockbackForce: 10
   inArea: 0
+  cooldown: 0
+  myCollider: {fileID: 0}
 --- !u!1 &5887561380897832907
 GameObject:
   m_ObjectHideFlags: 0
@@ -416,6 +417,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Die
   health: 100
   mobdrops: {fileID: -7518094247727984221}
+  expWhenKilled: 50
+  playerExperience: {fileID: 0}
 --- !u!114 &-7518094247727984221
 MonoBehaviour:
   m_ObjectHideFlags: 0
