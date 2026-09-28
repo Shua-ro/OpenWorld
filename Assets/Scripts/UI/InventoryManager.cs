@@ -18,12 +18,15 @@ public class InventoryManager : MonoBehaviour
     public float dropDistance = 1.5f;
     public Button closeButton;
     public GameObject inventoryMain;
+    public GameObject craftingMain;
+    public GameObject bgTransparent;
     private Image[] slotIcons;
     private Item[] slotItems;
     private int[] slotCounts;
 
     void Start()
     {
+
         heldItem = null;
         heldCount = 0;
         heldIcon.gameObject.SetActive(false);
@@ -54,10 +57,13 @@ public class InventoryManager : MonoBehaviour
         closeButton.onClick.AddListener(() => CloseInventory());   // once, outside the loop
 
         inventoryMain.SetActive(false); // start closed
+        craftingMain.SetActive(false); // start closed
+        bgTransparent.SetActive(false); // start closed
     }
 
     void Update()
     {
+
         if (Keyboard.current.bKey.wasPressedThisFrame)
         {
             if (inventoryMain.activeSelf && heldItem != null)
@@ -70,6 +76,8 @@ public class InventoryManager : MonoBehaviour
                 }
             }
             inventoryMain.SetActive(!inventoryMain.activeSelf);
+            craftingMain.SetActive(!craftingMain.activeSelf);
+            bgTransparent.SetActive(!bgTransparent.activeSelf);
         }
 
         if (heldItem != null)
@@ -159,6 +167,7 @@ public class InventoryManager : MonoBehaviour
     // this just swaps the items in the inventory
     void OnSlotClicked(int index)
     {
+
         // ctrl + click moves the whole stack to the hotbar
         if (Keyboard.current.ctrlKey.isPressed)
         {
@@ -209,6 +218,7 @@ public class InventoryManager : MonoBehaviour
             slotCounts[index] = heldCount;
             heldCount = tempCount;
         }
+
 
         RefreshSlot(index);
         RefreshHeld();
