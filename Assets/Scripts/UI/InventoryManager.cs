@@ -23,6 +23,7 @@ public class InventoryManager : MonoBehaviour
     private Image[] slotIcons;
     private Item[] slotItems;
     private int[] slotCounts;
+    
 
     void Start()
     {
@@ -243,9 +244,11 @@ public class InventoryManager : MonoBehaviour
 
         slotCountTexts[i].text = (hasItem && slotCounts[i] >= 1) ? slotCounts[i].ToString() : "";
     }
-
-    void CloseInventory()
+    public GameObject crafting;
+    public void CloseInventory()
     {
+        craftingMain.SetActive(false);
         inventoryMain.SetActive(false);
+        bgTransparent.SetActive(false);
     }
 }
