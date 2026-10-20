@@ -84,7 +84,7 @@ public class InventoryManager : MonoBehaviour
         if (heldItem != null)
             heldIcon.transform.position = Mouse.current.position.ReadValue();
     }
-    int RoomFor(Item item)
+    public int RoomFor(Item item)
     {
         int room = 0;
         for (int i = 0; i < slotItems.Length; i++)
@@ -95,6 +95,15 @@ public class InventoryManager : MonoBehaviour
                 room += maxStack - slotCounts[i];          // space left in this stack
         }
         return room;
+    }
+
+    public bool HasEmptySlot()
+    {
+        foreach (Item item in slotItems)
+        {
+            if (item == null) return true;
+        }
+        return false;
     }
 
     public bool AddItem(Item item, int amount = 1)
