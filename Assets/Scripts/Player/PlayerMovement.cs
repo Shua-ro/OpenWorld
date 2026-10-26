@@ -83,9 +83,12 @@ public class PlayerMovement : MonoBehaviour
             swordHitbox.localPosition = new Vector2(0.5f, 0);
 
 
-        RuntimeAnimatorController wanted = GlobalDamageCalculator.Instance.totalDamge > 0 ? swordController : noSwordController;
-        if (anim.runtimeAnimatorController != wanted)
-            anim.runtimeAnimatorController = wanted;
+        if (GlobalDamageCalculator.Instance != null)
+        {
+            RuntimeAnimatorController wanted = GlobalDamageCalculator.Instance.totalDamge > 0 ? swordController : noSwordController;
+            if (anim.runtimeAnimatorController != wanted)
+                anim.runtimeAnimatorController = wanted;
+        }
         //Swinging Logic
         if (GlobalDamageCalculator.Instance.totalDamge > 0 &&
     Mouse.current.leftButton.wasPressedThisFrame)
