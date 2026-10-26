@@ -3110,7 +3110,7 @@ GameObject:
   - component: {fileID: 348168517}
   - component: {fileID: 348168519}
   m_Layer: 5
-  m_Name: Dungeon
+  m_Name: DungeonCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3188,6 +3188,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SimpleButtonScreen
   screenPanel: {fileID: 348168515}
   actionButton: {fileID: 1746662402}
+  sceneToLoad: DGrade
+  sceneAsset: {fileID: 102900000, guid: 26849d881095c044b9f2ec4b118db324, type: 3}
 --- !u!1 &363869554
 GameObject:
   m_ObjectHideFlags: 0

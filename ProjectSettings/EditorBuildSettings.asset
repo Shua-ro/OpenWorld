@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/UI.unity
     guid: 5ba9d3c6f215870499a078ce1717ab84
   - enabled: 1
+    path: Assets/Scenes/DungeonScene/DGrade.unity
+    guid: 26849d881095c044b9f2ec4b118db324
+  - enabled: 1
     path: Assets/Scenes/Bootstrap.unity
     guid: cbd782055ce0f874ea3ccb254a5b85b4
   m_configObjects:

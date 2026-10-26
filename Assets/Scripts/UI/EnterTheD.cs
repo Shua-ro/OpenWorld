@@ -1,10 +1,23 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
-public class SimpleButtonScreen : MonoBehaviour
+public class EnterTheD : MonoBehaviour
 {
     public GameObject screenPanel;
     public Button actionButton;
+
+    [Header("Scene to load (drag scene asset here in Editor)")]
+    public string sceneToLoad = "DungeonScene";
+
+#if UNITY_EDITOR
+    [SerializeField] private UnityEditor.SceneAsset sceneAsset;
+    void OnValidate()
+    {
+        if (sceneAsset != null)
+            sceneToLoad = sceneAsset.name;
+    }
+#endif
 
     void Start()
     {
@@ -39,14 +52,23 @@ public class SimpleButtonScreen : MonoBehaviour
 
     private void OnButtonClicked()
     {
-        Debug.Log("Button was clicked! Doing something cool...");
         DoSomething();
     }
 
     private void DoSomething()
     {
-        Debug.Log("DoSomething() executed - this is your custom logic here!");
-        // Add your custom logic here
-        // Example: HideScreen(); // Uncomment to close screen on click
+        Debug.Log($"Loading scene: {sceneToLoad}");
+
+        // Resume time before scene change
+        Time.timeScale = 1f;
+
+        // Hide screen
+        if (screenPanel != null)
+        {
+            screenPanel.SetActive(false);
+        }
+
+        // Load the dungeon scene
+        SceneManager.LoadScene(sceneToLoad);
     }
 }

@@ -1,15 +1,35 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class EnterDungeon : MonoBehaviour
 {
+    [Tooltip("Optional: drag canvas here. If empty, auto-finds by name 'DungeonCanvas'")]
     public GameObject dungeonCanvas;
-    public KeyCode interactKey = KeyCode.F;
+    public string canvasName = "DungeonCanvas";
 
     private bool playerInRange = false;
     private GameObject player;
 
     void Start()
     {
+        // Auto-find canvas if not assigned
+        if (dungeonCanvas == null)
+        {
+            dungeonCanvas = GameObject.Find(canvasName);
+            if (dungeonCanvas == null)
+            {
+                var allCanvases = Resources.FindObjectsOfTypeAll<Canvas>();
+                foreach (var c in allCanvases)
+                {
+                    if (c.gameObject.name == canvasName)
+                    {
+                        dungeonCanvas = c.gameObject;
+                        break;
+                    }
+                }
+            }
+        }
+
         if (dungeonCanvas != null)
         {
             dungeonCanvas.SetActive(false);
@@ -20,7 +40,7 @@ public class EnterDungeon : MonoBehaviour
 
     void Update()
     {
-        if (playerInRange && Input.GetKeyDown(interactKey))
+        if (playerInRange && Keyboard.current.fKey.wasPressedThisFrame)
         {
             ToggleDungeonCanvas();
         }
@@ -28,23 +48,41 @@ public class EnterDungeon : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            playerInRange = true;
-            Debug.Log("Player entered dungeon trigger - Press F to enter");
-        }
+        CheckPlayerEnter(other.gameObject);
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player"))
+        CheckPlayerExit(other.gameObject);
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        CheckPlayerEnter(other.gameObject);
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        CheckPlayerExit(other.gameObject);
+    }
+
+    private void CheckPlayerEnter(GameObject obj)
+    {
+        if (obj.CompareTag("Player"))
+        {
+            playerInRange = true;
+        }
+    }
+
+    private void CheckPlayerExit(GameObject obj)
+    {
+        if (obj.CompareTag("Player"))
         {
             playerInRange = false;
             if (dungeonCanvas != null)
             {
                 dungeonCanvas.SetActive(false);
             }
-            Debug.Log("Player left dungeon trigger");
         }
     }
 
@@ -56,15 +94,9 @@ public class EnterDungeon : MonoBehaviour
             dungeonCanvas.SetActive(isActive);
 
             if (isActive)
-            {
                 Time.timeScale = 0f;
-                Debug.Log("Dungeon canvas opened");
-            }
             else
-            {
                 Time.timeScale = 1f;
-                Debug.Log("Dungeon canvas closed");
-            }
         }
     }
 
