@@ -1,58 +1,290 @@
 using UnityEngine;
 
 /// <summary>
-/// Walking, sprinting, facing direction, sword swing animation and knockback.
-/// Keys come from GameInput; damage comes from PlayerCombatStats.
+/// Everything about how the player moves and swings:
+///   - 8-way walking with quick acceleration/deceleration, sprint on Shift
+///   - dash on Space with i-frames and a cooldown
+///   - sword swing: slows you down, locks your facing, can aim at the mouse
+///   - knockback when hit
+///   - input buffering: pressing attack/dash slightly early still works
+/// Every number is tunable in the Inspector.
 /// </summary>
+[RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : MonoBehaviour
 {
     public static PlayerMovement Instance { get; private set; }
 
-    public float moveSpeed = 5f;
+    enum Facing { Down, Up, Left, Right }
+
+    [Header("Walking")]
     public float walkSpeed = 5f;
     public float sprintSpeed = 7f;
+    [Tooltip("Seconds to reach full speed")] public float accelerationTime = 0.06f;
+    [Tooltip("Seconds to stop")] public float decelerationTime = 0.04f;
+
+    [Header("Dash (Space)")]
+    public float dashDistance = 3.5f;
+    public float dashDuration = 0.25f;
+    public float dashCooldown = 0.6f;
+    [Tooltip("Invincible for this long from the start of the dash")] public float dashInvulnerableTime = 0.12f;
+
+    [Header("Sword swing (left click)")]
+    [Tooltip("Swing toward the mouse cursor instead of the way you're facing")] public bool aimWithMouse = true;
+    [Tooltip("How long a swing lasts before you can swing again")] public float swingDuration = 0.25f;
+    [Tooltip("Movement speed while swinging, as a fraction of walk speed")] [Range(0f, 1f)] public float swingMoveMultiplier = 0.35f;
+    public float swordReach = 0.5f;
     public Transform swordHitbox;
     public RuntimeAnimatorController swordController;
     public RuntimeAnimatorController noSwordController;
+
+    [Header("Getting hit")]
     public float knockbackDuration = 0.2f;
 
-    /// <summary>The last direction the player moved in (used for the sword and for dropping items).</summary>
-    public Vector2 lastDirection;
+    [Header("Input")]
+    [Tooltip("An attack/dash pressed this many seconds early still happens")] public float inputBufferTime = 0.12f;
+
+    /// <summary>The direction the player faces (one of the 4 directions). Used for dropping items and fallback knockback.</summary>
+    public Vector2 lastDirection = Vector2.down;
 
     Rigidbody2D rb;
     Animator anim;
     Collider2D swordCollider;
-    Vector2 movement;
+    Health health;
+    Camera cam;
+
+    Vector2 moveInput;
+    Facing facing = Facing.Down;
+
     float knockbackTimer;
+    float dashTimer, dashCooldownTimer;
+    Vector2 dashVelocity;
+    float swingTimer;
+    float attackBufferTimer, dashBufferTimer;
+
+    bool IsSwinging => swingTimer > 0f;
+    bool IsDashing => dashTimer > 0f;
+    bool IsKnockedBack => knockbackTimer > 0f;
+
+    // ------------------------------------------------------------------ setup
 
     void Awake()
     {
         Instance = this;
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        health = GetComponent<Health>();
         if (swordHitbox != null)
             swordCollider = swordHitbox.GetComponent<Collider2D>();
+
+        // Smooths the sprite between physics steps so the camera doesn't jitter.
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
     }
+
+    void Start()
+    {
+        cam = Camera.main;
+        SetHitboxEnabled(false);
+        PlaceHitbox();
+    }
+
+    // ------------------------------------------------------------- per frame
 
     void Update()
     {
-        ReadMovementInput();
-        UpdateWalkAnimation();
-        UpdateSwordHitboxPosition();
-        UpdateWeaponAnimation();
+        ReadInput();
+        TickTimers(Time.deltaTime);
+        UpdateWeaponController();
+
+        if (dashBufferTimer > 0f && CanDash()) StartDash();
+        if (attackBufferTimer > 0f && CanSwing()) StartSwing();
+
+        UpdateFacingFromMovement();
+        UpdateAnimator();
     }
 
     void FixedUpdate()
     {
-        if (knockbackTimer > 0)
+        float dt = Time.fixedDeltaTime;
+
+        if (IsKnockedBack)
         {
-            // Let the knockback velocity play out instead of walking input.
-            knockbackTimer -= Time.fixedDeltaTime;
+            knockbackTimer -= dt;
+            return; // knockback velocity plays out on its own
+        }
+
+        if (IsDashing)
+        {
+            rb.linearVelocity = dashVelocity;
             return;
         }
 
-        rb.linearVelocity = movement.normalized * moveSpeed;
+        float speed = GameInput.Sprint && !IsSwinging ? sprintSpeed : walkSpeed;
+        if (IsSwinging) speed *= swingMoveMultiplier;
+
+        Vector2 target = moveInput * speed;
+        Vector2 current = rb.linearVelocity;
+
+        // Speed up quickly, stop even quicker (also brakes out of a dash or sprint).
+        bool stopping = target.sqrMagnitude < current.sqrMagnitude;
+        float time = Mathf.Max(stopping ? decelerationTime : accelerationTime, 0.0001f);
+        float rate = Mathf.Max(walkSpeed, current.magnitude, target.magnitude) / time;
+
+        rb.linearVelocity = Vector2.MoveTowards(current, target, rate * dt);
     }
+
+    // ----------------------------------------------------------------- input
+
+    void ReadInput()
+    {
+        // Opposite keys cancel out; diagonals aren't faster.
+        float x = (GameInput.Right ? 1f : 0f) - (GameInput.Left ? 1f : 0f);
+        float y = (GameInput.Up ? 1f : 0f) - (GameInput.Down ? 1f : 0f);
+        moveInput = new Vector2(x, y).normalized;
+
+        if (GameInput.AttackPressed) attackBufferTimer = inputBufferTime;
+        if (GameInput.DashPressed) dashBufferTimer = inputBufferTime;
+    }
+
+    void TickTimers(float dt)
+    {
+        attackBufferTimer -= dt;
+        dashBufferTimer -= dt;
+        dashCooldownTimer -= dt;
+
+        if (IsDashing)
+            dashTimer -= dt;
+
+        if (IsSwinging)
+        {
+            swingTimer -= dt;
+            if (swingTimer <= 0f) EndSwing();
+        }
+    }
+
+    // ------------------------------------------------------------------ dash
+
+    bool CanDash() => !IsDashing && !IsKnockedBack && dashCooldownTimer <= 0f;
+
+    void StartDash()
+    {
+        dashBufferTimer = 0f;
+        if (IsSwinging) EndSwing(); // dashing cancels a swing
+
+        Vector2 direction = moveInput != Vector2.zero ? moveInput : lastDirection;
+        dashVelocity = direction.normalized * (dashDistance / Mathf.Max(dashDuration, 0.01f));
+        dashTimer = dashDuration;
+        dashCooldownTimer = dashCooldown;
+
+        if (health != null)
+            health.MakeInvulnerable(dashInvulnerableTime);
+    }
+
+    // ----------------------------------------------------------------- swing
+
+    bool HasWeapon => PlayerCombatStats.Instance != null && PlayerCombatStats.Instance.HasWeapon;
+
+    bool CanSwing() => HasWeapon && !IsSwinging && !IsDashing && !IsKnockedBack;
+
+    void StartSwing()
+    {
+        attackBufferTimer = 0f;
+
+        // Face where we're attacking, then lock facing for the whole swing.
+        Vector2 aim = aimWithMouse ? DirectionToMouse() : lastDirection;
+        if (aim != Vector2.zero) SetFacing(ToFacing(aim));
+
+        swingTimer = swingDuration;
+        PlaceHitbox();
+        anim.SetBool("isMoving", false); // so the walk transitions don't cut the swing short
+        anim.Play("Sword_Swing_" + facing, 0, 0f);
+        SetHitboxEnabled(true); // the animation's disableHitbox event (or EndSwing) turns it off
+    }
+
+    void EndSwing()
+    {
+        swingTimer = 0f;
+        SetHitboxEnabled(false); // safety: never leave the hitbox on
+        PlayLocomotionState();
+    }
+
+    Vector2 DirectionToMouse()
+    {
+        if (cam == null) cam = Camera.main;
+        if (cam == null) return Vector2.zero;
+
+        Vector2 mouseWorld = cam.ScreenToWorldPoint(GameInput.PointerPosition);
+        return mouseWorld - (Vector2)transform.position;
+    }
+
+    // ---------------------------------------------------------------- facing
+
+    void UpdateFacingFromMovement()
+    {
+        if (IsSwinging || moveInput == Vector2.zero) return;
+
+        // Diagonals face up/down, matching the walk animation.
+        SetFacing(moveInput.y != 0f
+            ? (moveInput.y > 0f ? Facing.Up : Facing.Down)
+            : (moveInput.x > 0f ? Facing.Right : Facing.Left));
+    }
+
+    static Facing ToFacing(Vector2 v)
+    {
+        if (Mathf.Abs(v.x) > Mathf.Abs(v.y))
+            return v.x > 0f ? Facing.Right : Facing.Left;
+        return v.y > 0f ? Facing.Up : Facing.Down;
+    }
+
+    static Vector2 ToVector(Facing f) => f switch
+    {
+        Facing.Up => Vector2.up,
+        Facing.Left => Vector2.left,
+        Facing.Right => Vector2.right,
+        _ => Vector2.down,
+    };
+
+    void SetFacing(Facing f)
+    {
+        facing = f;
+        lastDirection = ToVector(f);
+        if (!IsSwinging) PlaceHitbox();
+    }
+
+    void PlaceHitbox()
+    {
+        if (swordHitbox != null)
+            swordHitbox.localPosition = lastDirection * swordReach;
+    }
+
+    // ------------------------------------------------------------- animation
+
+    void UpdateAnimator()
+    {
+        if (IsSwinging) return; // let the swing play out untouched
+
+        bool moving = moveInput != Vector2.zero || IsDashing;
+        Vector2 animDir = moving ? lastDirection : Vector2.zero;
+        anim.SetFloat("MoveX", animDir.x);
+        anim.SetFloat("MoveY", animDir.y);
+        anim.SetBool("isMoving", moving);
+    }
+
+    void PlayLocomotionState()
+    {
+        bool moving = moveInput != Vector2.zero;
+        string state = (moving ? "Player_Walk_" : "Idle_") + facing;
+        if (anim.HasState(0, Animator.StringToHash(state)))
+            anim.Play(state, 0, 0f);
+    }
+
+    void UpdateWeaponController()
+    {
+        RuntimeAnimatorController wanted = HasWeapon ? swordController : noSwordController;
+        if (wanted != null && anim.runtimeAnimatorController != wanted)
+            anim.runtimeAnimatorController = wanted;
+    }
+
+    // ------------------------------------------------------------- knockback
 
     /// <summary>
     /// Push the player. Replaces their velocity (rather than adding to it)
@@ -60,64 +292,21 @@ public class PlayerMovement : MonoBehaviour
     /// </summary>
     public void ApplyKnockback(Vector2 knockbackVelocity)
     {
+        if (IsDashing) return;
+        if (IsSwinging) EndSwing();
+
         rb.linearVelocity = knockbackVelocity;
         knockbackTimer = knockbackDuration;
     }
 
-    void ReadMovementInput()
+    // ------------------------------------------- hitbox (animation events)
+
+    void SetHitboxEnabled(bool on)
     {
-        movement = Vector2.zero;
-        if (GameInput.Up) movement.y = 1f;
-        if (GameInput.Down) movement.y = -1f;
-        if (GameInput.Left) movement.x = -1f;
-        if (GameInput.Right) movement.x = 1f;
-
-        moveSpeed = GameInput.Sprint ? sprintSpeed : walkSpeed;
-
-        if (movement != Vector2.zero)
-            lastDirection = movement;
+        if (swordCollider != null) swordCollider.enabled = on;
     }
 
-    void UpdateWalkAnimation()
-    {
-        // When moving diagonally, play the up/down animation.
-        bool diagonal = movement.x != 0 && movement.y != 0;
-        anim.SetFloat("MoveX", diagonal ? 0 : movement.x);
-        anim.SetFloat("MoveY", movement.y);
-        anim.SetBool("isMoving", movement != Vector2.zero);
-    }
-
-    void UpdateSwordHitboxPosition()
-    {
-        if (swordHitbox == null) return;
-
-        if (lastDirection.y <= -0.1f) swordHitbox.localPosition = new Vector2(0, -0.5f);
-        if (lastDirection.y >= 0.1f) swordHitbox.localPosition = new Vector2(0, 0.5f);
-        if (lastDirection.x <= -0.1f) swordHitbox.localPosition = new Vector2(-0.5f, 0);
-        if (lastDirection.x >= 0.1f) swordHitbox.localPosition = new Vector2(0.5f, 0);
-    }
-
-    void UpdateWeaponAnimation()
-    {
-        var stats = PlayerCombatStats.Instance;
-        bool hasWeapon = stats != null && stats.HasWeapon;
-
-        RuntimeAnimatorController wanted = hasWeapon ? swordController : noSwordController;
-        if (wanted != null && anim.runtimeAnimatorController != wanted)
-            anim.runtimeAnimatorController = wanted;
-
-        if (hasWeapon && GameInput.AttackPressed)
-            anim.SetTrigger("Swing");
-    }
-
-    // Called by animation events on the swing animation.
-    void enableHitbox()
-    {
-        if (swordCollider != null) swordCollider.enabled = true;
-    }
-
-    void disableHitbox()
-    {
-        if (swordCollider != null) swordCollider.enabled = false;
-    }
+    // Called by events on the Sword_Swing_* animations: keep these names.
+    void enableHitbox() => SetHitboxEnabled(IsSwinging);
+    void disableHitbox() => SetHitboxEnabled(false);
 }

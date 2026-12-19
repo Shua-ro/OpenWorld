@@ -201,3 +201,10 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 - Pressing G on an item with no prefab in the Item Database no longer deletes it.
 - Equipping from a stack keeps the rest on the cursor.
 - Dungeon, dialogue and respawn pauses no longer cancel each other.
+
+## 9. Movement and controls (feature/movement)
+
+- WASD move (8 directions, quick acceleration/deceleration), Shift sprint, Space dash (i-frames for the first ~0.12 s), left click swing.
+- The swing aims at the mouse when `PlayerMovement.aimWithMouse` is on, locks facing for the swing, and slows movement instead of stopping it.
+- All tuning numbers are on the PlayerMovement component in the Inspector. `Health.MakeInvulnerable(seconds)` provides i-frames; `TakeDamage` returns false for a dodged hit.
+- Tools > OpenWorld > Add Pixel Perfect Camera sets up the main camera for 32 pixels-per-unit art.

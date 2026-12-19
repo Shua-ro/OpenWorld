@@ -20,6 +20,7 @@ public static class GameInput
 
     // --- Combat -------------------------------------------------------------
     public static bool AttackPressed => MouseDevice != null && MouseDevice.leftButton.wasPressedThisFrame;
+    public static bool DashPressed => Keys != null && Keys.spaceKey.wasPressedThisFrame;
 
     // --- Interaction --------------------------------------------------------
     /// <summary>F, the frame it is pressed (portals).</summary>
