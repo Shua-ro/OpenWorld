@@ -24,6 +24,14 @@ public static class PixelPerfectSetup
             return;
         }
 
+        Configure(cam);
+        Selection.activeGameObject = cam.gameObject;
+        Debug.Log($"Pixel Perfect Camera set on '{cam.name}' ({AssetsPPU} PPU, {RefWidth}x{RefHeight}). Save the scene to keep it.", cam);
+    }
+
+    /// <summary>Adds/sets up the Pixel Perfect Camera on this camera (undo-able) and marks its scene dirty.</summary>
+    public static void Configure(Camera cam)
+    {
         var ppc = cam.GetComponent<PixelPerfectCamera>();
         if (ppc == null)
             ppc = Undo.AddComponent<PixelPerfectCamera>(cam.gameObject);
@@ -35,7 +43,5 @@ public static class PixelPerfectSetup
         ppc.refResolutionY = RefHeight;
 
         EditorSceneManager.MarkSceneDirty(cam.gameObject.scene);
-        Selection.activeGameObject = cam.gameObject;
-        Debug.Log($"Pixel Perfect Camera set on '{cam.name}' ({AssetsPPU} PPU, {RefWidth}x{RefHeight}). Save the scene to keep it.", cam);
     }
 }

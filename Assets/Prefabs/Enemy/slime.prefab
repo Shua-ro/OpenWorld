@@ -208,6 +208,7 @@ GameObject:
   - component: {fileID: 6299850616020315513}
   - component: {fileID: -7518094247727984221}
   - component: {fileID: 16194441113416449}
+  - component: {fileID: 16681835860324850}
   m_Layer: 6
   m_Name: slime
   m_TagString: Enemy
@@ -453,3 +454,20 @@ MonoBehaviour:
   pauseWhileHit:
   - {fileID: 978157019890332879}
   - {fileID: 1565355013824622580}
+--- !u!114 &16681835860324850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6774475598489554761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34e39b4757f281987194e7a9289a563c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeathEffect
+  flashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
+  particleColor: {r: 0, g: 0, b: 0, a: 0}
+  duration: 0.35
+  particleCount: 8
+  burstDistance: 0.6
