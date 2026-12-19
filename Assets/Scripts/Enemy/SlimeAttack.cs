@@ -1,5 +1,3 @@
-using System;
-using Unity.AppUI.UI;
 using UnityEngine;
 
 public class SlimeAttack : MonoBehaviour
@@ -7,7 +5,7 @@ public class SlimeAttack : MonoBehaviour
     public Player player;
     public PlayerMovement pm;
     public slime_data data;
-    [NonSerialized]
+    [Tooltip("Speed the player is pushed away at when hit")]
     public float knockbackForce = 7f;
     public bool inArea = false;
     public float cooldown = 0f;
@@ -28,32 +26,45 @@ public class SlimeAttack : MonoBehaviour
         }
     }
 
+    void Update()
+    {
+        // Count down every frame, not only while touching the player
+        // (OnTriggerStay2D runs once per overlapping collider, which sped it up).
+        if (cooldown > 0f)
+            cooldown -= Time.deltaTime;
+    }
+
     void OnTriggerStay2D(Collider2D other)
     {
-        cooldown -= Time.deltaTime;
+        if (!other.CompareTag("Player"))
+            return;
 
-        if (other.CompareTag("Player") && cooldown <= 0)
-        {
-            Die die = other.GetComponent<Die>();
+        inArea = true;
+
+        if (cooldown > 0f)
+            return;
+
+        cooldown = interval;
+
+        // Damage once (TakeDamage already lowers health and handles death).
+        Die die = other.GetComponentInParent<Die>();
+        if (die != null)
             die.TakeDamage(data.attackMelee);
-            player.GetComponent<Die>().health -= data.attackMelee;
-            cooldown = interval;
-            inArea = true;
-            //TODO Fix this later I give up
-            Rigidbody2D playerRB = other.GetComponent<Rigidbody2D>();
-            Vector2 knockbackDirection = ((Vector2)other.transform.position - (Vector2)myCollider.bounds.center).normalized;
-            playerRB.AddForce(knockbackDirection * knockbackForce, ForceMode2D.Impulse);
-            pm.ApplyKnockback();
-        }
+
+        // Push the player directly away from the slime.
+        Vector2 knockbackDirection = (Vector2)other.transform.position - (Vector2)myCollider.bounds.center;
+        if (knockbackDirection.sqrMagnitude < 0.0001f)
+            knockbackDirection = pm != null ? -pm.lastDirection : Vector2.down;
+
+        if (pm != null)
+            pm.ApplyKnockback(knockbackDirection.normalized * knockbackForce);
     }
+
     void OnTriggerExit2D(Collider2D other)
     {
-
         if (other.CompareTag("Player"))
         {
             inArea = false;
         }
     }
-
-
 }

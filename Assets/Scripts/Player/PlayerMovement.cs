@@ -100,24 +100,25 @@ public class PlayerMovement : MonoBehaviour
 
         anim.SetBool("isMoving", movement != Vector2.zero);
 
-        if (knockbackTimer > 0)
-            knockbackTimer -= Time.deltaTime;
-
     }
     private float knockbackTimer = 0f;
     public float knockbackDuration = 0.2f;
     void FixedUpdate()
     {
-        if (knockbackTimer <= 0)
+        if (knockbackTimer > 0)
         {
-
-            rb.linearVelocity = movement.normalized * moveSpeed;
-
+            // Let the knockback velocity play out instead of walking input.
+            knockbackTimer -= Time.fixedDeltaTime;
+            return;
         }
 
+        rb.linearVelocity = movement.normalized * moveSpeed;
     }
-    public void ApplyKnockback()
+    // Replaces the player's velocity (rather than adding to it) so walking
+    // into an enemy doesn't cancel the push out.
+    public void ApplyKnockback(Vector2 knockbackVelocity)
     {
+        rb.linearVelocity = knockbackVelocity;
         knockbackTimer = knockbackDuration;
     }
     void enableHitbox()
