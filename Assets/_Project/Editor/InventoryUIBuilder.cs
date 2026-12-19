@@ -35,14 +35,24 @@ public static class InventoryUIBuilder
     static InventoryUIBuilder()
     {
         if (System.IO.File.Exists(Marker)) return;
-        EditorApplication.delayCall += () =>
-        {
-            if (System.IO.File.Exists(Marker) || EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            string report = Build();
-            System.IO.File.WriteAllText(Marker, "Inventory UI built by InventoryUIBuilder. Delete to rebuild automatically.\n");
-            EditorUtility.DisplayDialog("Build Inventory UI", report, "OK");
-        };
+        EditorApplication.update += TryAutoBuild;
+    }
+
+    // Waits until Unity is idle and not in Play mode, then builds once.
+    static void TryAutoBuild()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        EditorApplication.update -= TryAutoBuild;
+        AutoBuild();
+    }
+
+    static void AutoBuild()
+    {
+        if (System.IO.File.Exists(Marker)) return;
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        string report = Build();
+        System.IO.File.WriteAllText(Marker, "Inventory UI built by InventoryUIBuilder. Delete to rebuild automatically.\n");
+        EditorUtility.DisplayDialog("Build Inventory UI", report, "OK");
     }
 
     [MenuItem("Tools/OpenWorld/Build Inventory UI")]
