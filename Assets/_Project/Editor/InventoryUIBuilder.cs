@@ -22,7 +22,7 @@ using UnityEngine.UI;
 public static class InventoryUIBuilder
 {
     const string Art = "Assets/_Project/Art/UI/LiteUI/";
-    const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt_v2.txt"; // bump to auto-rebuild once more
+    const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt_v3.txt"; // bump to auto-rebuild once more
     const string CanvasName = "InventoryUI";
     const float ArtScale = 0.5f; // Image.pixelsPerUnitMultiplier: 1 art pixel = 2 canvas units
 
@@ -201,6 +201,9 @@ public static class InventoryUIBuilder
         tooltip.statText = Label("Stat", tip, "", 10, 33, 132, 10, 8, Ink, TextAlignmentOptions.Left);
         tooltip.compareText = Label("Compare", tip, "", 10, 44, 132, 10, 8, Faint, TextAlignmentOptions.Left);
 
+        // ---- HUD (health, level, minimap), drawn under the inventory dim
+        BuildHud(rootRect, scene);
+
         // ---- held item (on top of everything)
         if (inventory.heldIcon != null)
         {
@@ -248,8 +251,81 @@ public static class InventoryUIBuilder
         EditorSceneManager.SaveScene(scene);
         if (openedHere) EditorSceneManager.CloseScene(scene, true);
 
-        return "Built the new inventory window and hotbar in the UI scene and saved it.\n\n" +
-               "Old panels were switched off (not deleted). Press Play and B to try it.";
+        return "Built the inventory window, hotbar, health/XP bars and minimap in the UI scene and saved it.\n\n" +
+               "Old panels are hidden (not deleted). Press Play and B to try it.";
+    }
+
+    // ------------------------------------------------------------------ HUD
+
+    static void BuildHud(RectTransform rootRect, Scene scene)
+    {
+        var hud = NewRect("HUD", rootRect);
+        Stretch(hud);
+        hud.SetSiblingIndex(0); // under the dim + window
+
+        // ---- top-left: level badge, HP bar, XP bar
+        var status = Img("Status", hud, "Panel_2", 6, 6, 184, 44, true);
+        status.GetComponent<Image>().raycastTarget = false;
+        var badge = Img("LevelBadge", status, "Gold_Desc_Frame", 8, 8, 28, 28, true);
+        var levelText = Label("LevelText", badge, "1", 0, 8, 28, 12, 10, Ink, TextAlignmentOptions.Center);
+
+        Image hpFill = Bar("HP", status, "HP_Bar", 42, 10);
+        var hpText = Label("HPText", status, "", 150, 9, 32, 12, 8, Ink, TextAlignmentOptions.Left);
+        Image xpFill = Bar("XP", status, "STM_Bar", 42, 26);
+        Label("XPLabel", status, "XP", 150, 25, 32, 12, 8, Faint, TextAlignmentOptions.Left);
+
+        var health = Find<HealthGlobeUI>(scene);
+        if (health != null) { health.globeFill = hpFill; health.valueText = hpText; EditorUtility.SetDirty(health); }
+        var exp = Find<ExpBarUI>(scene);
+        if (exp != null) { exp.expFill = xpFill; exp.levelText = levelText; EditorUtility.SetDirty(exp); }
+
+        // ---- top-right: drawn minimap
+        var frame = Img("Minimap", hud, "Panel_2", 0, 0, 104, 104, true);
+        frame.anchorMin = frame.anchorMax = frame.pivot = new Vector2(1f, 1f);
+        frame.anchoredPosition = new Vector2(-6, -6);
+        frame.GetComponent<Image>().raycastTarget = false;
+
+        var view = NewRect("View", frame);
+        Place(view, 6, 6, 92, 92);
+        view.gameObject.AddComponent<RectMask2D>();
+        var ground = view.gameObject.AddComponent<Image>(); // shows where the map ends
+        ground.color = new Color32(62, 46, 38, 255);
+        ground.raycastTarget = false;
+
+        var mapRect = NewRect("Map", view);
+        Stretch(mapRect);
+        var mapImage = mapRect.gameObject.AddComponent<RawImage>();
+        mapImage.raycastTarget = false;
+
+        var markers = NewRect("Markers", view);
+        Stretch(markers);
+
+        var minimap = frame.gameObject.AddComponent<MinimapUI>();
+        minimap.mapImage = mapImage;
+        minimap.markers = markers;
+        minimap.frame = frame.gameObject;
+        MinimapData world = MinimapBaker.Bake(MinimapBaker.WorldScene);
+        minimap.maps = world != null ? new[] { world } : new MinimapData[0];
+        if (world != null) mapImage.texture = world.map;
+        // MinimapUI hides the frame in scenes without a map, so it must live on an
+        // object that stays active: move the component up to the HUD.
+        var keeper = hud.gameObject.AddComponent<MinimapUI>();
+        EditorUtility.CopySerialized(minimap, keeper);
+        Object.DestroyImmediate(minimap);
+    }
+
+    /// <summary>A dark bar frame with a coloured fill inside (Image.fillAmount = 0..1).</summary>
+    static Image Bar(string name, Transform parent, string fillSprite, float x, float y)
+    {
+        var frame = Img(name + "Frame", parent, "Bar_Frame", x, y, 104, 10, true);
+        frame.GetComponent<Image>().raycastTarget = false;
+        var fill = Img(name + "Fill", frame, fillSprite, 2, 2, 100, 6, false).GetComponent<Image>();
+        fill.type = Image.Type.Filled;
+        fill.fillMethod = Image.FillMethod.Horizontal;
+        fill.fillOrigin = (int)Image.OriginHorizontal.Left;
+        fill.fillAmount = 1f;
+        fill.raycastTarget = false;
+        return fill;
     }
 
     // ------------------------------------------------------------------ art
@@ -259,6 +335,7 @@ public static class InventoryUIBuilder
         Sprite("Panel", 6); Sprite("Panel_2", 6); Sprite("Title_Panel_1", 6); Sprite("Tooltips_Panel", 6);
         Sprite("Slot", 4); Sprite("Gold_Desc_Frame", 4); Sprite("Btn_Frame", 4);
         Sprite("Tab_Btn_1", 0); Sprite("Tab_Btn_2", 0); Sprite("Cross_Icon", 0); Sprite("Arrow_Icon", 0);
+        Sprite("Bar_Frame", 2); Sprite("HP_Bar", 0); Sprite("STM_Bar", 0); Sprite("MGC_Bar", 0);
         foreach (var h in new[] { "head", "chest", "legs", "weapon", "shield", "ring", "amulet" })
             Sprite("Hints/hint_" + h, 0);
     }
@@ -292,7 +369,7 @@ public static class InventoryUIBuilder
 
     // ------------------------------------------------------------------ helpers
 
-    static readonly string[] OldPanelNames = { "InventoryMAIN", "CraftingMAIN", "bgtransparent", "HotbarPanel" };
+    static readonly string[] OldPanelNames = { "InventoryMAIN", "CraftingMAIN", "bgtransparent", "HotbarPanel", "HealthGlobe", "Level", "minimapdDisplay" };
 
     /// <summary>Keeps the object (and any scripts on it) running but invisible and unclickable.</summary>
     static void Hide(GameObject go)
