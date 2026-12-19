@@ -22,7 +22,7 @@ using UnityEngine.UI;
 public static class InventoryUIBuilder
 {
     const string Art = "Assets/_Project/Art/UI/LiteUI/";
-    const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt_v4.txt"; // bump to auto-rebuild once more
+    const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt_v5.txt"; // bump to auto-rebuild once more
     const string CanvasName = "InventoryUI";
     const float ArtScale = 0.5f; // Image.pixelsPerUnitMultiplier: 1 art pixel = 2 canvas units
 
@@ -32,9 +32,9 @@ public static class InventoryUIBuilder
 
     static TMP_FontAsset font;
     static bool pixelFont;
-    // Text sizes for the fallback (smooth) font. A pixel font always uses PixelFontSize.
+    // Text sizes (canvas units).
     const float SmallText = 8, TitleText = 10;
-    static float PixelFontSize = 16;
+    const int PixelFontSampling = 32; // pixel font atlas size (SDF, so outlines work)
     const string PixelFontFolder = "Assets/_Project/Fonts/Pixel/";
 
     static InventoryUIBuilder()
@@ -54,6 +54,8 @@ public static class InventoryUIBuilder
     static void AutoBuild()
     {
         if (System.IO.File.Exists(Marker)) return;
+        // Play mode may start between the idle check and here: try again later.
+        if (EditorApplication.isPlayingOrWillChangePlaymode) { EditorApplication.update += TryAutoBuild; return; }
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
         string report = Build();
         System.IO.File.WriteAllText(Marker, "Inventory UI built by InventoryUIBuilder. Delete to rebuild automatically.\n");
@@ -63,6 +65,8 @@ public static class InventoryUIBuilder
     [MenuItem("Tools/OpenWorld/Build Inventory UI")]
     static void BuildFromMenu()
     {
+        // Play mode may start between the idle check and here: try again later.
+        if (EditorApplication.isPlayingOrWillChangePlaymode) { EditorApplication.update += TryAutoBuild; return; }
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
         EditorUtility.DisplayDialog("Build Inventory UI", Build(), "OK");
     }
@@ -275,16 +279,18 @@ public static class InventoryUIBuilder
         hud.SetSiblingIndex(0); // under the dim + window
 
         // ---- top-left: level badge, HP bar (+ numbers), XP bar
-        var status = Img("Status", hud, "Tooltips_Panel", 6, 6, 190, 40, true);
+        var status = Img("Status", hud, "Tooltips_Panel", 6, 6, 160, 42, true);
         status.GetComponent<Image>().raycastTarget = false;
-        var badge = Img("LevelBadge", status, "Gold_Desc_Frame", 6, 6, 28, 28, true);
+        var badge = Img("LevelBadge", status, "Gold_Desc_Frame", 6, 7, 28, 28, true);
         badge.GetComponent<Image>().raycastTarget = false;
-        var levelText = Label("LevelText", badge, "1", 0, 0, 28, 28, TitleText, Ink, TextAlignmentOptions.Center);
+        var levelText = Label("LevelText", badge, "1", 0, 0, 28, 28, TitleText, Cream, TextAlignmentOptions.Center);
+        Outlined(levelText);
 
-        Image hpFill = Bar("HP", status, "HP_Bar", 40, 8, 96, 12);
-        var hpText = Label("HPText", status, "", 140, 6, 46, 14, SmallText, Ink, TextAlignmentOptions.Left);
-        Image xpFill = Bar("XP", status, "STM_Bar", 40, 24, 96, 8);
-        Label("XPLabel", status, "XP", 140, 21, 46, 14, SmallText, Faint, TextAlignmentOptions.Left);
+        // HP numbers sit inside the bar, so they can never run off the panel.
+        Image hpFill = Bar("HP", status, "HP_Bar", 40, 8, 112, 14);
+        var hpText = Label("HPText", hpFill.transform.parent, "", 0, 0, 112, 14, SmallText, Cream, TextAlignmentOptions.Center);
+        Outlined(hpText);
+        Image xpFill = Bar("XP", status, "STM_Bar", 40, 26, 112, 8);
 
         var health = Find<HealthGlobeUI>(scene);
         if (health != null) { health.globeFill = hpFill; health.valueText = hpText; EditorUtility.SetDirty(health); }
@@ -325,6 +331,28 @@ public static class InventoryUIBuilder
         var keeper = hud.gameObject.AddComponent<MinimapUI>();
         EditorUtility.CopySerialized(minimap, keeper);
         Object.DestroyImmediate(minimap);
+    }
+
+    /// <summary>Gives text a dark outline + drop shadow so it reads over anything (shared material).</summary>
+    static void Outlined(TMP_Text t)
+    {
+        if (font == null || font.material == null) return;
+        string path = "Assets/_Project/Fonts/" + font.name + " Outlined.mat";
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (mat == null)
+        {
+            mat = new Material(font.material) { name = font.name + " Outlined" };
+            mat.EnableKeyword("OUTLINE_ON");
+            mat.SetFloat("_OutlineWidth", 0.3f);
+            mat.SetColor("_OutlineColor", new Color32(34, 24, 20, 255));
+            mat.EnableKeyword("UNDERLAY_ON");
+            mat.SetColor("_UnderlayColor", new Color32(20, 14, 12, 200));
+            mat.SetFloat("_UnderlayOffsetX", 0.6f);
+            mat.SetFloat("_UnderlayOffsetY", -0.6f);
+            mat.SetFloat("_UnderlayDilate", 0.4f);
+            AssetDatabase.CreateAsset(mat, path);
+        }
+        t.fontSharedMaterial = mat;
     }
 
     /// <summary>A dark bar frame with a coloured fill inside (Image.fillAmount = 0..1).</summary>
@@ -386,13 +414,12 @@ public static class InventoryUIBuilder
         if (existing != null) return existing;
 
         var source = AssetDatabase.LoadAssetAtPath<Font>(ttf);
-        var asset = TMP_FontAsset.CreateFontAsset(source, (int)PixelFontSize, 2,
-            UnityEngine.TextCore.LowLevel.GlyphRenderMode.RASTER_HINTED, 512, 512);
+        var asset = TMP_FontAsset.CreateFontAsset(source, PixelFontSampling, 5,
+            UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA_HINTED, 512, 512);
         if (asset == null) return null;
         asset.name = System.IO.Path.GetFileNameWithoutExtension(assetPath);
         AssetDatabase.CreateAsset(asset, assetPath);
         asset.atlasTexture.name = asset.name + " Atlas";
-        asset.atlasTexture.filterMode = FilterMode.Point;
         AssetDatabase.AddObjectToAsset(asset.atlasTexture, asset);
         asset.material.name = asset.name + " Material";
         AssetDatabase.AddObjectToAsset(asset.material, asset);
@@ -480,7 +507,7 @@ public static class InventoryUIBuilder
         var t = r.gameObject.AddComponent<TextMeshProUGUI>();
         if (font != null) t.font = font;
         t.text = text;
-        t.fontSize = pixelFont ? PixelFontSize : size;
+        t.fontSize = size;
         if (pixelFont) t.fontStyle = FontStyles.Normal;
         t.color = color;
         t.alignment = align;
@@ -527,8 +554,7 @@ public static class InventoryUIBuilder
         iconImage.enabled = false;
 
         var count = Label("slot_count", r, "", 2, 22, 32, 12, 8, Cream, TextAlignmentOptions.BottomRight);
-        count.outlineWidth = 0.2f;
-        count.outlineColor = new Color32(40, 30, 25, 255);
+        Outlined(count);
         return r;
     }
 }

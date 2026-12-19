@@ -59,7 +59,7 @@ public class InventoryManager : MonoBehaviour
         if (GameInput.ToggleInventoryPressed)
             SetOpen(!IsOpen);
 
-        if (!Hand.IsEmpty)
+        if (!Hand.IsEmpty && heldIcon != null)
             heldIcon.transform.position = GameInput.PointerPosition;
     }
 
@@ -118,7 +118,7 @@ public class InventoryManager : MonoBehaviour
         if (heldIcon == null) return;
 
         heldIcon.gameObject.SetActive(!Hand.IsEmpty);
-        if (!Hand.IsEmpty)
+        if (!Hand.IsEmpty && heldIcon != null)
         {
             heldIcon.sprite = Hand.Item.icon;
             heldIcon.transform.position = GameInput.PointerPosition;
