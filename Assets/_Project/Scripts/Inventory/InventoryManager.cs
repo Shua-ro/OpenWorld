@@ -83,9 +83,9 @@ public class InventoryManager : MonoBehaviour
             ReturnHeldItem();
 
         IsOpen = open;
-        inventoryMain.SetActive(open);
-        craftingMain.SetActive(open);
-        bgTransparent.SetActive(open);
+        if (inventoryMain != null) inventoryMain.SetActive(open);
+        if (craftingMain != null) craftingMain.SetActive(open);
+        if (bgTransparent != null) bgTransparent.SetActive(open);
     }
 
     /// <summary>Put whatever is on the cursor back into the bag (or hotbar) when closing.</summary>
