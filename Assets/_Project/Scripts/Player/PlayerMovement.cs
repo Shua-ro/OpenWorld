@@ -269,13 +269,19 @@ public class PlayerMovement : MonoBehaviour
 
     // ------------------------------------------------------------- animation
 
-    // The code picks the animation state directly (no Animator parameters or
-    // transitions), so poses switch instantly and can't fight with the swing.
+    // The code picks the animation state directly so poses switch instantly.
+    // The Animator parameters are still set to match, so the controller's own
+    // transitions agree with the code instead of switching back to idle.
     void UpdateAnimator()
     {
         if (IsSwinging) return; // let the swing play out untouched
 
         bool moving = moveInput != Vector2.zero || IsDashing;
+        Vector2 animDir = moving ? lastDirection : Vector2.zero;
+        anim.SetFloat("MoveX", animDir.x);
+        anim.SetFloat("MoveY", animDir.y);
+        anim.SetBool("isMoving", moving);
+
         PlayState((moving ? "Player_Walk_" : "Idle_") + facing);
     }
 
