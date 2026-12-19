@@ -39,6 +39,14 @@ public static class ProjectOrganizer
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
             return;
 
+        string summary = string.Join("\n", RunMoves());
+        Debug.Log("Organize Project Folders:\n" + summary);
+        EditorUtility.DisplayDialog("Organize Project Folders", summary, "OK");
+    }
+
+    /// <summary>Does the moves with no dialogs. Returns one report line per move.</summary>
+    public static List<string> RunMoves()
+    {
         // One move at a time (no batching), so folders created along the way exist for the next move.
         var report = new List<string>();
         foreach (var (from, to) in Moves)
@@ -47,9 +55,7 @@ public static class ProjectOrganizer
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
 
-        string summary = string.Join("\n", report);
-        Debug.Log("Organize Project Folders:\n" + summary);
-        EditorUtility.DisplayDialog("Organize Project Folders", summary, "OK");
+        return report;
     }
 
     static string Move(string from, string to)

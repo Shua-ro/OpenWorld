@@ -57,6 +57,9 @@ public class HitFeedback : MonoBehaviour
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(Flash());
 
+        // Push and hop both 0 = flash only (e.g. the player, who has its own knockback).
+        if (pushDistance <= 0f && hopHeight <= 0f) return;
+
         Vector2 away = hitFrom.HasValue ? (Vector2)transform.position - hitFrom.Value : Vector2.zero;
         if (hopRoutine != null) StopCoroutine(hopRoutine);
         hopRoutine = StartCoroutine(Hop(away.sqrMagnitude > 0.0001f ? away.normalized : Vector2.zero));

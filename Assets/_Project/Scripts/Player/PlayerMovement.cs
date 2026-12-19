@@ -91,6 +91,14 @@ public class PlayerMovement : MonoBehaviour
         slashVfx = new SwordSlashVfx(transform, GetComponent<SpriteRenderer>());
         dashTrail = GetComponent<AfterimageTrail>();
         if (dashTrail == null) dashTrail = gameObject.AddComponent<AfterimageTrail>();
+
+        // Red flash when hurt. Flash only: knockback is handled here already.
+        if (health != null && GetComponent<HitFeedback>() == null)
+        {
+            var hit = gameObject.AddComponent<HitFeedback>();
+            hit.pushDistance = 0f;
+            hit.hopHeight = 0f;
+        }
         SetHitboxEnabled(false);
         PlaceHitbox();
     }
