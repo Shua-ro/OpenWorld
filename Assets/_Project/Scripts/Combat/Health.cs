@@ -21,6 +21,10 @@ public class Health : MonoBehaviour
 
     public float CurrentHealth { get; private set; }
     public bool IsDead { get; private set; }
+    /// <summary>True while i-frames are active (e.g. during the player's dash).</summary>
+    public bool IsInvulnerable => Time.time < invulnerableUntil;
+
+    float invulnerableUntil;
 
     /// <summary>(current, max). Raised on damage, heal and reset.</summary>
     public event Action<float, float> HealthChanged;
@@ -34,15 +38,23 @@ public class Health : MonoBehaviour
         CurrentHealth = maxHealth;
     }
 
-    public void TakeDamage(float amount)
+    /// <summary>Returns false if the hit was ignored (dead, invulnerable, or no damage).</summary>
+    public bool TakeDamage(float amount)
     {
-        if (IsDead || amount <= 0f) return;
+        if (IsDead || IsInvulnerable || amount <= 0f) return false;
 
         CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
         HealthChanged?.Invoke(CurrentHealth, maxHealth);
 
         if (CurrentHealth <= 0f)
             HandleDeath();
+        return true;
+    }
+
+    /// <summary>Ignore all damage for this many seconds (i-frames).</summary>
+    public void MakeInvulnerable(float seconds)
+    {
+        invulnerableUntil = Mathf.Max(invulnerableUntil, Time.time + seconds);
     }
 
     public void Heal(float amount)

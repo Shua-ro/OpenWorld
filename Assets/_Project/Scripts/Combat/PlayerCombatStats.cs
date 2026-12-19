@@ -19,6 +19,8 @@ public class PlayerCombatStats : MonoBehaviour
     public int MagicDamage => magicDamage;
     public int TotalDamage => meleeDamage + magicDamage;
     public bool HasWeapon => TotalDamage > 0;
+    /// <summary>The equipped weapon's data, or null.</summary>
+    public WeaponData CurrentWeapon { get; private set; }
 
     /// <summary>Raised whenever the equipped weapon changes.</summary>
     public event Action StatsChanged;
@@ -35,6 +37,7 @@ public class PlayerCombatStats : MonoBehaviour
             ClearWeapon();
             return;
         }
+        CurrentWeapon = weapon;
         meleeDamage = weapon.meleeAttack;
         magicDamage = weapon.magicAttack;
         StatsChanged?.Invoke();
@@ -42,6 +45,7 @@ public class PlayerCombatStats : MonoBehaviour
 
     public void ClearWeapon()
     {
+        CurrentWeapon = null;
         meleeDamage = 0;
         magicDamage = 0;
         StatsChanged?.Invoke();

@@ -191,3 +191,8 @@ MonoBehaviour:
     meleeAttack: 20
     magicAttack: 0
     attackRange: 20
+    slashColor: {r: 0.2, g: 0.8, b: 0.5372549, a: 1}
+    - {fileID: 907082743249180193, guid: d39a8c4434a95f67c3752a8e26a7992c, type: 3}
+    - {fileID: 4352925291143788538, guid: d39a8c4434a95f67c3752a8e26a7992c, type: 3}
+    - {fileID: -4446980995723038652, guid: d39a8c4434a95f67c3752a8e26a7992c, type: 3}
+    - {fileID: -2411411444710313957, guid: d39a8c4434a95f67c3752a8e26a7992c, type: 3}
