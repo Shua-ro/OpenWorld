@@ -22,7 +22,7 @@ using UnityEngine.UI;
 public static class InventoryUIBuilder
 {
     const string Art = "Assets/_Project/Art/UI/LiteUI/";
-    const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt_v5.txt"; // bump to auto-rebuild once more
+    const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt_v6.txt"; // bump to auto-rebuild once more
     const string CanvasName = "InventoryUI";
     const float ArtScale = 0.5f; // Image.pixelsPerUnitMultiplier: 1 art pixel = 2 canvas units
 
@@ -507,7 +507,8 @@ public static class InventoryUIBuilder
         var t = r.gameObject.AddComponent<TextMeshProUGUI>();
         if (font != null) t.font = font;
         t.text = text;
-        t.fontSize = size;
+        // A pixel font stays crisp only at whole multiples of its pixel grid.
+        t.fontSize = pixelFont ? Mathf.Max(8f, Mathf.Round(size / 8f) * 8f) : size;
         if (pixelFont) t.fontStyle = FontStyles.Normal;
         t.color = color;
         t.alignment = align;
