@@ -1,0 +1,203 @@
+# OpenWorld Architecture Guide
+
+This is your map of the project. Keep it open when you add something new.
+
+## 1. How the game is put together
+
+The game is split into four scenes.
+
+| Scene | What it holds |
+|---|---|
+| Bootstrap | One tiny script. It starts everything. |
+| WorldMap | The world, the player, the enemies, the portal. |
+| UI | Inventory, hotbar, health globe, XP bar, dialogue, respawn screen. |
+| DGrade (the dungeon) | The dungeon level, with its own player object. |
+
+How they load:
+
+- The build starts in `Assets/Scenes/Bootstrap.unity`.
+- `Core/Bootstrap.cs` loads WorldMap and UI **additively**. Additive means "load on top, don't replace what is already open".
+- The dungeon (`Assets/Scenes/DungeonScene/DGrade.unity`) is loaded by `UI/DungeonEntryScreen.cs` with a normal `SceneManager.LoadScene`. A normal load is not additive, so it unloads everything, including the UI scene.
+
+**Known limitation:** the player exists separately in WorldMap and in DGrade, and the UI is gone inside the dungeon. See Phase 2.
+
+## 2. Folder map
+
+```
+Assets/_Project/Editor     Editor-only tools (ProjectOrganizer: the Organize Project Folders menu item)
+Assets/_Project/Scripts
+  Core/       Game-wide plumbing: Bootstrap, GameInput, GamePause, CameraFollow, FrameLimiter
+  Player/     The player: Player, PlayerMovement, Experience, SwordHitbox, PlayerInteractor
+  Combat/     Things that fight: Health, PlayerCombatStats
+  Enemies/    Slimes and what they do: SlimeMovement, SlimeAttack, SlimeData, Aggro, MobDrops
+  Items/      What an item is: Item, ItemPickup, ItemLookup, ItemDropper, Weapon, WeaponData
+  Inventory/  Bag, hotbar, crafting grid, equipment: the slot data, the slot drawing, the managers
+  UI/         Screens and HUD: HealthGlobeUI, ExpBarUI, DialogueSystem, RespawnManager, DungeonEntryScreen
+  World/      Things placed in the world: DungeonPortal
+```
+
+Art, prefabs, scenes and tiles will move into `Assets/_Project` too. Run the menu item **Tools > OpenWorld > Organize Project Folders**. The target layout is:
+
+`_Project/Scenes`, `_Project/Prefabs`, `_Project/Animations`, `_Project/Art`, `_Project/Tiles`, `_Project/TilePalettes`, `_Project/Fonts`, `_Project/Rendering`.
+
+`Settings`, `TextMesh Pro` and `Welcome` stay outside `_Project`. They belong to Unity or to packages.
+
+## 3. How scripts talk to each other: the 4 rules
+
+### Rule A: same prefab or object, use the Inspector
+
+Dragging a reference in the Inspector is fine here. Example: `SlimeMovement` has a `SlimeAttack attack` slot, and both sit on the same slime prefab. `EquipmentManager` has slots for `InventoryManager` and `HotbarManager`, which live in the same UI scene.
+
+### Rule B: across scenes, use a "front door"
+
+You can't drag something from the UI scene onto an object in WorldMap. Unity only links objects inside one scene. So the important objects register themselves in a static `Instance` in `Awake`, and anyone can reach them.
+
+| Front door | Use it for |
+|---|---|
+| `Player.Instance` | `.Health`, `.Movement`, `.Experience` |
+| `InventoryManager.Instance` | The bag and the cursor item (`.Hand`) |
+| `HotbarManager.Instance` | Picking up items, the Item Database |
+| `PlayerCombatStats.Instance` | Current weapon damage |
+| `DialogueSystem.Instance` | Opening an NPC dialogue |
+
+Example, from `PlayerInteractor`: `HotbarManager.Instance.AddItem(pickup.item)`. The player is in WorldMap and the hotbar is in the UI scene.
+
+Always check for `null`. A front door is empty if its scene is not loaded.
+
+### Rule C: "something happened" means an event
+
+An event is a notice. Scripts subscribe and get told when it happens. Nobody has to ask every frame.
+
+| Event | Raised when |
+|---|---|
+| `Health.HealthChanged(current, max)` | Damage, heal, reset |
+| `Health.Died(health)` | Health reaches 0 |
+| `Experience.Changed` | XP or level changes |
+| `PlayerCombatStats.StatsChanged` | The weapon changes |
+| `ItemSlots.SlotChanged(index)` | A slot's item or count changes |
+| `HeldItem.Changed` | The cursor item changes |
+
+The pattern, from `HealthGlobeUI`: subscribe in `Start`, unsubscribe in `OnDestroy`.
+
+```csharp
+void Start()
+{
+    playerHealth = Player.Instance.Health;
+    playerHealth.HealthChanged += Redraw;
+    Redraw(playerHealth.CurrentHealth, playerHealth.maxHealth);
+}
+
+void OnDestroy()
+{
+    if (playerHealth != null)
+        playerHealth.HealthChanged -= Redraw;
+}
+```
+
+Always unsubscribe. If you forget, the dead object stays on the list and causes errors.
+
+The old way was to check in `FixedUpdate`, many times a second: "did health change? did the weapon change?" That wastes work and is easy to get wrong. Now the UI redraws only when something really changed.
+
+### Rule D: keys and pausing
+
+- **Keys:** scripts never read the keyboard directly. They ask `GameInput`, for example `GameInput.InteractPressed` or `GameInput.AttackPressed`. To rebind a key, edit one file.
+- **Pausing:** never set `Time.timeScale` yourself. Call `GamePause.Request(this)` when your window opens and `GamePause.Release(this)` when it closes. `GamePause` keeps a list of who wants a pause, and the game resumes only when the list is empty. With a plain `timeScale = 1`, closing the dialogue would unpause the game while the respawn screen was still open. With request/release, each window only removes its own request.
+
+## 4. System by system
+
+### Player (`Player/`)
+| Script | Job |
+|---|---|
+| `Player` | Front door. Finds the other player components. |
+| `PlayerMovement` | Walk, sprint, facing, swing animation, knockback (`ApplyKnockback`). |
+| `Experience` | XP and level. Raises `Changed`. |
+| `SwordHitbox` | On hit, damages an "Enemy" using `PlayerCombatStats.TotalDamage`. |
+| `PlayerInteractor` | Picks up "Item" objects and talks to "Npc" objects. |
+
+### Combat (`Combat/`)
+| Script | Job |
+|---|---|
+| `Health` | Health for the player and enemies. `TakeDamage`, `Heal`, `ResetToFull`, events. Gives XP and destroys enemies on death. |
+| `PlayerCombatStats` | Melee and magic damage from the equipped weapon. |
+
+### Enemies (`Enemies/`)
+| Script | Job |
+|---|---|
+| `SlimeMovement` | Walks toward the player while they are in the `Aggro` zone. |
+| `SlimeAttack` | Damages and knocks back the player on touch, every 1.5 seconds. |
+| `Aggro` | Trigger zone that says whether the player is near. |
+| `MobDrops` | Drops an item when this object's `Health.Died` fires. |
+| `SlimeData` | Slime attack stats (plain data). |
+
+### Inventory, hotbar, crafting, equipment (`Inventory/`)
+| Script | Job |
+|---|---|
+| `ItemSlots` | **The data.** Items and counts, add, remove, click logic. No UI code. |
+| `SlotGridView` | **The drawing.** Updates slot buttons. Each slot needs children named exactly `slot_icon` and `slot_count`. |
+| `HeldItem` | The stack on the mouse cursor. Shared by all panels via `InventoryManager.Hand`. |
+| `InventoryManager` | The bag, opening and closing (B), the cursor icon. |
+| `HotbarManager` | 5 slots, keys 1-5, drop with G, the Item Database. |
+| `CraftingManager` | Crafting grid slots (no recipes yet). |
+| `EquipmentManager` | Equipment slots. Tells `PlayerCombatStats` when the weapon changes. |
+
+The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` scripts are glue plus input. When data changes, `SlotChanged` fires and the view redraws that slot.
+
+### Items (`Items/`)
+`Item` (name, icon, equip slot), `ItemPickup` (an item lying in the world), `ItemLookup` (finds a prefab or weapon stats by item name), `ItemDropper` (drops an item in front of the player), `Weapon` and `WeaponData` (weapon stats), `ItemSpin` (bobbing).
+
+### UI (`UI/`)
+`HealthGlobeUI` and `ExpBarUI` (HUD, event driven), `DialogueSystem` (NPC box), `RespawnManager` (death screen, respawn), `DungeonEntryScreen` (the "enter dungeon?" panel).
+
+### World (`World/`)
+`DungeonPortal`: press F in range to open the dungeon panel.
+
+## 5. Rename/move safety
+
+- **Move or rename assets only inside Unity's Project window.** Unity then moves the `.meta` file, which holds the GUID. Every drag-and-drop link uses that GUID. Moving files in Explorer breaks the links.
+- **Renaming a script:** the class name must match the file name.
+- **Renaming a serialized field:** add `[FormerlySerializedAs("oldName")]` so saved values survive. Examples: `Health.maxHealth` was `health`. `EquipmentManager.combatStats` was `globalDamageCalculator`.
+- **Button OnClick methods are wired by name** in the UI scene. Keep these names:
+  - `InventoryManager.CloseInventory`
+  - `DialogueSystem.QuitDialogue`
+  - `RespawnManager.Respawn`
+- **Animation events** call `PlayerMovement.enableHitbox` and `disableHitbox`. Keep these names too.
+
+## 6. Recipes
+
+### Add a new enemy
+1. Make a prefab with a collider, Rigidbody2D and an Animator.
+2. Add `Health`. Set `maxHealth` and `expWhenKilled`.
+3. Add an attack script (copy `SlimeAttack`) and a movement script with an `Aggro` child.
+4. Optional: add `MobDrops` and set `itemToDrop`.
+5. Set the tag to `Enemy`, or the sword won't hit it.
+
+### Add a new item
+1. Make a world prefab with `ItemPickup` (fill in `item`) and tag it `Item`.
+2. Open the `HotbarManager` in the UI scene. Add a row to **Item Database**: same `itemName`, plus the prefab. Without the row, the item can't be dropped or equipped as a weapon.
+3. For a weapon, also add `Weapon` and fill in its stats.
+
+### Add a new UI window that pauses
+1. Make the panel and a script that shows and hides it.
+2. On open, call `GamePause.Request(this)`. On close, call `GamePause.Release(this)`.
+3. Read keys through `GameInput`. Add a new binding there if you need one.
+
+## 7. Phase 2: next steps (need the Unity editor)
+
+- Make items and weapons **ScriptableObjects** (asset files) instead of name lookups through `ItemLookup`. A typo in a name then can't silently break things.
+- Load the dungeon **additively** and keep one persistent player and the UI.
+- Optional: ScriptableObject **event channels** if cross-scene links grow.
+- Review and delete leftovers in the editor:
+  - `Assets/_Recovery/` (a crash recovery copy)
+  - A second `Assets/Bootstrap.unity` that differs from `Assets/Scenes/Bootstrap.unity`. The build uses the one in `Scenes`.
+  - Unused `Player_Data` and `Enemy` scripts
+  - The slimes' `SlimeData.health` field. It is unused: the real health is on `Health`.
+- 38 slime instances in WorldMap still carry an old `experience` override that matches no field. It is harmless, and Unity ignores it.
+
+## 8. Behaviour changes to know about
+
+- Respawn now restores health to the player's max (200 in the scene) instead of 500.
+- Leftover XP now carries over when you level up.
+- Closing the inventory puts the cursor item back into the bag (or hotbar).
+- Pressing G on an item with no prefab in the Item Database no longer deletes it.
+- Equipping from a stack keeps the rest on the cursor.
+- Dungeon, dialogue and respawn pauses no longer cancel each other.
