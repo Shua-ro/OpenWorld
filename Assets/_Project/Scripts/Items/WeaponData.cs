@@ -8,6 +8,6 @@ public class WeaponData
     public int meleeAttack;
     public int magicAttack;
     public float attackRange;
-    [Tooltip("Slash effect frames shown when swinging this weapon (e.g. a colour per sword level)")]
-    public Sprite[] slashFrames;
+    [Tooltip("Colour of this weapon's slash effect. Leave fully transparent to use the default.")]
+    public Color slashColor;
 }

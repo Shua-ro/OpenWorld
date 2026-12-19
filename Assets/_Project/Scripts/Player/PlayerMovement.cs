@@ -33,8 +33,8 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("Short pause after a swing before the next one can start")] public float swingRecovery = 0.05f;
     [Tooltip("Movement speed while swinging, as a fraction of walk speed. 0 = stand still while swinging")] [Range(0f, 1f)] public float swingMoveMultiplier = 0f;
     public float swordReach = 0.5f;
-    [Tooltip("Fallback slash frames if the equipped weapon has none of its own.")]
-    public Sprite[] slashFrames;
+    [Tooltip("Slash colour when the equipped weapon doesn't set its own")]
+    public Color slashColor = new Color32(224, 224, 224, 255);
     public Transform swordHitbox;
     public RuntimeAnimatorController swordController;
     public RuntimeAnimatorController noSwordController;
@@ -209,13 +209,13 @@ public class PlayerMovement : MonoBehaviour
         SetHitboxEnabled(true); // the animation's disableHitbox event (or EndSwing) turns it off
 
         // The slash effect and hitbox point at the exact aim angle.
-        slashVfx?.Play(CurrentSlashFrames(), aim, swordReach, swingTimer);
+        slashVfx?.Play(aim, CurrentSlashColor(), swingTimer);
     }
 
-    Sprite[] CurrentSlashFrames()
+    Color CurrentSlashColor()
     {
         var weapon = PlayerCombatStats.Instance != null ? PlayerCombatStats.Instance.CurrentWeapon : null;
-        return weapon != null && weapon.slashFrames != null && weapon.slashFrames.Length > 0 ? weapon.slashFrames : slashFrames;
+        return weapon != null && weapon.slashColor.a > 0f ? weapon.slashColor : slashColor;
     }
 
     void AimHitbox(Vector2 aim)
