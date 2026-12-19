@@ -1,40 +1,42 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
-public class slime_movement : MonoBehaviour
+/// <summary>
+/// Moves the slime toward the player while the player is inside its Aggro zone,
+/// and stops while it is close enough to attack. (This used to be "slime_movement".)
+/// </summary>
+public class SlimeMovement : MonoBehaviour
 {
     public Transform playerTransform;
-    private float moveSpeed = 1f;
-    private Animator anim;
-    private Aggro ag;
-    private Rigidbody2D rb;
-    public slime_data data;
+    public SlimeData data;
     public SlimeAttack attack;
+
+    float moveSpeed = 1f;
+    Animator anim;
+    Aggro aggro;
+    Rigidbody2D rb;
 
     void Start()
     {
         anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
-        ag = GetComponentInChildren<Aggro>();
+        aggro = GetComponentInChildren<Aggro>();
 
-        if (playerTransform == null)
-        {
-            playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
-        }
+        if (playerTransform == null && Player.Instance != null)
+            playerTransform = Player.Instance.transform;
     }
 
     void FixedUpdate()
     {
-        if (ag.inAggroZone && !attack.inArea)
-        {
-            Vector2 direction = (playerTransform.position - transform.position).normalized;
-            rb.MovePosition(rb.position + direction * moveSpeed * Time.deltaTime);
+        if (playerTransform == null || aggro == null) return;
+        if (!aggro.inAggroZone || attack.inArea) return;
 
-            if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
-            {
-                anim.SetFloat("x", direction.x);
-                anim.SetFloat("y", direction.y);
-            }
+        Vector2 direction = (playerTransform.position - transform.position).normalized;
+        rb.MovePosition(rb.position + direction * moveSpeed * Time.fixedDeltaTime);
+
+        if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
+        {
+            anim.SetFloat("x", direction.x);
+            anim.SetFloat("y", direction.y);
         }
     }
 }

@@ -1,12 +1,37 @@
 using UnityEngine;
 
-[System.Serializable]
+/// <summary>
+/// The player's "front door". Scripts in other scenes (the UI scene, the dungeon)
+/// can't drag-and-drop a reference to the player, so they go through here:
+///
+///   Player.Instance.Health       // take damage, listen for death
+///   Player.Instance.Movement     // facing direction, knockback
+///   Player.Instance.Experience   // XP and level
+///
+/// Inside the player prefab itself, plain Inspector references are still the
+/// preferred way to connect components.
+/// </summary>
 public class Player : MonoBehaviour
 {
-    public static Player Instance;
+    public static Player Instance { get; private set; }
+
     public GameObject playerPrefab;
+
+    public Health Health { get; private set; }
+    public PlayerMovement Movement { get; private set; }
+    public Experience Experience { get; private set; }
+
     void Awake()
     {
         Instance = this;
+        Health = GetComponent<Health>();
+        Movement = GetComponent<PlayerMovement>();
+        Experience = GetComponent<Experience>();
+    }
+
+    void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 }

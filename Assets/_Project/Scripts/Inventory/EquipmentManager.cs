@@ -1,103 +1,91 @@
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.Serialization;
 
+/// <summary>
+/// The equipment panel (helmet, armour, greaves, sword, shield, ring, amulet).
+/// When the sword slot changes it tells PlayerCombatStats the new damage, once,
+/// instead of checking every physics step.
+/// </summary>
 public class EquipmentManager : MonoBehaviour
 {
-    public InventoryManager inventoryManager;
+    [Tooltip("Parent of the slot buttons, in EquipSlot order: Head, Chest, Legs, Weapon, Shield, Ring, Amulet")]
     public Transform equipment;
+    public InventoryManager inventoryManager;
     public HotbarManager hotbarManager;
-    // These two lists line up: number 0 is the Helmet slot, 1 is Armour, and so on
-    // Order: Helmet, Armour, Greaves, Sword, Shield, Ring, Amulet
-    Image[] slotIcons;
-    Item[] slotItems;
+    [FormerlySerializedAs("globalDamageCalculator")]
+    public PlayerCombatStats combatStats;
+
+    Item[] equipped;
+    SlotGridView view;
+
+    static int SlotIndex(EquipSlot slot) => (int)slot - 1;
+    static readonly int WeaponSlot = SlotIndex(EquipSlot.Weapon);
 
     void Start()
     {
+        var slots = SlotGridView.ChildrenOf(equipment);
+        equipped = new Item[slots.Count];
+        view = new SlotGridView(slots, OnSlotClicked);
+        for (int i = 0; i < equipped.Length; i++)
+            view.Refresh(i, null, 0);
 
-        int count = equipment.childCount;
-        slotIcons = new Image[count];
-        slotItems = new Item[count];
-
-        for (int i = 0; i < count; i++)
-        {
-            Transform slot = equipment.GetChild(i);          // the i-th slot box
-
-
-            Transform iconTransform = slot.Find("slot_icon");
-            if (iconTransform == null)
-            {
-                Debug.LogError(slot.name + " has no child named 'slot_icon'");
-                continue;
-            }
-
-            slotIcons[i] = iconTransform.GetComponent<Image>();
-            slotIcons[i].enabled = false;
-
-            int index = i;
-            slot.GetComponent<Button>().onClick.AddListener(() => OnSlotClicked(index));
-        }
-
-
-    }
-    public Weapon weaponDataScript;
-    public GlobalDamageCalculator globalDamageCalculator;
-    void FixedUpdate()
-    {
-        if (slotItems[3] != null)
-        {
-            Item weapon = slotItems[3];
-            foreach (var item in hotbarManager.itemDatabase)
-            {
-                if (item.itemName == weapon.itemName)
-                {
-                    weaponDataScript = item.prefab.GetComponent<Weapon>();
-                    globalDamageCalculator.totalMeleeDamge = weaponDataScript.weapon.meleeAttack;
-                    globalDamageCalculator.totalMagicDamge = weaponDataScript.weapon.magicAttack;
-                    break;
-                }
-
-            }
-        }
-        else
-        {
-            globalDamageCalculator.totalMeleeDamge = 0;
-            globalDamageCalculator.totalMagicDamge = 0;
-        }
-    }
-    void OnSlotClicked(int index)
-    {
-        Item inHand = inventoryManager.heldItem;
-
-
-        if (inHand != null && (int)inHand.equipSlot - 1 != index)
-            return;
-
-
-        Item oldItem = slotItems[index];
-        slotItems[index] = inHand;
-        inventoryManager.heldItem = oldItem;
-        inventoryManager.heldCount = (oldItem != null) ? 1 : 0;
-        RefreshSlot(index);
-        inventoryManager.RefreshHeld();
+        if (combatStats == null)
+            combatStats = PlayerCombatStats.Instance;
+        UpdateWeaponStats();
     }
 
+    public Item GetEquipped(EquipSlot slot) => equipped[SlotIndex(slot)];
+
+    /// <summary>Equip straight into an empty slot. Returns false if the slot is taken or the item can't be equipped.</summary>
     public bool AddEquipment(Item item)
     {
-        if (item.equipSlot == EquipSlot.None) return false;
+        if (item == null || item.equipSlot == EquipSlot.None) return false;
 
-        int index = (int)item.equipSlot - 1;
-        if (slotItems[index] != null) return false;
-        slotItems[index] = item;
-        RefreshSlot(index);
+        int index = SlotIndex(item.equipSlot);
+        if (equipped[index] != null) return false;
+
+        SetSlot(index, item);
         return true;
     }
 
-    void RefreshSlot(int i)
+    void OnSlotClicked(int index)
     {
-        bool hasItem = slotItems[i] != null;
-        slotIcons[i].sprite = hasItem ? slotItems[i].icon : null;
-        slotIcons[i].enabled = hasItem;
+        HeldItem hand = inventoryManager.Hand;
+
+        // Only items made for this slot can go in it.
+        if (!hand.IsEmpty && SlotIndex(hand.Item.equipSlot) != index)
+            return;
+
+        Item old = equipped[index];
+
+        if (hand.Count > 1)
+        {
+            // Holding a stack: equip one if the slot is free, keep the rest on the cursor.
+            if (old != null) return;
+            SetSlot(index, hand.Item);
+            hand.Set(hand.Item, hand.Count - 1);
+            return;
+        }
+
+        // Holding one item or nothing: swap with the slot.
+        SetSlot(index, hand.Item);
+        hand.Set(old, old != null ? 1 : 0);
     }
 
+    void SetSlot(int index, Item item)
+    {
+        equipped[index] = item;
+        view.Refresh(index, item, item != null ? 1 : 0);
 
+        if (index == WeaponSlot)
+            UpdateWeaponStats();
+    }
+
+    void UpdateWeaponStats()
+    {
+        if (combatStats == null) return;
+
+        Item weapon = equipped[WeaponSlot];
+        combatStats.SetWeapon(weapon != null ? ItemLookup.FindWeaponData(weapon.itemName) : null);
+    }
 }

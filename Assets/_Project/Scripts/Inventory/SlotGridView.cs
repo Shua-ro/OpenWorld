@@ -1,0 +1,90 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// Draws a set of slot buttons from an ItemSlots model.
+///
+/// Each slot in the UI is a Button with two children:
+///   "slot_icon"  (Image)    - the item's icon
+///   "slot_count" (TMP_Text) - the stack size (optional)
+/// Shared by the inventory, hotbar, crafting grid and equipment panel.
+/// </summary>
+public class SlotGridView
+{
+    readonly Image[] icons;
+    readonly TMP_Text[] countTexts;
+
+    public int Count => icons.Length;
+
+    /// <param name="slots">The slot buttons, in order.</param>
+    /// <param name="onClick">Called with the slot index when a slot is clicked.</param>
+    /// <param name="iconOverrides">Optional icon Images to use instead of each slot's "slot_icon" child.</param>
+    public SlotGridView(IList<Transform> slots, Action<int> onClick, IList<Image> iconOverrides = null)
+    {
+        icons = new Image[slots.Count];
+        countTexts = new TMP_Text[slots.Count];
+
+        for (int i = 0; i < slots.Count; i++)
+        {
+            Transform slot = slots[i];
+
+            if (iconOverrides != null && i < iconOverrides.Count && iconOverrides[i] != null)
+                icons[i] = iconOverrides[i];
+            else
+            {
+                Transform icon = slot.Find("slot_icon");
+                if (icon != null) icons[i] = icon.GetComponent<Image>();
+                else Debug.LogError($"{slot.name} has no child named exactly 'slot_icon'", slot);
+            }
+
+            Transform count = slot.Find("slot_count");
+            if (count != null) countTexts[i] = count.GetComponent<TMP_Text>();
+
+            Button button = slot.GetComponent<Button>();
+            int index = i; // capture a copy for the click listener
+            if (button != null) button.onClick.AddListener(() => onClick(index));
+            else Debug.LogError($"{slot.name} has no Button component", slot);
+        }
+    }
+
+    /// <summary>All direct children of each row, in order.</summary>
+    public static List<Transform> ChildrenOf(params Transform[] rows)
+    {
+        var result = new List<Transform>();
+        foreach (Transform row in rows)
+        {
+            if (row == null) continue;
+            for (int i = 0; i < row.childCount; i++)
+                result.Add(row.GetChild(i));
+        }
+        return result;
+    }
+
+    public void Refresh(int index, Item item, int count)
+    {
+        bool hasItem = item != null;
+
+        Image icon = icons[index];
+        if (icon != null)
+        {
+            icon.sprite = hasItem ? item.icon : null;
+            icon.enabled = hasItem;
+            icon.color = Color.white;
+        }
+
+        TMP_Text text = countTexts[index];
+        if (text != null)
+            text.text = hasItem && count >= 1 ? count.ToString() : "";
+    }
+
+    public void Refresh(ItemSlots model, int index) => Refresh(index, model.GetItem(index), model.GetCount(index));
+
+    public void RefreshAll(ItemSlots model)
+    {
+        for (int i = 0; i < Math.Min(Count, model.Count); i++)
+            Refresh(model, i);
+    }
+}

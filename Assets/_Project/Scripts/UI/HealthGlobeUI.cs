@@ -1,20 +1,33 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class healthGlobe : MonoBehaviour
+/// <summary>
+/// The red health globe. Redraws only when the player's health changes.
+/// (This used to be "healthGlobe".)
+/// </summary>
+public class HealthGlobeUI : MonoBehaviour
 {
-    public Image globeFill; // ADDED BACK - this was missing
-    private float currentHealth;
-    private float maxHealth;
+    public Image globeFill;
+
+    Health playerHealth;
 
     void Start()
     {
-        maxHealth = Player.Instance.GetComponent<Die>().health;
+        if (Player.Instance == null) return;
+
+        playerHealth = Player.Instance.Health;
+        playerHealth.HealthChanged += Redraw;
+        Redraw(playerHealth.CurrentHealth, playerHealth.maxHealth);
     }
 
-    void FixedUpdate()
+    void OnDestroy()
     {
-        currentHealth = Player.Instance.GetComponent<Die>().health;
-        globeFill.fillAmount = currentHealth / maxHealth;
+        if (playerHealth != null)
+            playerHealth.HealthChanged -= Redraw;
+    }
+
+    void Redraw(float current, float max)
+    {
+        globeFill.fillAmount = max > 0f ? current / max : 0f;
     }
 }

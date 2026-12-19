@@ -1,112 +1,23 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using TMPro;
+
+/// <summary>
+/// The 5-slot hotbar: picking items up, choosing a slot (1-5), dropping (G),
+/// and moving items between the hotbar and the bag.
+/// Also holds the Item Database list (item name -> world prefab).
+/// </summary>
 public class HotbarManager : MonoBehaviour
-
 {
-    public static HotbarManager Instance;
-    public Image[] slotIcons;
-    /* [System.NonSerialized] public Item[] slotItems; */
-    private Item[] slotItems;
-    private int[] slotCounts;
-    private TMP_Text[] slotCountTexts;
-    public InventoryManager inventoryManager;
+    public static HotbarManager Instance { get; private set; }
+
+    [Header("Slots")]
     public Transform slotRow;
-    void Awake()
-    {
-        Instance = this;
-    }
-    void Start()
-    {
-        slotCounts = new int[5];
-        slotCountTexts = new TMP_Text[5];
-        inventoryManager.heldIcon.gameObject.SetActive(false);
-        slotItems = new Item[5];
-        inventoryManager.heldItem = null;
-        selectedSlot(slotNumber);
-        for (int i = 0; i < slotRow.childCount; i++)
-        {
-            Transform slot = slotRow.GetChild(i);
-            slotCountTexts[i] = slot.Find("slot_count").GetComponent<TMP_Text>();
-            int index = i;
-            slot.GetComponent<Button>().onClick.AddListener(() => OnSlotClicked(index));
-            RefreshSlot(i);
-
-        }
-    }
-    void Update()
-    {
-        if (Keyboard.current.digit1Key.isPressed) slotNumber = 0;
-        if (Keyboard.current.digit2Key.isPressed) slotNumber = 1;
-        if (Keyboard.current.digit3Key.isPressed) slotNumber = 2;
-        if (Keyboard.current.digit4Key.isPressed) slotNumber = 3;
-        if (Keyboard.current.digit5Key.isPressed) slotNumber = 4;
-
-        if (Keyboard.current.gKey.wasPressedThisFrame)
-        {
-
-            RemoveItem(currentSelected);
-
-        }
-        if (inventoryManager.heldItem != null)
-            inventoryManager.heldIcon.transform.position = Mouse.current.position.ReadValue();
-
-    }
-    void FixedUpdate()
-    {
-        selectedSlot(slotNumber);
-        playerLocation = Player.Instance.transform;
-    }
-    public bool AddItem(Item item, int amount = 1)
-    {
-        if (item == null || amount <= 0) return false;
-        int max = inventoryManager.maxStack;
-
-        int room = 0;
-        for (int i = 0; i < slotItems.Length; i++)
-        {
-            if (slotItems[i] == null) room += max;
-            else if (slotItems[i].itemName == item.itemName) room += max - slotCounts[i];
-        }
-
-        if (room < amount)
-            return inventoryManager.AddItem(item, amount);   // hotbar can't hold it all, use inventory
-
-        // 1) fill existing stacks that still have room
-        for (int i = 0; i < slotItems.Length; i++)
-        {
-            if (amount <= 0) break;
-            if (slotItems[i] != null && slotItems[i].itemName == item.itemName && slotCounts[i] < max)
-            {
-                int add = Mathf.Min(max - slotCounts[i], amount);
-                slotCounts[i] += add;
-                amount -= add;
-                RefreshSlot(i);
-            }
-        }
-
-        // 2) leftover goes into empty hotbar slots
-        for (int i = 0; i < slotItems.Length; i++)
-        {
-            if (amount <= 0) break;
-            if (slotItems[i] == null)
-            {
-                int add = Mathf.Min(max, amount);
-                slotItems[i] = item;
-                slotCounts[i] = add;
-                amount -= add;
-                RefreshSlot(i);
-            }
-        }
-        return true;
-    }
-
+    public Image[] slotIcons;
     public Image[] slotItemHighlight;
     public int currentSelected;
 
-    public Transform playerLocation;
-
+    [Header("Other slot panels")]
+    public InventoryManager inventoryManager;
 
     [System.Serializable]
     public class ItemPrefabEntry
@@ -115,118 +26,87 @@ public class HotbarManager : MonoBehaviour
         public string itemType;
         public GameObject prefab;
     }
+
+    [Header("Item Database (name -> prefab dropped in the world)")]
     public ItemPrefabEntry[] itemDatabase;
 
-    public void RemoveItem(int selected)
+    public ItemSlots Slots { get; private set; }
+
+    SlotGridView view;
+
+    void Awake()
     {
-        if (slotItems[selected] == null)
-        {
-            Debug.Log("its empty mate");
-            return;
-        }
-
-        GameObject prefabToSpawn = null;
-        foreach (ItemPrefabEntry entry in itemDatabase)
-        {
-            if (entry.itemName == slotItems[selected].itemName)
-            {
-                prefabToSpawn = entry.prefab;
-                break;
-            }
-        }
-        Vector3 dropPosition = playerLocation.position + (Vector3)(PlayerMovement.Instance.lastDirection * 1.5f);
-
-        slotCounts[selected]--;
-        if (slotCounts[selected] <= 0)
-        {
-            slotItems[selected] = null;
-            slotCounts[selected] = 0;
-        }
-        RefreshSlot(selected);
-        Instantiate(prefabToSpawn, dropPosition, Quaternion.identity);
+        Instance = this;
+        Slots = new ItemSlots(slotRow.childCount, inventoryManager.maxStack);
     }
 
+    void Start()
+    {
+        view = new SlotGridView(SlotGridView.ChildrenOf(slotRow), OnSlotClicked, slotIcons);
+        Slots.SlotChanged += index => view.Refresh(Slots, index);
+        view.RefreshAll(Slots);
 
+        Select(Mathf.Clamp(currentSelected, 0, Slots.Count - 1));
+    }
 
-    private int slotNumber = 0;
-    public void selectedSlot(int select)
+    void Update()
+    {
+        int pressed = GameInput.HotbarSlotPressed;
+        if (pressed >= 0 && pressed < Slots.Count && pressed != currentSelected)
+            Select(pressed);
+
+        if (GameInput.DropItemPressed)
+            DropOne(currentSelected);
+    }
+
+    /// <summary>
+    /// Adds items to the hotbar. If they don't all fit, they go to the bag instead
+    /// (unless allowOverflowToInventory is false).
+    /// </summary>
+    public bool AddItem(Item item, int amount = 1, bool allowOverflowToInventory = true)
+    {
+        if (Slots.TryAdd(item, amount)) return true;
+
+        return allowOverflowToInventory && inventoryManager.AddItem(item, amount);
+    }
+
+    /// <summary>Drops one item from a slot into the world in front of the player.</summary>
+    public void DropOne(int index)
+    {
+        Item item = Slots.GetItem(index);
+        if (item == null) return;
+
+        if (ItemDropper.DropInFrontOfPlayer(item))
+            Slots.RemoveOne(index);
+    }
+
+    public void Select(int index)
     {
         for (int i = 0; i < slotItemHighlight.Length; i++)
-        {
-            Color c = slotItemHighlight[i].color;
-            slotItemHighlight[i].color = new Color(c.r, c.b, c.g, 0f);
-        }
-        Color selected = slotItemHighlight[select].color;
-        slotItemHighlight[select].color = new Color(selected.r, selected.g, selected.b, 1f);
-        currentSelected = select;
+            SetAlpha(slotItemHighlight[i], i == index ? 1f : 0f);
 
+        currentSelected = index;
     }
 
-
+    static void SetAlpha(Image image, float alpha)
+    {
+        Color c = image.color;
+        image.color = new Color(c.r, c.g, c.b, alpha);
+    }
 
     void OnSlotClicked(int index)
     {
-        selectedSlot(index);
-        slotNumber = index;
+        Select(index);
 
-        // ctrl + click moves the whole stack to the inventory
-        if (Keyboard.current.ctrlKey.isPressed)
+        // Ctrl + click moves the whole stack to the bag.
+        if (GameInput.MoveStackModifier)
         {
-            if (slotItems[index] == null)
-                return;
-
-            if (inventoryManager.AddItem(slotItems[index], slotCounts[index]))
-            {
-                slotItems[index] = null;
-                slotCounts[index] = 0;
-                RefreshSlot(index);
-            }
+            Slots.MoveStackTo(index, inventoryManager.AddItem);
             return;
         }
 
-        if (inventoryManager.inventoryMain.activeSelf)
-        {
-            if (slotItems[index] != null && inventoryManager.heldItem != null
-                && slotItems[index].itemName == inventoryManager.heldItem.itemName)
-            {
-                // same item: move as much as fits from hand into the slot
-                int space = inventoryManager.maxStack - slotCounts[index];
-                int moved = Mathf.Min(space, inventoryManager.heldCount);
-                slotCounts[index] += moved;
-                inventoryManager.heldCount -= moved;
-                if (inventoryManager.heldCount <= 0)
-                {
-                    inventoryManager.heldItem = null;
-                    inventoryManager.heldCount = 0;
-                }
-            }
-            else
-            {
-                // different item, or one side is empty: swap
-                Item temp = slotItems[index];
-                slotItems[index] = inventoryManager.heldItem;
-                inventoryManager.heldItem = temp;
-
-                int tempCount = slotCounts[index];
-                slotCounts[index] = inventoryManager.heldCount;
-                inventoryManager.heldCount = tempCount;
-            }
-
-            RefreshSlot(index);
-            inventoryManager.RefreshHeld();
-        }
+        // Normal click only moves items while the bag is open.
+        if (inventoryManager.IsOpen)
+            Slots.ClickWithHand(index, inventoryManager.Hand);
     }
-
-    void RefreshSlot(int i)
-    {
-        bool hasItem = slotItems[i] != null;
-        slotIcons[i].sprite = hasItem ? slotItems[i].icon : null;
-        slotIcons[i].enabled = hasItem;
-        if (hasItem)
-        {
-            slotIcons[i].color = new Color(1f, 1f, 1f, 1f);
-        }
-        slotCountTexts[i].text = (hasItem && slotCounts[i] >= 1) ? slotCounts[i].ToString() : "";
-    }
-
 }

@@ -1,41 +1,44 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class DialougeSystem : MonoBehaviour
+/// <summary>
+/// The NPC dialogue box. PlayerInteractor opens it when you press F next to an NPC.
+/// (This used to be "DialougeSystem".)
+/// </summary>
+public class DialogueSystem : MonoBehaviour
 {
+    public static DialogueSystem Instance { get; private set; }
+
     public GameObject DialogueSys;
     public Image npcSprite;
-    public static DialougeSystem Instance;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        if (DialogueSys != null)
-        {
-            DialogueSys.SetActive(false);
 
-        }
-    }
     void Awake()
     {
         Instance = this;
     }
-    public void EnterDialouge(Collider2D other)
+
+    void Start()
     {
         if (DialogueSys != null)
-        {
-            DialogueSys.SetActive(true);
-            Time.timeScale = 0f;
-        }
-        SpriteRenderer npcRenderer = other.GetComponentInParent<SpriteRenderer>();
-        if (npcSprite != null)
-        {
-            npcSprite.sprite = npcRenderer.sprite;
-        }
-
+            DialogueSys.SetActive(false);
     }
+
+    public void EnterDialogue(Collider2D npc)
+    {
+        if (DialogueSys != null)
+            DialogueSys.SetActive(true);
+        GamePause.Request(this);
+
+        SpriteRenderer npcRenderer = npc.GetComponentInParent<SpriteRenderer>();
+        if (npcSprite != null && npcRenderer != null)
+            npcSprite.sprite = npcRenderer.sprite;
+    }
+
+    // Wired to the dialogue's quit button in the UI scene: keep this name.
     public void QuitDialogue()
     {
-        DialogueSys.SetActive(false);
-        Time.timeScale = 1f;
+        if (DialogueSys != null)
+            DialogueSys.SetActive(false);
+        GamePause.Release(this);
     }
 }

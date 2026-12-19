@@ -1,8 +1,12 @@
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
-public class EnterTheD : MonoBehaviour
+/// <summary>
+/// The "enter the dungeon?" screen. Its button loads the dungeon scene.
+/// (This used to be "EnterTheD".)
+/// </summary>
+public class DungeonEntryScreen : MonoBehaviour
 {
     public GameObject screenPanel;
     public Button actionButton;
@@ -11,7 +15,7 @@ public class EnterTheD : MonoBehaviour
     public string sceneToLoad = "DungeonScene";
 
 #if UNITY_EDITOR
-    [SerializeField] private UnityEditor.SceneAsset sceneAsset;
+    [SerializeField] UnityEditor.SceneAsset sceneAsset;
     void OnValidate()
     {
         if (sceneAsset != null)
@@ -22,53 +26,37 @@ public class EnterTheD : MonoBehaviour
     void Start()
     {
         if (screenPanel != null)
-        {
             screenPanel.SetActive(false);
-        }
 
         if (actionButton != null)
-        {
-            actionButton.onClick.AddListener(OnButtonClicked);
-        }
+            actionButton.onClick.AddListener(EnterDungeon);
     }
 
     public void ShowScreen()
     {
         if (screenPanel != null)
-        {
             screenPanel.SetActive(true);
-        }
-        Time.timeScale = 0f;
+        GamePause.Request(this);
     }
 
     public void HideScreen()
     {
         if (screenPanel != null)
-        {
             screenPanel.SetActive(false);
-        }
-        Time.timeScale = 1f;
+        GamePause.Release(this);
     }
 
-    private void OnButtonClicked()
-    {
-        DoSomething();
-    }
-
-    private void DoSomething()
+    void EnterDungeon()
     {
         Debug.Log($"Loading scene: {sceneToLoad}");
 
-        // Resume time before scene change
-        Time.timeScale = 1f;
-
-        // Hide screen
         if (screenPanel != null)
-        {
             screenPanel.SetActive(false);
-        }
 
-        // Load the dungeon scene
+        // Nothing from the old scene should keep the game paused.
+        GamePause.ReleaseAll();
+
+        // Note: this replaces every loaded scene (including UI). See ARCHITECTURE.md, Phase 2.
         SceneManager.LoadScene(sceneToLoad);
     }
 }

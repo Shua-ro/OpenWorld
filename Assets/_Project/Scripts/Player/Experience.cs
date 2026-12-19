@@ -1,31 +1,37 @@
-
-
+using System;
 using UnityEngine;
-using TMPro;
+
+/// <summary>
+/// Player XP and level. The XP bar listens to Changed instead of polling.
+/// </summary>
 public class Experience : MonoBehaviour
 {
     public float currentExp;
     public int currentLevel = 1;
     public float requiredExp;
 
-    void Start()
+    /// <summary>Raised whenever XP or level changes.</summary>
+    public event Action Changed;
+
+    void Awake()
     {
-        levelUp();
+        requiredExp = RequiredExpFor(currentLevel);
     }
-    public void addExperience(int amount)
+
+    public void AddExperience(int amount)
     {
         currentExp += amount;
-        levelUp();
-    }
-    public void levelUp()
-    {
-        requiredExp = 500 * ((float)currentLevel * 1.5f);
-        if (currentExp >= requiredExp)
+
+        // Level up as many times as the XP allows; leftover XP carries over.
+        while (currentExp >= requiredExp)
         {
+            currentExp -= requiredExp;
             currentLevel++;
-            currentExp = 0;
+            requiredExp = RequiredExpFor(currentLevel);
         }
 
-
+        Changed?.Invoke();
     }
+
+    static float RequiredExpFor(int level) => 500f * (level * 1.5f);
 }

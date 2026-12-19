@@ -1,45 +1,57 @@
 using UnityEngine;
 
+/// <summary>
+/// Shows the "you died" screen when the player's Health raises Died,
+/// and puts the player back at the RespawnPoint with full health.
+/// </summary>
 public class RespawnManager : MonoBehaviour
 {
     public GameObject respawnScreen;
-    private Transform respawnPoint;
+
+    Transform respawnPoint;
+    Health playerHealth;
 
     void Start()
     {
-        respawnPoint = GameObject.FindWithTag("RespawnPoint").transform;
+        GameObject point = GameObject.FindWithTag("RespawnPoint");
+        if (point != null) respawnPoint = point.transform;
 
         if (respawnScreen != null)
-        {
             respawnScreen.SetActive(false);
+
+        if (Player.Instance != null)
+        {
+            playerHealth = Player.Instance.Health;
+            playerHealth.Died += OnPlayerDied;
         }
     }
+
+    void OnDestroy()
+    {
+        if (playerHealth != null)
+            playerHealth.Died -= OnPlayerDied;
+    }
+
+    void OnPlayerDied(Health _) => ShowRespawnScreen();
 
     public void ShowRespawnScreen()
     {
-        Debug.Log("ShowRespawnScreen called. respawnScreen null? " + (respawnScreen == null));
         if (respawnScreen != null)
-        {
             respawnScreen.SetActive(true);
-        }
-        Time.timeScale = 0f;
+        GamePause.Request(this);
     }
 
+    // Wired to the Respawn button in the UI scene: keep this name.
     public void Respawn()
     {
-        Player.Instance.GetComponent<Die>().health = 500f;
+        if (playerHealth != null)
+            playerHealth.ResetToFull();
 
-        Die die = Player.Instance.GetComponent<Die>();
-        if (die != null)
-        {
-            die.health = 500f;
-        }
-
-        if (respawnPoint != null)
-        {
+        if (respawnPoint != null && Player.Instance != null)
             Player.Instance.transform.position = respawnPoint.position;
-        }
-        respawnScreen.SetActive(false);
-        Time.timeScale = 1f;
+
+        if (respawnScreen != null)
+            respawnScreen.SetActive(false);
+        GamePause.Release(this);
     }
 }

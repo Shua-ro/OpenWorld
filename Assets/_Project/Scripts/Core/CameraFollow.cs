@@ -1,24 +1,27 @@
 using UnityEngine;
 
-public class Follow_Player_Camera : MonoBehaviour
+/// <summary>
+/// Smoothly follows a target (the player by default). Used by the main camera
+/// and the minimap camera. (This used to be "Follow_Player_Camera".)
+/// </summary>
+public class CameraFollow : MonoBehaviour
 {
-    public Transform target; // keep this - Main Camera and MinimapCamera (same-scene) still use it normally
+    [Tooltip("Leave empty to follow the player automatically (needed across scenes).")]
+    public Transform target;
     public float smoothSpeed;
     public Vector3 offset;
 
     void Start()
     {
-        // NEW: if target wasn't manually assigned (cross-scene case), fetch it automatically via the Singleton
-        if (target == null)
-        {
+        if (target == null && Player.Instance != null)
             target = Player.Instance.transform;
-        }
     }
 
     void LateUpdate()
     {
+        if (target == null) return;
+
         Vector3 desiredPosition = target.position + offset;
-        Vector3 smoothedPosition = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed * Time.deltaTime);
-        transform.position = smoothedPosition;
+        transform.position = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed * Time.deltaTime);
     }
 }

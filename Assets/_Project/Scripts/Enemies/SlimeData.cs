@@ -1,9 +1,10 @@
-using System;
-using UnityEngine;
+/// <summary>
+/// Slime stats, shown inside the slime's components in the Inspector.
+/// (Phase 2 idea: turn this into a ScriptableObject so all slimes share one asset.)
+/// </summary>
 [System.Serializable]
-public class slime_data
+public class SlimeData
 {
     public float health = 100;
     public float attackMelee = 5;
-
 }

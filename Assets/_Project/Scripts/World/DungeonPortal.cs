@@ -1,111 +1,80 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-public class EnterDungeon : MonoBehaviour
+/// <summary>
+/// The dungeon portal in the world. Press F while standing in it to open the
+/// dungeon canvas. (This used to be "EnterDungeon".)
+/// </summary>
+public class DungeonPortal : MonoBehaviour
 {
     [Tooltip("Optional: drag canvas here. If empty, auto-finds by name 'DungeonCanvas'")]
     public GameObject dungeonCanvas;
     public string canvasName = "DungeonCanvas";
 
-    private bool playerInRange = false;
-    private GameObject player;
+    bool playerInRange;
 
     void Start()
     {
-        // Auto-find canvas if not assigned
         if (dungeonCanvas == null)
-        {
-            dungeonCanvas = GameObject.Find(canvasName);
-            if (dungeonCanvas == null)
-            {
-                var allCanvases = Resources.FindObjectsOfTypeAll<Canvas>();
-                foreach (var c in allCanvases)
-                {
-                    if (c.gameObject.name == canvasName)
-                    {
-                        dungeonCanvas = c.gameObject;
-                        break;
-                    }
-                }
-            }
-        }
+            dungeonCanvas = FindIncludingInactive(canvasName);
 
         if (dungeonCanvas != null)
-        {
             dungeonCanvas.SetActive(false);
-        }
-
-        player = GameObject.FindWithTag("Player");
     }
 
     void Update()
     {
-        if (playerInRange && Keyboard.current.fKey.wasPressedThisFrame)
-        {
+        if (playerInRange && GameInput.InteractPressed)
             ToggleDungeonCanvas();
-        }
     }
 
-    private void OnTriggerEnter(Collider other)
+    void OnTriggerEnter2D(Collider2D other)
     {
-        CheckPlayerEnter(other.gameObject);
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        CheckPlayerExit(other.gameObject);
-    }
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        CheckPlayerEnter(other.gameObject);
-    }
-
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        CheckPlayerExit(other.gameObject);
-    }
-
-    private void CheckPlayerEnter(GameObject obj)
-    {
-        if (obj.CompareTag("Player"))
-        {
+        if (other.CompareTag("Player"))
             playerInRange = true;
-        }
     }
 
-    private void CheckPlayerExit(GameObject obj)
+    void OnTriggerExit2D(Collider2D other)
     {
-        if (obj.CompareTag("Player"))
+        if (other.CompareTag("Player"))
         {
             playerInRange = false;
-            if (dungeonCanvas != null)
-            {
-                dungeonCanvas.SetActive(false);
-            }
+            CloseDungeonCanvas();
         }
     }
 
     public void ToggleDungeonCanvas()
     {
-        if (dungeonCanvas != null)
-        {
-            bool isActive = !dungeonCanvas.activeSelf;
-            dungeonCanvas.SetActive(isActive);
+        if (dungeonCanvas == null) return;
 
-            if (isActive)
-                Time.timeScale = 0f;
-            else
-                Time.timeScale = 1f;
-        }
+        if (dungeonCanvas.activeSelf) CloseDungeonCanvas();
+        else OpenDungeonCanvas();
+    }
+
+    public void OpenDungeonCanvas()
+    {
+        if (dungeonCanvas == null) return;
+        dungeonCanvas.SetActive(true);
+        GamePause.Request(this);
     }
 
     public void CloseDungeonCanvas()
     {
         if (dungeonCanvas != null)
-        {
             dungeonCanvas.SetActive(false);
-            Time.timeScale = 1f;
+        GamePause.Release(this);
+    }
+
+    // The canvas lives in another scene (UI) and starts hidden, so GameObject.Find can't see it.
+    static GameObject FindIncludingInactive(string name)
+    {
+        GameObject found = GameObject.Find(name);
+        if (found != null) return found;
+
+        foreach (Canvas canvas in Resources.FindObjectsOfTypeAll<Canvas>())
+        {
+            if (canvas.gameObject.name == name && canvas.gameObject.scene.IsValid())
+                return canvas.gameObject;
         }
+        return null;
     }
 }

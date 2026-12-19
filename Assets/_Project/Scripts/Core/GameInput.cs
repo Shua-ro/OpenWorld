@@ -1,0 +1,53 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+/// <summary>
+/// Every key and mouse binding in the game, in one place.
+/// Scripts ask "was Interact pressed?" instead of checking a specific key,
+/// so changing a binding only means editing this file.
+/// </summary>
+public static class GameInput
+{
+    static Keyboard Keys => Keyboard.current;
+    static Mouse MouseDevice => Mouse.current;
+
+    // --- Movement -----------------------------------------------------------
+    public static bool Up => Keys != null && Keys.wKey.isPressed;
+    public static bool Down => Keys != null && Keys.sKey.isPressed;
+    public static bool Left => Keys != null && Keys.aKey.isPressed;
+    public static bool Right => Keys != null && Keys.dKey.isPressed;
+    public static bool Sprint => Keys != null && Keys.shiftKey.isPressed;
+
+    // --- Combat -------------------------------------------------------------
+    public static bool AttackPressed => MouseDevice != null && MouseDevice.leftButton.wasPressedThisFrame;
+
+    // --- Interaction --------------------------------------------------------
+    /// <summary>F, the frame it is pressed (portals).</summary>
+    public static bool InteractPressed => Keys != null && Keys.fKey.wasPressedThisFrame;
+    /// <summary>F, while held (talking to NPCs from a physics trigger).</summary>
+    public static bool InteractHeld => Keys != null && Keys.fKey.isPressed;
+
+    // --- Inventory ----------------------------------------------------------
+    public static bool ToggleInventoryPressed => Keys != null && Keys.bKey.wasPressedThisFrame;
+    public static bool DropItemPressed => Keys != null && Keys.gKey.wasPressedThisFrame;
+    /// <summary>Hold Ctrl while clicking a slot to move the whole stack.</summary>
+    public static bool MoveStackModifier => Keys != null && Keys.ctrlKey.isPressed;
+
+    /// <summary>Hotbar slot chosen with the number keys 1-5 this frame, or -1.</summary>
+    public static int HotbarSlotPressed
+    {
+        get
+        {
+            if (Keys == null) return -1;
+            if (Keys.digit1Key.isPressed) return 0;
+            if (Keys.digit2Key.isPressed) return 1;
+            if (Keys.digit3Key.isPressed) return 2;
+            if (Keys.digit4Key.isPressed) return 3;
+            if (Keys.digit5Key.isPressed) return 4;
+            return -1;
+        }
+    }
+
+    // --- Pointer ------------------------------------------------------------
+    public static Vector2 PointerPosition => MouseDevice != null ? MouseDevice.position.ReadValue() : Vector2.zero;
+}

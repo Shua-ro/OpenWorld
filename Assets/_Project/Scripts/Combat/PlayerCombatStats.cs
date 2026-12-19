@@ -1,20 +1,49 @@
+using System;
 using UnityEngine;
 
-public class GlobalDamageCalculator : MonoBehaviour
+/// <summary>
+/// The player's current attack damage, set by whatever weapon is equipped.
+/// (This used to be "GlobalDamageCalculator"; same component in the UI scene.)
+///
+/// EquipmentManager calls SetWeapon / ClearWeapon when the weapon slot changes,
+/// and the sword hitbox reads TotalDamage when it hits something.
+/// </summary>
+public class PlayerCombatStats : MonoBehaviour
 {
-    public static GlobalDamageCalculator Instance; // NEW
+    public static PlayerCombatStats Instance { get; private set; }
 
-    public int totalDamge;
-    public int totalMeleeDamge;
-    public int totalMagicDamge;
+    [SerializeField] int meleeDamage;
+    [SerializeField] int magicDamage;
 
-    void Awake() // NEW
+    public int MeleeDamage => meleeDamage;
+    public int MagicDamage => magicDamage;
+    public int TotalDamage => meleeDamage + magicDamage;
+    public bool HasWeapon => TotalDamage > 0;
+
+    /// <summary>Raised whenever the equipped weapon changes.</summary>
+    public event Action StatsChanged;
+
+    void Awake()
     {
         Instance = this;
     }
 
-    void FixedUpdate()
+    public void SetWeapon(WeaponData weapon)
     {
-        totalDamge = totalMeleeDamge + totalMagicDamge;
+        if (weapon == null)
+        {
+            ClearWeapon();
+            return;
+        }
+        meleeDamage = weapon.meleeAttack;
+        magicDamage = weapon.magicAttack;
+        StatsChanged?.Invoke();
+    }
+
+    public void ClearWeapon()
+    {
+        meleeDamage = 0;
+        magicDamage = 0;
+        StatsChanged?.Invoke();
     }
 }

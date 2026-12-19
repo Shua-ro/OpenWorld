@@ -1,108 +1,47 @@
-using System;
-using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
+/// <summary>
+/// Walking, sprinting, facing direction, sword swing animation and knockback.
+/// Keys come from GameInput; damage comes from PlayerCombatStats.
+/// </summary>
 public class PlayerMovement : MonoBehaviour
 {
+    public static PlayerMovement Instance { get; private set; }
+
     public float moveSpeed = 5f;
-    private Rigidbody2D rb;
-    public static PlayerMovement Instance;
-    private Vector2 movement;
+    public float walkSpeed = 5f;
+    public float sprintSpeed = 7f;
     public Transform swordHitbox;
-    private Animator anim;
     public RuntimeAnimatorController swordController;
     public RuntimeAnimatorController noSwordController;
+    public float knockbackDuration = 0.2f;
+
+    /// <summary>The last direction the player moved in (used for the sword and for dropping items).</summary>
     public Vector2 lastDirection;
 
-    void Start()
-    {
-        rb = GetComponent<Rigidbody2D>();
-        anim = GetComponent<Animator>();
-
-    }
+    Rigidbody2D rb;
+    Animator anim;
+    Collider2D swordCollider;
+    Vector2 movement;
+    float knockbackTimer;
 
     void Awake()
     {
         Instance = this;
-
+        rb = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
+        if (swordHitbox != null)
+            swordCollider = swordHitbox.GetComponent<Collider2D>();
     }
 
     void Update()
     {
-        movement = Vector2.zero;
-
-        if (Keyboard.current.wKey.isPressed)
-            movement.y = 1f;
-        if (Keyboard.current.sKey.isPressed)
-            movement.y = -1f;
-        if (Keyboard.current.aKey.isPressed)
-            movement.x = -1f;
-        if (Keyboard.current.dKey.isPressed)
-            movement.x = 1f;
-
-        /* If conditions for double key press. Prioritizing Y value animation */
-        if (Keyboard.current.wKey.isPressed && Keyboard.current.dKey.isPressed || Keyboard.current.wKey.isPressed && Keyboard.current.aKey.isPressed)
-        {
-            anim.SetFloat("MoveY", movement.y);
-            anim.SetFloat("MoveX", 0);
-
-        }
-        else if (Keyboard.current.sKey.isPressed && Keyboard.current.dKey.isPressed || Keyboard.current.sKey.isPressed && Keyboard.current.aKey.isPressed)
-        {
-            anim.SetFloat("MoveY", movement.y);
-            anim.SetFloat("MoveX", 0);
-
-        }
-        else
-        {
-            anim.SetFloat("MoveX", movement.x);
-            anim.SetFloat("MoveY", movement.y);
-
-        }
-
-        if (Keyboard.current.shiftKey.isPressed)
-        {
-            moveSpeed = 7f;
-        }
-        else
-        {
-            moveSpeed = 5f;
-        }
-
-        if (movement != Vector2.zero)
-            lastDirection = movement;
-
-        if (lastDirection.y <= -0.1)
-            swordHitbox.localPosition = new Vector2(0, -0.5f);
-        if (lastDirection.y >= 0.1)
-            swordHitbox.localPosition = new Vector2(0, 0.5f);
-        if (lastDirection.x <= -0.1)
-            swordHitbox.localPosition = new Vector2(-0.5f, 0);
-        if (lastDirection.x >= 0.1)
-            swordHitbox.localPosition = new Vector2(0.5f, 0);
-
-
-        if (GlobalDamageCalculator.Instance != null)
-        {
-            RuntimeAnimatorController wanted = GlobalDamageCalculator.Instance.totalDamge > 0 ? swordController : noSwordController;
-            if (anim.runtimeAnimatorController != wanted)
-                anim.runtimeAnimatorController = wanted;
-        }
-        //Swinging Logic
-        if (GlobalDamageCalculator.Instance.totalDamge > 0 &&
-    Mouse.current.leftButton.wasPressedThisFrame)
-        {
-
-
-            anim.SetTrigger("Swing");
-        }
-
-        anim.SetBool("isMoving", movement != Vector2.zero);
-
+        ReadMovementInput();
+        UpdateWalkAnimation();
+        UpdateSwordHitboxPosition();
+        UpdateWeaponAnimation();
     }
-    private float knockbackTimer = 0f;
-    public float knockbackDuration = 0.2f;
+
     void FixedUpdate()
     {
         if (knockbackTimer > 0)
@@ -114,21 +53,71 @@ public class PlayerMovement : MonoBehaviour
 
         rb.linearVelocity = movement.normalized * moveSpeed;
     }
-    // Replaces the player's velocity (rather than adding to it) so walking
-    // into an enemy doesn't cancel the push out.
+
+    /// <summary>
+    /// Push the player. Replaces their velocity (rather than adding to it)
+    /// so walking into an enemy doesn't cancel the push out.
+    /// </summary>
     public void ApplyKnockback(Vector2 knockbackVelocity)
     {
         rb.linearVelocity = knockbackVelocity;
         knockbackTimer = knockbackDuration;
     }
+
+    void ReadMovementInput()
+    {
+        movement = Vector2.zero;
+        if (GameInput.Up) movement.y = 1f;
+        if (GameInput.Down) movement.y = -1f;
+        if (GameInput.Left) movement.x = -1f;
+        if (GameInput.Right) movement.x = 1f;
+
+        moveSpeed = GameInput.Sprint ? sprintSpeed : walkSpeed;
+
+        if (movement != Vector2.zero)
+            lastDirection = movement;
+    }
+
+    void UpdateWalkAnimation()
+    {
+        // When moving diagonally, play the up/down animation.
+        bool diagonal = movement.x != 0 && movement.y != 0;
+        anim.SetFloat("MoveX", diagonal ? 0 : movement.x);
+        anim.SetFloat("MoveY", movement.y);
+        anim.SetBool("isMoving", movement != Vector2.zero);
+    }
+
+    void UpdateSwordHitboxPosition()
+    {
+        if (swordHitbox == null) return;
+
+        if (lastDirection.y <= -0.1f) swordHitbox.localPosition = new Vector2(0, -0.5f);
+        if (lastDirection.y >= 0.1f) swordHitbox.localPosition = new Vector2(0, 0.5f);
+        if (lastDirection.x <= -0.1f) swordHitbox.localPosition = new Vector2(-0.5f, 0);
+        if (lastDirection.x >= 0.1f) swordHitbox.localPosition = new Vector2(0.5f, 0);
+    }
+
+    void UpdateWeaponAnimation()
+    {
+        var stats = PlayerCombatStats.Instance;
+        bool hasWeapon = stats != null && stats.HasWeapon;
+
+        RuntimeAnimatorController wanted = hasWeapon ? swordController : noSwordController;
+        if (wanted != null && anim.runtimeAnimatorController != wanted)
+            anim.runtimeAnimatorController = wanted;
+
+        if (hasWeapon && GameInput.AttackPressed)
+            anim.SetTrigger("Swing");
+    }
+
+    // Called by animation events on the swing animation.
     void enableHitbox()
     {
-        Collider2D hitboxCollider = swordHitbox.gameObject.GetComponent<Collider2D>();
-        hitboxCollider.enabled = true;
+        if (swordCollider != null) swordCollider.enabled = true;
     }
+
     void disableHitbox()
     {
-        Collider2D hitboxCollider = swordHitbox.gameObject.GetComponent<Collider2D>();
-        hitboxCollider.enabled = false;
+        if (swordCollider != null) swordCollider.enabled = false;
     }
 }

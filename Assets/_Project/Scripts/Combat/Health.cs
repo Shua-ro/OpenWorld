@@ -1,44 +1,79 @@
+using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-public class Die : MonoBehaviour
+/// <summary>
+/// Health for anything that can be hurt: the player and every enemy.
+/// (This used to be the "Die" script; same component, so nothing needs re-adding.)
+///
+/// Other scripts don't check health every frame. They listen instead:
+///   health.HealthChanged += (current, max) => ...;   // health bar
+///   health.Died += h => ...;                          // respawn screen, loot, XP
+/// </summary>
+public class Health : MonoBehaviour
 {
-    public float health;
-    private RespawnManager respawnManager;
-    public MobDrops mobdrops;
-    public int expWhenKilled;
-    public Experience playerExperience;
-    void Start()
-    {
-        if (CompareTag("Player"))
-        {
-            respawnManager = FindAnyObjectByType<RespawnManager>(FindObjectsInactive.Include);
+    [Tooltip("Health at full. The old 'health' value from the Die script carries over here.")]
+    [FormerlySerializedAs("health")]
+    public float maxHealth = 100f;
 
-        }
-        playerExperience = Player.Instance.GetComponent<Experience>();
+    [Tooltip("XP the player gets when this dies. Leave 0 on the player.")]
+    public int expWhenKilled;
+
+    public float CurrentHealth { get; private set; }
+    public bool IsDead { get; private set; }
+
+    /// <summary>(current, max). Raised on damage, heal and reset.</summary>
+    public event Action<float, float> HealthChanged;
+    /// <summary>Raised once when health reaches 0.</summary>
+    public event Action<Health> Died;
+
+    bool IsPlayer => GetComponent<Player>() != null;
+
+    void Awake()
+    {
+        CurrentHealth = maxHealth;
     }
 
     public void TakeDamage(float amount)
     {
-        health -= amount;
+        if (IsDead || amount <= 0f) return;
 
-        if (health <= 0f)
-        {
-            Die_();
-        }
+        CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
+        HealthChanged?.Invoke(CurrentHealth, maxHealth);
+
+        if (CurrentHealth <= 0f)
+            HandleDeath();
     }
 
-    private void Die_()
+    public void Heal(float amount)
     {
+        if (IsDead || amount <= 0f) return;
 
-        if (CompareTag("Player") && respawnManager != null)
-        {
-            respawnManager.ShowRespawnScreen();
-        }
-        else
-        {
-            playerExperience.addExperience(expWhenKilled);
-            mobdrops.itemDrop();
-            Destroy(gameObject);
-        }
+        CurrentHealth = Mathf.Min(maxHealth, CurrentHealth + amount);
+        HealthChanged?.Invoke(CurrentHealth, maxHealth);
+    }
+
+    /// <summary>Back to full and alive again (used when the player respawns).</summary>
+    public void ResetToFull()
+    {
+        IsDead = false;
+        CurrentHealth = maxHealth;
+        HealthChanged?.Invoke(CurrentHealth, maxHealth);
+    }
+
+    void HandleDeath()
+    {
+        IsDead = true;
+
+        // Listeners (RespawnManager for the player, MobDrops for enemies) react here.
+        Died?.Invoke(this);
+
+        if (IsPlayer)
+            return; // the player is never destroyed; RespawnManager brings them back
+
+        if (expWhenKilled > 0 && Player.Instance != null)
+            Player.Instance.Experience.AddExperience(expWhenKilled);
+
+        Destroy(gameObject);
     }
 }
