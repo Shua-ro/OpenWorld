@@ -214,13 +214,17 @@ public static class InventoryUIBuilder
             held.SetAsLastSibling();
         }
 
-        // ---- switch off the old panels
-        foreach (var old in new[] { inventory.inventoryMain, inventory.craftingMain, inventory.bgTransparent })
-            if (old != null && !old.transform.IsChildOf(rootRect)) old.SetActive(false);
-        var oldHotbar = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Transform>(true))
-                             .FirstOrDefault(t => t.name == "HotbarPanel");
-        if (oldHotbar != null && !oldHotbar.IsChildOf(rootRect)) oldHotbar.gameObject.SetActive(false);
-        else if (hotbar.slotRow != null && !hotbar.slotRow.IsChildOf(rootRect)) hotbar.slotRow.gameObject.SetActive(false);
+        // ---- hide the old panels. Not SetActive(false): the managers' own objects live
+        // inside some of them (HotbarManager in HotbarPanel, CraftingManager in
+        // CraftingMAIN) and must keep running. Invisible + unclickable instead.
+        var oldPanels = new[] { inventory.inventoryMain, inventory.craftingMain, inventory.bgTransparent }
+            .Where(o => o != null).Select(o => o.transform)
+            .Concat(scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Transform>(true))
+                         .Where(t => OldPanelNames.Contains(t.name)));
+        if (hotbar.slotRow != null) oldPanels = oldPanels.Append(hotbar.slotRow);
+        foreach (Transform old in oldPanels.Distinct())
+            if (!old.IsChildOf(rootRect) && (previous == null || !old.IsChildOf(previous.transform)))
+                Hide(old.gameObject);
 
         if (previous != null) Object.DestroyImmediate(previous);
 
@@ -287,6 +291,20 @@ public static class InventoryUIBuilder
     }
 
     // ------------------------------------------------------------------ helpers
+
+    static readonly string[] OldPanelNames = { "InventoryMAIN", "CraftingMAIN", "bgtransparent", "HotbarPanel" };
+
+    /// <summary>Keeps the object (and any scripts on it) running but invisible and unclickable.</summary>
+    static void Hide(GameObject go)
+    {
+        go.SetActive(true);
+        var group = go.GetComponent<CanvasGroup>();
+        if (group == null) group = go.AddComponent<CanvasGroup>(); // (not ??: Unity fakes null for missing components)
+        group.alpha = 0f;
+        group.interactable = false;
+        group.blocksRaycasts = false;
+        group.ignoreParentGroups = false;
+    }
 
     static T Find<T>(Scene scene) where T : Component =>
         scene.GetRootGameObjects().Select(r => r.GetComponentInChildren<T>(true)).FirstOrDefault(c => c != null);
