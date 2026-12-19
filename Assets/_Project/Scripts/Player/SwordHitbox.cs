@@ -13,6 +13,6 @@ public class SwordHitbox : MonoBehaviour
 
         Health health = other.GetComponentInParent<Health>();
         if (health != null)
-            health.TakeDamage(PlayerCombatStats.Instance.TotalDamage);
+            health.TakeDamage(PlayerCombatStats.Instance.TotalDamage, (Vector2)transform.root.position);
     }
 }

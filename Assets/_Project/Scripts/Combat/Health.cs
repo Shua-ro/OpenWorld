@@ -28,6 +28,8 @@ public class Health : MonoBehaviour
 
     /// <summary>(current, max). Raised on damage, heal and reset.</summary>
     public event Action<float, float> HealthChanged;
+    /// <summary>(amount, where the hit came from). Raised for every hit that lands. The source is null if unknown.</summary>
+    public event Action<float, Vector2?> Damaged;
     /// <summary>Raised once when health reaches 0.</summary>
     public event Action<Health> Died;
 
@@ -38,13 +40,15 @@ public class Health : MonoBehaviour
         CurrentHealth = maxHealth;
     }
 
-    /// <summary>Returns false if the hit was ignored (dead, invulnerable, or no damage).</summary>
-    public bool TakeDamage(float amount)
+    /// <summary>Returns false if the hit was ignored (dead, invulnerable, or no damage).
+    /// <paramref name="hitFrom"/> is where the hit came from (e.g. the attacker), used for knockback.</summary>
+    public bool TakeDamage(float amount, Vector2? hitFrom = null)
     {
         if (IsDead || IsInvulnerable || amount <= 0f) return false;
 
         CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
         HealthChanged?.Invoke(CurrentHealth, maxHealth);
+        Damaged?.Invoke(amount, hitFrom);
 
         if (CurrentHealth <= 0f)
             HandleDeath();
