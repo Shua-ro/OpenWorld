@@ -207,6 +207,7 @@ GameObject:
   - component: {fileID: 978157019890332879}
   - component: {fileID: 6299850616020315513}
   - component: {fileID: -7518094247727984221}
+  - component: {fileID: 16194441113416449}
   m_Layer: 6
   m_Name: slime
   m_TagString: Enemy
@@ -432,3 +433,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MobDrops
   itemToDrop: {fileID: 2211474141050062187, guid: 32f2c60ec86326f4f89374271f67f409, type: 3}
+--- !u!114 &16194441113416449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6774475598489554761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 420d590e7aaa5c1697660601b0014785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFeedback
+  flashColor: {r: 1, g: 0.25, b: 0.25, a: 1}
+  flashTime: 0.12
+  pushDistance: 0.3
+  hopHeight: 0.15
+  hopTime: 0.15
+  pauseWhileHit:
+  - {fileID: 978157019890332879}
+  - {fileID: 1565355013824622580}
