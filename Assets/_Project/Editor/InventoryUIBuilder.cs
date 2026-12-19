@@ -22,7 +22,7 @@ using UnityEngine.UI;
 public static class InventoryUIBuilder
 {
     const string Art = "Assets/_Project/Art/UI/LiteUI/";
-    const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt_v6.txt"; // bump to auto-rebuild once more
+    const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt_v7.txt"; // bump to auto-rebuild once more
     const string CanvasName = "InventoryUI";
     const float ArtScale = 0.5f; // Image.pixelsPerUnitMultiplier: 1 art pixel = 2 canvas units
 
@@ -202,7 +202,7 @@ public static class InventoryUIBuilder
             highlight.transform.SetSiblingIndex(0); // under the icon
             hotHighlights[i] = highlight;
             hotIcons[i] = slot.Find("slot_icon").GetComponent<Image>();
-            Label("key", slot, (i + 1).ToString(), 4, 2, 10, 10, SmallText, Cream, TextAlignmentOptions.TopLeft);
+            Outlined(Label("key", slot, (i + 1).ToString(), 4, 1, 14, 14, SmallText, Cream, TextAlignmentOptions.TopLeft));
         }
 
         // ---- tooltip
@@ -339,19 +339,18 @@ public static class InventoryUIBuilder
         if (font == null || font.material == null) return;
         string path = "Assets/_Project/Fonts/" + font.name + " Outlined.mat";
         var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
-        if (mat == null)
-        {
-            mat = new Material(font.material) { name = font.name + " Outlined" };
-            mat.EnableKeyword("OUTLINE_ON");
-            mat.SetFloat("_OutlineWidth", 0.3f);
-            mat.SetColor("_OutlineColor", new Color32(34, 24, 20, 255));
-            mat.EnableKeyword("UNDERLAY_ON");
-            mat.SetColor("_UnderlayColor", new Color32(20, 14, 12, 200));
-            mat.SetFloat("_UnderlayOffsetX", 0.6f);
-            mat.SetFloat("_UnderlayOffsetY", -0.6f);
-            mat.SetFloat("_UnderlayDilate", 0.4f);
-            AssetDatabase.CreateAsset(mat, path);
-        }
+        bool created = mat == null;
+        if (created) mat = new Material(font.material) { name = font.name + " Outlined" };
+        // Thin outline for a pixel font (a thick one eats its 1-pixel strokes).
+        mat.EnableKeyword("OUTLINE_ON");
+        mat.SetFloat("_OutlineWidth", pixelFont ? 0.12f : 0.3f);
+        mat.SetColor("_OutlineColor", new Color32(34, 24, 20, 255));
+        mat.EnableKeyword("UNDERLAY_ON");
+        mat.SetColor("_UnderlayColor", new Color32(20, 14, 12, 220));
+        mat.SetFloat("_UnderlayOffsetX", 0.8f);
+        mat.SetFloat("_UnderlayOffsetY", -0.8f);
+        mat.SetFloat("_UnderlayDilate", 0.2f);
+        if (created) AssetDatabase.CreateAsset(mat, path); else EditorUtility.SetDirty(mat);
         t.fontSharedMaterial = mat;
     }
 
@@ -508,7 +507,8 @@ public static class InventoryUIBuilder
         if (font != null) t.font = font;
         t.text = text;
         // A pixel font stays crisp only at whole multiples of its pixel grid.
-        t.fontSize = pixelFont ? Mathf.Max(8f, Mathf.Round(size / 8f) * 8f) : size;
+        // monogram is drawn on a 16-unit grid: small text = 16, big = 32 (crisp, readable).
+        t.fontSize = pixelFont ? (size >= 14f ? 32f : 16f) : size;
         if (pixelFont) t.fontStyle = FontStyles.Normal;
         t.color = color;
         t.alignment = align;
@@ -554,7 +554,7 @@ public static class InventoryUIBuilder
         iconImage.preserveAspect = true;
         iconImage.enabled = false;
 
-        var count = Label("slot_count", r, "", 2, 22, 32, 12, 8, Cream, TextAlignmentOptions.BottomRight);
+        var count = Label("slot_count", r, "", 2, 19, 31, 15, 8, Cream, TextAlignmentOptions.BottomRight);
         Outlined(count);
         return r;
     }
