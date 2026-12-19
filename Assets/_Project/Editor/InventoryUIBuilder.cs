@@ -22,7 +22,7 @@ using UnityEngine.UI;
 public static class InventoryUIBuilder
 {
     const string Art = "Assets/_Project/Art/UI/LiteUI/";
-    const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt.txt";
+    const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt_v2.txt"; // bump to auto-rebuild once more
     const string CanvasName = "InventoryUI";
     const float ArtScale = 0.5f; // Image.pixelsPerUnitMultiplier: 1 art pixel = 2 canvas units
 
