@@ -1129787,7 +1129787,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
-      propertyPath: health
+      propertyPath: maxHealth
       value: 400
       objectReference: {fileID: 0}
     - target: {fileID: 6299850616020315513, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
