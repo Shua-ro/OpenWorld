@@ -63,6 +63,7 @@ public class PlayerMovement : MonoBehaviour
     float swingTimer, swingRecoveryTimer;
     string currentState;
     SwordSlashVfx slashVfx;
+    AfterimageTrail dashTrail;
     float attackBufferTimer, dashBufferTimer;
 
     bool IsSwinging => swingTimer > 0f;
@@ -88,6 +89,8 @@ public class PlayerMovement : MonoBehaviour
     {
         cam = Camera.main;
         slashVfx = new SwordSlashVfx(transform, GetComponent<SpriteRenderer>());
+        dashTrail = GetComponent<AfterimageTrail>();
+        if (dashTrail == null) dashTrail = gameObject.AddComponent<AfterimageTrail>();
         SetHitboxEnabled(false);
         PlaceHitbox();
     }
@@ -184,6 +187,8 @@ public class PlayerMovement : MonoBehaviour
 
         if (health != null)
             health.MakeInvulnerable(dashInvulnerableTime);
+
+        dashTrail.Play(dashDuration);
     }
 
     // ----------------------------------------------------------------- swing
