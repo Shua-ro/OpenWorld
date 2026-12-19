@@ -3132,12 +3132,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97c3b4383a9df6243b49f6cc0b5fa245, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 5
+  walkSpeed: 5
+  sprintSpeed: 7
+  accelerationTime: 0.06
+  decelerationTime: 0.04
+  dashDistance: 3.5
+  dashDuration: 0.25
+  dashCooldown: 0.6
+  dashInvulnerableTime: 0.12
+  aimWithMouse: 1
+  swingRecovery: 0.05
+  swingMoveMultiplier: 0
+  swordReach: 0.5
+  slashColor: {r: 0.8784314, g: 0.8784314, b: 0.8784314, a: 1}
   swordHitbox: {fileID: 2012626489}
   swordController: {fileID: 9100000, guid: bceb01bf6f4484643a4d28df98e74cb6, type: 2}
   noSwordController: {fileID: 22100000, guid: 2ae2c8389a61ba64b987729bab790fb4, type: 2}
-  lastDirection: {x: 0, y: 0}
   knockbackDuration: 0.2
+  inputBufferTime: 0.12
+  lastDirection: {x: 0, y: 0}
 --- !u!114 &798850024
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3150,10 +3163,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00d029a6f89c741428caa4ab55ee6d32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Die
-  health: 200
-  mobdrops: {fileID: 0}
+  maxHealth: 200
   expWhenKilled: 0
-  playerExperience: {fileID: 0}
 --- !u!114 &798850025
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3810,6 +3821,7 @@ GameObject:
   - component: {fileID: 2002821720}
   - component: {fileID: 2002821719}
   - component: {fileID: 2002821718}
+  - component: {fileID: 2002821723}
   m_Layer: 0
   m_Name: Main Camera (1)
   m_TagString: MainCamera
@@ -3950,6 +3962,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2002821723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2002821717}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c88f5cead0c0b2a4eb05b5900433f8d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.PixelPerfectCamera
+  m_ComponentVersion: 1
+  m_AssetsPPU: 32
+  m_RefResolutionX: 640
+  m_RefResolutionY: 360
+  m_CropFrame: 0
+  m_GridSnapping: 0
+  m_FilterMode: 0
+  m_UpscaleRT: 0
+  m_PixelSnapping: 0
+  m_CropFrameX: 0
+  m_CropFrameY: 0
+  m_StretchFill: 0
 --- !u!1 &2012626488
 GameObject:
   m_ObjectHideFlags: 0

@@ -17008,6 +17008,7 @@ GameObject:
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
   - component: {fileID: 519420033}
+  - component: {fileID: 519420034}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -17148,6 +17149,30 @@ MonoBehaviour:
   target: {fileID: 960902779}
   smoothSpeed: 4
   offset: {x: 0, y: 0, z: -5}
+--- !u!114 &519420034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c88f5cead0c0b2a4eb05b5900433f8d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.PixelPerfectCamera
+  m_ComponentVersion: 1
+  m_AssetsPPU: 32
+  m_RefResolutionX: 640
+  m_RefResolutionY: 360
+  m_CropFrame: 0
+  m_GridSnapping: 0
+  m_FilterMode: 0
+  m_UpscaleRT: 0
+  m_PixelSnapping: 0
+  m_CropFrameX: 0
+  m_CropFrameY: 0
+  m_StretchFill: 0
 --- !u!1001 &521511682
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30718,10 +30743,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00d029a6f89c741428caa4ab55ee6d32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Die
-  health: 200
-  mobdrops: {fileID: 0}
+  maxHealth: 200
   expWhenKilled: 0
-  playerExperience: {fileID: 0}
 --- !u!114 &960902788
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30734,12 +30757,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97c3b4383a9df6243b49f6cc0b5fa245, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 5
+  walkSpeed: 5
+  sprintSpeed: 7
+  accelerationTime: 0.06
+  decelerationTime: 0.04
+  dashDistance: 3.5
+  dashDuration: 0.25
+  dashCooldown: 0.6
+  dashInvulnerableTime: 0.12
+  aimWithMouse: 1
+  swingRecovery: 0.05
+  swingMoveMultiplier: 0
+  swordReach: 0.5
+  slashColor: {r: 0.8784314, g: 0.8784314, b: 0.8784314, a: 1}
   swordHitbox: {fileID: 1896511929}
   swordController: {fileID: 9100000, guid: bceb01bf6f4484643a4d28df98e74cb6, type: 2}
   noSwordController: {fileID: 22100000, guid: 2ae2c8389a61ba64b987729bab790fb4, type: 2}
-  lastDirection: {x: 0, y: 0}
   knockbackDuration: 0.2
+  inputBufferTime: 0.12
+  lastDirection: {x: 0, y: 0}
 --- !u!114 &960902789
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35004,7 +35040,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnterDungeon
   dungeonCanvas: {fileID: 0}
   canvasName: DungeonCanvas
-  interactKey: 102
 --- !u!70 &1142873281
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
