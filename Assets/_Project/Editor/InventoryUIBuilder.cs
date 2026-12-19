@@ -22,7 +22,7 @@ using UnityEngine.UI;
 public static class InventoryUIBuilder
 {
     const string Art = "Assets/_Project/Art/UI/LiteUI/";
-    const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt_v3.txt"; // bump to auto-rebuild once more
+    const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt_v4.txt"; // bump to auto-rebuild once more
     const string CanvasName = "InventoryUI";
     const float ArtScale = 0.5f; // Image.pixelsPerUnitMultiplier: 1 art pixel = 2 canvas units
 
@@ -31,6 +31,11 @@ public static class InventoryUIBuilder
     static readonly Color Faint = new Color32(150, 128, 110, 255);
 
     static TMP_FontAsset font;
+    static bool pixelFont;
+    // Text sizes for the fallback (smooth) font. A pixel font always uses PixelFontSize.
+    const float SmallText = 8, TitleText = 10;
+    static float PixelFontSize = 16;
+    const string PixelFontFolder = "Assets/_Project/Fonts/Pixel/";
 
     static InventoryUIBuilder()
     {
@@ -82,7 +87,10 @@ public static class InventoryUIBuilder
         if (inventory == null || hotbar == null || equipment == null || crafting == null)
             return "Couldn't find InventoryManager / HotbarManager / EquipmentManager / CraftingManager in the UI scene.";
 
-        font = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<TMP_Text>(true))
+        // A pixel font in Fonts/Pixel wins; otherwise the font the UI scene already uses.
+        TMP_FontAsset pixel = PixelFont();
+        pixelFont = pixel != null;
+        font = pixel ?? scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<TMP_Text>(true))
                     .Select(t => t.font).FirstOrDefault(f => f != null) ?? TMP_Settings.defaultFontAsset;
 
         // Old canvas from a previous build (kept until the held icon has moved out).
@@ -183,11 +191,14 @@ public static class InventoryUIBuilder
         for (int i = 0; i < 5; i++)
         {
             var slot = Slot("Slot" + i, bar, i * 38, 0, null);
-            var highlight = Img("highlight", slot, "Gold_Desc_Frame", 0, 0, 36, 36, true).GetComponent<Image>();
+            // Selected slot: the same slot art tinted gold (keeps the icon readable).
+            var highlight = Img("highlight", slot, "Slot", 0, 0, 36, 36, true).GetComponent<Image>();
+            highlight.color = new Color32(232, 184, 88, 255);
             highlight.raycastTarget = false;
             highlight.transform.SetSiblingIndex(0); // under the icon
             hotHighlights[i] = highlight;
             hotIcons[i] = slot.Find("slot_icon").GetComponent<Image>();
+            Label("key", slot, (i + 1).ToString(), 4, 2, 10, 10, SmallText, Cream, TextAlignmentOptions.TopLeft);
         }
 
         // ---- tooltip
@@ -263,16 +274,17 @@ public static class InventoryUIBuilder
         Stretch(hud);
         hud.SetSiblingIndex(0); // under the dim + window
 
-        // ---- top-left: level badge, HP bar, XP bar
-        var status = Img("Status", hud, "Panel_2", 6, 6, 184, 44, true);
+        // ---- top-left: level badge, HP bar (+ numbers), XP bar
+        var status = Img("Status", hud, "Tooltips_Panel", 6, 6, 190, 40, true);
         status.GetComponent<Image>().raycastTarget = false;
-        var badge = Img("LevelBadge", status, "Gold_Desc_Frame", 8, 8, 28, 28, true);
-        var levelText = Label("LevelText", badge, "1", 0, 8, 28, 12, 10, Ink, TextAlignmentOptions.Center);
+        var badge = Img("LevelBadge", status, "Gold_Desc_Frame", 6, 6, 28, 28, true);
+        badge.GetComponent<Image>().raycastTarget = false;
+        var levelText = Label("LevelText", badge, "1", 0, 0, 28, 28, TitleText, Ink, TextAlignmentOptions.Center);
 
-        Image hpFill = Bar("HP", status, "HP_Bar", 42, 10);
-        var hpText = Label("HPText", status, "", 150, 9, 32, 12, 8, Ink, TextAlignmentOptions.Left);
-        Image xpFill = Bar("XP", status, "STM_Bar", 42, 26);
-        Label("XPLabel", status, "XP", 150, 25, 32, 12, 8, Faint, TextAlignmentOptions.Left);
+        Image hpFill = Bar("HP", status, "HP_Bar", 40, 8, 96, 12);
+        var hpText = Label("HPText", status, "", 140, 6, 46, 14, SmallText, Ink, TextAlignmentOptions.Left);
+        Image xpFill = Bar("XP", status, "STM_Bar", 40, 24, 96, 8);
+        Label("XPLabel", status, "XP", 140, 21, 46, 14, SmallText, Faint, TextAlignmentOptions.Left);
 
         var health = Find<HealthGlobeUI>(scene);
         if (health != null) { health.globeFill = hpFill; health.valueText = hpText; EditorUtility.SetDirty(health); }
@@ -280,13 +292,13 @@ public static class InventoryUIBuilder
         if (exp != null) { exp.expFill = xpFill; exp.levelText = levelText; EditorUtility.SetDirty(exp); }
 
         // ---- top-right: drawn minimap
-        var frame = Img("Minimap", hud, "Panel_2", 0, 0, 104, 104, true);
+        var frame = Img("Minimap", hud, "Tooltips_Panel", 0, 0, 96, 96, true);
         frame.anchorMin = frame.anchorMax = frame.pivot = new Vector2(1f, 1f);
         frame.anchoredPosition = new Vector2(-6, -6);
         frame.GetComponent<Image>().raycastTarget = false;
 
         var view = NewRect("View", frame);
-        Place(view, 6, 6, 92, 92);
+        Place(view, 4, 4, 88, 88);
         view.gameObject.AddComponent<RectMask2D>();
         var ground = view.gameObject.AddComponent<Image>(); // shows where the map ends
         ground.color = new Color32(62, 46, 38, 255);
@@ -304,6 +316,7 @@ public static class InventoryUIBuilder
         minimap.mapImage = mapImage;
         minimap.markers = markers;
         minimap.frame = frame.gameObject;
+        minimap.zoom = 1f; // 1 map pixel = 1 canvas unit: shows ~88 tiles across
         MinimapData world = MinimapBaker.Bake(MinimapBaker.WorldScene);
         minimap.maps = world != null ? new[] { world } : new MinimapData[0];
         if (world != null) mapImage.texture = world.map;
@@ -315,11 +328,11 @@ public static class InventoryUIBuilder
     }
 
     /// <summary>A dark bar frame with a coloured fill inside (Image.fillAmount = 0..1).</summary>
-    static Image Bar(string name, Transform parent, string fillSprite, float x, float y)
+    static Image Bar(string name, Transform parent, string fillSprite, float x, float y, float w, float h)
     {
-        var frame = Img(name + "Frame", parent, "Bar_Frame", x, y, 104, 10, true);
+        var frame = Img(name + "Frame", parent, "Bar_Frame", x, y, w, h, true);
         frame.GetComponent<Image>().raycastTarget = false;
-        var fill = Img(name + "Fill", frame, fillSprite, 2, 2, 100, 6, false).GetComponent<Image>();
+        var fill = Img(name + "Fill", frame, fillSprite, 2, 2, w - 4, h - 4, false).GetComponent<Image>();
         fill.type = Image.Type.Filled;
         fill.fillMethod = Image.FillMethod.Horizontal;
         fill.fillOrigin = (int)Image.OriginHorizontal.Left;
@@ -355,6 +368,36 @@ public static class InventoryUIBuilder
         ti.spritePixelsPerUnit = 100;
         ti.spriteBorder = new Vector4(border, border, border, border);
         ti.SaveAndReimport();
+    }
+
+    /// <summary>
+    /// The first .ttf/.otf in Fonts/Pixel, turned into a crisp (non-blurry) TextMeshPro
+    /// font asset next to it. Null if there's no pixel font there.
+    /// </summary>
+    static TMP_FontAsset PixelFont()
+    {
+        if (!AssetDatabase.IsValidFolder(PixelFontFolder.TrimEnd('/'))) return null;
+        string ttf = AssetDatabase.FindAssets("t:Font", new[] { PixelFontFolder.TrimEnd('/') })
+                                  .Select(AssetDatabase.GUIDToAssetPath).FirstOrDefault();
+        if (ttf == null) return null;
+
+        string assetPath = System.IO.Path.ChangeExtension(ttf, null) + " (Pixel).asset";
+        var existing = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(assetPath);
+        if (existing != null) return existing;
+
+        var source = AssetDatabase.LoadAssetAtPath<Font>(ttf);
+        var asset = TMP_FontAsset.CreateFontAsset(source, (int)PixelFontSize, 2,
+            UnityEngine.TextCore.LowLevel.GlyphRenderMode.RASTER_HINTED, 512, 512);
+        if (asset == null) return null;
+        asset.name = System.IO.Path.GetFileNameWithoutExtension(assetPath);
+        AssetDatabase.CreateAsset(asset, assetPath);
+        asset.atlasTexture.name = asset.name + " Atlas";
+        asset.atlasTexture.filterMode = FilterMode.Point;
+        AssetDatabase.AddObjectToAsset(asset.atlasTexture, asset);
+        asset.material.name = asset.name + " Material";
+        AssetDatabase.AddObjectToAsset(asset.material, asset);
+        AssetDatabase.SaveAssets();
+        return asset;
     }
 
     static Sprite Load(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(Art + name + ".png");
@@ -437,7 +480,8 @@ public static class InventoryUIBuilder
         var t = r.gameObject.AddComponent<TextMeshProUGUI>();
         if (font != null) t.font = font;
         t.text = text;
-        t.fontSize = size;
+        t.fontSize = pixelFont ? PixelFontSize : size;
+        if (pixelFont) t.fontStyle = FontStyles.Normal;
         t.color = color;
         t.alignment = align;
         t.textWrappingMode = TextWrappingModes.NoWrap;

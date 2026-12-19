@@ -93,6 +93,39 @@ public static class MinimapBaker
                 colors[y * w + x] = c;
             }
 
+            // Placed objects (trees, houses, props): each shrunk to map pixels and drawn
+            // over the tiles in the game's draw order. Characters, enemies and items are skipped.
+            var props = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<SpriteRenderer>(false))
+                .Where(sr => sr.enabled && sr.sprite != null && IsScenery(sr))
+                .OrderBy(sr => SortingLayer.GetLayerValueFromID(sr.sortingLayerID))
+                .ThenBy(sr => sr.sortingOrder)
+                .ThenByDescending(sr => sr.bounds.center.y);
+            foreach (var sr in props)
+            {
+                Bounds b = sr.bounds;
+                Rect r = sr.sprite.textureRect;
+                if (!readable.ContainsKey(sr.sprite.texture)) Average(sr.sprite, readable); // makes the readable copy
+                Texture2D tex = readable[sr.sprite.texture];
+                int x0 = Mathf.FloorToInt(b.min.x) - min.x, x1 = Mathf.CeilToInt(b.max.x) - min.x;
+                int y0 = Mathf.FloorToInt(b.min.y) - min.y, y1 = Mathf.CeilToInt(b.max.y) - min.y;
+                for (int y = Mathf.Max(0, y0); y < Mathf.Min(h, y1); y++)
+                for (int x = Mathf.Max(0, x0); x < Mathf.Min(w, x1); x++)
+                {
+                    // The part of the sprite that falls inside this 1x1 map pixel.
+                    float u0 = Mathf.Clamp01((min.x + x - b.min.x) / b.size.x), u1 = Mathf.Clamp01((min.x + x + 1 - b.min.x) / b.size.x);
+                    float v0 = Mathf.Clamp01((min.y + y - b.min.y) / b.size.y), v1 = Mathf.Clamp01((min.y + y + 1 - b.min.y) / b.size.y);
+                    if (sr.flipX) { float t = 1f - u0; u0 = 1f - u1; u1 = t; }
+                    if (sr.flipY) { float t = 1f - v0; v0 = 1f - v1; v1 = t; }
+                    int px0 = (int)(r.x + u0 * r.width), px1 = Mathf.Max(px0 + 1, (int)(r.x + u1 * r.width));
+                    int py0 = (int)(r.y + v0 * r.height), py1 = Mathf.Max(py0 + 1, (int)(r.y + v1 * r.height));
+                    Color avg = BlockAverage(tex, px0, py0, px1 - px0, py1 - py0) * sr.color;
+                    if (avg.a < 0.35f) continue; // mostly empty here: let the ground show
+                    int i = y * w + x;
+                    colors[i] = Color.Lerp(colors[i], new Color(avg.r, avg.g, avg.b, 1f), Mathf.Clamp01(avg.a * 1.3f));
+                    solid[i] = true; // outline props too, so they read as shapes
+                }
+            }
+
             // Darker outline where solid things meet open ground, so buildings read clearly.
             var outlined = (Color[])colors.Clone();
             for (int y = 1; y < h - 1; y++)
@@ -143,6 +176,30 @@ public static class MinimapBaker
         {
             if (openedHere) EditorSceneManager.CloseScene(scene, true);
         }
+    }
+
+    /// <summary>Scenery = not a character, enemy, NPC, item, or anything on the player.</summary>
+    static bool IsScenery(SpriteRenderer sr)
+    {
+        if (sr.GetComponentInParent<Health>() != null) return false;          // player + enemies
+        if (sr.GetComponentInParent<ItemPickup>() != null) return false;
+        if (sr.GetComponentInParent<Player>() != null) return false;
+        for (Transform t = sr.transform; t != null; t = t.parent)
+            if (t.CompareTag("Npc") || t.CompareTag("Item") || t.CompareTag("Enemy") || t.CompareTag("Player")) return false;
+        return true;
+    }
+
+    /// <summary>Alpha-weighted average colour of a block of pixels; alpha = coverage.</summary>
+    static Color BlockAverage(Texture2D tex, int x, int y, int bw, int bh)
+    {
+        x = Mathf.Clamp(x, 0, tex.width - 1); y = Mathf.Clamp(y, 0, tex.height - 1);
+        bw = Mathf.Clamp(bw, 1, tex.width - x); bh = Mathf.Clamp(bh, 1, tex.height - y);
+        Color[] px = tex.GetPixels(x, y, bw, bh);
+        float a = 0f; Vector3 sum = Vector3.zero;
+        foreach (var c in px) { a += c.a; sum += new Vector3(c.r, c.g, c.b) * c.a; }
+        if (a <= 0f) return Color.clear;
+        sum /= a;
+        return new Color(sum.x, sum.y, sum.z, a / px.Length);
     }
 
     /// <summary>Average colour of a sprite; alpha = how much of it is covered.</summary>
