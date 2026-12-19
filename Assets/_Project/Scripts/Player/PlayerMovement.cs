@@ -30,8 +30,8 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Sword swing (left click)")]
     [Tooltip("Swing toward the mouse cursor instead of the way you're facing")] public bool aimWithMouse = true;
-    [Tooltip("How long a swing lasts before you can swing again")] public float swingDuration = 0.25f;
-    [Tooltip("Movement speed while swinging, as a fraction of walk speed")] [Range(0f, 1f)] public float swingMoveMultiplier = 0.35f;
+    [Tooltip("Short pause after a swing before the next one can start")] public float swingRecovery = 0.05f;
+    [Tooltip("Movement speed while swinging, as a fraction of walk speed. 0 = stand still while swinging")] [Range(0f, 1f)] public float swingMoveMultiplier = 0f;
     public float swordReach = 0.5f;
     public Transform swordHitbox;
     public RuntimeAnimatorController swordController;
@@ -58,7 +58,8 @@ public class PlayerMovement : MonoBehaviour
     float knockbackTimer;
     float dashTimer, dashCooldownTimer;
     Vector2 dashVelocity;
-    float swingTimer;
+    float swingTimer, swingRecoveryTimer;
+    string currentState;
     float attackBufferTimer, dashBufferTimer;
 
     bool IsSwinging => swingTimer > 0f;
@@ -150,6 +151,7 @@ public class PlayerMovement : MonoBehaviour
         attackBufferTimer -= dt;
         dashBufferTimer -= dt;
         dashCooldownTimer -= dt;
+        swingRecoveryTimer -= dt;
 
         if (IsDashing)
             dashTimer -= dt;
@@ -183,7 +185,7 @@ public class PlayerMovement : MonoBehaviour
 
     bool HasWeapon => PlayerCombatStats.Instance != null && PlayerCombatStats.Instance.HasWeapon;
 
-    bool CanSwing() => HasWeapon && !IsSwinging && !IsDashing && !IsKnockedBack;
+    bool CanSwing() => HasWeapon && !IsSwinging && !IsDashing && !IsKnockedBack && swingRecoveryTimer <= 0f;
 
     void StartSwing()
     {
@@ -193,18 +195,27 @@ public class PlayerMovement : MonoBehaviour
         Vector2 aim = aimWithMouse ? DirectionToMouse() : lastDirection;
         if (aim != Vector2.zero) SetFacing(ToFacing(aim));
 
-        swingTimer = swingDuration;
+        string state = "Sword_Swing_" + facing;
+        swingTimer = ClipLength(state, 0.15f); // the swing lasts exactly as long as its animation
         PlaceHitbox();
-        anim.SetBool("isMoving", false); // so the walk transitions don't cut the swing short
-        anim.Play("Sword_Swing_" + facing, 0, 0f);
+        PlayState(state, restart: true);
         SetHitboxEnabled(true); // the animation's disableHitbox event (or EndSwing) turns it off
     }
 
     void EndSwing()
     {
         swingTimer = 0f;
+        swingRecoveryTimer = swingRecovery;
         SetHitboxEnabled(false); // safety: never leave the hitbox on
-        PlayLocomotionState();
+        currentState = null;     // UpdateAnimator picks the right walk/idle pose this frame
+    }
+
+    float ClipLength(string clipName, float fallback)
+    {
+        if (anim.runtimeAnimatorController == null) return fallback;
+        foreach (AnimationClip clip in anim.runtimeAnimatorController.animationClips)
+            if (clip.name == clipName) return clip.length;
+        return fallback;
     }
 
     Vector2 DirectionToMouse()
@@ -258,30 +269,35 @@ public class PlayerMovement : MonoBehaviour
 
     // ------------------------------------------------------------- animation
 
+    // The code picks the animation state directly (no Animator parameters or
+    // transitions), so poses switch instantly and can't fight with the swing.
     void UpdateAnimator()
     {
         if (IsSwinging) return; // let the swing play out untouched
 
         bool moving = moveInput != Vector2.zero || IsDashing;
-        Vector2 animDir = moving ? lastDirection : Vector2.zero;
-        anim.SetFloat("MoveX", animDir.x);
-        anim.SetFloat("MoveY", animDir.y);
-        anim.SetBool("isMoving", moving);
+        PlayState((moving ? "Player_Walk_" : "Idle_") + facing);
     }
 
-    void PlayLocomotionState()
+    void PlayState(string state, bool restart = false)
     {
-        bool moving = moveInput != Vector2.zero;
-        string state = (moving ? "Player_Walk_" : "Idle_") + facing;
-        if (anim.HasState(0, Animator.StringToHash(state)))
-            anim.Play(state, 0, 0f);
+        if (!restart && state == currentState) return;
+
+        int hash = Animator.StringToHash(state);
+        if (!anim.HasState(0, hash)) return;
+
+        anim.Play(hash, 0, 0f);
+        currentState = state;
     }
 
     void UpdateWeaponController()
     {
         RuntimeAnimatorController wanted = HasWeapon ? swordController : noSwordController;
         if (wanted != null && anim.runtimeAnimatorController != wanted)
+        {
             anim.runtimeAnimatorController = wanted;
+            currentState = null; // replay the current pose on the new controller
+        }
     }
 
     // ------------------------------------------------------------- knockback
