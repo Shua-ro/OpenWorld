@@ -114,3 +114,5 @@ ProjectSettings/Packages/com.unity.learn.iet-framework/Settings.json
 .vsconfig
 ProjectSettings/ProjectAuditorSettings.asset
 ProjectSettings/Packages/com.unity.learn.iet-framework/Settings.json
+# Devlog videos (kept on Google Drive, too big for git)
+/Devlog/

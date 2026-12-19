@@ -10,12 +10,26 @@ using UnityEngine.UI;
 /// Each slot in the UI is a Button with two children:
 ///   "slot_icon"  (Image)    - the item's icon
 ///   "slot_count" (TMP_Text) - the stack size (optional)
+///   "slot_hint"  (any)      - faint silhouette shown only while empty (optional)
 /// Shared by the inventory, hotbar, crafting grid and equipment panel.
 /// </summary>
 public class SlotGridView
 {
     readonly Image[] icons;
     readonly TMP_Text[] countTexts;
+    readonly GameObject[] hints;
+    readonly Transform[] slotTransforms;
+
+    // Which item each slot on screen shows, so tooltips can ask "what is under the mouse?".
+    static readonly Dictionary<Transform, Item> shown = new Dictionary<Transform, Item>();
+
+    /// <summary>The item a slot (or any child of it) is showing, or null.</summary>
+    public static Item ItemShownAt(Transform t)
+    {
+        for (; t != null; t = t.parent)
+            if (shown.TryGetValue(t, out Item item)) return item;
+        return null;
+    }
 
     public int Count => icons.Length;
 
@@ -26,10 +40,15 @@ public class SlotGridView
     {
         icons = new Image[slots.Count];
         countTexts = new TMP_Text[slots.Count];
+        hints = new GameObject[slots.Count];
+        slotTransforms = new Transform[slots.Count];
 
         for (int i = 0; i < slots.Count; i++)
         {
             Transform slot = slots[i];
+            slotTransforms[i] = slot;
+            Transform hint = slot.Find("slot_hint"); // optional faint silhouette shown while empty
+            if (hint != null) hints[i] = hint.gameObject;
 
             if (iconOverrides != null && i < iconOverrides.Count && iconOverrides[i] != null)
                 icons[i] = iconOverrides[i];
@@ -66,6 +85,8 @@ public class SlotGridView
     public void Refresh(int index, Item item, int count)
     {
         bool hasItem = item != null;
+        if (hints[index] != null) hints[index].SetActive(!hasItem);
+        if (slotTransforms[index] != null) shown[slotTransforms[index]] = item;
 
         Image icon = icons[index];
         if (icon != null)

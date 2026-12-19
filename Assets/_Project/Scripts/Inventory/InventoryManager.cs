@@ -59,7 +59,7 @@ public class InventoryManager : MonoBehaviour
         if (GameInput.ToggleInventoryPressed)
             SetOpen(!IsOpen);
 
-        if (!Hand.IsEmpty)
+        if (!Hand.IsEmpty && heldIcon != null)
             heldIcon.transform.position = GameInput.PointerPosition;
     }
 
@@ -83,9 +83,9 @@ public class InventoryManager : MonoBehaviour
             ReturnHeldItem();
 
         IsOpen = open;
-        inventoryMain.SetActive(open);
-        craftingMain.SetActive(open);
-        bgTransparent.SetActive(open);
+        if (inventoryMain != null) inventoryMain.SetActive(open);
+        if (craftingMain != null) craftingMain.SetActive(open);
+        if (bgTransparent != null) bgTransparent.SetActive(open);
     }
 
     /// <summary>Put whatever is on the cursor back into the bag (or hotbar) when closing.</summary>
@@ -118,7 +118,7 @@ public class InventoryManager : MonoBehaviour
         if (heldIcon == null) return;
 
         heldIcon.gameObject.SetActive(!Hand.IsEmpty);
-        if (!Hand.IsEmpty)
+        if (!Hand.IsEmpty && heldIcon != null)
         {
             heldIcon.sprite = Hand.Item.icon;
             heldIcon.transform.position = GameInput.PointerPosition;
