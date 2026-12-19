@@ -208,3 +208,4 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 - The swing aims at the mouse when `PlayerMovement.aimWithMouse` is on, locks facing for the swing, and slows movement instead of stopping it.
 - All tuning numbers are on the PlayerMovement component in the Inspector. `Health.MakeInvulnerable(seconds)` provides i-frames; `TakeDamage` returns false for a dodged hit.
 - Tools > OpenWorld > Add Pixel Perfect Camera sets up the main camera for 32 pixels-per-unit art.
+- Slash effect: `SwordSlashVfx` (plain C# helper inside PlayerMovement) draws the slash at the exact aim angle and mirrors every other swing. Frames come from the equipped weapon's `WeaponData.slashFrames` (sword lvl1 base, lvl2 green, lvl3 red; art in `Assets/_Project/VFX/Crescent`, "Crescent" by anton_chi, free for commercial use, no resale of the sprites), falling back to `PlayerMovement.slashFrames`.

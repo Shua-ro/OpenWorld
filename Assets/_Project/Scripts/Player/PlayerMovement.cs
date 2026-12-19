@@ -33,6 +33,8 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("Short pause after a swing before the next one can start")] public float swingRecovery = 0.05f;
     [Tooltip("Movement speed while swinging, as a fraction of walk speed. 0 = stand still while swinging")] [Range(0f, 1f)] public float swingMoveMultiplier = 0f;
     public float swordReach = 0.5f;
+    [Tooltip("Fallback slash frames if the equipped weapon has none of its own.")]
+    public Sprite[] slashFrames;
     public Transform swordHitbox;
     public RuntimeAnimatorController swordController;
     public RuntimeAnimatorController noSwordController;
@@ -60,6 +62,7 @@ public class PlayerMovement : MonoBehaviour
     Vector2 dashVelocity;
     float swingTimer, swingRecoveryTimer;
     string currentState;
+    SwordSlashVfx slashVfx;
     float attackBufferTimer, dashBufferTimer;
 
     bool IsSwinging => swingTimer > 0f;
@@ -84,6 +87,7 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         cam = Camera.main;
+        slashVfx = new SwordSlashVfx(transform, GetComponent<SpriteRenderer>());
         SetHitboxEnabled(false);
         PlaceHitbox();
     }
@@ -101,6 +105,7 @@ public class PlayerMovement : MonoBehaviour
 
         UpdateFacingFromMovement();
         UpdateAnimator();
+        slashVfx?.Tick(Time.deltaTime);
     }
 
     void FixedUpdate()
@@ -191,15 +196,35 @@ public class PlayerMovement : MonoBehaviour
     {
         attackBufferTimer = 0f;
 
-        // Face where we're attacking, then lock facing for the whole swing.
+        // Face where we're attacking (body uses the nearest of 4 directions),
+        // then lock facing for the whole swing.
         Vector2 aim = aimWithMouse ? DirectionToMouse() : lastDirection;
-        if (aim != Vector2.zero) SetFacing(ToFacing(aim));
+        if (aim == Vector2.zero) aim = lastDirection;
+        SetFacing(ToFacing(aim));
 
         string state = "Sword_Swing_" + facing;
         swingTimer = ClipLength(state, 0.15f); // the swing lasts exactly as long as its animation
-        PlaceHitbox();
+        AimHitbox(aim);
         PlayState(state, restart: true);
         SetHitboxEnabled(true); // the animation's disableHitbox event (or EndSwing) turns it off
+
+        // The slash effect and hitbox point at the exact aim angle.
+        slashVfx?.Play(CurrentSlashFrames(), aim, swordReach, swingTimer);
+    }
+
+    Sprite[] CurrentSlashFrames()
+    {
+        var weapon = PlayerCombatStats.Instance != null ? PlayerCombatStats.Instance.CurrentWeapon : null;
+        return weapon != null && weapon.slashFrames != null && weapon.slashFrames.Length > 0 ? weapon.slashFrames : slashFrames;
+    }
+
+    void AimHitbox(Vector2 aim)
+    {
+        if (swordHitbox == null) return;
+
+        aim.Normalize();
+        swordHitbox.localPosition = aim * swordReach;
+        swordHitbox.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg);
     }
 
     void EndSwing()
@@ -207,6 +232,7 @@ public class PlayerMovement : MonoBehaviour
         swingTimer = 0f;
         swingRecoveryTimer = swingRecovery;
         SetHitboxEnabled(false); // safety: never leave the hitbox on
+        slashVfx?.Stop();
         currentState = null;     // UpdateAnimator picks the right walk/idle pose this frame
     }
 
@@ -264,7 +290,7 @@ public class PlayerMovement : MonoBehaviour
     void PlaceHitbox()
     {
         if (swordHitbox != null)
-            swordHitbox.localPosition = lastDirection * swordReach;
+            AimHitbox(lastDirection);
     }
 
     // ------------------------------------------------------------- animation

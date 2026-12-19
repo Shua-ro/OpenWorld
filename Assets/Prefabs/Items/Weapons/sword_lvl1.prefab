@@ -191,3 +191,9 @@ MonoBehaviour:
     meleeAttack: 10
     magicAttack: 0
     attackRange: 5
+    slashFrames:
+    - {fileID: 4757645207231064379, guid: ee1532c8350bd08daa892a533f24ea7b, type: 3}
+    - {fileID: 5682696904674378513, guid: ee1532c8350bd08daa892a533f24ea7b, type: 3}
+    - {fileID: -5286251306403156646, guid: ee1532c8350bd08daa892a533f24ea7b, type: 3}
+    - {fileID: 3488555502519147866, guid: ee1532c8350bd08daa892a533f24ea7b, type: 3}
+    - {fileID: -6607240825473378293, guid: ee1532c8350bd08daa892a533f24ea7b, type: 3}
