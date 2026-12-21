@@ -136,7 +136,23 @@ public static class RouteBuilder
             Prop(route, Fence + (leftEnd ? 186 : rightEnd ? 187 : 184), At(x, -92), false);
         }
         Prop(route, "TX Props_33", At(18, -92), true); Prop(route, "TX Props_33", At(21, -92), true); // gate pillars
-        Prop(route, "TX Props_37", At(20, -101), true);                                    // village square altar/well
+        // Waypoint in the clearing -> the village plot (a 4x4 grass patch far east, made once; design it by hand).
+        var plot = scene.GetRootGameObjects().FirstOrDefault(g => g.name == "VillagePlot");
+        if (plot == null)
+        {
+            plot = new GameObject("VillagePlot");
+            for (int x = 100; x <= 103; x++) for (int y = 0; y <= 3; y++) ground.SetTile(new Vector3Int(x, y, 0), grass);
+            for (int x = 99; x <= 104; x++) for (int y = -1; y <= 4; y++)
+                if (x == 99 || x == 104 || y == -1 || y == 4) collision.SetTile(new Vector3Int(x, y, 0), blocker);
+            var arrive = new GameObject("VillageArrival"); arrive.transform.SetParent(plot.transform, false);
+            arrive.transform.position = new Vector3(102f, 2f, 0f);
+        }
+        var roadArrival = new GameObject("RoadArrival"); roadArrival.transform.SetParent(route.transform, false);
+        roadArrival.transform.position = At(20, -98);
+        MakeWaypoint(route, "Waypoint_ToVillage", At(20, -101), plot.transform.Find("VillageArrival"));
+        var back = plot.transform.Find("Waypoint_ToRoad");
+        if (back == null) MakeWaypoint(plot, "Waypoint_ToRoad", new Vector3(102f, 2f, 0f), roadArrival.transform);
+        else back.GetComponent<Waypoint>().destination = roadArrival.transform;
 
         // Plants on open grass (no collider): tufts, bushes, pebbles.
         string[] deco = { "TX Plant_9", "TX Plant_11", "TX Plant_14", "TX Plant_17", "TX Plant_20", "TX Plant_3", "TX Plant_5", "TX Props_44", "TX Props_50" };
@@ -216,6 +232,23 @@ public static class RouteBuilder
     }
 
     // Root sits at the sprite's base (y-sorts like the trees); optional collider at the base.
+    static void MakeWaypoint(GameObject parent, string name, Vector3 pos, Transform destination)
+    {
+        var root = new GameObject(name);
+        root.transform.SetParent(parent.transform, false);
+        root.transform.position = pos;
+        var pad = new GameObject("Pedestal"); pad.transform.SetParent(root.transform, false);
+        var pr = pad.AddComponent<SpriteRenderer>(); pr.sprite = FindSprite("TX Props_37"); pr.sortingLayerName = "Ground2"; // flat: always under the player
+        var crystal = new GameObject("Crystal"); crystal.transform.SetParent(root.transform, false);
+        crystal.transform.localPosition = new Vector3(0, 0.45f, 0);
+        crystal.transform.localScale = Vector3.one * 1.6f;
+        var cr = crystal.AddComponent<SpriteRenderer>();
+        cr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Items/ManaStone_F.png");
+        cr.sortingLayerName = "Players";
+        var trigger = root.AddComponent<CircleCollider2D>(); trigger.isTrigger = true; trigger.radius = 1f;
+        var wp = root.AddComponent<Waypoint>(); wp.destination = destination; wp.crystal = crystal.transform;
+    }
+
     static void Prop(GameObject parent, string sprite, Vector3 pos, bool collider)
     {
         var sp = FindSprite(sprite);

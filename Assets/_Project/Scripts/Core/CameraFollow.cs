@@ -17,6 +17,13 @@ public class CameraFollow : MonoBehaviour
             target = Player.Instance.transform;
     }
 
+    /// <summary>Jump every following camera straight to its target (after a teleport).</summary>
+    public static void SnapAll()
+    {
+        foreach (var c in FindObjectsByType<CameraFollow>(FindObjectsSortMode.None))
+            if (c.target != null) c.transform.position = c.target.position + c.offset;
+    }
+
     void LateUpdate()
     {
         if (target == null) return;

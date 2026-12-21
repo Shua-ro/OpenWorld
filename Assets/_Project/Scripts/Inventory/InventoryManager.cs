@@ -83,6 +83,7 @@ public class InventoryManager : MonoBehaviour
             ReturnHeldItem();
 
         IsOpen = open;
+        if (open) GamePause.Request(this); else GamePause.Release(this); // the world stops while the bag is open
         if (inventoryMain != null) inventoryMain.SetActive(open);
         if (craftingMain != null) craftingMain.SetActive(open);
         if (bgTransparent != null) bgTransparent.SetActive(open);
