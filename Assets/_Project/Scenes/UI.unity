@@ -3197,13 +3197,13 @@ MonoBehaviour:
   currentSelected: 1
   inventoryManager: {fileID: 1443169032}
   itemDatabase:
-  - itemName: Sword Level 2
+  - itemName: Sword Level 1
     itemType: Weapon
     prefab: {fileID: 6514082756573883179, guid: 6f44eebbb10c362499712b11ff12f3bb, type: 3}
-  - itemName: Sword Level 3
+  - itemName: Sword Level 2
     itemType: Weapon
     prefab: {fileID: 6394776586529296840, guid: 84bfef1c7bad1b84192aee2f3babf5b3, type: 3}
-  - itemName: Sword Level 4
+  - itemName: Sword Level 3
     itemType: Weapon
     prefab: {fileID: 7269754460090501036, guid: dcad8007d553e3d4b96986f8e7e69f26, type: 3}
   - itemName: ManaStoneFGrade

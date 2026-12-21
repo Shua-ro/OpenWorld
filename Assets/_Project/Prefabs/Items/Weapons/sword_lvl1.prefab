@@ -110,7 +110,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
   item:
-    itemName: Sword Level 2
+    itemName: Sword Level 1
     icon: {fileID: -2438388176889101226, guid: 7df0f695fbc13d34486bdfe04e1ac43e, type: 3}
     itemType: Weapon
     worldPrefab: {fileID: 6514082756573883179}
