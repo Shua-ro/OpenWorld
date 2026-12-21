@@ -18839,7 +18839,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1978632901}
     m_Modifications:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -215877,7 +215877,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1978632901}
     m_Modifications:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -373291,7 +373291,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1978632901}
     m_Modifications:
     - target: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -453744,6 +453744,9 @@ Transform:
   - {fileID: 1538190036}
   - {fileID: 796105947}
   - {fileID: 1342520518}
+  - {fileID: 1935983990}
+  - {fileID: 223991179}
+  - {fileID: 1615763351}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1978974311
@@ -467480,6 +467483,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8061465534593070351, guid: 15a12a5344f8cab46afb805ea3b43390, type: 3}
   m_PrefabInstance: {fileID: 2147182653}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1935983990 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+  m_PrefabInstance: {fileID: 1935983989}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &223991179 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+  m_PrefabInstance: {fileID: 223991178}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1615763351 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2780318467094683123, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+  m_PrefabInstance: {fileID: 1615763350}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -467496,7 +467514,4 @@ SceneRoots:
   - {fileID: 385738257}
   - {fileID: 1070836663}
   - {fileID: 1497042657}
-  - {fileID: 1935983989}
-  - {fileID: 223991178}
-  - {fileID: 1615763350}
   - {fileID: 1978632901}
