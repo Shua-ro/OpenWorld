@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MinimapData
   sceneName: WorldMap
   map: {fileID: 2800000, guid: 6adadacc392a5174eac6da8436c1f234, type: 3}
-  worldMin: {x: -13, y: -11}
+  worldMin: {x: -15, y: -127}
   pixelsPerUnit: 1

@@ -191,7 +191,7 @@ public static class WorldKit
         EditorUtility.DisplayDialog("World Kit", "Added the Collision tilemap.\nOpen Window > 2D > Tile Palette, drag " + KitFolder + "/Blocker.asset into a palette, set Active Tilemap to Collision and paint walls.\nRed shows in the editor only.", "OK");
     }
 
-    static Tile BlockerTile()
+    internal static Tile BlockerTile()
     {
         string tilePath = KitFolder + "/Blocker.asset", pngPath = KitFolder + "/Blocker.png";
         var tile = AssetDatabase.LoadAssetAtPath<Tile>(tilePath);
