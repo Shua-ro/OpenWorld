@@ -19,7 +19,7 @@ using UnityEngine.UI;
 /// automatically on the first Unity load after it was added.
 /// </summary>
 [InitializeOnLoad]
-public static class InventoryUIBuilder
+public static partial class InventoryUIBuilder
 {
     const string Art = "Assets/_Project/Art/UI/LiteUI/";
     const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt_v7.txt"; // bump to auto-rebuild once more

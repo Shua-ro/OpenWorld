@@ -26,6 +26,13 @@ public static class GameInput
     /// <summary>F, the frame it is pressed (portals).</summary>
     public static bool InteractPressed => Keys != null && Keys.fKey.wasPressedThisFrame;
     /// <summary>F, while held (talking to NPCs from a physics trigger).</summary>
+    // Dialogue: advance with F, Space or Enter; pick choices with W/S or arrows; Esc closes.
+    public static bool AdvancePressed => Keys != null && (Keys.fKey.wasPressedThisFrame || Keys.spaceKey.wasPressedThisFrame || Keys.enterKey.wasPressedThisFrame);
+    public static bool ClickPressed => MouseDevice != null && MouseDevice.leftButton.wasPressedThisFrame;
+    public static bool CancelPressed => Keys != null && Keys.escapeKey.wasPressedThisFrame;
+    public static bool MenuUpPressed => Keys != null && (Keys.wKey.wasPressedThisFrame || Keys.upArrowKey.wasPressedThisFrame);
+    public static bool MenuDownPressed => Keys != null && (Keys.sKey.wasPressedThisFrame || Keys.downArrowKey.wasPressedThisFrame);
+
     public static bool InteractHeld => Keys != null && Keys.fKey.isPressed;
 
     // --- Inventory ----------------------------------------------------------

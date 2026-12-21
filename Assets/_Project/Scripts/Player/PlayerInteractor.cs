@@ -1,13 +1,16 @@
 using UnityEngine;
 
 /// <summary>
-/// The area around the player that picks up items and lets you talk to NPCs.
+/// The area around the player that picks up items and lets you talk to NPCs (F).
 /// (This used to be "InteractablePlayerAreaCollider".)
 /// </summary>
 public class PlayerInteractor : MonoBehaviour
 {
+    Collider2D nearbyNpc;
+
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (other.CompareTag("Npc")) { nearbyNpc = other; return; }
         if (!other.CompareTag("Item")) return;
 
         ItemPickup pickup = other.GetComponent<ItemPickup>();
@@ -17,11 +20,17 @@ public class PlayerInteractor : MonoBehaviour
             Destroy(other.gameObject);
     }
 
-    void OnTriggerStay2D(Collider2D other)
+    void OnTriggerExit2D(Collider2D other)
     {
-        if (!other.CompareTag("Npc")) return;
+        if (other == nearbyNpc) nearbyNpc = null;
+    }
 
-        if (GameInput.InteractHeld && DialogueSystem.Instance != null)
-            DialogueSystem.Instance.EnterDialogue(other);
+    // Input is read in Update (not the physics step) so one F press opens it exactly once.
+    void Update()
+    {
+        var dialogue = DialogueSystem.Instance;
+        if (nearbyNpc == null || dialogue == null || dialogue.IsOpen) return;
+        if (dialogue.ClosedFrame == Time.frameCount) return; // the F that closed it
+        if (GameInput.InteractPressed) dialogue.EnterDialogue(nearbyNpc);
     }
 }

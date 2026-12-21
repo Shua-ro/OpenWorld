@@ -1,44 +1,204 @@
+using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The NPC dialogue box. PlayerInteractor opens it when you press F next to an NPC.
-/// (This used to be "DialougeSystem".)
+/// Global NPC conversation box. Built by Tools > OpenWorld > Build Dialogue UI.
+/// Start one with StartDialogue(npc) (PlayerInteractor does this on F).
+/// Pauses the game, hides the HUD, types text out, shows choices, sets story flags.
 /// </summary>
 public class DialogueSystem : MonoBehaviour
 {
     public static DialogueSystem Instance { get; private set; }
+    public static event Action Started, Ended;
 
-    public GameObject DialogueSys;
-    public Image npcSprite;
+    [Header("UI (set by the builder)")]
+    public GameObject DialogueSys;          // the whole box: shown while talking
+    public Image npcSprite;                 // portrait
+    public TMP_Text nameText, bodyText;
+    public RectTransform continueArrow;
+    public RectTransform choicePanel;
+    public Image[] choiceRows = new Image[0];
+    public TMP_Text[] choiceTexts = new TMP_Text[0];
+    [Tooltip("Faded out while talking (the HUD / hotbar canvas).")]
+    public CanvasGroup[] hideWhileTalking = new CanvasGroup[0];
 
-    void Awake()
-    {
-        Instance = this;
-    }
+    [Header("Feel")]
+    public float secondsPerChar = 0.035f;
+    public Color choiceHighlight = new Color(1f, 0.85f, 0.55f, 0.6f);
+    [Tooltip("Used by NPCs without an NpcDialogue or conversation.")]
+    public DialogueData fallbackDialogue;
+
+    public bool IsOpen { get; private set; }
+    /// <summary>Frame the box closed on, so the same F press doesn't reopen it.</summary>
+    public int ClosedFrame { get; private set; } = -1;
+
+    DialogueData data;
+    string npcName;
+    Sprite npcPortrait;
+    int line, visible, selected, openedFrame;
+    float typeTimer;
+    bool typing;
+    Vector2 arrowHome;
+
+    void Awake() => Instance = this;
 
     void Start()
     {
-        if (DialogueSys != null)
-            DialogueSys.SetActive(false);
+        if (DialogueSys != null) DialogueSys.SetActive(false);
+        if (continueArrow != null) arrowHome = continueArrow.anchoredPosition;
     }
 
+    // ------------------------------------------------------------ open / close
+
+    /// <summary>Old entry point (collider of an NPC tagged "Npc").</summary>
     public void EnterDialogue(Collider2D npc)
     {
-        if (DialogueSys != null)
-            DialogueSys.SetActive(true);
-        GamePause.Request(this);
-
-        SpriteRenderer npcRenderer = npc.GetComponentInParent<SpriteRenderer>();
-        if (npcSprite != null && npcRenderer != null)
-            npcSprite.sprite = npcRenderer.sprite;
+        var talk = npc.GetComponentInParent<NpcDialogue>();
+        if (talk != null) { StartDialogue(talk); return; }
+        var sr = npc.GetComponentInParent<SpriteRenderer>();
+        StartDialogue(fallbackDialogue, npc.name, sr != null ? sr.sprite : null);
     }
 
-    // Wired to the dialogue's quit button in the UI scene: keep this name.
+    public void StartDialogue(NpcDialogue npc) =>
+        StartDialogue(npc.dialogue != null ? npc.dialogue : fallbackDialogue, npc.DisplayName, npc.Portrait);
+
+    public void StartDialogue(DialogueData dialogue, string speakerName, Sprite portrait)
+    {
+        if (IsOpen || dialogue == null || dialogue.lines.Length == 0) return;
+        data = dialogue; npcName = speakerName; npcPortrait = portrait;
+        IsOpen = true;
+        openedFrame = Time.frameCount;
+        if (DialogueSys != null) DialogueSys.SetActive(true);
+        foreach (var g in hideWhileTalking) if (g != null) { g.alpha = 0f; g.blocksRaycasts = false; }
+        GamePause.Request(this);
+        Started?.Invoke();
+        ShowLine(0);
+    }
+
+    // Wired to the old quit button in the UI scene: keep this name.
     public void QuitDialogue()
     {
-        if (DialogueSys != null)
-            DialogueSys.SetActive(false);
+        if (!IsOpen) return;
+        IsOpen = false;
+        ClosedFrame = Time.frameCount;
+        if (DialogueSys != null) DialogueSys.SetActive(false);
+        foreach (var g in hideWhileTalking) if (g != null) { g.alpha = 1f; g.blocksRaycasts = true; }
         GamePause.Release(this);
+        Ended?.Invoke();
+    }
+
+    // ------------------------------------------------------------ flow
+
+    void ShowLine(int index)
+    {
+        if (index < 0 || index >= data.lines.Length) { QuitDialogue(); return; }
+        line = index;
+        var l = data.lines[line];
+        StoryFlags.Set(l.setFlag);
+
+        if (nameText != null) nameText.text = string.IsNullOrEmpty(l.speaker) ? npcName : l.speaker;
+        if (npcSprite != null)
+        {
+            npcSprite.sprite = l.portrait != null ? l.portrait : npcPortrait;
+            npcSprite.enabled = npcSprite.sprite != null;
+        }
+        if (bodyText != null) { bodyText.text = l.text; bodyText.maxVisibleCharacters = 0; bodyText.ForceMeshUpdate(); }
+        visible = 0; typeTimer = 0f; typing = true;
+        SetChoices(false);
+        if (continueArrow != null) continueArrow.gameObject.SetActive(false);
+    }
+
+    void FinishTyping()
+    {
+        typing = false;
+        if (bodyText != null) bodyText.maxVisibleCharacters = int.MaxValue;
+        bool hasChoices = data.lines[line].choices.Length > 0;
+        SetChoices(hasChoices);
+        if (continueArrow != null) continueArrow.gameObject.SetActive(!hasChoices);
+    }
+
+    void Next()
+    {
+        var l = data.lines[line];
+        if (l.endHere) QuitDialogue(); else ShowLine(line + 1);
+    }
+
+    /// <summary>Wired to each choice row's button.</summary>
+    public void Choose(int index)
+    {
+        if (!IsOpen || typing) return;
+        var choices = data.lines[line].choices;
+        if (index < 0 || index >= choices.Length) return;
+        StoryFlags.Set(choices[index].setFlag);
+        ShowLine(choices[index].goTo); // -1 ends
+    }
+
+    void SetChoices(bool show)
+    {
+        var choices = data.lines[line].choices;
+        int count = show ? Mathf.Min(choices.Length, choiceRows.Length) : 0;
+        if (choicePanel != null)
+        {
+            choicePanel.gameObject.SetActive(count > 0);
+            choicePanel.sizeDelta = new Vector2(choicePanel.sizeDelta.x, 12 + count * 18);
+        }
+        for (int i = 0; i < choiceRows.Length; i++)
+        {
+            choiceRows[i].gameObject.SetActive(i < count);
+            if (i < count) choiceTexts[i].text = choices[i].text;
+        }
+        selected = 0;
+        Highlight();
+    }
+
+    void Highlight()
+    {
+        for (int i = 0; i < choiceRows.Length; i++)
+            choiceRows[i].color = i == selected ? choiceHighlight : Color.clear;
+    }
+
+    // ------------------------------------------------------------ input + typing (unscaled: the game is paused)
+
+    void Update()
+    {
+        if (!IsOpen || Time.frameCount == openedFrame) return;
+
+        if (GameInput.CancelPressed) { QuitDialogue(); return; }
+
+        if (typing)
+        {
+            typeTimer += Time.unscaledDeltaTime;
+            while (typing && typeTimer >= Delay())
+            {
+                typeTimer -= Delay();
+                visible++;
+                bodyText.maxVisibleCharacters = visible;
+                if (visible >= bodyText.textInfo.characterCount) FinishTyping();
+            }
+            if (typing && (GameInput.AdvancePressed || GameInput.ClickPressed)) FinishTyping();
+        }
+        else if (choicePanel != null && choicePanel.gameObject.activeSelf)
+        {
+            int count = Mathf.Min(data.lines[line].choices.Length, choiceRows.Length);
+            if (GameInput.MenuUpPressed) { selected = (selected + count - 1) % count; Highlight(); }
+            if (GameInput.MenuDownPressed) { selected = (selected + 1) % count; Highlight(); }
+            if (GameInput.AdvancePressed) Choose(selected); // mouse uses the row buttons
+        }
+        else if (GameInput.AdvancePressed || GameInput.ClickPressed) Next();
+
+        if (continueArrow != null && continueArrow.gameObject.activeSelf)
+            continueArrow.anchoredPosition = arrowHome + Vector2.down * (Mathf.Repeat(Time.unscaledTime, 0.6f) < 0.3f ? 0f : 2f);
+    }
+
+    // Short pause after punctuation so sentences breathe.
+    float Delay()
+    {
+        if (visible == 0 || bodyText == null) return secondsPerChar;
+        var info = bodyText.textInfo;
+        if (visible > info.characterCount) return secondsPerChar;
+        char c = info.characterInfo[visible - 1].character;
+        return c == '.' || c == '!' || c == '?' ? secondsPerChar * 8 : c == ',' ? secondsPerChar * 4 : secondsPerChar;
     }
 }
