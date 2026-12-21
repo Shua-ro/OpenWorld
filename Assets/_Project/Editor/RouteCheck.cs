@@ -33,7 +33,7 @@ public static class RouteCheck
         }
         int minX = int.MaxValue, maxX = int.MinValue, minY = int.MaxValue, maxY = int.MinValue;
         foreach (var s in seen) { minX = Mathf.Min(minX, s.x); maxX = Mathf.Max(maxX, s.x); minY = Mathf.Min(minY, s.y); maxY = Mathf.Max(maxY, s.y); }
-        Debug.Log($"[RouteCheck] bounds x {minX}..{maxX} y {minY}..{maxY}, walkable cells {seen.Count}, village reachable: {seen.Contains(goal)}, forest cells entered: {forestHits}" +
+        Debug.Log($"[RouteCheck] bounds x {minX}..{maxX} y {minY}..{maxY}, walkable cells {seen.Count}, village: {seen.Contains(goal)}, meadow: {seen.Contains(new Vector2Int(28, 9))}, swamp: {seen.Contains(new Vector2Int(11, -72))}, camp: {seen.Contains(new Vector2Int(17, -49))}, forest cells entered: {forestHits}" +
                   (forestHits > 0 ? $" (first at {firstHit})" : ""));
     }
 

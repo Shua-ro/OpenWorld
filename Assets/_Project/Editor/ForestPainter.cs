@@ -22,6 +22,7 @@ public static class ForestPainter
     {
         var area = ChildTilemap("ForestArea", 50, false);
         MarkerTile();
+        area.GetComponent<TilemapRenderer>().enabled = true;
         Selection.activeObject = area.gameObject;
         EditorUtility.DisplayDialog("Forest", "Paint the green ForestMarker tile (" + KitFolder + "/ForestMarker.asset) on World/ForestArea where trees should go.\nThen Tools > OpenWorld > World Kit > 7. Scatter Trees.\nGreen shows in the editor only.", "OK");
     }

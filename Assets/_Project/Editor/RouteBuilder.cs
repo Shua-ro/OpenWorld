@@ -28,6 +28,8 @@ public static class RouteBuilder
         new(26, -68), new(24, -78), new(20, -86), new(20, -98)
     };
     static readonly Vector2[] Branch = { new(20, -26), new(28, -30), new(42, -30) };
+    static readonly Vector2[] ToMeadow = { new(15, 9), new(27, 8) };   // side path into the meadow
+    static readonly Vector2[] ToSwamp = { new(25, -72), new(15, -72) }; // side path into the swamp
 
     [MenuItem("Tools/OpenWorld/World Kit/8. Build Route To Village")]
     static void Build()
@@ -50,7 +52,7 @@ public static class RouteBuilder
 
         var rng = new System.Random(7);
         var road = new HashSet<Vector2Int>();
-        Stroke(road, MainRoad); Stroke(road, Branch);
+        Stroke(road, MainRoad); Stroke(road, Branch); Stroke(road, ToMeadow); Stroke(road, ToSwamp);
         road.RemoveWhere(p => p.y > Top + 1);
 
         var open = new HashSet<Vector2Int>();
@@ -115,8 +117,10 @@ public static class RouteBuilder
         Vector3 At(float x, float y) => ground.GetCellCenterWorld(new Vector3Int(Mathf.FloorToInt(x), Mathf.FloorToInt(y), 0));
 
         Prop(route, "TX Props_24", At(22, -24) + new Vector3(0.4f, 0), true);              // signpost at the fork
-        foreach (var (x, y, s) in new[] { (31, -29, 43), (32, -31, 48), (33, -30, 46), (31, -31, 49), (32, -28, 47), (33, -32, 45) })
-            Prop(route, "TX Props_" + s, At(x, y), true);                                  // rockslide
+        // Rockslide: a tight pile sitting on the two road rows (-31, -30), nothing in the trees.
+        foreach (var (x, y, s, ox) in new[] { (31, -30, 47, 0f), (32, -30, 43, 0.3f), (33, -30, 46, 0.4f),
+                                              (31, -31, 48, 0.2f), (33, -31, 49, -0.1f), (34, -31, 45, 0f), (30, -31, 51, 0.3f) })
+            Prop(route, "TX Props_" + s, At(x, y) + new Vector3(ox, 0), s != 51);
         foreach (var x in new[] { 21, 24 })                                                // stones at the crossing
         { Prop(route, "TX Props_46", At(x, StreamY + 2), true); Prop(route, "TX Props_48", At(x, StreamY - 2), true); }
         foreach (var (x, y, s) in new[] { (15, -48, 1), (16, -48, 25), (19, -50, 2), (14, -50, 6), (20, -48, 25), (18, -51, 38) })
@@ -154,6 +158,7 @@ public static class RouteBuilder
             for (int y = Top + 1; y <= 49; y++)
                 if (x < -4 || x > W + 3 || y > 43) area.SetTile(new Vector3Int(x, y, 0), marker);
         int trees = ForestPainter.Scatter(2.2f, 1.7f);
+        area.GetComponent<TilemapRenderer>().enabled = false; // green markers: turn the renderer on to repaint by hand
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
