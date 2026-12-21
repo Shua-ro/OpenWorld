@@ -127,7 +127,14 @@ public static class RouteBuilder
             Prop(route, "TX Props_" + s, At(x, y), true);                                  // abandoned camp
         foreach (var (x, y, s) in new[] { (25, 10, 43), (31, 7, 47), (27, 6, 45) })
             Prop(route, "TX Props_" + s, At(x, y), true);                                  // meadow rocks
-        for (int x = 0; x < W; x++) if (x < 18 || x > 21) Prop(route, "TX Props_" + (x % 2 == 0 ? 22 : 23), At(x, -92), false);
+        // Wooden rail fence (Pipoya base set): 186 = left end, 184 = middle, 187 = right end. Gate gap x 18..21.
+        const string Fence = "[Base]BaseChip_pipo_";
+        for (int x = 0; x < W; x++)
+        {
+            if (x >= 18 && x <= 21) continue;
+            bool leftEnd = x == 0 || x == 22, rightEnd = x == 17 || x == W - 1;
+            Prop(route, Fence + (leftEnd ? 186 : rightEnd ? 187 : 184), At(x, -92), false);
+        }
         Prop(route, "TX Props_33", At(18, -92), true); Prop(route, "TX Props_33", At(21, -92), true); // gate pillars
         Prop(route, "TX Props_37", At(20, -101), true);                                    // village square altar/well
 
@@ -201,7 +208,7 @@ public static class RouteBuilder
     {
         if (spriteCache.TryGetValue(name, out var s)) return s;
         string sheet = name.Substring(0, name.LastIndexOf('_'));
-        var path = AssetDatabase.FindAssets(sheet + " t:Texture2D").Select(AssetDatabase.GUIDToAssetPath)
+        var path = AssetDatabase.FindAssets(sheet.Replace("[", " ").Replace("]", " ") + " t:Texture2D").Select(AssetDatabase.GUIDToAssetPath)
             .FirstOrDefault(p => System.IO.Path.GetFileNameWithoutExtension(p) == sheet);
         s = path == null ? null : AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().FirstOrDefault(x => x.name == name);
         spriteCache[name] = s;
