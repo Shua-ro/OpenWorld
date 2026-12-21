@@ -91,11 +91,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2c7a7fa7692e534cb4757e523294580, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlimeAttack
-  player: {fileID: 0}
-  pm: {fileID: 0}
   data:
     health: 100
     attackMelee: 5
+  knockbackForce: 7
   inArea: 0
   cooldown: 0
   myCollider: {fileID: 0}
@@ -209,6 +208,7 @@ GameObject:
   - component: {fileID: -7518094247727984221}
   - component: {fileID: 16194441113416449}
   - component: {fileID: 16681835860324850}
+  - component: {fileID: 2074238527390613336}
   m_Layer: 6
   m_Name: slime
   m_TagString: Enemy
@@ -417,10 +417,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00d029a6f89c741428caa4ab55ee6d32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Die
-  health: 100
-  mobdrops: {fileID: -7518094247727984221}
+  maxHealth: 100
   expWhenKilled: 50
-  playerExperience: {fileID: 0}
 --- !u!114 &-7518094247727984221
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -471,3 +469,16 @@ MonoBehaviour:
   duration: 0.35
   particleCount: 8
   burstDistance: 0.6
+--- !u!210 &2074238527390613336
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6774475598489554761}
+  m_Enabled: 1
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0

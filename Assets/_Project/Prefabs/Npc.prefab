@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2211327810887026105}
   - component: {fileID: 388109538987959994}
   - component: {fileID: -30983660971102601}
+  - component: {fileID: 8670225197206116477}
   m_Layer: 0
   m_Name: Npc
   m_TagString: Npc
@@ -167,3 +168,16 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!210 &8670225197206116477
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 435276646734924360}
+  m_Enabled: 1
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0

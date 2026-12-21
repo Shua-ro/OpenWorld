@@ -62,7 +62,7 @@ public class DialogueSystem : MonoBehaviour
     }
 
     public void StartDialogue(NpcDialogue npc) =>
-        StartDialogue(npc.dialogue != null ? npc.dialogue : fallbackDialogue, npc.DisplayName, npc.Portrait);
+        StartDialogue(npc.Current != null ? npc.Current : fallbackDialogue, npc.DisplayName, npc.Portrait);
 
     public void StartDialogue(DialogueData dialogue, string speakerName, Sprite portrait)
     {

@@ -45,7 +45,7 @@ public static class MinimapBaker
         try
         {
             var maps = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Tilemap>(true))
-                            .Where(t => t.gameObject.activeInHierarchy).ToList();
+                            .Where(t => t.gameObject.activeInHierarchy && t.GetComponent<HideInPlay>() == null).ToList();
             if (maps.Count == 0) return null;
 
             // Draw order = the game's: sorting layer, then order in layer.

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 514127540698941298}
   - component: {fileID: 5224818407367874142}
   - component: {fileID: 4380560666304478057}
+  - component: {fileID: 261068493894858754}
   m_Layer: 0
   m_Name: ManaStoneFGrade
   m_TagString: Item
@@ -110,7 +111,9 @@ MonoBehaviour:
   item:
     itemName: ManaStoneFGrade
     icon: {fileID: 21300000, guid: 281522acd9032d924ce8359b24813df1, type: 3}
+    itemType: 
     worldPrefab: {fileID: 2211474141050062187}
+    equipSlot: 0
 --- !u!114 &5224818407367874142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -163,7 +166,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.26211277, y: 0.3780242}
+    oldSize: {x: 0.5, y: 0.5}
     newSize: {x: 8.125496, y: 11.71875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -171,3 +174,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.26211277, y: 0.3780242}
   m_EdgeRadius: 0
+--- !u!210 &261068493894858754
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2211474141050062187}
+  m_Enabled: 1
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6213955558654025834}
   - component: {fileID: 8376215539995400517}
   - component: {fileID: -3031669972173107859}
+  - component: {fileID: 8661175146109159182}
   m_Layer: 0
   m_Name: sword_lvl2
   m_TagString: Item
@@ -192,7 +193,16 @@ MonoBehaviour:
     magicAttack: 0
     attackRange: 20
     slashColor: {r: 0.2, g: 0.8, b: 0.5372549, a: 1}
-    - {fileID: 907082743249180193, guid: d39a8c4434a95f67c3752a8e26a7992c, type: 3}
-    - {fileID: 4352925291143788538, guid: d39a8c4434a95f67c3752a8e26a7992c, type: 3}
-    - {fileID: -4446980995723038652, guid: d39a8c4434a95f67c3752a8e26a7992c, type: 3}
-    - {fileID: -2411411444710313957, guid: d39a8c4434a95f67c3752a8e26a7992c, type: 3}
+--- !u!210 &8661175146109159182
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6394776586529296840}
+  m_Enabled: 1
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
