@@ -4,7 +4,8 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// A teleport altar: stand on it and press F to travel to <see cref="destination"/>.
+/// A teleport altar: stand on it and press F to travel to another one, in this zone
+/// (<see cref="destination"/>) or in another scene (<see cref="destinationScene"/>).
 ///   no destination = dormant (plain stone)
 ///   ready          = runes and basin glow, small motes rise
 ///   player on it   = brighter glow + "F  Travel to ..." label
@@ -13,8 +14,12 @@ using UnityEngine;
 /// </summary>
 public class Waypoint : MonoBehaviour
 {
-    [Tooltip("Usually another Waypoint. Empty = this one is dormant.")]
+    [Tooltip("Somewhere in this scene, usually another Waypoint. Without this or a scene below, the altar is dormant.")]
     public Transform destination;
+    [Tooltip("Or another zone: its scene name (must be in the build's scene list).")]
+    public string destinationScene;
+    [Tooltip("The name of the waypoint to arrive on in that scene. Empty = its SpawnPoint.")]
+    public string arriveAt;
     [Tooltip("Shown on the label: Travel to ...")]
     public string destinationName = "the village";
     [Tooltip("How close to the middle the player must stand (an oval).")]
@@ -32,6 +37,9 @@ public class Waypoint : MonoBehaviour
     const int Ready = 0, Near = 1, Charge = 2, Full = 6;
     const int BeamThin = 8, BeamFull = 9, BeamMedium = 10, BeamEnd = 11;
 
+    /// <summary>False = dormant.</summary>
+    public bool Leads => destination != null || !string.IsNullOrEmpty(destinationScene);
+
     bool busy;
     readonly List<SpriteRenderer> hidden = new List<SpriteRenderer>();
 
@@ -48,7 +56,7 @@ public class Waypoint : MonoBehaviour
         if (busy) return;
         if (RespawnManager.IsDying) { label.SetActive(false); return; }
 
-        bool active = destination != null;
+        bool active = Leads;
         bool near = active && PlayerIsOn();
         glow.enabled = air.enabled = active;
         label.SetActive(near && !GamePause.IsPaused);
@@ -62,6 +70,11 @@ public class Waypoint : MonoBehaviour
         if (!near || GamePause.IsPaused || !GameInput.InteractPressed) return;
         var dialogue = DialogueSystem.Instance;
         if (dialogue != null && dialogue.ClosedFrame == Time.frameCount) return; // the F that closed it
+        if (destination == null && !Zones.CanTravelTo(destinationScene))
+        {
+            Debug.LogError($"[Waypoint] '{destinationScene}' isn't in the build's scene list.", this);
+            return;
+        }
         StartCoroutine(Travel());
     }
 
@@ -92,15 +105,25 @@ public class Waypoint : MonoBehaviour
         air.enabled = false;
 
         yield return ScreenFade.To(1f, 0.15f);
+
+        if (destination == null)
+        {
+            // This altar goes away with its zone: Zones carries on with the trip.
+            var carried = new List<SpriteRenderer>(hidden);
+            if (Zones.Travel(destinationScene, arriveAt, carried)) hidden.Clear();
+            else { ShowPlayer(); yield return ScreenFade.To(0f, 0.15f); }
+            GamePause.Release(this);
+            busy = false;
+            yield break;
+        }
+
         MovePlayer(destination.position);
 
         var arrival = destination.GetComponent<Waypoint>();
         if (arrival != null)
         {
-            arrival.hidden.AddRange(hidden);
+            arrival.ArriveHere(hidden);
             hidden.Clear();
-            GamePause.Request(arrival); // the arrival altar now holds the pause
-            arrival.StartCoroutine(arrival.Arrive());
         }
         else
         {
@@ -109,6 +132,14 @@ public class Waypoint : MonoBehaviour
         }
         GamePause.Release(this);
         busy = false;
+    }
+
+    /// <summary>The hero (already standing here, screen black) steps out of the beam. Holds its own pause.</summary>
+    public void ArriveHere(List<SpriteRenderer> hiddenHero)
+    {
+        if (hiddenHero != null) hidden.AddRange(hiddenHero);
+        GamePause.Request(this);
+        StartCoroutine(Arrive());
     }
 
     IEnumerator Arrive()
@@ -151,8 +182,14 @@ public class Waypoint : MonoBehaviour
 
     void ShowPlayer()
     {
-        foreach (var r in hidden) if (r != null) r.enabled = true;
+        Show(hidden);
         hidden.Clear();
+    }
+
+    public static void Show(List<SpriteRenderer> parts)
+    {
+        if (parts == null) return;
+        foreach (var r in parts) if (r != null) r.enabled = true;
     }
 
     /// <summary>Stop a trip that is under way (the player died).</summary>

@@ -18,6 +18,7 @@ public class PlayerInteractor : MonoBehaviour
 
         if (HotbarManager.Instance.AddItem(pickup.item))
         {
+            pickup.Taken();
             // Story/tutorial hooks, e.g. "Picked_Weapon" starts the equip tip.
             if (pickup.item.equipSlot != EquipSlot.None) StoryFlags.Set("Picked_" + pickup.item.equipSlot);
             Destroy(other.gameObject);

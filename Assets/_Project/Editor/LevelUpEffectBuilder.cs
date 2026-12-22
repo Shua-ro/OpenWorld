@@ -15,7 +15,7 @@ public static class LevelUpEffectBuilder
     {
         var scene = EditorSceneManager.GetActiveScene();
         var player = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Player>(true)).FirstOrDefault();
-        if (player == null) { Debug.LogError("[LevelUp] Open the scene with the Player (WorldMap)."); return; }
+        if (player == null) { Debug.LogError("[LevelUp] Open the scene with the Player (Bootstrap)."); return; }
         var hero = player.GetComponent<SpriteRenderer>();
 
         var root = new GameObject("LevelUpEffect");

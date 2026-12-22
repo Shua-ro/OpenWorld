@@ -1,0 +1,141 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+/// <summary>
+/// Starts the game and moves the hero between zones. Each zone (the forest road, the village, a
+/// dungeon) is its own scene and only one is loaded at a time. This scene (Bootstrap) and the UI
+/// scene stay loaded, so the hero, camera, items, level and skills carry over by themselves.
+///
+///   Zones.Travel("Village", "Waypoint_ToRoad")   // arrive on that waypoint
+///   Zones.Travel("DGrade")                       // arrive on the zone's SpawnPoint
+///
+/// A zone holds its own ground, props, enemies, a Global Light 2D and a SpawnPoint (tag RespawnPoint).
+/// It has no player or camera. New zones must be in the build's scene list.
+/// </summary>
+public class Zones : MonoBehaviour
+{
+    public const string Home = "Bootstrap", UI = "UI";
+
+    public static Zones Instance { get; private set; }
+    /// <summary>The loaded zone's scene name, or null in between.</summary>
+    public static string Current { get; private set; }
+    /// <summary>True while the screen is black between two zones.</summary>
+    public static bool Travelling { get; private set; }
+
+    public string startZone = "WorldMap";
+
+    // Dropped items per zone: they're still lying there when you come back.
+    static readonly Dictionary<string, List<(string item, Vector3 at)>> leftBehind = new();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay() { Instance = null; Current = null; Travelling = false; leftBehind.Clear(); }
+
+    void Awake() => Instance = this;
+
+    IEnumerator Start()
+    {
+        string zone = startZone;
+#if UNITY_EDITOR
+        // Play was pressed with a zone open: start there (see PlayFromZone).
+        string open = UnityEditor.SessionState.GetString("PlayZone", "");
+        if (CanTravelTo(open)) zone = open;
+#endif
+        Travelling = true;
+        GamePause.Request(this);
+        ScreenFade.Set(1f);
+        yield return SceneManager.LoadSceneAsync(UI, LoadSceneMode.Additive);
+        yield return Enter(zone, null, null);
+    }
+
+    public static bool CanTravelTo(string zone) => !string.IsNullOrEmpty(zone) && Application.CanStreamedLevelBeLoaded(zone);
+
+    /// <summary>
+    /// Leave this zone for another. arriveAt = the name of a waypoint there (empty = its SpawnPoint).
+    /// hiddenHero = parts of the hero the caller switched off; they come back on arrival.
+    /// </summary>
+    public static bool Travel(string zone, string arriveAt = null, List<SpriteRenderer> hiddenHero = null)
+    {
+        if (Instance == null || Travelling || !CanTravelTo(zone))
+        {
+            if (!Travelling) Debug.LogError($"[Zones] Can't travel to '{zone}'. Is it in the build's scene list, and was the game started from Bootstrap?");
+            return false;
+        }
+        Travelling = true;
+        // Anything open closes and gives back its own pause; what's left belongs to the zone we leave.
+        if (InventoryManager.Instance != null && InventoryManager.Instance.IsOpen) InventoryManager.Instance.CloseInventory();
+        if (SkillTreeScreen.Instance != null) SkillTreeScreen.Instance.Close();
+        if (DialogueSystem.Instance != null) DialogueSystem.Instance.QuitDialogue();
+        GamePause.Request(Instance);
+        Instance.StartCoroutine(Instance.Go(zone, arriveAt, hiddenHero));
+        return true;
+    }
+
+    IEnumerator Go(string zone, string arriveAt, List<SpriteRenderer> hiddenHero)
+    {
+        yield return ScreenFade.To(1f, 0.15f);
+
+        Scene old = SceneManager.GetSceneByName(Current);
+        RememberDrops(old);
+        Current = null;
+        SceneManager.SetActiveScene(gameObject.scene);
+        if (old.isLoaded) yield return SceneManager.UnloadSceneAsync(old);
+        yield return Resources.UnloadUnusedAssets(); // the old zone's pictures
+        // A pause asked for by something in the old zone can never be given back.
+        GamePause.ReleaseAll();
+        GamePause.Request(this);
+
+        yield return Enter(zone, arriveAt, hiddenHero);
+    }
+
+    IEnumerator Enter(string zone, string arriveAt, List<SpriteRenderer> hiddenHero)
+    {
+        yield return SceneManager.LoadSceneAsync(zone, LoadSceneMode.Additive);
+        Scene scene = SceneManager.GetSceneByName(zone);
+        SceneManager.SetActiveScene(scene); // drops and effects belong to the zone and go when it goes
+        Current = zone;
+        PutDropsBack(zone);
+
+        Waypoint waypoint = string.IsNullOrEmpty(arriveAt) ? null
+            : scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Waypoint>()).FirstOrDefault(w => w.name == arriveAt);
+        if (waypoint == null && !string.IsNullOrEmpty(arriveAt)) Debug.LogWarning($"[Zones] No waypoint '{arriveAt}' in {zone}: arriving at its SpawnPoint.");
+        GameObject spawn = GameObject.FindWithTag("RespawnPoint");
+        if (waypoint == null && spawn == null) Debug.LogWarning($"[Zones] {zone} has no SpawnPoint (tag RespawnPoint).");
+
+        if (Player.Instance.Movement != null) Player.Instance.Movement.Halt(true);
+        Waypoint.MovePlayer(waypoint != null ? waypoint.transform.position : spawn != null ? spawn.transform.position : Vector3.zero);
+        yield return null; // everything in the zone has started, and the camera has drawn it
+        yield return null; // a second one, or the long loading frame would swallow the fade
+
+        Travelling = false;
+        if (waypoint != null) waypoint.ArriveHere(hiddenHero); // plays its beam, lifts the black, holds its own pause
+        else
+        {
+            Waypoint.Show(hiddenHero);
+            StartCoroutine(ScreenFade.To(0f, 0.25f));
+        }
+        GamePause.Release(this);
+    }
+
+    static void RememberDrops(Scene zone)
+    {
+        var drops = new List<(string, Vector3)>();
+        foreach (var root in zone.GetRootGameObjects())
+            if (root.name.EndsWith("(Clone)") && root.TryGetComponent(out ItemPickup drop) && drop.item != null) // not the ones placed in the scene
+                drops.Add((drop.item.itemName, root.transform.position));
+        leftBehind[zone.name] = drops;
+    }
+
+    static void PutDropsBack(string zone)
+    {
+        if (!leftBehind.TryGetValue(zone, out var drops)) return;
+        foreach (var (item, at) in drops)
+        {
+            GameObject prefab = ItemLookup.FindPrefab(item);
+            if (prefab != null) Instantiate(prefab, at, Quaternion.identity);
+        }
+        leftBehind.Remove(zone);
+    }
+}

@@ -138,17 +138,8 @@ public static class RouteBuilder
             Prop(route, Fence + (leftEnd ? 186 : rightEnd ? 187 : 184), At(x, -92), false);
         }
         Prop(route, "TX Props_33", At(18, -92), true); Prop(route, "TX Props_33", At(21, -92), true); // gate pillars
-        // Waypoint in the clearing -> the village plot (a 4x4 grass patch far east, made once; design it by hand).
-        var plot = scene.GetRootGameObjects().FirstOrDefault(g => g.name == "VillagePlot");
-        if (plot == null)
-        {
-            plot = new GameObject("VillagePlot");
-            for (int x = 100; x <= 103; x++) for (int y = 0; y <= 3; y++) ground.SetTile(new Vector3Int(x, y, 0), grass);
-            for (int x = 99; x <= 104; x++) for (int y = -1; y <= 4; y++)
-                if (x == 99 || x == 104 || y == -1 || y == 4) collision.SetTile(new Vector3Int(x, y, 0), blocker);
-        }
-        var back = plot.transform.Find("Waypoint_ToRoad"); // keeps its place if it was moved by hand
-        WaypointBuilder.Pair(route.transform, At(20, -101), plot.transform, back != null ? back.position : new Vector3(102f, 2f, 0f));
+        // Waypoint in the clearing -> the Village scene.
+        WaypointBuilder.Place(route.transform, "Waypoint_ToVillage", At(20, -101), "the village", "Village", "Waypoint_ToRoad");
 
         // Plants on open grass (no collider): tufts, bushes, pebbles.
         string[] deco = { "TX Plant_9", "TX Plant_11", "TX Plant_14", "TX Plant_17", "TX Plant_20", "TX Plant_3", "TX Plant_5", "TX Props_44", "TX Props_50" };

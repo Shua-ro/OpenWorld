@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
@@ -48,15 +47,8 @@ public class DungeonEntryScreen : MonoBehaviour
 
     void EnterDungeon()
     {
-        Debug.Log($"Loading scene: {sceneToLoad}");
-
         if (screenPanel != null)
             screenPanel.SetActive(false);
-
-        // Nothing from the old scene should keep the game paused.
-        GamePause.ReleaseAll();
-
-        // Note: this replaces every loaded scene (including UI). See ARCHITECTURE.md, Phase 2.
-        SceneManager.LoadScene(sceneToLoad);
+        Zones.Travel(sceneToLoad);
     }
 }

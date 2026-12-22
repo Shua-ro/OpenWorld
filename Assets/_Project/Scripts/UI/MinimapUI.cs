@@ -1,16 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// The drawn minimap: shows the baked map of the current scene, centred on the
+/// The drawn minimap: shows the baked map of the current zone (Resources/Minimaps/&lt;scene name&gt;), centred on the
 /// player, with markers for the player, enemies, NPCs and dungeon portals.
 /// Built by Tools > OpenWorld > Build Inventory UI; maps come from Bake Minimap.
 /// </summary>
 public class MinimapUI : MonoBehaviour
 {
-    public MinimapData[] maps;
     public RawImage mapImage;
     [Tooltip("Parent for the marker dots (inside the mask, same size as the map view).")]
     public RectTransform markers;
@@ -29,6 +27,7 @@ public class MinimapUI : MonoBehaviour
     readonly List<(Transform target, Sprite art, bool clamp)> tracked = new List<(Transform, Sprite, bool)>();
     Image playerMarker;
     MinimapData current;
+    string currentZone;
     float rescanTimer;
 
     void Start()
@@ -44,12 +43,14 @@ public class MinimapUI : MonoBehaviour
 
     void Update()
     {
-        MinimapData data = MapForLoadedScene();
-        if (data != current)
+        if (Zones.Current != currentZone && Zones.Current != null) // null = on the way: keep the old map behind the black
         {
-            current = data;
-            if (frame != null) frame.SetActive(data != null);
-            if (data != null) mapImage.texture = data.map;
+            currentZone = Zones.Current;
+            current = Resources.Load<MinimapData>("Minimaps/" + currentZone);
+            if (current != null && current.map == null) current = null;
+            if (frame != null) frame.SetActive(current != null);
+            if (current != null) mapImage.texture = current.map;
+            rescanTimer = 0f;
         }
         if (current == null || Player.Instance == null) return;
 
@@ -98,15 +99,6 @@ public class MinimapUI : MonoBehaviour
         playerMarker.rectTransform.SetAsLastSibling();
     }
 
-    MinimapData MapForLoadedScene()
-    {
-        if (maps == null) return null;
-        foreach (var data in maps)
-            if (data != null && data.map != null && SceneManager.GetSceneByName(data.sceneName).isLoaded)
-                return data;
-        return null;
-    }
-
     void Rescan()
     {
         tracked.Clear();
@@ -125,10 +117,10 @@ public class MinimapUI : MonoBehaviour
         foreach (var w in waypoints)
         {
             float d = (w.transform.position - Player.Instance.transform.position).sqrMagnitude;
-            if (w.destination != null && d < best) { best = d; nearest = w; }
+            if (w.Leads && d < best) { best = d; nearest = w; }
         }
         foreach (var w in waypoints)
-            if (w.destination != null) tracked.Add((w.transform, waypointDot, w == nearest));
+            if (w.Leads) tracked.Add((w.transform, waypointDot, w == nearest));
     }
 
     Image Pooled()

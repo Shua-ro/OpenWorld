@@ -37,7 +37,7 @@ public static class DrawOrderFix
         }
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
-        Debug.Log("Fix Draw Order: " + prefabs + " prefabs + player on '" + Layer + "' layer.");
+        Debug.Log("Fix Draw Order: " + prefabs + " prefabs (and the player, if the Bootstrap scene is open) on '" + Layer + "' layer.");
     }
 
     /// <summary>

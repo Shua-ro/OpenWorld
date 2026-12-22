@@ -55,3 +55,10 @@ Forge adds what it did not test. Temper ticks what it saw working.
 
 ## World
 - [x] The player can't get into the forest anywhere from the altar to the village (2026-12-22)
+
+## Travelling between scenes
+- [ ] In a real build (.exe), not only the editor
+- [ ] F on the altar mid-swing, mid-dash, and while slimes are chasing
+- [ ] Travel with an item on the cursor or the skill tree open
+- [ ] Feel: is the trip (about 1.5 seconds) too slow or too fast?
+- [ ] Dying on the way: right before the altar takes you

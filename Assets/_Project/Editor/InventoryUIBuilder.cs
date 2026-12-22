@@ -693,9 +693,8 @@ public static partial class InventoryUIBuilder
         minimap.markers = markers;
         minimap.frame = frame.gameObject;
         minimap.zoom = 1f; // 1 map pixel = 1 canvas unit: 2 map pixels per tile, so ~44 tiles across
-        MinimapData world = MinimapBaker.Bake(MinimapBaker.WorldScene);
-        minimap.maps = world != null ? new[] { world } : new MinimapData[0];
-        if (world != null) mapImage.texture = world.map;
+        MinimapData world = MinimapBaker.Bake("WorldMap");
+        if (world != null) mapImage.texture = world.map; // MinimapUI loads the map of the zone you're in
         // MinimapUI hides the frame in scenes without a map, so it must live on an
         // object that stays active: move the component up to the HUD.
         var keeper = hud.gameObject.AddComponent<MinimapUI>();

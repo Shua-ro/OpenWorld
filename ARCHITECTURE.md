@@ -4,29 +4,27 @@ This is your map of the project. Keep it open when you add something new.
 
 ## 1. How the game is put together
 
-The game is split into four scenes.
+Two scenes are always loaded. On top of them sits exactly one **zone**, and travelling swaps it.
 
 | Scene | What it holds |
 |---|---|
-| Bootstrap | One tiny script. It starts everything. |
-| WorldMap | The world, the player, the enemies, the portal. |
-| UI | Inventory, hotbar, health globe, XP bar, dialogue, respawn screen. |
-| DGrade (the dungeon) | The dungeon level, with its own player object. |
+| Bootstrap | Always loaded. The player, the camera, the event system and `Zones`, which swaps zones. |
+| UI | Always loaded. Bag, hotbar, HUD, skill tree, dialogue, respawn screen. |
+| WorldMap, Village, DGrade | Zones. Only their own ground, props, enemies, light and spawn point. |
 
-How they load:
+- `Core/Zones.cs` does the travelling: `Zones.Travel("Village", "Waypoint_ToRoad")` fades out, unloads the old zone, loads the new one and puts the player at that waypoint (or at the zone's spawn point).
+- Because the player and the UI never unload, items, level, stats, skills and health carry over by themselves.
+- A zone is rebuilt each time you enter it, so ordinary enemies come back. Dropped items are remembered until you quit. One-time things use a flag in `StoryFlags`: `ItemPickup.onceId`, `EnemyGroup`'s flag, `DialogueTrigger`.
+- Press Play with a zone scene open and the game starts in that zone (`Editor/PlayFromZone.cs`).
 
-- The build starts in `Assets/Scenes/Bootstrap.unity`.
-- `Core/Bootstrap.cs` loads WorldMap and UI **additively**. Additive means "load on top, don't replace what is already open".
-- The dungeon (`Assets/Scenes/DungeonScene/DGrade.unity`) is loaded by `UI/DungeonEntryScreen.cs` with a normal `SceneManager.LoadScene`. A normal load is not additive, so it unloads everything, including the UI scene.
-
-**Known limitation:** the player exists separately in WorldMap and in DGrade, and the UI is gone inside the dungeon. See Phase 2.
+**Never put a player, main camera or event system in a zone.**
 
 ## 2. Folder map
 
 ```
 Assets/_Project/Editor     Editor-only tools (ProjectOrganizer: the Organize Project Folders menu item)
 Assets/_Project/Scripts
-  Core/       Game-wide plumbing: Bootstrap, GameInput, GamePause, CameraFollow, FrameLimiter
+  Core/       Game-wide plumbing: Zones, GameInput, GamePause, CameraFollow, FrameLimiter
   Player/     The player: Player, PlayerMovement, Experience, SwordHitbox, PlayerInteractor
   Combat/     Things that fight: Health, PlayerCombatStats
   Enemies/    Slimes and what they do: SlimeMovement, SlimeAttack, SlimeData, Aggro, MobDrops
@@ -60,7 +58,7 @@ You can't drag something from the UI scene onto an object in WorldMap. Unity onl
 | `PlayerCombatStats.Instance` | Current weapon damage |
 | `DialogueSystem.Instance` | Opening an NPC dialogue |
 
-Example, from `PlayerInteractor`: `HotbarManager.Instance.AddItem(pickup.item)`. The player is in WorldMap and the hotbar is in the UI scene.
+Example, from `PlayerInteractor`: `HotbarManager.Instance.AddItem(pickup.item)`. The player is in the Bootstrap scene and the hotbar is in the UI scene.
 
 Always check for `null`. A front door is empty if its scene is not loaded.
 
@@ -184,10 +182,15 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 2. On open, call `GamePause.Request(this)`. On close, call `GamePause.Release(this)`.
 3. Read keys through `GameInput`. Add a new binding there if you need one.
 
+### Add a new zone
+1. Make a scene with a `World` grid (copy Village and rename it is easiest), a `Global Light 2D` and an object tagged `RespawnPoint`.
+2. Add it to the build's scene list (File > Build Profiles).
+3. Place a `Waypoint` in each of the two scenes. On each, set `destinationScene` to the other scene and `arriveAt` to the name of the waypoint there.
+4. Run **Tools > OpenWorld > Bake Minimap** with the new scene open.
+
 ## 7. Phase 2: next steps (need the Unity editor)
 
 - Make items and weapons **ScriptableObjects** (asset files) instead of name lookups through `ItemLookup`. A typo in a name then can't silently break things.
-- Load the dungeon **additively** and keep one persistent player and the UI.
 - Optional: ScriptableObject **event channels** if cross-scene links grow.
 - Review and delete leftovers in the editor:
   - `Assets/_Recovery/` (a crash recovery copy)
@@ -217,4 +220,4 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 - Death effect: `DeathEffect` (Combat) listens to `Health.Died` and plays a red pop plus a burst of pixel bits on a temporary object, so it shows even though the enemy is destroyed. Add it to any enemy prefab. The player gets a flash-only `HitFeedback` (added by PlayerMovement) because it already has its own knockback.
 - One-time editor setup: `Editor/OneTimeSetup.cs` adds the Pixel Perfect Camera to WorldMap/DGrade and runs Organize Project Folders on the first Unity load, then writes `ProjectSettings/OpenWorldSetupDone.txt` so it never runs again.
 - Inventory UI: built by `Editor/InventoryUIBuilder.cs` (Tools > OpenWorld > Build Inventory UI; also runs once automatically) on its own `InventoryUI` canvas in the UI scene: 640x360 reference, LiteUI Fantasy art (`Art/UI/LiteUI`, by cathean) drawn at 2x. One window with Bag/Craft tabs (`InventoryTabs`), equipment around the player portrait with silhouette hints (`slot_hint` children, hidden by SlotGridView when filled), 6x4 bag, `ItemTooltip` (works on any SlotGridView slot via `SlotGridView.ItemShownAt`), `InventoryStatsView`, and the hotbar at bottom centre. To change the layout, edit the builder and run it again; it replaces the old canvas. The previous gothic panels are switched off in the scene, not deleted.
-- HUD: the same builder adds a top-left status panel (level badge, HP bar with numbers, XP bar; driven by the existing `HealthGlobeUI` / `ExpBarUI`) and a top-right drawn minimap (`MinimapUI`). The minimap image is baked by `Editor/MinimapBaker.cs` (Tools > OpenWorld > Bake Minimap): one pixel per world unit, each the average colour of the tiles there, walls outlined; saved as `Art/UI/Minimap/WorldMap_map.png` + a `MinimapData` asset. Re-bake after editing the world. Markers: player, enemies (any Health), NPCs (tag Npc), portals (DungeonPortal). Hidden in scenes without a baked map (e.g. the dungeon, for now).
+- HUD: the same builder adds a top-left status panel (level badge, HP bar with numbers, XP bar; driven by the existing `HealthGlobeUI` / `ExpBarUI`) and a top-right drawn minimap (`MinimapUI`). The minimap image is baked by `Editor/MinimapBaker.cs` (Tools > OpenWorld > Bake Minimap): one pixel per world unit, each the average colour of the tiles there, walls outlined; saved as `Art/UI/Minimap/<Scene>_map.png` + a `MinimapData` asset in `Resources/Minimaps`. Re-bake after editing the world. Markers: player, enemies (any Health), NPCs (tag Npc), portals (DungeonPortal). Hidden in scenes without a baked map (e.g. the dungeon, for now).

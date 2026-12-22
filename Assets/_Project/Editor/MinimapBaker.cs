@@ -8,18 +8,19 @@ using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 
 /// <summary>
-/// Tools > OpenWorld > Bake Minimap (also runs by itself whenever WorldMap is saved).
+/// Tools > OpenWorld > Bake Minimap (also runs by itself whenever a zone is saved).
 ///
 /// Draws a clean map: 2 pixels per tile, flat colours for grass, dirt and water, and
 /// the forest as one dark mass. Anything the player can't walk to counts as forest.
 /// Buildings and solid props keep their own colour.
-/// Saves Art/UI/Minimap/&lt;Scene&gt;_map.png and a MinimapData asset next to it.
+/// A zone = a scene in the build's list with a "World" grid (WorldMap, Village...).
+/// Saves Art/UI/Minimap/&lt;Scene&gt;_map.png and Resources/Minimaps/&lt;Scene&gt;.asset, which MinimapUI loads.
 /// </summary>
 [InitializeOnLoad]
 public static class MinimapBaker
 {
     const string Folder = "Assets/_Project/Art/UI/Minimap/";
-    public const string WorldScene = "WorldMap";
+    const string DataFolder = "Assets/_Project/Resources/Minimaps/";
     const int Ppu = 2; // map pixels per tile
 
     static readonly Color32 Grass = new Color32(134, 160, 78, 255), Dirt = new Color32(217, 176, 119, 255),
@@ -32,8 +33,11 @@ public static class MinimapBaker
         // Keeps the map up to date: no need to remember to bake.
         EditorSceneManager.sceneSaved += scene =>
         {
-            if (scene.name != WorldScene || Application.isPlaying) return;
-            SessionState.SetBool(Pending, true); // survives the reload when Play is pressed right after saving
+            if (Application.isPlaying || !IsZone(scene)) return;
+            // Remembered in SessionState: it survives the reload when Play is pressed right after saving.
+            var waiting = Waiting();
+            if (!waiting.Contains(scene.name)) waiting.Add(scene.name);
+            SessionState.SetString(Pending, string.Join("|", waiting));
             EditorApplication.delayCall += BakePending;
         };
         EditorApplication.playModeStateChanged += state =>
@@ -42,22 +46,30 @@ public static class MinimapBaker
         };
     }
 
-    const string Pending = "MinimapBakePending";
+    const string Pending = "MinimapBakeWaiting";
+
+    static List<string> Waiting() => SessionState.GetString(Pending, "").Split('|').Where(s => s != "").ToList();
+
+    static bool IsZone(Scene scene) =>
+        EditorBuildSettings.scenes.Any(s => s.enabled && s.path == scene.path) && scene.GetRootGameObjects().Any(g => g.name == "World" && g.GetComponent<Grid>() != null);
 
     static void BakePending()
     {
         // Scenes can't be opened during Play: then it bakes once Play stops.
-        if (EditorApplication.isPlayingOrWillChangePlaymode || !SessionState.GetBool(Pending, false)) return;
-        SessionState.SetBool(Pending, false);
-        Bake(WorldScene);
+        if (EditorApplication.isPlayingOrWillChangePlaymode || Waiting().Count == 0) return;
+        var waiting = Waiting();
+        SessionState.SetString(Pending, "");
+        foreach (string zone in waiting) Bake(zone);
     }
 
     [MenuItem("Tools/OpenWorld/Bake Minimap")]
     static void BakeFromMenu()
     {
-        MinimapData data = Bake(WorldScene);
-        if (data != null) Debug.Log($"[Minimap] Baked {data.map.width}x{data.map.height} map of {WorldScene}.");
-        else Debug.LogError($"[Minimap] Couldn't bake {WorldScene} (scene or tilemaps not found).");
+        Scene scene = SceneManager.GetActiveScene();
+        string zone = IsZone(scene) ? scene.name : "WorldMap"; // the open zone
+        MinimapData data = Bake(zone);
+        if (data != null) Debug.Log($"[Minimap] Baked {data.map.width}x{data.map.height} map of {zone}.");
+        else Debug.LogError($"[Minimap] Couldn't bake {zone} (scene or tilemaps not found).");
     }
 
     /// <summary>Bakes the scene's map and returns its data asset (or null).</summary>
@@ -195,7 +207,7 @@ public static class MinimapBaker
             var reached = new bool[w * h];
             var queue = new Queue<int>();
             foreach (var start in roots.SelectMany(r => r.GetComponentsInChildren<Waypoint>(true)).Select(c => c.transform.position)
-                         .Concat(roots.SelectMany(r => r.GetComponentsInChildren<Player>(true)).Select(c => c.transform.position)))
+                         .Concat(roots.SelectMany(r => r.GetComponentsInChildren<Transform>(true)).Where(t => t.CompareTag("RespawnPoint")).Select(t => t.position)))
             {
                 int x = (int)((start.x - min.x) * Ppu), y = (int)((start.y - min.y) * Ppu);
                 if (x >= 0 && y >= 0 && x < w && y < h && !reached[y * w + x]) { reached[y * w + x] = true; queue.Enqueue(y * w + x); }
@@ -265,7 +277,8 @@ public static class MinimapBaker
             ti.SaveAndReimport();
         }
 
-        string dataPath = Folder + sceneName + "_minimap.asset";
+        Directory.CreateDirectory(DataFolder);
+        string dataPath = DataFolder + sceneName + ".asset";
         var data = AssetDatabase.LoadAssetAtPath<MinimapData>(dataPath);
         if (data == null)
         {

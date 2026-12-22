@@ -30,12 +30,12 @@ public static class ArrivalSceneBuilder
             scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
         }
         var all = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Transform>(true)).ToList();
-        var player = all.FirstOrDefault(t => t.name == "Player");
         var world = scene.GetRootGameObjects().FirstOrDefault(g => g.name == "World");
         var groundT = world != null ? world.transform.Find("Ground") : null;
         var ground = groundT != null ? groundT.GetComponent<Tilemap>() : null;
         if (ground == null) { Debug.LogError("Build Arrival Scene: World/Ground not found."); return; }
-        you = player != null ? player.GetComponentInChildren<SpriteRenderer>()?.sprite : null;
+        // The hero lives in the Bootstrap scene, not in a zone.
+        you = AssetDatabase.LoadAssetAtPath<DialogueData>(Folder + "Elda_Arrival.asset")?.lines.Select(l => l.portrait).FirstOrDefault(p => p != null);
         Vector3 At(int x, int y) => ground.GetCellCenterWorld(new Vector3Int(x, y, 0));
 
         // ---- conversations
@@ -106,6 +106,7 @@ public static class ArrivalSceneBuilder
         {
             var sword = (GameObject)PrefabUtility.InstantiatePrefab(swordPrefab);
             sword.name = "ArrivalSword";
+            foreach (var item in sword.GetComponentsInChildren<ItemPickup>(true)) item.onceId = "ArrivalSword"; // found once
             sword.transform.position = Pos("ArrivalSword", 22, 30);
         }
 

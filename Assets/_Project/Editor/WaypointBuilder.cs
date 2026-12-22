@@ -1,12 +1,10 @@
 using System.Linq;
 using TMPro;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 
 /// <summary>
-/// Builds the teleport altar prefab and swaps the scene's waypoints for it.
-/// Touches nothing else in the scene, so it's safe to run after painting by hand.
+/// Builds the teleport altar prefab. The altars in the scenes are instances of it, so they follow.
 /// </summary>
 public static class WaypointBuilder
 {
@@ -17,32 +15,13 @@ public static class WaypointBuilder
     static void Build()
     {
         BuildPrefab();
-        var scene = EditorSceneManager.GetActiveScene();
-        var all = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Waypoint>(true)).ToList();
-        var road = all.FirstOrDefault(w => w.name == "Waypoint_ToVillage");
-        var village = all.FirstOrDefault(w => w.name == "Waypoint_ToRoad");
-        if (road == null || village == null) { Debug.LogWarning("[Waypoints] Prefab built, but this scene has no road/village pair (open WorldMap)."); return; }
-        Pair(road.transform.parent, road.transform.position, village.transform.parent, village.transform.position);
-        EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene);
-        Debug.Log("[Waypoints] Built prefab and linked road <-> village.");
+        Debug.Log("[Waypoints] Built the prefab.");
     }
 
-    /// <summary>(Re)places the road and village altars and points them at each other.</summary>
-    internal static void Pair(Transform roadParent, Vector3 roadPos, Transform villageParent, Vector3 villagePos)
+    /// <summary>(Re)places an altar that leads to one in another zone.</summary>
+    internal static void Place(Transform parent, string name, Vector3 pos, string destinationName, string scene, string arriveAt)
     {
         if (AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath) == null) BuildPrefab();
-        var a = Place(roadParent, "Waypoint_ToVillage", roadPos, "the village");
-        var b = Place(villageParent, "Waypoint_ToRoad", villagePos, "the forest road");
-        a.destination = b.transform;
-        b.destination = a.transform;
-        // Old landing markers: you now arrive on the other altar.
-        foreach (var t in new[] { roadParent.Find("RoadArrival"), villageParent.Find("VillageArrival") })
-            if (t != null) Object.DestroyImmediate(t.gameObject);
-    }
-
-    static Waypoint Place(Transform parent, string name, Vector3 pos, string destinationName)
-    {
         var old = parent.Find(name);
         if (old != null) Object.DestroyImmediate(old.gameObject);
         var go = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath), parent);
@@ -50,7 +29,8 @@ public static class WaypointBuilder
         go.transform.position = pos;
         var w = go.GetComponent<Waypoint>();
         w.destinationName = destinationName;
-        return w;
+        w.destinationScene = scene;
+        w.arriveAt = arriveAt;
     }
 
     static void BuildPrefab()

@@ -56,7 +56,7 @@ public class InventoryManager : MonoBehaviour
 
     void Update()
     {
-        if (RespawnManager.IsDying) return;
+        if (RespawnManager.IsDying || Zones.Travelling) return;
 
         bool talking = DialogueSystem.Instance != null && DialogueSystem.Instance.IsOpen;
         if (!talking)
