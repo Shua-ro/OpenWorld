@@ -8,8 +8,10 @@ using UnityEngine;
 /// <summary>
 /// Tools > OpenWorld > Build Elda Art
 /// Slices Elda's sheet and portraits, puts them on the Npc prefab and on her dialogue lines.
-/// Placeholder art: to replace it, save new PNGs over the old ones and run this again.
-/// Elda.png is 3x3 frames of 32x32, Elda_Portraits.png is 3 faces of 256x256 (calm, worried, happy).
+/// To replace the art, save new PNGs over the old ones and run this again.
+/// Elda.png is 3x3 frames of 48x48 at 48 pixels per unit, so she is as tall as the player.
+/// Elda_Portraits.png is 3x2 faces of 512x512:
+/// calm, worried, happy on top, then sad, surprised (sad is not used in a conversation yet).
 /// Safe to run again: sprite names and IDs stay the same.
 /// </summary>
 public static class EldaArtBuilder
@@ -31,10 +33,10 @@ public static class EldaArtBuilder
         var frames = new List<(string, Rect)>();
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 3; col++)
-                frames.Add(($"Elda_{rows[row]}_{col}", new Rect(col * 32, (2 - row) * 32, 32, 32)));
-        Slice(SheetPath, frames, SpriteAlignment.Custom, new Vector2(0.5f, 0.34375f));
-        var moods = new[] { "calm", "worried", "happy" };
-        Slice(PortraitPath, moods.Select((m, i) => ("Elda_" + m, new Rect(i * 256, 0, 256, 256))).ToList(),
+                frames.Add(($"Elda_{rows[row]}_{col}", new Rect(col * 48, (2 - row) * 48, 48, 48)));
+        Slice(SheetPath, frames, SpriteAlignment.Custom, new Vector2(0.5f, 17.5f / 48), ppu: 48);
+        var moods = new[] { "calm", "worried", "happy", "sad", "surprised" };
+        Slice(PortraitPath, moods.Select((m, i) => ("Elda_" + m, new Rect(i % 3 * 512, i < 3 ? 512 : 0, 512, 512))).ToList(),
               SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true);
 
         // ---- the prefab
@@ -59,7 +61,7 @@ public static class EldaArtBuilder
             SetPortraits(d, name);
         }
         AssetDatabase.SaveAssets();
-        Debug.Log("Elda art built: 9 frames and 3 portraits, Npc prefab and dialogue portraits updated.");
+        Debug.Log("Elda art built: 9 frames and 5 portraits, Npc prefab and dialogue portraits updated.");
     }
 
     /// <summary>Gives every line not spoken by "You" Elda's face for that conversation.</summary>
@@ -67,21 +69,26 @@ public static class EldaArtBuilder
     {
         string mood = name == "Elda_Arrival" || name == "Elda_Hurry" ? "worried"
                     : name == "Elda_AfterFight" ? "happy" : "calm";
-        var face = AssetDatabase.LoadAllAssetsAtPath(PortraitPath).OfType<Sprite>().FirstOrDefault(s => s.name == "Elda_" + mood);
-        if (face == null) return; // art not built yet
+        var faces = AssetDatabase.LoadAllAssetsAtPath(PortraitPath).OfType<Sprite>().ToDictionary(s => s.name);
+        if (!faces.ContainsKey("Elda_" + mood)) return; // art not built yet
 
-        foreach (var line in data.lines)
-            if (line.speaker != "You") line.portrait = face;
+        for (int i = 0; i < data.lines.Length; i++)
+        {
+            if (data.lines[i].speaker == "You") continue;
+            // "Wait... it worked?" is surprise; the worry starts after it.
+            bool surprised = name == "Elda_Arrival" && i == 0 && faces.ContainsKey("Elda_surprised");
+            data.lines[i].portrait = faces[surprised ? "Elda_surprised" : "Elda_" + mood];
+        }
         EditorUtility.SetDirty(data);
     }
 
-    static void Slice(string path, List<(string name, Rect rect)> frames, SpriteAlignment alignment, Vector2 pivot, bool smooth = false)
+    static void Slice(string path, List<(string name, Rect rect)> frames, SpriteAlignment alignment, Vector2 pivot, bool smooth = false, int ppu = 32)
     {
         AssetDatabase.ImportAsset(path);
         var ti = (TextureImporter)AssetImporter.GetAtPath(path);
         ti.textureType = TextureImporterType.Sprite;
         ti.spriteImportMode = SpriteImportMode.Multiple;
-        ti.spritePixelsPerUnit = 32;
+        ti.spritePixelsPerUnit = ppu;
         ti.filterMode = smooth ? FilterMode.Bilinear : FilterMode.Point; // portraits are painted, not pixel art
         ti.mipmapEnabled = smooth;
         ti.alphaIsTransparency = true;

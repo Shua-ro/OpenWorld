@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: ???
-    portrait: {fileID: -312694736, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    portrait: {fileID: -1823651473, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
     text: Wait... it worked? You're real?
     setFlag: 
     endHere: 0
