@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: Elda
-    portrait: {fileID: 0}
+    portrait: {fileID: -1628539144, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
     text: The village is just down the road. I'll explain everything there.
     setFlag: 
     endHere: 1

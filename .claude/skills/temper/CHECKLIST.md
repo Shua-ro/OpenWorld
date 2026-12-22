@@ -19,6 +19,12 @@ Forge adds what it did not test. Temper ticks what it saw working.
 ## Waypoint
 - [ ] Travel both ways again now that death can cancel a trip
 
+## Elda (NPC)
+- [ ] Turns to face the player from all four sides, without flickering on diagonals
+- [ ] Breathes and blinks, also while a conversation pauses the game
+- [ ] Portraits: worried in the arrival talk, happy after the fight, calm on the equip tip and later talks
+- [ ] Walking behind and in front of her sorts correctly
+
 ## Player stats
 - [ ] Crit from a real swing: gold slash, gold flash and tiny freeze feel right
 - [ ] High Dexterity: swings stay smooth and still hit at +50% attack speed

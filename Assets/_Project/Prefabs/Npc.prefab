@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 388109538987959994}
   - component: {fileID: -30983660971102601}
   - component: {fileID: 8670225197206116477}
+  - component: {fileID: 2801669071995133813}
   m_Layer: 0
   m_Name: Npc
   m_TagString: Npc
@@ -84,7 +85,7 @@ SpriteRenderer:
   m_SortingLayer: 6
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -54454366022354263, guid: 36c73a92df8e7d34f9ead2ddbfd37dc3, type: 3}
+  m_Sprite: {fileID: -152456999, guid: 59d727596eb800d4eaf885ea1108eaf9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -132,8 +133,8 @@ BoxCollider2D:
   m_Offset: {x: 0.0055500567, y: -0.027750075}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.5, y: 0.5625}
+    pivot: {x: 0.5, y: 0.34375}
+    oldSize: {x: 1, y: 1}
     newSize: {x: 0.5, y: 0.5625}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -181,3 +182,29 @@ SortingGroup:
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &2801669071995133813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 435276646734924360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4e0cace080acee4eaf747f342e8de56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NpcSprite
+  front:
+  - {fileID: -152456999, guid: 59d727596eb800d4eaf885ea1108eaf9, type: 3}
+  - {fileID: 360252494, guid: 59d727596eb800d4eaf885ea1108eaf9, type: 3}
+  - {fileID: -1065542354, guid: 59d727596eb800d4eaf885ea1108eaf9, type: 3}
+  side:
+  - {fileID: -2106568832, guid: 59d727596eb800d4eaf885ea1108eaf9, type: 3}
+  - {fileID: 980668524, guid: 59d727596eb800d4eaf885ea1108eaf9, type: 3}
+  - {fileID: 376650219, guid: 59d727596eb800d4eaf885ea1108eaf9, type: 3}
+  back:
+  - {fileID: 35406486, guid: 59d727596eb800d4eaf885ea1108eaf9, type: 3}
+  - {fileID: 2092464944, guid: 59d727596eb800d4eaf885ea1108eaf9, type: 3}
+  - {fileID: 456911951, guid: 59d727596eb800d4eaf885ea1108eaf9, type: 3}
+  breatheSeconds: 0.5
+  faceRadius: 4

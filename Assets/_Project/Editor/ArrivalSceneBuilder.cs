@@ -142,6 +142,7 @@ public static class ArrivalSceneBuilder
         var d = AssetDatabase.LoadAssetAtPath<DialogueData>(path);
         if (d == null) { d = ScriptableObject.CreateInstance<DialogueData>(); d.lines = lines; AssetDatabase.CreateAsset(d, path); }
         else { d.lines = lines; EditorUtility.SetDirty(d); }
+        EldaArtBuilder.SetPortraits(d, name);
         AssetDatabase.SaveAssets();
         return d;
     }

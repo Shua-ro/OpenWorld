@@ -148,6 +148,9 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 ### UI (`UI/`)
 `HealthGlobeUI` and `ExpBarUI` (HUD, event driven), `DialogueSystem` (NPC box), `RespawnManager` (death screen, respawn), `DungeonEntryScreen` (the "enter dungeon?" panel).
 
+### NPCs (`Dialogue/`)
+`NpcSprite` (breathes, blinks, faces a nearby player). **Tools > OpenWorld > Build Elda Art** slices Elda's PNGs and sets up the `Npc` prefab and dialogue portraits.
+
 ### World (`World/`)
 `DungeonPortal`: press F in range to open the dungeon panel.
 
