@@ -106,6 +106,7 @@ public static class RouteBuilder
         // Rockslide on the branch road + village fence (gate gap at the road).
         for (int y = -32; y <= -28; y++) for (int x = 31; x <= 33; x++) collision.SetTile(new Vector3Int(x, y, 0), blocker);
         for (int x = -1; x <= W; x++) if (x < 18 || x > 21) collision.SetTile(new Vector3Int(x, -92, 0), blocker);
+        CloseSeams(collision, blocker);
         // Map border.
         for (int y = Y0 - 1; y <= Top; y++) { collision.SetTile(new Vector3Int(-1, y, 0), blocker); collision.SetTile(new Vector3Int(W, y, 0), blocker); }
         for (int x = -1; x <= W; x++) collision.SetTile(new Vector3Int(x, Y0 - 1, 0), blocker);
@@ -265,5 +266,22 @@ public static class RouteBuilder
         tile.colliderType = Tile.ColliderType.None;
         AssetDatabase.CreateAsset(tile, tilePath);
         return tile;
+    }
+
+    /// <summary>Open rows between two blocks of forest, where the player could slip in behind the trees:
+    /// the join with the spawn area, and both banks of the stream.</summary>
+    static void CloseSeams(Tilemap collision, TileBase blocker)
+    {
+        foreach (var (y, left, right) in new[] { (22, 17, 22), (21, 17, 22), (StreamY + 2, 20, 25), (StreamY - 2, 20, 25) }) // left..right stays open
+            for (int x = 0; x < W; x++)
+                if (x < left || x > right) collision.SetTile(new Vector3Int(x, y, 0), blocker);
+
+        // The scene stores the finished collision shape, so it must be up to date before saving.
+        if (collision.TryGetComponent(out TilemapCollider2D tiles))
+        {
+            tiles.enabled = false; tiles.enabled = true; // rebuilds every tile's shape
+            tiles.ProcessTilemapChanges();
+        }
+        if (collision.TryGetComponent(out CompositeCollider2D shape)) shape.GenerateGeometry();
     }
 }

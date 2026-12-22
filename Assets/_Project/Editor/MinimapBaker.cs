@@ -32,8 +32,24 @@ public static class MinimapBaker
         // Keeps the map up to date: no need to remember to bake.
         EditorSceneManager.sceneSaved += scene =>
         {
-            if (scene.name == WorldScene && !Application.isPlaying) EditorApplication.delayCall += () => Bake(WorldScene);
+            if (scene.name != WorldScene || Application.isPlaying) return;
+            SessionState.SetBool(Pending, true); // survives the reload when Play is pressed right after saving
+            EditorApplication.delayCall += BakePending;
         };
+        EditorApplication.playModeStateChanged += state =>
+        {
+            if (state == PlayModeStateChange.EnteredEditMode) BakePending();
+        };
+    }
+
+    const string Pending = "MinimapBakePending";
+
+    static void BakePending()
+    {
+        // Scenes can't be opened during Play: then it bakes once Play stops.
+        if (EditorApplication.isPlayingOrWillChangePlaymode || !SessionState.GetBool(Pending, false)) return;
+        SessionState.SetBool(Pending, false);
+        Bake(WorldScene);
     }
 
     [MenuItem("Tools/OpenWorld/Bake Minimap")]
@@ -163,6 +179,19 @@ public static class MinimapBaker
                 }
                 kind = next;
             }
+
+            // Slivers of grass (a stream bank, a gap behind the trees) are too narrow to walk: only keep
+            // grass that is part of an open 1.5 x 1.5 tile square.
+            var wide = new bool[w * h];
+            for (int y = 0; y + 3 <= h; y++)
+            for (int x = 0; x + 3 <= w; x++)
+            {
+                bool open = true;
+                for (int k = 0; k < 9 && open; k++) { Kind at = kind[(y + k / 3) * w + x + k % 3]; open = at != Kind.Forest && at != Kind.Water; }
+                if (open) for (int k = 0; k < 9; k++) wide[(y + k / 3) * w + x + k % 3] = true;
+            }
+            for (int i = 0; i < kind.Length; i++) if (kind[i] == Kind.Grass && !wide[i]) kind[i] = Kind.Forest;
+
             var reached = new bool[w * h];
             var queue = new Queue<int>();
             foreach (var start in roots.SelectMany(r => r.GetComponentsInChildren<Waypoint>(true)).Select(c => c.transform.position)
