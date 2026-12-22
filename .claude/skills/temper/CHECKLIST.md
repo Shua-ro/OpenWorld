@@ -22,8 +22,10 @@ Forge adds what it did not test. Temper ticks what it saw working.
 ## Elda (NPC)
 - [x] Turns to face the player from all four sides, without flickering on diagonals (2026-12-22)
 - [x] Breathes and blinks, also while a conversation pauses the game (2026-12-22)
-- [x] Portraits: worried in the arrival talk, happy after the fight, calm on the equip tip and later talks (2026-12-22)
-- [x] Walking behind and in front of her sorts correctly (2026-12-22)
+- [x] Portraits: worried in the arrival talk, happy after the fight, calm in later talks (2026-12-22)
+- [ ] Portrait on the equip tip
+- [x] Walking in front of her sorts correctly (2026-12-22)
+- [ ] Walking right behind her sorts correctly
 
 ## Player stats
 - [x] Crit from a real swing shows a gold slash and gold flash (2026-12-22)
@@ -39,7 +41,8 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] Feel: is a real fight against them fair and fun?
 
 ## Skill tree
-- [x] Every skill does the damage, life or healing it says; Reset, keystone limit, K / mouse / X; kept through death (2026-12-22)
+- [x] All notables and keystones, and the damage, crit and life skills, do what they say; Reset, keystone limit, K / mouse / X; kept through death (2026-12-22)
+- [ ] Move speed, attack speed, dash recovery and regen skills measured in play (only the code was read)
 - [x] A swing hits each enemy only once (2026-12-22)
 - [ ] Feel: is each arm (Wind, Blade, Stone) fun and about equally strong in real fights? Balance is from a simulation
 - [ ] Feel: is Twin Dash easy to control, and does Cutting Dash read as an attack?
