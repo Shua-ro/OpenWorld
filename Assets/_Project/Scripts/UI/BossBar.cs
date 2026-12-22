@@ -1,0 +1,80 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// The boss's name and life above the hotbar. A pale strip behind the life
+/// shows what the last hits took, then drains away.
+/// </summary>
+public class BossBar : MonoBehaviour
+{
+    public static BossBar Instance { get; private set; }
+
+    public GameObject box; // switched on and off; this object stays active
+    public TMP_Text nameText;
+    public Image fill;
+    public Image lag;
+
+    const float LagWait = 0.4f, LagSpeed = 0.6f;
+
+    Health boss;
+    float lagFrom; // the strip starts draining then
+
+    void Awake()
+    {
+        Instance = this;
+        // A filled image without a sprite ignores fillAmount.
+        if (lag.sprite == null) lag.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), Vector2.zero);
+        box.SetActive(false);
+    }
+
+    void OnDestroy()
+    {
+        Unsubscribe();
+        if (Instance == this) Instance = null;
+    }
+
+    public void Show(string bossName, Health boss)
+    {
+        Hide();
+        if (boss == null) return;
+
+        this.boss = boss;
+        boss.HealthChanged += OnHealthChanged;
+        nameText.text = bossName;
+        fill.fillAmount = lag.fillAmount = Share(boss.CurrentHealth, boss.maxHealth);
+        box.SetActive(true);
+    }
+
+    public void Hide()
+    {
+        Unsubscribe();
+        if (box != null) box.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (!box.activeSelf) return;
+        if (boss == null) { Hide(); return; } // destroyed
+
+        if (lag.fillAmount > fill.fillAmount && Time.time >= lagFrom)
+            lag.fillAmount = Mathf.MoveTowards(lag.fillAmount, fill.fillAmount, LagSpeed * Time.deltaTime);
+    }
+
+    void OnHealthChanged(float current, float max)
+    {
+        float share = Share(current, max);
+        if (share > fill.fillAmount) lag.fillAmount = share; // healed
+        else if (share < fill.fillAmount) lagFrom = Time.time + LagWait;
+        fill.fillAmount = share;
+    }
+
+    // Also right for a destroyed boss, which compares equal to null.
+    void Unsubscribe()
+    {
+        if (!ReferenceEquals(boss, null)) boss.HealthChanged -= OnHealthChanged;
+        boss = null;
+    }
+
+    static float Share(float current, float max) => max > 0f ? Mathf.Clamp01(current / max) : 0f;
+}

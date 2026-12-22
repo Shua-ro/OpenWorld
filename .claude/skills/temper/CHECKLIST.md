@@ -83,3 +83,19 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] Chests: F while slimes attack; open one, quit with Alt+F4 right after, load
 - [ ] A save made before this version loads, and both chests are still closed
 - [ ] Torchlight and minimap on a window smaller than 1080p, and in a real build (.exe)
+
+## First boss (Old Gulper) and potion limit
+- [ ] A whole fight by hand, with the starting sword and with Sword Level 2: fair, fun, and winnable with each?
+- [ ] Feel: is the fight too short with Sword Level 2 (about 30 s by calculation)?
+- [ ] Feel: does the life bar cover the hero or the warnings near the bottom of the room?
+- [ ] Feel: can each warning be dodged by walking, and by dashing? Is the double jump after half life fair?
+- [ ] Hit it from all sides, also standing behind it; dash through it; Cutting Dash, Riposte and Third Strike on it
+- [ ] Fight in the corners and along the walls: nobody gets stuck between the boss and a wall, or inside the slime door
+- [ ] Stand level with the boss when it rushes (right above or below it)
+- [ ] Bag, skill tree, pause menu and a level up in the middle of each attack
+- [ ] Die in the same moment the boss dies; die to a small slime
+- [ ] Quit with Alt+F4 in the fight, and right after winning with the loot still on the floor
+- [ ] Win with a full bag: the sword stays on the floor and is still there after leaving and loading
+- [ ] Potion limit: a chest with a potion when carrying 5 (stays closed, says why), potions in the crafting grid or on the cursor count too
+- [ ] After a refused potion: drink one and step on it again
+- [ ] On a window smaller than 1080p, and in a real build (.exe)

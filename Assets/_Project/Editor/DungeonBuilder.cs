@@ -11,7 +11,7 @@ using UnityEngine.Tilemaps;
 
 /// <summary>
 /// Tools > OpenWorld > World Kit > 10. Build First Dungeon
-/// Builds the DGrade scene from the room list below: floor, walls, collision, torches, slimes, chest and potions.
+/// Builds the DGrade scene from the room list below: floor, walls, collision, torches, slimes, chest, potions and the boss (BossBuilder).
 /// The walls draw themselves around the rooms: to change the layout, edit Rooms / Doors and build again.
 /// It replaces World, DungeonProps, DungeonThings and DungeonLights in that scene; anything else you put there stays.
 /// Also makes the Chest, HealthPotion and FloatingText prefabs, and adds the altar and the camp chest to the forest road.
@@ -219,12 +219,10 @@ public static class DungeonBuilder
         foreach (var at in new Vector2[] { new(22.6f, 24.2f), new(12f, 28.7f) }) Flat(parent, "Skull", skull, at, -60);
         foreach (var at in new Vector2[] { new(22f, 20.8f), new(27.5f, 36f) }) Flat(parent, "Bone", bone, at, -60);
 
-        foreach (var at in new Vector2[] { new(15, 11), new(25, 11), new(15, 15), new(25, 15), new(14, 30), new(26, 30), new(14, 34), new(26, 34) })
+        foreach (var at in new Vector2[] { new(15, 11), new(25, 11), new(15, 15), new(25, 15) }) // none in the boss room: it rushes from wall to wall
             Solid(parent, "Pillar", pillar, at, new Vector2(0.95f, 0.45f), DimProp);
         foreach (var at in new Vector2[] { new(5.6f, 15.1f), new(6.5f, 15.2f), new(5.6f, 14.2f) }) Solid(parent, "Barrel", barrel, at, new Vector2(0.45f, 0.3f), DimProp);
         Solid(parent, "Pot", pot, new Vector2(7.5f, 15.3f), new Vector2(0.4f, 0.25f), DimProp);
-        // Something to walk up to until the boss is here: delete it then.
-        Solid(parent, "Statue (until the boss)", RouteBuilder.FindSprite("TX Props_8"), new Vector2(20f, 35f), new Vector2(1.3f, 0.6f), DimProp);
     }
 
     // The wall behind each torch starts 2 tiles above the floor's top row.
@@ -283,6 +281,8 @@ public static class DungeonBuilder
         foreach (var at in new Vector2[] { new(6.6f, 11.8f), new(17f, 23.8f) }) Put(parent, PotionPath, at);
         foreach (var at in new Vector2[] { new(17, 13.3f), new(23, 14.3f), new(20, 14.3f), new(8.5f, 13.3f), new(32, 12.8f), new(33.5f, 12.3f) })
             Put(parent, "Assets/_Project/Prefabs/Enemy/slime.prefab", at);
+        RectInt boss = Rooms[^1];
+        BossBuilder.Place(parent, new Rect(boss.x, boss.y, boss.width, boss.height), new Vector2(20f, boss.y));
     }
 
     static GameObject Put(Transform parent, string prefab, Vector2 at)

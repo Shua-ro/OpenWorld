@@ -11,6 +11,8 @@ public class HotbarManager : MonoBehaviour
 {
     public static HotbarManager Instance { get; private set; }
 
+    public const int MaxPotions = 5;
+
     [Header("Slots")]
     public Transform slotRow;
     public Image[] slotIcons;
@@ -142,12 +144,36 @@ public class HotbarManager : MonoBehaviour
     /// <summary>
     /// Adds items to the hotbar. If they don't all fit, they go to the bag instead
     /// (unless allowOverflowToInventory is false).
+    /// No potion limit here on purpose: loading a save and moving stacks between panels
+    /// use it and must never refuse or lose potions. Ask TooManyPotions before a pickup.
     /// </summary>
     public bool AddItem(Item item, int amount = 1, bool allowOverflowToInventory = true)
     {
         if (Slots.TryAdd(item, amount)) return true;
 
         return allowOverflowToInventory && inventoryManager.AddItem(item, amount);
+    }
+
+    /// <summary>True if picking these up would take the player over MaxPotions.</summary>
+    public bool TooManyPotions(Item item, int amount = 1)
+    {
+        if (item == null || item.heals <= 0f) return false;
+
+        var crafting = FindAnyObjectByType<CraftingManager>(FindObjectsInactive.Include);
+        int carried = CountPotions(Slots) + CountPotions(inventoryManager.Slots)
+                    + CountPotions(crafting != null ? crafting.Slots : null);
+        HeldItem hand = inventoryManager.Hand;
+        if (hand != null && !hand.IsEmpty && hand.Item.heals > 0f) carried += hand.Count;
+        return carried + amount > MaxPotions;
+    }
+
+    static int CountPotions(ItemSlots slots)
+    {
+        if (slots == null) return 0;
+        int count = 0;
+        for (int i = 0; i < slots.Count; i++)
+            if (!slots.IsEmpty(i) && slots.GetItem(i).heals > 0f) count += slots.GetCount(i);
+        return count;
     }
 
     /// <summary>Drops one item from a slot into the world in front of the player.</summary>

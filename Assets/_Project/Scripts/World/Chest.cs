@@ -30,7 +30,8 @@ public class Chest : MonoBehaviour
 
     Item item;
     bool opened;
-    float fullUntil; // "Your bag is full" shows until then
+    string refusal;  // why it stayed closed
+    float refusalUntil;
     string words;    // what the plate is sized for
 
     void Start()
@@ -53,12 +54,12 @@ public class Chest : MonoBehaviour
         if (item == null) return;
 
         bool near = PlayerIsNear();
-        bool full = Time.time < fullUntil;
-        bool show = (near || full) && !GamePause.IsPaused;
+        bool refused = Time.time < refusalUntil;
+        bool show = (near || refused) && !GamePause.IsPaused;
         label.SetActive(show);
         if (show)
         {
-            SetText(full ? "Your bag is full" : "F  Open");
+            SetText(refused ? refusal : "F  Open");
             SetLabelY(LabelY);
         }
 
@@ -79,9 +80,14 @@ public class Chest : MonoBehaviour
     void Open()
     {
         if (HotbarManager.Instance == null) return;
+        if (HotbarManager.Instance.TooManyPotions(item, amount))
+        {
+            Refuse("You can carry " + HotbarManager.MaxPotions + " potions");
+            return;
+        }
         if (!HotbarManager.Instance.AddItem(item, amount))
         {
-            fullUntil = Time.time + 1.5f;
+            Refuse("Your bag is full");
             return;
         }
 
@@ -91,6 +97,13 @@ public class Chest : MonoBehaviour
         StoryFlags.Set(OpenedFlag);
         Show(open);
         StartCoroutine(ShowLoot());
+    }
+
+    // Says why above the chest for a moment.
+    void Refuse(string why)
+    {
+        refusal = why;
+        refusalUntil = Time.time + 1.5f;
     }
 
     IEnumerator ShowLoot()

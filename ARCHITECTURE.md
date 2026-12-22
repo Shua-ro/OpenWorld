@@ -134,6 +134,11 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 | `Aggro` | Trigger zone that says whether the player is near. |
 | `MobDrops` | Drops an item when this object's `Health.Died` fires. |
 | `SlimeData` | Slime attack stats (plain data). |
+| `BossRoom` | One boss fight: sleeps until the hero comes in, closes the door, shows the life bar, keeps the camera on the room, gives the reward. If the hero is suddenly outside (died, travelled) it throws the whole fight away and puts a fresh boss there. |
+| `GiantSlime` | The first boss, Old Gulper: jump, spit and rush, each with a warning on the floor. All numbers are on the component. Places for sounds are marked `// SOUND:`. |
+| `SlimeSplash` | `SlimeSplash.Show(place, size, count)`: drops of slime that fly out. |
+
+**The boss** comes back each time the dungeon is entered. The flag `Boss_OldGulper` only remembers the first win, which gives Sword Level 3 and more XP. Everything the boss makes goes under the room's "Fight" object, so throwing that away cleans up all of it: put new attacks' objects there too. The prefab and the room are made by `Editor/BossBuilder.cs`, which `DungeonBuilder` calls; numbers changed by hand on the prefab are lost when the dungeon is built again, so change the defaults in `GiantSlime.cs` (life is in `BossBuilder`).
 
 ### Inventory, hotbar, crafting, equipment (`Inventory/`)
 | Script | Job |
@@ -149,10 +154,10 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` scripts are glue plus input. When data changes, `SlotChanged` fires and the view redraws that slot.
 
 ### Items (`Items/`)
-`Item` (name, icon, equip slot, `heals`: life given back when drunk, 0 = not a potion), `ItemPickup` (an item lying in the world), `ItemLookup` (finds a prefab or weapon stats by item name), `ItemDropper` (drops an item in front of the player), `Weapon` and `WeaponData` (weapon stats), `ItemSpin` (bobbing).
+`Item` (name, icon, equip slot, `heals`: life given back when drunk, 0 = not a potion; the hero can carry 5, `HotbarManager.MaxPotions`, checked by pickups and chests but not when loading a save), `ItemPickup` (an item lying in the world), `ItemLookup` (finds a prefab or weapon stats by item name), `ItemDropper` (drops an item in front of the player), `Weapon` and `WeaponData` (weapon stats), `ItemSpin` (bobbing).
 
 ### UI (`UI/`)
-`HealthGlobeUI` and `ExpBarUI` (HUD, event driven), `DialogueSystem` (NPC box), `RespawnManager` (death screen, respawn), `DungeonEntryScreen` (the "enter dungeon?" panel, not used now), `FloatingText.Show(place, words, colour)` (words that rise and fade).
+`HealthGlobeUI` and `ExpBarUI` (HUD, event driven), `DialogueSystem` (NPC box), `RespawnManager` (death screen, respawn), `DungeonEntryScreen` (the "enter dungeon?" panel, not used now), `FloatingText.Show(place, words, colour)` (words that rise and fade), `BossBar.Instance.Show(name, health)` / `Hide()` (a boss's name and life above the hotbar; **Tools > OpenWorld > Build Boss Bar**).
 
 ### NPCs (`Dialogue/`)
 `NpcSprite` (breathes, blinks, faces a nearby player). **Tools > OpenWorld > Build Elda Art** slices Elda's and the Swordsman's PNGs and sets up the `Npc` prefab and dialogue portraits.
@@ -163,7 +168,7 @@ In a conversation the speaker stands behind the box: NPCs on the left, lines by 
 `Chest`: F opens it, gives its item once and stays open (flag `Chest_<onceId>`). With a full bag it stays closed and says so. To place one, drag in `Prefabs/Chest`, give it a unique `onceId` and an item prefab.
 `DungeonPortal`: the older dungeon panel, not used now; altars do this.
 
-**The first dungeon (`DGrade`)** is built by **Tools > OpenWorld > World Kit > 10. Build First Dungeon** (`Editor/DungeonBuilder.cs`) from a list of rooms: floor, walls, collision, torches, slimes, chest and potions. Running it again replaces everything in the scene, including changes made by hand. The boss room at the top is empty on purpose.
+**The first dungeon (`DGrade`)** is built by **Tools > OpenWorld > World Kit > 10. Build First Dungeon** (`Editor/DungeonBuilder.cs`) from a list of rooms: floor, walls, collision, torches, slimes, chest, potions and the boss. Running it again replaces everything in the scene, including changes made by hand. The boss room at the top has no pillars on purpose: the boss rushes from wall to wall.
 
 ## 5. Rename/move safety
 

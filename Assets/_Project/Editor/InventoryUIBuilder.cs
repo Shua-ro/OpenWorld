@@ -95,11 +95,7 @@ public static partial class InventoryUIBuilder
         if (inventory == null || hotbar == null || equipment == null || crafting == null)
             return "Couldn't find InventoryManager / HotbarManager / EquipmentManager / CraftingManager in the UI scene.";
 
-        // A pixel font in Fonts/Pixel wins; otherwise the font the UI scene already uses.
-        TMP_FontAsset pixel = PixelFont();
-        pixelFont = pixel != null;
-        font = pixel ?? scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<TMP_Text>(true))
-                    .Select(t => t.font).FirstOrDefault(f => f != null) ?? TMP_Settings.defaultFontAsset;
+        PickFont(scene);
 
         // Old canvas from a previous build (kept until the held icon has moved out).
         GameObject previous = scene.GetRootGameObjects().FirstOrDefault(g => g.name == CanvasName);
@@ -293,6 +289,15 @@ public static partial class InventoryUIBuilder
 
         return "Built the inventory window, hotbar, health/XP bars and minimap in the UI scene and saved it.\n\n" +
                "Old panels are hidden (not deleted). Press Play, then B for the bag, C for stats or K for the skill tree.";
+    }
+
+    /// <summary>A pixel font in Fonts/Pixel wins; otherwise the font the UI scene already uses.</summary>
+    static void PickFont(Scene scene)
+    {
+        TMP_FontAsset pixel = PixelFont();
+        pixelFont = pixel != null;
+        font = pixel ?? scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<TMP_Text>(true))
+                    .Select(t => t.font).FirstOrDefault(f => f != null) ?? TMP_Settings.defaultFontAsset;
     }
 
     /// <summary>Points DialogueSystem and RespawnManager at the new canvas, keeping their other groups.</summary>
@@ -700,6 +705,75 @@ public static partial class InventoryUIBuilder
         var keeper = hud.gameObject.AddComponent<MinimapUI>();
         EditorUtility.CopySerialized(minimap, keeper);
         Object.DestroyImmediate(minimap);
+
+        BuildBossBar(hud);
+    }
+
+    // ------------------------------------------------------------------ boss bar
+
+    [MenuItem("Tools/OpenWorld/Build Boss Bar")]
+    static void BuildBossBarFromMenu()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) { Debug.LogWarning("[BossBar] Leave Play mode first."); return; }
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        BuildBossBarInScene();
+    }
+
+    /// <summary>Builds only the boss bar into the UI scene's HUD and saves the scene.</summary>
+    internal static void BuildBossBarInScene()
+    {
+        string path = FindScene("UI");
+        if (path == null) { Debug.LogError("[BossBar] UI scene not found."); return; }
+        Scene scene = SceneManager.GetSceneByPath(path);
+        bool openedHere = !scene.isLoaded;
+        if (openedHere) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+
+        GameObject canvas = scene.GetRootGameObjects().FirstOrDefault(g => g.name == CanvasName);
+        Transform hud = canvas != null ? canvas.transform.Find("HUD") : null;
+        if (hud != null)
+        {
+            PickFont(scene);
+            BuildBossBar((RectTransform)hud);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            Debug.Log("[BossBar] Built the boss life bar in the UI scene.");
+        }
+        else Debug.LogError("[BossBar] No InventoryUI > HUD in the UI scene: build the inventory UI first.");
+
+        if (openedHere) EditorSceneManager.CloseScene(scene, true);
+    }
+
+    /// <summary>Name and life bar just above the hotbar. Replaces an earlier one.</summary>
+    internal static void BuildBossBar(RectTransform hud)
+    {
+        Transform old = hud.Find("BossBar");
+        if (old != null) Object.DestroyImmediate(old.gameObject);
+
+        var holder = NewRect("BossBar", hud); // stays active: it switches the box on and off
+        Stretch(holder);
+        var bar = holder.gameObject.AddComponent<BossBar>();
+
+        // Its bottom (318 of 360) meets the top of the hotbar.
+        var box = NewRect("Box", holder);
+        box.anchorMin = box.anchorMax = box.pivot = new Vector2(0.5f, 0f);
+        box.sizeDelta = new Vector2(240, 33);
+        box.anchoredPosition = new Vector2(0, 42);
+        bar.box = box.gameObject;
+
+        // Plain text on a dark plate: easier to read over the floor than outlined text.
+        var plate = Fill("Plate", box, 70, 0, 100, 17, Ink);
+        bar.nameText = Label("Name", plate, "", 0, 0, 100, 16, SmallText, Cream, TextAlignmentOptions.Center);
+
+        var frame = Img("Frame", box, "Tooltips_Panel", 0, 17, 240, 16, true);
+        frame.GetComponent<Image>().raycastTarget = false;
+        Fill("Back", frame, 4, 4, 232, 8, new Color32(38, 24, 30, 255));
+        bar.lag = Fill("Lag", frame, 4, 4, 232, 8, new Color32(250, 226, 190, 255)).GetComponent<Image>();
+        FillsFromLeft(bar.lag); // BossBar gives it a plain white sprite: fillAmount needs one
+        bar.fill = Img("Fill", frame, "HP_Bar", 4, 4, 232, 8, false).GetComponent<Image>();
+        FillsFromLeft(bar.fill);
+        Fill("Half", frame, 119, 4, 2, 8, Cream);
+
+        box.gameObject.SetActive(false);
     }
 
     /// <summary>Gives text a dark outline + drop shadow so it reads over anything (shared material).</summary>
@@ -729,12 +803,17 @@ public static partial class InventoryUIBuilder
         var frame = Img(name + "Frame", parent, "Bar_Frame", x, y, w, h, true);
         frame.GetComponent<Image>().raycastTarget = false;
         var fill = Img(name + "Fill", frame, fillSprite, 2, 2, w - 4, h - 4, false).GetComponent<Image>();
+        FillsFromLeft(fill);
+        return fill;
+    }
+
+    static void FillsFromLeft(Image fill)
+    {
         fill.type = Image.Type.Filled;
         fill.fillMethod = Image.FillMethod.Horizontal;
         fill.fillOrigin = (int)Image.OriginHorizontal.Left;
         fill.fillAmount = 1f;
         fill.raycastTarget = false;
-        return fill;
     }
 
     // ------------------------------------------------------------------ art

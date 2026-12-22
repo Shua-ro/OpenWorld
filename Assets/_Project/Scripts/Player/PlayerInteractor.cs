@@ -16,6 +16,15 @@ public class PlayerInteractor : MonoBehaviour
         ItemPickup pickup = other.GetComponent<ItemPickup>();
         if (pickup == null || HotbarManager.Instance == null) return;
 
+        if (HotbarManager.Instance.TooManyPotions(pickup.item))
+        {
+            // It stays on the ground.
+            Vector3 at = Player.Instance != null ? Player.Instance.transform.position : transform.position;
+            FloatingText.Show(at + new Vector3(0f, 1.1f),
+                "You can carry " + HotbarManager.MaxPotions + " potions", new Color32(220, 220, 225, 255));
+            return;
+        }
+
         if (HotbarManager.Instance.AddItem(pickup.item))
         {
             pickup.Taken();
