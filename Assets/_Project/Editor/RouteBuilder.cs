@@ -90,7 +90,8 @@ public static class RouteBuilder
         int[] centers = { 10, 11, 19, 20 };
         foreach (var p in dirt)
         {
-            bool n = dirt.Contains(p + Vector2Int.up), s = dirt.Contains(p + Vector2Int.down);
+            // Above Top the spawn road is already painted: join onto it instead of drawing an end cap.
+            bool n = dirt.Contains(p + Vector2Int.up) || (p.y >= Top && detail.HasTile(new Vector3Int(p.x, p.y + 1, 0))), s = dirt.Contains(p + Vector2Int.down);
             bool e = dirt.Contains(p + Vector2Int.right), w = dirt.Contains(p + Vector2Int.left);
             int i = !n && !w ? 0 : !n && !e ? 3 : !s && !w ? 27 : !s && !e ? 30
                   : !n ? 1 : !s ? 28 : !w ? 9 : !e ? 12 : centers[(p.x * 7 + p.y * 13) & 3];

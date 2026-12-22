@@ -322,7 +322,7 @@ public static partial class InventoryUIBuilder
         minimap.mapImage = mapImage;
         minimap.markers = markers;
         minimap.frame = frame.gameObject;
-        minimap.zoom = 1f; // 1 map pixel = 1 canvas unit: shows ~88 tiles across
+        minimap.zoom = 1f; // 1 map pixel = 1 canvas unit: 2 map pixels per tile, so ~44 tiles across
         MinimapData world = MinimapBaker.Bake(MinimapBaker.WorldScene);
         minimap.maps = world != null ? new[] { world } : new MinimapData[0];
         if (world != null) mapImage.texture = world.map;

@@ -19,22 +19,26 @@ public class MinimapUI : MonoBehaviour
     [Tooltip("Canvas units per map pixel (2 = chunky, crisp pixels).")]
     public float zoom = 2f;
 
-    public Color playerColor = new Color32(245, 236, 226, 255);
-    public Color enemyColor = new Color32(190, 60, 60, 255);
-    public Color npcColor = new Color32(230, 190, 70, 255);
-    public Color portalColor = new Color32(150, 90, 200, 255);
+    // Marker art (sizes include the 1px dark outline).
+    static readonly Color32 Ink = new Color32(26, 20, 32, 255);
+    Sprite playerDot, enemyDot, npcDot, portalDot, waypointDot;
 
     const float RescanInterval = 0.25f;
 
     readonly List<Image> pool = new List<Image>();
-    readonly List<(Transform target, Color color, float size)> tracked = new List<(Transform, Color, float)>();
+    readonly List<(Transform target, Sprite art, bool clamp)> tracked = new List<(Transform, Sprite, bool)>();
     Image playerMarker;
     MinimapData current;
     float rescanTimer;
 
     void Start()
     {
-        playerMarker = NewMarker(6, playerColor);
+        playerDot = Dot(6, new Color32(255, 246, 224, 255), false, false);
+        enemyDot = Dot(4, new Color32(255, 64, 64, 255), false, false);
+        npcDot = Dot(7, new Color32(255, 216, 61, 255), true, false);
+        portalDot = Dot(6, new Color32(190, 120, 255, 255), false, false);
+        waypointDot = Dot(9, new Color32(92, 242, 255, 255), true, true);
+        playerMarker = NewMarker(playerDot);
         playerMarker.rectTransform.SetAsLastSibling();
     }
 
@@ -67,16 +71,22 @@ public class MinimapUI : MonoBehaviour
 
         Vector2 centerWorld = current.worldMin + centerPx / ppu;
         int used = 0;
-        foreach (var (target, color, size) in tracked)
+        foreach (var (target, art, clamp) in tracked)
         {
             if (target == null) continue;
             Vector2 offset = ((Vector2)target.position - centerWorld) * ppu * zoom;
-            if (Mathf.Abs(offset.x) > viewPx.x * zoom * 0.5f || Mathf.Abs(offset.y) > viewPx.y * zoom * 0.5f) continue;
+            Vector2 half = viewPx * zoom * 0.5f;
+            if (clamp) // off the map: sit on the edge and point the way
+            {
+                Vector2 inner = half - Vector2.one * 5f;
+                offset = new Vector2(Mathf.Clamp(offset.x, -inner.x, inner.x), Mathf.Clamp(offset.y, -inner.y, inner.y));
+            }
+            else if (Mathf.Abs(offset.x) > half.x || Mathf.Abs(offset.y) > half.y) continue;
 
             Image dot = used < pool.Count ? pool[used] : Pooled();
             used++;
-            dot.color = color;
-            dot.rectTransform.sizeDelta = new Vector2(size, size);
+            dot.sprite = art;
+            dot.rectTransform.sizeDelta = art.rect.size;
             dot.rectTransform.anchoredPosition = new Vector2(Mathf.Round(offset.x), Mathf.Round(offset.y));
             dot.enabled = true;
         }
@@ -102,34 +112,59 @@ public class MinimapUI : MonoBehaviour
         tracked.Clear();
         Health playerHealth = Player.Instance != null ? Player.Instance.Health : null;
         foreach (var h in FindObjectsByType<Health>(FindObjectsSortMode.None))
-            if (h != playerHealth && !h.IsDead) tracked.Add((h.transform, enemyColor, 4));
+            if (h != playerHealth && !h.IsDead) tracked.Add((h.transform, enemyDot, false));
         foreach (var npc in GameObject.FindGameObjectsWithTag("Npc"))
-            tracked.Add((npc.transform, npcColor, 4));
+            tracked.Add((npc.transform, npcDot, false));
         foreach (var portal in FindObjectsByType<DungeonPortal>(FindObjectsSortMode.None))
-            tracked.Add((portal.transform, portalColor, 6));
+            tracked.Add((portal.transform, portalDot, false));
+
+        // Only the nearest waypoint sticks to the edge, so it always shows where to head.
+        Waypoint nearest = null;
+        float best = float.MaxValue;
+        var waypoints = FindObjectsByType<Waypoint>(FindObjectsSortMode.None);
+        foreach (var w in waypoints)
+        {
+            float d = (w.transform.position - Player.Instance.transform.position).sqrMagnitude;
+            if (w.destination != null && d < best) { best = d; nearest = w; }
+        }
+        foreach (var w in waypoints)
+            if (w.destination != null) tracked.Add((w.transform, waypointDot, w == nearest));
     }
 
     Image Pooled()
     {
-        Image dot = NewMarker(4, enemyColor);
+        Image dot = NewMarker(enemyDot);
         pool.Add(dot);
         return dot;
     }
 
-    Image NewMarker(float size, Color color)
+    Image NewMarker(Sprite art)
     {
         var go = new GameObject("Marker", typeof(RectTransform), typeof(Image));
         var rect = (RectTransform)go.transform;
         rect.SetParent(markers, false);
         rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
-        rect.sizeDelta = new Vector2(size, size);
+        rect.sizeDelta = art.rect.size;
         var image = go.GetComponent<Image>();
-        image.color = color;
+        image.sprite = art;
         image.raycastTarget = false;
-        // Thin dark outline so dots read on any ground colour.
-        var outline = go.AddComponent<Outline>();
-        outline.effectColor = new Color32(40, 30, 25, 255);
-        outline.effectDistance = new Vector2(1, -1);
         return image;
+    }
+
+    /// <summary>A tiny square or diamond with a 1px dark outline, so it reads on any ground colour.</summary>
+    static Sprite Dot(int size, Color32 color, bool diamond, bool hollow)
+    {
+        var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+        float mid = (size - 1) * 0.5f;
+        for (int y = 0; y < size; y++)
+        for (int x = 0; x < size; x++)
+        {
+            float dx = Mathf.Abs(x - mid), dy = Mathf.Abs(y - mid);
+            float inset = mid - (diamond ? dx + dy : Mathf.Max(dx, dy)); // 0 = outermost pixels
+            Color32 c = inset < 0f ? new Color32(0, 0, 0, 0) : inset < 1f || (hollow && inset > mid - 1.5f) ? Ink : color;
+            tex.SetPixel(x, y, c);
+        }
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 1f);
     }
 }
