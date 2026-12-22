@@ -32,3 +32,6 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] B, C, tabs and X by hand, with the mouse and while holding an item
 - [ ] HUD hides during a conversation and comes back
 - [ ] Undo after taking damage does not give free life
+
+## Slimes
+- [ ] Slimes can overlap the player now that they no longer shove: does it look fine in a real fight?
