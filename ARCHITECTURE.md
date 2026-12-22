@@ -14,7 +14,7 @@ Two scenes are always loaded. On top of them sits exactly one **zone**, and trav
 
 - `Core/Zones.cs` does the travelling: `Zones.Travel("Village", "Waypoint_ToRoad")` fades out, unloads the old zone, loads the new one and puts the player at that waypoint (or at the zone's spawn point).
 - Because the player and the UI never unload, items, level, stats, skills and health carry over by themselves.
-- A zone is rebuilt each time you enter it, so ordinary enemies come back. Dropped items are remembered. One-time things use a flag in `StoryFlags`: `ItemPickup.onceId`, `EnemyGroup`'s flag, `DialogueTrigger`.
+- A zone is rebuilt each time you enter it, so ordinary enemies come back. Dropped items are remembered. One-time things use a flag in `StoryFlags`: `ItemPickup.onceId`, `Chest.onceId`, `EnemyGroup`'s flag, `DialogueTrigger`.
 - Play always starts the real game, at the title screen. While designing a zone, tick **Tools > OpenWorld > Play From Open Scene** to start in the open one instead; nothing is loaded or saved then (`Editor/PlayFromZone.cs`).
 
 **Never put a player, main camera or event system in a zone.**
@@ -38,8 +38,8 @@ Assets/_Project/Scripts
   Enemies/    Slimes and what they do: SlimeMovement, SlimeAttack, SlimeData, Aggro, MobDrops
   Items/      What an item is: Item, ItemPickup, ItemLookup, ItemDropper, Weapon, WeaponData
   Inventory/  Bag, hotbar, crafting grid, equipment: the slot data, the slot drawing, the managers
-  UI/         Screens and HUD: HealthGlobeUI, ExpBarUI, DialogueSystem, RespawnManager, DungeonEntryScreen
-  World/      Things placed in the world: DungeonPortal
+  UI/         Screens and HUD: HealthGlobeUI, ExpBarUI, DialogueSystem, RespawnManager, FloatingText, DungeonEntryScreen
+  World/      Things placed in the world: Waypoint, Chest, DungeonPortal
 ```
 
 Art, prefabs, scenes and tiles will move into `Assets/_Project` too. Run the menu item **Tools > OpenWorld > Organize Project Folders**. The target layout is:
@@ -142,24 +142,28 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 | `SlotGridView` | **The drawing.** Updates slot buttons. Each slot needs children named exactly `slot_icon` and `slot_count`. |
 | `HeldItem` | The stack on the mouse cursor. Shared by all panels via `InventoryManager.Hand`. |
 | `InventoryManager` | The bag, opening and closing (B), the cursor icon. |
-| `HotbarManager` | 5 slots, keys 1-5, drop with G, the Item Database. |
+| `HotbarManager` | 5 slots, keys 1-5, drop with G, drink a potion with Q, the Item Database. |
 | `CraftingManager` | Crafting grid slots (no recipes yet). |
 | `EquipmentManager` | Equipment slots. Tells `PlayerCombatStats` when the weapon changes. |
 
 The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` scripts are glue plus input. When data changes, `SlotChanged` fires and the view redraws that slot.
 
 ### Items (`Items/`)
-`Item` (name, icon, equip slot), `ItemPickup` (an item lying in the world), `ItemLookup` (finds a prefab or weapon stats by item name), `ItemDropper` (drops an item in front of the player), `Weapon` and `WeaponData` (weapon stats), `ItemSpin` (bobbing).
+`Item` (name, icon, equip slot, `heals`: life given back when drunk, 0 = not a potion), `ItemPickup` (an item lying in the world), `ItemLookup` (finds a prefab or weapon stats by item name), `ItemDropper` (drops an item in front of the player), `Weapon` and `WeaponData` (weapon stats), `ItemSpin` (bobbing).
 
 ### UI (`UI/`)
-`HealthGlobeUI` and `ExpBarUI` (HUD, event driven), `DialogueSystem` (NPC box), `RespawnManager` (death screen, respawn), `DungeonEntryScreen` (the "enter dungeon?" panel).
+`HealthGlobeUI` and `ExpBarUI` (HUD, event driven), `DialogueSystem` (NPC box), `RespawnManager` (death screen, respawn), `DungeonEntryScreen` (the "enter dungeon?" panel, not used now), `FloatingText.Show(place, words, colour)` (words that rise and fade).
 
 ### NPCs (`Dialogue/`)
 `NpcSprite` (breathes, blinks, faces a nearby player). **Tools > OpenWorld > Build Elda Art** slices Elda's and the Swordsman's PNGs and sets up the `Npc` prefab and dialogue portraits.
 In a conversation the speaker stands behind the box: NPCs on the left, lines by "You" on the right. Portraits under 256 px tall (pixel sprites) are not shown; only the box is.
 
 ### World (`World/`)
-`DungeonPortal`: press F in range to open the dungeon panel.
+`Waypoint`: an altar; F travels to another zone.
+`Chest`: F opens it, gives its item once and stays open (flag `Chest_<onceId>`). With a full bag it stays closed and says so. To place one, drag in `Prefabs/Chest`, give it a unique `onceId` and an item prefab.
+`DungeonPortal`: the older dungeon panel, not used now; altars do this.
+
+**The first dungeon (`DGrade`)** is built by **Tools > OpenWorld > World Kit > 10. Build First Dungeon** (`Editor/DungeonBuilder.cs`) from a list of rooms: floor, walls, collision, torches, slimes, chest and potions. Running it again replaces everything in the scene, including changes made by hand. The boss room at the top is empty on purpose.
 
 ## 5. Rename/move safety
 
@@ -184,7 +188,7 @@ In a conversation the speaker stands behind the box: NPCs on the left, lines by 
 ### Add a new item
 1. Make a world prefab with `ItemPickup` (fill in `item`) and tag it `Item`.
 2. Open the `HotbarManager` in the UI scene. Add a row to **Item Database**: same `itemName`, plus the prefab. Without the row, the item can't be dropped or equipped as a weapon.
-3. For a weapon, also add `Weapon` and fill in its stats.
+3. For a weapon, also add `Weapon` and fill in its stats. For a potion, fill in `heals`.
 
 ### Add a new UI window that pauses
 1. Make the panel and a script that shows and hides it.
@@ -195,7 +199,7 @@ In a conversation the speaker stands behind the box: NPCs on the left, lines by 
 1. Make a scene with a `World` grid (copy Village and rename it is easiest), a `Global Light 2D` and an object tagged `RespawnPoint`.
 2. Add it to the build's scene list (File > Build Profiles).
 3. Place a `Waypoint` in each of the two scenes. On each, set `destinationScene` to the other scene and `arriveAt` to the name of the waypoint there.
-4. Run **Tools > OpenWorld > Bake Minimap** with the new scene open.
+4. The minimap is baked when you save the scene (or with **Tools > OpenWorld > Bake Minimap**). A zone without a `ForestArea` tilemap counts as indoors: `Ground` tiles are floor, tilemaps whose name starts with `Wall` are stone.
 
 ## 7. Phase 2: next steps (need the Unity editor)
 
@@ -229,4 +233,4 @@ In a conversation the speaker stands behind the box: NPCs on the left, lines by 
 - Death effect: `DeathEffect` (Combat) listens to `Health.Died` and plays a red pop plus a burst of pixel bits on a temporary object, so it shows even though the enemy is destroyed. Add it to any enemy prefab. The player gets a flash-only `HitFeedback` (added by PlayerMovement) because it already has its own knockback.
 - One-time editor setup: `Editor/OneTimeSetup.cs` adds the Pixel Perfect Camera to WorldMap/DGrade and runs Organize Project Folders on the first Unity load, then writes `ProjectSettings/OpenWorldSetupDone.txt` so it never runs again.
 - Inventory UI: built by `Editor/InventoryUIBuilder.cs` (Tools > OpenWorld > Build Inventory UI; also runs once automatically) on its own `InventoryUI` canvas in the UI scene: 640x360 reference, LiteUI Fantasy art (`Art/UI/LiteUI`, by cathean) drawn at 2x. One window with Bag/Craft tabs (`InventoryTabs`), equipment around the player portrait with silhouette hints (`slot_hint` children, hidden by SlotGridView when filled), 6x4 bag, `ItemTooltip` (works on any SlotGridView slot via `SlotGridView.ItemShownAt`), `InventoryStatsView`, and the hotbar at bottom centre. To change the layout, edit the builder and run it again; it replaces the old canvas. The previous gothic panels are switched off in the scene, not deleted.
-- HUD: the same builder adds a top-left status panel (level badge, HP bar with numbers, XP bar; driven by the existing `HealthGlobeUI` / `ExpBarUI`) and a top-right drawn minimap (`MinimapUI`). The minimap image is baked by `Editor/MinimapBaker.cs` (Tools > OpenWorld > Bake Minimap): one pixel per world unit, each the average colour of the tiles there, walls outlined; saved as `Art/UI/Minimap/<Scene>_map.png` + a `MinimapData` asset in `Resources/Minimaps`. Re-bake after editing the world. Markers: player, enemies (any Health), NPCs (tag Npc), portals (DungeonPortal). Hidden in scenes without a baked map (e.g. the dungeon, for now).
+- HUD: the same builder adds a top-left status panel (level badge, HP bar with numbers, XP bar; driven by the existing `HealthGlobeUI` / `ExpBarUI`) and a top-right drawn minimap (`MinimapUI`). The minimap image is baked by `Editor/MinimapBaker.cs` (Tools > OpenWorld > Bake Minimap): one pixel per world unit, each the average colour of the tiles there, walls outlined; saved as `Art/UI/Minimap/<Scene>_map.png` + a `MinimapData` asset in `Resources/Minimaps`. Re-bake after editing the world. Markers: player, enemies (any Health), NPCs (tag Npc), portals (DungeonPortal). Hidden in scenes without a baked map.

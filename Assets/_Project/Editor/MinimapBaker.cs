@@ -13,6 +13,8 @@ using UnityEngine.Tilemaps;
 /// Draws a clean map: 2 pixels per tile, flat colours for grass, dirt and water, and
 /// the forest as one dark mass. Anything the player can't walk to counts as forest.
 /// Buildings and solid props keep their own colour.
+/// A zone without a "ForestArea" tilemap is indoors (a dungeon): one flat floor colour where "Ground" has a tile
+/// and no "Wall..." tilemap does, and a dark stone mass everywhere else (the "forest" below).
 /// A zone = a scene in the build's list with a "World" grid (WorldMap, Village...).
 /// Saves Art/UI/Minimap/&lt;Scene&gt;_map.png and Resources/Minimaps/&lt;Scene&gt;.asset, which MinimapUI loads.
 /// </summary>
@@ -24,7 +26,8 @@ public static class MinimapBaker
     const int Ppu = 2; // map pixels per tile
 
     static readonly Color32 Grass = new Color32(134, 160, 78, 255), Dirt = new Color32(217, 176, 119, 255),
-        Water = new Color32(70, 112, 168, 255), Forest = new Color32(52, 78, 44, 255), ForestEdge = new Color32(32, 50, 32, 255);
+        Water = new Color32(70, 112, 168, 255), Forest = new Color32(52, 78, 44, 255), ForestEdge = new Color32(32, 50, 32, 255),
+        Rock = new Color32(44, 36, 50, 255), RockEdge = new Color32(84, 72, 92, 255), Floor = new Color32(150, 142, 164, 255);
 
     enum Kind : byte { Forest, Grass, Dirt, Water, Thing }
 
@@ -93,6 +96,7 @@ public static class MinimapBaker
                           .ThenBy(t => t.GetComponent<TilemapRenderer>()?.sortingOrder ?? 0).ToList();
             if (maps.Count == 0) return null;
             Tilemap forestArea = all.FirstOrDefault(t => t.name == "ForestArea");
+            bool indoors = forestArea == null;
 
             Vector2 lo = Vector2.positiveInfinity, hi = Vector2.negativeInfinity;
             foreach (var t in maps)
@@ -115,6 +119,16 @@ public static class MinimapBaker
             for (int x = 0; x < w; x++)
             {
                 Vector3 p = World(x, y);
+                if (indoors)
+                {
+                    bool Has(Tilemap t) => t.HasTile(t.WorldToCell(p));
+                    if (all.Any(t => t.name == "Ground" && Has(t)) && !all.Any(t => t.name.StartsWith("Wall") && Has(t)))
+                    {
+                        kind[y * w + x] = Kind.Thing;
+                        own[y * w + x] = (Color)Floor;
+                    }
+                    continue;
+                }
                 Color c = Color.clear;
                 bool water = false, building = false;
                 foreach (var t in maps)
@@ -242,7 +256,7 @@ public static class MinimapBaker
                         Kind k = kind[ny * w + nx];
                         rim = k == Kind.Grass || k == Kind.Dirt || k == Kind.Thing;
                     }
-                pixels[i] = kind[i] switch { Kind.Forest => rim ? ForestEdge : Forest, Kind.Grass => Grass, Kind.Dirt => Dirt, Kind.Water => Water, _ => (Color32)own[i] };
+                pixels[i] = kind[i] switch { Kind.Forest => indoors ? (rim ? RockEdge : Rock) : rim ? ForestEdge : Forest, Kind.Grass => Grass, Kind.Dirt => Dirt, Kind.Water => Water, _ => (Color32)own[i] };
             }
             return Save(sceneName, pixels, w, h, min);
         }

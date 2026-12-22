@@ -5237,6 +5237,9 @@ MonoBehaviour:
   - itemName: ManaStoneFGrade
     itemType: Currency
     prefab: {fileID: 2211474141050062187, guid: 32f2c60ec86326f4f89374271f67f409, type: 3}
+  - itemName: Health Potion
+    itemType: Potion
+    prefab: {fileID: 1296390950051387125, guid: 2846fce4744029c44a3b9a9303db23e9, type: 3}
 --- !u!1 &193983867
 GameObject:
   m_ObjectHideFlags: 0

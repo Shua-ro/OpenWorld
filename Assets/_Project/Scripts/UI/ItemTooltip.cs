@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 /// <summary>
 /// Shows a small box with an item's name, type and stats when the mouse rests on
 /// any slot (bag, hotbar, equipment, crafting). Weapons compare their damage to
-/// the equipped weapon. Works for every slot drawn by SlotGridView, no wiring needed.
+/// the equipped weapon; potions say what they restore. Works for every slot drawn by SlotGridView, no wiring needed.
 /// </summary>
 public class ItemTooltip : MonoBehaviour
 {
@@ -75,6 +75,14 @@ public class ItemTooltip : MonoBehaviour
     {
         nameText.text = item.itemName;
         typeText.text = item.equipSlot != EquipSlot.None ? item.equipSlot.ToString() : item.itemType;
+
+        if (item.heals > 0f)
+        {
+            statText.text = $"Restores {item.heals} life";
+            compareText.text = "Press Q to drink";
+            compareText.color = same;
+            return;
+        }
 
         WeaponData weapon = ItemLookup.FindWeaponData(item.itemName);
         if (weapon == null)

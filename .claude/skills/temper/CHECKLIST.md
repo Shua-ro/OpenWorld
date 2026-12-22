@@ -73,3 +73,13 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] A full bag with an item on the cursor: nothing lost after loading
 - [ ] Menus on a window smaller than 1080p
 - [ ] Feel: is loading in exactly where you left, among respawned slimes, fair?
+
+## First dungeon, potion and chest
+- [ ] Walk the whole dungeon by hand, fighting: into the store and the treasure room, along every wall, behind pillars and barrels
+- [ ] Feel: are three slimes in the hall and two at the chest fair at level 1? Is one potion on the way enough?
+- [ ] Feel: is Q a good key, and are +60 life and a 1 second wait right?
+- [ ] Drink mid-swing, mid-dash and while being hit; Q does nothing in menus, during a talk and when dead
+- [ ] Potions: drink from the bag, more than one stack, drop with G, the tooltip, the Q moving to another slot
+- [ ] Chests: F while slimes attack; open one, quit with Alt+F4 right after, load
+- [ ] A save made before this version loads, and both chests are still closed
+- [ ] Torchlight and minimap on a window smaller than 1080p, and in a real build (.exe)

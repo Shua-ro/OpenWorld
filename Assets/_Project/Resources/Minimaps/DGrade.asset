@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c09b83109a5b6b45c077f22e2a68ca8, type: 3}
+  m_Name: DGrade
+  m_EditorClassIdentifier: Assembly-CSharp::MinimapData
+  sceneName: DGrade
+  map: {fileID: 2800000, guid: c444c9303f79e1c4dab560a8b8ea13e6, type: 3}
+  worldMin: {x: 3, y: -2}
+  pixelsPerUnit: 2

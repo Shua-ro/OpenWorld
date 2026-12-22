@@ -1,9 +1,10 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
 /// The 5-slot hotbar: picking items up, choosing a slot (1-5), dropping (G),
-/// and moving items between the hotbar and the bag.
+/// drinking a potion (Q), and moving items between the hotbar and the bag.
 /// Also holds the Item Database list (item name -> world prefab).
 /// </summary>
 public class HotbarManager : MonoBehaviour
@@ -32,7 +33,14 @@ public class HotbarManager : MonoBehaviour
 
     public ItemSlots Slots { get; private set; }
 
+    const float PotionCooldown = 1f;
+    static readonly Color32 PotionHintColor = new Color32(255, 216, 61, 255);
+    static readonly Color32 HealColor = new Color32(150, 240, 130, 255);
+    static readonly Color32 RefusedColor = new Color32(220, 220, 225, 255);
+
     SlotGridView view;
+    TMP_Text potionHint; // the "Q" on the first slot holding a potion
+    float potionReady;
 
     void Awake()
     {
@@ -43,8 +51,10 @@ public class HotbarManager : MonoBehaviour
     void Start()
     {
         view = new SlotGridView(SlotGridView.ChildrenOf(slotRow), OnSlotClicked, slotIcons);
-        Slots.SlotChanged += index => view.Refresh(Slots, index);
+        MakePotionHint();
+        Slots.SlotChanged += index => { view.Refresh(Slots, index); ShowPotionHint(); };
         view.RefreshAll(Slots);
+        ShowPotionHint();
 
         Select(Mathf.Clamp(currentSelected, 0, Slots.Count - 1));
     }
@@ -60,6 +70,73 @@ public class HotbarManager : MonoBehaviour
         bool hidden = SkillTreeScreen.Instance != null && SkillTreeScreen.Instance.IsOpen;
         if (GameInput.DropItemPressed && !hidden && !Zones.Travelling)
             DropOne(currentSelected);
+
+        if (GameInput.DrinkPotionPressed && !GamePause.IsPaused && !Zones.Travelling)
+            DrinkPotion();
+    }
+
+    /// <summary>Drinks the first potion found: hotbar first, then the bag.</summary>
+    void DrinkPotion()
+    {
+        if (Time.time < potionReady) return;
+        var player = Player.Instance;
+        if (player == null || player.Health == null || player.Health.IsDead) return;
+        potionReady = Time.time + PotionCooldown;
+
+        Vector3 above = player.transform.position + new Vector3(0f, 1.1f);
+        ItemSlots from = Slots;
+        int slot = FindPotion(from);
+        if (slot < 0)
+        {
+            from = inventoryManager.Slots;
+            slot = FindPotion(from);
+        }
+        if (slot < 0) { FloatingText.Show(above, "No potions", RefusedColor); return; }
+
+        Health health = player.Health;
+        float before = health.CurrentHealth;
+        if (before >= health.maxHealth) { FloatingText.Show(above, "Life is full", RefusedColor); return; }
+
+        health.Heal(from.GetItem(slot).heals);
+        from.RemoveOne(slot);
+        FloatingText.Show(above, "+" + Mathf.RoundToInt(health.CurrentHealth - before), HealColor);
+    }
+
+    static int FindPotion(ItemSlots slots)
+    {
+        for (int i = 0; i < slots.Count; i++)
+            if (!slots.IsEmpty(i) && slots.GetItem(i).heals > 0f) return i;
+        return -1;
+    }
+
+    // A copy of the first slot's number label, mirrored to the top right.
+    void MakePotionHint()
+    {
+        if (slotRow.childCount == 0) return;
+        Transform key = slotRow.GetChild(0).Find("key");
+        if (key == null || !key.TryGetComponent(out TMP_Text label)) return;
+
+        potionHint = Instantiate(label, key.parent);
+        potionHint.name = "potion_key";
+        potionHint.text = "Q";
+        potionHint.color = PotionHintColor;
+        potionHint.alignment = TextAlignmentOptions.TopRight;
+        potionHint.raycastTarget = false;
+        RectTransform r = potionHint.rectTransform;
+        r.anchorMin = r.anchorMax = r.pivot = Vector2.one;
+        Vector2 at = ((RectTransform)key).anchoredPosition;
+        r.anchoredPosition = new Vector2(-at.x, at.y);
+        potionHint.gameObject.SetActive(false);
+    }
+
+    void ShowPotionHint()
+    {
+        if (potionHint == null) return;
+        int slot = FindPotion(Slots);
+        potionHint.gameObject.SetActive(slot >= 0);
+        if (slot < 0) return;
+        potionHint.transform.SetParent(slotRow.GetChild(slot), false);
+        potionHint.transform.SetAsLastSibling(); // over the icon
     }
 
     /// <summary>
