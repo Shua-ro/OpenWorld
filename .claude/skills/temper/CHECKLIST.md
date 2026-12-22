@@ -24,7 +24,10 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [x] Breathes and blinks, also while a conversation pauses the game (2026-12-22)
 - [x] Portraits: worried in the arrival talk, happy after the fight, calm in later talks (2026-12-22)
 - [ ] Portrait on the equip tip
-- [ ] New painted portraits: surprised on her first line, then worried; clean hair edges in the dialogue box
+- [x] Arrival talk: Elda surprised then worried on the left, Swordsman shocked then confused on the right, choices beside him (2026-12-22)
+- [ ] New art: happy Elda and confused Swordsman after the fight, calm Elda in later talks
+- [ ] New sprite breathes and blinks
+- [ ] Dialogue: long lines and four choices fit; an NPC without a painted portrait shows only the box
 - [x] Walking in front of her sorts correctly (2026-12-22)
 - [ ] Walking right behind her sorts correctly
 

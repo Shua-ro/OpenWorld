@@ -35,7 +35,7 @@ public static class ArrivalSceneBuilder
         var ground = groundT != null ? groundT.GetComponent<Tilemap>() : null;
         if (ground == null) { Debug.LogError("Build Arrival Scene: World/Ground not found."); return; }
         // The hero lives in the Bootstrap scene, not in a zone.
-        you = AssetDatabase.LoadAssetAtPath<DialogueData>(Folder + "Elda_Arrival.asset")?.lines.Select(l => l.portrait).FirstOrDefault(p => p != null);
+        you = AssetDatabase.LoadAssetAtPath<DialogueData>(Folder + "Elda_Arrival.asset")?.lines.Where(l => l.speaker == "You").Select(l => l.portrait).FirstOrDefault(p => p != null);
         Vector3 At(int x, int y) => ground.GetCellCenterWorld(new Vector3Int(x, y, 0));
 
         // ---- conversations

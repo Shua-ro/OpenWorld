@@ -15,7 +15,10 @@ public class DialogueSystem : MonoBehaviour
 
     [Header("UI (set by the builder)")]
     public GameObject DialogueSys;          // the whole box: shown while talking
-    public Image npcSprite;                 // portrait
+    public Image npcSprite;                 // big character behind the box, on the left
+    public Image playerSprite;              // same on the right, for lines spoken by "You"
+    [Tooltip("Smaller pictures (pixel sprites) are not shown: they look wrong this big.")]
+    public int minPortraitPixels = 256;
     public TMP_Text nameText, bodyText;
     public RectTransform continueArrow;
     public RectTransform choicePanel;
@@ -99,15 +102,23 @@ public class DialogueSystem : MonoBehaviour
         StoryFlags.Set(l.setFlag);
 
         if (nameText != null) nameText.text = string.IsNullOrEmpty(l.speaker) ? npcName : l.speaker;
-        if (npcSprite != null)
-        {
-            npcSprite.sprite = l.portrait != null ? l.portrait : npcPortrait;
-            npcSprite.enabled = npcSprite.sprite != null;
-        }
+        bool playerTalks = l.speaker == "You";
+        ShowFace(npcSprite, playerTalks ? null : l.portrait != null ? l.portrait : npcPortrait);
+        ShowFace(playerSprite, playerTalks ? l.portrait : null);
+        // The choices sit on the right; move them left of the player's picture when it is there.
+        if (choicePanel != null)
+            choicePanel.anchoredPosition = new Vector2(playerSprite != null && playerSprite.enabled ? 216 : 424, choicePanel.anchoredPosition.y);
         if (bodyText != null) { bodyText.text = l.text; bodyText.maxVisibleCharacters = 0; bodyText.ForceMeshUpdate(); }
         visible = 0; typeTimer = 0f; typing = true;
         SetChoices(false);
         if (continueArrow != null) continueArrow.gameObject.SetActive(false);
+    }
+
+    void ShowFace(Image image, Sprite face)
+    {
+        if (image == null) return;
+        image.sprite = face;
+        image.enabled = face != null && face.rect.height >= minPortraitPixels;
     }
 
     void FinishTyping()

@@ -147,7 +147,8 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 `HealthGlobeUI` and `ExpBarUI` (HUD, event driven), `DialogueSystem` (NPC box), `RespawnManager` (death screen, respawn), `DungeonEntryScreen` (the "enter dungeon?" panel).
 
 ### NPCs (`Dialogue/`)
-`NpcSprite` (breathes, blinks, faces a nearby player). **Tools > OpenWorld > Build Elda Art** slices Elda's PNGs and sets up the `Npc` prefab and dialogue portraits.
+`NpcSprite` (breathes, blinks, faces a nearby player). **Tools > OpenWorld > Build Elda Art** slices Elda's and the Swordsman's PNGs and sets up the `Npc` prefab and dialogue portraits.
+In a conversation the speaker stands behind the box: NPCs on the left, lines by "You" on the right. Portraits under 256 px tall (pixel sprites) are not shown; only the box is.
 
 ### World (`World/`)
 `DungeonPortal`: press F in range to open the dungeon panel.

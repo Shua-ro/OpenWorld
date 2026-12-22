@@ -20,7 +20,7 @@ MonoBehaviour:
     endHere: 0
     choices: []
   - speaker: You
-    portrait: {fileID: -1428434439549973133, guid: 455072852667844499b4afb461cf681b, type: 3}
+    portrait: {fileID: 325394238, guid: a92adde1c63de514c8fa586013dcc30b, type: 3}
     text: <i>(Where... am I? Wasn't I just in my room?)</i>
     setFlag: 
     endHere: 0
@@ -32,7 +32,7 @@ MonoBehaviour:
     endHere: 0
     choices: []
   - speaker: You
-    portrait: {fileID: -1428434439549973133, guid: 455072852667844499b4afb461cf681b, type: 3}
+    portrait: {fileID: 785051646, guid: a92adde1c63de514c8fa586013dcc30b, type: 3}
     text: <i>(Is that... a sword on the ground?)</i>
     setFlag: 
     endHere: 0
