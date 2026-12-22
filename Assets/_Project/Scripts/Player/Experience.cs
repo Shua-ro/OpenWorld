@@ -40,5 +40,8 @@ public class Experience : MonoBehaviour
     [ContextMenu("Test: Level Up")]
     void TestLevelUp() { if (Application.isPlaying) AddExperience(Mathf.CeilToInt(requiredExp - currentExp)); }
 
-    static float RequiredExpFor(int level) => 150f * level;
+    // Every level needs 40% more than the one before: 150, 210, 290, 410... 2210 at level 9.
+    const float FirstLevelExp = 150f, Growth = 1.4f;
+
+    static float RequiredExpFor(int level) => Mathf.Round(FirstLevelExp * Mathf.Pow(Growth, level - 1) / 10f) * 10f;
 }

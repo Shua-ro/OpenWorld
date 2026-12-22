@@ -46,7 +46,7 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [x] A swing hits each enemy only once (2026-12-22)
 - [ ] Feel: is each arm (Wind, Blade, Stone) fun and about equally strong in real fights? Balance is from a simulation
 - [ ] Feel: is Twin Dash easy to control, and does Cutting Dash read as an attack?
-- [ ] Feel: level 2 comes after three slimes (150 XP). Too fast later on?
+- [ ] Feel: each level needs 40% more XP than the last (level 2 = 3 slimes, level 5 = 21 in total). Right pace once there are more enemies?
 
 ## World
 - [x] The player can't get into the forest anywhere from the altar to the village (2026-12-22)
