@@ -18,3 +18,11 @@ Forge adds what it did not test. Temper ticks what it saw working.
 
 ## Waypoint
 - [ ] Travel both ways again now that death can cancel a trip
+
+## Player stats
+- [ ] Crit from a real swing: gold slash, gold flash and tiny freeze feel right
+- [ ] High Dexterity: swings stay smooth and still hit at +50% attack speed
+- [ ] Two-digit attributes and points still fit; "Max" shows on Dexterity at its cap
+- [ ] B, C, tabs and X by hand, with the mouse and while holding an item
+- [ ] HUD hides during a conversation and comes back
+- [ ] Undo after taking damage does not give free life

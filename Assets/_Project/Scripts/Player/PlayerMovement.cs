@@ -61,6 +61,8 @@ public class PlayerMovement : MonoBehaviour
     float dashTimer, dashCooldownTimer;
     Vector2 dashVelocity;
     float swingTimer, swingRecoveryTimer;
+    float swingSpeed = 1f;   // attack speed of the current swing
+    float normalAnimSpeed = 1f;
     string currentState;
     SwordSlashVfx slashVfx;
     AfterimageTrail dashTrail;
@@ -77,6 +79,7 @@ public class PlayerMovement : MonoBehaviour
         Instance = this;
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        normalAnimSpeed = anim.speed;
         health = GetComponent<Health>();
         if (swordHitbox != null)
             swordCollider = swordHitbox.GetComponent<Collider2D>();
@@ -194,7 +197,7 @@ public class PlayerMovement : MonoBehaviour
         Vector2 direction = moveInput != Vector2.zero ? moveInput : lastDirection;
         dashVelocity = direction.normalized * (dashDistance / Mathf.Max(dashDuration, 0.01f));
         dashTimer = dashDuration;
-        dashCooldownTimer = dashCooldown;
+        dashCooldownTimer = PlayerStats.Instance != null ? PlayerStats.Instance.DashCooldown : dashCooldown;
 
         if (health != null)
             health.MakeInvulnerable(dashInvulnerableTime);
@@ -219,7 +222,10 @@ public class PlayerMovement : MonoBehaviour
         SetFacing(ToFacing(aim));
 
         string state = "Sword_Swing_" + facing;
-        swingTimer = ClipLength(state, 0.15f); // the swing lasts exactly as long as its animation
+        // The swing lasts exactly as long as its animation, both sped up by attack speed.
+        swingSpeed = PlayerStats.Instance != null ? PlayerStats.Instance.AttackSpeed : 1f;
+        swingTimer = ClipLength(anim.runtimeAnimatorController, state, 0.15f) / swingSpeed;
+        anim.speed = normalAnimSpeed * swingSpeed;
         AimHitbox(aim);
         PlayState(state, restart: true);
         SetHitboxEnabled(true); // the animation's disableHitbox event (or EndSwing) turns it off
@@ -246,16 +252,23 @@ public class PlayerMovement : MonoBehaviour
     void EndSwing()
     {
         swingTimer = 0f;
-        swingRecoveryTimer = swingRecovery;
+        swingRecoveryTimer = swingRecovery / swingSpeed;
+        anim.speed = normalAnimSpeed; // never leave walking sped up
         SetHitboxEnabled(false); // safety: never leave the hitbox on
         slashVfx?.Stop();
         currentState = null;     // UpdateAnimator picks the right walk/idle pose this frame
     }
 
-    float ClipLength(string clipName, float fallback)
+    /// <summary>Length of a sword swing before attack speed, even while no sword is held.</summary>
+    public float SwingSeconds => ClipLength(swordController != null ? swordController : anim.runtimeAnimatorController, "Sword_Swing_Down", 0.15f);
+
+    /// <summary>Recolours the slash being shown (gold on a crit).</summary>
+    public void TintSlash(Color color) => slashVfx?.Recolor(color);
+
+    static float ClipLength(RuntimeAnimatorController controller, string clipName, float fallback)
     {
-        if (anim.runtimeAnimatorController == null) return fallback;
-        foreach (AnimationClip clip in anim.runtimeAnimatorController.animationClips)
+        if (controller == null) return fallback;
+        foreach (AnimationClip clip in controller.animationClips)
             if (clip.name == clipName) return clip.length;
         return fallback;
     }
@@ -369,6 +382,7 @@ public class PlayerMovement : MonoBehaviour
     public void Halt(bool faceDown)
     {
         if (IsSwinging) EndSwing();
+        anim.speed = normalAnimSpeed;
         knockbackTimer = dashTimer = dashCooldownTimer = swingRecoveryTimer = 0f;
         attackBufferTimer = dashBufferTimer = 0f;
         moveInput = Vector2.zero;

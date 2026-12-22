@@ -74,6 +74,17 @@ public class Health : MonoBehaviour
         HealthChanged?.Invoke(CurrentHealth, maxHealth);
     }
 
+    /// <summary>Changes max health. Current health moves by the same amount, never below 1.</summary>
+    public void SetMaxHealth(float max)
+    {
+        float change = max - maxHealth;
+        if (Mathf.Approximately(change, 0f)) return;
+
+        maxHealth = max;
+        if (!IsDead) CurrentHealth = Mathf.Clamp(CurrentHealth + change, Mathf.Min(1f, max), max);
+        HealthChanged?.Invoke(CurrentHealth, maxHealth);
+    }
+
     /// <summary>Back to full and alive again (used when the player respawns).</summary>
     public void ResetToFull()
     {

@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The backpack: its slots, opening/closing the inventory + crafting panels (B),
+/// The backpack: its slots, opening/closing the inventory window (B for the bag, C for stats),
 /// and the item held on the mouse cursor, which all slot panels share.
 /// </summary>
 public class InventoryManager : MonoBehaviour
@@ -58,8 +58,12 @@ public class InventoryManager : MonoBehaviour
     {
         if (RespawnManager.IsDying) return;
 
-        if (GameInput.ToggleInventoryPressed)
-            SetOpen(!IsOpen);
+        bool talking = DialogueSystem.Instance != null && DialogueSystem.Instance.IsOpen;
+        if (!talking)
+        {
+            if (GameInput.ToggleInventoryPressed) ToggleBag();
+            else if (GameInput.ToggleStatsPressed) ToggleStats();
+        }
 
         if (!Hand.IsEmpty && heldIcon != null)
             heldIcon.transform.position = GameInput.PointerPosition;
@@ -78,11 +82,33 @@ public class InventoryManager : MonoBehaviour
 
     public void OpenInventory() => SetOpen(true);
 
+    InventoryTabs Tabs => inventoryMain != null ? inventoryMain.GetComponent<InventoryTabs>() : null;
+
+    void ToggleBag()
+    {
+        SetOpen(!IsOpen);
+        var tabs = Tabs;
+        if (IsOpen && tabs != null) tabs.Show(InventoryTabs.Bag);
+    }
+
+    // C: open on Stats, switch to Stats, or close if already there.
+    void ToggleStats()
+    {
+        var tabs = Tabs;
+        if (tabs == null) return;
+        if (IsOpen && tabs.Current == InventoryTabs.Stats) { SetOpen(false); return; }
+        if (!IsOpen) SetOpen(true); // first: the window sets itself up when first shown
+        tabs.Show(InventoryTabs.Stats);
+    }
+
     /// <summary>Opens or closes the inventory and crafting panels together, so they can't get out of step.</summary>
     void SetOpen(bool open)
     {
         if (!open)
+        {
             ReturnHeldItem();
+            if (PlayerStats.Instance != null) PlayerStats.Instance.KeepChoices();
+        }
 
         IsOpen = open;
         if (open) GamePause.Request(this); else GamePause.Release(this); // the world stops while the bag is open

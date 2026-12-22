@@ -1,18 +1,30 @@
 using TMPro;
 using UnityEngine;
 
-/// <summary>The "ATK 10   LV 3" line under the equipment in the inventory window.</summary>
+/// <summary>The "LEVEL 2   0/1500" line under the equipment in the inventory window.</summary>
 public class InventoryStatsView : MonoBehaviour
 {
     public TMP_Text text;
 
+    Experience experience;
+
+    // The player lives in another scene, which may load after this one.
     void Update()
     {
-        if (text == null) return;
+        if (experience != null || Player.Instance == null || Player.Instance.Experience == null) return;
+        experience = Player.Instance.Experience;
+        experience.Changed += Redraw;
+        Redraw();
+    }
 
-        int attack = PlayerCombatStats.Instance != null ? PlayerCombatStats.Instance.TotalDamage : 0;
-        int level = Player.Instance != null && Player.Instance.Experience != null ? Player.Instance.Experience.currentLevel : 1;
-        string line = $"ATK {attack}     LV {level}";
-        if (text.text != line) text.text = line;
+    void OnDestroy()
+    {
+        if (experience != null) experience.Changed -= Redraw;
+    }
+
+    void Redraw()
+    {
+        if (text != null)
+            text.text = $"LEVEL {experience.currentLevel}   {Mathf.FloorToInt(experience.currentExp)}/{Mathf.CeilToInt(experience.requiredExp)}";
     }
 }

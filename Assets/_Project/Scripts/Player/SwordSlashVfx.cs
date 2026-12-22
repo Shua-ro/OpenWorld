@@ -57,10 +57,7 @@ public class SwordSlashVfx
         if (direction == Vector2.zero) return;
 
         centerAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        body = color;
-        rim = Color.Lerp(color, Color.white, 0.55f);
-        inner = Color.Lerp(color, Color.black, 0.3f);
-        highlight = Color.Lerp(color, Color.white, 0.85f);
+        Recolor(color);
 
         reverse = !reverse; // alternate the sweep direction every swing
         duration = Mathf.Max(seconds, 0.01f);
@@ -69,6 +66,15 @@ public class SwordSlashVfx
 
         Draw(0f);
         renderer.enabled = true;
+    }
+
+    /// <summary>Changes the colour, also of a slash already showing (from the next Tick).</summary>
+    public void Recolor(Color color)
+    {
+        body = color;
+        rim = Color.Lerp(color, Color.white, 0.55f);
+        inner = Color.Lerp(color, Color.black, 0.3f);
+        highlight = Color.Lerp(color, Color.white, 0.85f);
     }
 
     public void Tick(float dt)

@@ -20,6 +20,7 @@ public class Player : MonoBehaviour
     public Health Health { get; private set; }
     public PlayerMovement Movement { get; private set; }
     public Experience Experience { get; private set; }
+    public PlayerStats Stats { get; private set; }
 
     void Awake()
     {
@@ -27,6 +28,9 @@ public class Player : MonoBehaviour
         Health = GetComponent<Health>();
         Movement = GetComponent<PlayerMovement>();
         Experience = GetComponent<Experience>();
+        // Added from code so no scene needs editing.
+        if (!TryGetComponent(out PlayerStats stats)) stats = gameObject.AddComponent<PlayerStats>();
+        Stats = stats;
     }
 
     [ContextMenu("Test: Die")]

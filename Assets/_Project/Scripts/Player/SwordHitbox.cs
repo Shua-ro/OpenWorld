@@ -12,7 +12,13 @@ public class SwordHitbox : MonoBehaviour
         if (PlayerCombatStats.Instance == null) return;
 
         Health health = other.GetComponentInParent<Health>();
-        if (health != null)
-            health.TakeDamage(PlayerCombatStats.Instance.TotalDamage, (Vector2)transform.root.position);
+        if (health == null) return;
+
+        int weapon = PlayerCombatStats.Instance.TotalDamage;
+        PlayerStats stats = PlayerStats.Instance;
+        bool crit = false;
+        float damage = stats != null ? stats.RollHit(weapon, out crit) : weapon;
+        if (health.TakeDamage(damage, (Vector2)transform.root.position) && crit)
+            stats.CritFeedback(health);
     }
 }

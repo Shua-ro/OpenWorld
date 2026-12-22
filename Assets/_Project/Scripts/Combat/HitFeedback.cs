@@ -31,6 +31,8 @@ public class HitFeedback : MonoBehaviour
     Rigidbody2D rb;
     SpriteRenderer[] renderers;
     Color[] baseColors;
+    Material[] baseMaterials;
+    static Material solidMaterial; // one flat colour, see Silhouette.shader
     Coroutine flashRoutine, hopRoutine;
 
     void Awake()
@@ -39,7 +41,12 @@ public class HitFeedback : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         renderers = GetComponentsInChildren<SpriteRenderer>();
         baseColors = new Color[renderers.Length];
-        for (int i = 0; i < renderers.Length; i++) baseColors[i] = renderers[i].color;
+        baseMaterials = new Material[renderers.Length];
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            baseColors[i] = renderers[i].color;
+            baseMaterials[i] = renderers[i].sharedMaterial;
+        }
     }
 
     void OnEnable() => health.Damaged += OnDamaged;
@@ -54,8 +61,7 @@ public class HitFeedback : MonoBehaviour
     {
         if (health.IsDead) return;
 
-        if (flashRoutine != null) StopCoroutine(flashRoutine);
-        flashRoutine = StartCoroutine(Flash());
+        Flash(flashColor);
 
         // Push and hop both 0 = flash only (e.g. the player, who has its own knockback).
         if (pushDistance <= 0f && hopHeight <= 0f) return;
@@ -63,6 +69,16 @@ public class HitFeedback : MonoBehaviour
         Vector2 away = hitFrom.HasValue ? (Vector2)transform.position - hitFrom.Value : Vector2.zero;
         if (hopRoutine != null) StopCoroutine(hopRoutine);
         hopRoutine = StartCoroutine(Hop(away.sqrMagnitude > 0.0001f ? away.normalized : Vector2.zero));
+    }
+
+    /// <summary>Tint the sprite for a moment, replacing any flash already showing.
+    /// Solid = the whole sprite in exactly this colour (crits: tinting a blue slime gold only makes it green).</summary>
+    public void Flash(Color color, bool solid = false)
+    {
+        if (health.IsDead || !isActiveAndEnabled) return;
+        if (flashRoutine != null) StopCoroutine(flashRoutine);
+        ResetVisuals();
+        flashRoutine = StartCoroutine(FlashFor(color, solid));
     }
 
     /// <summary>Drop a flash that is still showing (the game may be about to pause).</summary>
@@ -73,10 +89,22 @@ public class HitFeedback : MonoBehaviour
         ResetVisuals();
     }
 
-    IEnumerator Flash()
+    IEnumerator FlashFor(Color color, bool solid)
     {
+        if (solid && solidMaterial == null)
+        {
+            Shader shader = Shader.Find("OpenWorld/Silhouette");
+            if (shader != null) solidMaterial = new Material(shader);
+        }
+        solid &= solidMaterial != null;
+        if (solid) solidMaterial.color = color; // swapping materials can drop the renderer's own colour
+
         for (int i = 0; i < renderers.Length; i++)
-            if (renderers[i] != null) renderers[i].color = baseColors[i] * flashColor;
+        {
+            if (renderers[i] == null) continue;
+            renderers[i].color = solid ? Color.white : baseColors[i] * color;
+            if (solid) renderers[i].sharedMaterial = solidMaterial;
+        }
 
         yield return new WaitForSeconds(flashTime);
         ResetVisuals();
@@ -120,6 +148,10 @@ public class HitFeedback : MonoBehaviour
     void ResetVisuals()
     {
         for (int i = 0; i < renderers.Length; i++)
-            if (renderers[i] != null) renderers[i].color = baseColors[i];
+        {
+            if (renderers[i] == null) continue;
+            renderers[i].color = baseColors[i];
+            renderers[i].sharedMaterial = baseMaterials[i];
+        }
     }
 }

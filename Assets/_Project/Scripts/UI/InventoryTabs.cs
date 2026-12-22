@@ -3,17 +3,25 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Tab buttons for the inventory window (Bag / Craft): shows one page at a time.
+/// Tab buttons for the inventory window (Bag / Stats / Craft): shows one page at a time.
 /// Built by Tools > OpenWorld > Build Inventory UI; tabs[i] opens pages[i].
 /// </summary>
 public class InventoryTabs : MonoBehaviour
 {
+    public const int Bag = 0, Stats = 1, Craft = 2;
+
     public Button[] tabs;
     public GameObject[] pages;
+    [Tooltip("Shown on every tab but Craft.")]
+    public GameObject equipmentPanel;
+    public TMP_Text title;
+    [Tooltip("Unspent points on the Stats tab: hidden while that tab is open.")]
+    public GameObject statsBadge;
+    public Sprite activeSprite, inactiveSprite;
     public Color activeText = new Color32(245, 236, 226, 255);
-    public Color inactiveText = new Color32(150, 128, 110, 255);
+    public Color inactiveText = new Color32(200, 184, 168, 255);
 
-    int current;
+    public int Current { get; private set; }
 
     void Awake()
     {
@@ -22,12 +30,16 @@ public class InventoryTabs : MonoBehaviour
             int index = i;
             tabs[i].onClick.AddListener(() => Show(index));
         }
-        Show(0);
+        Show(Bag);
     }
 
     public void Show(int index)
     {
-        current = index;
+        Current = index;
+        if (equipmentPanel != null) equipmentPanel.SetActive(index != Craft);
+        if (statsBadge != null) statsBadge.SetActive(index != Stats);
+        if (title != null) title.text = index == Stats ? "CHARACTER" : "INVENTORY";
+
         for (int i = 0; i < pages.Length; i++)
         {
             if (pages[i] != null) pages[i].SetActive(i == index);
@@ -36,7 +48,8 @@ public class InventoryTabs : MonoBehaviour
             {
                 var label = tabs[i].GetComponentInChildren<TMP_Text>(true);
                 if (label != null) label.color = i == index ? activeText : inactiveText;
-                tabs[i].image.color = i == index ? Color.white : new Color(1f, 1f, 1f, 0.75f);
+                Sprite sprite = i == index ? activeSprite : inactiveSprite;
+                if (sprite != null) tabs[i].image.sprite = sprite;
             }
         }
     }

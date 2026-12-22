@@ -15,6 +15,16 @@ public static class GamePause
 
     public static bool IsPaused => requests.Count > 0;
 
+    static bool hitStop;
+
+    /// <summary>A few frozen frames on a crit. Doesn't count as paused (input still buffers),
+    /// and ending it never unpauses something that asked for a pause.</summary>
+    public static void SetHitStop(bool on)
+    {
+        hitStop = on;
+        Apply();
+    }
+
     public static void Request(object owner)
     {
         requests.Add(owner);
@@ -31,12 +41,13 @@ public static class GamePause
     public static void ReleaseAll()
     {
         requests.Clear();
+        hitStop = false;
         Apply();
     }
 
     static void Apply()
     {
-        Time.timeScale = IsPaused ? 0f : 1f;
+        Time.timeScale = IsPaused || hitStop ? 0f : 1f;
     }
 
     // Static fields survive between Play sessions when domain reload is off; start clean.
@@ -44,5 +55,6 @@ public static class GamePause
     static void ResetOnPlay()
     {
         requests.Clear();
+        hitStop = false;
     }
 }

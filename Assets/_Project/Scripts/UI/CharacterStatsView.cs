@@ -1,0 +1,174 @@
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// The Stats tab: spend points, see what they change, and where Damage, Life and
+/// Crit chance come from. Redraws only when something changes.
+/// Built by Tools > OpenWorld > Build Inventory UI. Arrays follow the Stat order
+/// (Strength, Dexterity, Intellect) and the Value order below.
+/// </summary>
+public class CharacterStatsView : MonoBehaviour
+{
+    public enum Value { DamagePerSecond, Damage, AttacksPerSecond, Crit, Life, Regen, Dash }
+
+    public EquipmentManager equipment;
+    public TMP_Text header;
+    public Image[] rowHighlights;
+    public TMP_Text[] attributeValues;
+    public Button[] plusButtons;
+    public Image[] plusFills;
+    public GameObject[] maxLabels;
+    public TMP_Text[] values;
+    public Button undoButton;
+    public RectTransform breakdown;
+    public TMP_Text[] breakdownLeft, breakdownRight;
+
+    public Color ink = new Color32(62, 46, 38, 255);
+    public Color pointsText = new Color32(92, 42, 6, 255);
+    public Color preview = new Color32(22, 72, 31, 255);
+    public Color plusNormal = new Color32(228, 174, 81, 255);
+    public Color plusHover = new Color32(244, 204, 120, 255);
+
+    PlayerStats stats;
+    PlayerCombatStats combat;
+    int hovered = -1;          // attribute whose + is under the pointer or focused
+    Value? explained;          // value whose sources are showing
+
+    void Awake()
+    {
+        for (int i = 0; i < plusButtons.Length; i++)
+        {
+            var stat = (Stat)i;
+            plusButtons[i].onClick.AddListener(() => { if (stats != null) stats.Spend(stat); });
+        }
+        undoButton.onClick.AddListener(() => { if (stats != null) stats.Undo(); });
+    }
+
+    // The tab is only opened by the player, so both scenes are loaded by now.
+    void OnEnable()
+    {
+        stats = PlayerStats.Instance;
+        combat = PlayerCombatStats.Instance;
+        if (stats != null) stats.Changed += Redraw;
+        if (combat != null) combat.StatsChanged += Redraw;
+        Redraw();
+    }
+
+    void OnDisable()
+    {
+        if (stats != null) stats.Changed -= Redraw;
+        if (combat != null) combat.StatsChanged -= Redraw;
+        hovered = -1;
+        explained = null;
+        breakdown.gameObject.SetActive(false);
+    }
+
+    /// <summary>The pointer or focus entered (or left) a + button.</summary>
+    public void Preview(int attribute, bool on)
+    {
+        if (on) hovered = attribute;
+        else if (hovered == attribute) hovered = -1;
+        Redraw();
+    }
+
+    /// <summary>The pointer entered (or left) a Damage, Life or Crit row.</summary>
+    public void Explain(Value value, bool on)
+    {
+        if (on) explained = value;
+        else if (explained == value) explained = null;
+        DrawBreakdown();
+    }
+
+    void Redraw()
+    {
+        if (stats == null) return;
+
+        int points = stats.Points;
+        header.text = points > 0 ? $"{points} point{(points == 1 ? "" : "s")} to spend" : "ATTRIBUTES";
+        header.color = points > 0 ? pointsText : ink;
+
+        for (int i = 0; i < plusButtons.Length; i++)
+        {
+            bool maxed = stats.IsMaxed((Stat)i);
+            bool canBuy = points > 0 && !maxed;
+            if (!canBuy && hovered == i) hovered = -1;
+
+            attributeValues[i].text = stats.Get((Stat)i).ToString();
+            plusButtons[i].gameObject.SetActive(canBuy);
+            maxLabels[i].SetActive(maxed);
+            plusFills[i].color = hovered == i ? plusHover : plusNormal;
+            rowHighlights[i].enabled = hovered == i;
+        }
+        undoButton.gameObject.SetActive(stats.CanUndo);
+
+        PlayerStats.Sheet now = stats.Calculate();
+        PlayerStats.Sheet shown = hovered >= 0 ? stats.Calculate((Stat)hovered) : now;
+        for (int i = 0; i < values.Length; i++)
+        {
+            string text = Format((Value)i, shown);
+            values[i].text = text;
+            values[i].color = text != Format((Value)i, now) ? preview : ink;
+        }
+        DrawBreakdown();
+    }
+
+    static string Format(Value value, PlayerStats.Sheet s)
+    {
+        switch (value)
+        {
+            case Value.DamagePerSecond: return s.hasWeapon ? Mathf.RoundToInt(s.damagePerSecond).ToString() : "-";
+            case Value.Damage: return !s.hasWeapon ? "-" : s.damage < 20f ? s.damage.ToString("0.0") : Mathf.RoundToInt(s.damage).ToString();
+            case Value.AttacksPerSecond: return s.attacksPerSecond.ToString("0.0");
+            case Value.Crit: return $"{Mathf.RoundToInt(s.crit * 100f)}%";
+            case Value.Life: return Mathf.RoundToInt(s.life).ToString();
+            case Value.Regen: return $"{s.regen:0.0}/s";
+            default: return $"{s.dash:0.00}s";
+        }
+    }
+
+    void DrawBreakdown()
+    {
+        if (stats == null || explained == null) { breakdown.gameObject.SetActive(false); return; }
+
+        PlayerStats.Sheet now = stats.Calculate();
+        var lines = new List<(string, string)>();
+        int str = stats.Get(Stat.Strength), dex = stats.Get(Stat.Dexterity);
+
+        if (explained == Value.Damage)
+        {
+            lines.Add(("Damage", Format(Value.Damage, now)));
+            if (!now.hasWeapon) lines.Add(("No weapon equipped", ""));
+            else
+            {
+                Item weapon = equipment != null ? equipment.GetEquipped(EquipSlot.Weapon) : null;
+                lines.Add((weapon != null ? weapon.itemName : "Weapon", combat.TotalDamage.ToString()));
+                if (str > 0) lines.Add(($"Strength {str}", $"+{str * 4}%"));
+            }
+        }
+        else if (explained == Value.Life)
+        {
+            lines.Add(("Life", Format(Value.Life, now)));
+            lines.Add(("Base", Mathf.RoundToInt(stats.BaseLife).ToString()));
+            if (stats.Level > 1) lines.Add(($"Level {stats.Level}", $"+{Mathf.RoundToInt(PlayerStats.LifePerLevel * (stats.Level - 1))}"));
+            if (str > 0) lines.Add(($"Strength {str}", $"+{str * 3}"));
+        }
+        else
+        {
+            lines.Add(("Crit chance", Format(Value.Crit, now)));
+            lines.Add(("Base", $"{Mathf.RoundToInt(PlayerStats.BaseCrit * 100f)}%"));
+            if (dex > 0) lines.Add(($"Dexterity {dex}", $"+{dex}%"));
+            lines.Add(("Crit damage", $"{Mathf.RoundToInt(PlayerStats.CritDamage * 100f)}%"));
+        }
+
+        for (int i = 0; i < breakdownLeft.Length; i++)
+        {
+            bool used = i < lines.Count;
+            breakdownLeft[i].text = used ? lines[i].Item1 : "";
+            breakdownRight[i].text = used ? lines[i].Item2 : "";
+        }
+        breakdown.sizeDelta = new Vector2(breakdown.sizeDelta.x, 14 + 13 * Mathf.Min(lines.Count, breakdownLeft.Length));
+        breakdown.gameObject.SetActive(true);
+    }
+}

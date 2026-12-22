@@ -9,8 +9,8 @@ using UnityEngine.UI;
 /// <summary>
 /// Tools > OpenWorld > Build Inventory UI
 ///
-/// Builds the inventory window (Bag / Craft tabs, equipment around the player,
-/// 6x4 bag, tooltip) and the hotbar from the LiteUI Fantasy art, in the UI scene,
+/// Builds the inventory window (Bag / Stats / Craft tabs, equipment around the player,
+/// 6x4 bag, stats page, tooltip) and the hotbar from the LiteUI Fantasy art, in the UI scene,
 /// on its own "InventoryUI" canvas (640x360 reference, art drawn at 2x).
 /// Then points InventoryManager, HotbarManager, EquipmentManager and
 /// CraftingManager at the new slots. The old panels are switched off, not deleted.
@@ -29,6 +29,9 @@ public static partial class InventoryUIBuilder
     static readonly Color Ink = new Color32(62, 46, 38, 255);
     static readonly Color Cream = new Color32(245, 236, 226, 255);
     static readonly Color Faint = new Color32(150, 128, 110, 255);
+    static readonly Color Soft = new Color32(76, 56, 44, 255);      // stat labels
+    static readonly Color TabText = new Color32(200, 184, 168, 255); // inactive tab
+    static readonly Color Gold = new Color32(228, 174, 81, 255);
 
     static TMP_FontAsset font;
     static bool pixelFont;
@@ -120,6 +123,9 @@ public static partial class InventoryUIBuilder
         var dimImage = dim.gameObject.AddComponent<Image>();
         dimImage.color = new Color(0f, 0f, 0f, 0.45f);
 
+        // Dialogue and death hide the whole canvas through this.
+        var hudGroup = root.AddComponent<CanvasGroup>();
+
         // ---- window
         var window = NewRect("Window", rootRect);
         window.anchorMin = window.anchorMax = window.pivot = new Vector2(0.5f, 0.5f);
@@ -128,22 +134,18 @@ public static partial class InventoryUIBuilder
         Sliced(window.gameObject, "Panel");
 
         var title = Img("Title", window, "Title_Panel_1", 154, -12, 140, 34, true);
-        Label("Text", title, "INVENTORY", 0, 9, 140, 14, 10, Cream, TextAlignmentOptions.Center);
+        var titleText = Label("Text", title, "INVENTORY", 0, 9, 140, 14, 10, Cream, TextAlignmentOptions.Center);
 
         var close = Img("Close", window, "Btn_Frame", 418, 8, 24, 24, true);
         var closeButton = close.gameObject.AddComponent<Button>();
         Img("X", close, "Cross_Icon", 4, 4, 16, 16, false).GetComponent<Image>().raycastTarget = false;
 
-        var bagTab = Img("TabBag", window, "Tab_Btn_1", 14, 22, 58, 34, false);
-        Label("Text", bagTab, "Bag", 4, 10, 44, 14, 9, Cream, TextAlignmentOptions.Center);
-        var craftTab = Img("TabCraft", window, "Tab_Btn_2", 76, 22, 56, 34, false);
-        Label("Text", craftTab, "Craft", 4, 10, 44, 14, 9, Faint, TextAlignmentOptions.Center);
+        var bagTab = Tab("TabBag", window, "Bag", 0, true);
+        var statsTab = Tab("TabStats", window, "Stats", 1, false);
+        var craftTab = Tab("TabCraft", window, "Craft", 2, false);
 
-        // ---- bag page
-        var bagPage = NewRect("BagPage", window);
-        Stretch(bagPage);
-
-        var equipPanel = Img("EquipmentPanel", bagPage, "Panel_2", 14, 58, 176, 206, true);
+        // ---- equipment (shared by Bag and Stats)
+        var equipPanel = Img("EquipmentPanel", window, "Panel_2", 14, 58, 176, 206, true);
         Label("Label", equipPanel, "EQUIPMENT", 0, 7, 176, 12, 9, Ink, TextAlignmentOptions.Center);
         var portrait = NewRect("Portrait", equipPanel);
         Place(portrait, 54, 56, 68, 68);
@@ -164,12 +166,19 @@ public static partial class InventoryUIBuilder
         Slot("Ring", equipSlots, 32, 146, "ring");
         Slot("Amulet", equipSlots, 108, 146, "amulet");
 
-        var stats = Label("Stats", equipPanel, "ATK 0     LV 1", 0, 186, 176, 14, 9, Ink, TextAlignmentOptions.Center);
-        root.AddComponent<InventoryStatsView>().text = stats;
+        var levelLine = Label("Level", equipPanel, "LEVEL 1", 0, 186, 176, 16, 9, Ink, TextAlignmentOptions.Center);
+        root.AddComponent<InventoryStatsView>().text = levelLine;
+
+        // ---- bag page
+        var bagPage = NewRect("BagPage", window);
+        Stretch(bagPage);
 
         Label("BagLabel", bagPage, "BAG", 204, 60, 100, 12, 9, Ink, TextAlignmentOptions.Left);
         var bagGrid = Grid("BagGrid", bagPage, 202, 74, 6, 4);
         for (int i = 0; i < 24; i++) Slot("Slot" + i, bagGrid, 0, 0, null);
+
+        // ---- stats page
+        var statsPage = BuildStatsPage(window, equipment);
 
         // ---- craft page
         var craftPage = NewRect("CraftPage", window);
@@ -180,8 +189,14 @@ public static partial class InventoryUIBuilder
         Label("Note", craftPage, "Recipes coming soon", 0, 210, 448, 12, 8, Faint, TextAlignmentOptions.Center);
 
         var tabs = window.gameObject.AddComponent<InventoryTabs>();
-        tabs.tabs = new[] { bagTab.gameObject.AddComponent<Button>(), craftTab.gameObject.AddComponent<Button>() };
-        tabs.pages = new[] { bagPage.gameObject, craftPage.gameObject };
+        tabs.tabs = new[] { bagTab.gameObject.AddComponent<Button>(), statsTab.gameObject.AddComponent<Button>(), craftTab.gameObject.AddComponent<Button>() };
+        tabs.pages = new[] { bagPage.gameObject, statsPage, craftPage.gameObject };
+        tabs.equipmentPanel = equipPanel.gameObject;
+        tabs.title = titleText;
+        tabs.statsBadge = BuildTabBadge(window);
+        tabs.activeSprite = Load("Tab_Btn_1");
+        tabs.inactiveSprite = Load("Tab_Btn_2");
+        statsPage.SetActive(false);
         craftPage.gameObject.SetActive(false);
 
         // ---- hotbar (bottom centre, always visible)
@@ -244,6 +259,9 @@ public static partial class InventoryUIBuilder
             if (!old.IsChildOf(rootRect) && (previous == null || !old.IsChildOf(previous.transform)))
                 Hide(old.gameObject);
 
+        // ---- other scripts that hide the HUD pointed at the old canvas
+        int relinked = Relink(scene, previous, hudGroup);
+
         if (previous != null) Object.DestroyImmediate(previous);
 
         // ---- point the managers at the new slots
@@ -266,8 +284,178 @@ public static partial class InventoryUIBuilder
         EditorSceneManager.SaveScene(scene);
         if (openedHere) EditorSceneManager.CloseScene(scene, true);
 
+        Debug.Log($"[Inventory] Built the inventory window (Bag / Stats / Craft), hotbar and HUD; relinked {relinked} HUD hider(s).");
+
         return "Built the inventory window, hotbar, health/XP bars and minimap in the UI scene and saved it.\n\n" +
-               "Old panels are hidden (not deleted). Press Play and B to try it.";
+               "Old panels are hidden (not deleted). Press Play, then B for the bag or C for stats.";
+    }
+
+    /// <summary>Points DialogueSystem and RespawnManager at the new canvas, keeping their other groups.</summary>
+    static int Relink(Scene scene, GameObject previous, CanvasGroup group)
+    {
+        CanvasGroup[] Swap(CanvasGroup[] list) =>
+            (list ?? new CanvasGroup[0])
+                .Where(g => g != null && (previous == null || !g.transform.IsChildOf(previous.transform)))
+                .Append(group).Distinct().ToArray();
+
+        int count = 0;
+        foreach (var root in scene.GetRootGameObjects())
+        {
+            foreach (var dialogue in root.GetComponentsInChildren<DialogueSystem>(true))
+            {
+                dialogue.hideWhileTalking = Swap(dialogue.hideWhileTalking);
+                EditorUtility.SetDirty(dialogue);
+                count++;
+            }
+            foreach (var respawn in root.GetComponentsInChildren<RespawnManager>(true))
+            {
+                respawn.hud = Swap(respawn.hud);
+                EditorUtility.SetDirty(respawn);
+                count++;
+            }
+        }
+        return count;
+    }
+
+    // ------------------------------------------------------------------ tabs and stats page
+
+    static RectTransform Tab(string name, Transform window, string text, int index, bool active)
+    {
+        var tab = Img(name, window, active ? "Tab_Btn_1" : "Tab_Btn_2", 14 + index * 62, 22, 58, 34, false);
+        Label("Text", tab, text, 4, 8, 44, 16, 9, active ? Cream : TabText, TextAlignmentOptions.Center);
+        return tab;
+    }
+
+    /// <summary>The gold number on the Stats tab. Grows leftwards, so it never covers the Craft tab.</summary>
+    static GameObject BuildTabBadge(RectTransform window)
+    {
+        var holder = NewRect("StatsBadge", window);
+        Stretch(holder);
+
+        var box = Fill("Box", holder, 122, 16, 16, 16, Ink);
+        box.pivot = new Vector2(1f, 1f);
+        box.anchoredPosition = new Vector2(138, -16);
+        var gold = Fill("Gold", box, 0, 0, 0, 0, Gold);
+        Stretch(gold);
+        gold.offsetMin = Vector2.one;
+        gold.offsetMax = -Vector2.one;
+        var number = Label("Text", box, "", 0, 0, 16, 16, 9, Ink, TextAlignmentOptions.Center);
+        Stretch(number.rectTransform);
+
+        var badge = holder.gameObject.AddComponent<PointsBadge>();
+        badge.box = box;
+        badge.text = number;
+        return holder.gameObject;
+    }
+
+    /// <summary>Positions are from the window's top-left, like the rest of the window.</summary>
+    static GameObject BuildStatsPage(RectTransform window, EquipmentManager equipment)
+    {
+        var page = NewRect("StatsPage", window);
+        Stretch(page);
+        var view = page.gameObject.AddComponent<CharacterStatsView>();
+        view.equipment = equipment;
+        view.header = Label("Header", page, "ATTRIBUTES", 202, 58, 220, 16, 9, Ink, TextAlignmentOptions.Left);
+
+        string[] names = { "Strength", "Dexterity", "Intellect" };
+        string[] effects = { "+4% damage +3 life", "+4% speed +1% crit", "+0.5 regen +3% dash" };
+        view.rowHighlights = new Image[3];
+        view.attributeValues = new TMP_Text[3];
+        view.plusButtons = new Button[3];
+        view.plusFills = new Image[3];
+        view.maxLabels = new GameObject[3];
+        for (int i = 0; i < 3; i++)
+        {
+            float y = 76 + i * 24;
+            view.rowHighlights[i] = Fill("Highlight" + i, page, 198, y, 234, 23, new Color32(207, 190, 172, 255)).GetComponent<Image>();
+            view.rowHighlights[i].enabled = false;
+            Label("Name" + i, page, names[i], 202, y + 3, 60, 16, 9, Ink, TextAlignmentOptions.Left);
+            view.attributeValues[i] = Label("Value" + i, page, "0", 246, y + 3, 28, 16, 9, Ink, TextAlignmentOptions.Right);
+            Label("Effect" + i, page, effects[i], 282, y + 3, 120, 16, 9, Soft, TextAlignmentOptions.Left);
+
+            // "+": dark edge, gold face, cross.
+            var plus = Fill("Plus" + i, page, 410, y + 1, 20, 20, Ink);
+            plus.GetComponent<Image>().raycastTarget = true;
+            var button = plus.gameObject.AddComponent<Button>();
+            button.transition = Selectable.Transition.None;
+            view.plusButtons[i] = button;
+            view.plusFills[i] = Fill("Face", plus, 2, 2, 16, 16, Gold).GetComponent<Image>();
+            Fill("CrossV", plus, 9, 5, 2, 10, Ink);
+            Fill("CrossH", plus, 5, 9, 10, 2, Ink);
+            Hover(plus.gameObject, view, true, i);
+
+            var max = Label("Max" + i, page, "Max", 406, y + 3, 28, 16, 9, Soft, TextAlignmentOptions.Center);
+            max.gameObject.SetActive(false);
+            view.maxLabels[i] = max.gameObject;
+        }
+
+        // ---- offence / defence, in CharacterStatsView.Value order
+        view.values = new TMP_Text[7];
+        string[] rows = { "Damage/sec", "Damage", "Attacks/sec", "Crit chance", "Life", "Life regen", "Dash delay" };
+        Column(page, "OFFENCE", 202);
+        Column(page, "DEFENCE", 324);
+        for (int i = 0; i < rows.Length; i++)
+        {
+            bool offence = i < 4;
+            float x = offence ? 202 : 324;
+            float y = 176 + (offence ? i : i - 4) * 17;
+            Label("Key" + i, page, rows[i], x, y, 80, 16, 9, Soft, TextAlignmentOptions.Left);
+            view.values[i] = Label("Number" + i, page, "-", x + 66, y, 40, 16, 9, Ink, TextAlignmentOptions.Right);
+
+            var value = (CharacterStatsView.Value)i;
+            if (value == CharacterStatsView.Value.Damage || value == CharacterStatsView.Value.Crit || value == CharacterStatsView.Value.Life)
+            {
+                var area = Fill("Hover" + i, page, x, y, 106, 16, Color.clear);
+                area.GetComponent<Image>().raycastTarget = true;
+                Hover(area.gameObject, view, false, i);
+            }
+        }
+
+        var undo = Img("Undo", page, "Btn_Frame", 370, 248, 60, 20, true);
+        view.undoButton = undo.gameObject.AddComponent<Button>();
+        Label("Text", undo, "Undo", 0, 1, 60, 16, 9, Ink, TextAlignmentOptions.Center);
+        undo.gameObject.SetActive(false);
+
+        // ---- sources of a value: over the equipment panel only
+        var tip = Img("Breakdown", page, "Tooltips_Panel", 14, 154, 176, 53, true);
+        tip.GetComponent<Image>().raycastTarget = false;
+        view.breakdown = tip;
+        view.breakdownLeft = new TMP_Text[4];
+        view.breakdownRight = new TMP_Text[4];
+        for (int i = 0; i < 4; i++)
+        {
+            Color color = i == 0 ? Ink : Soft;
+            view.breakdownLeft[i] = Label("Left" + i, tip, "", 10, 5 + 13 * i, 120, 16, 9, color, TextAlignmentOptions.Left);
+            view.breakdownRight[i] = Label("Right" + i, tip, "", 116, 5 + 13 * i, 50, 16, 9, color, TextAlignmentOptions.Right);
+        }
+        tip.gameObject.SetActive(false);
+
+        return page.gameObject;
+    }
+
+    static void Column(Transform page, string heading, float x)
+    {
+        Label(heading, page, heading, x, 156, 106, 16, 9, Ink, TextAlignmentOptions.Left);
+        Fill(heading + "Rule", page, x, 172, 106, 2, new Color32(140, 116, 98, 255));
+    }
+
+    static void Hover(GameObject go, CharacterStatsView view, bool plusButton, int index)
+    {
+        var hover = go.AddComponent<StatHover>();
+        hover.view = view;
+        hover.plusButton = plusButton;
+        hover.index = index;
+    }
+
+    /// <summary>A flat coloured rectangle that ignores the mouse.</summary>
+    static RectTransform Fill(string name, Transform parent, float x, float y, float w, float h, Color color)
+    {
+        var r = NewRect(name, parent);
+        Place(r, x, y, w, h);
+        var image = r.gameObject.AddComponent<Image>();
+        image.color = color;
+        image.raycastTarget = false;
+        return r;
     }
 
     // ------------------------------------------------------------------ HUD
@@ -296,6 +484,23 @@ public static partial class InventoryUIBuilder
         if (health != null) { health.globeFill = hpFill; health.valueText = hpText; EditorUtility.SetDirty(health); }
         var exp = Find<ExpBarUI>(scene);
         if (exp != null) { exp.expFill = xpFill; exp.levelText = levelText; EditorUtility.SetDirty(exp); }
+
+        // ---- under the health panel: unspent stat points
+        var holder = NewRect("PointsHint", hud);
+        Stretch(holder);
+        var pill = Fill("Box", holder, 6, 52, 120, 20, Ink);
+        var face = Fill("Face", pill, 0, 0, 0, 0, new Color32(53, 53, 64, 255));
+        Stretch(face);
+        face.offsetMin = Vector2.one;
+        face.offsetMax = -Vector2.one;
+        var hint = Label("Text", pill, "", 0, 0, 120, 20, SmallText, Cream, TextAlignmentOptions.Center);
+        Stretch(hint.rectTransform);
+        var pointsHint = holder.gameObject.AddComponent<PointsBadge>();
+        pointsHint.box = pill;
+        pointsHint.text = hint;
+        pointsHint.sentence = true;
+        pointsHint.minWidth = 120f;
+        pointsHint.padding = 14f;
 
         // ---- top-right: drawn minimap
         var frame = Img("Minimap", hud, "Tooltips_Panel", 0, 0, 96, 96, true);
