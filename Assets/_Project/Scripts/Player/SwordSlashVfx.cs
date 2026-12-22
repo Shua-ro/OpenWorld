@@ -27,6 +27,7 @@ public class SwordSlashVfx
     float duration, elapsed;
     bool playing, reverse;
     float centerAngle;
+    float radius, width; // of the slash being shown
     Color32 body, rim, inner, highlight;
 
     public SwordSlashVfx(Transform owner, SpriteRenderer ownerRenderer)
@@ -52,12 +53,14 @@ public class SwordSlashVfx
     }
 
     /// <summary>Sweep a slash across <paramref name="direction"/> over <paramref name="seconds"/>.</summary>
-    public void Play(Vector2 direction, Color color, float seconds)
+    public void Play(Vector2 direction, Color color, float seconds, bool heavy = false)
     {
         if (direction == Vector2.zero) return;
 
         centerAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        Recolor(color);
+        radius = heavy ? Mathf.Min(outerRadius + 4f, Size / 2f - 1f) : outerRadius;
+        width = heavy ? thickness + 4f : thickness;
+        Recolor(heavy ? Color.Lerp(color, Color.white, 0.5f) : color);
 
         reverse = !reverse; // alternate the sweep direction every swing
         duration = Mathf.Max(seconds, 0.01f);
@@ -118,7 +121,7 @@ public class SwordSlashVfx
 
                 float dx = x + 0.5f - half, dy = y + 0.5f - half;
                 float r = Mathf.Sqrt(dx * dx + dy * dy);
-                if (r > outerRadius || r < outerRadius - thickness) continue;
+                if (r > radius || r < radius - width) continue;
 
                 // Position along the arc: 0 at the start of the sweep, 1 at the end.
                 float a = Mathf.DeltaAngle(centerAngle, Mathf.Atan2(dy, dx) * Mathf.Rad2Deg);
@@ -130,8 +133,8 @@ public class SwordSlashVfx
                 // thinning into a trail behind it, with a short pointed tip in front.
                 float along = (s - tail) / span; // 0 = end of the trail, 1 = blade
                 float shape = Mathf.Pow(along, 0.8f) * Mathf.Min(1f, (1f - along) * 7f + 0.15f);
-                float localThickness = Mathf.Max(1f, thickness * shape);
-                float depth = outerRadius - r; // 0 at the outer edge
+                float localThickness = Mathf.Max(1f, width * shape);
+                float depth = radius - r; // 0 at the outer edge
                 if (depth > localThickness) continue;
 
                 Color32 c =

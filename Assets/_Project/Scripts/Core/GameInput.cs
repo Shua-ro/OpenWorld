@@ -38,6 +38,7 @@ public static class GameInput
     // --- Inventory ----------------------------------------------------------
     public static bool ToggleInventoryPressed => Keys != null && Keys.bKey.wasPressedThisFrame;
     public static bool ToggleStatsPressed => Keys != null && Keys.cKey.wasPressedThisFrame;
+    public static bool ToggleSkillsPressed => Keys != null && Keys.kKey.wasPressedThisFrame;
     public static bool DropItemPressed => Keys != null && Keys.gKey.wasPressedThisFrame;
     /// <summary>Hold Ctrl while clicking a slot to move the whole stack.</summary>
     public static bool MoveStackModifier => Keys != null && Keys.ctrlKey.isPressed;

@@ -1,0 +1,336 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// Skill points, the taken nodes of the SkillTree, and what the notables and keystones
+/// do in a fight. All the player's damage goes through Hit. Player adds this itself.
+/// Kept through death; there is no save system yet.
+/// </summary>
+public class PlayerSkills : MonoBehaviour
+{
+    public static PlayerSkills Instance { get; private set; }
+
+    public const float ResetDelay = 5f;
+    public const float AllInCrit = 2.5f, AllInNormal = 0.9f, UnbrokenDamage = 0.9f, TwinDashLife = 0.9f;
+    const float ThirdStrikeBonus = 1.6f, SwingGap = 1f;
+    const float ExecuteBonus = 1.5f, SlipstreamBonus = 1.25f, SlipstreamTime = 2f;
+    const float CutBonus = 1.5f, CutRadius = 0.6f;
+    const float RiposteShare = 0.1f, RiposteRadius = 2f, RiposteCooldown = 2f;
+    const float UnbrokenLife = 0.3f, UnbrokenSafe = 1.5f, UnbrokenCooldown = 60f;
+    const float BreathShare = 0.03f;
+    static readonly Color RiposteGreen = new Color32(132, 190, 96, 255);
+    static readonly Color UnbrokenGold = new Color32(250, 214, 120, 255);
+
+    [SerializeField] int points;
+
+    /// <summary>Raised when points or taken nodes change.</summary>
+    public event Action Changed;
+
+    public int Points => points;
+    /// <summary>The "spend a skill point" message was seen; comes back with the next level.</summary>
+    public bool HintSeen { get; private set; }
+    /// <summary>Not hit for a while, so the tree may be reset.</summary>
+    public bool CanReset => Time.time - lastHitAt >= ResetDelay;
+
+    public float CritMultiplier => Has("BK") ? AllInCrit : PlayerStats.CritDamage;
+    public float NormalHitFactor => Has("BK") ? AllInNormal : 1f;
+    public float DamageFactor => Has("SK") ? UnbrokenDamage : 1f;
+
+    readonly bool[] taken = new bool[SkillTree.Nodes.Length];
+    Health health;
+    Experience experience;
+    SkillRingVfx riposteRing, unbrokenRing;
+    float lastHitAt = -999f, lastSwingAt = -999f, slipstreamUntil, riposteReadyAt, unbrokenReadyAt;
+    int level = 1, swings;
+    bool riposteQueued;
+    float swingBonus = 1f; // Third Strike
+    readonly HashSet<Health> swingHit = new HashSet<Health>();
+
+    void Awake()
+    {
+        Instance = this;
+        taken[0] = true; // the start node
+        health = GetComponent<Health>();
+        experience = GetComponent<Experience>();
+    }
+
+    void Start()
+    {
+        if (experience != null)
+        {
+            level = experience.currentLevel;
+            experience.LeveledUp += OnLeveledUp;
+        }
+        if (health != null)
+        {
+            health.Damaged += OnDamaged;
+            health.LastStand = Unbroken;
+        }
+    }
+
+    void OnDestroy()
+    {
+        if (experience != null) experience.LeveledUp -= OnLeveledUp;
+        if (health != null)
+        {
+            health.Damaged -= OnDamaged;
+            health.LastStand = null;
+        }
+        if (Instance == this) Instance = null;
+    }
+
+    // ------------------------------------------------------------ the tree
+
+    public bool IsTaken(int i) => taken[i];
+
+    public bool Has(string id)
+    {
+        int i = SkillTree.IndexOf(id);
+        return i >= 0 && taken[i];
+    }
+
+    public bool AnyTaken
+    {
+        get
+        {
+            for (int i = 1; i < taken.Length; i++)
+                if (taken[i]) return true;
+            return false;
+        }
+    }
+
+    /// <summary>Linked to a taken node.</summary>
+    public bool Reachable(int i)
+    {
+        foreach (int n in SkillTree.Neighbours[i])
+            if (taken[n]) return true;
+        return false;
+    }
+
+    /// <summary>A second keystone can't be taken.</summary>
+    public bool Blocked(int i)
+    {
+        if (taken[i] || SkillTree.Nodes[i].kind != SkillKind.Keystone) return false;
+        for (int k = 0; k < taken.Length; k++)
+            if (taken[k] && SkillTree.Nodes[k].kind == SkillKind.Keystone) return true;
+        return false;
+    }
+
+    public float Sum(Mod mod)
+    {
+        float sum = 0f;
+        for (int i = 0; i < taken.Length; i++)
+        {
+            if (!taken[i]) continue;
+            foreach (var m in SkillTree.Nodes[i].mods)
+                if (m.mod == mod) sum += m.amount;
+        }
+        return sum;
+    }
+
+    /// <summary>The fewest untaken nodes leading to <paramref name="target"/>, in order, ending with it.</summary>
+    public List<int> Route(int target)
+    {
+        var route = new List<int>();
+        if (taken[target]) return route;
+
+        var from = new int[taken.Length];
+        var queue = new Queue<int>();
+        for (int i = 0; i < taken.Length; i++)
+        {
+            from[i] = taken[i] ? i : -1;
+            if (taken[i]) queue.Enqueue(i);
+        }
+        while (queue.Count > 0 && from[target] < 0)
+        {
+            int at = queue.Dequeue();
+            foreach (int n in SkillTree.Neighbours[at])
+                if (from[n] < 0) { from[n] = at; queue.Enqueue(n); }
+        }
+        if (from[target] < 0) return route;
+
+        for (int i = target; !taken[i]; i = from[i]) route.Insert(0, i);
+        return route;
+    }
+
+    public void Take(int i)
+    {
+        if (taken[i] || points <= 0 || !Reachable(i) || Blocked(i)) return;
+        points--;
+        taken[i] = true;
+        Apply();
+    }
+
+    /// <summary>Gives every point back. (Not called Reset: Unity has its own message by that name.)</summary>
+    public void ResetTree()
+    {
+        if (!CanReset || !AnyTaken) return;
+        for (int i = 1; i < taken.Length; i++)
+        {
+            if (!taken[i]) continue;
+            taken[i] = false;
+            points++;
+        }
+        Apply(); // Unbroken's cooldown stays
+    }
+
+    public void MarkHintSeen()
+    {
+        if (HintSeen) return;
+        HintSeen = true;
+        Changed?.Invoke();
+    }
+
+    void Apply()
+    {
+        if (PlayerStats.Instance != null) PlayerStats.Instance.ApplySkills();
+        Changed?.Invoke();
+    }
+
+    void OnLeveledUp(int newLevel)
+    {
+        points += Mathf.Max(0, newLevel - level);
+        level = newLevel;
+        HintSeen = false;
+        Changed?.Invoke();
+    }
+
+    [ContextMenu("Test: Add 5 Skill Points")]
+    void TestAddPoints()
+    {
+        if (!Application.isPlaying) return;
+        points += 5;
+        HintSeen = false;
+        Changed?.Invoke();
+    }
+
+    // ------------------------------------------------------------ combat
+
+    /// <summary>
+    /// Every hit of the player's. Normally weapon damage x <paramref name="multiplier"/>, with
+    /// attributes, skills and a crit roll. <paramref name="plain"/>: the multiplier IS the damage,
+    /// with no crit and no bonuses (Riposte).
+    /// </summary>
+    public void Hit(Health enemy, float multiplier, bool plain = false)
+    {
+        if (enemy == null || enemy.IsDead) return;
+
+        var stats = PlayerStats.Instance;
+        float damage = multiplier;
+        bool crit = false;
+        if (!plain)
+        {
+            var weapon = PlayerCombatStats.Instance;
+            if (weapon == null) return;
+            damage *= weapon.TotalDamage * DamageFactor;
+            if (stats != null)
+            {
+                crit = UnityEngine.Random.value < stats.CritChance;
+                damage *= stats.Damage * (crit ? CritMultiplier : NormalHitFactor);
+            }
+            if (Has("BN2") && enemy.CurrentHealth <= enemy.maxHealth * 0.5f) damage *= ExecuteBonus;
+            if (Has("WN2") && Time.time < slipstreamUntil) damage *= SlipstreamBonus;
+        }
+
+        if (!enemy.TakeDamage(damage, (Vector2)transform.position)) return;
+        if (crit) stats.CritFeedback(enemy);
+        if (enemy.IsDead && health != null && Has("SN2")) health.Heal(health.maxHealth * BreathShare);
+    }
+
+    /// <summary>A swing starts. True if it is a Third Strike.</summary>
+    public bool StartSwing()
+    {
+        if (Time.time - lastSwingAt > SwingGap) swings = 0;
+        lastSwingAt = Time.time;
+        swings++;
+
+        bool third = swings % 3 == 0 && Has("BN1");
+        swingBonus = third ? ThirdStrikeBonus : 1f;
+        swingHit.Clear();
+        return third;
+    }
+
+    /// <summary>The sword touched an enemy. Once per swing: a knocked back enemy can leave the hitbox and come back.</summary>
+    public void SwingHit(Health enemy)
+    {
+        if (enemy != null && swingHit.Add(enemy)) Hit(enemy, swingBonus);
+    }
+
+    public void StartDash() => slipstreamUntil = Time.time + SlipstreamTime;
+
+    /// <summary>Cutting Dash: hits every enemy along the way that isn't in <paramref name="alreadyHit"/> yet.</summary>
+    public void CutAlong(Vector2 from, Vector2 to, HashSet<Health> alreadyHit)
+    {
+        Vector2 way = to - from;
+        foreach (var found in Physics2D.CircleCastAll(from, CutRadius, way.normalized, way.magnitude))
+        {
+            Health enemy = EnemyBody(found.collider);
+            if (enemy != null && alreadyHit.Add(enemy)) Hit(enemy, CutBonus);
+        }
+    }
+
+    // The body only: the big aggro and attack triggers don't count.
+    static Health EnemyBody(Collider2D c) =>
+        c != null && !c.isTrigger && c.CompareTag("Enemy") ? c.GetComponentInParent<Health>() : null;
+
+    /// <summary>Death or respawn: drop whatever was running (not the cooldowns).</summary>
+    public void StopEffects()
+    {
+        riposteQueued = false;
+        slipstreamUntil = 0f;
+        swings = 0;
+        swingBonus = 1f;
+        riposteRing?.Stop();
+        unbrokenRing?.Stop();
+    }
+
+    void OnDamaged(float amount, Vector2? from)
+    {
+        lastHitAt = Time.time;
+
+        // Only queued: hitting back here would run in the middle of TakeDamage.
+        if (health.CurrentHealth <= 0f || !Has("SN1") || Time.time < riposteReadyAt) return;
+        riposteReadyAt = Time.time + RiposteCooldown;
+        riposteQueued = true;
+    }
+
+    // Health asks this before a killing blow. Returns the life to keep, or 0 to die.
+    float Unbroken()
+    {
+        if (!Has("SK") || Time.time < unbrokenReadyAt) return 0f;
+        unbrokenReadyAt = Time.time + UnbrokenCooldown;
+        health.MakeInvulnerable(UnbrokenSafe);
+        unbrokenRing ??= NewRing();
+        unbrokenRing.Play(UnbrokenGold, 1.5f);
+        return health.maxHealth * UnbrokenLife;
+    }
+
+    void Riposte()
+    {
+        riposteRing ??= NewRing();
+        riposteRing.Play(RiposteGreen, RiposteRadius);
+
+        var hit = new HashSet<Health>();
+        foreach (var c in Physics2D.OverlapCircleAll(transform.position, RiposteRadius))
+        {
+            Health enemy = EnemyBody(c);
+            if (enemy != null && hit.Add(enemy)) Hit(enemy, health.maxHealth * RiposteShare, plain: true);
+        }
+    }
+
+    // Made on first use, so the hurt flash (which collects sprites once) leaves it alone.
+    SkillRingVfx NewRing() => new SkillRingVfx(transform, GetComponent<SpriteRenderer>());
+
+    void Update()
+    {
+        riposteRing?.Tick(Time.deltaTime);
+        unbrokenRing?.Tick(Time.deltaTime);
+
+        if (!riposteQueued) return;
+        if (health == null || health.IsDead || RespawnManager.IsDying) { riposteQueued = false; return; }
+        if (GamePause.IsPaused) return;
+        riposteQueued = false;
+        Riposte();
+    }
+}

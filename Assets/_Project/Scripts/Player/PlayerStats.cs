@@ -38,8 +38,13 @@ public class PlayerStats : MonoBehaviour
     public float BaseLife => baseLife;
     /// <summary>True once something was spent since the inventory window opened.</summary>
     public bool CanUndo => spent[0] + spent[1] + spent[2] > 0;
-    public float AttackSpeed => AttackSpeedFor(dexterity);
+    public float AttackSpeed => AttackSpeedFor(dexterity) + Tree(Mod.AttackSpeed);
     public float DashCooldown => DashFor(intellect);
+    public float CritChance => CritFor(dexterity);
+    /// <summary>Damage multiplier from Strength and skills.</summary>
+    public float Damage => DamageMultiplier(strength);
+    /// <summary>The "spend your points" message was seen; comes back with the next level.</summary>
+    public bool HintSeen { get; private set; }
 
     readonly int[] spent = new int[3];
     Health health;
@@ -85,18 +90,28 @@ public class PlayerStats : MonoBehaviour
 
     // ------------------------------------------------------------ formulas
 
-    public static float DamageMultiplier(int str) => 1f + 0.04f * str;
+    // What the skill tree adds.
+    static float Tree(Mod mod) => PlayerSkills.Instance != null ? PlayerSkills.Instance.Sum(mod) : 0f;
+
+    public static float DamageMultiplier(int str) => 1f + 0.04f * str + Tree(Mod.Damage);
+    /// <summary>The Dexterity part only: it is capped, the skill tree's comes on top.</summary>
     public static float AttackSpeedFor(int dex) => 1f + Mathf.Min(0.04f * dex, MaxAttackSpeedBonus);
-    public static float CritFor(int dex) => Mathf.Min(BaseCrit + 0.01f * dex, MaxCrit);
+    public static float CritFor(int dex) => Mathf.Min(BaseCrit + 0.01f * dex + Tree(Mod.Crit), MaxCrit);
 
     float DashFor(int intel)
     {
         float cooldown = movement != null ? movement.dashCooldown : 0.6f;
-        return Mathf.Max(MinDashCooldown, cooldown / (1f + 0.03f * intel));
+        return Mathf.Max(MinDashCooldown, cooldown / (1f + 0.03f * intel + Tree(Mod.DashRecovery)));
     }
 
-    float MaxLifeFor(int str) => baseLife + LifePerLevel * (level - 1) + 3f * str;
-    static float RegenFor(int intel) => BaseRegen + 0.5f * intel;
+    float MaxLifeFor(int str)
+    {
+        float life = baseLife + LifePerLevel * (level - 1) + 3f * str + Tree(Mod.Life);
+        bool twin = PlayerSkills.Instance != null && PlayerSkills.Instance.Has("WK");
+        return Mathf.Round(twin ? life * PlayerSkills.TwinDashLife : life);
+    }
+
+    static float RegenFor(int intel) => BaseRegen + 0.5f * intel + Tree(Mod.Regen);
 
     public int Get(Stat stat) => stat == Stat.Strength ? strength : stat == Stat.Dexterity ? dexterity : intellect;
 
@@ -111,17 +126,23 @@ public class PlayerStats : MonoBehaviour
         var s = new Sheet
         {
             hasWeapon = weapon != null && weapon.HasWeapon,
-            attackSpeed = AttackSpeedFor(dex),
+            attackSpeed = AttackSpeedFor(dex) + Tree(Mod.AttackSpeed),
             crit = CritFor(dex),
             life = MaxLifeFor(str),
             regen = RegenFor(intel),
             dash = DashFor(intel),
         };
-        if (s.hasWeapon) s.damage = weapon.TotalDamage * DamageMultiplier(str);
+        // Keystones: what every hit loses, what normal hits lose, and what crits deal.
+        var skills = PlayerSkills.Instance;
+        float less = skills != null ? skills.DamageFactor : 1f;
+        float normal = skills != null ? skills.NormalHitFactor : 1f;
+        float critical = skills != null ? skills.CritMultiplier : CritDamage;
+        float full = s.hasWeapon ? weapon.TotalDamage * DamageMultiplier(str) * less : 0f;
+        s.damage = full * normal;
 
         float swing = movement != null ? movement.SwingSeconds + movement.swingRecovery : 0f;
         if (swing > 0f) s.attacksPerSecond = s.attackSpeed / swing;
-        s.damagePerSecond = s.damage * s.attacksPerSecond * (1f + s.crit * (CritDamage - 1f));
+        s.damagePerSecond = full * s.attacksPerSecond * ((1f - s.crit) * normal + s.crit * critical);
         return s;
     }
 
@@ -167,7 +188,22 @@ public class PlayerStats : MonoBehaviour
     {
         points += PointsPerLevel * Mathf.Max(0, newLevel - level);
         level = newLevel;
+        HintSeen = false;
         Apply();
+    }
+
+    public void MarkHintSeen()
+    {
+        if (HintSeen) return;
+        HintSeen = true;
+        Changed?.Invoke();
+    }
+
+    /// <summary>The skill tree changed. Life keeps the same share, so taking and resetting never heals.</summary>
+    public void ApplySkills()
+    {
+        if (health != null) health.SetMaxHealth(MaxLifeFor(strength), keepShare: true);
+        Changed?.Invoke();
     }
 
     void Apply()
@@ -181,18 +217,11 @@ public class PlayerStats : MonoBehaviour
     {
         if (!Application.isPlaying) return;
         points += PointsPerLevel;
+        HintSeen = false;
         Changed?.Invoke();
     }
 
     // ------------------------------------------------------------ combat
-
-    /// <summary>Damage for one enemy hit; rolls for a crit.</summary>
-    public float RollHit(int weaponDamage, out bool crit)
-    {
-        float damage = weaponDamage * DamageMultiplier(strength);
-        crit = UnityEngine.Random.value < CritFor(dexterity);
-        return crit ? damage * CritDamage : damage;
-    }
 
     /// <summary>Gold slash and enemy flash, plus a tiny hitstop.</summary>
     public void CritFeedback(Health enemy)

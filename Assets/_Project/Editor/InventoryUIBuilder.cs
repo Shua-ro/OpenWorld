@@ -2,6 +2,7 @@ using System.Linq;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor.U2D.Sprites;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -9,8 +10,8 @@ using UnityEngine.UI;
 /// <summary>
 /// Tools > OpenWorld > Build Inventory UI
 ///
-/// Builds the inventory window (Bag / Stats / Craft tabs, equipment around the player,
-/// 6x4 bag, stats page, tooltip) and the hotbar from the LiteUI Fantasy art, in the UI scene,
+/// Builds the inventory window (Bag / Stats / Skills / Craft tabs, equipment around the player,
+/// 6x4 bag, stats page, skill tree, tooltip) and the hotbar from the LiteUI Fantasy art, in the UI scene,
 /// on its own "InventoryUI" canvas (640x360 reference, art drawn at 2x).
 /// Then points InventoryManager, HotbarManager, EquipmentManager and
 /// CraftingManager at the new slots. The old panels are switched off, not deleted.
@@ -22,7 +23,7 @@ using UnityEngine.UI;
 public static partial class InventoryUIBuilder
 {
     const string Art = "Assets/_Project/Art/UI/LiteUI/";
-    const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt_v7.txt"; // bump to auto-rebuild once more
+    const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt_v8.txt"; // bump to auto-rebuild once more
     const string CanvasName = "InventoryUI";
     const float ArtScale = 0.5f; // Image.pixelsPerUnitMultiplier: 1 art pixel = 2 canvas units
 
@@ -142,7 +143,8 @@ public static partial class InventoryUIBuilder
 
         var bagTab = Tab("TabBag", window, "Bag", 0, true);
         var statsTab = Tab("TabStats", window, "Stats", 1, false);
-        var craftTab = Tab("TabCraft", window, "Craft", 2, false);
+        var skillsTab = Tab("TabSkills", window, "Skills", 2, false);
+        var craftTab = Tab("TabCraft", window, "Craft", 3, false);
 
         // ---- equipment (shared by Bag and Stats)
         var equipPanel = Img("EquipmentPanel", window, "Panel_2", 14, 58, 176, 206, true);
@@ -180,6 +182,9 @@ public static partial class InventoryUIBuilder
         // ---- stats page
         var statsPage = BuildStatsPage(window, equipment);
 
+        // ---- skills page
+        var skillsPage = BuildSkillsPage(window);
+
         // ---- craft page
         var craftPage = NewRect("CraftPage", window);
         Stretch(craftPage);
@@ -189,14 +194,17 @@ public static partial class InventoryUIBuilder
         Label("Note", craftPage, "Recipes coming soon", 0, 210, 448, 12, 8, Faint, TextAlignmentOptions.Center);
 
         var tabs = window.gameObject.AddComponent<InventoryTabs>();
-        tabs.tabs = new[] { bagTab.gameObject.AddComponent<Button>(), statsTab.gameObject.AddComponent<Button>(), craftTab.gameObject.AddComponent<Button>() };
-        tabs.pages = new[] { bagPage.gameObject, statsPage, craftPage.gameObject };
+        tabs.tabs = new[] { bagTab.gameObject.AddComponent<Button>(), statsTab.gameObject.AddComponent<Button>(), skillsTab.gameObject.AddComponent<Button>(), craftTab.gameObject.AddComponent<Button>() };
+        tabs.pages = new[] { bagPage.gameObject, statsPage, skillsPage, craftPage.gameObject };
         tabs.equipmentPanel = equipPanel.gameObject;
         tabs.title = titleText;
-        tabs.statsBadge = BuildTabBadge(window);
+        // At the top right corner of their tab (Skills a bit lower, clear of the title plate).
+        tabs.statsBadge = BuildTabBadge(window, "StatsBadge", InventoryTabs.Stats, 16, false);
+        tabs.skillsBadge = BuildTabBadge(window, "SkillsBadge", InventoryTabs.Skills, 20, true);
         tabs.activeSprite = Load("Tab_Btn_1");
         tabs.inactiveSprite = Load("Tab_Btn_2");
         statsPage.SetActive(false);
+        skillsPage.SetActive(false);
         craftPage.gameObject.SetActive(false);
 
         // ---- hotbar (bottom centre, always visible)
@@ -284,10 +292,10 @@ public static partial class InventoryUIBuilder
         EditorSceneManager.SaveScene(scene);
         if (openedHere) EditorSceneManager.CloseScene(scene, true);
 
-        Debug.Log($"[Inventory] Built the inventory window (Bag / Stats / Craft), hotbar and HUD; relinked {relinked} HUD hider(s).");
+        Debug.Log($"[Inventory] Built the inventory window (Bag / Stats / Skills / Craft), hotbar and HUD; relinked {relinked} HUD hider(s).");
 
         return "Built the inventory window, hotbar, health/XP bars and minimap in the UI scene and saved it.\n\n" +
-               "Old panels are hidden (not deleted). Press Play, then B for the bag or C for stats.";
+               "Old panels are hidden (not deleted). Press Play, then B for the bag, C for stats or K for skills.";
     }
 
     /// <summary>Points DialogueSystem and RespawnManager at the new canvas, keeping their other groups.</summary>
@@ -326,15 +334,16 @@ public static partial class InventoryUIBuilder
         return tab;
     }
 
-    /// <summary>The gold number on the Stats tab. Grows leftwards, so it never covers the Craft tab.</summary>
-    static GameObject BuildTabBadge(RectTransform window)
+    /// <summary>A gold number on a tab. Grows leftwards, so it never covers the next tab.</summary>
+    static GameObject BuildTabBadge(RectTransform window, string name, int tab, float y, bool skillPoints)
     {
-        var holder = NewRect("StatsBadge", window);
+        var holder = NewRect(name, window);
         Stretch(holder);
 
-        var box = Fill("Box", holder, 122, 16, 16, 16, Ink);
+        float right = 14 + tab * 62 + 62; // a little past the tab's right edge
+        var box = Fill("Box", holder, right - 16, y, 16, 16, Ink);
         box.pivot = new Vector2(1f, 1f);
-        box.anchoredPosition = new Vector2(138, -16);
+        box.anchoredPosition = new Vector2(right, -y);
         var gold = Fill("Gold", box, 0, 0, 0, 0, Gold);
         Stretch(gold);
         gold.offsetMin = Vector2.one;
@@ -345,6 +354,7 @@ public static partial class InventoryUIBuilder
         var badge = holder.gameObject.AddComponent<PointsBadge>();
         badge.box = box;
         badge.text = number;
+        badge.skillPoints = skillPoints;
         return holder.gameObject;
     }
 
@@ -420,9 +430,9 @@ public static partial class InventoryUIBuilder
         var tip = Img("Breakdown", page, "Tooltips_Panel", 14, 154, 176, 53, true);
         tip.GetComponent<Image>().raycastTarget = false;
         view.breakdown = tip;
-        view.breakdownLeft = new TMP_Text[4];
-        view.breakdownRight = new TMP_Text[4];
-        for (int i = 0; i < 4; i++)
+        view.breakdownLeft = new TMP_Text[6]; // the most a value has: crit with a cap is six lines
+        view.breakdownRight = new TMP_Text[6];
+        for (int i = 0; i < 6; i++)
         {
             Color color = i == 0 ? Ink : Soft;
             view.breakdownLeft[i] = Label("Left" + i, tip, "", 10, 5 + 13 * i, 120, 16, 9, color, TextAlignmentOptions.Left);
@@ -431,6 +441,188 @@ public static partial class InventoryUIBuilder
         tip.gameObject.SetActive(false);
 
         return page.gameObject;
+    }
+
+    // ------------------------------------------------------------------ skills page
+
+    const string SkillArt = "Assets/_Project/Art/UI/SkillTree/";
+    static readonly string[] NodeStateNames = { "locked", "idle", "open", "taken", "hover" }; // rows, from the top
+    static readonly string[] LinkStateNames = { "locked", "open", "route", "taken" };
+
+    static string NodeSprite(int node, int state) => $"node_{SkillTree.Nodes[node].id}_{NodeStateNames[state]}";
+
+    static string LinkSprite(int link, int state)
+    {
+        var (a, b) = SkillTree.Links[link];
+        return $"path_{SkillTree.Nodes[a].id}_{SkillTree.Nodes[b].id}_{LinkStateNames[state]}";
+    }
+
+    /// <summary>The tree at window (12,60), the side panel right of it at (304,60).</summary>
+    static GameObject BuildSkillsPage(RectTransform window)
+    {
+        Sprite[] nodeSprites = Sheet("skill_nodes", SkillTree.Nodes.Length, NodeStateNames.Length, 40, 40, NodeSprite);
+        Sprite[] linkSprites = Sheet("skill_paths", SkillTree.Links.Length, LinkStateNames.Length, 64, 48, LinkSprite);
+        Sprite back = Sheet("skill_back", 1, 1, 280, 206, (c, r) => "skill_back")[0];
+
+        var page = NewRect("SkillsPage", window);
+        Stretch(page);
+        var view = page.gameObject.AddComponent<SkillTreeView>();
+        view.nodeSprites = nodeSprites;
+        view.linkSprites = linkSprites;
+
+        // ---- the tree: background, links, then nodes
+        var tree = NewRect("Tree", page);
+        Place(tree, 12, 60, 280, 206);
+        Picture("Back", tree, back, 0, 0, 280, 206);
+
+        view.linkImages = new Image[SkillTree.Links.Length];
+        for (int i = 0; i < SkillTree.Links.Length; i++)
+        {
+            var (a, b) = SkillTree.Links[i];
+            SkillTree.Node from = SkillTree.Nodes[a], to = SkillTree.Nodes[b];
+            int mx = (from.x + to.x) / 2, my = (from.y + to.y) / 2;
+            view.linkImages[i] = Picture($"Link_{from.id}_{to.id}", tree, linkSprites[i * LinkStateNames.Length], mx - 32, my - 24, 64, 48);
+        }
+
+        int count = SkillTree.Nodes.Length;
+        view.nodeImages = new Image[count];
+        view.nodeButtons = new Button[count];
+        view.outlines = new Image[count];
+        for (int i = 0; i < count; i++)
+        {
+            SkillTree.Node node = SkillTree.Nodes[i];
+            Image image = Picture("Node_" + node.id, tree, nodeSprites[i * NodeStateNames.Length], node.x - 20, node.y - 20, 40, 40);
+
+            // Only the visible shape takes the mouse, not the whole 40x40 cell.
+            float size = node.kind == SkillKind.Keystone ? 37f : node.kind == SkillKind.Notable ? 29f : 21f;
+            float pad = (40f - size) / 2f;
+            image.raycastTarget = true;
+            image.raycastPadding = new Vector4(pad, pad, pad, pad);
+
+            var button = image.gameObject.AddComponent<Button>();
+            button.transition = Selectable.Transition.None;
+            button.navigation = new Navigation { mode = Navigation.Mode.None };
+            var hover = image.gameObject.AddComponent<SkillNodeHover>();
+            hover.view = view;
+            hover.index = i;
+
+            view.nodeImages[i] = image;
+            view.nodeButtons[i] = button;
+            view.outlines[i] = Picture("Outline", image.transform, nodeSprites[i * NodeStateNames.Length + SkillTreeView.Outline], 0, 0, 40, 40);
+            view.outlines[i].enabled = false;
+        }
+
+        // ---- side panel
+        var side = NewRect("Side", page);
+        Place(side, 304, 60, 128, 206);
+        view.pointsText = Label("Points", side, "0 skill points", 0, -2, 128, 16, 9, Ink, TextAlignmentOptions.Left);
+        Fill("Rule", side, 0, 14, 128, 2, new Color32(140, 116, 98, 255));
+
+        // Nothing under the pointer: what the three arms are for.
+        var routes = NewRect("Routes", side);
+        Stretch(routes);
+        view.routesText = routes.gameObject;
+        string[][] arms =
+        {
+            new[] { "WIND", "Dash through groups", "Speed and mobility" },
+            new[] { "BLADE", "Hit one enemy hard", "Damage and crits" },
+            new[] { "STONE", "Outlast anything", "Life and payback" },
+        };
+        Color[] armColors = { new Color32(69, 142, 147, 255), new Color32(169, 73, 61, 255), new Color32(99, 142, 72, 255) };
+        for (int i = 0; i < arms.Length; i++)
+        {
+            float y = 24 + i * 44;
+            Fill(arms[i][0] + "Bar", routes, 0, y + 3, 3, 34, armColors[i]);
+            for (int k = 0; k < 3; k++)
+                Label(arms[i][0] + k, routes, arms[i][k], 8, y + 12 * k, 120, 16, 9, k == 0 ? Ink : Soft, TextAlignmentOptions.Left);
+        }
+        Label("Help0", routes, "Point at a skill", 0, 160, 128, 16, 9, Soft, TextAlignmentOptions.Left);
+        Label("Help1", routes, "to read it", 0, 172, 128, 16, 9, Soft, TextAlignmentOptions.Left);
+
+        // A node under the pointer. SkillTreeView moves the lines and status as needed.
+        var detail = NewRect("Detail", side);
+        Stretch(detail);
+        view.detail = detail.gameObject;
+        view.icon = Picture("Icon", detail, nodeSprites[0], 44, 20, 40, 40);
+        view.nodeName = Label("Name", detail, "", 0, 62, 128, 16, 9, Ink, TextAlignmentOptions.Center);
+        view.nodeKind = Label("Kind", detail, "", 0, 74, 128, 16, 9, Soft, TextAlignmentOptions.Center);
+        view.lines = new TMP_Text[SkillTree.Nodes.Max(n => n.lines.Length)];
+        for (int i = 0; i < view.lines.Length; i++)
+            view.lines[i] = Label("Line" + i, detail, "", 0, 92 + 12 * i, 128, 16, 9, Soft, TextAlignmentOptions.Left);
+        view.status = Label("Status", detail, "", 0, 146, 128, 16, 9, Soft, TextAlignmentOptions.Left);
+        detail.gameObject.SetActive(false);
+
+        var reset = Img("Reset", side, "Btn_Frame", 66, 186, 62, 20, true);
+        view.resetButton = reset.gameObject.AddComponent<Button>();
+        view.resetButton.navigation = new Navigation { mode = Navigation.Mode.None };
+        view.resetLabel = Label("Text", reset, "Reset", 0, 1, 62, 16, 9, Ink, TextAlignmentOptions.Center);
+        reset.gameObject.SetActive(false);
+
+        return page.gameObject;
+    }
+
+    static Image Picture(string name, Transform parent, Sprite sprite, float x, float y, float w, float h)
+    {
+        var r = NewRect(name, parent);
+        Place(r, x, y, w, h);
+        var image = r.gameObject.AddComponent<Image>();
+        image.sprite = sprite;
+        image.raycastTarget = false;
+        return image;
+    }
+
+    /// <summary>
+    /// Imports a sheet of equal cells as named sprites and returns them column by column
+    /// (all rows of the first column, then the next). Rows count from the top.
+    /// </summary>
+    static Sprite[] Sheet(string file, int columns, int rows, int w, int h, System.Func<int, int, string> name)
+    {
+        string path = SkillArt + file + ".png";
+        AssetDatabase.ImportAsset(path);
+        var ti = (TextureImporter)AssetImporter.GetAtPath(path);
+        ti.textureType = TextureImporterType.Sprite;
+        ti.spriteImportMode = SpriteImportMode.Multiple;
+        ti.spritePixelsPerUnit = 100;
+        ti.filterMode = FilterMode.Point;
+        ti.textureCompression = TextureImporterCompression.Uncompressed;
+        ti.mipmapEnabled = false;
+        ti.alphaIsTransparency = true;
+        ti.npotScale = TextureImporterNPOTScale.None;
+        var settings = new TextureImporterSettings();
+        ti.ReadTextureSettings(settings);
+        settings.spriteMeshType = SpriteMeshType.FullRect;
+        ti.SetTextureSettings(settings);
+        ti.SaveAndReimport();
+
+        var factory = new SpriteDataProviderFactories();
+        factory.Init();
+        var data = factory.GetSpriteEditorDataProviderFromObject(ti);
+        data.InitSpriteEditorDataProvider();
+
+        // Reuse the ID of a sprite with the same name, so references survive a rerun.
+        var old = data.GetSpriteRects();
+        var rects = new SpriteRect[columns * rows];
+        for (int c = 0; c < columns; c++)
+            for (int r = 0; r < rows; r++)
+            {
+                string spriteName = name(c, r);
+                var before = old.FirstOrDefault(s => s.name == spriteName);
+                rects[c * rows + r] = new SpriteRect
+                {
+                    name = spriteName,
+                    rect = new Rect(c * w, (rows - 1 - r) * h, w, h), // sprite rects start at the bottom
+                    alignment = SpriteAlignment.Center, pivot = new Vector2(0.5f, 0.5f),
+                    spriteID = before != null ? before.spriteID : GUID.Generate()
+                };
+            }
+        data.SetSpriteRects(rects);
+        data.GetDataProvider<ISpriteNameFileIdDataProvider>()
+            .SetNameFileIdPairs(rects.Select(s => new SpriteNameFileIdPair(s.name, s.spriteID)).ToList());
+        data.Apply();
+        ti.SaveAndReimport();
+
+        var loaded = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToDictionary(s => s.name);
+        return rects.Select(s => loaded[s.name]).ToArray();
     }
 
     static void Column(Transform page, string heading, float x)

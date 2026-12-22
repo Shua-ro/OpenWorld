@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -67,6 +68,10 @@ public class PlayerMovement : MonoBehaviour
     SwordSlashVfx slashVfx;
     AfterimageTrail dashTrail;
     float attackBufferTimer, dashBufferTimer;
+    int dashesUsed;          // since the dash last recharged (Twin Dash allows two)
+    bool cutting;            // Cutting Dash is running
+    Vector2 cutFrom;
+    readonly HashSet<Health> cutEnemies = new HashSet<Health>();
 
     bool IsSwinging => swingTimer > 0f;
     bool IsDashing => dashTimer > 0f;
@@ -128,6 +133,12 @@ public class PlayerMovement : MonoBehaviour
     {
         float dt = Time.fixedDeltaTime;
 
+        if (cutting)
+        {
+            Cut(); // covers the last physics step, also the one after the dash ended
+            if (!IsDashing) cutting = false;
+        }
+
         if (IsKnockedBack)
         {
             knockbackTimer -= dt;
@@ -142,6 +153,7 @@ public class PlayerMovement : MonoBehaviour
 
         float speed = GameInput.Sprint && !IsSwinging ? sprintSpeed : walkSpeed;
         if (IsSwinging) speed *= swingMoveMultiplier;
+        if (PlayerSkills.Instance != null) speed *= 1f + PlayerSkills.Instance.Sum(Mod.MoveSpeed);
 
         Vector2 target = moveInput * speed;
         Vector2 current = rb.linearVelocity;
@@ -187,22 +199,47 @@ public class PlayerMovement : MonoBehaviour
 
     // ------------------------------------------------------------------ dash
 
-    bool CanDash() => !IsDashing && !IsKnockedBack && dashCooldownTimer <= 0f;
+    int DashCharges => PlayerSkills.Instance != null && PlayerSkills.Instance.Has("WK") ? 2 : 1;
+
+    bool CanDash() => !IsDashing && !IsKnockedBack && (dashCooldownTimer <= 0f || dashesUsed < DashCharges);
 
     void StartDash()
     {
         dashBufferTimer = 0f;
         if (IsSwinging) EndSwing(); // dashing cancels a swing
+        if (cutting) Cut();         // finish the last dash's path first
+        cutting = false;
 
         Vector2 direction = moveInput != Vector2.zero ? moveInput : lastDirection;
         dashVelocity = direction.normalized * (dashDistance / Mathf.Max(dashDuration, 0.01f));
         dashTimer = dashDuration;
+        // Charges come back together, one cooldown after the latest dash started.
+        if (dashCooldownTimer <= 0f) dashesUsed = 0;
+        dashesUsed++;
         dashCooldownTimer = PlayerStats.Instance != null ? PlayerStats.Instance.DashCooldown : dashCooldown;
 
         if (health != null)
             health.MakeInvulnerable(dashInvulnerableTime);
 
         dashTrail.Play(dashDuration);
+
+        var skills = PlayerSkills.Instance;
+        if (skills == null) return;
+        skills.StartDash();
+        if (!skills.Has("WN1")) return;
+        cutting = true;
+        cutFrom = rb.position;
+        cutEnemies.Clear();
+    }
+
+    // Cutting Dash: from where the last sweep ended to where we are now.
+    void Cut()
+    {
+        Vector2 to = rb.position;
+        bool teleported = Vector2.Distance(cutFrom, to) > dashDistance + 1f;
+        if (!teleported && PlayerSkills.Instance != null && (health == null || !health.IsDead))
+            PlayerSkills.Instance.CutAlong(cutFrom, to, cutEnemies);
+        cutFrom = to;
     }
 
     // ----------------------------------------------------------------- swing
@@ -231,7 +268,8 @@ public class PlayerMovement : MonoBehaviour
         SetHitboxEnabled(true); // the animation's disableHitbox event (or EndSwing) turns it off
 
         // The slash effect and hitbox point at the exact aim angle.
-        slashVfx?.Play(aim, CurrentSlashColor(), swingTimer);
+        bool heavy = PlayerSkills.Instance != null && PlayerSkills.Instance.StartSwing();
+        slashVfx?.Play(aim, CurrentSlashColor(), swingTimer, heavy);
     }
 
     Color CurrentSlashColor()
@@ -385,6 +423,9 @@ public class PlayerMovement : MonoBehaviour
         anim.speed = normalAnimSpeed;
         knockbackTimer = dashTimer = dashCooldownTimer = swingRecoveryTimer = 0f;
         attackBufferTimer = dashBufferTimer = 0f;
+        dashesUsed = 0;
+        cutting = false;
+        if (PlayerSkills.Instance != null) PlayerSkills.Instance.StopEffects();
         moveInput = Vector2.zero;
         rb.linearVelocity = Vector2.zero;
         if (dashTrail != null) dashTrail.Clear();

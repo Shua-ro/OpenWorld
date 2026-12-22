@@ -35,6 +35,8 @@ public class Health : MonoBehaviour
     public event Action<float, Vector2?> Damaged;
     /// <summary>Raised once when health reaches 0.</summary>
     public event Action<Health> Died;
+    /// <summary>Asked before a killing blow lands: returns the life to keep instead, or 0 to die.</summary>
+    public Func<float> LastStand;
 
     bool IsPlayer => GetComponent<Player>() != null;
 
@@ -50,7 +52,9 @@ public class Health : MonoBehaviour
     {
         if (IsDead || IsInvulnerable || amount <= 0f) return false;
 
-        CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
+        float left = CurrentHealth - amount;
+        if (left <= 0f && LastStand != null) left = LastStand(); // before the change, so the bar never shows 0
+        CurrentHealth = Mathf.Max(0f, left);
         if (CurrentHealth <= 0f) KillerName = attacker;
         HealthChanged?.Invoke(CurrentHealth, maxHealth);
         Damaged?.Invoke(amount, hitFrom);
@@ -74,14 +78,16 @@ public class Health : MonoBehaviour
         HealthChanged?.Invoke(CurrentHealth, maxHealth);
     }
 
-    /// <summary>Changes max health. Current health moves by the same amount, never below 1.</summary>
-    public void SetMaxHealth(float max)
+    /// <summary>Changes max health. Current health moves by the same amount, never below 1.
+    /// <paramref name="keepShare"/>: it keeps the same percentage instead.</summary>
+    public void SetMaxHealth(float max, bool keepShare = false)
     {
         float change = max - maxHealth;
         if (Mathf.Approximately(change, 0f)) return;
 
+        float moved = keepShare && maxHealth > 0f ? CurrentHealth * (max / maxHealth) : CurrentHealth + change;
         maxHealth = max;
-        if (!IsDead) CurrentHealth = Mathf.Clamp(CurrentHealth + change, Mathf.Min(1f, max), max);
+        if (!IsDead) CurrentHealth = Mathf.Clamp(moved, Mathf.Min(1f, max), max);
         HealthChanged?.Invoke(CurrentHealth, maxHealth);
     }
 

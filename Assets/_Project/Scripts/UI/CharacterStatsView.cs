@@ -135,6 +135,8 @@ public class CharacterStatsView : MonoBehaviour
         PlayerStats.Sheet now = stats.Calculate();
         var lines = new List<(string, string)>();
         int str = stats.Get(Stat.Strength), dex = stats.Get(Stat.Dexterity);
+        var skills = PlayerSkills.Instance;
+        float Tree(Mod mod) => skills != null ? skills.Sum(mod) : 0f;
 
         if (explained == Value.Damage)
         {
@@ -145,6 +147,9 @@ public class CharacterStatsView : MonoBehaviour
                 Item weapon = equipment != null ? equipment.GetEquipped(EquipSlot.Weapon) : null;
                 lines.Add((weapon != null ? weapon.itemName : "Weapon", combat.TotalDamage.ToString()));
                 if (str > 0) lines.Add(($"Strength {str}", $"+{str * 4}%"));
+                if (Tree(Mod.Damage) > 0f) lines.Add(("Skills", $"+{Mathf.RoundToInt(Tree(Mod.Damage) * 100f)}%"));
+                if (skills != null && skills.NormalHitFactor < 1f) lines.Add(("All In", "-10%"));
+                if (skills != null && skills.DamageFactor < 1f) lines.Add(("Unbroken", "-10%"));
             }
         }
         else if (explained == Value.Life)
@@ -153,13 +158,19 @@ public class CharacterStatsView : MonoBehaviour
             lines.Add(("Base", Mathf.RoundToInt(stats.BaseLife).ToString()));
             if (stats.Level > 1) lines.Add(($"Level {stats.Level}", $"+{Mathf.RoundToInt(PlayerStats.LifePerLevel * (stats.Level - 1))}"));
             if (str > 0) lines.Add(($"Strength {str}", $"+{str * 3}"));
+            if (Tree(Mod.Life) > 0f) lines.Add(("Skills", $"+{Mathf.RoundToInt(Tree(Mod.Life))}"));
+            if (skills != null && skills.Has("WK")) lines.Add(("Twin Dash", "-10%"));
         }
         else
         {
             lines.Add(("Crit chance", Format(Value.Crit, now)));
             lines.Add(("Base", $"{Mathf.RoundToInt(PlayerStats.BaseCrit * 100f)}%"));
             if (dex > 0) lines.Add(($"Dexterity {dex}", $"+{dex}%"));
-            lines.Add(("Crit damage", $"{Mathf.RoundToInt(PlayerStats.CritDamage * 100f)}%"));
+            if (Tree(Mod.Crit) > 0f) lines.Add(("Skills", $"+{Mathf.RoundToInt(Tree(Mod.Crit) * 100f)}%"));
+            int over = Mathf.RoundToInt((PlayerStats.BaseCrit + 0.01f * dex + Tree(Mod.Crit) - PlayerStats.MaxCrit) * 100f);
+            if (over > 0) lines.Add(($"Cap {Mathf.RoundToInt(PlayerStats.MaxCrit * 100f)}%", $"-{over}%"));
+            float critical = skills != null ? skills.CritMultiplier : PlayerStats.CritDamage;
+            lines.Add(("Crit damage", $"{Mathf.RoundToInt(critical * 100f)}%"));
         }
 
         for (int i = 0; i < breakdownLeft.Length; i++)

@@ -40,5 +40,5 @@ public class Experience : MonoBehaviour
     [ContextMenu("Test: Level Up")]
     void TestLevelUp() { if (Application.isPlaying) AddExperience(Mathf.CeilToInt(requiredExp - currentExp)); }
 
-    static float RequiredExpFor(int level) => 500f * (level * 1.5f);
+    static float RequiredExpFor(int level) => 150f * level;
 }
