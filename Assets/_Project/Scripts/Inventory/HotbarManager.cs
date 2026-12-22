@@ -51,7 +51,7 @@ public class HotbarManager : MonoBehaviour
 
     void Update()
     {
-        if (RespawnManager.IsDying) return;
+        if (RespawnManager.IsDying || GameMenu.IsOpen) return;
 
         int pressed = GameInput.HotbarSlotPressed;
         if (pressed >= 0 && pressed < Slots.Count && pressed != currentSelected)

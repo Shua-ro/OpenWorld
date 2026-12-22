@@ -37,6 +37,15 @@ public class Experience : MonoBehaviour
         if (currentLevel > before) LeveledUp?.Invoke(currentLevel);
     }
 
+    /// <summary>A saved game: no level up, no golden burst.</summary>
+    public void Restore(int level, float exp)
+    {
+        currentLevel = Mathf.Max(1, level);
+        requiredExp = RequiredExpFor(currentLevel);
+        currentExp = Mathf.Clamp(exp, 0f, requiredExp - 1f); // less, if levels got cheaper since
+        Changed?.Invoke();
+    }
+
     [ContextMenu("Test: Level Up")]
     void TestLevelUp() { if (Application.isPlaying) AddExperience(Mathf.CeilToInt(requiredExp - currentExp)); }
 

@@ -5,13 +5,24 @@ using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Press Play in any zone scene (WorldMap, Village...) and the game starts properly, from Bootstrap,
-/// in that zone. With Bootstrap or UI open it starts at the beginning. Scenes that aren't in the
-/// build's scene list play on their own, as usual.
+/// Play always starts the real game, from Bootstrap, whichever of its scenes is open.
+/// Tick Tools > OpenWorld > Play From Open Scene to start in the open zone (WorldMap, Village...)
+/// instead: no title screen, and nothing is loaded or saved. Handy while designing one.
+/// Scenes that aren't in the build's scene list play on their own, as usual.
 /// </summary>
 [InitializeOnLoad]
 static class PlayFromZone
 {
+    const string Item = "Tools/OpenWorld/Play From Open Scene", Key = "OpenWorld.PlayFromOpenScene";
+
+    static bool On => EditorPrefs.GetBool(Key, false);
+
+    [MenuItem(Item)]
+    static void Toggle() { EditorPrefs.SetBool(Key, !On); Choose(); }
+
+    [MenuItem(Item, true)]
+    static bool Tick() { Menu.SetChecked(Item, On); return true; }
+
     static PlayFromZone()
     {
         EditorApplication.delayCall += Choose;
@@ -34,6 +45,6 @@ static class PlayFromZone
         string home = inBuild.FirstOrDefault(p => Path.GetFileNameWithoutExtension(p) == Zones.Home);
         bool known = home != null && inBuild.Contains(open.path);
         EditorSceneManager.playModeStartScene = known ? AssetDatabase.LoadAssetAtPath<SceneAsset>(home) : null;
-        SessionState.SetString("PlayZone", known && open.name != Zones.Home && open.name != Zones.UI ? open.name : "");
+        SessionState.SetString("PlayZone", On && known && open.name != Zones.Home && open.name != Zones.UI ? open.name : "");
     }
 }

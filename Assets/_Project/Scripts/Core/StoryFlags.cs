@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 /// <summary>
 /// Global story flags (e.g. "MageDefendedCity"). Set by dialogue choices and,
-/// later, by AI hero choices. Not saved yet: add to Save/Load when it exists.
+/// later, by AI hero choices. Saved with the game.
 /// </summary>
 public static class StoryFlags
 {
@@ -13,6 +13,16 @@ public static class StoryFlags
     // Fresh flags every time Play starts (also when domain reload is off).
     [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() { flags.Clear(); Changed = null; }
+
+    /// <summary>Every flag that is set, for the save file.</summary>
+    public static List<string> All() => new List<string>(flags);
+
+    /// <summary>Exactly these flags (a loaded game, or none for a new one). Tells nobody: no zone is loaded yet.</summary>
+    public static void Load(IEnumerable<string> saved)
+    {
+        flags.Clear();
+        if (saved != null) flags.UnionWith(saved);
+    }
 
     public static bool Has(string flag) => !string.IsNullOrEmpty(flag) && flags.Contains(flag);
 

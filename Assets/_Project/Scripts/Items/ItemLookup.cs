@@ -22,6 +22,14 @@ public static class ItemLookup
         return null;
     }
 
+    /// <summary>The item itself, taken from its world prefab. Null if it isn't in the Item Database.</summary>
+    public static Item FindItem(string itemName)
+    {
+        GameObject prefab = FindPrefab(itemName);
+        var pickup = prefab != null ? prefab.GetComponentInChildren<ItemPickup>(true) : null;
+        return pickup != null ? pickup.item : null;
+    }
+
     /// <summary>Weapon stats for an item, or null if it isn't a weapon.</summary>
     public static WeaponData FindWeaponData(string itemName)
     {

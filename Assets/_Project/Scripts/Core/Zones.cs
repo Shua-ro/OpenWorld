@@ -1,11 +1,13 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Tilemaps;
 
 /// <summary>
-/// Starts the game and moves the hero between zones. Each zone (the forest road, the village, a
+/// Starts the game (title screen, saved or new game) and moves the hero between zones. Each zone (the forest road, the village, a
 /// dungeon) is its own scene and only one is loaded at a time. This scene (Bootstrap) and the UI
 /// scene stay loaded, so the hero, camera, items, level and skills carry over by themselves.
 ///
@@ -27,28 +29,79 @@ public class Zones : MonoBehaviour
 
     public string startZone = "WorldMap";
 
+    const float SafeTime = 1.5f; // nothing can hurt you right after loading a game
+
     // Dropped items per zone: they're still lying there when you come back.
     static readonly Dictionary<string, List<(string item, Vector3 at)>> leftBehind = new();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() { Instance = null; Current = null; Travelling = false; leftBehind.Clear(); }
 
-    void Awake() => Instance = this;
+    void Awake()
+    {
+        Instance = this;
+        if (!TryGetComponent(out SaveGame _)) gameObject.AddComponent<SaveGame>();
+    }
 
     IEnumerator Start()
     {
-        string zone = startZone;
+        string testZone = "";
 #if UNITY_EDITOR
-        // Play was pressed with a zone open: start there (see PlayFromZone).
-        string open = UnityEditor.SessionState.GetString("PlayZone", "");
-        if (CanTravelTo(open)) zone = open;
+        testZone = UnityEditor.SessionState.GetString("PlayZone", ""); // see PlayFromZone
 #endif
         Travelling = true;
+        GamePause.ReleaseAll(); // coming back to the title: the old scene can't give its pause back
         GamePause.Request(this);
         ScreenFade.Set(1f);
         yield return SceneManager.LoadSceneAsync(UI, LoadSceneMode.Additive);
-        yield return Enter(zone, null, null);
+        yield return null; // the UI has started too
+
+        if (CanTravelTo(testZone)) { yield return Enter(testZone, null, null); yield break; } // no title, nothing saved
+
+        yield return GameMenu.Instance.Title();
+        SaveData save = GameMenu.Instance.PickedSave;
+        if (save != null)
+        {
+            try { SaveGame.Instance.Restore(save); }
+            catch (Exception e) { Debug.LogException(e); Restart(); yield break; } // half a hero must never be saved
+        }
+        SaveGame.Instance.Begin(GameMenu.Instance.PickedSlot, save != null ? save.seconds : 0f);
+
+        bool known = save != null && CanTravelTo(save.zone);
+        yield return Enter(known ? save.zone : startZone, null, null, known ? save.position : (Vector2?)null);
+        if (save != null) Player.Instance.Health.MakeInvulnerable(SafeTime);
     }
+
+    /// <summary>Save, then start over from the title screen with everything rebuilt.</summary>
+    public static void BackToTitle()
+    {
+        if (Travelling) return;
+        SaveGame.Instance.Save();
+        Restart();
+    }
+
+    static void Restart()
+    {
+        SaveGame.Instance.Stop(); // first: what follows must not end up in the save
+        ScreenFade.Set(1f);
+        Travelling = true;
+        Current = null;
+        // Statics outlive the scenes.
+        StoryFlags.Load(null);
+        leftBehind.Clear();
+        GamePause.ReleaseAll();
+        GamePause.Request(Instance); // until the new scene is there
+        SceneManager.LoadScene(Home);
+    }
+
+    /// <summary>What the player calls a zone (the save slots show it).</summary>
+    public static string NameOf(string zone) => zone switch
+    {
+        "WorldMap" => "The forest road",
+        "Village" => "The village",
+        "DGrade" => "The dungeon",
+        _ => zone,
+    };
 
     public static bool CanTravelTo(string zone) => !string.IsNullOrEmpty(zone) && Application.CanStreamedLevelBeLoaded(zone);
 
@@ -78,7 +131,7 @@ public class Zones : MonoBehaviour
         yield return ScreenFade.To(1f, 0.15f);
 
         Scene old = SceneManager.GetSceneByName(Current);
-        RememberDrops(old);
+        foreach (var drop in OnTheGround(old)) AddDrop(drop.zone, drop.item, drop.at);
         Current = null;
         SceneManager.SetActiveScene(gameObject.scene);
         if (old.isLoaded) yield return SceneManager.UnloadSceneAsync(old);
@@ -90,7 +143,7 @@ public class Zones : MonoBehaviour
         yield return Enter(zone, arriveAt, hiddenHero);
     }
 
-    IEnumerator Enter(string zone, string arriveAt, List<SpriteRenderer> hiddenHero)
+    IEnumerator Enter(string zone, string arriveAt, List<SpriteRenderer> hiddenHero, Vector2? at = null)
     {
         yield return SceneManager.LoadSceneAsync(zone, LoadSceneMode.Additive);
         Scene scene = SceneManager.GetSceneByName(zone);
@@ -105,7 +158,10 @@ public class Zones : MonoBehaviour
         if (waypoint == null && spawn == null) Debug.LogWarning($"[Zones] {zone} has no SpawnPoint (tag RespawnPoint).");
 
         if (Player.Instance.Movement != null) Player.Instance.Movement.Halt(true);
-        Waypoint.MovePlayer(waypoint != null ? waypoint.transform.position : spawn != null ? spawn.transform.position : Vector3.zero);
+        Vector3 place = waypoint != null ? waypoint.transform.position : spawn != null ? spawn.transform.position : Vector3.zero;
+        if (at.HasValue && IsFree(at.Value)) place = at.Value;
+        Waypoint.MovePlayer(place);
+        SaveGame.Instance.Arrived(place);
         yield return null; // everything in the zone has started, and the camera has drawn it
         yield return null; // a second one, or the long loading frame would swallow the fade
 
@@ -119,13 +175,47 @@ public class Zones : MonoBehaviour
         GamePause.Release(this);
     }
 
-    static void RememberDrops(Scene zone)
+    /// <summary>Not inside a wall or tree: the zone may have been painted over since the game was saved.</summary>
+    static bool IsFree(Vector2 at)
     {
-        var drops = new List<(string, Vector3)>();
+        foreach (var map in FindObjectsByType<TilemapCollider2D>(FindObjectsSortMode.None))
+            if (!map.isTrigger && map.TryGetComponent(out Tilemap tiles) && tiles.HasTile(tiles.WorldToCell(at))) return false;
+        Physics2D.SyncTransforms();
+        foreach (var solid in Physics2D.OverlapCircleAll(at, 0.2f))
+            if (!solid.isTrigger && !solid.CompareTag("Enemy") && solid.GetComponentInParent<Player>() == null) return false;
+        return true;
+    }
+
+    // ------------------------------------------------------------ dropped items
+
+    /// <summary>Everything lying around in every zone, for the save file.</summary>
+    public static List<SaveData.Drop> AllDrops()
+    {
+        var all = leftBehind.SelectMany(z => z.Value.Select(d => new SaveData.Drop { zone = z.Key, item = d.item, at = d.at })).ToList();
+        all.AddRange(OnTheGround(SceneManager.GetSceneByName(Current)));
+        return all;
+    }
+
+    public static void LoadDrops(List<SaveData.Drop> drops)
+    {
+        leftBehind.Clear();
+        foreach (var drop in drops) AddDrop(drop.zone, drop.item, drop.at);
+    }
+
+    public static void AddDrop(string zone, string item, Vector3 at)
+    {
+        if (!leftBehind.TryGetValue(zone, out var list)) leftBehind[zone] = list = new List<(string, Vector3)>();
+        list.Add((item, at));
+    }
+
+    static List<SaveData.Drop> OnTheGround(Scene zone)
+    {
+        var drops = new List<SaveData.Drop>();
+        if (!zone.isLoaded) return drops;
         foreach (var root in zone.GetRootGameObjects())
             if (root.name.EndsWith("(Clone)") && root.TryGetComponent(out ItemPickup drop) && drop.item != null) // not the ones placed in the scene
-                drops.Add((drop.item.itemName, root.transform.position));
-        leftBehind[zone.name] = drops;
+                drops.Add(new SaveData.Drop { zone = zone.name, item = drop.item.itemName, at = root.transform.position });
+        return drops;
     }
 
     static void PutDropsBack(string zone)
@@ -136,6 +226,6 @@ public class Zones : MonoBehaviour
             GameObject prefab = ItemLookup.FindPrefab(item);
             if (prefab != null) Instantiate(prefab, at, Quaternion.identity);
         }
-        leftBehind.Remove(zone);
+        drops.RemoveAll(d => ItemLookup.FindPrefab(d.item) != null); // unknown items stay on the list
     }
 }

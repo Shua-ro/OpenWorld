@@ -65,3 +65,11 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] Travel with an item on the cursor or the skill tree open
 - [ ] Feel: is the trip (about 1.5 seconds) too slow or too fast?
 - [ ] Dying on the way: right before the altar takes you
+
+## Save and load
+- [ ] In a real build (.exe): save, quit with Alt+F4, load
+- [ ] Quit in the middle of a talk: it plays again after loading
+- [ ] Quit in the middle of a fight and on an altar trip
+- [ ] A full bag with an item on the cursor: nothing lost after loading
+- [ ] Menus on a window smaller than 1080p
+- [ ] Feel: is loading in exactly where you left, among respawned slimes, fair?

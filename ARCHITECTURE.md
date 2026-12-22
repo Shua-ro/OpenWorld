@@ -8,16 +8,24 @@ Two scenes are always loaded. On top of them sits exactly one **zone**, and trav
 
 | Scene | What it holds |
 |---|---|
-| Bootstrap | Always loaded. The player, the camera, the event system and `Zones`, which swaps zones. |
+| Bootstrap | Always loaded. The player, the camera, the event system, the title and pause menu (`GameMenu`), and `Zones`, which swaps zones. |
 | UI | Always loaded. Bag, hotbar, HUD, skill tree, dialogue, respawn screen. |
 | WorldMap, Village, DGrade | Zones. Only their own ground, props, enemies, light and spawn point. |
 
 - `Core/Zones.cs` does the travelling: `Zones.Travel("Village", "Waypoint_ToRoad")` fades out, unloads the old zone, loads the new one and puts the player at that waypoint (or at the zone's spawn point).
 - Because the player and the UI never unload, items, level, stats, skills and health carry over by themselves.
-- A zone is rebuilt each time you enter it, so ordinary enemies come back. Dropped items are remembered until you quit. One-time things use a flag in `StoryFlags`: `ItemPickup.onceId`, `EnemyGroup`'s flag, `DialogueTrigger`.
-- Press Play with a zone scene open and the game starts in that zone (`Editor/PlayFromZone.cs`).
+- A zone is rebuilt each time you enter it, so ordinary enemies come back. Dropped items are remembered. One-time things use a flag in `StoryFlags`: `ItemPickup.onceId`, `EnemyGroup`'s flag, `DialogueTrigger`.
+- Play always starts the real game, at the title screen. While designing a zone, tick **Tools > OpenWorld > Play From Open Scene** to start in the open one instead; nothing is loaded or saved then (`Editor/PlayFromZone.cs`).
 
 **Never put a player, main camera or event system in a zone.**
+
+### Saving
+
+- `Core/SaveGame.cs` saves by itself: after a story flag, a level up or arriving in a zone, every 15 seconds, when the pause menu opens, and when quitting. Never while travelling, dying or talking.
+- `Core/SaveFiles.cs` is the disk side: three slots as JSON in `AppData/LocalLow/DefaultCompany/OpenWorld/saves`, each with a backup.
+- **Something new to remember?** A one-time event: set a flag in `StoryFlags`, done. Anything else: add a field to `SaveData`, fill it in `SaveGame.Capture`, put it back in `SaveGame.Restore`.
+- Items are saved by `itemName`, zones by scene name, skills by id. Renaming one loses it in old saves (skill points are given back).
+- The menus are built by **Tools > OpenWorld > Build Game Menu**.
 
 ## 2. Folder map
 

@@ -91,6 +91,14 @@ public class Health : MonoBehaviour
         HealthChanged?.Invoke(CurrentHealth, maxHealth);
     }
 
+    /// <summary>A saved game: this much life, whatever it was.</summary>
+    public void Restore(float life)
+    {
+        IsDead = false;
+        CurrentHealth = Mathf.Clamp(life, 1f, maxHealth);
+        HealthChanged?.Invoke(CurrentHealth, maxHealth);
+    }
+
     /// <summary>Back to full and alive again (used when the player respawns).</summary>
     public void ResetToFull()
     {

@@ -100,7 +100,8 @@ public static class SkillTree
     /// <summary>Where the Swordsman, the only playable hero so far, starts.</summary>
     public static readonly int Start = IndexOf("KH");
 
-    public static int IndexOf(string id) => indexes[id];
+    /// <summary>-1 if there is no such node (an old save may name one).</summary>
+    public static int IndexOf(string id) => indexes.TryGetValue(id, out int i) ? i : -1;
 
     static Node[] BuildNodes() => SkillTreeMap.Nodes.Select(m =>
     {

@@ -30,6 +30,7 @@ public static class GameInput
     public static bool AdvancePressed => Keys != null && (Keys.fKey.wasPressedThisFrame || Keys.spaceKey.wasPressedThisFrame || Keys.enterKey.wasPressedThisFrame);
     public static bool ClickPressed => MouseDevice != null && MouseDevice.leftButton.wasPressedThisFrame;
     public static bool CancelPressed => Keys != null && Keys.escapeKey.wasPressedThisFrame;
+    public static bool DeletePressed => Keys != null && Keys.deleteKey.wasPressedThisFrame;
     public static bool MenuUpPressed => Keys != null && (Keys.wKey.wasPressedThisFrame || Keys.upArrowKey.wasPressedThisFrame);
     public static bool MenuDownPressed => Keys != null && (Keys.sKey.wasPressedThisFrame || Keys.downArrowKey.wasPressedThisFrame);
 

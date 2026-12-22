@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>
 /// Skill points, the taken nodes of the SkillTree, and what the notables and keystones
 /// do in a fight. All the player's damage goes through Hit. Player adds this itself.
-/// Kept through death; there is no save system yet.
+/// Kept through death and saved with the game.
 /// </summary>
 public class PlayerSkills : MonoBehaviour
 {
@@ -166,6 +166,40 @@ public class PlayerSkills : MonoBehaviour
             points++;
         }
         Apply(); // Unbroken's cooldown stays
+    }
+
+    /// <summary>The taken nodes, for the save file.</summary>
+    public List<string> TakenIds()
+    {
+        var ids = new List<string>();
+        for (int i = 0; i < taken.Length; i++)
+            if (taken[i] && i != SkillTree.Start) ids.Add(SkillTree.Nodes[i].id);
+        return ids;
+    }
+
+    /// <summary>A saved game. The points left are worked out from the level, so nodes that were
+    /// removed from the tree, or no longer connect, give their point back.</summary>
+    public void Restore(int newLevel, List<string> ids)
+    {
+        level = newLevel;
+        points = Mathf.Max(0, level - 1);
+        for (int i = 0; i < taken.Length; i++) taken[i] = i == SkillTree.Start;
+
+        var left = new HashSet<string>(ids);
+        for (bool found = true; found;) // outwards from the start, however they were listed
+        {
+            found = false;
+            foreach (string id in ids)
+            {
+                int i = left.Contains(id) ? SkillTree.IndexOf(id) : -1;
+                if (i < 0 || taken[i] || points <= 0 || !Reachable(i) || Blocked(i)) continue;
+                taken[i] = found = true;
+                left.Remove(id);
+                points--;
+            }
+        }
+        if (left.Count > 0) Debug.LogWarning("[Save] The skill tree changed, points given back for: " + string.Join(", ", left));
+        Apply();
     }
 
     public void MarkHintSeen()

@@ -7,7 +7,7 @@ public enum Stat { Strength, Dexterity, Intellect }
 /// <summary>
 /// The three attributes, the points to spend on them, and every formula that uses them
 /// (damage, crit, attack speed, life, regen, dash). Player adds this itself if it is missing.
-/// Kept through death; there is no save system yet.
+/// Kept through death and saved with the game.
 /// </summary>
 public class PlayerStats : MonoBehaviour
 {
@@ -176,6 +176,18 @@ public class PlayerStats : MonoBehaviour
 
     /// <summary>The window closed: what was spent stays spent.</summary>
     public void KeepChoices() => Array.Clear(spent, 0, spent.Length);
+
+    /// <summary>A saved game. The points left are worked out from the level.</summary>
+    public void Restore(int newLevel, int str, int dex, int intel)
+    {
+        level = newLevel;
+        strength = Mathf.Max(0, str);
+        dexterity = Mathf.Max(0, dex);
+        intellect = Mathf.Max(0, intel);
+        points = Mathf.Max(0, PointsPerLevel * (level - 1) - strength - dexterity - intellect);
+        KeepChoices();
+        Apply();
+    }
 
     void Add(Stat stat, int amount)
     {
