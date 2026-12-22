@@ -56,6 +56,8 @@ public class InventoryManager : MonoBehaviour
 
     void Update()
     {
+        if (RespawnManager.IsDying) return;
+
         if (GameInput.ToggleInventoryPressed)
             SetOpen(!IsOpen);
 

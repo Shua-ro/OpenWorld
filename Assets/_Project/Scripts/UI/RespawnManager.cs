@@ -1,57 +1,226 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
-/// Shows the "you died" screen when the player's Health raises Died,
-/// and puts the player back at the RespawnPoint with full health.
+/// The player's death: freeze, fall, "NOT YET", then F (or a click on the plate) returns
+/// them to the RespawnPoint. The world is paused throughout, so all timing is unscaled.
+/// The screen is built by Tools > OpenWorld > Build Death Screen.
 /// </summary>
 public class RespawnManager : MonoBehaviour
 {
-    public GameObject respawnScreen;
+    /// <summary>True from the killing hit until the player has control again.</summary>
+    public static bool IsDying { get; private set; }
 
-    Transform respawnPoint;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay() => IsDying = false;
+
+    [Header("Set by the builder")]
+    public GameObject respawnScreen;   // everything on the death screen
+    public CanvasScaler scaler;
+    public GameObject title, subtitle, prompt, firstDeathNote;
+    public TMP_Text subtitleText;
+    public Button promptButton;
+    public CanvasGroup[] hud = new CanvasGroup[0];
+    public Sprite pool;
+    public float poolEdgeAlpha = 1f;
+    public Sprite[] beamFrames;        // thin, full, medium, end
+    public Material unlit, silhouette;
+
+    const string DiedFlag = "DiedOnce";
+    const float TitleAt = 0.6f, PromptAt = 0.9f, SafeTime = 1.5f, AggroRange = 12f;
+
     Health playerHealth;
+    DeathStage stage;
+    Vector2? lastHit;
+    bool accepted;
+    readonly List<SpriteRenderer> hidden = new List<SpriteRenderer>();
 
     void Start()
     {
-        GameObject point = GameObject.FindWithTag("RespawnPoint");
-        if (point != null) respawnPoint = point.transform;
-
-        if (respawnScreen != null)
+        // (Guard: an un-rebuilt scene points at our own parent, which would switch us off.)
+        if (respawnScreen != null && !transform.IsChildOf(respawnScreen.transform))
             respawnScreen.SetActive(false);
+        if (promptButton != null) promptButton.onClick.AddListener(Accept);
+    }
 
-        if (Player.Instance != null)
-        {
-            playerHealth = Player.Instance.Health;
-            playerHealth.Died += OnPlayerDied;
-        }
+    // The player lives in another scene, which may load after this one.
+    void Update()
+    {
+        if (playerHealth != null || Player.Instance == null || Player.Instance.Health == null) return;
+        playerHealth = Player.Instance.Health;
+        playerHealth.Damaged += OnPlayerDamaged;
+        playerHealth.Died += OnPlayerDied;
     }
 
     void OnDestroy()
     {
-        if (playerHealth != null)
-            playerHealth.Died -= OnPlayerDied;
+        if (playerHealth == null) return;
+        playerHealth.Damaged -= OnPlayerDamaged;
+        playerHealth.Died -= OnPlayerDied;
     }
 
-    void OnPlayerDied(Health _) => ShowRespawnScreen();
-
-    public void ShowRespawnScreen()
+    // Safety: never leave the game paused, the screen black or the player invisible.
+    void OnDisable()
     {
-        if (respawnScreen != null)
-            respawnScreen.SetActive(true);
-        GamePause.Request(this);
-    }
-
-    // Wired to the Respawn button in the UI scene: keep this name.
-    public void Respawn()
-    {
-        if (playerHealth != null)
-            playerHealth.ResetToFull();
-
-        if (respawnPoint != null && Player.Instance != null)
-            Player.Instance.transform.position = respawnPoint.position;
-
-        if (respawnScreen != null)
-            respawnScreen.SetActive(false);
+        if (!IsDying) return;
+        StopAllCoroutines();
+        ShowPlayer();
+        ShowHud(true);
+        stage?.Destroy();
+        stage = null;
+        if (respawnScreen != null) respawnScreen.SetActive(false);
+        ScreenFade.Set(0f);
+        IsDying = false;
         GamePause.Release(this);
     }
+
+    void OnPlayerDamaged(float amount, Vector2? from) => lastHit = from;
+
+    void OnPlayerDied(Health health)
+    {
+        if (IsDying || !isActiveAndEnabled) return;
+        IsDying = true;
+        accepted = false;
+        GamePause.Request(this);
+        CancelEverything();
+        StartCoroutine(Die(health));
+    }
+
+    // Close whatever is open or running, so each releases its own pause.
+    void CancelEverything()
+    {
+        if (InventoryManager.Instance != null && InventoryManager.Instance.IsOpen) InventoryManager.Instance.CloseInventory();
+        if (DialogueSystem.Instance != null) DialogueSystem.Instance.QuitDialogue();
+        foreach (var w in FindObjectsByType<Waypoint>(FindObjectsSortMode.None)) w.Cancel();
+        foreach (var p in FindObjectsByType<DungeonPortal>(FindObjectsSortMode.None)) p.CloseDungeonCanvas();
+        foreach (var fx in FindObjectsByType<LevelUpEffect>(FindObjectsSortMode.None)) fx.Cancel();
+
+        var player = Player.Instance;
+        if (player.TryGetComponent(out HitFeedback hit)) hit.Cancel();
+        if (player.Movement != null) player.Movement.Halt(false);
+    }
+
+    IEnumerator Die(Health health)
+    {
+        var player = Player.Instance;
+        var hero = player.GetComponent<SpriteRenderer>();
+        Vector2 away = lastHit.HasValue ? (Vector2)player.transform.position - lastHit.Value
+                     : player.Movement != null ? -player.Movement.lastDirection : Vector2.down;
+
+        bool first = !StoryFlags.Has(DiedFlag);
+        StoryFlags.Set(DiedFlag);
+
+        stage = new DeathStage(hero, away.normalized, pool, poolEdgeAlpha, beamFrames, unlit, silhouette);
+        HidePlayer();
+        ShowHud(false);
+
+        subtitleText.text = Cause(health.KillerName);
+        respawnScreen.SetActive(true);
+        title.SetActive(false);
+        subtitle.SetActive(false);
+        prompt.SetActive(false);
+        firstDeathNote.SetActive(false);
+
+        // Fall, then wait for a new F press or a click on the plate.
+        float t = 0f;
+        while (!accepted)
+        {
+            // Whole screen pixels per art pixel, like the pixel-perfect camera.
+            scaler.scaleFactor = Mathf.Max(1, Mathf.Min(Screen.width / 640, Screen.height / 360));
+            stage.Animate(t);
+            if (t >= TitleAt) { title.SetActive(true); subtitle.SetActive(true); }
+            if (prompt.activeSelf && GameInput.InteractPressed) break;
+            if (t >= PromptAt) { prompt.SetActive(true); firstDeathNote.SetActive(first); }
+            yield return null;
+            t += Time.unscaledDeltaTime;
+        }
+        accepted = true;
+
+        // Leave in the beam.
+        title.SetActive(false);
+        subtitle.SetActive(false);
+        prompt.SetActive(false);
+        firstDeathNote.SetActive(false);
+        stage.HideExtras();
+        stage.Beam(0); yield return Wait(0.06f);
+        stage.Beam(1); stage.HideBody(); yield return Wait(0.13f);
+        stage.Beam(3); yield return Wait(0.06f);
+        yield return ScreenFade.To(1f, 0.15f);
+
+        // Behind the black: move, heal, tidy up.
+        stage.Destroy();
+        respawnScreen.SetActive(false);
+        ShowHud(true);
+        GameObject point = GameObject.FindWithTag("RespawnPoint");
+        Vector3 home = point != null ? point.transform.position : player.transform.position;
+        if (player.Movement != null) player.Movement.Halt(true);
+        Waypoint.MovePlayer(home);
+        health.ResetToFull();
+        CalmEnemies(home);
+        stage = new DeathStage(hero, beamFrames, unlit);
+        stage.Beam(1);
+        yield return Wait(0.10f);
+
+        // Arrive.
+        yield return ScreenFade.To(0f, 0.15f);
+        ShowPlayer();
+        stage.Beam(2); yield return Wait(0.15f);
+        stage.Beam(3); yield return Wait(0.10f);
+        stage.Destroy();
+        stage = null;
+
+        IsDying = false;
+        health.MakeInvulnerable(SafeTime); // game time, which starts again now
+        GamePause.Release(this);
+
+        // Moving the player can re-trigger aggro zones on the next physics step.
+        yield return new WaitForFixedUpdate();
+        yield return new WaitForFixedUpdate();
+        CalmEnemies(home);
+    }
+
+    void Accept()
+    {
+        if (IsDying && prompt.activeInHierarchy) accepted = true;
+    }
+
+    static void CalmEnemies(Vector3 around)
+    {
+        foreach (var aggro in FindObjectsByType<Aggro>(FindObjectsSortMode.None))
+            if (Vector2.Distance(aggro.transform.position, around) < AggroRange) aggro.inAggroZone = false;
+        foreach (var attack in FindObjectsByType<SlimeAttack>(FindObjectsSortMode.None))
+            if (Vector2.Distance(attack.transform.position, around) < AggroRange) attack.inArea = false;
+    }
+
+    /// <summary>"Slain by a slime", from an object name like "slime (6)" or "Slime(Clone)".</summary>
+    static string Cause(string attacker)
+    {
+        string name = attacker == null ? "" : Regex.Replace(attacker, @"\((Clone|\d+)\)", "").Replace('_', ' ').Trim().ToLowerInvariant();
+        if (name.Length == 0) return "You fell in battle";
+        return "Slain by " + ("aeiou".IndexOf(name[0]) >= 0 ? "an " : "a ") + name;
+    }
+
+    void HidePlayer()
+    {
+        foreach (var r in Player.Instance.GetComponentsInChildren<SpriteRenderer>())
+            if (r.enabled) { r.enabled = false; hidden.Add(r); }
+    }
+
+    void ShowPlayer()
+    {
+        foreach (var r in hidden) if (r != null) r.enabled = true;
+        hidden.Clear();
+    }
+
+    void ShowHud(bool show)
+    {
+        foreach (var g in hud)
+            if (g != null) { g.alpha = show ? 1f : 0f; g.blocksRaycasts = show; }
+    }
+
+    static WaitForSecondsRealtime Wait(float seconds) => new WaitForSecondsRealtime(seconds);
 }

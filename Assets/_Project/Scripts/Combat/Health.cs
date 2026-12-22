@@ -26,6 +26,9 @@ public class Health : MonoBehaviour
 
     float invulnerableUntil;
 
+    /// <summary>Name of whatever landed the killing hit, or null if unknown.</summary>
+    public string KillerName { get; private set; }
+
     /// <summary>(current, max). Raised on damage, heal and reset.</summary>
     public event Action<float, float> HealthChanged;
     /// <summary>(amount, where the hit came from). Raised for every hit that lands. The source is null if unknown.</summary>
@@ -41,12 +44,14 @@ public class Health : MonoBehaviour
     }
 
     /// <summary>Returns false if the hit was ignored (dead, invulnerable, or no damage).
-    /// <paramref name="hitFrom"/> is where the hit came from (e.g. the attacker), used for knockback.</summary>
-    public bool TakeDamage(float amount, Vector2? hitFrom = null)
+    /// <paramref name="hitFrom"/> is where the hit came from (e.g. the attacker), used for knockback.
+    /// <paramref name="attacker"/> is the attacker's name, shown if this hit kills the player.</summary>
+    public bool TakeDamage(float amount, Vector2? hitFrom = null, string attacker = null)
     {
         if (IsDead || IsInvulnerable || amount <= 0f) return false;
 
         CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
+        if (CurrentHealth <= 0f) KillerName = attacker;
         HealthChanged?.Invoke(CurrentHealth, maxHealth);
         Damaged?.Invoke(amount, hitFrom);
 
@@ -73,6 +78,7 @@ public class Health : MonoBehaviour
     public void ResetToFull()
     {
         IsDead = false;
+        KillerName = null;
         CurrentHealth = maxHealth;
         HealthChanged?.Invoke(CurrentHealth, maxHealth);
     }

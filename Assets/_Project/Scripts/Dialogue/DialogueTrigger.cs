@@ -38,7 +38,7 @@ public class DialogueTrigger : MonoBehaviour
         if (dialogue == null || (playOnce && StoryFlags.Has(PlayedFlag))) yield break;
         yield return new WaitForSecondsRealtime(delay);
         // The dialogue box lives in the UI scene (loaded alongside): wait for it, and for any open conversation.
-        while (DialogueSystem.Instance == null || DialogueSystem.Instance.IsOpen) yield return null;
+        while (DialogueSystem.Instance == null || DialogueSystem.Instance.IsOpen || RespawnManager.IsDying) yield return null;
         var npc = GetComponent<NpcDialogue>();
         DialogueSystem.Instance.StartDialogue(dialogue, npc != null ? npc.DisplayName : name, npc != null ? npc.Portrait : null);
         if (playOnce) StoryFlags.Set(PlayedFlag);

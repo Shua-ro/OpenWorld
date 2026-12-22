@@ -107,6 +107,8 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (RespawnManager.IsDying) return;
+
         ReadInput();
         TickTimers(Time.deltaTime);
         UpdateWeaponController();
@@ -354,11 +356,29 @@ public class PlayerMovement : MonoBehaviour
     /// </summary>
     public void ApplyKnockback(Vector2 knockbackVelocity)
     {
-        if (IsDashing) return;
+        if (IsDashing || (health != null && health.IsDead)) return;
         if (IsSwinging) EndSwing();
 
         rb.linearVelocity = knockbackVelocity;
         knockbackTimer = knockbackDuration;
+    }
+
+    // ----------------------------------------------------------------- death
+
+    /// <summary>Drop any swing, dash, knockback and buffered input, and stand idle (facing down on respawn).</summary>
+    public void Halt(bool faceDown)
+    {
+        if (IsSwinging) EndSwing();
+        knockbackTimer = dashTimer = dashCooldownTimer = swingRecoveryTimer = 0f;
+        attackBufferTimer = dashBufferTimer = 0f;
+        moveInput = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
+        if (dashTrail != null) dashTrail.Clear();
+        if (faceDown) SetFacing(Facing.Down);
+
+        currentState = null;
+        UpdateAnimator();
+        anim.Update(0f); // show the pose now, although the game is paused
     }
 
     // ------------------------------------------- hitbox (animation events)

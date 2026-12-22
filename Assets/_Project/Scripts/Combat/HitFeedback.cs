@@ -65,6 +65,14 @@ public class HitFeedback : MonoBehaviour
         hopRoutine = StartCoroutine(Hop(away.sqrMagnitude > 0.0001f ? away.normalized : Vector2.zero));
     }
 
+    /// <summary>Drop a flash that is still showing (the game may be about to pause).</summary>
+    public void Cancel()
+    {
+        if (flashRoutine != null) StopCoroutine(flashRoutine);
+        flashRoutine = null;
+        ResetVisuals();
+    }
+
     IEnumerator Flash()
     {
         for (int i = 0; i < renderers.Length; i++)

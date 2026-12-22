@@ -66,7 +66,7 @@ public class DialogueSystem : MonoBehaviour
 
     public void StartDialogue(DialogueData dialogue, string speakerName, Sprite portrait)
     {
-        if (IsOpen || dialogue == null || dialogue.lines.Length == 0) return;
+        if (IsOpen || RespawnManager.IsDying || dialogue == null || dialogue.lines.Length == 0) return;
         data = dialogue; npcName = speakerName; npcPortrait = portrait;
         IsOpen = true;
         openedFrame = Time.frameCount;

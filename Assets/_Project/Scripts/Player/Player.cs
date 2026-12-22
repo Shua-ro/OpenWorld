@@ -29,6 +29,9 @@ public class Player : MonoBehaviour
         Experience = GetComponent<Experience>();
     }
 
+    [ContextMenu("Test: Die")]
+    void TestDie() { if (Application.isPlaying) Health.TakeDamage(Health.CurrentHealth); }
+
     void OnDestroy()
     {
         if (Instance == this)

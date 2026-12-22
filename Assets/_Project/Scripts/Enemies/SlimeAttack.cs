@@ -36,7 +36,9 @@ public class SlimeAttack : MonoBehaviour
 
         // A dodged hit (i-frames) doesn't use up the cooldown or knock back.
         Health health = other.GetComponentInParent<Health>();
-        if (health == null || !health.TakeDamage(data.attackMelee)) return;
+        // This sits on the slime's attack box: the name to show is the slime's own.
+        Health self = GetComponentInParent<Health>();
+        if (health == null || !health.TakeDamage(data.attackMelee, myCollider.bounds.center, self != null ? self.name : null)) return;
         cooldown = AttackInterval;
 
         PlayerMovement movement = other.GetComponentInParent<PlayerMovement>();

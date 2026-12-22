@@ -56,6 +56,13 @@ public class AfterimageTrail : MonoBehaviour
 
     public void Stop() => playTimer = 0f;
 
+    /// <summary>Stop and remove the ghosts already left behind.</summary>
+    public void Clear()
+    {
+        Stop();
+        foreach (var g in ghosts) if (g.renderer != null) g.renderer.enabled = false;
+    }
+
     void LateUpdate()
     {
         if (playTimer > 0f)

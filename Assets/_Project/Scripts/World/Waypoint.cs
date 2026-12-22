@@ -46,6 +46,7 @@ public class Waypoint : MonoBehaviour
     void Update()
     {
         if (busy) return;
+        if (RespawnManager.IsDying) { label.SetActive(false); return; }
 
         bool active = destination != null;
         bool near = active && PlayerIsOn();
@@ -132,7 +133,7 @@ public class Waypoint : MonoBehaviour
 
     static WaitForSecondsRealtime Wait(float seconds) => new WaitForSecondsRealtime(seconds);
 
-    static void MovePlayer(Vector3 position)
+    public static void MovePlayer(Vector3 position)
     {
         var player = Player.Instance.transform;
         var rb = player.GetComponent<Rigidbody2D>();
@@ -152,6 +153,14 @@ public class Waypoint : MonoBehaviour
     {
         foreach (var r in hidden) if (r != null) r.enabled = true;
         hidden.Clear();
+    }
+
+    /// <summary>Stop a trip that is under way (the player died).</summary>
+    public void Cancel()
+    {
+        if (!busy) return;
+        StopAllCoroutines();
+        OnDisable();
     }
 
     // Safety: never leave the game paused, the screen black or the player invisible.

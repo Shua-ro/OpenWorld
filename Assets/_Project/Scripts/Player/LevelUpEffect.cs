@@ -71,6 +71,12 @@ public class LevelUpEffect : MonoBehaviour
         Draw();
     }
 
+    public void Cancel()
+    {
+        time = -1f;
+        Show(false);
+    }
+
     void LateUpdate()
     {
         if (player == null) { Destroy(gameObject); return; }

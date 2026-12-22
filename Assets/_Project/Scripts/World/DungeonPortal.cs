@@ -23,7 +23,7 @@ public class DungeonPortal : MonoBehaviour
 
     void Update()
     {
-        if (playerInRange && GameInput.InteractPressed)
+        if (playerInRange && !RespawnManager.IsDying && GameInput.InteractPressed)
             ToggleDungeonCanvas();
     }
 
