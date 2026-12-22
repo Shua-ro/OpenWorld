@@ -1,11 +1,17 @@
+using System.Collections.Generic;
+using System.Linq;
+
 public enum SkillKind { Start, Small, Notable, Keystone }
+
+public enum Hero { Swordsman, Archer, Mage, Saint, Between }
 
 public enum Mod { Damage, AttackSpeed, Crit, MoveSpeed, DashRecovery, Life, Regen }
 
 /// <summary>
-/// The Swordsman skill tree: every node and link, as data. PlayerSkills holds what
-/// is taken, SkillTreeView draws it. The ORDER of Nodes and Links is the order of
-/// the columns in the art (Art/UI/SkillTree), so only add at the end.
+/// The skill tree all heroes share. SkillTreeMap says where the nodes are and how they connect,
+/// Filled says what they do, PlayerSkills holds what is taken, SkillTreeScreen draws it.
+///
+/// To fill in a node: point at it in the Editor to see its id, then add a line to Filled.
 /// </summary>
 public static class SkillTree
 {
@@ -13,84 +19,113 @@ public static class SkillTree
     {
         public string id, name;
         public SkillKind kind;
-        public int x, y;       // centre, inside the 280x206 tree panel
+        public Hero hero;
+        public int x, y;       // centre, from the middle of the tree
         public string[] lines; // description
         public (Mod mod, float amount)[] mods;
+        public bool empty;     // no effect yet
+        public int art;        // column in Art
     }
 
-    static Node N(string id, SkillKind kind, int x, int y, string name, string[] lines, params (Mod, float)[] mods) =>
-        new Node { id = id, kind = kind, x = x, y = y, name = name, lines = lines, mods = mods };
+    public const int Width = SkillTreeMap.Width, Height = SkillTreeMap.Height;
+
+    static (string name, string[] lines, (Mod, float)[] mods) S(string name, string[] lines, params (Mod, float)[] mods) => (name, lines, mods);
 
     static string[] T(params string[] lines) => lines;
 
-    public static readonly Node[] Nodes =
+    /// <summary>What each node does, by id. Nodes that aren't here are empty: small and notable
+    /// ones can be taken to travel through, keystones can't be taken.</summary>
+    static readonly Dictionary<string, (string name, string[] lines, (Mod, float)[] mods)> Filled = new()
     {
-        N("H", SkillKind.Start, 140, 186, "Swordsman", T("Your path starts here")),
+        ["KH"] = S("Swordsman", T("Your path starts here")),
 
         // Wind
-        N("W0", SkillKind.Small, 92, 164, "Light Feet", T("+8% move speed"), (Mod.MoveSpeed, 0.08f)),
-        N("WN1", SkillKind.Notable, 38, 134, "Cutting Dash", T("Dashing cuts enemies", "for 150% damage")),
-        N("WN2", SkillKind.Notable, 76, 128, "Slipstream", T("After a dash, deal", "25% more damage", "for 2 seconds")),
-        N("W1", SkillKind.Small, 26, 98, "Quick Recovery", T("Dash ready 10% faster"), (Mod.DashRecovery, 0.10f)),
-        N("W2", SkillKind.Small, 72, 92, "Fast Hands", T("+5% attack speed"), (Mod.AttackSpeed, 0.05f)),
-        N("W3", SkillKind.Small, 46, 62, "Fast Hands", T("+5% attack speed"), (Mod.AttackSpeed, 0.05f)),
-        N("WK", SkillKind.Keystone, 40, 24, "Twin Dash", T("Two dashes in a row", "10% less life")),
+        ["KW0"] = S("Light Feet", T("+8% move speed"), (Mod.MoveSpeed, 0.08f)),
+        ["KWN1"] = S("Cutting Dash", T("Dashing cuts enemies", "for 150% damage")),
+        ["KWN2"] = S("Slipstream", T("After a dash, deal", "25% more damage", "for 2 seconds")),
+        ["KW1"] = S("Quick Recovery", T("Dash ready 10% faster"), (Mod.DashRecovery, 0.10f)),
+        ["KW2"] = S("Fast Hands", T("+5% attack speed"), (Mod.AttackSpeed, 0.05f)),
+        ["KW3"] = S("Fast Hands", T("+5% attack speed"), (Mod.AttackSpeed, 0.05f)),
+        ["KWK"] = S("Twin Dash", T("Two dashes in a row", "10% less life")),
 
         // Blade
-        N("B0", SkillKind.Small, 140, 154, "Sharp Edge", T("+8% damage"), (Mod.Damage, 0.08f)),
-        N("BN1", SkillKind.Notable, 116, 120, "Third Strike", T("Every third swing", "deals 60% more")),
-        N("BN2", SkillKind.Notable, 164, 120, "Executioner", T("50% more damage to", "enemies at half life", "or less")),
-        N("B1", SkillKind.Small, 119, 86, "Sharp Edge", T("+8% damage"), (Mod.Damage, 0.08f)),
-        N("B2", SkillKind.Small, 161, 86, "Keen Eye", T("+3% crit chance"), (Mod.Crit, 0.03f)),
-        N("B3", SkillKind.Small, 140, 58, "Keen Eye", T("+5% crit chance"), (Mod.Crit, 0.05f)),
-        N("BK", SkillKind.Keystone, 140, 24, "All In", T("Crits deal 250%", "Other hits 10% less")),
+        ["KB0"] = S("Sharp Edge", T("+8% damage"), (Mod.Damage, 0.08f)),
+        ["KBN1"] = S("Third Strike", T("Every third swing", "deals 60% more")),
+        ["KBN2"] = S("Executioner", T("50% more damage to", "enemies at half life", "or less")),
+        ["KB1"] = S("Sharp Edge", T("+8% damage"), (Mod.Damage, 0.08f)),
+        ["KB2"] = S("Keen Eye", T("+3% crit chance"), (Mod.Crit, 0.03f)),
+        ["KB3"] = S("Keen Eye", T("+5% crit chance"), (Mod.Crit, 0.05f)),
+        ["KBK"] = S("All In", T("Crits deal 250%", "Other hits 10% less")),
 
         // Stone
-        N("S0", SkillKind.Small, 188, 164, "Tough", T("+15 life"), (Mod.Life, 15f)),
-        N("SN1", SkillKind.Notable, 204, 128, "Riposte", T("When hit, hit back", "for 10% of max life")),
-        N("SN2", SkillKind.Notable, 242, 134, "Second Breath", T("Each kill heals 3%", "of max life")),
-        N("S1", SkillKind.Small, 208, 92, "Tough", T("+15 life"), (Mod.Life, 15f)),
-        N("S2", SkillKind.Small, 254, 98, "Recovery", T("+1 life per second"), (Mod.Regen, 1f)),
-        N("S3", SkillKind.Small, 234, 62, "Tough", T("+20 life"), (Mod.Life, 20f)),
-        N("SK", SkillKind.Keystone, 240, 24, "Unbroken", T("Once a minute, a", "killing blow leaves", "you at 30% life", "10% less damage")),
+        ["KS0"] = S("Tough", T("+15 life"), (Mod.Life, 15f)),
+        ["KSN1"] = S("Riposte", T("When hit, hit back", "for 10% of max life")),
+        ["KSN2"] = S("Second Breath", T("Each kill heals 3%", "of max life")),
+        ["KS1"] = S("Tough", T("+15 life"), (Mod.Life, 15f)),
+        ["KS2"] = S("Recovery", T("+1 life per second"), (Mod.Regen, 1f)),
+        ["KS3"] = S("Tough", T("+20 life"), (Mod.Life, 20f)),
+        ["KSK"] = S("Unbroken", T("Once a minute, a", "killing blow leaves", "you at 30% life", "10% less damage")),
 
         // Between the arms
-        N("X1", SkillKind.Small, 95, 103, "Flow", T("+3% attack speed", "+4% move speed"), (Mod.AttackSpeed, 0.03f), (Mod.MoveSpeed, 0.04f)),
-        N("X2", SkillKind.Small, 185, 103, "Bloodied Steel", T("+5% damage", "+5 life"), (Mod.Damage, 0.05f), (Mod.Life, 5f)),
+        ["KX1"] = S("Flow", T("+3% attack speed", "+4% move speed"), (Mod.AttackSpeed, 0.03f), (Mod.MoveSpeed, 0.04f)),
+        ["KX2"] = S("Bloodied Steel", T("+5% damage", "+5 life"), (Mod.Damage, 0.05f), (Mod.Life, 5f)),
     };
 
-    /// <summary>Pairs of indexes into Nodes.</summary>
-    public static readonly (int a, int b)[] Links = BuildLinks();
+    /// <summary>The columns of skill_nodes.png, left to right. A filled node without its own
+    /// picture uses the empty one of its hero.</summary>
+    public static readonly string[] Art =
+    {
+        "start_K", "start_A", "start_M", "start_S",
+        "KW0", "KWN1", "KW1", "KW3", "KW2", "KWN2", "KWK",
+        "KB0", "KBN1", "KB1", "KB3", "KB2", "KBN2", "KBK",
+        "KS0", "KSN1", "KS1", "KS3", "KS2", "KSN2", "KSK", "KX1", "KX2",
+        "empty_K_small", "empty_K_notable", "empty_K_keystone",
+        "empty_A_small", "empty_A_notable", "empty_A_keystone",
+        "empty_M_small", "empty_M_notable", "empty_M_keystone",
+        "empty_S_small", "empty_S_notable", "empty_S_keystone",
+        "empty_X_small",
+    };
+
+    public static readonly Node[] Nodes = BuildNodes();
+
+    static readonly Dictionary<string, int> indexes = Enumerable.Range(0, Nodes.Length).ToDictionary(i => Nodes[i].id);
+
+    /// <summary>Pairs of indexes into Nodes, and how far the path between them bends.</summary>
+    public static readonly (int a, int b, float bulge)[] Links =
+        SkillTreeMap.Links.Select(l => (IndexOf(l.a), IndexOf(l.b), l.bulge)).ToArray();
 
     /// <summary>For each node, the nodes linked to it.</summary>
     public static readonly int[][] Neighbours = BuildNeighbours();
 
-    public static int IndexOf(string id) => System.Array.FindIndex(Nodes, n => n.id == id);
+    /// <summary>Where the Swordsman, the only playable hero so far, starts.</summary>
+    public static readonly int Start = IndexOf("KH");
 
-    static (int, int)[] BuildLinks()
+    public static int IndexOf(string id) => indexes[id];
+
+    static Node[] BuildNodes() => SkillTreeMap.Nodes.Select(m =>
     {
-        var links = new System.Collections.Generic.List<(int, int)>();
-        void Link(string a, string b) => links.Add((IndexOf(a), IndexOf(b)));
+        bool filled = Filled.TryGetValue(m.id, out var f);
+        string letter = m.hero switch { Hero.Swordsman => "K", Hero.Archer => "A", Hero.Mage => "M", Hero.Saint => "S", _ => "X" };
+        int art = System.Array.IndexOf(Art, m.kind == SkillKind.Start ? "start_" + letter : m.id);
+        if (art < 0) art = System.Array.IndexOf(Art, $"empty_{letter}_{m.kind.ToString().ToLowerInvariant()}");
 
-        Link("H", "W0"); Link("H", "B0"); Link("H", "S0");
-        foreach (var arm in new[] { "W", "B", "S" })
-        {
-            Link(arm + "0", arm + "N1"); Link(arm + "0", arm + "N2");
-            Link(arm + "N1", arm + "1"); Link(arm + "N2", arm + "2");
-            Link(arm + "1", arm + "3"); Link(arm + "2", arm + "3");
-            Link(arm + "3", arm + "K");
-        }
-        Link("W2", "X1"); Link("X1", "B1"); Link("B2", "X2"); Link("X2", "S1");
-        return links.ToArray();
-    }
+        var node = new Node { id = m.id, hero = m.hero, kind = m.kind, x = m.x, y = m.y, art = art, empty = !filled };
+        if (filled) { node.name = f.name; node.lines = f.lines; node.mods = f.mods; return node; }
+
+        node.mods = new (Mod, float)[0];
+        if (m.kind == SkillKind.Start) { node.name = m.hero.ToString(); node.lines = T("Another hero's start"); }
+        else if (m.kind == SkillKind.Keystone) { node.name = "Not grown yet"; node.lines = T("Nothing here yet"); }
+        else { node.name = m.kind == SkillKind.Notable ? "Empty notable" : "Empty"; node.lines = T("Path only:", "no effect yet"); }
+        return node;
+    }).ToArray();
 
     static int[][] BuildNeighbours()
     {
         var all = new int[Nodes.Length][];
         for (int i = 0; i < Nodes.Length; i++)
         {
-            var near = new System.Collections.Generic.List<int>();
-            foreach (var (a, b) in Links)
+            var near = new List<int>();
+            foreach (var (a, b, _) in Links)
             {
                 if (a == i) near.Add(b);
                 if (b == i) near.Add(a);

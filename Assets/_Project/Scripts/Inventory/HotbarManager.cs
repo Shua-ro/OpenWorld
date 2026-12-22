@@ -57,7 +57,8 @@ public class HotbarManager : MonoBehaviour
         if (pressed >= 0 && pressed < Slots.Count && pressed != currentSelected)
             Select(pressed);
 
-        if (GameInput.DropItemPressed)
+        bool hidden = SkillTreeScreen.Instance != null && SkillTreeScreen.Instance.IsOpen;
+        if (GameInput.DropItemPressed && !hidden)
             DropOne(currentSelected);
     }
 

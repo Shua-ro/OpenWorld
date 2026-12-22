@@ -41,6 +41,10 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] Feel: is a real fight against them fair and fun?
 
 ## Skill tree
+- [ ] Full-screen tree: combat skills once more in a fight (their ids were renamed), "In combat" on Reset, one keystone limit
+- [ ] Full-screen tree: hidden and closed by dying and by dialogue; K with an item on the cursor; F, G and number keys do nothing behind it
+- [ ] Full-screen tree: feel of drag and scroll with a real mouse; a window smaller than 1080p
+- [ ] Leveling curve: how long levels 2 to 10 take
 - [x] All notables and keystones, and the damage, crit and life skills, do what they say; Reset, keystone limit, K / mouse / X; kept through death (2026-12-22)
 - [ ] Move speed, attack speed, dash recovery and regen skills measured in play (only the code was read)
 - [x] A swing hits each enemy only once (2026-12-22)

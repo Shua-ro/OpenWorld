@@ -35,6 +35,7 @@ public class PlayerInteractor : MonoBehaviour
         var dialogue = DialogueSystem.Instance;
         if (nearbyNpc == null || dialogue == null || dialogue.IsOpen) return;
         if (dialogue.ClosedFrame == Time.frameCount) return; // the F that closed it
+        if (GamePause.IsPaused) return; // the bag or skill tree is open
         if (GameInput.InteractPressed) dialogue.EnterDialogue(nearbyNpc);
     }
 }

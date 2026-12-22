@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// A box that shows unspent points: the number on the Stats or Skills tab, or one
+/// A box that shows unspent points: the number on the Stats tab, or one
 /// message under the health panel ("C: spend 3 points", else "K: spend 1 skill point").
 /// Hidden with none.
 /// </summary>
@@ -12,8 +12,6 @@ public class PointsBadge : MonoBehaviour
     public TMP_Text text;
     [Tooltip("The message under the health panel instead of just a number.")]
     public bool sentence;
-    [Tooltip("Number only: skill points instead of attribute points.")]
-    public bool skillPoints;
     public float minWidth = 16f;
     public float padding = 6f;
 
@@ -56,11 +54,7 @@ public class PointsBadge : MonoBehaviour
     // What to show, or null for nothing.
     string Message()
     {
-        if (!sentence)
-        {
-            int number = skillPoints ? skills.Points : stats.Points;
-            return number > 0 ? number.ToString() : null;
-        }
+        if (!sentence) return stats.Points > 0 ? stats.Points.ToString() : null;
 
         if (stats.Points > 0 && !stats.HintSeen)
             return $"C: spend {stats.Points} point{(stats.Points == 1 ? "" : "s")}";

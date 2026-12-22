@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The backpack: its slots, opening/closing the inventory window (B for the bag, C for stats, K for skills),
+/// The backpack: its slots, opening/closing the inventory window (B for the bag, C for stats; K opens the skill tree instead),
 /// and the item held on the mouse cursor, which all slot panels share.
 /// </summary>
 public class InventoryManager : MonoBehaviour
@@ -61,9 +61,14 @@ public class InventoryManager : MonoBehaviour
         bool talking = DialogueSystem.Instance != null && DialogueSystem.Instance.IsOpen;
         if (!talking)
         {
-            if (GameInput.ToggleInventoryPressed) ToggleBag();
-            else if (GameInput.ToggleStatsPressed) ToggleTab(InventoryTabs.Stats);
-            else if (GameInput.ToggleSkillsPressed) ToggleTab(InventoryTabs.Skills);
+            var tree = SkillTreeScreen.Instance;
+            if (GameInput.ToggleInventoryPressed) { if (tree != null) tree.Close(); ToggleBag(); }
+            else if (GameInput.ToggleStatsPressed) { if (tree != null) tree.Close(); ToggleStats(); }
+            else if (GameInput.ToggleSkillsPressed && tree != null)
+            {
+                if (tree.IsOpen) tree.Close();
+                else { if (IsOpen) SetOpen(false); tree.Show(); }
+            }
         }
 
         if (!Hand.IsEmpty && heldIcon != null)
@@ -92,14 +97,14 @@ public class InventoryManager : MonoBehaviour
         if (IsOpen && tabs != null) tabs.Show(InventoryTabs.Bag);
     }
 
-    // C / K: open on that tab, switch to it, or close if already there.
-    void ToggleTab(int tab)
+    // C: open on Stats, switch to Stats, or close if already there.
+    void ToggleStats()
     {
         var tabs = Tabs;
         if (tabs == null) return;
-        if (IsOpen && tabs.Current == tab) { SetOpen(false); return; }
+        if (IsOpen && tabs.Current == InventoryTabs.Stats) { SetOpen(false); return; }
         if (!IsOpen) SetOpen(true); // first: the window sets itself up when first shown
-        tabs.Show(tab);
+        tabs.Show(InventoryTabs.Stats);
     }
 
     /// <summary>Opens or closes the inventory and crafting panels together, so they can't get out of step.</summary>

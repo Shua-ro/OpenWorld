@@ -33,11 +33,12 @@ public class PlayerSkills : MonoBehaviour
     /// <summary>Not hit for a while, so the tree may be reset.</summary>
     public bool CanReset => Time.time - lastHitAt >= ResetDelay;
 
-    public float CritMultiplier => Has("BK") ? AllInCrit : PlayerStats.CritDamage;
-    public float NormalHitFactor => Has("BK") ? AllInNormal : 1f;
-    public float DamageFactor => Has("SK") ? UnbrokenDamage : 1f;
+    public float CritMultiplier => Has("KBK") ? AllInCrit : PlayerStats.CritDamage;
+    public float NormalHitFactor => Has("KBK") ? AllInNormal : 1f;
+    public float DamageFactor => Has("KSK") ? UnbrokenDamage : 1f;
 
     readonly bool[] taken = new bool[SkillTree.Nodes.Length];
+    readonly float[] sums = new float[System.Enum.GetValues(typeof(Mod)).Length]; // per Mod, of everything taken
     Health health;
     Experience experience;
     SkillRingVfx riposteRing, unbrokenRing;
@@ -50,7 +51,7 @@ public class PlayerSkills : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        taken[0] = true; // the start node
+        taken[SkillTree.Start] = true;
         health = GetComponent<Health>();
         experience = GetComponent<Experience>();
     }
@@ -94,8 +95,8 @@ public class PlayerSkills : MonoBehaviour
     {
         get
         {
-            for (int i = 1; i < taken.Length; i++)
-                if (taken[i]) return true;
+            for (int i = 0; i < taken.Length; i++)
+                if (taken[i] && i != SkillTree.Start) return true;
             return false;
         }
     }
@@ -108,26 +109,18 @@ public class PlayerSkills : MonoBehaviour
         return false;
     }
 
-    /// <summary>A second keystone can't be taken.</summary>
+    /// <summary>A second keystone, a keystone without an effect yet, or where another hero starts.</summary>
     public bool Blocked(int i)
     {
+        if (SkillTree.Nodes[i].kind == SkillKind.Start) return !taken[i];
         if (taken[i] || SkillTree.Nodes[i].kind != SkillKind.Keystone) return false;
+        if (SkillTree.Nodes[i].empty) return true;
         for (int k = 0; k < taken.Length; k++)
             if (taken[k] && SkillTree.Nodes[k].kind == SkillKind.Keystone) return true;
         return false;
     }
 
-    public float Sum(Mod mod)
-    {
-        float sum = 0f;
-        for (int i = 0; i < taken.Length; i++)
-        {
-            if (!taken[i]) continue;
-            foreach (var m in SkillTree.Nodes[i].mods)
-                if (m.mod == mod) sum += m.amount;
-        }
-        return sum;
-    }
+    public float Sum(Mod mod) => sums[(int)mod];
 
     /// <summary>The fewest untaken nodes leading to <paramref name="target"/>, in order, ending with it.</summary>
     public List<int> Route(int target)
@@ -146,7 +139,7 @@ public class PlayerSkills : MonoBehaviour
         {
             int at = queue.Dequeue();
             foreach (int n in SkillTree.Neighbours[at])
-                if (from[n] < 0) { from[n] = at; queue.Enqueue(n); }
+                if (from[n] < 0 && (n == target || !Blocked(n))) { from[n] = at; queue.Enqueue(n); }
         }
         if (from[target] < 0) return route;
 
@@ -166,9 +159,9 @@ public class PlayerSkills : MonoBehaviour
     public void ResetTree()
     {
         if (!CanReset || !AnyTaken) return;
-        for (int i = 1; i < taken.Length; i++)
+        for (int i = 0; i < taken.Length; i++)
         {
-            if (!taken[i]) continue;
+            if (!taken[i] || i == SkillTree.Start) continue;
             taken[i] = false;
             points++;
         }
@@ -184,6 +177,11 @@ public class PlayerSkills : MonoBehaviour
 
     void Apply()
     {
+        System.Array.Clear(sums, 0, sums.Length);
+        for (int i = 0; i < taken.Length; i++)
+            if (taken[i])
+                foreach (var m in SkillTree.Nodes[i].mods) sums[(int)m.mod] += m.amount;
+
         if (PlayerStats.Instance != null) PlayerStats.Instance.ApplySkills();
         Changed?.Invoke();
     }
@@ -229,13 +227,13 @@ public class PlayerSkills : MonoBehaviour
                 crit = UnityEngine.Random.value < stats.CritChance;
                 damage *= stats.Damage * (crit ? CritMultiplier : NormalHitFactor);
             }
-            if (Has("BN2") && enemy.CurrentHealth <= enemy.maxHealth * 0.5f) damage *= ExecuteBonus;
-            if (Has("WN2") && Time.time < slipstreamUntil) damage *= SlipstreamBonus;
+            if (Has("KBN2") && enemy.CurrentHealth <= enemy.maxHealth * 0.5f) damage *= ExecuteBonus;
+            if (Has("KWN2") && Time.time < slipstreamUntil) damage *= SlipstreamBonus;
         }
 
         if (!enemy.TakeDamage(damage, (Vector2)transform.position)) return;
         if (crit) stats.CritFeedback(enemy);
-        if (enemy.IsDead && health != null && Has("SN2")) health.Heal(health.maxHealth * BreathShare);
+        if (enemy.IsDead && health != null && Has("KSN2")) health.Heal(health.maxHealth * BreathShare);
     }
 
     /// <summary>A swing starts. True if it is a Third Strike.</summary>
@@ -245,7 +243,7 @@ public class PlayerSkills : MonoBehaviour
         lastSwingAt = Time.time;
         swings++;
 
-        bool third = swings % 3 == 0 && Has("BN1");
+        bool third = swings % 3 == 0 && Has("KBN1");
         swingBonus = third ? ThirdStrikeBonus : 1f;
         swingHit.Clear();
         return third;
@@ -290,7 +288,7 @@ public class PlayerSkills : MonoBehaviour
         lastHitAt = Time.time;
 
         // Only queued: hitting back here would run in the middle of TakeDamage.
-        if (health.CurrentHealth <= 0f || !Has("SN1") || Time.time < riposteReadyAt) return;
+        if (health.CurrentHealth <= 0f || !Has("KSN1") || Time.time < riposteReadyAt) return;
         riposteReadyAt = Time.time + RiposteCooldown;
         riposteQueued = true;
     }
@@ -298,7 +296,7 @@ public class PlayerSkills : MonoBehaviour
     // Health asks this before a killing blow. Returns the life to keep, or 0 to die.
     float Unbroken()
     {
-        if (!Has("SK") || Time.time < unbrokenReadyAt) return 0f;
+        if (!Has("KSK") || Time.time < unbrokenReadyAt) return 0f;
         unbrokenReadyAt = Time.time + UnbrokenCooldown;
         health.MakeInvulnerable(UnbrokenSafe);
         unbrokenRing ??= NewRing();

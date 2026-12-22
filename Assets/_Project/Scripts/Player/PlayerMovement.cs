@@ -199,7 +199,7 @@ public class PlayerMovement : MonoBehaviour
 
     // ------------------------------------------------------------------ dash
 
-    int DashCharges => PlayerSkills.Instance != null && PlayerSkills.Instance.Has("WK") ? 2 : 1;
+    int DashCharges => PlayerSkills.Instance != null && PlayerSkills.Instance.Has("KWK") ? 2 : 1;
 
     bool CanDash() => !IsDashing && !IsKnockedBack && (dashCooldownTimer <= 0f || dashesUsed < DashCharges);
 
@@ -226,7 +226,7 @@ public class PlayerMovement : MonoBehaviour
         var skills = PlayerSkills.Instance;
         if (skills == null) return;
         skills.StartDash();
-        if (!skills.Has("WN1")) return;
+        if (!skills.Has("KWN1")) return;
         cutting = true;
         cutFrom = rb.position;
         cutEnemies.Clear();

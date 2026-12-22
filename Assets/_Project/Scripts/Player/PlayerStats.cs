@@ -107,7 +107,7 @@ public class PlayerStats : MonoBehaviour
     float MaxLifeFor(int str)
     {
         float life = baseLife + LifePerLevel * (level - 1) + 3f * str + Tree(Mod.Life);
-        bool twin = PlayerSkills.Instance != null && PlayerSkills.Instance.Has("WK");
+        bool twin = PlayerSkills.Instance != null && PlayerSkills.Instance.Has("KWK");
         return Mathf.Round(twin ? life * PlayerSkills.TwinDashLife : life);
     }
 

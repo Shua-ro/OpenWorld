@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-/// <summary>Tells the Skills tab when the pointer is on a node.</summary>
+/// <summary>Tells the skill tree when the pointer is on a node.</summary>
 public class SkillNodeHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-    public SkillTreeView view;
+    public SkillTreeScreen view;
     [Tooltip("Index into SkillTree.Nodes.")]
     public int index;
 
