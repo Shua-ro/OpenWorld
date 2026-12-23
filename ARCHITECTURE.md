@@ -172,7 +172,9 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 In a conversation the speaker stands behind the box: NPCs on the left, lines by "You" on the right. Portraits under 256 px tall (pixel sprites) are not shown; only the box is.
 
 ### World (`World/`)
-`Waypoint`: an altar; F travels to another zone.
+`Waypoint`: an altar; F or a click opens the world map. Its `destinationScene` and `arriveAt` say where its own path leads: that place is chosen first on the map (F, F travels there), and standing on the altar unlocks it. That is how the hero first reaches a new zone.
+
+**The world map** (`UI/WorldMapScreen`, `UI/WorldMapPlace`) draws the rows of `Resources/WorldPlaces.asset`; drag the numbers there to move a place. A place is found once the hero was in the zone or stood on an altar that leads there, saved as the flag `Place_<scene>`; until then it shows as "???". Rows whose scene isn't in the build's scene list are not shown. A trip arrives at the altar's own `arriveAt` if it leads there, otherwise at the row's `altar`. An altar the map can't show a way for travels directly, as before. **Tools > OpenWorld > Build World Map** rebuilds the screen and only adds missing rows; the art is in `Art/UI/WorldMap`.
 **Mana stones** (F to S) are built by **Tools > OpenWorld > Build Mana Stones** from the strips in `Art/Items/ManaStones`. An `Item` can have `iconFrames` (its icon moves in the slots, `IconFrames`) and a `displayName` (what the player reads; `itemName` is what saves store). `SpriteLoop` plays frames in the world. **Show All Mana Stones (in Play)** puts all seven in front of the hero.
 
 `Chest`: F opens it, gives its item once and stays open (flag `Chest_<onceId>`). With a full bag it stays closed and says so. To place one, drag in `Prefabs/Chest`, give it a unique `onceId` and an item prefab.
@@ -214,7 +216,8 @@ In a conversation the speaker stands behind the box: NPCs on the left, lines by 
 1. Make a scene with a `World` grid (copy Village and rename it is easiest), a `Global Light 2D` and an object tagged `RespawnPoint`.
 2. Add it to the build's scene list (File > Build Profiles).
 3. Place a `Waypoint` in each of the two scenes. On each, set `destinationScene` to the other scene and `arriveAt` to the name of the waypoint there.
-4. The minimap is baked when you save the scene (or with **Tools > OpenWorld > Bake Minimap**). A zone without a `ForestArea` tilemap counts as indoors: `Ground` tiles are floor, tilemaps whose name starts with `Wall` are stone.
+4. Add a row to `Resources/WorldPlaces.asset`: scene, name, place on the map, a 76x58 picture, the altar to arrive on, and `stoneFloor` for stone footsteps. The map, the save slots and the step sounds all read it.
+5. The minimap is baked when you save the scene (or with **Tools > OpenWorld > Bake Minimap**). A zone without a `ForestArea` tilemap counts as indoors: `Ground` tiles are floor, tilemaps whose name starts with `Wall` are stone.
 
 ## 7. Phase 2: next steps (need the Unity editor)
 

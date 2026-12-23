@@ -194,7 +194,7 @@ public class PlayerMovement : MonoBehaviour
         moveInput = new Vector2(x, y).normalized;
         if (GamePause.IsPaused) { moveInput = Vector2.zero; return; } // clicks in the bag/dialogue aren't attacks
 
-        if (GameInput.AttackPressed) attackBufferTimer = inputBufferTime;
+        if (GameInput.AttackPressed && !Waypoint.TakesClick) attackBufferTimer = inputBufferTime;
         if (GameInput.DashPressed) dashBufferTimer = inputBufferTime;
     }
 

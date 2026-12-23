@@ -117,3 +117,14 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] In a real build (.exe): fullscreen and window, both ways, also with Alt+Enter, on the second screen, and after a restart
 - [ ] The window size: every menu, the bag and the skill tree still fit
 - [ ] Silent when the game is not the active window
+
+## World map (altars)
+- [ ] Feel: is F, F as quick as the old single F? Is the choice easy to see?
+- [ ] Click the altar mid-swing, mid-dash and in a fight (a fight click must swing, not open the map)
+- [ ] Click next to the altar and on its label; open and close the map quickly many times
+- [ ] A real save from before the map: loads, unlocks places again on the altars
+- [ ] Two save slots with different places found
+- [ ] Bag open or an item on the cursor when stepping on the altar; G, Q and 1-5 do nothing behind the map
+- [ ] Dying right after choosing a place
+- [ ] By ear: opening, moving the choice, a locked place, and that travelling has no closing sound on top
+- [ ] On a window smaller than 1080p, and in a real build (.exe)

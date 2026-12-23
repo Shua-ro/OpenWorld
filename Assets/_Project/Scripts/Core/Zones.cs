@@ -95,16 +95,10 @@ public class Zones : MonoBehaviour
     }
 
     /// <summary>What the player calls a zone (the save slots show it).</summary>
-    public static string NameOf(string zone) => zone switch
-    {
-        "WorldMap" => "The forest road",
-        "Village" => "The village",
-        "DGrade" => "The dungeon",
-        _ => zone,
-    };
+    public static string NameOf(string zone) => WorldPlaces.NameOf(zone);
 
     /// <summary>What the hero's steps sound like.</summary>
-    public static Sound StepSound => Current == "DGrade" ? Sound.StepStone : Sound.StepGrass;
+    public static Sound StepSound => WorldPlaces.Find(Current)?.stoneFloor == true ? Sound.StepStone : Sound.StepGrass;
 
     public static bool CanTravelTo(string zone) => !string.IsNullOrEmpty(zone) && Application.CanStreamedLevelBeLoaded(zone);
 
@@ -123,6 +117,7 @@ public class Zones : MonoBehaviour
         // Anything open closes and gives back its own pause; what's left belongs to the zone we leave.
         if (InventoryManager.Instance != null && InventoryManager.Instance.IsOpen) InventoryManager.Instance.CloseInventory();
         if (SkillTreeScreen.Instance != null) SkillTreeScreen.Instance.Close();
+        if (WorldMapScreen.Instance != null) WorldMapScreen.Instance.Close();
         if (DialogueSystem.Instance != null) DialogueSystem.Instance.QuitDialogue();
         GamePause.Request(Instance);
         Instance.StartCoroutine(Instance.Go(zone, arriveAt, hiddenHero));
@@ -152,6 +147,7 @@ public class Zones : MonoBehaviour
         Scene scene = SceneManager.GetSceneByName(zone);
         SceneManager.SetActiveScene(scene); // drops and effects belong to the zone and go when it goes
         Current = zone;
+        WorldPlaces.MarkFound(zone);
         PutDropsBack(zone);
 
         Waypoint waypoint = string.IsNullOrEmpty(arriveAt) ? null

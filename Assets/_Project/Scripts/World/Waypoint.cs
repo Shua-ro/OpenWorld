@@ -4,12 +4,13 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// A teleport altar: stand on it and press F to travel to another one, in this zone
-/// (<see cref="destination"/>) or in another scene (<see cref="destinationScene"/>).
+/// A teleport altar: stand on it and press F (or click it) to open the world map and choose where to
+/// go. Standing on it also finds the zone it leads to (<see cref="destinationScene"/>), so there is
+/// always a way on. An altar that leads somewhere in its own zone (<see cref="destination"/>) skips the map.
 ///   no destination = dormant (plain stone)
 ///   ready          = runes and basin glow, small motes rise
-///   player on it   = brighter glow + "F  Travel to ..." label
-///   F              = ring lights up, beam, black screen, arrive in the other altar's beam
+///   player on it   = brighter glow + "F  World map" label
+///   place chosen   = ring lights up, beam, black screen, arrive in the other altar's beam
 /// The prefab is built by Tools > OpenWorld > World Kit > 9. Build Waypoints.
 /// </summary>
 public class Waypoint : MonoBehaviour
@@ -20,7 +21,7 @@ public class Waypoint : MonoBehaviour
     public string destinationScene;
     [Tooltip("The name of the waypoint to arrive on in that scene. Empty = its SpawnPoint.")]
     public string arriveAt;
-    [Tooltip("Shown on the label: Travel to ...")]
+    [Tooltip("Shown on the label of an altar that skips the map: Travel to ...")]
     public string destinationName = "the village";
     [Tooltip("How close to the middle the player must stand (an oval).")]
     public Vector2 reach = new Vector2(1.4f, 1.15f);
@@ -43,9 +44,17 @@ public class Waypoint : MonoBehaviour
     bool busy;
     readonly List<SpriteRenderer> hidden = new List<SpriteRenderer>();
 
+    static Waypoint under; // the one the hero stands on
+    /// <summary>A click now belongs to the altar, not the sword. In a fight it's always the sword.</summary>
+    public static bool TakesClick => under != null && !under.busy && PlayerSkills.Instance != null && PlayerSkills.Instance.CanReset
+        && under.PointerIsOn();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay() => under = null;
+
     void Start()
     {
-        labelText.text = "F  Travel to " + destinationName;
+        labelText.text = destination == null ? "F  World map" : "F  Travel to " + destinationName;
         labelText.ForceMeshUpdate();
         labelPlate.size = new Vector2(Mathf.Ceil(labelText.preferredWidth * 32f + 14f) / 32f, labelPlate.size.y);
         label.SetActive(false);
@@ -58,6 +67,8 @@ public class Waypoint : MonoBehaviour
 
         bool active = Leads;
         bool near = active && PlayerIsOn();
+        if (near) under = this;
+        else if (under == this) under = null;
         glow.enabled = air.enabled = active;
         label.SetActive(near && !GamePause.IsPaused);
         if (!active) return;
@@ -67,7 +78,10 @@ public class Waypoint : MonoBehaviour
         glow.color = new Color(1f, 1f, 1f, pulse);
         air.sprite = airFrames[(int)(Time.time * 8f) % 8];
 
-        if (!near || GamePause.IsPaused || !GameInput.InteractPressed) return;
+        if (!near || GamePause.IsPaused) return;
+        if (destination == null && WorldPlaces.MarkFound(destinationScene))
+            FloatingText.Show(Player.Instance.transform.position + new Vector3(0f, 1.1f), WorldPlaces.NameOf(destinationScene) + " found", new Color32(214, 250, 255, 255));
+        if (!GameInput.InteractPressed && !(GameInput.ClickPressed && TakesClick)) return;
         var dialogue = DialogueSystem.Instance;
         if (dialogue != null && dialogue.ClosedFrame == Time.frameCount) return; // the F that closed it
         if (destination == null && !Zones.CanTravelTo(destinationScene))
@@ -75,19 +89,39 @@ public class Waypoint : MonoBehaviour
             Debug.LogError($"[Waypoint] '{destinationScene}' isn't in the build's scene list.", this);
             return;
         }
-        StartCoroutine(Travel());
+        var map = WorldMapScreen.Instance;
+        if (destination == null && map != null && map.Show(this)) return;
+        StartCoroutine(Travel(destinationScene, arriveAt)); // or straight on, if the map can't show where it leads
+    }
+
+    /// <summary>Chosen on the map.</summary>
+    public void TravelTo(WorldPlaces.Place place)
+    {
+        if (busy || !isActiveAndEnabled) return;
+        StartCoroutine(Travel(place.scene, place.scene == destinationScene ? arriveAt : place.altar));
+    }
+
+    bool PointerIsOn()
+    {
+        if (Camera.main == null) return false;
+        Vector2 at = Camera.main.ScreenToWorldPoint(GameInput.PointerPosition);
+        return IsInside(at) || (labelPlate.isVisible && labelPlate.bounds.Contains(new Vector3(at.x, at.y, labelPlate.bounds.center.z)));
     }
 
     bool PlayerIsOn()
     {
         if (Player.Instance == null) return false;
-        Vector2 d = Player.Instance.transform.position - transform.position;
-        d /= reach;
+        return IsInside(Player.Instance.transform.position);
+    }
+
+    bool IsInside(Vector2 at)
+    {
+        Vector2 d = (at - (Vector2)transform.position) / reach;
         return d.sqrMagnitude < 1f;
     }
 
     // The game is paused for the trip: no input, and enemies can't hit you. All timing is unscaled.
-    IEnumerator Travel()
+    IEnumerator Travel(string scene, string altar)
     {
         busy = true;
         GamePause.Request(this);
@@ -111,7 +145,7 @@ public class Waypoint : MonoBehaviour
         {
             // This altar goes away with its zone: Zones carries on with the trip.
             var carried = new List<SpriteRenderer>(hidden);
-            if (Zones.Travel(destinationScene, arriveAt, carried)) hidden.Clear();
+            if (Zones.Travel(scene, altar, carried)) hidden.Clear();
             else { ShowPlayer(); yield return ScreenFade.To(0f, 0.15f); }
             GamePause.Release(this);
             busy = false;
@@ -205,6 +239,7 @@ public class Waypoint : MonoBehaviour
     // Safety: never leave the game paused, the screen black or the player invisible.
     void OnDisable()
     {
+        if (under == this) under = null;
         if (!busy) return;
         busy = false;
         ShowPlayer();

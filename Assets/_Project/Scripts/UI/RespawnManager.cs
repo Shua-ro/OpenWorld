@@ -96,6 +96,7 @@ public class RespawnManager : MonoBehaviour
     {
         if (InventoryManager.Instance != null && InventoryManager.Instance.IsOpen) InventoryManager.Instance.CloseInventory();
         if (SkillTreeScreen.Instance != null) SkillTreeScreen.Instance.Close();
+        if (WorldMapScreen.Instance != null) WorldMapScreen.Instance.Close();
         if (DialogueSystem.Instance != null) DialogueSystem.Instance.QuitDialogue();
         foreach (var w in FindObjectsByType<Waypoint>(FindObjectsSortMode.None)) w.Cancel();
         foreach (var p in FindObjectsByType<DungeonPortal>(FindObjectsSortMode.None)) p.CloseDungeonCanvas();
