@@ -13,7 +13,7 @@ using UnityEngine.Tilemaps;
 /// Tools > OpenWorld > Build Clearing
 /// The first scene of a new game (ClearingScene.cs plays it): imports the art from Tools/Redesign/Clearing, writes the
 /// conversations (the locked words are in Clearing_Script.md) and places the magic circle, pillars, carved words, sword in
-/// the rock, slimes, warp stone and road block in WorldMap, all under "Clearing". Things you moved by hand stay where you
+/// the rock, slimes and warp stone in WorldMap, all under "Clearing". Things you moved by hand stay where you
 /// put them. Also hides Elda in Ashford until her new part is written.
 /// </summary>
 public static class ClearingBuilder
@@ -89,8 +89,17 @@ public static class ClearingBuilder
         s.firstGroup = Slimes(root, "FirstSlime", ClearingScene.FirstSlime, ("Slime_First", home + new Vector3(0f, -6.6f)));
         s.restGroup = Slimes(root, "MoreSlimes", ClearingScene.Slimes, ("Slime_Left", home + new Vector3(-1.4f, -12.2f)), ("Slime_Right", home + new Vector3(0.9f, -13f)));
 
-        // ---- the warp stone at the very bottom of the path, and boulders behind it before the first meadow
-        var stone = Standing(root, "AshfordStone", Picture("WarpStone"), home + new Vector3(-3.6f, -18.7f), new Vector2(1.6f, 0.4f));
+        // ---- the warp stone at the far end of the road, the bottom of the whole map. The altar that was there stays as an
+        // invisible Waypoint at its foot: arriving from Ashford, the world map and older saves all use it.
+        s.stoneAltarHere = Altar(all, "Waypoint_ToVillage");
+        s.dungeonAltar = Altar(all, "Waypoint_ToDungeon");
+        if (s.stoneAltarHere == null) { Debug.LogError("[Clearing] No Waypoint_ToVillage: run Build Route first."); return; }
+        s.stoneAltarHere.plain = true;
+        var plate = s.stoneAltarHere.transform.Find("Altar").GetComponent<SpriteRenderer>();
+        plate.enabled = false;
+        PrefabUtility.RecordPrefabInstancePropertyModifications(plate);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(s.stoneAltarHere);
+        var stone = Standing(root, "AshfordWarpStone", Picture("WarpStone"), s.stoneAltarHere.transform.position + new Vector3(0f, 0.6f), new Vector2(1.6f, 0.4f));
         s.stone = stone.transform.parent;
         s.stoneGlow = Object.Instantiate(stone, stone.transform.parent);
         s.stoneGlow.name = "Glow";
@@ -100,14 +109,6 @@ public static class ClearingBuilder
         s.stoneGlow.color = Color.clear;
         s.moonRims = new[] { Rim(s.rock, "Rock_Empty_Rim", 48, 0.11f), Rim(stone, "WarpStone_Rim", 32, 0.095f) };
         s.stoneLight = Light(s.stone, "StoneLight", s.stone.position + Vector3.up * 1.3f, new Color(0.45f, 0.95f, 1f), 0f, 4.5f);
-
-        var gate = new GameObject("PathBoulders");
-        gate.transform.SetParent(root, false);
-        gate.transform.position = Place("PathBoulders", new Vector3(16f, 11.4f));
-        gate.AddComponent<BoxCollider2D>().size = new Vector2(8.6f, 0.8f);
-        s.gate = gate;
-        foreach (var (sprite, x, y) in new[] { (47, -2.5f, 0.1f), (49, -1.5f, -0.1f), (43, 0f, 0f), (48, 1.5f, 0.1f), (46, 2.5f, -0.1f), (45, -0.9f, -0.5f), (44, 1f, -0.5f) })
-            Standing(gate.transform, "Rock_" + sprite, RouteBuilder.FindSprite("TX Props_" + sprite), gate.transform.position + new Vector3(x * 1.3f, y - 0.4f), Vector2.zero);
 
         // ---- light at night
         s.nightLights = new GameObject("NightLights");
@@ -162,6 +163,8 @@ public static class ClearingBuilder
     // ------------------------------------------------------------ placing
 
     static Vector3 Place(string name, Vector3 usual) => kept.TryGetValue(name, out var at) ? at : usual;
+
+    static Waypoint Altar(List<Transform> all, string name) => all.FirstOrDefault(t => t != null && t.name == name)?.GetComponent<Waypoint>();
 
     static SpriteRenderer Flat(Transform parent, string name, Sprite sprite, Vector3 at, int order)
     {

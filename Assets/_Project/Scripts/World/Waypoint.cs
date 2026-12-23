@@ -26,6 +26,9 @@ public class Waypoint : MonoBehaviour
     [Tooltip("How close to the middle the player must stand (an oval).")]
     public Vector2 reach = new Vector2(1.4f, 1.15f);
 
+    [Tooltip("Something else stands here and shows that it works (the warp stone): no light on the floor.")]
+    public bool plain;
+
     [Header("Set by the builder")]
     public SpriteRenderer glow;      // flat light on the stone, under the player
     public SpriteRenderer air;       // motes and beam, over the player
@@ -38,8 +41,13 @@ public class Waypoint : MonoBehaviour
     const int Ready = 0, Near = 1, Charge = 2, Full = 6;
     const int BeamThin = 8, BeamFull = 9, BeamMedium = 10, BeamEnd = 11;
 
+    /// <summary>Dormant for now, whatever it leads to (ClearingScene sets both).</summary>
+    [System.NonSerialized] public bool asleep;
+    /// <summary>It works, but the warp stone's own scene comes first.</summary>
+    [System.NonSerialized] public bool heldBack;
+
     /// <summary>False = dormant.</summary>
-    public bool Leads => destination != null || !string.IsNullOrEmpty(destinationScene);
+    public bool Leads => !asleep && (destination != null || !string.IsNullOrEmpty(destinationScene));
 
     bool busy;
     readonly List<SpriteRenderer> hidden = new List<SpriteRenderer>();
@@ -69,11 +77,12 @@ public class Waypoint : MonoBehaviour
         if (busy) return;
         if (RespawnManager.IsDying) { label.SetActive(false); return; }
 
-        bool active = Leads;
+        bool active = Leads && !heldBack;
         bool near = active && PlayerIsOn();
         if (near) under = this;
         else if (under == this) under = null;
-        glow.enabled = air.enabled = active;
+        glow.enabled = active && !plain;
+        air.enabled = active;
         label.SetActive(near && !GamePause.IsPaused);
         if (!active) return;
 
@@ -185,7 +194,8 @@ public class Waypoint : MonoBehaviour
     {
         busy = true;
         label.SetActive(false);
-        glow.enabled = air.enabled = true;
+        glow.enabled = !plain;
+        air.enabled = true;
         glow.color = Color.white;
         glow.sprite = floorFrames[Full];
         air.sprite = airFrames[BeamFull];

@@ -1,7 +1,7 @@
 # Map pass: clearing and WorldMap
 
-Branch `map-graphics` (not pushed, not merged). Date: 2026-12-23. All six items are done.
-Pictures here: `1_layers` (top before, bottom after), `2_shadows`, `3_water`, `6_ground` (left before, right after), `4_circle` (over time), `5_shading` (left before, right after all steps, both at night).
+Branch `map-graphics` (not pushed, not merged). Date: 2026-12-23. All six items and the two added later (7, 8) are done.
+Pictures here: `1_layers` (top before, bottom after), `2_shadows`, `3_water`, `6_ground` (left before, right after), `4_circle` (over time), `5_shading` (left before, right after all steps, both at night), `7_warp_stone` (lit at night, and by day after coming back).
 
 ## Done
 0. **Smoke and warp stone** (second round, not approved yet): first commit of the branch, unchanged.
@@ -11,14 +11,18 @@ Pictures here: `1_layers` (top before, bottom after), `2_shadows`, `3_water`, `6
 4. **Magic circle.** Glows for 1 second, goes out in 2.6 seconds in six steps as in the video, and leaves a faint dark trace. Its light fades with it. He opens his eyes after that, so waking up takes about 3 seconds longer.
 5. **Shading** (from `Tools/Redesign/Shading_Guide.md`): one light direction, trees no longer mirrored, night a little brighter (0.28, 0.34, 0.58) so shapes stay clear, a thin moonlit edge on the rock and the warp stone at night.
 6. **Ground.** Soft darker and lighter patches, tufts, flowers in groups, pebbles, bare earth beside the path, grass growing into it, bushes and stones along the forest. Nothing new is solid; bushes only stand where the hero can't walk; the carved words stay clear. Made from art already in the project (`make_map_art.py`). The minimap was baked again.
+7. **Warp stone moved** to the bottom of the map, where the old altar to Ashford was (20.5, -100.5). It is the only Ashford warp point there; the old altar plate is hidden, but arriving, the world map and older saves still use that spot. The boulders on the path are gone, so the road is open from the start. The stone stays dark and does nothing until the clearing's slimes are dead and the skill point tip is done; he can walk back and finish. Build Clearing now places it there.
 
 ## Choices
+- Not the user's words, chosen as defaults: it stays night along the whole road, and the altar near (28, -30) is dormant, until he has been to Ashford.
+- No tip text was added or changed, so nothing tells the player in words that the stone is far down the road. Its mark shows at the edge of the minimap.
+- A very old save that had walked past the clearing without finishing it used to be marked finished. Now he has to go back and finish, or the stone stays dark.
 - Items were committed in the order 1, 2, 3, 4, 6, 5.
 - Rebuild steps are in the menu Tools > OpenWorld > Map (1 to 4). After Build Route run 3, 2, 4, then Bake Minimap. Build Clearing does its own sorting and shadows.
 - Things moved by hand in the clearing kept their places (compared before and after).
 
 ## Tested
-New Game, prologue (skipped with Esc), waking up, walking, sword, slimes, level 2, warp stone, Ashford, and back by day: works. The open road, both banks, both ends of the stream and the ponds block or let through as they should. About 62 pictures a second in the editor. The test used its own save folder; it took down the slimes by script and filled in the name itself.
+New Game, prologue (skipped with Esc), waking up, walking, sword, slimes, level 2, warp stone, Ashford, and back by day: works. Stone move: dark and silent when he runs ahead, lit after the clearing, the whole road walked with the keys from the clearing to the stone, name typed, Ashford, back to the stone by day, and to Ashford again by the world map. Two older saves (copies): one finished in Ashford, one stopped at the old place of the stone; both go on correctly. The road, both banks, both ends of the stream and the ponds block or let through as they should. About 62 pictures a second in the editor. The test used its own save folder; it took down the slimes by script and filled in the name itself.
 
 ## Not tested
 - Fighting the slimes by hand, the boss and the dungeon with the new draw order. Only WorldMap got the new shadows and ground, though slimes carry their shadow everywhere.

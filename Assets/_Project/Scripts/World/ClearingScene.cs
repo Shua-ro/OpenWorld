@@ -7,9 +7,9 @@ using UnityEngine.Rendering.Universal;
 /// <summary>
 /// The first minutes of a new game, right after the prologue video: the hero wakes in the magic circle at night, dark smoke
 /// closes in, words are cut into the ground, then tips teach the controls (sword in the rock, slimes, points) and the warp
-/// stone takes him to Ashford. The words are in Dialogue/Clearing_*, everything is placed by Tools > OpenWorld > Build Clearing.
-/// Each finished part is a story flag, so a save made halfway goes on from there. Once <see cref="Done"/> is set it is day,
-/// the road is open and the stone is an ordinary way to Ashford.
+/// stone at the far end of the road takes him to Ashford. The words are in Dialogue/Clearing_*, everything is placed by Tools > OpenWorld > Build Clearing.
+/// Each finished part is a story flag, so a save made halfway goes on from there. Once <see cref="Done"/> is set it is day and
+/// the stone is an ordinary altar (its Waypoint takes over: world map, arriving from Ashford).
 /// </summary>
 [DefaultExecutionOrder(-50)] // the flags for older saves must be set before EnemyGroup and ItemPickup look at them
 public class ClearingScene : MonoBehaviour
@@ -41,13 +41,14 @@ public class ClearingScene : MonoBehaviour
     public SpriteRenderer rock;
     public Sprite rockEmpty;
     public EnemyGroup firstGroup, restGroup;
-    public GameObject gate;
 
     [Header("Warp stone")]
     public Transform stone;
     public SpriteRenderer stoneGlow;
     public Light2D stoneLight;
     public DialogueData stoneTalk, ashfordTalk;
+    public Waypoint stoneAltarHere;  // at its foot; does the work once he has been to Ashford
+    public Waypoint dungeonAltar;    // dormant until then
     public string stoneZone = "Village", stoneAltar = "Waypoint_ToRoad";
 
     // The end of the prologue video: it glows, goes out in six steps, and only a faint dark trace is left.
@@ -104,8 +105,6 @@ public class ClearingScene : MonoBehaviour
     IEnumerator Start()
     {
         while (Zones.Travelling || Hero == null || DialogueSystem.Instance == null) yield return null;
-        // Older saves could walk past the clearing without finishing it.
-        if (!Has(Done) && Hero.transform.position.y < gate.transform.position.y) Finish();
         ShowTime();
         if (Running && !Has(Done)) yield return WakeUp();
         else if (Running) StopRunning();
@@ -127,7 +126,16 @@ public class ClearingScene : MonoBehaviour
         if (sky != null) sky.color = night ? nightColor : Color.white;
         nightLights.SetActive(night);
         foreach (var rim in moonRims) rim.SetActive(night);
-        gate.SetActive(night);
+        SetAltars();
+    }
+
+    // He gives his name at the stone before it is an altar like the others.
+    static bool StoneFirst => !Has(Done) || !HeroName.Known;
+
+    void SetAltars()
+    {
+        if (stoneAltarHere != null) stoneAltarHere.heldBack = StoneFirst;
+        if (dungeonAltar != null) dungeonAltar.asleep = !Has(Done);
     }
 
     void OnDestroy()
@@ -274,6 +282,7 @@ public class ClearingScene : MonoBehaviour
         stoneLight.intensity = glow * StoneBrightness * (0.92f + 0.08f * Mathf.Sin(Time.unscaledTime * 2f));
 
         if (!ready || Running) return;
+        SetAltars();
         if (Zones.Travelling || RespawnManager.IsDying || Hero == null) { TipBox.Hide(); return; }
 
         WakeSlimes();
@@ -341,9 +350,9 @@ public class ClearingScene : MonoBehaviour
 
         if (stoneLit)
         {
-            if (AtStone() && !GamePause.IsPaused)
+            if (StoneFirst && AtStone() && !GamePause.IsPaused)
             {
-                TipBox.Show(new[] { GameInput.InteractKey }, Has(Done) ? "Travel to Ashford" : "Read the stone");
+                TipBox.Show(new[] { GameInput.InteractKey }, "Read the stone");
                 if (GameInput.InteractPressed && DialogueSystem.Instance.ClosedFrame != Time.frameCount) StartCoroutine(UseStone());
             }
             else TipBox.Hide();
@@ -391,8 +400,7 @@ public class ClearingScene : MonoBehaviour
         TipBox.Hide();
         GamePause.Request(this);
         if (Hero.Movement != null) Hero.Movement.Halt(false);
-        bool first = !Has(Done) || !HeroName.Known;
-        if (first) yield return Say(stoneTalk);
+        yield return Say(stoneTalk);
 
         // The light covers him.
         Sfx.Play(Sound.Travel);
@@ -405,7 +413,7 @@ public class ClearingScene : MonoBehaviour
             yield return null;
         }
         HideHero();
-        if (first) yield return Say(ashfordTalk);
+        yield return Say(ashfordTalk);
 
         StoryFlags.Set(Done);
         var carried = new List<SpriteRenderer>(hidden);
