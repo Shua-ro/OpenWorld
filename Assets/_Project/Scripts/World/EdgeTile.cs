@@ -7,7 +7,7 @@ public class EdgeTile : TileBase
 {
     public const int Shapes = 47;
 
-    [Tooltip("47 shapes, then the same 47 for the next picture of the animation.")]
+    [Tooltip("47 shapes, then the same 47 for the next picture of the animation. Without speed the others are variations.")]
     public Sprite[] sprites;
     public float speed;
 
@@ -51,7 +51,8 @@ public class EdgeTile : TileBase
     {
         data.colliderType = Tile.ColliderType.None;
         if (sprites == null || sprites.Length < Shapes) return;
-        data.sprite = sprites[Shape(at, map)];
+        int other = speed > 0f ? 0 : ((at.x * 7 + at.y * 13 + (at.x * at.y >> 2)) & 0x7fffffff) % (sprites.Length / Shapes);
+        data.sprite = sprites[other * Shapes + Shape(at, map)];
         data.color = Color.white;
         data.transform = Matrix4x4.identity;
         data.flags = TileFlags.LockAll;

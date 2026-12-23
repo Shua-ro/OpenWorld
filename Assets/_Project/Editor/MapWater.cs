@@ -21,7 +21,8 @@ public static class MapWater
     {
         new(7, -70), new(8, -70), new(9, -70), new(7, -69), new(8, -69), new(9, -69), new(7, -71), new(8, -71),
         new(12, -75), new(13, -75), new(14, -75), new(12, -74), new(13, -74), new(14, -74),
-        new(8, -76), new(9, -76), new(10, -76), new(8, -75), new(9, -75), new(10, -75), new(8, -77), new(9, -77)
+        new(8, -76), new(9, -76), new(10, -76), new(8, -75), new(9, -75), new(10, -75), new(8, -77), new(9, -77),
+        new(14, -69), new(15, -69), new(16, -69), new(14, -68), new(15, -68), new(16, -68), new(15, -67)
     };
 
     [MenuItem("Tools/OpenWorld/Map/3. Fix Water")]
@@ -55,9 +56,9 @@ public static class MapWater
         {
             float x = t.position.x, foot = t.position.y + t.position.z, up = 0f, down = 0f;
             bool Wet(float y) => new[] { -0.3f, 0f, 0.3f }.Any(dx => water.Contains(detail.WorldToCell(new Vector3(x + dx, y))));
-            if (!Wet(foot) && !Wet(foot - 0.15f)) continue;
-            while (Wet(foot + up - 0.15f)) up += 0.1f;
-            while (Wet(foot - down + 0.1f)) down += 0.1f;
+            if (!Wet(foot) && !Wet(foot - 0.15f) && !Wet(foot + 0.6f)) continue;
+            while (Wet(foot + up - 0.15f) || Wet(foot + up + 0.6f)) up += 0.1f;
+            while (Wet(foot - down + 0.1f) || Wet(foot - down + 0.6f)) down += 0.1f;
             t.position += Vector3.up * (up <= down ? up : -down);
             moved++;
         }

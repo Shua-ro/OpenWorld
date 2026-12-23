@@ -45,20 +45,22 @@ LIGHT = mix(BASE, (190, 184, 96), .30)
 def edge(fill, dab, seed):
     r = random.Random(seed)
     def wave():
-        v = [r.choice((-2, -1, 0, 0, 1, 2)) for _ in range(16)]
-        v[0] = v[8] = 0
-        return [v[k // 2] for k in range(32)]
+        v = [0] * 32                                          # wanders, but meets the next tile (and the other half) at 0
+        for a in (0, 16):
+            far = r.choice((-6, -5, -3, 3, 5, 6))
+            for k in range(16): v[a + k] = round(far * min(k, 15 - k, 5) / 5 + (r.choice((-1, 0, 1)) if 2 < k < 13 else 0))
+        return v
     top, bot, lef, rig = wave(), wave(), wave(), wave()
     tpl = Image.new('RGBA', (32, 160)); q = tpl.load()
     def dist(x, y, row):
         """how far inside the patch"""
         up, left = (y if y < 16 else 31 - y), (x if x < 16 else 31 - x)
-        dv, dh = up - 4 - (top if y < 16 else bot)[x], left - 4 - (lef if x < 16 else rig)[y]
+        dv, dh = up - 7 - (top if y < 16 else bot)[x], left - 7 - (lef if x < 16 else rig)[y]
         if row == 4: return 99
         if row == 1: return dh
         if row == 2: return dv
-        if row == 3: return ((up + 1) ** 2 + (left + 1) ** 2) ** .5 - 7 - (x * 7 + y * 5) % 3
-        if up < 15 and left < 15 and up + left < 17: return min(dv, dh, up + left - 14 - (x * 3 + y) % 3)
+        if row == 3: return ((up + 1) ** 2 + (left + 1) ** 2) ** .5 - 10 - (x // 2 * 7 + y // 2 * 5) % 4
+        if up < 15 and left < 15 and up + left < 24: return min(dv, dh, up + left - 19 - (x // 2 * 3 + y // 2) % 4)
         return min(dv, dh)
     for row in range(5):
         for y in range(32):
@@ -70,8 +72,12 @@ def edge(fill, dab, seed):
     for cx, cy in ((9, 12), (21, 22), (24, 8)):
         for dx, dy in ((0, 0), (1, 0), (2, 1), (3, 0), (1, 1), (4, 1)): q[cx + dx, 128 + cy + dy] = dab + (255,)
     return tpl
-compose(edge(mix(BASE, TUFT, .38), mix(BASE, TUFT, .8), 5)).save(OUT + 'GrassDark.png')
-compose(edge(mix(BASE, LIGHT, .55), LIGHT, 9)).save(OUT + 'GrassLight.png')
+def patch(name, fill, dab):                                   # four versions, picked by place
+    big = Image.new('RGBA', (47 * 32, 4 * 32))
+    for k in range(4): big.paste(compose(edge(fill, dab, 5 + k * 7)), (0, k * 32))
+    big.save(OUT + name + '.png')
+patch('GrassDark', mix(BASE, TUFT, .38), mix(BASE, TUFT, .8))
+patch('GrassLight', mix(BASE, LIGHT, .5), LIGHT)
 
 # ------------------------------------------------------------ small things on the ground, 8 of each: tufts, flowers, pebbles, bare earth
 dec = Image.new('RGBA', (8 * 32, 4 * 32)); r = random.Random(4)
