@@ -118,7 +118,7 @@ public static partial class InventoryUIBuilder
         var dim = NewRect("Dim", rootRect);
         Stretch(dim);
         var dimImage = dim.gameObject.AddComponent<Image>();
-        dimImage.color = new Color(0f, 0f, 0f, 0.7f);
+        dimImage.color = new Color(0f, 0f, 0f, 0.45f);
 
         // Dialogue and death hide the whole canvas through this.
         var hudGroup = root.AddComponent<CanvasGroup>();

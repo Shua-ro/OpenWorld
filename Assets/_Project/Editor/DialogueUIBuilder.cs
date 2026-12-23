@@ -71,10 +71,10 @@ public static partial class InventoryUIBuilder
         var all = NewRect("Box", rootRect);
         Stretch(all);
 
-        // Dims the frozen world (as dark as behind the bag); also blocks clicks to it.
+        // Light dim over the frozen world; also blocks clicks to it.
         var dim = NewRect("Dim", all);
         Stretch(dim);
-        dim.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.7f);
+        dim.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.25f);
 
         // ---- the speaker, waist up. Drawn before the box, so the box covers the bottom edge.
         Image Face(string name, float x)
