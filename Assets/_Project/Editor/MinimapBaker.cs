@@ -320,7 +320,7 @@ public static class MinimapBaker
     /// <summary>Scenery = not a character, enemy, NPC, item, waypoint (it has a marker) or anything on the player.</summary>
     static bool IsScenery(SpriteRenderer sr)
     {
-        if (sr.name == MapShadows.Name) return false;
+        if (sr.name is MapShadows.Name or "MoonRim") return false;
         if (sr.GetComponentInParent<Health>() != null) return false;          // player + enemies
         if (sr.GetComponentInParent<ItemPickup>() != null) return false;
         if (sr.GetComponentInParent<Player>() != null) return false;

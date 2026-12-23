@@ -22,8 +22,9 @@ public class ClearingScene : MonoBehaviour
 
     [Header("Night")]
     public Light2D sky;
-    public Color nightColor = new Color(0.24f, 0.29f, 0.5f);
+    public Color nightColor = new Color(0.28f, 0.34f, 0.58f);
     public GameObject nightLights; // the glow of the circle, moonlight on what matters
+    public GameObject[] moonRims;  // a thin lit edge on the rock and the warp stone
 
     [Header("Waking up")]
     public Transform spawn;
@@ -125,6 +126,7 @@ public class ClearingScene : MonoBehaviour
         bool night = !Has(Done);
         if (sky != null) sky.color = night ? nightColor : Color.white;
         nightLights.SetActive(night);
+        foreach (var rim in moonRims) rim.SetActive(night);
         gate.SetActive(night);
     }
 

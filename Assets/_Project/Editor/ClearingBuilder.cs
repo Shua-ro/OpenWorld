@@ -98,6 +98,7 @@ public static class ClearingBuilder
         s.stoneGlow.sharedMaterial = unlit;
         s.stoneGlow.sortingOrder = 1;
         s.stoneGlow.color = Color.clear;
+        s.moonRims = new[] { Rim(s.rock, "Rock_Empty_Rim", 48, 0.11f), Rim(stone, "WarpStone_Rim", 32, 0.095f) };
         s.stoneLight = Light(s.stone, "StoneLight", s.stone.position + Vector3.up * 1.3f, new Color(0.45f, 0.95f, 1f), 0f, 4.5f);
 
         var gate = new GameObject("PathBoulders");
@@ -193,6 +194,23 @@ public static class ClearingBuilder
             box.offset = new Vector2(0f, solid.y / 2f);
         }
         return r;
+    }
+
+    // Moonlight on the upper left edge, from make_map_art.py. Unlit, or the night would swallow it.
+    static GameObject Rim(SpriteRenderer thing, string picture, int ppu, float pivotY)
+    {
+        string path = "Assets/_Project/Art/World/Map/" + picture + ".png";
+        AssetDatabase.ImportAsset(path);
+        var size = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        EldaArtBuilder.Slice(path, new List<(string, Rect)> { (picture, new Rect(0, 0, size.width, size.height)) }, SpriteAlignment.Custom, new Vector2(0.5f, pivotY), ppu: ppu);
+        var r = new GameObject("MoonRim").AddComponent<SpriteRenderer>();
+        r.transform.SetParent(thing.transform.parent, false);
+        r.transform.position = thing.transform.position;
+        r.sprite = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().First();
+        r.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
+        r.sortingLayerName = "Players";
+        r.sortingOrder = 1;
+        return r.gameObject;
     }
 
     static EnemyGroup Slimes(Transform parent, string name, string flag, params (string name, Vector3 at)[] slimes)
