@@ -176,3 +176,6 @@ Checked once on 2026-12-23: walk, idle and swing four ways, all four swords, emp
 - [ ] Altar travel: hero and sword disappear and come back together
 - [ ] The fallen hero on the death screen has no sword: is that fine?
 - [ ] Title and inventory pictures at 720p (uneven pixels?); both show him without a sword
+
+## Prologue video
+- [ ] Only played by hand on New Game: not tried with Esc skip, a missing or broken video, other screen shapes, or in a built .exe

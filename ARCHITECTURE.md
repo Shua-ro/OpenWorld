@@ -19,6 +19,8 @@ Two scenes are always loaded. On top of them sits exactly one **zone**, and trav
 
 **Never put a player, main camera or event system in a zone.**
 
+- A new game first plays the prologue video (`UI/Prologue.cs`, `Resources/Prologue/Prologue_Clean.mp4`) before its first zone loads. Its lines and their times are at the top of the script; holding Esc skips it.
+
 ### Saving
 
 - `Core/SaveGame.cs` saves by itself: after a story flag, a level up or arriving in a zone, every 15 seconds, when the pause menu opens, and when quitting. Never while travelling, dying or talking.

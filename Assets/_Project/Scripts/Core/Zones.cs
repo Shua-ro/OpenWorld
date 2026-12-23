@@ -65,6 +65,7 @@ public class Zones : MonoBehaviour
             try { SaveGame.Instance.Restore(save); }
             catch (Exception e) { Debug.LogException(e); Restart(); yield break; } // half a hero must never be saved
         }
+        else yield return Prologue.Play(); // before Begin: quitting halfway leaves the slot empty, and it plays again
         SaveGame.Instance.Begin(GameMenu.Instance.PickedSlot, save != null ? save.seconds : 0f);
 
         bool known = save != null && CanTravelTo(save.zone);
