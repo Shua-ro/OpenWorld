@@ -1708,6 +1708,7 @@ GameObject:
   m_Component:
   - component: {fileID: 20828912}
   - component: {fileID: 20828913}
+  - component: {fileID: 20828914}
   m_Layer: 0
   m_Name: TX Props_50
   m_TagString: Untagged
@@ -1740,11 +1741,57 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 20828911}
   m_Enabled: 1
-  m_SortingLayerID: 624473755
-  m_SortingLayer: 5
-  m_SortingOrder: 3
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!61 &20828914
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 20828911}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.22687499}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.5, y: 0.39374998}
+  m_EdgeRadius: 0
 --- !u!1001 &21083569
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6003,7 +6050,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.08203125}
+  m_Offset: {x: 0, y: 0.25968748}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -6013,7 +6060,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.56874996, y: 0.1640625}
+  m_Size: {x: 0.65000004, y: 0.459375}
   m_EdgeRadius: 0
 --- !u!210 &54967339
 SortingGroup:
@@ -7267,7 +7314,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.09375}
+  m_Offset: {x: 0, y: 0.2925}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -7277,7 +7324,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.634375, y: 0.1875}
+  m_Size: {x: 0.725, y: 0.525}
   m_EdgeRadius: 0
 --- !u!210 &64047353
 SortingGroup:
@@ -28765,6 +28812,7 @@ GameObject:
   m_Component:
   - component: {fileID: 281189638}
   - component: {fileID: 281189639}
+  - component: {fileID: 281189640}
   m_Layer: 0
   m_Name: TX Props_50
   m_TagString: Untagged
@@ -28797,11 +28845,57 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 281189637}
   m_Enabled: 1
-  m_SortingLayerID: 624473755
-  m_SortingLayer: 5
-  m_SortingOrder: 3
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!61 &281189640
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 281189637}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.22687499}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.5, y: 0.39374998}
+  m_EdgeRadius: 0
 --- !u!1 &281549701
 GameObject:
   m_ObjectHideFlags: 0
@@ -32114,7 +32208,6 @@ MonoBehaviour:
   stoneTalk: {fileID: 11400000, guid: dc67ffa4c6e0bbb4aa037826a892d253, type: 2}
   ashfordTalk: {fileID: 11400000, guid: c70a47efde507924f9845715ce0b1262, type: 2}
   stoneAltarHere: {fileID: 1306467798}
-  dungeonAltar: {fileID: 1487340861}
   stoneZone: Village
   stoneAltar: Waypoint_ToRoad
 --- !u!4 &318511789
@@ -32356,6 +32449,7 @@ GameObject:
   m_Component:
   - component: {fileID: 319559819}
   - component: {fileID: 319559820}
+  - component: {fileID: 319559821}
   m_Layer: 0
   m_Name: TX Props_50
   m_TagString: Untagged
@@ -32388,11 +32482,57 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 319559818}
   m_Enabled: 1
-  m_SortingLayerID: 624473755
-  m_SortingLayer: 5
-  m_SortingOrder: 3
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!61 &319559821
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 319559818}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.22687499}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.5, y: 0.39374998}
+  m_EdgeRadius: 0
 --- !u!1001 &320385826
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32874,7 +33014,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.09375}
+  m_Offset: {x: 0, y: 0.2925}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -32884,7 +33024,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.634375, y: 0.1875}
+  m_Size: {x: 0.725, y: 0.525}
   m_EdgeRadius: 0
 --- !u!210 &326070005
 SortingGroup:
@@ -37699,7 +37839,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.0625}
+  m_Offset: {x: 0, y: 0.205}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -37709,7 +37849,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.39374998, y: 0.125}
+  m_Size: {x: 0.45000002, y: 0.35}
   m_EdgeRadius: 0
 --- !u!210 &370263426
 SortingGroup:
@@ -40000,7 +40140,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.09375}
+  m_Offset: {x: 0, y: 0.2925}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -40010,7 +40150,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.634375, y: 0.1875}
+  m_Size: {x: 0.725, y: 0.525}
   m_EdgeRadius: 0
 --- !u!210 &392196208
 SortingGroup:
@@ -64324,6 +64464,7 @@ GameObject:
   m_Component:
   - component: {fileID: 645037509}
   - component: {fileID: 645037510}
+  - component: {fileID: 645037511}
   m_Layer: 0
   m_Name: TX Props_50
   m_TagString: Untagged
@@ -64356,11 +64497,57 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 645037508}
   m_Enabled: 1
-  m_SortingLayerID: 624473755
-  m_SortingLayer: 5
-  m_SortingOrder: 3
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!61 &645037511
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645037508}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.22687499}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.5, y: 0.39374998}
+  m_EdgeRadius: 0
 --- !u!1 &646807607
 GameObject:
   m_ObjectHideFlags: 0
@@ -65563,7 +65750,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.08203125}
+  m_Offset: {x: 0, y: 0.25968748}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -65573,7 +65760,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.56874996, y: 0.1640625}
+  m_Size: {x: 0.65000004, y: 0.459375}
   m_EdgeRadius: 0
 --- !u!210 &659503067
 SortingGroup:
@@ -66146,6 +66333,7 @@ GameObject:
   m_Component:
   - component: {fileID: 668247612}
   - component: {fileID: 668247613}
+  - component: {fileID: 668247614}
   m_Layer: 0
   m_Name: TX Props_50
   m_TagString: Untagged
@@ -66178,11 +66366,57 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 668247611}
   m_Enabled: 1
-  m_SortingLayerID: 624473755
-  m_SortingLayer: 5
-  m_SortingOrder: 3
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!61 &668247614
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668247611}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.22687499}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.5, y: 0.39374998}
+  m_EdgeRadius: 0
 --- !u!1001 &668917036
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -78277,7 +78511,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.08203125}
+  m_Offset: {x: 0, y: 0.25968748}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -78287,7 +78521,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.56874996, y: 0.1640625}
+  m_Size: {x: 0.65000004, y: 0.459375}
   m_EdgeRadius: 0
 --- !u!210 &801507323
 SortingGroup:
@@ -78581,7 +78815,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.1796875}
+  m_Offset: {x: 0, y: 0.389375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -78591,7 +78825,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.290625, y: 0.359375}
+  m_Size: {x: 1.475, y: 0.71875}
   m_EdgeRadius: 0
 --- !u!210 &802485811
 SortingGroup:
@@ -80942,6 +81176,7 @@ GameObject:
   m_Component:
   - component: {fileID: 829652702}
   - component: {fileID: 829652703}
+  - component: {fileID: 829652704}
   m_Layer: 0
   m_Name: TX Props_50
   m_TagString: Untagged
@@ -80974,11 +81209,57 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 829652701}
   m_Enabled: 1
-  m_SortingLayerID: 624473755
-  m_SortingLayer: 5
-  m_SortingOrder: 3
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!61 &829652704
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829652701}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.22687499}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.5, y: 0.39374998}
+  m_EdgeRadius: 0
 --- !u!1001 &830023473
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -112479,6 +112760,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1036473648}
   - component: {fileID: 1036473649}
+  - component: {fileID: 1036473650}
   m_Layer: 0
   m_Name: TX Props_50
   m_TagString: Untagged
@@ -112511,11 +112793,57 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1036473647}
   m_Enabled: 1
-  m_SortingLayerID: 624473755
-  m_SortingLayer: 5
-  m_SortingOrder: 3
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!61 &1036473650
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1036473647}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.22687499}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.5, y: 0.39374998}
+  m_EdgeRadius: 0
 --- !u!1 &1038078342
 GameObject:
   m_ObjectHideFlags: 0
@@ -112585,7 +112913,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.11328125}
+  m_Offset: {x: 0, y: 0.3471875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -112595,7 +112923,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.634375, y: 0.2265625}
+  m_Size: {x: 0.725, y: 0.634375}
   m_EdgeRadius: 0
 --- !u!210 &1038078345
 SortingGroup:
@@ -129709,7 +130037,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.08203125}
+  m_Offset: {x: 0, y: 0.25968748}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -129719,7 +130047,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.56874996, y: 0.1640625}
+  m_Size: {x: 0.65000004, y: 0.459375}
   m_EdgeRadius: 0
 --- !u!210 &1224914850
 SortingGroup:
@@ -136680,6 +137008,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1297799465}
   - component: {fileID: 1297799466}
+  - component: {fileID: 1297799467}
   m_Layer: 0
   m_Name: TX Props_50
   m_TagString: Untagged
@@ -136712,11 +137041,57 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1297799464}
   m_Enabled: 1
-  m_SortingLayerID: 624473755
-  m_SortingLayer: 5
-  m_SortingOrder: 3
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!61 &1297799467
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1297799464}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.22687499}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.5, y: 0.39374998}
+  m_EdgeRadius: 0
 --- !u!1001 &1300271738
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -143391,6 +143766,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1366538193}
   - component: {fileID: 1366538194}
+  - component: {fileID: 1366538195}
   m_Layer: 0
   m_Name: TX Props_50
   m_TagString: Untagged
@@ -143423,11 +143799,57 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1366538192}
   m_Enabled: 1
-  m_SortingLayerID: 624473755
-  m_SortingLayer: 5
-  m_SortingOrder: 3
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!61 &1366538195
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1366538192}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.22687499}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.5, y: 0.39374998}
+  m_EdgeRadius: 0
 --- !u!1001 &1366670786
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -230661,17 +231083,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2529744717884562970, guid: 67d7027e32f234244a63c92ef38279ef, type: 3}
   m_PrefabInstance: {fileID: 1487340859}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1487340861 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3989970022290568860, guid: 67d7027e32f234244a63c92ef38279ef, type: 3}
-  m_PrefabInstance: {fileID: 1487340859}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6e3b5dd72d37934fb3fbc32cc163ddf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Waypoint
 --- !u!1 &1488421623
 GameObject:
   m_ObjectHideFlags: 0
@@ -237952,6 +238363,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1573195539}
   - component: {fileID: 1573195540}
+  - component: {fileID: 1573195541}
   m_Layer: 0
   m_Name: TX Props_51
   m_TagString: Untagged
@@ -237984,11 +238396,57 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1573195538}
   m_Enabled: 1
-  m_SortingLayerID: 624473755
-  m_SortingLayer: 5
-  m_SortingOrder: 3
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!61 &1573195541
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1573195538}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.22687499}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.52500004, y: 0.39374998}
+  m_EdgeRadius: 0
 --- !u!1001 &1573406394
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -274400,7 +274858,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.08203125}
+  m_Offset: {x: 0, y: 0.25968748}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -274410,7 +274868,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.56874996, y: 0.1640625}
+  m_Size: {x: 0.65000004, y: 0.459375}
   m_EdgeRadius: 0
 --- !u!210 &1777720342
 SortingGroup:
@@ -275543,7 +276001,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.1796875}
+  m_Offset: {x: 0, y: 0.389375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -275553,7 +276011,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.290625, y: 0.359375}
+  m_Size: {x: 1.475, y: 0.71875}
   m_EdgeRadius: 0
 --- !u!210 &1791708506
 SortingGroup:
@@ -399704,6 +400162,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1850140928}
   - component: {fileID: 1850140929}
+  - component: {fileID: 1850140930}
   m_Layer: 0
   m_Name: TX Props_50
   m_TagString: Untagged
@@ -399736,11 +400195,57 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1850140927}
   m_Enabled: 1
-  m_SortingLayerID: 624473755
-  m_SortingLayer: 5
-  m_SortingOrder: 3
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!61 &1850140930
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850140927}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.22687499}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.5, y: 0.39374998}
+  m_EdgeRadius: 0
 --- !u!1001 &1850319781
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -534699,7 +535204,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.0625}
+  m_Offset: {x: 0, y: 0.205}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -534709,7 +535214,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.39374998, y: 0.125}
+  m_Size: {x: 0.45000002, y: 0.35}
   m_EdgeRadius: 0
 --- !u!210 &2061869167
 SortingGroup:
@@ -541465,6 +541970,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2135685183}
   - component: {fileID: 2135685184}
+  - component: {fileID: 2135685185}
   m_Layer: 0
   m_Name: TX Props_50
   m_TagString: Untagged
@@ -541497,11 +542003,57 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2135685182}
   m_Enabled: 1
-  m_SortingLayerID: 624473755
-  m_SortingLayer: 5
-  m_SortingOrder: 3
+  m_SortingLayerID: -1170570597
+  m_SortingLayer: 7
+  m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!61 &2135685185
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2135685182}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.22687499}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.5, y: 0.39374998}
+  m_EdgeRadius: 0
 --- !u!1001 &2136281044
 PrefabInstance:
   m_ObjectHideFlags: 0

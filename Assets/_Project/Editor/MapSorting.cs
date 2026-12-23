@@ -9,7 +9,8 @@ using UnityEngine.SceneManagement;
 /// Tools > OpenWorld > Map > 1. Fix Layers
 /// Draw order comes from y + z of a thing's root. Everything whose root is not at its foot gets the difference as z
 /// (standing things here, characters with SortAtFeet), so what stands lower on the screen is always in front.
-/// Small things you can walk over lie flat under everybody.
+/// Small things you can walk over lie flat under everybody. Stones from about knee height up get a solid base as deep as
+/// they look, so the hero stops behind them instead of inside them.
 /// </summary>
 public static class MapSorting
 {
@@ -68,6 +69,7 @@ public static class MapSorting
     /// <summary>Trees and props of a scene.</summary>
     public static void Sort(Scene scene)
     {
+        Stones(scene);
         int raised = 0, flat = 0;
         foreach (var group in scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<SortingGroup>(true)))
         {
@@ -86,6 +88,28 @@ public static class MapSorting
             if (small) { group.sortingLayerName = Flat; group.sortingOrder = 3; flat++; }
         }
         Debug.Log($"[Map] {scene.name}: {raised} sorted by their foot, {flat} lie flat.");
+    }
+
+    // The pack's stones, except the pebble (44).
+    static readonly string[] SolidStones = { "TX Props_43", "TX Props_45", "TX Props_46", "TX Props_47", "TX Props_48", "TX Props_49", "TX Props_50", "TX Props_51" };
+
+    // They are seen from above: most of a low stone's picture is its top, so its base is nearly as deep as the picture is high.
+    static void Stones(Scene scene)
+    {
+        int n = 0;
+        foreach (var t in All(scene).Where(t => SolidStones.Contains(t.name) && t.GetComponent<SortingGroup>() != null))
+        {
+            var r = t.Find("Sprite").GetComponent<SpriteRenderer>();
+            if (!t.TryGetComponent(out BoxCollider2D box)) box = t.gameObject.AddComponent<BoxCollider2D>();
+            Vector2 size = r.sprite.bounds.size;
+            box.size = new Vector2(size.x * 0.8f, size.y * (size.y < 1f ? 0.7f : 0.5f));
+            box.offset = new Vector2(r.transform.localPosition.x + r.sprite.bounds.center.x, box.size.y * 0.5f + 0.03f);
+            var group = t.GetComponent<SortingGroup>();
+            group.sortingLayerName = "Players";
+            group.sortingOrder = 0;
+            n++;
+        }
+        Debug.Log($"[Map] {scene.name}: {n} solid stones.");
     }
 
     // ------------------------------------------------------------ used by the other map steps
