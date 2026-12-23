@@ -46,6 +46,8 @@ public class PlayerSkills : MonoBehaviour
     int level = 1, swings;
     bool riposteQueued;
     float swingBonus = 1f; // Third Strike
+    WeaponData burstWeapon; // Gulper's Tooth: every 5th hit that lands bursts
+    int burstHits;
     readonly HashSet<Health> swingHit = new HashSet<Health>();
 
     void Awake()
@@ -250,12 +252,15 @@ public class PlayerSkills : MonoBehaviour
 
         var stats = PlayerStats.Instance;
         float damage = multiplier;
-        bool crit = false;
+        bool crit = false, burst = false;
         if (!plain)
         {
             var weapon = PlayerCombatStats.Instance;
             if (weapon == null) return;
             damage *= weapon.TotalDamage * DamageFactor;
+            if (burstWeapon != weapon.CurrentWeapon) { burstWeapon = weapon.CurrentWeapon; burstHits = 0; }
+            burst = burstWeapon != null && burstWeapon.burstEvery > 0 && burstHits + 1 >= burstWeapon.burstEvery;
+            if (burst) damage *= burstWeapon.burstDamage;
             if (stats != null)
             {
                 crit = UnityEngine.Random.value < stats.CritChance;
@@ -267,6 +272,12 @@ public class PlayerSkills : MonoBehaviour
 
         if (!enemy.TakeDamage(damage, (Vector2)transform.position)) return;
         Sfx.Play(crit ? Sound.Crit : Sound.Hit);
+        if (!plain) burstHits = burst ? 0 : burstHits + 1;
+        if (burst)
+        {
+            SlimeSplash.Show(enemy.transform.position + Vector3.up * 0.2f, new Vector2(2.6f, 1.8f), 22);
+            Sfx.Play(Sound.Splat);
+        }
         if (crit) stats.CritFeedback(enemy);
         if (enemy.IsDead && health != null && Has("KSN2")) health.Heal(health.maxHealth * BreathShare);
     }

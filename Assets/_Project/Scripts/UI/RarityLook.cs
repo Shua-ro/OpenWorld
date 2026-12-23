@@ -12,6 +12,9 @@ public static class RarityLook
         r == Rarity.Rare ? new Color32(255, 214, 84, 255) :
         r == Rarity.Unique ? new Color32(255, 112, 72, 255) : Clear;
 
+    /// <summary>For names on the ground.</summary>
+    public static Color32 OnGround(Rarity r) => r == Rarity.Common ? new Color32(226, 222, 214, 255) : Bright(r);
+
     /// <summary>For text on the light tooltip.</summary>
     public static Color32 OnPaper(Rarity r) =>
         r == Rarity.Magic ? new Color32(44, 84, 182, 255) :

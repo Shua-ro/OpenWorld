@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-/// <summary>For trying things out in Play: puts any item, or a random one, in the hotbar or bag. Not in the real game.</summary>
+/// <summary>For trying things out in Play: puts any item, or a random one, in the hotbar or bag, and lets enemies' loot fall. Not in the real game.</summary>
 public class GiveItemWindow : EditorWindow
 {
     int picked;
@@ -46,10 +46,27 @@ public class GiveItemWindow : EditorWindow
         if (GUILayout.Button("Give")) Give(chooseLines && from.IsGear ? Chosen(from) : Gear.Roll(from, rarity));
         if (GUILayout.Button("Give a random sword (Old Gulper's chances)"))
         {
-            var gear = names.Select(ItemLookup.FindItem).Where(i => i != null && i.IsGear).ToList();
-            if (gear.Count > 0) Give(Gear.Roll(gear[Random.Range(0, gear.Count)], LootRules.Boss));
+            var gear = names.Select(ItemLookup.FindItem).Where(i => i != null && i.IsGear && i.Rarity != Rarity.Unique).ToList();
+            if (gear.Count > 0) Give(Gear.Roll(gear[Random.Range(0, gear.Count)], LootRules.OldGulper.rarity));
         }
         EditorGUILayout.LabelField(given, EditorStyles.wordWrappedLabel);
+
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Let it fall here, with the real chances", EditorStyles.boldLabel);
+        if (GUILayout.Button("A slime's loot")) Fall(Loot.Roll(LootRules.Slime, Zones.Current), ItemDropper.Close);
+        if (GUILayout.Button("Old Gulper's loot")) Fall(Loot.Roll(LootRules.OldGulper, Zones.Current), ItemDropper.Wide);
+        if (GUILayout.Button("Old Gulper's loot with the Unique")) Fall(Loot.Roll(LootRules.OldGulper, Zones.Current, uniqueNow: true), ItemDropper.Wide);
+        if (GUILayout.Button("A Rare sword")) Fall(new List<Loot.Found> { new Loot.Found { item = Gear.Roll(ItemLookup.FindItem("Sword Level 3"), Rarity.Rare), count = 1 } }, ItemDropper.Close);
+        if (GUILayout.Button("Check the chances (writes to the Console)")) Simulate();
+    }
+
+    // Takes some seconds.
+    static void Simulate() => Debug.Log("[Loot] Simulation\n" + LootSimulation.Report(20000, 2000));
+
+    void Fall(List<Loot.Found> loot, Vector2 apart)
+    {
+        given = loot.Count == 0 ? "Nothing this time." : string.Join(", ", loot.Select(l => l.item.Label + (l.count > 1 ? " x" + l.count : "")));
+        ItemDropper.Scatter(loot, (Vector2)Player.Instance.transform.position + Vector2.up * 2f, apart);
     }
 
     Item Chosen(Item from)

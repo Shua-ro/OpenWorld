@@ -15,7 +15,6 @@ public static class BossBuilder
     const string Art = "Assets/_Project/Art/Enemy/Boss/";
     const string PrefabPath = "Assets/_Project/Prefabs/Enemy/GiantSlime.prefab";
     const string Items = "Assets/_Project/Prefabs/Items/";
-    const string ManaStone = "Assets/_Project/Prefabs/Enemy/ManaStoneFGrade.prefab";
     const int Poses = 18;
     const float Life = 1400f;
 
@@ -33,7 +32,6 @@ public static class BossBuilder
         room.floor = floor;
         room.bossSpot = new Vector2(floor.center.x, floor.yMin + 5.4f);
         room.firstLoot = new[] { Load(Items + "Weapons/sword_lvl3.prefab"), Load(Items + "HealthPotion.prefab") };
-        room.loot = Enumerable.Repeat(Load(ManaStone), 3).ToArray();
 
         var slime = new GameObject("Slime door");
         slime.transform.SetParent(go.transform, false);

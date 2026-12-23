@@ -145,4 +145,19 @@ Use Tools > OpenWorld > Give Item (in Play).
 - [ ] A dropped potion or sword on the edge of a door or bridge can be picked up again
 - [ ] Balance: attack speed 3-5 / 6-7 / 8%, crit 1-2 / 3 / 4%, life 10-15 / 16-22 / 23-25, second Magic line 50% (chosen without play)
 - [ ] Balance: skills keep the share of life, gear keeps the number. Life skill + life gear + skill reset outside a fight can give about 4 life
-- [ ] Swords with lines on the ground look like plain ones until part 2 adds name labels: is that a problem before then?
+
+## Loot drops
+Use Tools > OpenWorld > Give Item (in Play): the buttons at the bottom let loot fall. Checked once on 2026-12-23: repeat win, 40th win, pickup, travel, save and load, every 5th hit.
+- [ ] A real first win: the Iron Sword is there too, and has to be picked up with F
+- [ ] A slime that drops gear in the forest (F) and in the dungeon (E): only the chances were checked, none fell in the test
+- [ ] By ear: DropRare and DropUnique, also right after the boss burst (nobody has listened to them yet)
+- [ ] Feel: the hop, the light shooting up, names over a busy floor after 3 or 4 wins without picking up
+- [ ] Slimes that die beside trees, walls, water, doors, altars and chests: everything can be reached
+- [ ] F with a plain sword beside an NPC, a chest and an altar: only one thing happens
+- [ ] Bag full, or 5 potions, on a stack: takes what fits, the rest stays with the right count
+- [ ] Quit with Alt+F4 between the boss's death and the burst: the loot is there after loading
+- [ ] Die in the same moment the boss dies: the loot is still there
+- [ ] A held stack when the bag closes full falls as one stack
+- [ ] Gulper's Tooth: the burst with Cutting Dash, Riposte and Third Strike, on a dying enemy, and after swapping swords
+- [ ] Balance: is plain gear on the floor too much after a long hunt?
+- [ ] Names and rays in a real build (.exe), and on a window smaller than 1080p

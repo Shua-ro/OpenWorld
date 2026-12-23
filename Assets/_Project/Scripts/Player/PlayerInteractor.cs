@@ -1,12 +1,21 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
 /// The area around the player that picks up items and lets you talk to NPCs (F).
+/// Most things are picked up by walking over them; plain gear that was dropped waits for F.
 /// (This used to be "InteractablePlayerAreaCollider".)
 /// </summary>
 public class PlayerInteractor : MonoBehaviour
 {
+    /// <summary>What F would pick up now, or null.</summary>
+    public static ItemPickup KeyTarget { get; private set; }
+
     Collider2D nearbyNpc;
+    readonly List<ItemPickup> waiting = new(); // in reach, but they need F
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay() => KeyTarget = null;
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -15,22 +24,39 @@ public class PlayerInteractor : MonoBehaviour
 
         ItemPickup pickup = other.GetComponent<ItemPickup>();
         if (pickup == null || pickup.IsTaken || HotbarManager.Instance == null) return;
+        if (!pickup.NeedsKey) PickUp(pickup);
+        else if (!waiting.Contains(pickup)) waiting.Add(pickup);
+    }
 
-        if (HotbarManager.Instance.TooManyPotions(pickup.item))
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (other == nearbyNpc) nearbyNpc = null;
+        else if (other.TryGetComponent(out ItemPickup pickup)) waiting.Remove(pickup);
+    }
+
+    // As many as fit; the rest stays on the ground.
+    void PickUp(ItemPickup pickup)
+    {
+        var hotbar = HotbarManager.Instance;
+        string refused = null;
+        int before = pickup.count;
+        while (pickup.count > 0 && refused == null)
         {
-            Refuse("You can carry " + HotbarManager.MaxPotions + " potions");
-            return;
+            if (hotbar.TooManyPotions(pickup.item)) refused = "You can carry " + HotbarManager.MaxPotions + " potions";
+            else if (!hotbar.AddItem(pickup.item)) refused = "Your bag is full";
+            else pickup.count--;
         }
 
-        if (HotbarManager.Instance.AddItem(pickup.item))
+        // Story/tutorial hooks, e.g. "Picked_Weapon" starts the equip tip.
+        if (pickup.count < before && pickup.item.equipSlot != EquipSlot.None) StoryFlags.Set("Picked_" + pickup.item.equipSlot);
+        if (pickup.count == 0)
         {
             pickup.Taken();
-            // Story/tutorial hooks, e.g. "Picked_Weapon" starts the equip tip.
-            if (pickup.item.equipSlot != EquipSlot.None) StoryFlags.Set("Picked_" + pickup.item.equipSlot);
-            Destroy(other.gameObject);
+            waiting.Remove(pickup);
+            Destroy(pickup.gameObject);
             Sfx.Play(Sound.Pickup);
         }
-        else Refuse("Your bag is full");
+        else Refuse(refused);
     }
 
     // It stays on the ground.
@@ -41,18 +67,27 @@ public class PlayerInteractor : MonoBehaviour
         Sfx.Play(Sound.Refused);
     }
 
-    void OnTriggerExit2D(Collider2D other)
-    {
-        if (other == nearbyNpc) nearbyNpc = null;
-    }
-
-    // Input is read in Update (not the physics step) so one F press opens it exactly once.
+    // Input is read in Update (not the physics step) so one F press does one thing, exactly once.
     void Update()
     {
+        KeyTarget = null;
         var dialogue = DialogueSystem.Instance;
-        if (nearbyNpc == null || dialogue == null || dialogue.IsOpen) return;
-        if (dialogue.ClosedFrame == Time.frameCount) return; // the F that closed it
-        if (GamePause.IsPaused) return; // the bag or skill tree is open
-        if (GameInput.InteractPressed) dialogue.EnterDialogue(nearbyNpc);
+        if (dialogue != null && (dialogue.IsOpen || dialogue.ClosedFrame == Time.frameCount)) return; // the F that closed it
+        if (GamePause.IsPaused || RespawnManager.IsDying) return; // the bag or skill tree is open
+        if (nearbyNpc != null)
+        {
+            if (dialogue != null && GameInput.InteractPressed) dialogue.EnterDialogue(nearbyNpc);
+            return;
+        }
+        if (waiting.Count == 0 || HotbarManager.Instance == null || Chest.HeroIsAtOne || Waypoint.HeroIsOnOne) return; // F is theirs
+
+        waiting.RemoveAll(p => p == null || p.IsTaken);
+        float nearest = float.MaxValue;
+        foreach (var pickup in waiting)
+        {
+            float far = (pickup.Home - transform.position).sqrMagnitude;
+            if (far < nearest) { nearest = far; KeyTarget = pickup; }
+        }
+        if (KeyTarget != null && GameInput.InteractPressed) PickUp(KeyTarget);
     }
 }

@@ -10,6 +10,10 @@ public class WeaponData
     public float attackRange;
     [Tooltip("Colour of this weapon's slash effect. Leave fully transparent to use the default.")]
     public Color slashColor;
+    [Tooltip("Every so many hits that land, one bursts in slime. 0 = never.")]
+    public int burstEvery;
+    [Tooltip("That hit's damage: 2 = double.")]
+    public float burstDamage = 2f;
 
     public int Total => meleeAttack + magicAttack;
 }

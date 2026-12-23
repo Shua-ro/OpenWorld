@@ -18,7 +18,8 @@ public class SpriteLoop : MonoBehaviour
     void Start()
     {
         body = GetComponent<SpriteRenderer>();
-        place = transform.position;
+        // A dropped item may still be flying to its place.
+        place = transform.parent != null && transform.parent.TryGetComponent(out ItemPickup item) ? item.Home + transform.localPosition : transform.position;
     }
 
     void LateUpdate()

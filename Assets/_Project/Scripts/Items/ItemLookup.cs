@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -28,6 +29,20 @@ public static class ItemLookup
         GameObject prefab = FindPrefab(itemName);
         var pickup = prefab != null ? prefab.GetComponentInChildren<ItemPickup>(true) : null;
         return pickup != null ? pickup.item : null;
+    }
+
+    /// <summary>The bases of this grade that enemies can drop: all gear except Uniques. Shared, like FindItem.</summary>
+    public static List<Item> GearOf(Grade grade)
+    {
+        var found = new List<Item>();
+        var hotbar = HotbarManager.Instance;
+        if (hotbar == null || hotbar.itemDatabase == null) return found;
+        foreach (var entry in hotbar.itemDatabase)
+        {
+            Item item = FindItem(entry.itemName);
+            if (item != null && item.IsGear && item.grade == grade && item.Rarity != Rarity.Unique) found.Add(item);
+        }
+        return found;
     }
 
     /// <summary>An item from a save file or from the ground: gear is its own copy with what it had rolled.

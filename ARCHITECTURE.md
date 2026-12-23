@@ -128,7 +128,7 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 | `PlayerMovement` | Walk, sprint, facing, swing animation, knockback (`ApplyKnockback`). |
 | `Experience` | XP and level. Raises `Changed`. |
 | `SwordHitbox` | On hit, damages an "Enemy" using `PlayerCombatStats.TotalDamage`. |
-| `PlayerInteractor` | Picks up "Item" objects and talks to "Npc" objects. |
+| `PlayerInteractor` | Picks up "Item" objects and talks to "Npc" objects. Dropped plain gear waits for F (`KeyTarget`), after NPCs, chests and altars. |
 
 ### Combat (`Combat/`)
 | Script | Job |
@@ -142,9 +142,9 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 | `SlimeMovement` | Walks toward the player while they are in the `Aggro` zone. |
 | `SlimeAttack` | Damages and knocks back the player on touch, every 1.5 seconds. |
 | `Aggro` | Trigger zone that says whether the player is near. |
-| `MobDrops` | Drops an item when this object's `Health.Died` fires. |
+| `MobDrops` | Drops loot when this object's `Health.Died` fires. `mob` says whose table in `LootRules`. |
 | `SlimeData` | Slime attack stats (plain data). |
-| `BossRoom` | One boss fight: sleeps until the hero comes in, closes the door, shows the life bar, keeps the camera on the room, gives the reward. If the hero is suddenly outside (died, travelled) it throws the whole fight away and puts a fresh boss there. |
+| `BossRoom` | One boss fight: sleeps until the hero comes in, closes the door, shows the life bar, keeps the camera on the room, gives the loot (rolled and saved the moment the boss dies, shown when the body bursts). If the hero is suddenly outside (died, travelled) it throws the whole fight away and puts a fresh boss there. |
 | `GiantSlime` | The first boss, Old Gulper: jump, spit and rush, each with a warning on the floor. All numbers are on the component. |
 | `SlimeSplash` | `SlimeSplash.Show(place, size, count)`: drops of slime that fly out. |
 
@@ -169,8 +169,11 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 **Gear, rarity and lines** (the plan is `Loot_Proposal.md`)
 - Every piece of gear is its own `Item` with a `Rarity` and `Lines`, and never stacks. Potions and stones are shared and do. The `grade` (F to S) belongs to the base item and is set on its prefab.
 - **An item is never changed after it is made.** To change one (crafting), make a new one with `item.With(rarity, title, lines)` and put that in the slot. `ItemLookup.FindItem` gives the prefab's own item: never put that in a slot if it is gear.
-- **Making gear:** `Gear.Roll(item, Rarity.Rare)` or `Gear.Roll(item, LootRules.Boss)`. Nothing else rolls. **All numbers are in `Items/LootRules.cs`**; items that exist keep what they rolled.
-- **Into the world:** `ItemDropper.Spawn(item, place)`, never `Instantiate` alone, or the lines are lost.
+- **Making gear:** `Gear.Roll(item, Rarity.Rare)` or `Gear.Roll(item, LootRules.OldGulper.rarity)`. Nothing else rolls. **All numbers are in `Items/LootRules.cs`**; items that exist keep what they rolled.
+- **What enemies drop:** one table per enemy in `LootRules` (`Slime`, `OldGulper`), picked with the `Mob` enum. `Loot.Roll(table, zone)` rolls it; `LootRules.GradeOf(zone)` gives the gear's grade. A new zone needs a row in `ZoneGrades`. **After changing a number**, press "Check the chances" in Give Item: `LootSimulation` plays thousands of runs with the real tables.
+- **Into the world:** `ItemDropper.Spawn(item, place, count)`, never `Instantiate` alone, or the lines are lost. `ItemDropper.Scatter` lets a whole roll fly out onto free floor.
+- **On the ground:** every `ItemPickup` makes its own `GroundLook` (name, count, shadow, light rays), drawn in code. Use `pickup.Home` for its place, not `transform.position`, which bobs.
+- **Uniques** are made by hand in `Editor/LootBuilder` (**Tools > OpenWorld > Build Uniques**): `effect` and `flavour` are the tooltip's words, the effect itself is in `WeaponData` (`burstEvery`) and `PlayerSkills.Hit`. `SaveGame.WinsWithoutTooth` counts wins for the guarantee.
 - **A new kind of line:** add it at the end of `LineKind`, add a row to `LootRules.Lines`, add it to `GearBonus`, and use it in `PlayerStats`.
 - Life from gear never heals: putting it on only raises the maximum, taking it off cuts life down to the new one.
 - Colours and the slot frame are in `UI/RarityLook.cs`. The tooltip's "If equipped" is `PlayerStats.CalculateWith`, so caps and skills count.
@@ -187,7 +190,7 @@ In a conversation the speaker stands behind the box: NPCs on the left, lines by 
 `Waypoint`: an altar; F or a click opens the world map. Its `destinationScene` and `arriveAt` say where its own path leads: that place is chosen first on the map (F, F travels there), and standing on the altar unlocks it. That is how the hero first reaches a new zone.
 
 **The world map** (`UI/WorldMapScreen`, `UI/WorldMapPlace`) draws the rows of `Resources/WorldPlaces.asset`; drag the numbers there to move a place. A place is found once the hero was in the zone or stood on an altar that leads there, saved as the flag `Place_<scene>`; until then it shows as "???". Rows whose scene isn't in the build's scene list are not shown. A trip arrives at the altar's own `arriveAt` if it leads there, otherwise at the row's `altar`. An altar the map can't show a way for travels directly, as before. **Tools > OpenWorld > Build World Map** rebuilds the screen and only adds missing rows; the art is in `Art/UI/WorldMap`.
-**Mana stones** (F to S) and **crafting materials** (Slime Gel, Slime Core, Healing Moss, Swallowed Iron) are built by **Tools > OpenWorld > Build Stones and Materials** from `Art/Items/ManaStones` and `Art/Items/Materials`. An `Item` can have `iconFrames` (its icon moves in the slots, `IconFrames`) and a `displayName` (what the player reads; `itemName` is what saves store). `SpriteLoop` plays frames in the world. **Show Stones and Materials (in Play)** puts them all around the hero. Only F drops so far.
+**Mana stones** (F to S) and **crafting materials** (Slime Gel, Slime Core, Healing Moss, Swallowed Iron) are built by **Tools > OpenWorld > Build Stones and Materials** from `Art/Items/ManaStones` and `Art/Items/Materials`. An `Item` can have `iconFrames` (its icon moves in the slots, `IconFrames`) and a `displayName` (what the player reads; `itemName` is what saves store). `SpriteLoop` plays frames in the world. **Show Stones and Materials (in Play)** puts them all around the hero. F, E and D drop so far.
 
 `Chest`: F opens it, gives its item once and stays open (flag `Chest_<onceId>`). With a full bag it stays closed and says so. To place one, drag in `Prefabs/Chest`, give it a unique `onceId` and an item prefab.
 `DungeonPortal`: the older dungeon panel, not used now; altars do this.
@@ -211,7 +214,7 @@ In a conversation the speaker stands behind the box: NPCs on the left, lines by 
 1. Make a prefab with a collider, Rigidbody2D and an Animator.
 2. Add `Health`. Set `maxHealth` and `expWhenKilled`.
 3. Add an attack script (copy `SlimeAttack`) and a movement script with an `Aggro` child.
-4. Optional: add `MobDrops` and set `itemToDrop`.
+4. Optional: add a table to `LootRules` and a name to its `Mob` enum, then add `MobDrops` and pick that name.
 5. Set the tag to `Enemy`, or the sword won't hit it.
 
 ### Add a new item

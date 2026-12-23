@@ -26,6 +26,13 @@ public class Chest : MonoBehaviour
 
     const float LabelY = 1.5f, NameY = 2.8f, LootFrom = 0.9f, LootTo = 1.9f, LootTime = 0.4f;
 
+    static int nearFrame = -9; // when the hero last stood at a closed one
+    /// <summary>F belongs to a chest now.</summary>
+    public static bool HeroIsAtOne => Time.frameCount - nearFrame <= 1;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay() => nearFrame = -9;
+
     string OpenedFlag => "Chest_" + onceId;
 
     Item item;
@@ -54,6 +61,7 @@ public class Chest : MonoBehaviour
         if (item == null) return;
 
         bool near = PlayerIsNear();
+        if (near) nearFrame = Time.frameCount;
         bool refused = Time.time < refusalUntil;
         bool show = (near || refused) && !GamePause.IsPaused;
         label.SetActive(show);

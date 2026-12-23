@@ -217,7 +217,7 @@ public class Zones : MonoBehaviour
         if (!zone.isLoaded) return drops;
         foreach (var root in zone.GetRootGameObjects())
             if (root.name.EndsWith("(Clone)") && root.TryGetComponent(out ItemPickup drop) && drop.item != null && !drop.IsTaken) // not the ones placed in the scene
-                drops.Add(new SaveData.Drop { zone = zone.name, item = drop.item.itemName, at = root.transform.position, roll = SaveData.Roll.Of(drop.item) });
+                drops.Add(new SaveData.Drop { zone = zone.name, item = drop.item.itemName, at = drop.Home, count = drop.count, roll = SaveData.Roll.Of(drop.item) });
         return drops;
     }
 
@@ -225,6 +225,6 @@ public class Zones : MonoBehaviour
     {
         if (!leftBehind.TryGetValue(zone, out var drops)) return;
         // Unknown items stay on the list.
-        drops.RemoveAll(d => ItemLookup.FindItem(d.item) != null && ItemDropper.Spawn(ItemLookup.Make(d.item, d.roll), d.at));
+        drops.RemoveAll(d => ItemLookup.FindItem(d.item) != null && ItemDropper.Spawn(ItemLookup.Make(d.item, d.roll), d.at, d.count));
     }
 }

@@ -45,6 +45,10 @@ public class Waypoint : MonoBehaviour
     readonly List<SpriteRenderer> hidden = new List<SpriteRenderer>();
 
     static Waypoint under; // the one the hero stands on
+    /// <summary>F belongs to an altar now.</summary>
+    public static bool HeroIsOnOne => under != null;
+    /// <summary>Whether an altar of this zone is at this spot.</summary>
+    public static bool Covers(Vector2 at) => System.Array.Exists(FindObjectsByType<Waypoint>(), w => w.IsInside(at));
     /// <summary>A click now belongs to the altar, not the sword. In a fight it's always the sword.</summary>
     public static bool TakesClick => under != null && !under.busy && PlayerSkills.Instance != null && PlayerSkills.Instance.CanReset
         && under.PointerIsOn();

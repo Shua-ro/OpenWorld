@@ -130,6 +130,10 @@ public class ItemTooltip : MonoBehaviour
             Row(Gear.Words(line) + (perfect ? "  PERFECT" : ""), RarityLook.OnPaper(perfect ? Rarity.Rare : Rarity.Magic));
         }
 
+        if (!string.IsNullOrEmpty(item.effect))
+            foreach (string part in item.effect.Split('\n')) Row(part, RarityLook.OnPaper(item.Rarity));
+        if (!string.IsNullOrEmpty(item.flavour)) Row("\"" + item.flavour + "\"", Soft);
+
         var stats = PlayerStats.Instance;
         if (stats == null || equipment == null) return;
         Rule();

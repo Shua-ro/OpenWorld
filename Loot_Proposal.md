@@ -1,6 +1,6 @@
 # Loot, rarity and crafting
 
-Approved 2026-12-23. Part 1 of the build order is built; its numbers are in `Assets/_Project/Scripts/Items/LootRules.cs`. Picture: `Loot_Board.png`. Run counts come from a simulation, not from play testing.
+Approved 2026-12-23. Parts 1 and 2 of the build order are built (picture of part 2: `Loot_Drops_Board.png`); the numbers are in `Assets/_Project/Scripts/Items/LootRules.cs`. Picture: `Loot_Board.png`. Run counts come from a simulation, not from play testing.
 One run = 6 dungeon slimes + Old Gulper.
 
 ## The idea
@@ -21,7 +21,7 @@ One run = 6 dungeon slimes + Old Gulper.
 
 Lines in version 1: damage, attack speed, crit chance, life. One of each kind per item.
 Damage line: Weak +6 to 9%, Good +10 to 13%, Perfect +14 to 15%.
-Potion materials: Slime Gel 25% (blue slime), Healing Moss (green slime). 3 Gel + 1 Moss = 1 potion.
+Potion materials: Slime Gel 25% (every slime), Healing Moss 8% (forest slimes only, until there are green ones). 3 Gel + 1 Moss = 1 potion.
 The first boss win still gives Sword Level 3.
 
 ## Crafting

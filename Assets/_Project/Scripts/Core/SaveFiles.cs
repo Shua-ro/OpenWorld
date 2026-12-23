@@ -21,7 +21,7 @@ public class SaveData
     }
 
     [Serializable] public struct Stack { public int slot; public string item; public int count; public Roll roll; }
-    [Serializable] public struct Drop { public string zone, item; public Vector3 at; public Roll roll; }
+    [Serializable] public struct Drop { public string zone, item; public Vector3 at; public Roll roll; public int count; } // count 0 (older files) = 1
 
     public int version = CurrentVersion;
     public string savedAt;              // sortable date, to find the newest slot
@@ -37,6 +37,7 @@ public class SaveData
     public List<Stack> unknown = new(); // items this version of the game doesn't have: kept in case they return
     public List<string> flags = new();
     public List<Drop> drops = new();
+    public int winsWithoutTooth;        // see SaveGame.WinsWithoutTooth
 }
 
 /// <summary>

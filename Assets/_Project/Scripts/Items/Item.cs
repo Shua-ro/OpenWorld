@@ -23,6 +23,10 @@ public class Item
     public Grade grade;
     [Tooltip("Life given back when drunk (Q). 0 = not a potion.")]
     public float heals;
+    [TextArea, Tooltip("Uniques: what is special about it, for the tooltip. The effect itself is on the Weapon.")]
+    public string effect;
+    [Tooltip("Uniques: the quote at the bottom of the tooltip.")]
+    public string flavour;
 
     [Tooltip("Leave this on Common: Magic and Rare are rolled. Unique = hand-made.")]
     [SerializeField] Rarity rarity;

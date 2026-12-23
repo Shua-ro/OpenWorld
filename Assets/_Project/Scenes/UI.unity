@@ -5903,6 +5903,9 @@ MonoBehaviour:
   - itemName: SwallowedIron
     itemType: Material
     prefab: {fileID: 8537042275361262455, guid: 8dbbfe5269bd8984eace15cc8f50ce46, type: 3}
+  - itemName: GulpersTooth
+    itemType: Weapon
+    prefab: {fileID: 5821216822304737548, guid: a471b3c7d5ba42447abfcc9902e32dd4, type: 3}
 --- !u!1 &193983867
 GameObject:
   m_ObjectHideFlags: 0

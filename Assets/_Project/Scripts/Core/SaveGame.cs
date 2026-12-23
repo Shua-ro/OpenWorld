@@ -22,10 +22,13 @@ public class SaveGame : MonoBehaviour
     /// <summary>False if the last try didn't reach the disk.</summary>
     public bool LastSaveWorked { get; private set; } = true;
 
+    /// <summary>Wins against Old Gulper since his Unique last dropped: see LootRules.</summary>
+    public int WinsWithoutTooth { get; set; }
+
     float seconds, nextSave;
     Vector2 safeSpot; // where the hero last stood without having been hit for a while
     List<SaveData.Stack> unknown = new();
-    readonly List<Item> homeless = new(); // from a loaded save, with no free slot: put at the hero's feet on arrival
+    readonly List<(Item item, int count)> homeless = new(); // from a loaded save, with no free slot: put at the hero's feet on arrival
 
     void Awake() => Instance = this;
 
@@ -62,7 +65,7 @@ public class SaveGame : MonoBehaviour
     public void Arrived(Vector2 at)
     {
         safeSpot = at;
-        foreach (Item item in homeless) ItemDropper.Spawn(item, at);
+        foreach (var (item, count) in homeless) ItemDropper.Spawn(item, at, count);
         homeless.Clear();
         Soon();
     }
@@ -113,6 +116,7 @@ public class SaveGame : MonoBehaviour
             intellect = player.Stats.Get(Stat.Intellect),
             skills = PlayerSkills.Instance.TakenIds(),
             unknown = unknown,
+            winsWithoutTooth = WinsWithoutTooth,
             flags = StoryFlags.All(),
             drops = Zones.AllDrops(),
         };
@@ -156,6 +160,7 @@ public class SaveGame : MonoBehaviour
         StoryFlags.Load(data.flags);
         HeroName.Set(data.heroName);
         Zones.LoadDrops(data.drops);
+        WinsWithoutTooth = data.winsWithoutTooth;
 
         var player = Player.Instance;
         player.Experience.Restore(data.level, data.exp);
@@ -180,11 +185,17 @@ public class SaveGame : MonoBehaviour
 
         homeless.Clear();
         foreach (var (item, count) in left)
+        {
+            int over = 0;
             for (int i = 0; i < count; i++)
             {
                 Item one = item.IsGear ? item.Copy() : item;
-                if (!HotbarManager.Instance.AddItem(one)) homeless.Add(one); // never lost
+                if (HotbarManager.Instance.AddItem(one)) continue;
+                if (one.IsGear) homeless.Add((one, 1)); // never lost
+                else over++;
             }
+            if (over > 0) homeless.Add((item, over));
+        }
     }
 
     void Put(List<SaveData.Stack> stacks, ItemSlots slots, List<(Item, int)> left)

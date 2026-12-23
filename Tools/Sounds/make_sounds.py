@@ -240,6 +240,13 @@ SOUNDS = {
 
  "Pickup": ("Items and world", "Picking up an item", -27, 1, lambda r:
     notes([E5, 987.8], .06, .13, .5, low=4500)),
+ "DropRare": ("Items and world", "A Rare item lands on the ground: its light shoots up", -22, 1, lambda r: [
+    noise(swell(.3, .06, .3), low=[(0, 900), (.12, 6000), (.36, 2000)], high=700)]
+    + notes([G5, C6, E6], .07, .3, .28, "triangle", 7000) + bell(G6, .22, .9, .21)),
+ "DropUnique": ("Items and world", "A Unique item lands on the ground", -18, 1, lambda r: [
+    tone([(0, 110), (.12, 55), (.6, 41)], hit(1, .7, .004), "sine"),
+    noise(swell(.35, .12, .7), low=[(0, 700), (.2, 7000), (.8, 1500)], high=500)]
+    + bell(D5, .34, 1.5, .05) + bell(A5, .28, 1.4, .2) + bell(D6, .26, 1.5, .35) + bell(FS5 * 2, .18, 1.6, .5)),
  "Refused": ("Items and world", "Not possible: life full, no potions, bag full, no points", -28, 1, lambda r:
     notes([233, 196], .09, .1, .6, low=4500, duty=.5)),
  "Chest": ("Items and world", "A chest opens", -23, 1, lambda r: [

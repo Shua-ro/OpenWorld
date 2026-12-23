@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -19,10 +20,10 @@ public class BossRoom : MonoBehaviour
 
     [Header("Reward")]
     public int firstExp = 300, laterExp = 150;
-    [Tooltip("Dropped only the first time.")]
+    [Tooltip("Dropped every time: see LootRules.")]
+    public Mob mob = Mob.OldGulper;
+    [Tooltip("On top of that, only the first time.")]
     public GameObject[] firstLoot = new GameObject[0];
-    [Tooltip("Dropped every time.")]
-    public GameObject[] loot = new GameObject[0];
 
     [Header("The slime that closes the door")]
     public SpriteRenderer door;
@@ -133,12 +134,31 @@ public class BossRoom : MonoBehaviour
         Sfx.Play(Sound.BossDie); // boss music would stop here
         foreach (var other in run.GetComponentsInChildren<Health>())
             if (!other.IsDead) other.TakeDamage(other.CurrentHealth); // the small slimes go with it
-        StartCoroutine(Burst(boss.Leftover(transform)));
+        StartCoroutine(Burst(boss.Leftover(transform), DropLoot()));
         Destroy(run);
     }
 
-    // The body shivers, bursts, and what it had swallowed lies on the floor.
-    IEnumerator Burst(SpriteRenderer body)
+    // Rolled and saved at once, but unseen until the body bursts: leaving or quitting in between loses nothing.
+    List<ItemPickup> DropLoot()
+    {
+        LootRules.Table table = LootRules.Of(mob);
+        var save = SaveGame.Instance;
+        var loot = Loot.Roll(table, Zones.Current, uniqueNow: save.WinsWithoutTooth + 1 >= table.uniqueBy);
+        save.WinsWithoutTooth = loot.Exists(l => l.item.itemName == table.unique) ? 0 : save.WinsWithoutTooth + 1;
+
+        if (!StoryFlags.Has(beatenFlag))
+            foreach (var prefab in firstLoot)
+                if (prefab != null && prefab.TryGetComponent(out ItemPickup first))
+                    loot.Add(new Loot.Found { item = first.item.IsGear ? first.item.Copy() : first.item, count = 1 });
+        StoryFlags.Set(beatenFlag);
+        save.Soon(); // the flag only saves the first time
+
+        var inside = new Rect(floor.x + 1f, floor.y + 1f, floor.width - 2f, floor.height - 2f);
+        return ItemDropper.Scatter(loot, boss.transform.position, ItemDropper.Wide, inside, hidden: true);
+    }
+
+    // The body shivers, bursts, and what it had swallowed flies out.
+    IEnumerator Burst(SpriteRenderer body, List<ItemPickup> loot)
     {
         Vector3 at = body.transform.position;
         for (float t = 0f; t < 0.8f; t += Time.deltaTime)
@@ -150,25 +170,11 @@ public class BossRoom : MonoBehaviour
         SlimeSplash.Show(at + Vector3.up * 0.4f, new Vector2(8f, 4.5f), 70);
         Sfx.Play(Sound.BossBurst);
 
-        bool first = !StoryFlags.Has(beatenFlag);
-        int count = loot.Length + (first ? firstLoot.Length : 0), n = 0;
-        if (first) foreach (var item in firstLoot) Drop(item, at, n++, count);
-        foreach (var item in loot) Drop(item, at, n++, count);
-        StoryFlags.Set(beatenFlag); // also saves the game, with the loot on the floor
+        ItemDropper.Show(loot, at + Vector3.up * 0.4f);
 
         MoveDoor(false);
         if (BossBar.Instance != null) BossBar.Instance.Hide();
         if (Player.Instance != null) Follow(Player.Instance.transform);
-    }
-
-    // In a row of its own, inside the room. No parent: that is how Zones knows a dropped item.
-    void Drop(GameObject item, Vector2 at, int index, int count)
-    {
-        if (item == null) return;
-        at += new Vector2((index - (count - 1) / 2f) * 0.9f, index % 2 == 0 ? 0f : -0.6f);
-        at.x = Mathf.Clamp(at.x, floor.xMin + 1f, floor.xMax - 1f);
-        at.y = Mathf.Clamp(at.y, floor.yMin + 1f, floor.yMax - 1f);
-        Instantiate(item, at, Quaternion.identity);
     }
 
     // ------------------------------------------------------------ the door

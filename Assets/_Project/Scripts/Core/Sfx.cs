@@ -12,6 +12,7 @@ public enum Sound
     MenuMove, Click, WindowOpen, WindowClose,
     VoiceElda, VoiceHero, VoiceOther,
     BossWake, BossHit, BossWarn, BossJump, BossLand, BossSpit, Splat, BossRush, BossSplit, BossDie, BossBurst,
+    DropRare, DropUnique,
 }
 
 /// <summary>
