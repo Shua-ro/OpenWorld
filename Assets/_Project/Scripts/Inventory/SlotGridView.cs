@@ -104,6 +104,7 @@ public class SlotGridView
             icon.sprite = hasItem ? item.icon : null;
             icon.enabled = hasItem;
             icon.color = Color.white;
+            IconFrames.Show(icon, hasItem ? item.iconFrames : null);
         }
 
         TMP_Text text = countTexts[index];

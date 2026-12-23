@@ -73,7 +73,7 @@ public class ItemTooltip : MonoBehaviour
 
     void Fill(Item item)
     {
-        nameText.text = item.itemName;
+        nameText.text = item.Label;
         typeText.text = item.equipSlot != EquipSlot.None ? item.equipSlot.ToString() : item.itemType;
 
         if (item.heals > 0f)

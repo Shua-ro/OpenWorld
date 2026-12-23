@@ -111,7 +111,7 @@ public class Chest : MonoBehaviour
     IEnumerator ShowLoot()
     {
         label.SetActive(true);
-        SetText(amount > 1 ? item.itemName + " x" + amount : item.itemName);
+        SetText(amount > 1 ? item.Label + " x" + amount : item.Label);
         SetLabelY(NameY);
         loot.sprite = item.icon;
         loot.enabled = true;

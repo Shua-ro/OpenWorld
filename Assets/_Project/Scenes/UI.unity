@@ -5644,6 +5644,24 @@ MonoBehaviour:
   - itemName: Health Potion
     itemType: Potion
     prefab: {fileID: 1296390950051387125, guid: 2846fce4744029c44a3b9a9303db23e9, type: 3}
+  - itemName: ManaStoneEGrade
+    itemType: Currency
+    prefab: {fileID: 4619691253848998930, guid: 8ff88a01b550f074eb837cb4c5362c10, type: 3}
+  - itemName: ManaStoneDGrade
+    itemType: Currency
+    prefab: {fileID: 7752201897570248584, guid: 16b2b85213a868d4bbcf70d80091f7e9, type: 3}
+  - itemName: ManaStoneCGrade
+    itemType: Currency
+    prefab: {fileID: 4848969681459552800, guid: f76f8bcd339c74943926ace8dea42651, type: 3}
+  - itemName: ManaStoneBGrade
+    itemType: Currency
+    prefab: {fileID: 9092730919488582464, guid: 0e8f398801956414bba3af69ce4ed73d, type: 3}
+  - itemName: ManaStoneAGrade
+    itemType: Currency
+    prefab: {fileID: 2576511909671796292, guid: 47876a28be96a3548b693aad267188df, type: 3}
+  - itemName: ManaStoneSGrade
+    itemType: Currency
+    prefab: {fileID: 1891306575207459104, guid: c900cbd603531a147aaf3db51b9ad2a3, type: 3}
 --- !u!1 &193983867
 GameObject:
   m_ObjectHideFlags: 0

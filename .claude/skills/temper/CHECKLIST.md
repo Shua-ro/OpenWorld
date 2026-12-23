@@ -57,8 +57,8 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] Feel: each level needs 40% more XP than the last (level 2 = 3 slimes, level 5 = 21 in total). Right pace once there are more enemies?
 
 ## Mana stones
-- [ ] All seven in the bag, hotbar and craft grid: the moving ones play, tooltips read well, stacks and drops work
-- [ ] Save and load with every grade in the bag and on the ground
+- [ ] All seven in the hotbar and craft grid: the moving ones play, stacks and drops work (the bag was seen working)
+- [ ] Save and load with every grade on the ground (the bag was seen working)
 - [ ] S stone: its light sorts correctly with the hero in front of and behind it; seen in the dungeon
 
 ## World
