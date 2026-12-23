@@ -20,6 +20,7 @@ public static class ClearingBuilder
 {
     const string Source = "Tools/Redesign/Clearing/", Art = "Assets/_Project/Art/World/Clearing/", Talks = "Assets/_Project/Dialogue/";
     const string Faces = "Assets/_Project/Art/Character/Portraits/Swordsman_Faces.png";
+    const string ScreenSource = "Tools/Redesign/Level_Screen/", ScreenArt = "Assets/_Project/Art/World/LevelScreen/";
     const string EldaReturns = "Elda_Returns"; // nothing sets it yet
 
     static Dictionary<string, Vector3> kept;
@@ -89,6 +90,22 @@ public static class ClearingBuilder
         s.firstGroup = Slimes(root, "FirstSlime", ClearingScene.FirstSlime, ("Slime_First", home + new Vector3(0f, -6.6f)));
         s.restGroup = Slimes(root, "MoreSlimes", ClearingScene.Slimes, ("Slime_Left", home + new Vector3(-1.4f, -12.2f)), ("Slime_Right", home + new Vector3(0.9f, -13f)));
 
+        // ---- the blue screen at level 2. The words are locked (Clearing_Script.md, 5b)
+        s.levelScreen = root.gameObject.AddComponent<LevelScreen>();
+        s.levelScreen.screen = Grid("Screen_World", 6);
+        s.levelScreen.shockBody = Grid("Shock_Body", 9);
+        s.levelScreen.shockSword = Grid("Shock_Sword1", 9);
+        s.levelScreen.rustyInHand = sword.GetComponentInChildren<Weapon>(true).weapon.handSprites;
+        s.levelScreen.unlit = unlit;
+        s.screenBox = root.gameObject.AddComponent<ScreenBox>();
+        s.screenBox.box = Bordered("Screen_Box", new Vector4(24, 24, 24, 24));
+        s.screenBox.divider = Bordered("Screen_Divider", new Vector4(8, 0, 8, 0));
+        s.screenBox.font = AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>("Assets/_Project/Fonts/Pixel/monogram (Pixel).asset");
+        s.shockTalk = Talk("Clearing_Screen", ("shocked", "(...!)"));
+        s.levelTalk = Talk("Clearing_Level", ("shocked", "(A level...? Wait. Don't tell me...)"));
+        s.screenTitle = "LEVEL UP";
+        s.screenLines = new[] { "You are now level 2.", "Spend your skill point." };
+
         // ---- the warp stone at the far end of the road, the bottom of the whole map. The altar that was there stays as an
         // invisible Waypoint at its foot: arriving from Ashford, the world map and older saves all use it.
         s.stoneAltarHere = Altar(all, "Waypoint_ToVillage");
@@ -155,6 +172,41 @@ public static class ClearingBuilder
     {
         File.Copy(Source + name + ".png", Art + name + ".png", true);
         EldaArtBuilder.Slice(Art + name + ".png", frames, SpriteAlignment.Custom, new Vector2(0.5f, pivotY), ppu: ppu);
+    }
+
+    // A sheet of 96x96 cells like the hero's own, row by row from the top.
+    static Sprite[] Grid(string name, int columns)
+    {
+        Directory.CreateDirectory(ScreenArt);
+        File.Copy(ScreenSource + name + ".png", ScreenArt + name + ".png", true);
+        var cells = Enumerable.Range(0, columns * 4).Select(i => (name + "_" + i, new Rect(i % columns * 96, (3 - i / columns) * 96, 96, 96))).ToList();
+        EldaArtBuilder.Slice(ScreenArt + name + ".png", cells, SpriteAlignment.Custom, new Vector2(0.5f, 0.427f), ppu: 48);
+        var made = AssetDatabase.LoadAllAssetsAtPath(ScreenArt + name + ".png").OfType<Sprite>().ToDictionary(x => x.name);
+        return cells.Select(c => made[c.Item1]).ToArray();
+    }
+
+    // A picture for the UI with edges that keep their size. Border: left, bottom, right, top.
+    static Sprite Bordered(string name, Vector4 border)
+    {
+        string path = ScreenArt + name + ".png";
+        File.Copy(ScreenSource + name + ".png", path, true);
+        AssetDatabase.ImportAsset(path);
+        var ti = (TextureImporter)AssetImporter.GetAtPath(path);
+        ti.textureType = TextureImporterType.Sprite;
+        ti.spriteImportMode = SpriteImportMode.Single;
+        ti.spritePixelsPerUnit = 100;
+        ti.spriteBorder = border;
+        ti.filterMode = FilterMode.Point;
+        ti.mipmapEnabled = false;
+        ti.alphaIsTransparency = true;
+        ti.npotScale = TextureImporterNPOTScale.None;
+        ti.textureCompression = TextureImporterCompression.Uncompressed;
+        var settings = new TextureImporterSettings();
+        ti.ReadTextureSettings(settings);
+        settings.spriteMeshType = SpriteMeshType.FullRect;
+        ti.SetTextureSettings(settings);
+        ti.SaveAndReimport();
+        return AssetDatabase.LoadAssetAtPath<Sprite>(path);
     }
 
     static Sprite Picture(string name) => AssetDatabase.LoadAllAssetsAtPath(Art + name + ".png").OfType<Sprite>().First();

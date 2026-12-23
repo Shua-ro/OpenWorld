@@ -21,6 +21,15 @@ Pictures here: `1_layers` (top before, bottom after), `2_shadows`, `3_water`, `6
    - **To test the dungeon:** open `Scenes/DungeonScene/DGrade`, tick Tools > OpenWorld > Play From Open Scene, press Play. Untick it afterwards.
 12. **Sword points forward** to the left and right, and the side swing is one downward cut (approved by the user). The slash always sweeps down on side swings (`SwordSlashVfx`). Also fixed: every swing used to stop at half (the animation controller blended into standing), so all four directions now show their full swing. Length and hit time are unchanged (`HeroArtBuilder`).
 
+## Blue level-up screen (part 5b)
+Built from `Tools/Redesign/Level_Screen/BRIEF.md`. `LevelScreen` = the picture and the jump back, `ScreenBox` = the blue text box (knows no words, can be reused), `ClearingScene.BlueScreen` = the order. Build Clearing imports the art and sets it all up.
+- After the last slime he can't be moved: the swing or dash ends, the golden burst plays (1.5 s), then the screen opens. Menus stay shut until it is over. The tips wait for it.
+- Plays once (`Clearing_Screen`). A game closed in the middle plays it again on loading. Saves already past the slimes don't get it (`Clearing_ScreenComes` is set only while slimes are left).
+- Any weapon but the Rusty Sword is out of sight from the jump until he is back in idle.
+- Own choices: the existing window sounds, and the conversation's light dim stays behind the blue box so the world doesn't blink.
+- Tested in Play with copies of saves: new game (last slime killed with a real swing) through the tips, warp stone and Ashford; left, right, up, down; rock behind him (he stays put) and in front; empty hands; another sword; closed in the middle; saves from before, after, and older ones past the slimes; a forced error (control comes back).
+- Not tested: a dash at the last moment, other window sizes than 1920x1080, a built game.
+
 ## Choices
 - Not the user's words, chosen as defaults: it stays night along the whole road, until he has been to Ashford.
 - No tip text was added or changed, so nothing tells the player in words that the stone is far down the road. Its mark shows at the edge of the minimap.

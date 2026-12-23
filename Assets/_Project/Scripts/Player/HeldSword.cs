@@ -12,6 +12,8 @@ public class HeldSword : MonoBehaviour
     [Tooltip("For a weapon without its own in-hand sprites")] public Sprite[] defaultSprites;
 
     public SpriteRenderer Renderer { get; private set; }
+    /// <summary>While the body shows special cells: the sheet that belongs to them (empty = no sword). Null = the weapon's own.</summary>
+    public Sprite[] Instead { get; set; }
     Sprite bodySprite;
     int cell = -1;
 
@@ -27,7 +29,7 @@ public class HeldSword : MonoBehaviour
             if (bodySprite == null || !int.TryParse(bodySprite.name.Substring(bodySprite.name.LastIndexOf('_') + 1), out cell)) cell = -1;
         }
 
-        var sheet = weapon == null ? null : weapon.handSprites != null && weapon.handSprites.Length > 0 ? weapon.handSprites : defaultSprites;
+        var sheet = Instead != null ? Instead : weapon == null ? null : weapon.handSprites != null && weapon.handSprites.Length > 0 ? weapon.handSprites : defaultSprites;
         // Follows the body, so hiding the hero (altar, death) hides the sword too.
         bool shown = sheet != null && body.enabled && cell >= 0 && cell < sheet.Length;
         Renderer.enabled = shown;

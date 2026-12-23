@@ -80,6 +80,8 @@ public class PlayerMovement : MonoBehaviour
     bool IsSwinging => swingTimer > 0f;
     bool IsDashing => dashTimer > 0f;
     bool IsKnockedBack => knockbackTimer > 0f;
+    /// <summary>In the middle of a swing, a dash or being pushed.</summary>
+    public bool IsBusy => IsSwinging || IsDashing || IsKnockedBack;
 
     // ------------------------------------------------------------------ setup
 
@@ -192,7 +194,7 @@ public class PlayerMovement : MonoBehaviour
         float x = (GameInput.Right ? 1f : 0f) - (GameInput.Left ? 1f : 0f);
         float y = (GameInput.Up ? 1f : 0f) - (GameInput.Down ? 1f : 0f);
         moveInput = new Vector2(x, y).normalized;
-        if (GamePause.IsPaused) { moveInput = Vector2.zero; return; } // clicks in the bag/dialogue aren't attacks
+        if (GamePause.IsPaused || ClearingScene.Running) { moveInput = Vector2.zero; return; } // clicks in the bag/dialogue aren't attacks
 
         if (GameInput.AttackPressed && !Waypoint.TakesClick) attackBufferTimer = inputBufferTime;
         if (GameInput.DashPressed) dashBufferTimer = inputBufferTime;
@@ -373,6 +375,9 @@ public class PlayerMovement : MonoBehaviour
         lastDirection = ToVector(f);
         if (!IsSwinging) PlaceHitbox();
     }
+
+    /// <summary>Turn him (the nearest of the 4 directions). The picture follows with the next pose.</summary>
+    public void Face(Vector2 way) => SetFacing(ToFacing(way));
 
     void PlaceHitbox()
     {

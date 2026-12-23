@@ -14,7 +14,8 @@ using UnityEngine.Rendering.Universal;
 [DefaultExecutionOrder(-50)] // the flags for older saves must be set before EnemyGroup and ItemPickup look at them
 public class ClearingScene : MonoBehaviour
 {
-    public const string Awake_ = "Clearing_Awake", FirstSlime = "Clearing_FirstSlime", Slimes = "Clearing_Slimes", Done = "Clearing_Done", SwordId = "ArrivalSword";
+    public const string Awake_ = "Clearing_Awake", FirstSlime = "Clearing_FirstSlime", Slimes = "Clearing_Slimes", Done = "Clearing_Done", ScreenSeen = "Clearing_Screen", SwordId = "ArrivalSword";
+    const string ScreenComes = "Clearing_ScreenComes"; // set before the slimes die, so older saves that are past them don't get the blue screen
     const string Moved = "Tip_Move", Dashed = "Tip_Dash", Attacked = "Tip_Attack", Levelled = "Tip_Level", Skilled = "Tip_Skill";
 
     /// <summary>A part that plays by itself: no bag, no menus, no control.</summary>
@@ -41,6 +42,13 @@ public class ClearingScene : MonoBehaviour
     public SpriteRenderer rock;
     public Sprite rockEmpty;
     public EnemyGroup firstGroup, restGroup;
+
+    [Header("The blue screen at level 2")]
+    public LevelScreen levelScreen;
+    public ScreenBox screenBox;
+    public DialogueData shockTalk, levelTalk;
+    public string screenTitle;
+    public string[] screenLines;
 
     [Header("Warp stone")]
     public Transform stone;
@@ -83,6 +91,8 @@ public class ClearingScene : MonoBehaviour
         // Saves from before this scene, when Elda was here.
         if (Has("SlimesCleared") || Has("Arrival_Done") || Has("Place_Village") || Has("Place_DGrade")) Finish();
         else if (Has("Played_Elda_Arrival")) StoryFlags.Set(Awake_);
+        if (!Has(Slimes)) StoryFlags.Set(ScreenComes);
+        else if (!Has(ScreenComes)) StoryFlags.Set(ScreenSeen);
 
         waker.enabled = false;
         wordsLight.enabled = groundText.enabled = Has(Awake_);
@@ -257,7 +267,7 @@ public class ClearingScene : MonoBehaviour
 
     void LateUpdate()
     {
-        if (Running) HideHud();
+        if (Running && GamePause.IsPaused) HideHud(); // not yet during the golden burst: the XP bar fills up
     }
 
     // The conversation box brings the HUD back whenever it closes.
@@ -287,6 +297,12 @@ public class ClearingScene : MonoBehaviour
         // Three slimes are exactly level 2; whatever happened to one of them, he must get there.
         var exp = Hero.Experience;
         if (Has(Slimes) && !Has(Done) && exp.currentLevel < 2) exp.AddExperience(Mathf.CeilToInt(exp.requiredExp - exp.currentExp));
+        if (Has(Slimes) && !Has(ScreenSeen) && !Has(Done))
+        {
+            TipBox.Hide(); // they wait for it
+            if (!GamePause.IsPaused) StartCoroutine(BlueScreen());
+            return;
+        }
         if (!Has(Done)) WatchTips();
         ShowTip(lit);
     }
@@ -317,6 +333,49 @@ public class ClearingScene : MonoBehaviour
     static void SetPart(Component part, bool asleep)
     {
         foreach (var c in part.GetComponents<Collider2D>()) c.enabled = !asleep;
+    }
+
+    // ------------------------------------------------------------ level 2: the blue screen
+
+    // A save made in the middle plays it again from the start.
+    IEnumerator BlueScreen()
+    {
+        Running = true;
+        yield return Careful(ShowBlueScreen());
+        levelScreen.Stop();
+        screenBox.Hide();
+        if (!RespawnManager.IsDying) StoryFlags.Set(ScreenSeen); // also if something went wrong: never twice, never stuck
+        StopRunning();
+    }
+
+    IEnumerator ShowBlueScreen()
+    {
+        // His swing or dash ends, then the golden burst.
+        var burst = FindAnyObjectByType<LevelUpEffect>();
+        for (float t = 0f; t < 3f && (Hero.Movement.IsBusy || (burst != null && burst.IsPlaying)); t += Time.unscaledDeltaTime) yield return null;
+        if (RespawnManager.IsDying) yield break;
+        GamePause.Request(this);
+        yield return levelScreen.Open();
+        yield return Say(shockTalk);
+        yield return screenBox.Play(screenTitle, screenLines);
+        yield return Say(levelTalk);
+        yield return levelScreen.Close();
+    }
+
+    // Runs it to the end. An error inside stops only the part itself, so what comes after always happens.
+    static IEnumerator Careful(IEnumerator part)
+    {
+        var inside = new Stack<IEnumerator>();
+        inside.Push(part);
+        while (inside.Count > 0)
+        {
+            bool more;
+            try { more = inside.Peek().MoveNext(); }
+            catch (Exception e) { Debug.LogException(e); yield break; }
+            if (!more) inside.Pop();
+            else if (inside.Peek().Current is IEnumerator deeper) inside.Push(deeper);
+            else yield return inside.Peek().Current;
+        }
     }
 
     // ------------------------------------------------------------ tips

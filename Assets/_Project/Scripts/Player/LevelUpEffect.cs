@@ -40,6 +40,8 @@ public class LevelUpEffect : MonoBehaviour
     Vector3 labelHome;
     float time = -1f;
 
+    public bool IsPlaying => time >= 0f;
+
     void Awake()
     {
         player = GetComponentInParent<Player>();

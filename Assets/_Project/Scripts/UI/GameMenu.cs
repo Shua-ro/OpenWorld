@@ -163,7 +163,7 @@ public class GameMenu : MonoBehaviour
             if (bag != null && bag.IsOpen) bag.CloseInventory();
             return;
         }
-        if (GamePause.IsPaused || Zones.Current == null) return;
+        if (GamePause.IsPaused || Zones.Current == null || ClearingScene.Running) return;
 
         GamePause.Request(this);
         selected = 0;

@@ -27,6 +27,14 @@ Carved text: **ANSWERS WAIT AT THE END.**
 
 **5. The slimes.** On the path down. No dialogue, only tips: Attack (one slime first), then a few more slimes until he levels up, then Level up and Skill points.
 
+**5b. The blue screen (added and LOCKED by the user 2026-12-23).** The last of the three slimes takes him to level 2. A blue, see-through screen like in a manhwa pops up in front of him, floating in the air. His little sprite jumps back in shock, and his portrait is shocked too.
+> (...!)
+
+Screen: **LEVEL UP. You are now level 2. Spend your skill point.**
+> (A level...? Wait. Don't tell me...)
+
+He is confused, but he has a hunch. He doesn't say what it is. The screen closes, then the Skill points tip starts.
+
 **6. The Ashford warp stone.** Old carved stone with a calm light. It must look clearly different from the magic circle.
 > (Something's written on this stone.)
 
@@ -41,7 +49,7 @@ He warps to Ashford.
 
 ## Rules
 - Tips work like in Path of Exile: each appears when it is needed and disappears once the player has done it.
-- No dialogue during the sword and slime parts. They are there to teach the controls.
+- No dialogue during the sword and slime parts, except the blue screen (5b). They are there to teach the controls.
 - There is no dungeon in this part.
 - Who summoned him, and who carved the message, stays unknown.
 
