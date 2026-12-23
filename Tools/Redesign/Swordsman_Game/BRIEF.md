@@ -33,3 +33,18 @@ Walk and stand in four directions; swing in four directions; dash; equip each of
 
 ## New swords later
 Add a line to `SWORDS` in `../rig/hswing.py` (length, width, guard) and run `hexport.py`. Or ask the art session.
+
+## Update: sword pointing forward to the sides (approved by the user, 2026-12-23)
+See `SwordForward_Preview.gif`. In the Left and Right rows the blade now points forward and slightly down, and the side swing is one downward cut. Down and Up are unchanged.
+
+**Install**
+1. The five sheets in this folder are already the new ones: `Body`, `Sword1`, `Sword2`, `Sword3`, `GulpersTooth`. Same size, grid, order, names and pivot, so run Tools > OpenWorld > Build Hero Art. Install all five together: the arms in `Body` must match the swords.
+2. Changed cells, rows Left and Right only: every column of the sword sheets; columns 9-16 (swing) of `Body`.
+3. `SwordSlashVfx.Play` flips `reverse` on every swing, so every second slash sweeps up while the sword cuts down. On side swings it must always sweep down: `reverse = true` aiming right, `false` aiming left. Up and down keep alternating.
+4. Do not change the swing length (0.133 s) or the hitbox events.
+
+**Check in Play**
+- Left and right: stand, walk and swing several times in a row with each of the four swords. The slash moves down with the blade every time, and the swing ends without a jump.
+- Diagonal aim: the slash still matches the way he faces.
+- Dash with a sword: the afterimage looks right.
+- No weapon: empty hands. The swing arms in `Body` changed, so look at this too if he can swing without a weapon.

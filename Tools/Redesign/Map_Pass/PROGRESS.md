@@ -14,8 +14,15 @@ Pictures here: `1_layers` (top before, bottom after), `2_shadows`, `3_water`, `6
 7. **Warp stone moved** to the bottom of the map, where the old altar to Ashford was (20.5, -100.5). It is the only Ashford warp point there; the old altar plate is hidden, but arriving, the world map and older saves still use that spot. The boulders on the path are gone, so the road is open from the start. The stone stays dark and does nothing until the clearing's slimes are dead and the skill point tip is done; he can walk back and finish. Build Clearing now places it there.
 8. **Hero's original dialogue faces** (`Portraits_Original.png`), exactly as they are, scaled into the same window. Menu: Tools > OpenWorld > Build Hero Faces. The old sheet is kept as `Swordsman_Game/Portraits.png`.
 
+## Playtest fixes (2026-12-23)
+9. **Stones are solid.** The user's stone (at the stream crossing) had a base only a few pixels deep, and the brick-shaped ones had none, so he walked into their picture. All 25 stones on the open ground, from about ankle to boulder size, now have a base about 70% as deep as they look. Only pebbles are walkable. Made by `MapSorting` (Map > 1 or 2, and Build Clearing). No path is closed for the hero or the slimes.
+10. **Stone shadows** follow the whole bottom edge (`low_shadow` in `make_map_art.py`, rule in the Shading Guide). Trees, camp things and pillars keep theirs.
+11. **The dungeon altar is gone** from the road, before and after Ashford. `Waypoint_ToDungeon` is now only an invisible spot at (28, -30) (`arrivalOnly`): leaving the dungeon and older saves still use it. Rebuilds keep it that way (`DungeonBuilder.RoadArrival`). New players can't enter the dungeon for now; a save that had already found it can still pick it on the world map.
+   - **To test the dungeon:** open `Scenes/DungeonScene/DGrade`, tick Tools > OpenWorld > Play From Open Scene, press Play. Untick it afterwards.
+12. **Sword points forward** to the left and right, and the side swing is one downward cut (approved by the user). The slash always sweeps down on side swings (`SwordSlashVfx`). Also fixed: every swing used to stop at half (the animation controller blended into standing), so all four directions now show their full swing. Length and hit time are unchanged (`HeroArtBuilder`).
+
 ## Choices
-- Not the user's words, chosen as defaults: it stays night along the whole road, and the altar near (28, -30) is dormant, until he has been to Ashford.
+- Not the user's words, chosen as defaults: it stays night along the whole road, until he has been to Ashford.
 - No tip text was added or changed, so nothing tells the player in words that the stone is far down the road. Its mark shows at the edge of the minimap.
 - A very old save that had walked past the clearing without finishing it used to be marked finished. Now he has to go back and finish, or the stone stays dark.
 - Items were committed in the order 1, 2, 3, 4, 6, 5.
@@ -26,6 +33,8 @@ Pictures here: `1_layers` (top before, bottom after), `2_shadows`, `3_water`, `6
 New Game, prologue (skipped with Esc), waking up, walking, sword, slimes, level 2, warp stone, Ashford, and back by day: works. Stone move: dark and silent when he runs ahead, lit after the clearing, the whole road walked with the keys from the clearing to the stone, name typed, Ashford, back to the stone by day, and to Ashford again by the world map. Two older saves (copies): one finished in Ashford, one stopped at the old place of the stone; both go on correctly. The road, both banks, both ends of the stream and the ponds block or let through as they should. About 62 pictures a second in the editor. The test used its own save folder; it took down the slimes by script and filled in the name itself.
 
 Faces: the ones in the waking-up lines are whole and centred at 1920x1080 and 1024x576.
+
+Playtest fixes, in Play with copies of saves: stones from the sides that have room, F at the altar's old place, the road walked with the keys to the warp stone and on to Ashford, leaving the dungeon twice (save inside it, and save that had found it), all four swords standing, walking and swinging, dash, empty hands, hits in six directions.
 
 ## Not tested
 - The faces the clearing does not use; they have the same size and place in the sheet.

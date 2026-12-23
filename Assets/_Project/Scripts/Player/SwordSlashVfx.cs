@@ -4,7 +4,7 @@ using UnityEngine;
 /// The sword slash effect, drawn in code as pixel art: a crescent arc that
 /// sweeps across the aim direction (any angle) and
 /// fades out. The blade end is fat and bright, with a thin trail behind it.
-/// Every other swing sweeps the opposite way.
+/// Up and down, every other swing sweeps the opposite way; to the sides it always sweeps down, like the sword.
 ///
 /// Drawn straight into a small texture each frame instead of rotating a
 /// sprite, so it stays pixel-sharp at every angle. Plain C# helper owned by
@@ -62,7 +62,8 @@ public class SwordSlashVfx
         width = heavy ? thickness + 4f : thickness;
         Recolor(heavy ? Color.Lerp(color, Color.white, 0.5f) : color);
 
-        reverse = !reverse; // alternate the sweep direction every swing
+        // To the sides the hero always cuts downward (same split as PlayerMovement.ToFacing), otherwise it alternates.
+        reverse = Mathf.Abs(direction.x) > Mathf.Abs(direction.y) ? direction.x > 0f : !reverse;
         duration = Mathf.Max(seconds, 0.01f);
         elapsed = 0f;
         playing = true;

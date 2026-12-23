@@ -103,7 +103,12 @@ public static class HeroArtBuilder
         // The clips now carry the real walk speed (70 ms a frame).
         var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(Controller);
         foreach (var child in controller.layers[0].stateMachine.states)
+        {
             if (child.state.name.StartsWith("Player_Walk_")) { child.state.speed = 1f; EditorUtility.SetDirty(child.state); }
+            // PlayerMovement ends the swing itself. The old exits blended into standing at once, so its second half never showed.
+            if (child.state.name.StartsWith("Sword_Swing_"))
+                foreach (var exit in child.state.transitions) child.state.RemoveTransition(exit);
+        }
     }
 
     static EditorCurveBinding Binding => EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite");

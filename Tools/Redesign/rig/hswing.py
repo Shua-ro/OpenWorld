@@ -76,12 +76,13 @@ def held(i,frame,hx,hy,ang):
 def armpix(i,im,side): return cutp(v[i],isL if side=='L' else isR)
 # ---- the swing. each frame: hand x,y / sword angle / body dx,dy / feet spread / sword in front of the body?
 SWING={0:[(3,29,128,0,0,0,1),(0,26,180,0,0,0,1),(0,21,222,-1,0,1,1),(7,30,95,1,2,2,1),(15,28,30,2,1,2,1),(17,25,-25,2,1,2,1),(14,28,25,1,1,1,1),(7,29,100,0,0,0,1)],
- 1:[(9,29,142,0,0,'stand',1),(4,28,170,0,0,'stand',1),(1,23,215,-1,0,'down',1),(13,29,55,2,2,'contact',1),(20,27,8,3,1,'contact',1),(22,23,-42,2,1,'contact',1),(16,26,10,2,1,'down',1),(12,29,50,0,0,'stand',1)],
+ # side: sword back over the shoulder, then ONE downward cut from high in front to low in front, and back to held
+ 1:[(1,22,-145,-1,0,'down',1),(20,20,-64,1,0,'contact',1),(22,23,-26,2,1,'contact',1),(22,27,10,3,1,'contact',1),(19,29,34,3,2,'contact',1),(18,29,36,3,2,'contact',1),(15,29,32,2,1,'down',1),(11,29,28,0,0,'stand',1)],
  2:[(20,29,52,0,0,0,1),(23,27,10,0,0,0,1),(23,28,38,1,1,1,1),(20,19,-55,1,0,2,0),(4,20,-140,-1,0,2,0),(1,24,-175,-2,0,2,0),(1,27,165,-1,0,1,0),(19,20,-45,0,0,0,0)]}
 SHO={0:(5,24),1:(9,24),2:(18,24)}
 def swing(i,n):
     hx,hy,ang,dx,dy,feet,front=SWING[i][n];F=Fr();sx,sy=SHO[i]
-    if n==0: return HOLD[i]['idle'][0]
+    if n==0 and i!=1: return HOLD[i]['idle'][0]
     def blade(): F.over(sword(hx,hy,ang),True);F.over(arm(sx+dx,sy+dy,hx,hy))
     if not front: blade()
     if i==1:
@@ -100,7 +101,7 @@ def swing(i,n):
 HOLD={}
 def bobs(i): return [1,0,0,1,0,0]
 def build():
-    A={0:128,1:142,2:52};H={0:(3,29),1:(9,29),2:(20,29)}
+    A={0:128,1:24,2:52};H={0:(3,29),1:(9,29),2:(20,29)}
     for i in range(3):
         hx,hy=H[i];HOLD[i]={'idle':[held(i,f,hx,hy+(k==1),A[i]) for k,f in enumerate(R.IDLE[i])]}
         w=[]
