@@ -13,8 +13,7 @@ using UnityEngine.UI;
 /// Builds the inventory window (Bag / Stats / Craft tabs, equipment around the player,
 /// 6x4 bag, stats page, tooltip), the full-screen skill tree and the hotbar from the LiteUI Fantasy art, in the UI scene,
 /// on its own "InventoryUI" canvas (640x360 reference, art drawn at 2x).
-/// Then points InventoryManager, HotbarManager, EquipmentManager and
-/// CraftingManager at the new slots. The old panels are switched off, not deleted.
+/// Then points InventoryManager, HotbarManager and EquipmentManager at the new slots. The old panels are switched off, not deleted.
 ///
 /// Safe to run again: it replaces the previous InventoryUI. Also runs once
 /// automatically on the first Unity load after it was added.
@@ -91,9 +90,8 @@ public static partial class InventoryUIBuilder
         var inventory = Find<InventoryManager>(scene);
         var hotbar = Find<HotbarManager>(scene);
         var equipment = Find<EquipmentManager>(scene);
-        var crafting = Find<CraftingManager>(scene);
-        if (inventory == null || hotbar == null || equipment == null || crafting == null)
-            return "Couldn't find InventoryManager / HotbarManager / EquipmentManager / CraftingManager in the UI scene.";
+        if (inventory == null || hotbar == null || equipment == null)
+            return "Couldn't find InventoryManager / HotbarManager / EquipmentManager in the UI scene.";
 
         PickFont(scene);
 
@@ -176,16 +174,11 @@ public static partial class InventoryUIBuilder
         var statsPage = BuildStatsPage(window, equipment);
 
         // ---- craft page
-        var craftPage = NewRect("CraftPage", window);
-        Stretch(craftPage);
-        Label("CraftLabel", craftPage, "CRAFTING", 14, 60, 200, 12, 9, Ink, TextAlignmentOptions.Left);
-        var craftGrid = Grid("CraftGrid", craftPage, 168, 84, 3, 3);
-        for (int i = 0; i < 9; i++) Slot("Slot" + i, craftGrid, 0, 0, null);
-        Label("Note", craftPage, "Recipes coming soon", 0, 210, 448, 12, 8, Faint, TextAlignmentOptions.Center);
+        var craftPage = BuildCraftPage(window, equipment);
 
         var tabs = window.gameObject.AddComponent<InventoryTabs>();
         tabs.tabs = new[] { bagTab.gameObject.AddComponent<Button>(), statsTab.gameObject.AddComponent<Button>(), craftTab.gameObject.AddComponent<Button>() };
-        tabs.pages = new[] { bagPage.gameObject, statsPage, craftPage.gameObject };
+        tabs.pages = new[] { bagPage.gameObject, statsPage, craftPage };
         tabs.equipmentPanel = equipPanel.gameObject;
         tabs.title = titleText;
         // At the top right corner of the tab.
@@ -193,7 +186,7 @@ public static partial class InventoryUIBuilder
         tabs.activeSprite = Load("Tab_Btn_1");
         tabs.inactiveSprite = Load("Tab_Btn_2");
         statsPage.SetActive(false);
-        craftPage.gameObject.SetActive(false);
+        craftPage.SetActive(false);
 
         // ---- hotbar (bottom centre, always visible)
         var bar = NewRect("Hotbar", rootRect);
@@ -249,8 +242,7 @@ public static partial class InventoryUIBuilder
         }
 
         // ---- hide the old panels. Not SetActive(false): the managers' own objects live
-        // inside some of them (HotbarManager in HotbarPanel, CraftingManager in
-        // CraftingMAIN) and must keep running. Invisible + unclickable instead.
+        // inside some of them (HotbarManager in HotbarPanel) and must keep running. Invisible + unclickable instead.
         var oldPanels = new[] { inventory.inventoryMain, inventory.craftingMain, inventory.bgTransparent }
             .Where(o => o != null).Select(o => o.transform)
             .Concat(scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Transform>(true))
@@ -275,8 +267,7 @@ public static partial class InventoryUIBuilder
         hotbar.slotIcons = hotIcons;
         hotbar.slotItemHighlight = hotHighlights;
         equipment.equipment = equipSlots;
-        crafting.slotRows = new Transform[] { craftGrid };
-        foreach (Object o in new Object[] { inventory, hotbar, equipment, crafting }) EditorUtility.SetDirty(o);
+        foreach (Object o in new Object[] { inventory, hotbar, equipment }) EditorUtility.SetDirty(o);
 
         window.gameObject.SetActive(false);
         dim.gameObject.SetActive(false);
@@ -829,9 +820,10 @@ public static partial class InventoryUIBuilder
         foreach (string element in Elements) Sprite("Elements/Element_" + element, 0);
     }
 
-    static void Sprite(string name, int border)
+    static void Sprite(string name, int border) => ImportSprite(Art + name + ".png", border);
+
+    static void ImportSprite(string path, int border)
     {
-        string path = Art + name + ".png";
         AssetDatabase.ImportAsset(path);
         var ti = AssetImporter.GetAtPath(path) as TextureImporter;
         if (ti == null) { Debug.LogWarning("Missing UI art: " + path); return; }

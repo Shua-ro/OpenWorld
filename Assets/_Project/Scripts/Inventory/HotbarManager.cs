@@ -169,9 +169,7 @@ public class HotbarManager : MonoBehaviour
     {
         if (item == null || item.heals <= 0f) return false;
 
-        var crafting = FindAnyObjectByType<CraftingManager>(FindObjectsInactive.Include);
-        int carried = CountPotions(Slots) + CountPotions(inventoryManager.Slots)
-                    + CountPotions(crafting != null ? crafting.Slots : null);
+        int carried = CountPotions(Slots) + CountPotions(inventoryManager.Slots);
         HeldItem hand = inventoryManager.Hand;
         if (hand != null && !hand.IsEmpty && hand.Item.heals > 0f) carried += hand.Count;
         return carried + amount > MaxPotions;
@@ -179,7 +177,6 @@ public class HotbarManager : MonoBehaviour
 
     static int CountPotions(ItemSlots slots)
     {
-        if (slots == null) return 0;
         int count = 0;
         for (int i = 0; i < slots.Count; i++)
             if (!slots.IsEmpty(i) && slots.GetItem(i).heals > 0f) count += slots.GetCount(i);

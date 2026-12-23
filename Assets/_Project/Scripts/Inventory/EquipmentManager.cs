@@ -56,6 +56,13 @@ public class EquipmentManager : MonoBehaviour
         return true;
     }
 
+    /// <summary>Crafting: changes what is worn in this slot, null = nothing. Stats follow at once; it never heals.</summary>
+    public void Replace(EquipSlot slot, Item item)
+    {
+        if (item != null && item.equipSlot != slot) { Debug.LogError($"[Equipment] '{item.itemName}' doesn't go in the {slot} slot.", this); return; }
+        SetSlot(SlotIndex(slot), item);
+    }
+
     void OnSlotClicked(int index)
     {
         HeldItem hand = inventoryManager.Hand;

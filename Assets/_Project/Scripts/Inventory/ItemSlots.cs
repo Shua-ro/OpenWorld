@@ -2,7 +2,7 @@ using System;
 
 /// <summary>
 /// A fixed number of item slots with stack counts: the data behind the
-/// inventory, the hotbar and the crafting grid. It has no UI code at all;
+/// inventory and the hotbar. It has no UI code at all;
 /// the managers draw it with a SlotGridView and redraw when SlotChanged fires.
 /// </summary>
 public class ItemSlots

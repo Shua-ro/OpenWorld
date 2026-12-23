@@ -160,7 +160,7 @@ public class GameMenu : MonoBehaviour
         {
             // Esc closes what is open; the skill tree and dialogue listen for it themselves.
             var bag = InventoryManager.Instance;
-            if (bag != null && bag.IsOpen) bag.CloseInventory();
+            if (bag != null && bag.IsOpen && !CraftScreen.CancelQuestion()) bag.CloseInventory();
             return;
         }
         if (GamePause.IsPaused || Zones.Current == null || ClearingScene.Running) return;

@@ -129,8 +129,6 @@ public class SaveGame : MonoBehaviour
 
         Copy(bag.Slots, data.bag);
         Copy(hotbar.Slots, data.hotbar);
-        var craft = FindAnyObjectByType<CraftingManager>(FindObjectsInactive.Include);
-        if (craft != null && craft.Slots != null) Copy(craft.Slots, data.craft);
         if (!bag.Hand.IsEmpty) data.bag.Add(StackOf(-1, bag.Hand.Item, bag.Hand.Count));
 
         var equipment = FindAnyObjectByType<EquipmentManager>(FindObjectsInactive.Include);
@@ -179,8 +177,7 @@ public class SaveGame : MonoBehaviour
         player.Health.Restore(data.life); // after everything that sets the maximum: stats, skills, gear
         Put(data.hotbar, HotbarManager.Instance.Slots, left);
         Put(data.bag, InventoryManager.Instance.Slots, left);
-        var craft = FindAnyObjectByType<CraftingManager>(FindObjectsInactive.Include);
-        Put(data.craft, craft != null ? craft.Slots : null, left);
+        Put(data.craft, null, left); // older saves had a grid of nine slots: now hotbar, bag or at the hero's feet
         Put(data.unknown, null, left); // maybe they exist again
 
         homeless.Clear();

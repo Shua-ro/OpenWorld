@@ -128,13 +128,20 @@ public class ItemTooltip : MonoBehaviour
         Fit();
     }
 
-    void FillGear(Item item)
+    /// <summary>"sword", "chest armour"</summary>
+    public static string KindOf(Item item)
     {
         WeaponData weapon = ItemLookup.FindWeaponData(item.itemName);
         // "Long Sword" is a sword.
         string kind = weapon != null && !string.IsNullOrEmpty(weapon.weaponClass) ? weapon.weaponClass.Split(' ').Last()
             : item.equipSlot <= EquipSlot.Legs ? item.equipSlot + " armour" : item.equipSlot.ToString();
-        typeText.text = $"{item.Rarity} {kind.ToLowerInvariant()} - Grade {item.grade}";
+        return kind.ToLowerInvariant();
+    }
+
+    void FillGear(Item item)
+    {
+        WeaponData weapon = ItemLookup.FindWeaponData(item.itemName);
+        typeText.text = $"{item.Rarity} {KindOf(item)} - Grade {item.grade}";
 
         if (weapon != null && item.Element == Element.Physical) Row($"Damage {weapon.Total}", Ink);
         else if (weapon != null) ElementRow(item.Element, $"{item.Element} damage {weapon.Total}");

@@ -48,10 +48,12 @@ public class Item
         get
         {
             if (!string.IsNullOrEmpty(title)) return title;
-            string name = string.IsNullOrEmpty(displayName) ? itemName : displayName;
-            return rarity == Rarity.Magic ? LootRules.MagicWord + " " + name : name;
+            return rarity == Rarity.Magic ? LootRules.MagicWord + " " + BaseName : BaseName;
         }
     }
+
+    /// <summary>"Iron Sword", also for a Rare with its own name.</summary>
+    public string BaseName => string.IsNullOrEmpty(displayName) ? itemName : displayName;
 
     /// <summary>A new item of the same kind with this rarity and these lines.</summary>
     public Item With(Rarity newRarity, string newTitle, IEnumerable<ItemLine> newLines)

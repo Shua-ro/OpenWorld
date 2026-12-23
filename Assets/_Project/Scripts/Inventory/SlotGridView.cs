@@ -11,7 +11,7 @@ using UnityEngine.UI;
 ///   "slot_icon"  (Image)    - the item's icon
 ///   "slot_count" (TMP_Text) - the stack size (optional)
 ///   "slot_hint"  (any)      - faint silhouette shown only while empty (optional)
-/// Shared by the inventory, hotbar, crafting grid and equipment panel.
+/// Shared by the inventory, hotbar, Craft tab and equipment panel.
 /// </summary>
 public class SlotGridView
 {
