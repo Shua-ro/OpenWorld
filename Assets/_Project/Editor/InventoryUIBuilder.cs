@@ -227,6 +227,8 @@ public static partial class InventoryUIBuilder
         tooltip.statText = Label("Stat", tip, "", 10, 33, 132, 10, 8, Ink, TextAlignmentOptions.Left);
         tooltip.compareText = Label("Compare", tip, "", 10, 44, 132, 10, 8, Faint, TextAlignmentOptions.Left);
 
+        tooltip.elementIcons = Elements.Select(e => Load("Elements/Element_" + e)).ToArray();
+
         // ---- skill tree (covers everything else)
         BuildSkillTree(rootRect);
 
@@ -814,6 +816,8 @@ public static partial class InventoryUIBuilder
 
     // ------------------------------------------------------------------ art
 
+    static readonly string[] Elements = { "Fire", "Ice", "Wind", "Lightning" }; // the order of the Element enum
+
     static void ImportArt()
     {
         Sprite("Panel", 6); Sprite("Panel_2", 6); Sprite("Title_Panel_1", 6); Sprite("Tooltips_Panel", 6);
@@ -822,6 +826,7 @@ public static partial class InventoryUIBuilder
         Sprite("Bar_Frame", 2); Sprite("HP_Bar", 0); Sprite("STM_Bar", 0); Sprite("MGC_Bar", 0);
         foreach (var h in new[] { "head", "chest", "legs", "weapon", "shield", "ring", "amulet" })
             Sprite("Hints/hint_" + h, 0);
+        foreach (string element in Elements) Sprite("Elements/Element_" + element, 0);
     }
 
     static void Sprite(string name, int border)

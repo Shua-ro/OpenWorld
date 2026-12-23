@@ -37,6 +37,7 @@ public class Item
     static readonly ItemLine[] NoLines = new ItemLine[0];
 
     public bool IsGear => equipSlot != EquipSlot.None;
+    public bool IsArmour => equipSlot == EquipSlot.Head || equipSlot == EquipSlot.Chest || equipSlot == EquipSlot.Legs;
     public Rarity Rarity => rarity;
     public Element Element => element;
     public string Title => title;

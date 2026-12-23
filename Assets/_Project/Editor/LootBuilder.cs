@@ -56,8 +56,7 @@ public static class LootBuilder
 
     const string ArmourArt = "Assets/_Project/Art/Items/Armour/", ArmourPrefabs = "Assets/_Project/Prefabs/Items/Armour/";
 
-    /// <summary>The pieces in LootRules.Armour. A piece without a picture (32 x 32, named like the item, e.g. Art/Items/Armour/WornLeatherCap.png)
-    /// is made too, but never drops. Put the picture there and run this again: then it does.</summary>
+    /// <summary>The pieces in LootRules.Armour. Their pictures are 36 x 36 and named like the item, e.g. Art/Items/Armour/WornLeatherCap.png.</summary>
     [MenuItem("Tools/OpenWorld/Build Basic Armour")]
     static void BuildArmour()
     {
@@ -68,7 +67,7 @@ public static class LootBuilder
         {
             string path = ArmourPrefabs + piece.item + ".prefab";
             bool ready = System.IO.File.Exists(ArmourArt + piece.item + ".png");
-            Sprite picture = ready ? ManaStoneBuilder.Slice(ArmourArt, piece.item, 32, 32, new Vector2(0.5f, 0.5f))[0] : null;
+            Sprite picture = ready ? ManaStoneBuilder.Slice(ArmourArt, piece.item, 36, 36, new Vector2(0.5f, 0.5f))[0] : null;
 
             var go = PrefabUtility.LoadPrefabContents(Weapons + "sword_lvl3.prefab"); // same parts as the swords, except Weapon
             go.name = piece.item;
@@ -91,7 +90,7 @@ public static class LootBuilder
             EditorUtility.SetDirty(saved);
             AssetDatabase.SaveAssets();
             AddToItemDatabase(piece.item, "Armour", saved);
-            Debug.Log($"[Loot] Built {piece.label}" + (ready ? ". It drops now." : $", without a picture: it doesn't drop until {ArmourArt}{piece.item}.png is there and this is run again."));
+            Debug.Log($"[Loot] Built {piece.label}" + (ready ? "." : $", without a picture: put {ArmourArt}{piece.item}.png there and run this again."));
         }
     }
 

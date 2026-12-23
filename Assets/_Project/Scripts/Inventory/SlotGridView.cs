@@ -107,6 +107,13 @@ public class SlotGridView
             icon.sprite = hasItem ? item.icon : null;
             icon.enabled = hasItem;
             icon.color = Color.white;
+            if (hasItem && item.icon != null)
+            {
+                // Armour is drawn at 36 pixels: in the usual 32 it would be squeezed.
+                float size = item.icon.rect.width == 36f ? 36f : 32f, edge = (36f - size) / 2f;
+                icon.rectTransform.sizeDelta = new Vector2(size, size);
+                icon.rectTransform.anchoredPosition = new Vector2(edge, -edge);
+            }
             IconFrames.Show(icon, hasItem ? item.iconFrames : null);
         }
 

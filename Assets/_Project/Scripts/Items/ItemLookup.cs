@@ -31,7 +31,7 @@ public static class ItemLookup
         return pickup != null ? pickup.item : null;
     }
 
-    /// <summary>The bases of this grade that enemies can drop: all gear except Uniques and what has no picture yet. Shared, like FindItem.</summary>
+    /// <summary>The bases of this grade that enemies can drop: weapons except Uniques, never armour (merchants will sell that). Shared, like FindItem.</summary>
     public static List<Item> GearOf(Grade grade)
     {
         var found = new List<Item>();
@@ -40,7 +40,7 @@ public static class ItemLookup
         foreach (var entry in hotbar.itemDatabase)
         {
             Item item = FindItem(entry.itemName);
-            if (item != null && item.IsGear && item.grade == grade && item.Rarity != Rarity.Unique && item.icon != null) found.Add(item);
+            if (item != null && item.IsGear && !item.IsArmour && item.grade == grade && item.Rarity != Rarity.Unique && item.icon != null) found.Add(item);
         }
         return found;
     }

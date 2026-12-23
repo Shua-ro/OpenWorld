@@ -40726,6 +40726,11 @@ MonoBehaviour:
   typeText: {fileID: 1486980988}
   statText: {fileID: 1428413173}
   compareText: {fileID: 73441580}
+  elementIcons:
+  - {fileID: 21300000, guid: 829b3a2000aa28f4d954ff4a60111ef8, type: 3}
+  - {fileID: 21300000, guid: 8e7eb020ed71c88419d9b6d8480e628f, type: 3}
+  - {fileID: 21300000, guid: f1e3ccb2d882bd044bc95daa96e1c2ad, type: 3}
+  - {fileID: 21300000, guid: 32157ce6bd71b8a418a5615aad74f196, type: 3}
   delay: 0.15
   offset: {x: 14, y: -14}
   better: {r: 0.27450982, g: 0.54901963, b: 0.23529412, a: 1}

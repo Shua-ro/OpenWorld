@@ -22,15 +22,19 @@ public class ItemTooltip : MonoBehaviour
     public float delay = 0.15f;
     public Vector2 offset = new Vector2(14f, -14f);
 
+    [Tooltip("Fire, ice, wind, lightning: 20 x 20 pixels each.")]
+    public Sprite[] elementIcons = new Sprite[0];
+
     public Color better = new Color32(70, 140, 60, 255);
     public Color worse = new Color32(170, 60, 60, 255);
 
     static readonly Color32 Ink = new Color32(62, 46, 38, 255), Soft = new Color32(112, 90, 78, 255), Off = new Color32(164, 150, 140, 255);
-    const float Side = 10f, FirstRow = 36f, RowHeight = 13f, RuleGap = 6f, MinWidth = 150f, Between = 18f;
+    const float Side = 10f, FirstRow = 36f, RowHeight = 13f, RuleGap = 6f, MinWidth = 150f, Between = 18f, IconSize = 20f, IconGap = 4f;
 
     readonly List<RaycastResult> hits = new List<RaycastResult>();
     readonly List<(TMP_Text left, TMP_Text right)> rows = new();
     EquipmentManager equipment;
+    Image elementIcon;
     RectTransform rule; // the thin line above the comparison
     PointerEventData pointer;
     Item hovered;
@@ -51,6 +55,13 @@ public class ItemTooltip : MonoBehaviour
         var line = rule.GetComponent<Image>();
         line.color = new Color32(200, 184, 168, 255);
         line.raycastTarget = false;
+
+        elementIcon = new GameObject("Element", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        elementIcon.raycastTarget = false;
+        RectTransform icon = elementIcon.rectTransform;
+        icon.SetParent(box, false);
+        icon.anchorMin = icon.anchorMax = icon.pivot = new Vector2(0f, 1f);
+        icon.sizeDelta = new Vector2(IconSize, IconSize);
 
         box.gameObject.SetActive(false);
     }
@@ -103,6 +114,7 @@ public class ItemTooltip : MonoBehaviour
         used = 0;
         nextY = FirstRow;
         rule.gameObject.SetActive(false);
+        elementIcon.gameObject.SetActive(false);
         nameText.text = item.Label;
         nameText.color = RarityLook.OnPaper(item.Rarity);
         typeText.text = item.itemType;
@@ -124,7 +136,8 @@ public class ItemTooltip : MonoBehaviour
             : item.equipSlot <= EquipSlot.Legs ? item.equipSlot + " armour" : item.equipSlot.ToString();
         typeText.text = $"{item.Rarity} {kind.ToLowerInvariant()} - Grade {item.grade}";
 
-        if (weapon != null) Row(item.Element == Element.Physical ? $"Damage {weapon.Total}" : $"{item.Element} damage {weapon.Total}", RarityLook.OnPaper(item.Element));
+        if (weapon != null && item.Element == Element.Physical) Row($"Damage {weapon.Total}", Ink);
+        else if (weapon != null) ElementRow(item.Element, $"{item.Element} damage {weapon.Total}");
         float armour = LootRules.ArmourOf(item);
         if (armour > 0f) Row($"-{armour:0.#}% damage taken", Ink);
 
@@ -193,6 +206,23 @@ public class ItemTooltip : MonoBehaviour
         nextY += RowHeight;
     }
 
+    /// <summary>A higher row with the element's icon in front.</summary>
+    void ElementRow(Element element, string text)
+    {
+        int index = (int)element - 1;
+        Sprite icon = index < elementIcons.Length ? elementIcons[index] : null;
+        float top = nextY;
+        if (icon != null) nextY += (IconSize - 10f) / 2f;
+        Row(text, RarityLook.OnPaper(element));
+        if (icon == null) return;
+
+        elementIcon.gameObject.SetActive(true);
+        elementIcon.sprite = icon;
+        elementIcon.rectTransform.anchoredPosition = new Vector2(Side, -top);
+        rows[used - 1].left.rectTransform.anchoredPosition += new Vector2(IconSize + IconGap, 0f);
+        nextY = top + IconSize + 3f;
+    }
+
     void Rule()
     {
         rule.gameObject.SetActive(true);
@@ -206,7 +236,8 @@ public class ItemTooltip : MonoBehaviour
         for (int i = 0; i < used; i++)
         {
             float number = rows[i].right.text != "" ? Between + rows[i].right.preferredWidth : 0f;
-            inside = Mathf.Max(inside, rows[i].left.preferredWidth + number);
+            float indent = rows[i].left.rectTransform.anchoredPosition.x - Side;
+            inside = Mathf.Max(inside, indent + rows[i].left.preferredWidth + number);
         }
         inside = Mathf.Ceil(inside / 2f) * 2f; // the art is drawn at 2x: whole steps only
 

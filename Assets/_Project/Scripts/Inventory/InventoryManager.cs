@@ -160,6 +160,7 @@ public class InventoryManager : MonoBehaviour
         if (!Hand.IsEmpty && heldIcon != null)
         {
             heldIcon.sprite = Hand.Item.icon;
+            heldIcon.rectTransform.sizeDelta = Vector2.one * (Hand.Item.icon != null && Hand.Item.icon.rect.width == 36f ? 36f : 32f); // as in the slots
             heldIcon.transform.position = GameInput.PointerPosition;
         }
     }
