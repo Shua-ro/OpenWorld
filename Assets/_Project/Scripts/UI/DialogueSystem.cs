@@ -16,10 +16,11 @@ public class DialogueSystem : MonoBehaviour
 
     [Header("UI (set by the builder)")]
     public GameObject DialogueSys;          // the whole box: shown while talking
-    public Image npcSprite;                 // big character behind the box, on the left
-    public Image playerSprite;              // same on the right, for lines spoken by "You"
-    [Tooltip("Smaller pictures (pixel sprites) are not shown: they look wrong this big.")]
+    public GameObject portraitFrame;        // the bordered box on the left
+    public Image face;                      // whoever is speaking, inside it
+    [Tooltip("Smaller pictures (world sprites) are not shown: only 96x96 faces and the big paintings.")]
     public int minPortraitPixels = 256;
+    public RectTransform nameTab, textPanel;
     public TMP_Text nameText, bodyText;
     public RectTransform continueArrow;
     public RectTransform choicePanel;
@@ -113,11 +114,7 @@ public class DialogueSystem : MonoBehaviour
         // Who it is goes by the line ("You"), never by the name shown: the player may be called Elda too.
         bool playerTalks = l.speaker == "You";
         if (nameText != null) nameText.text = playerTalks ? HeroName.Speaker : string.IsNullOrEmpty(l.speaker) ? npcName : l.speaker;
-        ShowFace(npcSprite, playerTalks ? null : l.portrait != null ? l.portrait : npcPortrait);
-        ShowFace(playerSprite, playerTalks ? l.portrait : null);
-        // The choices sit on the right; move them left of the player's picture when it is there.
-        if (choicePanel != null)
-            choicePanel.anchoredPosition = new Vector2(playerSprite != null && playerSprite.enabled ? 216 : 424, choicePanel.anchoredPosition.y);
+        ShowFace(playerTalks || l.portrait != null ? l.portrait : npcPortrait);
         if (bodyText != null) { bodyText.text = HeroName.Fill(l.text); bodyText.maxVisibleCharacters = 0; bodyText.ForceMeshUpdate(); }
         string who = string.IsNullOrEmpty(l.speaker) ? npcName : l.speaker;
         bool elda = who == "???" ? (npcName + data.name).Contains("Elda") : who != null && who.Contains("Elda"); // "???" until she says her name
@@ -131,11 +128,33 @@ public class DialogueSystem : MonoBehaviour
         if (l.askName && HeroName.Known) FinishTyping(); // "No, wait.": straight back to typing
     }
 
-    void ShowFace(Image image, Sprite face)
+    const float FaceSize = 96f;
+    // The part of a 768x768 painting that shows: head and shoulders.
+    const float CropLeft = 100f, CropTop = 30f, CropSize = 560f, PaintingSize = 768f;
+
+    void ShowFace(Sprite picture)
     {
-        if (image == null) return;
-        image.sprite = face;
-        image.enabled = face != null && face.rect.height >= minPortraitPixels;
+        if (face == null) return;
+        bool small = picture != null && Mathf.Approximately(picture.rect.height, FaceSize); // drawn for the frame
+        bool shown = small || (picture != null && picture.rect.height >= minPortraitPixels);
+        portraitFrame.SetActive(shown);
+        if (shown)
+        {
+            float scale = FaceSize / CropSize;
+            var r = face.rectTransform;
+            r.anchorMin = r.anchorMax = r.pivot = new Vector2(0f, 1f);
+            r.sizeDelta = Vector2.one * (small ? FaceSize : PaintingSize * scale);
+            r.anchoredPosition = small ? Vector2.zero : new Vector2(-CropLeft, CropTop) * scale;
+            face.sprite = picture;
+        }
+        // Without a face the name and the text take the whole box.
+        nameTab.anchoredPosition = new Vector2(shown ? 118 : 8, shown ? 12 : 16);
+        textPanel.anchoredPosition = new Vector2(shown ? 118 : 12, -10);
+        float width = shown ? 478 : 584;
+        textPanel.sizeDelta = new Vector2(width, textPanel.sizeDelta.y);
+        bodyText.rectTransform.sizeDelta = new Vector2(width - 28, bodyText.rectTransform.sizeDelta.y);
+        arrowHome.x = width - 28;
+        continueArrow.anchoredPosition = arrowHome;
     }
 
     void FinishTyping()

@@ -162,6 +162,12 @@ Use Tools > OpenWorld > Give Item (in Play): the buttons at the bottom let loot 
 - [ ] Balance: is plain gear on the floor too much after a long hunt?
 - [ ] Names and rays in a real build (.exe), and on a window smaller than 1080p
 
+## Framed dialogue portrait
+Checked once on 2026-12-23: every line fits, Elda, the hero, choices, name entry, a long line, no face.
+- [ ] A whole talk by hand: letter sounds, mouse on the choices, typing a name, dimmed background over the world
+- [ ] "Tip" lines show Elda's face, though nobody is speaking: should the frame be hidden?
+- [ ] Elda's head crop at 720p; the hero's new faces soft_smile and afraid are not on any line yet
+
 ## Hoodie hero and held sword
 Checked once on 2026-12-23: walk, idle and swing four ways, all four swords, empty hands, dash, level up, death, respawn, zone change, load.
 - [ ] By hand: the walk speed (70 ms a frame), the idle breath and blink

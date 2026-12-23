@@ -13,8 +13,8 @@ using UnityEngine;
 /// Elda.png is 3x3 frames of 48x48 at 48 pixels per unit, so she is as tall as the player.
 /// Elda_Portraits.png is 3x2 pictures of 768x768, waist up:
 /// calm, worried, happy on top, then sad, surprised (sad is not used yet, and a guilty one is still missing).
-/// Swordsman_Portraits.png has the same layout: serious, shocked, confused on top, then determined, happy.
-/// His other faces are one picture each, 768x768: Swordsman_resolute.png and so on (HeroFaces below).
+/// The hero's faces are pixel art, 8 cells of 96x96 (HeroFaces below), copied from
+/// Tools/Redesign/Swordsman_Game/Portraits.png: replace that file and run this again to swap them.
 /// Which face each line of a conversation gets is in Faces below.
 /// Safe to run again: sprite names and IDs stay the same.
 /// </summary>
@@ -23,9 +23,10 @@ public static class EldaArtBuilder
     const string Art = "Assets/_Project/Art/Npc/Elda/";
     const string SheetPath = Art + "Elda.png";
     const string PortraitPath = Art + "Elda_Portraits.png";
-    const string HeroFolder = "Assets/_Project/Art/Character/Portraits/";
-    const string HeroPath = HeroFolder + "Swordsman_Portraits.png";
-    static readonly string[] HeroFaces = { "awkward_laugh", "frozen_smile", "resolute" };
+    const string HeroSource = "Tools/Redesign/Swordsman_Game/Portraits.png";
+    const string HeroPath = "Assets/_Project/Art/Character/Portraits/Swordsman_Faces.png";
+    // In the sheet's order: four on top, four below.
+    static readonly string[] HeroFaces = { "serious", "shocked", "confused", "awkward_laugh", "frozen_smile", "resolute", "soft_smile", "afraid" };
     const string PrefabPath = "Assets/_Project/Prefabs/Npc.prefab";
     const string Dialogue = "Assets/_Project/Dialogue/";
 
@@ -46,7 +47,7 @@ public static class EldaArtBuilder
     [MenuItem("Tools/OpenWorld/Build Elda Art")]
     static void Build()
     {
-        foreach (var path in HeroFaces.Select(HeroFace).Concat(new[] { SheetPath, PortraitPath, HeroPath, PrefabPath }))
+        foreach (var path in new[] { SheetPath, PortraitPath, HeroSource, PrefabPath })
             if (!File.Exists(path)) { Debug.LogError("Build Elda Art: missing " + path); return; }
 
         // ---- the sheet: rows from the top are front, side, back
@@ -57,10 +58,9 @@ public static class EldaArtBuilder
                 frames.Add(($"Elda_{rows[row]}_{col}", new Rect(col * 48, (2 - row) * 48, 48, 48)));
         Slice(SheetPath, frames, SpriteAlignment.Custom, new Vector2(0.5f, 17.5f / 48), ppu: 48);
         SlicePortraits(PortraitPath, "Elda_", "calm", "worried", "happy", "sad", "surprised");
-        SlicePortraits(HeroPath, "Swordsman_", "serious", "shocked", "confused", "determined", "happy");
-        foreach (var face in HeroFaces)
-            Slice(HeroFace(face), new List<(string, Rect)> { ("Swordsman_" + face, new Rect(0, 0, 768, 768)) },
-                  SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true);
+        File.Copy(HeroSource, HeroPath, true);
+        Slice(HeroPath, HeroFaces.Select((f, i) => ("Swordsman_" + f, new Rect(i % 4 * 96, i < 4 ? 96 : 0, 96, 96))).ToList(),
+              SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
 
         // ---- the prefab
         var sprites = AssetDatabase.LoadAllAssetsAtPath(SheetPath).OfType<Sprite>().ToDictionary(s => s.name);
@@ -91,14 +91,12 @@ public static class EldaArtBuilder
         Slice(path, moods.Select((m, i) => (prefix + m, new Rect(i % 3 * 768, i < 3 ? 768 : 0, 768, 768))).ToList(),
               SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true);
 
-    static string HeroFace(string face) => HeroFolder + "Swordsman_" + face + ".png";
-
     /// <summary>Puts the faces from the list above on the lines of a conversation.</summary>
     public static void SetPortraits(DialogueData data, string name)
     {
         string[] faces = Faces[name];
         if (faces.Length != data.lines.Length) { Debug.LogError($"{name} has {data.lines.Length} lines but {faces.Length} faces in EldaArtBuilder.Faces."); return; }
-        var sprites = HeroFaces.Select(HeroFace).Concat(new[] { PortraitPath, HeroPath })
+        var sprites = new[] { PortraitPath, HeroPath }
             .SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToDictionary(s => s.name);
         for (int i = 0; i < faces.Length; i++)
         {

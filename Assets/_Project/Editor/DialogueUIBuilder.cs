@@ -12,7 +12,7 @@ using UnityEngine.UI;
 ///
 /// Builds the NPC conversation box in the UI scene on its own "DialogueUI" canvas
 /// (640x360, same LiteUI art and pixel font as the inventory):
-/// bottom box, big characters standing behind it (NPC left, player right), name tab, typed text, continue arrow,
+/// bottom box, one framed face on the left for whoever is speaking, name tab, typed text, continue arrow,
 /// a choice panel above the box on the right, and the name entry in the same place. The HUD canvas fades out while talking.
 /// Safe to run again: it replaces the previous DialogueUI. The old dialogue panel is switched off.
 /// Shares the helpers in InventoryUIBuilder (partial class).
@@ -76,33 +76,31 @@ public static partial class InventoryUIBuilder
         Stretch(dim);
         dim.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.25f);
 
-        // ---- the speaker, waist up. Drawn before the box, so the box covers the bottom edge.
-        Image Face(string name, float x)
-        {
-            var face = Img(name, all, "Slot", x, 48, 212, 212, false).GetComponent<Image>();
-            face.sprite = null;
-            face.preserveAspect = true;
-            face.raycastTarget = false;
-            return face;
-        }
-        var portrait = Face("Portrait", 6);
-        var playerPortrait = Face("PlayerPortrait", 640 - 6 - 212);
-
         // ---- bottom box: 608x96, 16 from the edges
         var box = Img("DialogueBox", all, "Panel", 16, 248, 608, 96, true);
 
-        var nameTab = Img("NameTab", box, "Title_Panel_1", 8, -16, 104, 24, true);
+        // Where these three go with and without a face is set by DialogueSystem, per line.
+        var nameTab = Img("NameTab", box, "Title_Panel_1", 118, -12, 104, 24, true);
         var nameText = Label("Name", nameTab, "???", 0, 2, 104, 20, SmallText, Cream, TextAlignmentOptions.Center);
         Outlined(nameText);
 
-        var textPanel = Img("TextPanel", box, "Panel_2", 12, 10, 584, 76, true);
-        var body = Label("Text", textPanel, "", 10, 6, 556, 64, SmallText, Ink, TextAlignmentOptions.TopLeft);
+        var textPanel = Img("TextPanel", box, "Panel_2", 118, 10, 478, 76, true);
+        var body = Label("Text", textPanel, "", 12, 6, 450, 64, SmallText, Ink, TextAlignmentOptions.TopLeft);
         body.textWrappingMode = TextWrappingModes.Normal;
         body.overflowMode = TextOverflowModes.Truncate;
 
-        var arrow = Img("Continue", textPanel, "Arrow_Icon", 556, 66, 10, 10, false);
+        var arrow = Img("Continue", textPanel, "Arrow_Icon", 450, 66, 10, 10, false);
         arrow.GetComponent<Image>().raycastTarget = false;
         arrow.localEulerAngles = new Vector3(0, 0, 90); // the art points left: turn it to point down
+
+        // ---- the speaker's face: a frame over the box's left end, standing above it
+        var frame = Img("PortraitFrame", all, "Panel", 20, 234, 108, 108, true);
+        Fill("Line", frame, 5, 5, 98, 98, new Color32(30, 30, 42, 255));
+        var window = Fill("Window", frame, 6, 6, 96, 96, new Color32(126, 136, 160, 255));
+        window.gameObject.AddComponent<RectMask2D>(); // the pictures are waist up: only head and shoulders show
+        var face = NewRect("Face", window).gameObject.AddComponent<Image>();
+        face.raycastTarget = false;
+        face.preserveAspect = true;
 
         // ---- choices: above the box, right side; grows upward
         var choices = Img("Choices", all, "Panel", 424, 0, 200, 12 + MaxChoices * 18, true);
@@ -111,8 +109,10 @@ public static partial class InventoryUIBuilder
 
         var sys = root.AddComponent<DialogueSystem>();
         sys.DialogueSys = all.gameObject;
-        sys.npcSprite = portrait;
-        sys.playerSprite = playerPortrait;
+        sys.portraitFrame = frame.gameObject;
+        sys.face = face;
+        sys.nameTab = nameTab;
+        sys.textPanel = textPanel;
         sys.nameText = nameText;
         sys.bodyText = body;
         sys.continueArrow = arrow;

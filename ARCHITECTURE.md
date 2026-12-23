@@ -187,7 +187,7 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 
 ### NPCs (`Dialogue/`)
 `NpcSprite` (breathes, blinks, faces a nearby player). **Tools > OpenWorld > Build Elda Art** slices Elda's and the Swordsman's PNGs and sets up the `Npc` prefab and dialogue portraits.
-In a conversation the speaker stands behind the box: NPCs on the left, lines by "You" on the right. Portraits under 256 px tall (pixel sprites) are not shown; only the box is.
+In a conversation one bordered frame on the left shows the face of whoever is speaking, the hero's included (**Tools > OpenWorld > Build Dialogue UI**). The hero's faces are 96x96 pixel art, copied from `Tools/Redesign/Swordsman_Game/Portraits.png` by **Build Elda Art**. A painting (Elda's) is cut to head and shoulders (the numbers are by `DialogueSystem.ShowFace`); a 96x96 face is shown as it is. Without a face, or with a world sprite under 256 px tall, the frame is hidden and the text takes the whole box.
 
 ### World (`World/`)
 `Waypoint`: an altar; F or a click opens the world map. Its `destinationScene` and `arriveAt` say where its own path leads: that place is chosen first on the map (F, F travels there), and standing on the altar unlocks it. That is how the hero first reaches a new zone.

@@ -22,7 +22,7 @@ MonoBehaviour:
     askName: 0
     choices: []
   - speaker: You
-    portrait: {fileID: 1922452906, guid: a92adde1c63de514c8fa586013dcc30b, type: 3}
+    portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
     text: Okay. Who are you, and where am I?
     setFlag: 
     endHere: 0
@@ -36,14 +36,14 @@ MonoBehaviour:
     askName: 0
     choices: []
   - speaker: You
-    portrait: {fileID: -1119205341, guid: d77f86f64833c0d41aeb76d3f02502bf, type: 3}
+    portrait: {fileID: -178936883, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
     text: <i>(Ashford. Like the game. Ha.)</i>
     setFlag: 
     endHere: 0
     askName: 0
     choices: []
   - speaker: You
-    portrait: {fileID: 852827496, guid: b53e2d30c2a58b546b53cf195fa018c1, type: 3}
+    portrait: {fileID: -1824295317, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
     text: <i>(...Ha.)</i>
     setFlag: 
     endHere: 0
@@ -57,7 +57,7 @@ MonoBehaviour:
     askName: 0
     choices: []
   - speaker: You
-    portrait: {fileID: 2063929372, guid: 48e26dab415140f4da320eeee9a1dfb2, type: 3}
+    portrait: {fileID: 1889263131, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
     text: ...I heard you.
     setFlag: 
     endHere: 0
@@ -98,7 +98,7 @@ MonoBehaviour:
     askName: 0
     choices: []
   - speaker: You
-    portrait: {fileID: 1922452906, guid: a92adde1c63de514c8fa586013dcc30b, type: 3}
+    portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
     text: Can you send me back?
     setFlag: 
     endHere: 0
@@ -119,7 +119,7 @@ MonoBehaviour:
     askName: 0
     choices: []
   - speaker: You
-    portrait: {fileID: 1922452906, guid: a92adde1c63de514c8fa586013dcc30b, type: 3}
+    portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
     text: Where?
     setFlag: 
     endHere: 0
