@@ -28,15 +28,24 @@ public static class Gear
 
         int count = rarity == Rarity.Rare ? LootRules.RareLines
                   : rarity == Rarity.Magic ? (Chance(LootRules.MagicSecondLine) ? 2 : 1) : 0;
-        var kinds = LootRules.LinesFor(from.equipSlot).ToList();
         var lines = new List<ItemLine>();
-        for (; count > 0 && kinds.Count > 0; count--)
-        {
-            int pick = Random.Range(0, kinds.Count);
-            lines.Add(RollLine(kinds[pick]));
-            kinds.RemoveAt(pick);
-        }
+        AddLines(lines, from.equipSlot, count);
         return from.With(rarity, rarity == Rarity.Rare ? RareName(from.equipSlot) : "", lines);
+    }
+
+    /// <summary>Adds random lines of kinds that aren't there yet, picked by their weight. <paramref name="never"/>: not this kind either.</summary>
+    public static void AddLines(List<ItemLine> lines, EquipSlot slot, int count, LineKind? never = null)
+    {
+        for (; count > 0; count--)
+        {
+            var kinds = LootRules.LinesFor(slot).Where(k => k != never && lines.All(l => l.kind != k)).ToList();
+            if (kinds.Count == 0) return;
+            float roll = Random.value * kinds.Sum(k => Rule(k).weight);
+            LineKind pick = kinds[kinds.Count - 1];
+            foreach (LineKind kind in kinds)
+                if ((roll -= Rule(kind).weight) < 0f) { pick = kind; break; }
+            lines.Add(RollLine(pick));
+        }
     }
 
     public static ItemLine RollLine(LineKind kind)
