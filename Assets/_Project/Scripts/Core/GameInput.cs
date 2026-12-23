@@ -52,6 +52,9 @@ public static class GameInput
     /// <summary>Hold Ctrl while clicking a slot to move the whole stack.</summary>
     public static bool MoveStackModifier => Keys != null && Keys.ctrlKey.isPressed;
 
+    /// <summary>Left Alt, while held: the hover box says more.</summary>
+    public static bool DetailsHeld => Keys != null && Keys.leftAltKey.isPressed;
+
     /// <summary>Hotbar slot chosen with the number keys 1-5 this frame, or -1.</summary>
     public static int HotbarSlotPressed
     {
@@ -104,7 +107,18 @@ public static class GameInput
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetOnPlay() => StopTyping();
+    static void ResetOnPlay()
+    {
+        StopTyping();
+        Application.focusChanged -= LetGo;
+        Application.focusChanged += LetGo;
+    }
+
+    // Alt+Tab: Alt comes up in the other window, so here it would stay down for good.
+    static void LetGo(bool focused)
+    {
+        if (Keyboard.current != null) InputSystem.ResetDevice(Keyboard.current);
+    }
 
     // These four work while typing. Alt+Enter is the window size, not a yes.
     public static bool TypeConfirmPressed => Keyboard.current is { } k && !k.altKey.isPressed && (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame);

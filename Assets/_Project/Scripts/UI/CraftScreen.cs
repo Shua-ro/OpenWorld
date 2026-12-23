@@ -141,7 +141,11 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
     void OnEnable()
     {
         if (InventoryManager.Instance == null || HotbarManager.Instance == null) return;
-        for (int i = 0; i < stoneItems.Length; i++) stoneItems[i] = ItemLookup.FindItem("ManaStone" + Grades[i] + "Grade");
+        for (int i = 0; i < stoneItems.Length; i++)
+        {
+            stoneItems[i] = ItemLookup.FindItem("ManaStone" + Grades[i] + "Grade");
+            SlotGridView.SetShownAt(stoneButtons[i].transform, stoneItems[i]); // for the tooltip
+        }
         Bag.SlotChanged += OnSlotChanged;
         Hotbar.SlotChanged += OnSlotChanged;
         gear.Clear();

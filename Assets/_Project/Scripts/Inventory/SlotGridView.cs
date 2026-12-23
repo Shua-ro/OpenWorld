@@ -32,6 +32,9 @@ public class SlotGridView
         return null;
     }
 
+    /// <summary>For things that show an item but aren't a slot of a grid (the stones in the circle).</summary>
+    public static void SetShownAt(Transform t, Item item) => shown[t] = item;
+
     public int Count => icons.Length;
 
     /// <param name="slots">The slot buttons, in order.</param>

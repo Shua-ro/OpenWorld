@@ -90,6 +90,7 @@ public static class LootRules
     {
         public LineKind kind;
         public string words;      // after the number
+        public string does;       // for the tooltip while Alt is held. No numbers in it
         public string sign = "+"; // before it
         public float unit = 1f;   // the numbers are whole; 0.1 = they are tenths
         public float weight = Normal; // how often this kind is picked, against the others the slot can roll
@@ -101,22 +102,38 @@ public static class LootRules
     // A piece of gear never has the same kind twice.
     public static readonly Line[] Lines =
     {
-        new Line { kind = LineKind.Damage,      words = "% damage",       weak = (6, 9),   good = (10, 13), perfect = (14, 15), weight = Often },
-        new Line { kind = LineKind.AttackSpeed, words = "% attack speed", weak = (3, 5),   good = (6, 7),   perfect = (8, 8) },
-        new Line { kind = LineKind.Crit,        words = "% crit chance",  weak = (1, 2),   good = (3, 3),   perfect = (4, 4), weight = Often },
-        new Line { kind = LineKind.Life,        words = " life",          weak = (10, 15), good = (16, 22), perfect = (23, 25), weight = Often },
-        new Line { kind = LineKind.CritDamage,  words = "% crit damage",  weak = (8, 12),  good = (13, 18), perfect = (19, 22) },
-        new Line { kind = LineKind.LifeSteal,   words = "% life steal",   weak = (5, 5),   good = (10, 10), perfect = (15, 15), unit = 0.1f, weight = Seldom },
-        new Line { kind = LineKind.LifeOnKill,  words = " life on kill",  weak = (1, 2),   good = (3, 4),   perfect = (5, 5), weight = Seldom },
-        new Line { kind = LineKind.BossDamage,  words = "% boss damage",  weak = (8, 12),  good = (13, 17), perfect = (18, 20), weight = Seldom },
-        new Line { kind = LineKind.MoveSpeed,   words = "% move speed",   weak = (2, 3),   good = (4, 5),   perfect = (6, 6) },
-        new Line { kind = LineKind.Dodge,       words = "% dodge",        weak = (1, 1),   good = (2, 2),   perfect = (3, 3) },
-        new Line { kind = LineKind.StoneFind,   words = "% stone find",   weak = (4, 6),   good = (7, 9),   perfect = (10, 10) },
-        new Line { kind = LineKind.LessDamage,  words = "% damage taken", weak = (1, 1),   good = (2, 2),   perfect = (3, 3), sign = "-" },
-        new Line { kind = LineKind.Fire,        words = "% fire damage",      weak = (4, 6), good = (7, 9), perfect = (10, 10) },
-        new Line { kind = LineKind.Ice,         words = "% ice damage",       weak = (4, 6), good = (7, 9), perfect = (10, 10) },
-        new Line { kind = LineKind.Wind,        words = "% wind damage",      weak = (4, 6), good = (7, 9), perfect = (10, 10) },
-        new Line { kind = LineKind.Lightning,   words = "% lightning damage", weak = (4, 6), good = (7, 9), perfect = (10, 10) },
+        new Line { kind = LineKind.Damage,      words = "% damage",       weak = (6, 9),   good = (10, 13), perfect = (14, 15), weight = Often,
+            does = "Your hits deal more damage." },
+        new Line { kind = LineKind.AttackSpeed, words = "% attack speed", weak = (3, 5),   good = (6, 7),   perfect = (8, 8),
+            does = "You swing faster." },
+        new Line { kind = LineKind.Crit,        words = "% crit chance",  weak = (1, 2),   good = (3, 3),   perfect = (4, 4), weight = Often,
+            does = "Your hits are crits more often." },
+        new Line { kind = LineKind.Life,        words = " life",          weak = (10, 15), good = (16, 22), perfect = (23, 25), weight = Often,
+            does = "You have more life." },
+        new Line { kind = LineKind.CritDamage,  words = "% crit damage",  weak = (8, 12),  good = (13, 18), perfect = (19, 22),
+            does = "Your crits deal more damage." },
+        new Line { kind = LineKind.LifeSteal,   words = "% life steal",   weak = (5, 5),   good = (10, 10), perfect = (15, 15), unit = 0.1f, weight = Seldom,
+            does = "Heals you for a share of your damage." },
+        new Line { kind = LineKind.LifeOnKill,  words = " life on kill",  weak = (1, 2),   good = (3, 4),   perfect = (5, 5), weight = Seldom,
+            does = "Heals you for every kill." },
+        new Line { kind = LineKind.BossDamage,  words = "% boss damage",  weak = (8, 12),  good = (13, 17), perfect = (18, 20), weight = Seldom,
+            does = "Your hits deal more damage to bosses." },
+        new Line { kind = LineKind.MoveSpeed,   words = "% move speed",   weak = (2, 3),   good = (4, 5),   perfect = (6, 6),
+            does = "You walk faster." },
+        new Line { kind = LineKind.Dodge,       words = "% dodge",        weak = (1, 1),   good = (2, 2),   perfect = (3, 3),
+            does = "A chance that a hit misses you." },
+        new Line { kind = LineKind.StoneFind,   words = "% stone find",   weak = (4, 6),   good = (7, 9),   perfect = (10, 10),
+            does = "Enemies drop mana stones more often." },
+        new Line { kind = LineKind.LessDamage,  words = "% damage taken", weak = (1, 1),   good = (2, 2),   perfect = (3, 3), sign = "-",
+            does = "Hits hurt you less." },
+        new Line { kind = LineKind.Fire,        words = "% fire damage",      weak = (4, 6), good = (7, 9), perfect = (10, 10),
+            does = "Only counts while your hits are fire." },
+        new Line { kind = LineKind.Ice,         words = "% ice damage",       weak = (4, 6), good = (7, 9), perfect = (10, 10),
+            does = "Only counts while your hits are ice." },
+        new Line { kind = LineKind.Wind,        words = "% wind damage",      weak = (4, 6), good = (7, 9), perfect = (10, 10),
+            does = "Only counts while your hits are wind." },
+        new Line { kind = LineKind.Lightning,   words = "% lightning damage", weak = (4, 6), good = (7, 9), perfect = (10, 10),
+            does = "Only counts while your hits are lightning." },
     };
 
     // Which kinds each slot can roll. How often: the weights above.

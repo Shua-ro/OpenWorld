@@ -61,6 +61,18 @@ public static class Crafting
         return plan;
     }
 
+    /// <summary>Which gear this stone works on, with the plan for each. Empty = it can't be used yet.</summary>
+    public static List<(Rarity on, Plan plan)> Uses(Item stone)
+    {
+        var uses = new List<(Rarity, Plan)>();
+        foreach (Rarity rarity in System.Enum.GetValues(typeof(Rarity)))
+        {
+            Plan plan = PlanFor(new Item { equipSlot = EquipSlot.Weapon }.With(rarity, "", null), stone, int.MaxValue);
+            if (plan.Can) uses.Add((rarity, plan));
+        }
+        return uses;
+    }
+
     /// <summary>The new item. Its base and element stay. <paramref name="swapped"/>: Ascend turned an old line into another one.</summary>
     public static Item Make(Item gear, CraftAction action, out bool swapped)
     {

@@ -58,7 +58,7 @@ public static class Gear
     public static ItemLine RollLine(LineKind kind, LineStrength strength)
     {
         var rule = Rule(kind);
-        var (min, max) = strength == LineStrength.Perfect ? rule.perfect : strength == LineStrength.Good ? rule.good : rule.weak;
+        var (min, max) = RangeOf(rule, strength);
         return new ItemLine { kind = kind, strength = strength, value = Random.Range(min, max + 1) };
     }
 
@@ -79,8 +79,28 @@ public static class Gear
     public static string Words(ItemLine line)
     {
         var rule = Rule(line.kind);
-        return rule == null ? "?" : rule.sign + (line.value * rule.unit).ToString("0.#", CultureInfo.InvariantCulture) + rule.words;
+        return rule == null ? "?" : rule.sign + Number(line.value, rule) + rule.words;
     }
+
+    /// <summary>How good the roll is: "Good (7-9), best 10"</summary>
+    public static string StrengthWords(ItemLine line)
+    {
+        var rule = Rule(line.kind);
+        if (rule == null) return "";
+        int best = rule.perfect.max;
+        if (line.value >= best) return line.strength + ", the best";
+        var (min, max) = RangeOf(rule, line.strength);
+        string range = min == max ? Number(min, rule) : Number(min, rule) + "-" + Number(max, rule);
+        return $"{line.strength} ({range}), best {Number(best, rule)}";
+    }
+
+    /// <summary>What a line of this kind does, in one short sentence.</summary>
+    public static string Does(LineKind kind) => Rule(kind)?.does ?? "";
+
+    static string Number(int value, LootRules.Line rule) => (value * rule.unit).ToString("0.#", CultureInfo.InvariantCulture);
+
+    static (int min, int max) RangeOf(LootRules.Line rule, LineStrength strength) =>
+        strength == LineStrength.Perfect ? rule.perfect : strength == LineStrength.Good ? rule.good : rule.weak;
 
     /// <summary>The damage type a line needs to do anything. Null = it always counts.</summary>
     public static Element? Needs(LineKind kind) =>

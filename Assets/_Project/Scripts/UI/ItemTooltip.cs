@@ -6,9 +6,10 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// Shows a small box about an item when the mouse rests on any slot (bag, hotbar, equipment, crafting):
-/// name in its rarity's colour, grade, lines, and what would change if it were equipped. Works for every
-/// slot drawn by SlotGridView, no wiring needed. The box is as large as what it says.
+/// Shows a small box about an item when the mouse rests on any slot (bag, hotbar, equipment, crafting)
+/// and on the stones in the circle: name in its rarity's colour, grade, lines, and what would change if it were equipped.
+/// Holding left Alt adds details: how good each line is and what it does, or what a stone is for.
+/// Works for every slot drawn by SlotGridView, no wiring needed. The box is as large as what it says.
 /// </summary>
 public class ItemTooltip : MonoBehaviour
 {
@@ -38,6 +39,8 @@ public class ItemTooltip : MonoBehaviour
     RectTransform rule; // the thin line above the comparison
     PointerEventData pointer;
     Item hovered;
+    bool detailed;      // what the box says now is the long version
+    int stonesHad;      // and how many of this stone it says there are
     float hoverTime;
     int used;           // rows filled so far
     float nextY;
@@ -63,6 +66,8 @@ public class ItemTooltip : MonoBehaviour
         icon.anchorMin = icon.anchorMax = icon.pivot = new Vector2(0f, 1f);
         icon.sizeDelta = new Vector2(IconSize, IconSize);
 
+        // Near the edges a tall box can lie under the mouse: it must never catch a click.
+        box.gameObject.AddComponent<CanvasGroup>().blocksRaycasts = false;
         box.gameObject.SetActive(false);
     }
 
@@ -77,10 +82,14 @@ public class ItemTooltip : MonoBehaviour
             return;
         }
 
-        if (item != hovered)
+        bool details = GameInput.DetailsHeld;
+        int have = Crafting.IsStone(item) ? Have(item) : 0;
+        if (item != hovered || details != detailed || have != stonesHad)
         {
+            if (item != hovered) hoverTime = 0f;
             hovered = item;
-            hoverTime = 0f;
+            detailed = details;
+            stonesHad = have;
             Fill(item);
         }
 
@@ -119,13 +128,50 @@ public class ItemTooltip : MonoBehaviour
         nameText.color = RarityLook.OnPaper(item.Rarity);
         typeText.text = item.itemType;
 
+        bool more = true; // is there anything to add with Alt
         if (item.IsGear) FillGear(item);
+        else if (Crafting.IsStone(item)) FillStone(item);
         else if (item.heals > 0f)
         {
             Row($"Restores {item.heals} life", Ink);
             Row("Press Q to drink", Soft);
+            more = false;
         }
+        else if (detailed) Row("No use yet.", Ink); // materials and cores: nothing in the game takes them so far
+        if (more && !detailed) Row("Hold Alt for details", Off);
         Fit();
+    }
+
+    static int Have(Item stone) =>
+        InventoryManager.Instance != null && HotbarManager.Instance != null
+            ? Crafting.Count(stone, InventoryManager.Instance.Slots, HotbarManager.Instance.Slots) : 0;
+
+    void FillStone(Item stone)
+    {
+        var uses = Crafting.Uses(stone);
+        bool locked = uses.Count == 0;
+        typeText.text = locked ? "Craft not found out yet" : "Craft: " + uses[0].plan.action;
+        if (!detailed) return;
+
+        if (locked)
+        {
+            Row("Locked: nobody knows its craft yet,", Ink);
+            Row("so it can't be used.", Ink);
+            Rule();
+            Row("You have", Soft, stonesHad.ToString(), Ink);
+            return;
+        }
+
+        Crafting.Plan plan = uses[0].plan;
+        string lines = plan.minLines == plan.maxLines ? $"{plan.maxLines} lines" : $"{plan.minLines} or {plan.maxLines} random lines";
+        Row(plan.action == CraftAction.Reshape ? "Rolls all lines again." : $"Makes gear {plan.becomes}, with {lines}.", Ink);
+        Rule();
+        Row("Works on", Soft, string.Join(" and ", uses.Select(u => u.on)) + " gear", Ink);
+        bool oneCost = uses.All(u => u.plan.cost == plan.cost);
+        Row("Costs", Soft, oneCost ? $"{plan.cost} {plan.stone}" : string.Join(", ", uses.Select(u => $"{u.plan.cost} {plan.stone} on {u.on}")), Ink);
+        Row("You have", Soft, stonesHad.ToString(), uses.Any(u => stonesHad >= u.plan.cost) ? Ink : worse);
+        Row("Can be lost", Soft, plan.risk <= 0f ? "Nothing" : plan.risk >= 100f ? "All old lines" : $"{plan.risk:0.#}%: one line is swapped",
+            plan.risk <= 0f ? Ink : worse);
     }
 
     /// <summary>"sword", "chest armour"</summary>
@@ -157,13 +203,18 @@ public class ItemTooltip : MonoBehaviour
         {
             bool perfect = line.strength == LineStrength.Perfect;
             Element? needs = Gear.Needs(line.kind);
-            Row(Gear.Words(line) + (perfect ? "  PERFECT" : ""),
-                needs != null && needs != hit ? Off : RarityLook.OnPaper(perfect ? Rarity.Rare : Rarity.Magic));
+            bool unused = needs != null && needs != hit;
+            Color color = unused ? Off : RarityLook.OnPaper(perfect ? Rarity.Rare : Rarity.Magic);
+            if (!detailed) { Row(Gear.Words(line) + (perfect ? "  PERFECT" : ""), color); continue; }
+            Row(Gear.Words(line), color, Gear.StrengthWords(line), color);
+            Row(unused ? $"Does nothing: your hits are {hit.ToString().ToLowerInvariant()}." : Gear.Does(line.kind), Soft);
         }
 
         if (!string.IsNullOrEmpty(item.effect))
             foreach (string part in item.effect.Split('\n')) Row(part, RarityLook.OnPaper(item.Rarity));
         if (!string.IsNullOrEmpty(item.flavour)) Row("\"" + item.flavour + "\"", Soft);
+        if (detailed && item.Lines.Count == 0)
+            Row(item.Rarity == Rarity.Unique ? Crafting.PlanFor(item, null, 0).why + "." : "No lines. Mana stones can add them.", Soft);
 
         if (!known) return;
         Rule();
@@ -271,6 +322,7 @@ public class ItemTooltip : MonoBehaviour
         Vector2 half = canvasRect.rect.size * 0.5f;
         Vector2 pos = local + offset; // box pivot is its top-left corner
         if (pos.x + size.x > half.x) pos.x = local.x - offset.x - size.x;
+        pos.x = Mathf.Max(pos.x, -half.x);
         if (pos.y - size.y < -half.y) pos.y = Mathf.Min(local.y - offset.y + size.y, half.y);
         box.anchoredPosition = new Vector2(Mathf.Round(pos.x), Mathf.Round(pos.y));
     }
