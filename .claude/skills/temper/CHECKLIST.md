@@ -56,9 +56,9 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] Feel: is Twin Dash easy to control, and does Cutting Dash read as an attack?
 - [ ] Feel: each level needs 40% more XP than the last (level 2 = 3 slimes, level 5 = 21 in total). Right pace once there are more enemies?
 
-## Mana stones
-- [ ] All seven in the hotbar and craft grid: the moving ones play, stacks and drops work (the bag was seen working)
-- [ ] Save and load with every grade on the ground (the bag was seen working)
+## Mana stones and materials
+- [x] All eleven: on the ground, stacking, bag, hotbar, saving, one dropped on the ground (2026-12-23)
+- [ ] In the craft grid: the moving ones play, stacks work
 - [ ] S stone: its light sorts correctly with the hero in front of and behind it; seen in the dungeon
 
 ## World

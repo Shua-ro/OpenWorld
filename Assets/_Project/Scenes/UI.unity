@@ -5662,6 +5662,18 @@ MonoBehaviour:
   - itemName: ManaStoneSGrade
     itemType: Currency
     prefab: {fileID: 1891306575207459104, guid: c900cbd603531a147aaf3db51b9ad2a3, type: 3}
+  - itemName: SlimeGel
+    itemType: Material
+    prefab: {fileID: 3488585082362024251, guid: 9c9767ede49e8bf428f0ed02522526c0, type: 3}
+  - itemName: SlimeCore
+    itemType: Material
+    prefab: {fileID: 8765685464686388103, guid: 93798719a975d584d9f5522faee9020e, type: 3}
+  - itemName: HealingMoss
+    itemType: Material
+    prefab: {fileID: 3356903298567997518, guid: 2daf3cfac2d4fba45846a56d642c4bb6, type: 3}
+  - itemName: SwallowedIron
+    itemType: Material
+    prefab: {fileID: 8537042275361262455, guid: 8dbbfe5269bd8984eace15cc8f50ce46, type: 3}
 --- !u!1 &193983867
 GameObject:
   m_ObjectHideFlags: 0
@@ -38877,7 +38889,6 @@ MonoBehaviour:
   offset: {x: 14, y: -14}
   better: {r: 0.27450982, g: 0.54901963, b: 0.23529412, a: 1}
   worse: {r: 0.6666667, g: 0.23529412, b: 0.23529412, a: 1}
-  same: {r: 0.5882353, g: 0.5019608, b: 0.43137255, a: 1}
 --- !u!114 &1473117742
 MonoBehaviour:
   m_ObjectHideFlags: 0
