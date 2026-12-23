@@ -101632,13 +101632,16 @@ PrefabInstance:
       addedObject: {fileID: 1179212706}
     - targetCorrespondingSourceObject: {fileID: 435276646734924360, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1179212705}
+      addedObject: {fileID: 1179212710}
     - targetCorrespondingSourceObject: {fileID: 435276646734924360, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1179212704}
+      addedObject: {fileID: 1179212709}
     - targetCorrespondingSourceObject: {fileID: 435276646734924360, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1179212703}
+      addedObject: {fileID: 1179212708}
+    - targetCorrespondingSourceObject: {fileID: 435276646734924360, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1179212707}
   m_SourcePrefab: {fileID: 100100000, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
 --- !u!4 &1179212701 stripped
 Transform:
@@ -101650,57 +101653,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 435276646734924360, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
   m_PrefabInstance: {fileID: 1179212700}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1179212703
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1179212702}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 463d08d4048166f44a64275233e9655a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
-  dialogue: {fileID: 11400000, guid: 050e0c3209fdb2d42bf845a9e02ad11a, type: 2}
-  when: 1
-  flag: Picked_Weapon
-  delay: 0.3
-  playOnce: 1
---- !u!114 &1179212704
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1179212702}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 463d08d4048166f44a64275233e9655a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
-  dialogue: {fileID: 11400000, guid: 59060b64d30d4514ea31024d8ca467d9, type: 2}
-  when: 1
-  flag: SlimesCleared
-  delay: 1
-  playOnce: 1
---- !u!114 &1179212705
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1179212702}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 463d08d4048166f44a64275233e9655a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
-  dialogue: {fileID: 11400000, guid: c5c7d44982aa3a64a9612bfc8f60ad9d, type: 2}
-  when: 0
-  flag: 
-  delay: 1
-  playOnce: 1
 --- !u!114 &1179212706
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -101719,6 +101671,78 @@ MonoBehaviour:
   byFlag:
   - requiredFlag: Arrival_Done
     dialogue: {fileID: 11400000, guid: cd9b3403741094b449fa214a22f7706b, type: 2}
+--- !u!114 &1179212707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1179212702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463d08d4048166f44a64275233e9655a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
+  dialogue: {fileID: 11400000, guid: 59060b64d30d4514ea31024d8ca467d9, type: 2}
+  when: 1
+  flag: SlimesCleared
+  delay: 1
+  playOnce: 1
+  doneFlag: Arrival_Done
+  within: 20
+--- !u!114 &1179212708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1179212702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463d08d4048166f44a64275233e9655a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
+  dialogue: {fileID: 11400000, guid: 050e0c3209fdb2d42bf845a9e02ad11a, type: 2}
+  when: 1
+  flag: Picked_Weapon
+  delay: 0.3
+  playOnce: 1
+  doneFlag: 
+  within: 0
+--- !u!114 &1179212709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1179212702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463d08d4048166f44a64275233e9655a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
+  dialogue: {fileID: 11400000, guid: c5c7d44982aa3a64a9612bfc8f60ad9d, type: 2}
+  when: 0
+  flag: 
+  delay: 1
+  playOnce: 1
+  doneFlag: 
+  within: 0
+--- !u!114 &1179212710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1179212702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0c36631bb3c5a044a944b9dc137e2b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryPresence
+  needs: 
+  goneAfter: Elda_InAshford
+  setWhenHere: 
 --- !u!1001 &1179473883
 PrefabInstance:
   m_ObjectHideFlags: 0

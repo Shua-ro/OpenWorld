@@ -88,6 +88,7 @@ public class Zones : MonoBehaviour
         Current = null;
         // Statics outlive the scenes.
         StoryFlags.Load(null);
+        HeroName.Set(null);
         leftBehind.Clear();
         GamePause.ReleaseAll();
         GamePause.Request(Instance); // until the new scene is there

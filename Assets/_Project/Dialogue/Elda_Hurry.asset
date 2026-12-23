@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b0560699f0b1e94095b201297c8b7ce, type: 3}
   m_Name: Elda_Hurry
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  mustFinish: 0
   lines:
   - speaker: ???
     portrait: {fileID: -312694736, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
     text: Please, the slimes!
     setFlag: 
     endHere: 1
+    askName: 0
     choices: []

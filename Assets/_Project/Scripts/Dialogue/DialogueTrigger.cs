@@ -14,8 +14,11 @@ public class DialogueTrigger : MonoBehaviour
     [Tooltip("For FlagSet: the story flag that starts it.")] public string flag;
     [Tooltip("Seconds to wait first (real time).")] public float delay = 1f;
     public bool playOnce = true;
+    [Tooltip("A flag the conversation sets at its end. Until it is set, the conversation starts again next time. Empty = once started is enough.")] public string doneFlag;
+    [Tooltip("Waits until the hero is this close. 0 = anywhere.")] public float within;
 
-    string PlayedFlag => "Played_" + (dialogue != null ? dialogue.name : name);
+    string PlayedFlag => !string.IsNullOrEmpty(doneFlag) ? doneFlag : "Played_" + (dialogue != null ? dialogue.name : name);
+    bool TooFar => within > 0f && Player.Instance != null && Vector2.Distance(Player.Instance.transform.position, transform.position) > within;
 
     void Start()
     {
@@ -38,9 +41,9 @@ public class DialogueTrigger : MonoBehaviour
         if (dialogue == null || (playOnce && StoryFlags.Has(PlayedFlag))) yield break;
         yield return new WaitForSecondsRealtime(delay);
         // The dialogue box lives in the UI scene (loaded alongside): wait for it, and for any open conversation.
-        while (DialogueSystem.Instance == null || DialogueSystem.Instance.IsOpen || RespawnManager.IsDying || Zones.Travelling) yield return null;
+        while (DialogueSystem.Instance == null || DialogueSystem.Instance.IsOpen || RespawnManager.IsDying || Zones.Travelling || TooFar) yield return null;
         var npc = GetComponent<NpcDialogue>();
         DialogueSystem.Instance.StartDialogue(dialogue, npc != null ? npc.DisplayName : name, npc != null ? npc.Portrait : null);
-        if (playOnce) StoryFlags.Set(PlayedFlag);
+        if (playOnce && string.IsNullOrEmpty(doneFlag)) StoryFlags.Set(PlayedFlag);
     }
 }

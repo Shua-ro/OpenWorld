@@ -8,17 +8,19 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "OpenWorld/Dialogue", fileName = "NewDialogue")]
 public class DialogueData : ScriptableObject
 {
+    [Tooltip("Esc does not close it: the story needs all of it.")] public bool mustFinish;
     public DialogueLine[] lines = new DialogueLine[0];
 }
 
 [Serializable]
 public class DialogueLine
 {
-    [Tooltip("Empty = the NPC's name.")] public string speaker;
+    [Tooltip("Empty = the NPC's name. You = the hero; shows his own name once he has said it.")] public string speaker;
     [Tooltip("Empty = the NPC's portrait.")] public Sprite portrait;
-    [TextArea(2, 4)] public string text;
+    [Tooltip("{name} = the hero's name.")] [TextArea(2, 4)] public string text;
     [Tooltip("Story flag set when this line is shown (optional).")] public string setFlag;
     [Tooltip("Ends the conversation after this line (when it has no choices).")] public bool endHere;
+    [Tooltip("The player types the hero's name after this line, then it goes on.")] public bool askName;
     [Tooltip("2-4 options. Leave empty to just continue.")] public DialogueChoice[] choices = new DialogueChoice[0];
 }
 

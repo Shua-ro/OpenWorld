@@ -605,6 +605,110 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &726186205
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 802298407}
+    m_Modifications:
+    - target: {fileID: 435276646734924360, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+      propertyPath: m_Name
+      value: Elda
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148532680659401301, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148532680659401301, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148532680659401301, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148532680659401301, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148532680659401301, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148532680659401301, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148532680659401301, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148532680659401301, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148532680659401301, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1148532680659401301, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 435276646734924360, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 726186209}
+    - targetCorrespondingSourceObject: {fileID: 435276646734924360, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 726186208}
+  m_SourcePrefab: {fileID: 100100000, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+--- !u!4 &726186206 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1148532680659401301, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+  m_PrefabInstance: {fileID: 726186205}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &726186207 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 435276646734924360, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+  m_PrefabInstance: {fileID: 726186205}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &726186208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 726186207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0c36631bb3c5a044a944b9dc137e2b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryPresence
+  needs: Arrival_Done
+  goneAfter: 
+  setWhenHere: Elda_InAshford
+--- !u!114 &726186209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 726186207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea0adbe162d36fd4aa2d172f91f889a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NpcDialogue
+  npcName: Elda
+  portrait: {fileID: 0}
+  dialogue: {fileID: 0}
+  byFlag: []
 --- !u!1 &802298406
 GameObject:
   m_ObjectHideFlags: 0
@@ -633,7 +737,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 726186206}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &948777574

@@ -1,12 +1,13 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
 /// Global NPC conversation box. Built by Tools > OpenWorld > Build Dialogue UI.
 /// Start one with StartDialogue(npc) (PlayerInteractor does this on F).
-/// Pauses the game, hides the HUD, types text out, shows choices, sets story flags.
+/// Pauses the game, hides the HUD, types text out, shows choices, asks the hero's name, sets story flags.
 /// </summary>
 public class DialogueSystem : MonoBehaviour
 {
@@ -24,13 +25,14 @@ public class DialogueSystem : MonoBehaviour
     public RectTransform choicePanel;
     public Image[] choiceRows = new Image[0];
     public TMP_Text[] choiceTexts = new TMP_Text[0];
+    public NameEntry nameEntry;
     [Tooltip("Faded out while talking (the HUD / hotbar canvas).")]
     public CanvasGroup[] hideWhileTalking = new CanvasGroup[0];
 
     [Header("Feel")]
     public float secondsPerChar = 0.035f;
     public Color choiceHighlight = new Color(1f, 0.85f, 0.55f, 0.6f);
-    [Tooltip("Used by NPCs without an NpcDialogue or conversation.")]
+    [Tooltip("Used by NPCs without an NpcDialogue.")]
     public DialogueData fallbackDialogue;
 
     public bool IsOpen { get; private set; }
@@ -67,8 +69,8 @@ public class DialogueSystem : MonoBehaviour
         StartDialogue(fallbackDialogue, npc.name, sr != null ? sr.sprite : null);
     }
 
-    public void StartDialogue(NpcDialogue npc) =>
-        StartDialogue(npc.Current != null ? npc.Current : fallbackDialogue, npc.DisplayName, npc.Portrait);
+    /// <summary>Nothing happens if this NPC has nothing to say.</summary>
+    public void StartDialogue(NpcDialogue npc) => StartDialogue(npc.Current, npc.DisplayName, npc.Portrait);
 
     public void StartDialogue(DialogueData dialogue, string speakerName, Sprite portrait)
     {
@@ -91,6 +93,7 @@ public class DialogueSystem : MonoBehaviour
         IsOpen = false;
         ClosedFrame = Time.frameCount;
         Sfx.Play(Sound.WindowClose);
+        if (nameEntry != null) nameEntry.Close();
         if (DialogueSys != null) DialogueSys.SetActive(false);
         foreach (var g in hideWhileTalking) if (g != null) { g.alpha = 1f; g.blocksRaycasts = true; }
         GamePause.Release(this);
@@ -107,14 +110,15 @@ public class DialogueSystem : MonoBehaviour
         var l = data.lines[line];
         StoryFlags.Set(l.setFlag);
 
-        if (nameText != null) nameText.text = string.IsNullOrEmpty(l.speaker) ? npcName : l.speaker;
+        // Who it is goes by the line ("You"), never by the name shown: the player may be called Elda too.
         bool playerTalks = l.speaker == "You";
+        if (nameText != null) nameText.text = playerTalks ? HeroName.Speaker : string.IsNullOrEmpty(l.speaker) ? npcName : l.speaker;
         ShowFace(npcSprite, playerTalks ? null : l.portrait != null ? l.portrait : npcPortrait);
         ShowFace(playerSprite, playerTalks ? l.portrait : null);
         // The choices sit on the right; move them left of the player's picture when it is there.
         if (choicePanel != null)
             choicePanel.anchoredPosition = new Vector2(playerSprite != null && playerSprite.enabled ? 216 : 424, choicePanel.anchoredPosition.y);
-        if (bodyText != null) { bodyText.text = l.text; bodyText.maxVisibleCharacters = 0; bodyText.ForceMeshUpdate(); }
+        if (bodyText != null) { bodyText.text = HeroName.Fill(l.text); bodyText.maxVisibleCharacters = 0; bodyText.ForceMeshUpdate(); }
         string who = string.IsNullOrEmpty(l.speaker) ? npcName : l.speaker;
         bool elda = who == "???" ? (npcName + data.name).Contains("Elda") : who != null && who.Contains("Elda"); // "???" until she says her name
         voice = playerTalks ? Sound.VoiceHero : elda ? Sound.VoiceElda : Sound.VoiceOther;
@@ -124,6 +128,7 @@ public class DialogueSystem : MonoBehaviour
         visible = 0; typeTimer = 0f; typing = true;
         SetChoices(false);
         if (continueArrow != null) continueArrow.gameObject.SetActive(false);
+        if (l.askName && HeroName.Known) FinishTyping(); // "No, wait.": straight back to typing
     }
 
     void ShowFace(Image image, Sprite face)
@@ -137,9 +142,10 @@ public class DialogueSystem : MonoBehaviour
     {
         typing = false;
         if (bodyText != null) bodyText.maxVisibleCharacters = int.MaxValue;
-        bool hasChoices = data.lines[line].choices.Length > 0;
+        bool hasChoices = data.lines[line].choices.Length > 0, asks = data.lines[line].askName && nameEntry != null;
         SetChoices(hasChoices);
-        if (continueArrow != null) continueArrow.gameObject.SetActive(!hasChoices);
+        if (asks) nameEntry.Open(HeroName.Value);
+        if (continueArrow != null) continueArrow.gameObject.SetActive(!hasChoices && !asks);
     }
 
     void Next()
@@ -160,6 +166,8 @@ public class DialogueSystem : MonoBehaviour
 
     void SetChoices(bool show)
     {
+        // A row clicked earlier stays "selected" in Unity's UI, and Enter would press it again.
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         var choices = data.lines[line].choices;
         int count = show ? Mathf.Min(choices.Length, choiceRows.Length) : 0;
         if (choicePanel != null)
@@ -170,7 +178,7 @@ public class DialogueSystem : MonoBehaviour
         for (int i = 0; i < choiceRows.Length; i++)
         {
             choiceRows[i].gameObject.SetActive(i < count);
-            if (i < count) choiceTexts[i].text = choices[i].text;
+            if (i < count) choiceTexts[i].text = HeroName.Fill(choices[i].text);
         }
         selected = 0;
         Highlight();
@@ -188,7 +196,7 @@ public class DialogueSystem : MonoBehaviour
     {
         if (!IsOpen || Time.frameCount == openedFrame) return;
 
-        if (GameInput.CancelPressed) { QuitDialogue(); return; }
+        if (GameInput.CancelPressed && !data.mustFinish) { QuitDialogue(); return; }
 
         if (typing)
         {
@@ -202,6 +210,14 @@ public class DialogueSystem : MonoBehaviour
                 if (visible >= bodyText.textInfo.characterCount) FinishTyping();
             }
             if (typing && (GameInput.AdvancePressed || GameInput.ClickPressed)) FinishTyping();
+        }
+        else if (nameEntry != null && nameEntry.IsOpen)
+        {
+            string name = nameEntry.Tick();
+            if (name == null) return;
+            HeroName.Set(name);
+            nameEntry.Close();
+            Next();
         }
         else if (choicePanel != null && choicePanel.gameObject.activeSelf)
         {

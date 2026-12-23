@@ -13,7 +13,7 @@ using UnityEngine.UI;
 /// Builds the NPC conversation box in the UI scene on its own "DialogueUI" canvas
 /// (640x360, same LiteUI art and pixel font as the inventory):
 /// bottom box, big characters standing behind it (NPC left, player right), name tab, typed text, continue arrow,
-/// and a choice panel above the box on the right. The HUD canvas fades out while talking.
+/// a choice panel above the box on the right, and the name entry in the same place. The HUD canvas fades out while talking.
 /// Safe to run again: it replaces the previous DialogueUI. The old dialogue panel is switched off.
 /// Shares the helpers in InventoryUIBuilder (partial class).
 /// </summary>
@@ -134,6 +134,8 @@ public static partial class InventoryUIBuilder
             sys.choiceTexts[i] = Label("Text", row, "", 8, 1, 176, 16, SmallText, Ink, TextAlignmentOptions.Left);
         }
 
+        sys.nameEntry = BuildNameEntry(all);
+
         // Fade the HUD / hotbar canvas while talking.
         var hud = scene.GetRootGameObjects().FirstOrDefault(g => g.name == CanvasName);
         bool hudFound = hud != null; // checked now: closing the scene below destroys it
@@ -155,6 +157,43 @@ public static partial class InventoryUIBuilder
                (!hudFound ? "Couldn't find the InventoryUI canvas: the HUD won't hide while talking.\n\n" : "") +
                "NPCs without an NpcDialogue use " + SampleDialoguePath + ".\n" +
                "To give an NPC its own lines: add NpcDialogue to it and create a conversation with Assets > Create > OpenWorld > Dialogue.";
+    }
+
+    static NameEntry BuildNameEntry(RectTransform all)
+    {
+        const float Step = 12; // from one letter to the next; the same number is in NameEntry
+        Color line = new Color32(92, 70, 58, 255);
+        var panel = Img("NameEntry", all, "Panel", 424, 150, 200, 92, true);
+        var entry = panel.gameObject.AddComponent<NameEntry>();
+        Label("Heading", panel, "Enter your name:", 16, 11, 168, 16, SmallText, Ink, TextAlignmentOptions.TopLeft);
+
+        Fill("FieldBorder", panel, 16, 28, 168, 22, line);
+        Fill("Field", panel, 17, 29, 166, 20, new Color32(214, 195, 184, 255));
+        entry.places = new Image[HeroName.MaxLength];
+        for (int i = 0; i < entry.places.Length; i++)
+            entry.places[i] = Fill("Place" + i, panel, 30 + i * Step, 45, 9, 1, line).GetComponent<Image>();
+        entry.letters = Label("Letters", panel, "", 29, 30, Step * HeroName.MaxLength, 16, SmallText, Ink, TextAlignmentOptions.TopLeft);
+
+        entry.note = Label("Note", panel, "", 16, 59, 96, 16, SmallText, new Color32(142, 42, 42, 255), TextAlignmentOptions.TopLeft);
+        var ok = Fill("Ok", panel, 152, 57, 32, 18, line);
+        var key = Fill("EnterKey", panel, 108, 59, 38, 14, line);
+        entry.okEdge = ok.GetComponent<Image>();
+        entry.keyEdge = key.GetComponent<Image>();
+        entry.okFill = Fill("Fill", ok, 1, 1, 30, 16, Color.white).GetComponent<Image>();
+        Fill("Fill", key, 1, 1, 36, 12, new Color32(214, 195, 184, 255));
+        entry.okText = Label("Text", ok, "OK", 0, 1, 32, 16, SmallText, Ink, TextAlignmentOptions.Top);
+        entry.keyText = Label("Text", key, "Enter", 0, -1, 38, 16, SmallText, Ink, TextAlignmentOptions.Top);
+
+        entry.placeEmpty = new Color32(150, 128, 110, 255);
+        entry.placeFilled = line;
+        entry.placeNext = new Color32(200, 120, 40, 255);
+        entry.okOn = new Color32(236, 205, 160, 255);
+        entry.okHover = new Color32(244, 205, 140, 255);
+        entry.okEmpty = new Color32(190, 170, 148, 255); // the panel's own colour
+        entry.textOn = Ink;
+        entry.textOff = new Color32(126, 106, 92, 255);
+        panel.gameObject.SetActive(false);
+        return entry;
     }
 
     static DialogueData SampleDialogue()

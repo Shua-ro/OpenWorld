@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,7 +9,8 @@ using UnityEngine.InputSystem;
 /// </summary>
 public static class GameInput
 {
-    static Keyboard Keys => Keyboard.current;
+    // No keyboard for the game while the player types a name: B is a letter then, not the bag.
+    static Keyboard Keys => typed == null ? Keyboard.current : null;
     static Mouse MouseDevice => Mouse.current;
 
     // --- Movement -----------------------------------------------------------
@@ -62,6 +64,35 @@ public static class GameInput
             return -1;
         }
     }
+
+    // --- Typing a name ------------------------------------------------------
+    static Action<char> typed;
+    static Keyboard typedOn;
+
+    /// <summary>Sends every character typed to <paramref name="letter"/> and switches all other keys off until StopTyping.</summary>
+    public static void StartTyping(Action<char> letter)
+    {
+        StopTyping();
+        typed = letter;
+        typedOn = Keyboard.current;
+        if (typedOn != null) typedOn.onTextInput += typed;
+    }
+
+    public static void StopTyping()
+    {
+        if (typedOn != null) typedOn.onTextInput -= typed;
+        typed = null;
+        typedOn = null;
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay() => StopTyping();
+
+    // These four work while typing. Alt+Enter is the window size, not a yes.
+    public static bool TypeConfirmPressed => Keyboard.current is { } k && !k.altKey.isPressed && (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame);
+    public static bool ErasePressed => Keyboard.current is { } k && k.backspaceKey.wasPressedThisFrame;
+    public static bool EraseHeld => Keyboard.current is { } k && k.backspaceKey.isPressed;
+    public static bool AdvanceHeld => Keyboard.current is { } k && (k.fKey.isPressed || k.spaceKey.isPressed || k.enterKey.isPressed);
 
     // --- Pointer ------------------------------------------------------------
     public static Vector2 PointerPosition => MouseDevice != null ? MouseDevice.position.ReadValue() : Vector2.zero;

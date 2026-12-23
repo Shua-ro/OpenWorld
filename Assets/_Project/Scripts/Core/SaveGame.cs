@@ -102,6 +102,7 @@ public class SaveGame : MonoBehaviour
         {
             savedAt = DateTime.UtcNow.ToString("s"),
             seconds = seconds,
+            heroName = HeroName.Value,
             zone = Zones.Current,
             position = safeSpot,
             level = player.Experience.currentLevel,
@@ -153,6 +154,7 @@ public class SaveGame : MonoBehaviour
     {
         unknown = new List<SaveData.Stack>();
         StoryFlags.Load(data.flags);
+        HeroName.Set(data.heroName);
         Zones.LoadDrops(data.drops);
 
         var player = Player.Instance;

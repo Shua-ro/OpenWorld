@@ -5,7 +5,7 @@ public class NpcDialogue : MonoBehaviour
 {
     public string npcName;
     [Tooltip("Empty = the NPC's own sprite.")] public Sprite portrait;
-    public DialogueData dialogue;
+    [Tooltip("Empty = has nothing to say: F does nothing.")] public DialogueData dialogue;
     [Tooltip("Later conversations: the LAST one whose flag is set plays instead of the default.")]
     public FlagDialogue[] byFlag = new FlagDialogue[0];
 

@@ -12,28 +12,123 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b0560699f0b1e94095b201297c8b7ce, type: 3}
   m_Name: Elda_AfterFight
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  mustFinish: 1
   lines:
   - speaker: ???
-    portrait: {fileID: -1355008918, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    portrait: {fileID: -1823651473, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
     text: You... you actually beat them.
     setFlag: 
     endHere: 0
-    choices: []
-  - speaker: Elda
-    portrait: {fileID: -1355008918, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
-    text: I'm Elda, the priestess from the village down the road. I'm the one who summoned you.
-    setFlag: 
-    endHere: 0
+    askName: 0
     choices: []
   - speaker: You
-    portrait: {fileID: 785051646, guid: a92adde1c63de514c8fa586013dcc30b, type: 3}
-    text: <i>(Elda...? Why does that name sound familiar?)</i>
+    portrait: {fileID: 1922452906, guid: a92adde1c63de514c8fa586013dcc30b, type: 3}
+    text: Okay. Who are you, and where am I?
     setFlag: 
     endHere: 0
+    askName: 0
+    choices: []
+  - speaker: Elda
+    portrait: {fileID: -1628539144, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    text: I'm Elda. You're near Ashford, my village.
+    setFlag: 
+    endHere: 0
+    askName: 0
+    choices: []
+  - speaker: You
+    portrait: {fileID: -1119205341, guid: d77f86f64833c0d41aeb76d3f02502bf, type: 3}
+    text: <i>(Ashford. Like the game. Ha.)</i>
+    setFlag: 
+    endHere: 0
+    askName: 0
+    choices: []
+  - speaker: You
+    portrait: {fileID: 852827496, guid: b53e2d30c2a58b546b53cf195fa018c1, type: 3}
+    text: <i>(...Ha.)</i>
+    setFlag: 
+    endHere: 0
+    askName: 0
+    choices: []
+  - speaker: Elda
+    portrait: {fileID: -312694736, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    text: I thought I was going to die. I just... begged for someone. And then you were there.
+    setFlag: 
+    endHere: 0
+    askName: 0
+    choices: []
+  - speaker: You
+    portrait: {fileID: 2063929372, guid: 48e26dab415140f4da320eeee9a1dfb2, type: 3}
+    text: ...I heard you.
+    setFlag: 
+    endHere: 0
+    askName: 0
     choices: []
   - speaker: Elda
     portrait: {fileID: -1355008918, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
-    text: You must have so many questions. Come to the village, it isn't safe out here.
+    text: You heard me. You actually heard me!
+    setFlag: 
+    endHere: 0
+    askName: 0
+    choices: []
+  - speaker: Elda
+    portrait: {fileID: -1628539144, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    text: What do I call you?
+    setFlag: 
+    endHere: 0
+    askName: 1
+    choices: []
+  - speaker: Elda
+    portrait: {fileID: -1628539144, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    text: So your name is {name}?
+    setFlag: 
+    endHere: 0
+    askName: 0
+    choices:
+    - text: Yes.
+      goTo: 10
+      setFlag: 
+    - text: No, wait.
+      goTo: 8
+      setFlag: 
+  - speaker: Elda
+    portrait: {fileID: -1628539144, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    text: '{name}... That''s a good name.'
+    setFlag: 
+    endHere: 0
+    askName: 0
+    choices: []
+  - speaker: You
+    portrait: {fileID: 1922452906, guid: a92adde1c63de514c8fa586013dcc30b, type: 3}
+    text: Can you send me back?
+    setFlag: 
+    endHere: 0
+    askName: 0
+    choices: []
+  - speaker: Elda
+    portrait: {fileID: -1628539144, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    text: ...I don't know how. I'm sorry.
+    setFlag: 
+    endHere: 0
+    askName: 0
+    choices: []
+  - speaker: Elda
+    portrait: {fileID: -1628539144, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    text: But I know someone who might.
+    setFlag: 
+    endHere: 0
+    askName: 0
+    choices: []
+  - speaker: You
+    portrait: {fileID: 1922452906, guid: a92adde1c63de514c8fa586013dcc30b, type: 3}
+    text: Where?
+    setFlag: 
+    endHere: 0
+    askName: 0
+    choices: []
+  - speaker: Elda
+    portrait: {fileID: -1628539144, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    text: In Ashford. It's just down the road ahead.
     setFlag: Arrival_Done
     endHere: 1
+    askName: 0
     choices: []

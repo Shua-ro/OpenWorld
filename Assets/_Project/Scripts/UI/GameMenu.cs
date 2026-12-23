@@ -325,7 +325,8 @@ public class GameMenu : MonoBehaviour
     {
         SaveData save = saves[i];
         bool asking = deleting == i, filled = states[i] != SaveFiles.State.Empty;
-        row.top.text = save != null ? $"Level {save.level} Swordsman" : "";
+        string name = save != null ? HeroName.Clean(save.heroName) : "";
+        row.top.text = save == null ? "" : name != "" ? $"{name}  Level {save.level}" : $"Level {save.level} Swordsman";
         row.top.color = on ? Hot : Normal;
         row.bottom.text = asking ? "Delete for good?" : save != null ? $"{Zones.NameOf(save.zone)}  {Played(save.seconds)}" : "";
         row.bottom.color = asking ? Red : Dim;
