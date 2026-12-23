@@ -29,6 +29,8 @@ public class ClearingScene : MonoBehaviour
     public Transform spawn;
     public SpriteRenderer waker;   // the lying hero, shown instead of the real one
     public Sprite[] wakeFrames;    // 0 asleep, 1 eyes open, 2 rising, 3 looks right, 4 blink, 5 looks left, 6 crouching up, 7 side, 8 front
+    public SpriteRenderer circle;  // glows while he sleeps, then goes out as in the prologue video
+    public Light2D circleLight;
     public SpriteRenderer groundText;
     public Light2D wordsLight;     // moonlight on them
     public Material unlit, smoke;
@@ -46,6 +48,11 @@ public class ClearingScene : MonoBehaviour
     public Light2D stoneLight;
     public DialogueData stoneTalk, ashfordTalk;
     public string stoneZone = "Village", stoneAltar = "Waypoint_ToRoad";
+
+    // The end of the prologue video: it glows, goes out in six steps, and only a faint dark trace is left.
+    const float CircleGlows = 1f, CircleFades = 2.6f, CircleBright = 0.6f, CircleDim = 0.22f;
+    const int CircleSteps = 6;
+    static readonly Color CircleTrace = new Color(0.13f, 0.15f, 0.24f, 0.3f);
 
     const float StoneReach = 1.9f, StoneBrightness = 0.8f;
 
@@ -78,6 +85,7 @@ public class ClearingScene : MonoBehaviour
 
         waker.enabled = false;
         wordsLight.enabled = groundText.enabled = Has(Awake_);
+        GlowCircle(Has(Awake_) ? 0f : 1f);
         SetAsleep(firstGroup, true);
         SetAsleep(restGroup, true);
         foreach (var h in GetComponentsInChildren<Health>()) h.Damaged += OnSlimeHurt;
@@ -163,7 +171,8 @@ public class ClearingScene : MonoBehaviour
     IEnumerator WakeUp()
     {
         Waypoint.MovePlayer(spawn.position);
-        yield return Show((0, 1.6f), (1, 0.8f), (0, 0.12f), (1, 0.6f), (2, 0.15f), (3, 0.6f));
+        yield return FadeCircle();
+        yield return Show((0, 0.8f), (1, 0.8f), (0, 0.12f), (1, 0.6f), (2, 0.15f), (3, 0.6f));
         yield return Say(wakeTalk);
         yield return Show((5, 0.8f), (3, 0.8f), (4, 0.12f), (3, 0.3f));
         yield return Say(lookTalk);
@@ -191,6 +200,26 @@ public class ClearingScene : MonoBehaviour
 
         StopRunning();
         StoryFlags.Set(Awake_); // only now: a save made before starts from the beginning
+    }
+
+    void GlowCircle(float glow)
+    {
+        circle.color = Color.Lerp(CircleTrace, Color.white, glow);
+        circleLight.intensity = Mathf.Lerp(CircleDim, CircleBright, glow);
+    }
+
+    IEnumerator FadeCircle()
+    {
+        for (float t = 0f; t < CircleGlows; t += Time.unscaledDeltaTime)
+        {
+            GlowCircle((int)(t * 3f) % 2 == 0 ? 1f : 0.9f);
+            yield return null;
+        }
+        for (int step = 1; step <= CircleSteps; step++)
+        {
+            GlowCircle(1f - (float)step / CircleSteps);
+            yield return Wait(CircleFades / CircleSteps);
+        }
     }
 
     // The camera moves in a little on the hero. The pixel-perfect camera only knows whole steps, so it rests meanwhile.

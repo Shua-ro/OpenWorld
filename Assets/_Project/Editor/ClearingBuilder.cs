@@ -60,6 +60,7 @@ public static class ClearingBuilder
         // ---- magic circle (glows by itself, so the night doesn't touch it) and carved words, flat on the ground
         var circle = Flat(root, "MagicCircle", Picture("MagicCircle"), home + new Vector3(-0.15f, -0.31f), 1);
         circle.sharedMaterial = unlit;
+        s.circle = circle;
         s.groundText = Flat(root, "GroundText", Picture("Ground_Text"), home + new Vector3(0f, 3.3f), 1);
 
         // ---- four pillars around it
@@ -111,7 +112,7 @@ public static class ClearingBuilder
         s.nightLights = new GameObject("NightLights");
         s.nightLights.transform.SetParent(root, false);
         var lights = s.nightLights.transform;
-        Light(lights, "CircleLight", circle.transform.position, new Color(0.72f, 0.68f, 1f), 0.6f, 5f);
+        s.circleLight = Light(lights, "CircleLight", circle.transform.position, new Color(0.72f, 0.68f, 1f), 0.6f, 5f);
         s.wordsLight = Light(lights, "WordsLight", s.groundText.transform.position, new Color(0.7f, 0.76f, 1f), 0.6f, 5.5f);
         Light(lights, "RockLight", s.rock.transform.position + Vector3.up * 0.5f, new Color(0.8f, 0.82f, 1f), 0.6f, 3.2f);
 
@@ -124,6 +125,8 @@ public static class ClearingBuilder
             (null, "ASHFORD\nSpeak your name to pass."), ("shocked", "(The letters are glowing...)"));
         s.ashfordTalk = Talk("Clearing_Ashford", ("serious", "(Ashford... I know that name.)"));
 
+        MapSorting.Sort(scene);
+        MapShadows.Props(scene);
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
         HideElda();
