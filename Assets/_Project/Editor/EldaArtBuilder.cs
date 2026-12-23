@@ -38,7 +38,7 @@ public static class EldaArtBuilder
         ["Elda_AfterFight"] = new[]
         {
             "surprised", "serious", "calm", "awkward_laugh", "frozen_smile", "worried", "resolute", "happy",
-            "calm", "calm", "calm", "serious", "calm" /* guilty, once she has that picture */, "calm", "serious", "calm",
+            "calm", "calm", "calm", "serious", "worried" /* guilty, once she has that picture */, "calm", "serious", "calm",
         },
         ["Elda_Idle"] = new[] { "calm" },
     };
