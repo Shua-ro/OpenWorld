@@ -93,7 +93,7 @@ public class GiantSlime : MonoBehaviour
 
     void OnDamaged(float amount, Vector2? from)
     {
-        // SOUND: the boss is hit
+        Sfx.Play(Sound.BossHit);
         Vector2 middle = (Vector2)transform.position + Vector2.up * 0.9f;
         Vector2 at = from.HasValue ? Vector2.MoveTowards(from.Value, middle, 0.8f) : middle;
         SlimeSplash.Show(at, new Vector2(1.4f, 1f), 5);
@@ -148,9 +148,10 @@ public class GiantSlime : MonoBehaviour
     IEnumerator Jump()
     {
         Show(Pose.Squash);
+        Sfx.Play(Sound.BossWarn);
         yield return new WaitForSeconds(jumpSquash);
 
-        // SOUND: jump
+        Sfx.Play(Sound.BossJump);
         Show(Pose.Rise);
         solid.enabled = false;
         shadow.sprite = smallShadow;
@@ -174,7 +175,7 @@ public class GiantSlime : MonoBehaviour
         }
         Destroy(ring.gameObject);
 
-        // SOUND: landing
+        Sfx.Play(Sound.BossLand);
         MoveTo(target);
         body.transform.localPosition = Vector3.zero;
         shadow.sprite = bigShadow;
@@ -198,9 +199,10 @@ public class GiantSlime : MonoBehaviour
     IEnumerator Spit()
     {
         Show(Pose.Puff);
+        Sfx.Play(Sound.BossWarn);
         yield return new WaitForSeconds(spitPuff);
 
-        // SOUND: spit
+        Sfx.Play(Sound.BossSpit);
         Show(Pose.Spit);
         Vector2 mouth = (Vector2)transform.position + Vector2.up * 1.1f;
         Vector2[] targets = SpitSpots();
@@ -226,7 +228,7 @@ public class GiantSlime : MonoBehaviour
             yield return null;
         }
 
-        // SOUND: blobs land
+        Sfx.Play(Sound.Splat);
         bool hit = false; // one volley hurts once
         for (int i = 0; i < targets.Length; i++)
         {
@@ -269,6 +271,7 @@ public class GiantSlime : MonoBehaviour
 
         // Line up with the hero's row.
         Show(Pose.Aim, !toRight);
+        Sfx.Play(Sound.BossWarn);
         for (float t = 0f; t < rushLineUp; t += Time.deltaTime)
         {
             float row = Mathf.Clamp(HeroFeet.y - LaneMiddle, floor.yMin + LaneHalf - LaneMiddle, floor.yMax - LaneHalf - LaneMiddle);
@@ -291,7 +294,7 @@ public class GiantSlime : MonoBehaviour
             yield return null;
         }
 
-        // SOUND: rush
+        Sfx.Play(Sound.BossRush);
         solid.isTrigger = true; // it may not shove someone who stepped out of the lane
         Loop(Rushing, 10f, !toRight);
         StretchLane(full, start.x, middle, length, toRight);
@@ -311,7 +314,8 @@ public class GiantSlime : MonoBehaviour
         Destroy(back.gameObject);
         Destroy(full.gameObject);
 
-        // SOUND: hits the wall
+        Sfx.Stop(Sound.BossRush);
+        Sfx.Play(Sound.BossLand);
         solid.isTrigger = false;
         Show(Pose.Land, !toRight);
         SlimeSplash.Show(new Vector2(end + (toRight ? 1.6f : -1.6f), middle), new Vector2(2f, 2.4f), 18);
@@ -339,7 +343,7 @@ public class GiantSlime : MonoBehaviour
     IEnumerator Split()
     {
         split = true;
-        // SOUND: small slimes break off
+        Sfx.Play(Sound.BossSplit);
         Show(Pose.Hurt);
         yield return new WaitForSeconds(0.4f);
         Show(Pose.Land);

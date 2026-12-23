@@ -54,7 +54,10 @@ public class EquipmentManager : MonoBehaviour
 
         // Only items made for this slot can go in it.
         if (!hand.IsEmpty && SlotIndex(hand.Item.equipSlot) != index)
+        {
+            Sfx.Play(Sound.Refused);
             return;
+        }
 
         Item old = equipped[index];
 

@@ -56,6 +56,11 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] Feel: is Twin Dash easy to control, and does Cutting Dash read as an attack?
 - [ ] Feel: each level needs 40% more XP than the last (level 2 = 3 slimes, level 5 = 21 in total). Right pace once there are more enemies?
 
+## Mana stones
+- [ ] All seven in the bag, hotbar and craft grid: the moving ones play, tooltips read well, stacks and drops work
+- [ ] Save and load with every grade in the bag and on the ground
+- [ ] S stone: its light sorts correctly with the hero in front of and behind it; seen in the dungeon
+
 ## World
 - [x] The player can't get into the forest anywhere from the altar to the village (2026-12-22)
 
@@ -99,3 +104,16 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] Potion limit: a chest with a potion when carrying 5 (stays closed, says why), potions in the crafting grid or on the cursor count too
 - [ ] After a refused potion: drink one and step on it again
 - [ ] On a window smaller than 1080p, and in a real build (.exe)
+
+## Sounds and settings
+- [ ] By ear, in real play: does each sound fit what happens, and is any too loud, too quiet or tiring after ten minutes?
+- [ ] By ear: does a sound come late after the click or the hit? (Then try Project Settings > Audio > DSP Buffer Size: Good latency)
+- [ ] By ear: footsteps match the walk and the sprint, on grass and on stone, and are silent against a wall
+- [ ] A big fight (four slimes, dash, crits, a level up) stays clear, and nothing cuts off the level up
+- [ ] A whole boss fight by ear: the gurgle before each attack helps, and the rush stops at the wall
+- [ ] Refused sounds: full life, no potions, five potions, full bag (now also says so), wrong equipment slot, a skill that can't be taken
+- [ ] The skills Third Strike, Unbroken and Riposte sound right
+- [ ] Settings: the volume stays after closing the game, and is the same in every save slot
+- [ ] In a real build (.exe): fullscreen and window, both ways, also with Alt+Enter, on the second screen, and after a restart
+- [ ] The window size: every menu, the bag and the skill tree still fit
+- [ ] Silent when the game is not the active window

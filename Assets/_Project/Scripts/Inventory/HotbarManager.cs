@@ -67,7 +67,10 @@ public class HotbarManager : MonoBehaviour
 
         int pressed = GameInput.HotbarSlotPressed;
         if (pressed >= 0 && pressed < Slots.Count && pressed != currentSelected)
+        {
             Select(pressed);
+            Sfx.Play(Sound.MenuMove);
+        }
 
         bool hidden = SkillTreeScreen.Instance != null && SkillTreeScreen.Instance.IsOpen;
         if (GameInput.DropItemPressed && !hidden && !Zones.Travelling)
@@ -93,15 +96,22 @@ public class HotbarManager : MonoBehaviour
             from = inventoryManager.Slots;
             slot = FindPotion(from);
         }
-        if (slot < 0) { FloatingText.Show(above, "No potions", RefusedColor); return; }
+        if (slot < 0) { Refuse(above, "No potions"); return; }
 
         Health health = player.Health;
         float before = health.CurrentHealth;
-        if (before >= health.maxHealth) { FloatingText.Show(above, "Life is full", RefusedColor); return; }
+        if (before >= health.maxHealth) { Refuse(above, "Life is full"); return; }
 
         health.Heal(from.GetItem(slot).heals);
         from.RemoveOne(slot);
         FloatingText.Show(above, "+" + Mathf.RoundToInt(health.CurrentHealth - before), HealColor);
+        Sfx.Play(Sound.Potion);
+    }
+
+    static void Refuse(Vector3 above, string why)
+    {
+        FloatingText.Show(above, why, RefusedColor);
+        Sfx.Play(Sound.Refused);
     }
 
     static int FindPotion(ItemSlots slots)
@@ -182,8 +192,9 @@ public class HotbarManager : MonoBehaviour
         Item item = Slots.GetItem(index);
         if (item == null) return;
 
-        if (ItemDropper.DropInFrontOfPlayer(item))
-            Slots.RemoveOne(index);
+        if (!ItemDropper.DropInFrontOfPlayer(item)) return;
+        Slots.RemoveOne(index);
+        Sfx.Play(Sound.Click);
     }
 
     public void Select(int index)

@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// Tools > OpenWorld > Build Game Menu: rebuilds the title screen and pause menu (the GameMenu
+/// Tools > OpenWorld > Build Game Menu: rebuilds the title screen, pause menu and settings (the GameMenu
 /// canvas) in the Bootstrap scene, in 640x360 art pixels. Safe to run again.
 /// </summary>
 public static class GameMenuBuilder
@@ -69,30 +69,53 @@ public static class GameMenuBuilder
         menu.airFrames = air;
         menu.heroFrames = hero;
 
-        menu.titleRows = new GameMenu.Row[SaveFiles.Slots + 1];
+        menu.titleRows = new GameMenu.Row[SaveFiles.Slots + 2];
         for (int i = 0; i < SaveFiles.Slots; i++)
         {
-            var row = PlateRow("Slot" + (i + 1), title, 160, 182 + i * 40, 320, 34, "New game");
+            var row = PlateRow("Slot" + (i + 1), title, 160, 174 + i * 40, 320, 34, "New game");
             row.top = Text("Top", row.box, "", 12, 2, 200, 16, 16, Light, TextAlignmentOptions.Left);
             row.bottom = Text("Bottom", row.box, "", 12, 15, 220, 16, 16, Dim, TextAlignmentOptions.Left);
             row.action = Text("Action", row.box, "", 150, 9, 104, 16, 16, Hot, TextAlignmentOptions.Right);
             row.delete = Text("Delete", row.box, "", 262, 4, 52, 26, 16, Dim, TextAlignmentOptions.Center);
             menu.titleRows[i] = row;
         }
-        var quit = Rect("Quit", title, 280, 312, 80, 24);
-        menu.titleRows[SaveFiles.Slots] = new GameMenu.Row { box = quit, middle = Text("Text", quit, "Quit", 0, 4, 80, 16, 16, Dim, TextAlignmentOptions.Center) };
+        string[] under = { "Settings", "Quit" };
+        for (int i = 0; i < under.Length; i++)
+        {
+            var box = Rect(under[i], title, 280, 296 + i * 20, 80, 20);
+            menu.titleRows[SaveFiles.Slots + i] = new GameMenu.Row { box = box, middle = Text("Text", box, under[i], 0, 2, 80, 16, 16, Dim, TextAlignmentOptions.Center) };
+        }
 
-        Text("Hint", title, "W S  Choose      F  Confirm", 160, 338, 320, 16, 16, Dim, TextAlignmentOptions.Center);
+        Text("Hint", title, "W S  Choose      F  Confirm", 160, 340, 320, 16, 16, Dim, TextAlignmentOptions.Center);
 
         // ---- pause
         var pause = Panel(root, "Pause", new Color32(14, 18, 34, 200));
         menu.pausePanel = pause.gameObject;
         Text("Name", pause, "PAUSED", 160, 80, 320, 48, 48, Light, TextAlignmentOptions.Center);
-        string[] rows = { "Resume", "Save and go to menu", "Save and quit" };
+        string[] rows = { "Resume", "Settings", "Save and go to menu", "Save and quit" };
         menu.pauseRows = rows.Select((r, i) => PlateRow(r, pause, 222, 150 + i * 30, 196, 22, r)).ToArray();
-        menu.pauseNote = Text("Note", pause, "", 120, 248, 400, 16, 16, Dim, TextAlignmentOptions.Center);
+        menu.pauseNote = Text("Note", pause, "", 120, 278, 400, 16, 16, Dim, TextAlignmentOptions.Center);
+
+        // ---- settings (GameMenu colours it: solid over the title, see-through over the game)
+        var settings = Panel(root, "Settings", Night);
+        menu.settingsPanel = settings.gameObject;
+        Text("Name", settings, "SETTINGS", 160, 80, 320, 48, 48, Light, TextAlignmentOptions.Center);
+        var sound = SettingRow("Sound", settings, 150);
+        sound.action = Text("Value", sound.box, "", 246, 0, 38, 22, 16, Dim, TextAlignmentOptions.Right);
+        menu.volumePips = new Image[GameSettings.MaxVolume];
+        for (int i = 0; i < menu.volumePips.Length; i++)
+        {
+            var take = Rect("Step" + (i + 1), sound.box, 114 + i * 12, 0, 12, 22);
+            menu.volumePips[i] = Rect("Pip", take, 2, 6, 9, 10).gameObject.AddComponent<Image>();
+            menu.volumePips[i].raycastTarget = false;
+        }
+        var screen = SettingRow("Screen", settings, 180);
+        screen.action = Text("Value", screen.box, "", 116, 0, 117, 22, 16, Dim, TextAlignmentOptions.Center);
+        menu.settingsRows = new[] { sound, screen, PlateRow("Back", settings, 222, 216, 196, 22, "Back") };
+        Text("Hint", settings, "W S  Choose      A D  Change      Esc  Back", 120, 250, 400, 16, 16, Dim, TextAlignmentOptions.Center);
 
         title.gameObject.SetActive(false);
+        settings.gameObject.SetActive(false);
         pause.gameObject.SetActive(false);
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
@@ -117,6 +140,17 @@ public static class GameMenuBuilder
                 line.raycastTarget = false;
             }
         }
+    }
+
+    // The name on the left, and a < and > (with room to click them) around where the value goes.
+    static GameMenu.Row SettingRow(string name, RectTransform parent, float y)
+    {
+        var row = PlateRow(name, parent, 172, y, 296, 22, name);
+        row.middle.alignment = TextAlignmentOptions.Left;
+        row.middle.rectTransform.anchoredPosition = new Vector2(12f, 0f);
+        row.top = Text("Less", row.box, "<", 97, 0, 16, 22, 16, new Color32(108, 207, 227, 255), TextAlignmentOptions.Center);
+        row.bottom = Text("More", row.box, ">", 234, 0, 16, 22, 16, new Color32(108, 207, 227, 255), TextAlignmentOptions.Center);
+        return row;
     }
 
     static GameMenu.Row PlateRow(string name, RectTransform parent, float x, float y, float w, float h, string text)

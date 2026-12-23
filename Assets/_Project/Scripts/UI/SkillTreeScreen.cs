@@ -62,6 +62,7 @@ public class SkillTreeScreen : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         {
             Deselect();
             if (skills != null) skills.ResetTree();
+            Sfx.Play(Sound.Click);
         });
         panel.SetActive(false);
     }
@@ -80,6 +81,7 @@ public class SkillTreeScreen : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         skills = PlayerSkills.Instance;
         if (IsOpen || skills == null) return;
         IsOpen = true;
+        Sfx.Play(Sound.WindowOpen);
         GamePause.Request(this);
         panel.SetActive(true);
 
@@ -101,6 +103,7 @@ public class SkillTreeScreen : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     {
         if (!IsOpen) return;
         IsOpen = false;
+        Sfx.Play(Sound.WindowClose);
         if (skills != null) skills.Changed -= Redraw;
         if (panel != null) panel.SetActive(false);
         GamePause.Release(this);
@@ -187,7 +190,9 @@ public class SkillTreeScreen : MonoBehaviour, IBeginDragHandler, IDragHandler, I
             button.onClick.AddListener(() =>
             {
                 Deselect();
+                if (skills.IsTaken(index)) return;
                 skills.Take(index);
+                Sfx.Play(skills.IsTaken(index) ? Sound.Learn : Sound.Refused);
             });
             var hover = image.gameObject.AddComponent<SkillNodeHover>();
             hover.view = this;

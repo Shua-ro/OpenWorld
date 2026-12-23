@@ -266,6 +266,7 @@ public class PlayerSkills : MonoBehaviour
         }
 
         if (!enemy.TakeDamage(damage, (Vector2)transform.position)) return;
+        Sfx.Play(crit ? Sound.Crit : Sound.Hit);
         if (crit) stats.CritFeedback(enemy);
         if (enemy.IsDead && health != null && Has("KSN2")) health.Heal(health.maxHealth * BreathShare);
     }
@@ -320,6 +321,7 @@ public class PlayerSkills : MonoBehaviour
     void OnDamaged(float amount, Vector2? from)
     {
         lastHitAt = Time.time;
+        if (health.CurrentHealth > 0f) Sfx.Play(Sound.Hurt); // the last hit has its own sound, in RespawnManager
 
         // Only queued: hitting back here would run in the middle of TakeDamage.
         if (health.CurrentHealth <= 0f || !Has("KSN1") || Time.time < riposteReadyAt) return;
@@ -334,6 +336,7 @@ public class PlayerSkills : MonoBehaviour
         unbrokenReadyAt = Time.time + UnbrokenCooldown;
         health.MakeInvulnerable(UnbrokenSafe);
         unbrokenRing ??= NewRing();
+        Sfx.Play(Sound.Unbroken);
         unbrokenRing.Play(UnbrokenGold, 1.5f);
         return health.maxHealth * UnbrokenLife;
     }

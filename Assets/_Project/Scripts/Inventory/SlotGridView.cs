@@ -64,9 +64,19 @@ public class SlotGridView
 
             Button button = slot.GetComponent<Button>();
             int index = i; // capture a copy for the click listener
-            if (button != null) button.onClick.AddListener(() => onClick(index));
+            if (button != null) button.onClick.AddListener(() => Click(index, onClick));
             else Debug.LogError($"{slot.name} has no Button component", slot);
         }
+    }
+
+    // Heard only when the click moved something.
+    void Click(int index, Action<int> onClick)
+    {
+        Sprite icon = icons[index] != null ? icons[index].sprite : null;
+        string count = countTexts[index] != null ? countTexts[index].text : null;
+        onClick(index);
+        if ((icons[index] != null && icons[index].sprite != icon) || (countTexts[index] != null && countTexts[index].text != count))
+            Sfx.Play(Sound.Click);
     }
 
     /// <summary>All direct children of each row, in order.</summary>

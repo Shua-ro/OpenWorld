@@ -34,6 +34,9 @@ public static class GameInput
     public static bool MenuUpPressed => Keys != null && (Keys.wKey.wasPressedThisFrame || Keys.upArrowKey.wasPressedThisFrame);
     public static bool MenuDownPressed => Keys != null && (Keys.sKey.wasPressedThisFrame || Keys.downArrowKey.wasPressedThisFrame);
 
+    public static bool MenuLeftPressed => Keys != null && (Keys.aKey.wasPressedThisFrame || Keys.leftArrowKey.wasPressedThisFrame);
+    public static bool MenuRightPressed => Keys != null && (Keys.dKey.wasPressedThisFrame || Keys.rightArrowKey.wasPressedThisFrame);
+
     public static bool InteractHeld => Keys != null && Keys.fKey.isPressed;
 
     // --- Inventory ----------------------------------------------------------

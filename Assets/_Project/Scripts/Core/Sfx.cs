@@ -1,0 +1,151 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>Every sound effect. The name is the file: Resources/Sounds/Hit.wav, or Hit_1.wav, Hit_2.wav... for one
+/// that sounds a little different each time.</summary>
+public enum Sound
+{
+    Swing, HeavySwing, Hit, Crit, EnemyDeath,
+    Hurt, HeroDeath, Dash, StepGrass, StepStone, LevelUp, Unbroken, Potion,
+    Pickup, Refused, Chest, Travel, Arrive, Learn,
+    MenuMove, Click, WindowOpen, WindowClose,
+    BossWake, BossHit, BossWarn, BossJump, BossLand, BossSpit, Splat, BossRush, BossSplit, BossDie, BossBurst,
+}
+
+/// <summary>
+/// The one place that plays sounds: Sfx.Play(Sound.Hit). Works from anywhere, also while the game is paused.
+/// How loud each sound is, is baked into its file by Tools/Sounds/make_sounds.py; the player's volume is in GameSettings.
+/// It makes itself when the game starts and stays through every scene.
+/// </summary>
+public class Sfx : MonoBehaviour
+{
+    const int Voices = 16;           // more at once and the oldest stops
+    const float Gap = 0.05f;         // the same sound twice in this time is heard once: five slimes hit by one swing
+    const float FadeTime = 0.08f;    // for Stop, so it doesn't click
+    const float Vary = 0.04f;        // pitch, up or down
+
+    // Heard often: never exactly the same twice.
+    static readonly HashSet<Sound> Varied = new HashSet<Sound>
+    {
+        Sound.Swing, Sound.HeavySwing, Sound.Hit, Sound.Crit, Sound.EnemyDeath, Sound.Hurt, Sound.Dash,
+        Sound.StepGrass, Sound.StepStone, Sound.BossHit, Sound.BossWarn, Sound.BossLand, Sound.Splat,
+    };
+
+    class Voice
+    {
+        public AudioSource source;
+        public Sound sound;
+        public float started, volume, fade; // fade: 0 = no, else seconds left
+    }
+
+    static Sfx instance;
+
+    AudioClip[][] clips;
+    int[] lastTake;
+    float[] lastAt;
+    readonly Voice[] voices = new Voice[Voices];
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay() => instance = null;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void Begin()
+    {
+        var go = new GameObject("Sfx");
+        DontDestroyOnLoad(go);
+        instance = go.AddComponent<Sfx>();
+    }
+
+    void Awake()
+    {
+        var names = Enum.GetNames(typeof(Sound));
+        clips = new AudioClip[names.Length][];
+        lastTake = new int[names.Length];
+        lastAt = new float[names.Length];
+
+        var found = new Dictionary<string, List<AudioClip>>();
+        foreach (var clip in Resources.LoadAll<AudioClip>("Sounds"))
+        {
+            string key = clip.name.Split('_')[0];
+            if (!found.TryGetValue(key, out var takes)) found[key] = takes = new List<AudioClip>();
+            takes.Add(clip);
+        }
+        for (int i = 0; i < names.Length; i++)
+        {
+            lastAt[i] = -1f;
+            clips[i] = found.TryGetValue(names[i], out var takes) ? takes.ToArray() : new AudioClip[0];
+            if (clips[i].Length == 0) Debug.LogWarning($"[Sfx] No sound file for {names[i]} in Resources/Sounds.");
+        }
+
+        for (int i = 0; i < Voices; i++)
+        {
+            var source = gameObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 0f; // the same everywhere on the screen
+            voices[i] = new Voice { source = source };
+        }
+    }
+
+    /// <summary>Play a sound. <paramref name="volume"/> below 1 makes this one softer.</summary>
+    public static void Play(Sound sound, float volume = 1f)
+    {
+        if (instance != null) instance.PlayNow(sound, volume);
+    }
+
+    /// <summary>Fade a sound out at once, if it is playing.</summary>
+    public static void Stop(Sound sound)
+    {
+        if (instance == null) return;
+        foreach (var v in instance.voices)
+            if (v.sound == sound && v.source.isPlaying && v.fade <= 0f) v.fade = FadeTime;
+    }
+
+    void PlayNow(Sound sound, float volume)
+    {
+        int id = (int)sound;
+        AudioClip[] takes = clips[id];
+        float now = Time.unscaledTime;
+        if (takes.Length == 0 || now - lastAt[id] < Gap) return;
+        lastAt[id] = now;
+
+        if (sound == Sound.WindowOpen) Stop(Sound.WindowClose); // from one window to the next
+
+        int take = UnityEngine.Random.Range(0, takes.Length);
+        if (takes.Length > 1 && take == lastTake[id]) take = (take + 1) % takes.Length;
+        lastTake[id] = take;
+
+        Voice v = FreeVoice();
+        v.sound = sound;
+        v.started = now;
+        v.volume = volume;
+        v.fade = 0f;
+        v.source.clip = takes[take];
+        v.source.volume = volume;
+        v.source.pitch = Varied.Contains(sound) ? UnityEngine.Random.Range(1f - Vary, 1f + Vary) : 1f;
+        v.source.Play();
+    }
+
+    // A silent one, else the oldest. Nothing may cut off the level up.
+    Voice FreeVoice()
+    {
+        Voice oldest = null;
+        foreach (var v in voices)
+        {
+            if (!v.source.isPlaying) return v;
+            if (v.sound != Sound.LevelUp && (oldest == null || v.started < oldest.started)) oldest = v;
+        }
+        return oldest ?? voices[0];
+    }
+
+    void Update()
+    {
+        foreach (var v in voices)
+        {
+            if (v.fade <= 0f) continue;
+            v.fade -= Time.unscaledDeltaTime;
+            if (v.fade <= 0f) v.source.Stop();
+            else v.source.volume = v.volume * v.fade / FadeTime;
+        }
+    }
+}

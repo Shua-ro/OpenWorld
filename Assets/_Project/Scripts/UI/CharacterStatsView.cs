@@ -41,9 +41,9 @@ public class CharacterStatsView : MonoBehaviour
         for (int i = 0; i < plusButtons.Length; i++)
         {
             var stat = (Stat)i;
-            plusButtons[i].onClick.AddListener(() => { if (stats != null) stats.Spend(stat); });
+            plusButtons[i].onClick.AddListener(() => { if (stats != null) { stats.Spend(stat); Sfx.Play(Sound.Learn); } });
         }
-        undoButton.onClick.AddListener(() => { if (stats != null) stats.Undo(); });
+        undoButton.onClick.AddListener(() => { if (stats != null) { stats.Undo(); Sfx.Play(Sound.Click); } });
     }
 
     // The tab is only opened by the player, so both scenes are loaded by now.

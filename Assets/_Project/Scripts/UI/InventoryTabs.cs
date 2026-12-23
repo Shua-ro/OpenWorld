@@ -28,7 +28,11 @@ public class InventoryTabs : MonoBehaviour
         for (int i = 0; i < tabs.Length; i++)
         {
             int index = i;
-            tabs[i].onClick.AddListener(() => Show(index));
+            tabs[i].onClick.AddListener(() =>
+            {
+                if (index != Current) Sfx.Play(Sound.Click);
+                Show(index);
+            });
         }
         Show(Bag);
     }

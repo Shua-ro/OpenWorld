@@ -116,3 +116,8 @@ ProjectSettings/ProjectAuditorSettings.asset
 ProjectSettings/Packages/com.unity.learn.iet-framework/Settings.json
 # Devlog videos (kept on Google Drive, too big for git)
 /Devlog/
+
+# Made by Tools/Sounds/make_sounds.py: run it to get the listening page back
+/Tools/Sounds/listen.html
+/Tools/Sounds/settings_mockup.png
+__pycache__/

@@ -103,6 +103,9 @@ public class Zones : MonoBehaviour
         _ => zone,
     };
 
+    /// <summary>What the hero's steps sound like.</summary>
+    public static Sound StepSound => Current == "DGrade" ? Sound.StepStone : Sound.StepGrass;
+
     public static bool CanTravelTo(string zone) => !string.IsNullOrEmpty(zone) && Application.CanStreamedLevelBeLoaded(zone);
 
     /// <summary>

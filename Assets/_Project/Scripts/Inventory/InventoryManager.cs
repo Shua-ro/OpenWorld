@@ -116,6 +116,7 @@ public class InventoryManager : MonoBehaviour
             if (PlayerStats.Instance != null) PlayerStats.Instance.KeepChoices();
         }
 
+        if (open != IsOpen) Sfx.Play(open ? Sound.WindowOpen : Sound.WindowClose);
         IsOpen = open;
         if (open) GamePause.Request(this); else GamePause.Release(this); // the world stops while the bag is open
         if (inventoryMain != null) inventoryMain.SetActive(open);

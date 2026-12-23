@@ -27,12 +27,20 @@ Two scenes are always loaded. On top of them sits exactly one **zone**, and trav
 - Items are saved by `itemName`, zones by scene name, skills by id. Renaming one loses it in old saves (skill points are given back).
 - The menus are built by **Tools > OpenWorld > Build Game Menu**.
 
+### Sounds and settings
+
+- **Playing a sound:** `Sfx.Play(Sound.Hit)`, from anywhere, also while the game is paused. That is the only way to play one: `Core/Sfx.cs` picks one of the takes, varies the pitch, plays the same sound at most once per 0.05 s and never more than 16 at once. `Sfx.Stop(Sound.BossRush)` fades one out.
+- **The files** are in `Resources/Sounds` and are made by `Tools/Sounds/make_sounds.py` (plain Python, nothing downloaded). To change one: edit its recipe, run the script, listen in `Tools/Sounds/listen.html`, then run it with `--install`. How loud each sound is, is set there too, not in Unity.
+- **A new sound:** add a recipe, add its name to the `Sound` list in `Sfx.cs`, call `Sfx.Play`.
+- **Settings** (`Core/GameSettings.cs`): sound volume 0 to 10, in PlayerPrefs, so it belongs to the computer and not to a save slot. Fullscreen or window is remembered by Unity itself. The menu is the third panel of `GameMenu`.
+- **Music later:** one looping AudioSource of its own beside `Sfx`, with its volume in `GameSettings` and its own row in the settings. `GameSettings` now turns everything down through `AudioListener.volume`; with music, give `Sfx` and the music each their own volume instead. Boss music starts and stops where `BossRoom` plays `BossWake` and `BossDie`.
+
 ## 2. Folder map
 
 ```
 Assets/_Project/Editor     Editor-only tools (ProjectOrganizer: the Organize Project Folders menu item)
 Assets/_Project/Scripts
-  Core/       Game-wide plumbing: Zones, GameInput, GamePause, CameraFollow, FrameLimiter
+  Core/       Game-wide plumbing: Zones, GameInput, GamePause, CameraFollow, FrameLimiter, Sfx (sounds), GameSettings
   Player/     The player: Player, PlayerMovement, Experience, SwordHitbox, PlayerInteractor
   Combat/     Things that fight: Health, PlayerCombatStats
   Enemies/    Slimes and what they do: SlimeMovement, SlimeAttack, SlimeData, Aggro, MobDrops
@@ -135,7 +143,7 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 | `MobDrops` | Drops an item when this object's `Health.Died` fires. |
 | `SlimeData` | Slime attack stats (plain data). |
 | `BossRoom` | One boss fight: sleeps until the hero comes in, closes the door, shows the life bar, keeps the camera on the room, gives the reward. If the hero is suddenly outside (died, travelled) it throws the whole fight away and puts a fresh boss there. |
-| `GiantSlime` | The first boss, Old Gulper: jump, spit and rush, each with a warning on the floor. All numbers are on the component. Places for sounds are marked `// SOUND:`. |
+| `GiantSlime` | The first boss, Old Gulper: jump, spit and rush, each with a warning on the floor. All numbers are on the component. |
 | `SlimeSplash` | `SlimeSplash.Show(place, size, count)`: drops of slime that fly out. |
 
 **The boss** comes back each time the dungeon is entered. The flag `Boss_OldGulper` only remembers the first win, which gives Sword Level 3 and more XP. Everything the boss makes goes under the room's "Fight" object, so throwing that away cleans up all of it: put new attacks' objects there too. The prefab and the room are made by `Editor/BossBuilder.cs`, which `DungeonBuilder` calls; numbers changed by hand on the prefab are lost when the dungeon is built again, so change the defaults in `GiantSlime.cs` (life is in `BossBuilder`).
@@ -165,6 +173,8 @@ In a conversation the speaker stands behind the box: NPCs on the left, lines by 
 
 ### World (`World/`)
 `Waypoint`: an altar; F travels to another zone.
+**Mana stones** (F to S) are built by **Tools > OpenWorld > Build Mana Stones** from the strips in `Art/Items/ManaStones`. An `Item` can have `iconFrames` (its icon moves in the slots, `IconFrames`) and a `displayName` (what the player reads; `itemName` is what saves store). `SpriteLoop` plays frames in the world. **Show All Mana Stones (in Play)** puts all seven in front of the hero.
+
 `Chest`: F opens it, gives its item once and stays open (flag `Chest_<onceId>`). With a full bag it stays closed and says so. To place one, drag in `Prefabs/Chest`, give it a unique `onceId` and an item prefab.
 `DungeonPortal`: the older dungeon panel, not used now; altars do this.
 

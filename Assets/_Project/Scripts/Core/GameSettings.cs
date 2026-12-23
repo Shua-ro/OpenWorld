@@ -1,0 +1,48 @@
+using UnityEngine;
+
+/// <summary>
+/// What the player set in the Settings menu. Belongs to the computer, not to a hero: kept in PlayerPrefs,
+/// so it stays after a restart and is the same for every save slot.
+/// </summary>
+public static class GameSettings
+{
+    public const int MaxVolume = 10;
+    const int DefaultVolume = 8;
+    const string VolumeKey = "SoundVolume";
+
+    /// <summary>0 (off) to 10.</summary>
+    public static int Volume
+    {
+        get => Mathf.Clamp(PlayerPrefs.GetInt(VolumeKey, DefaultVolume), 0, MaxVolume);
+        set
+        {
+            PlayerPrefs.SetInt(VolumeKey, Mathf.Clamp(value, 0, MaxVolume));
+            PlayerPrefs.Save();
+            Apply();
+        }
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void Apply()
+    {
+        float share = Volume / (float)MaxVolume;
+        AudioListener.volume = share * share; // ears: this makes the steps sound even
+    }
+
+    /// <summary>Asked, not remembered: Alt+Enter changes it too, and Unity itself keeps it for the next start.</summary>
+    public static bool Fullscreen => Screen.fullScreen;
+
+    public static void ToggleFullscreen()
+    {
+        DisplayInfo display = Screen.mainWindowDisplayInfo;
+        if (!Screen.fullScreen)
+        {
+            Screen.SetResolution(display.width, display.height, FullScreenMode.FullScreenWindow);
+            return;
+        }
+        // The biggest window that fits on the desktop with whole screen pixels per art pixel.
+        const int Title = 40; // the window's own bar
+        int times = Mathf.Max(1, Mathf.Min(display.workArea.width / 640, (display.workArea.height - Title) / 360));
+        Screen.SetResolution(640 * times, 360 * times, FullScreenMode.Windowed);
+    }
+}

@@ -18,10 +18,7 @@ public class PlayerInteractor : MonoBehaviour
 
         if (HotbarManager.Instance.TooManyPotions(pickup.item))
         {
-            // It stays on the ground.
-            Vector3 at = Player.Instance != null ? Player.Instance.transform.position : transform.position;
-            FloatingText.Show(at + new Vector3(0f, 1.1f),
-                "You can carry " + HotbarManager.MaxPotions + " potions", new Color32(220, 220, 225, 255));
+            Refuse("You can carry " + HotbarManager.MaxPotions + " potions");
             return;
         }
 
@@ -31,7 +28,17 @@ public class PlayerInteractor : MonoBehaviour
             // Story/tutorial hooks, e.g. "Picked_Weapon" starts the equip tip.
             if (pickup.item.equipSlot != EquipSlot.None) StoryFlags.Set("Picked_" + pickup.item.equipSlot);
             Destroy(other.gameObject);
+            Sfx.Play(Sound.Pickup);
         }
+        else Refuse("Your bag is full");
+    }
+
+    // It stays on the ground.
+    void Refuse(string why)
+    {
+        Vector3 at = Player.Instance != null ? Player.Instance.transform.position : transform.position;
+        FloatingText.Show(at + new Vector3(0f, 1.1f), why, new Color32(220, 220, 225, 255));
+        Sfx.Play(Sound.Refused);
     }
 
     void OnTriggerExit2D(Collider2D other)

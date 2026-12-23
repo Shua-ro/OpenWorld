@@ -76,6 +76,7 @@ public class DialogueSystem : MonoBehaviour
         if (DialogueSys != null) DialogueSys.SetActive(true);
         foreach (var g in hideWhileTalking) if (g != null) { g.alpha = 0f; g.blocksRaycasts = false; }
         GamePause.Request(this);
+        Sfx.Play(Sound.WindowOpen);
         Started?.Invoke();
         ShowLine(0);
     }
@@ -86,6 +87,7 @@ public class DialogueSystem : MonoBehaviour
         if (!IsOpen) return;
         IsOpen = false;
         ClosedFrame = Time.frameCount;
+        Sfx.Play(Sound.WindowClose);
         if (DialogueSys != null) DialogueSys.SetActive(false);
         foreach (var g in hideWhileTalking) if (g != null) { g.alpha = 1f; g.blocksRaycasts = true; }
         GamePause.Release(this);
@@ -97,6 +99,7 @@ public class DialogueSystem : MonoBehaviour
     void ShowLine(int index)
     {
         if (index < 0 || index >= data.lines.Length) { QuitDialogue(); return; }
+        if (index != 0) Sfx.Play(Sound.Click); // the first line comes with the box opening
         line = index;
         var l = data.lines[line];
         StoryFlags.Set(l.setFlag);
@@ -193,8 +196,8 @@ public class DialogueSystem : MonoBehaviour
         else if (choicePanel != null && choicePanel.gameObject.activeSelf)
         {
             int count = Mathf.Min(data.lines[line].choices.Length, choiceRows.Length);
-            if (GameInput.MenuUpPressed) { selected = (selected + count - 1) % count; Highlight(); }
-            if (GameInput.MenuDownPressed) { selected = (selected + 1) % count; Highlight(); }
+            if (GameInput.MenuUpPressed) { selected = (selected + count - 1) % count; Highlight(); Sfx.Play(Sound.MenuMove); }
+            if (GameInput.MenuDownPressed) { selected = (selected + 1) % count; Highlight(); Sfx.Play(Sound.MenuMove); }
             if (GameInput.AdvancePressed) Choose(selected); // mouse uses the row buttons
         }
         else if (GameInput.AdvancePressed || GameInput.ClickPressed) Next();

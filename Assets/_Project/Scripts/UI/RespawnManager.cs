@@ -85,6 +85,7 @@ public class RespawnManager : MonoBehaviour
         if (IsDying || !isActiveAndEnabled) return;
         IsDying = true;
         accepted = false;
+        Sfx.Play(Sound.HeroDeath);
         GamePause.Request(this);
         CancelEverything();
         StartCoroutine(Die(health));
@@ -140,6 +141,7 @@ public class RespawnManager : MonoBehaviour
             t += Time.unscaledDeltaTime;
         }
         accepted = true;
+        Sfx.Play(Sound.Click);
 
         // Leave in the beam.
         title.SetActive(false);
@@ -165,6 +167,7 @@ public class RespawnManager : MonoBehaviour
         stage = new DeathStage(hero, beamFrames, unlit);
         stage.Beam(1);
         yield return Wait(0.10f);
+        Sfx.Play(Sound.Arrive);
 
         // Arrive.
         yield return ScreenFade.To(0f, 0.15f);

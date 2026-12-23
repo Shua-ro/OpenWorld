@@ -1,0 +1,372 @@
+"""
+Makes every sound effect of the game from maths: no downloads, no licences, plain Python.
+
+    python Tools/Sounds/make_sounds.py            writes listen.html beside this file: open it to hear them all
+    python Tools/Sounds/make_sounds.py --install  also writes the WAV files into the game
+
+To change a sound: edit its recipe below, run it, listen, then run it with --install.
+A recipe is a list of layers. Every "curve" is a number, or points (second, value) joined by lines.
+"""
+import base64, io, json, math, random, sys, wave
+from multiprocessing import Pool, cpu_count
+from pathlib import Path
+
+HERE = Path(__file__).parent
+OUT = HERE.parent.parent / "Assets/_Project/Resources/Sounds"
+RATE = 44100
+LOUDER = 3   # dB added to every sound; the numbers in the list only compare them with each other
+
+# ---------------------------------------------------------------- building blocks
+
+def curve(c, smooth=False):
+    """A number or [(t, v), ...] as a function of time. smooth = even musical glide, for pitches."""
+    if not isinstance(c, (list, tuple)): return lambda t: c
+    def at(t):
+        if t <= c[0][0]: return c[0][1]
+        for (t0, a), (t1, b) in zip(c, c[1:]):
+            if t < t1:
+                p = (t - t0) / (t1 - t0)
+                return a * (b / a) ** p if smooth else a + (b - a) * p
+        return c[-1][1]
+    return at
+
+def tone(pitch, loud, shape="square", low=9000, at=0.0, wobble=(0, 0), duty=0.5):
+    """A note. low = everything above this pitch is softened; wobble = (times a second, how far 0..1)."""
+    return dict(kind="tone", pitch=pitch, loud=loud, shape=shape, low=low, high=0, at=at, wobble=wobble, duty=duty)
+
+def noise(loud, low=4000, high=0, grain=22000, at=0.0):
+    """Hiss, wind, crunch. low/high = the band that is kept; a low grain sounds rougher, more 8-bit."""
+    return dict(kind="noise", pitch=grain, loud=loud, low=low, high=high, at=at)
+
+def hit(peak, length, start=0.002):
+    """A loudness curve that starts at once and rings out."""
+    return [(0, 0), (start, peak)] + [(start + length * i / 8, peak * (1 - i / 8) ** 2.2) for i in range(1, 9)]
+
+def swell(peak, up, down):
+    return [(0, 0), (up * .5, peak * .35), (up, peak), (up + down * .5, peak * .3), (up + down, 0)]
+
+def bubble(at, f0, f1, length, peak=1.0):
+    """A blip that rises: the slimes' voice."""
+    return tone([(0, f0), (length, f1)], hit(peak, length, .006), "sine", at=at)
+
+def notes(pitches, step, length, peak=.5, shape="square", low=5000, duty=.25, at=0.0):
+    return [tone(p, hit(peak, length, .004), shape, low, at + i * step, duty=duty) for i, p in enumerate(pitches)]
+
+def choir(pitches, loud, voices=3, at=0.0):
+    """People singing "aah": a few slightly different voices per note, each with its own vibrato."""
+    return dict(kind="choir", pitches=pitches, loud=loud, voices=voices, at=at)
+
+def bell(pitch, peak, length, at=0.0):
+    """Struck metal: overtones that don't quite fit, the high ones dying first."""
+    return [tone(pitch * p, hit(peak * v, length * l), "sine", 16000, at)
+            for p, v, l in ((1, 1, 1), (2, .6, .8), (2.4, .3, .55), (3, .35, .5), (4.5, .2, .3), (5.33, .15, .25))]
+
+def sing(l, count, rng):
+    """One choir layer as sound: buzzing voices through the shape of an open mouth."""
+    loud, out, start = curve(l["loud"]), [0.0] * count, int(l["at"] * RATE)
+    end = min(count, start + int(l["loud"][-1][0] * RATE))
+    for p in l["pitches"]:
+        for _ in range(l["voices"]):
+            f, phase = p * (1 + rng.uniform(-.007, .007)), rng.random()
+            speed, late, share = rng.uniform(4.6, 5.8), rng.uniform(0, 6), (330 / p) ** .35
+            for i in range(start, end):
+                t = (i - start) / RATE
+                phase = (phase + f * (1 + .006 * min(1, t * 2) * math.sin(2 * math.pi * speed * t + late)) / RATE) % 1
+                out[i] += (2 * phase - 1) * share
+    mouth = [0.0] * count
+    for f, wide, gain in ((800, 110, 1), (1150, 130, .7), (2800, 220, .45), (3700, 300, .3)):
+        q = math.exp(-math.pi * wide / RATE); b, c = 2 * q * math.cos(2 * math.pi * f / RATE), -q * q
+        g, y1, y2 = (1 - q) * 2 * gain, 0.0, 0.0
+        for i in range(start, end):
+            y = g * out[i] + b * y1 + c * y2; y2, y1 = y1, y; mouth[i] += y
+    mouth = [m + o * .03 for m, o in zip(mouth, out)]
+    even = .22 / math.sqrt(sum(v * v for v in mouth) / max(1, end - start)) # as strong however many sing
+    return [m * even * loud(i / RATE - l["at"]) for i, m in enumerate(mouth)]
+
+def hall(x, wet, ring, rng):
+    """The echo of a cathedral: ring = seconds until it has died away."""
+    n = len(x); total = [0.0] * n
+    for ms in (29.7, 37.1, 41.1, 43.7, 53.3, 61.9):
+        size = int((ms + rng.uniform(-1.5, 1.5)) * RATE / 1000); line, at, soft = [0.0] * size, 0, 0.0
+        back = 10 ** (-3 * size / RATE / ring)
+        for i in range(n):
+            y = line[at]; soft += .55 * (y - soft); line[at] = x[i] + soft * back
+            at = at + 1 if at + 1 < size else 0; total[i] += y / 6
+    for ms in (5.0, 1.7):
+        size = int((ms + rng.uniform(-.3, .3)) * RATE / 1000); line, at = [0.0] * size, 0
+        for i in range(n):
+            y = line[at]; v = total[i] + y * .7; line[at] = v; total[i] = y - v * .7
+            at = at + 1 if at + 1 < size else 0
+    fade = int(.8 * RATE)
+    return [(a + b * wet) * min(1, (n - i) / fade) for i, (a, b) in enumerate(zip(x, total))]
+
+def seconds(layer):
+    return layer["at"] + (layer["loud"][-1][0] if isinstance(layer["loud"], list) else 0)
+
+def render(layers, speed, rng):
+    count = int((max(seconds(l) for l in layers) + .01) * RATE / speed)
+    out = [0.0] * count
+    for l in layers:
+        if l["kind"] == "choir":
+            for i, v in enumerate(sing(l, count, rng)): out[i] += v
+            continue
+        pitch, loud, low, high = curve(l["pitch"], True), curve(l["loud"]), curve(l["low"], True), curve(l["high"])
+        end = l["loud"][-1][0] if isinstance(l["loud"], list) else 0
+        phase, value, a1, a2, h1 = 0.0, 0.0, 0.0, 0.0, 0.0
+        for i in range(int(l["at"] * RATE / speed), count):
+            t = i * speed / RATE - l["at"]
+            if t > end: break
+            step = pitch(t) * speed / RATE
+            if l["kind"] == "tone":
+                times, far = l["wobble"]
+                if far: step *= 1 + far * math.sin(2 * math.pi * times * t)
+                phase = (phase + step) % 1.0
+                s = l["shape"]
+                if s == "sine": value = math.sin(2 * math.pi * phase)
+                elif s == "triangle": value = 4 * abs(phase - .5) - 1
+                elif s == "saw": value = 2 * phase - 1
+                else: value = (1 if phase < l["duty"] else -1) - (2 * l["duty"] - 1)   # centred: no thump
+            else:
+                phase += step
+                if phase >= 1: phase %= 1.0; value = rng.uniform(-1, 1)
+            k = 1 - math.exp(-2 * math.pi * low(t) * speed / RATE)
+            a1 += k * (value - a1); a2 += k * (a1 - a2)
+            sound = a2
+            if high(t):
+                h1 += (1 - math.exp(-2 * math.pi * high(t) * speed / RATE)) * (sound - h1); sound -= h1
+            out[i] += sound * loud(t)
+    return out
+
+# ---------------------------------------------------------------- loudness
+
+def loudness(x, window=.05):
+    """How loud the loudest 50 ms are, in dB. Low rumble counts less, roughly like for the ear."""
+    y, slow, k = [], 0.0, 1 - math.exp(-2 * math.pi * 200 / RATE)
+    for v in x:
+        slow += k * (v - slow); y.append((v - slow * .75) ** 2)
+    n = int(window * RATE); total = best = 0.0
+    for i, v in enumerate(y):
+        total += v - (y[i - n] if i >= n else 0); best = max(best, total)
+    return 10 * math.log10(max(best / n, 1e-12))
+
+def finish(x, target):
+    # No rumble nobody hears, no jump at either end.
+    slow, k = 0.0, 1 - math.exp(-2 * math.pi * 30 / RATE)
+    for i, v in enumerate(x): slow += k * (v - slow); x[i] = v - slow
+    fade_in, fade_out = int(.001 * RATE), int(.01 * RATE)
+    for i in range(min(fade_in, len(x))): x[i] *= i / fade_in
+    for i in range(min(fade_out, len(x))): x[-1 - i] *= i / fade_out
+    for _ in range(4): # to the target; peaks are rounded off, not cut
+        gain = 10 ** ((target - loudness(x)) / 20)
+        x = [.89 * math.tanh(v * gain / .89) for v in x]
+    return x
+
+# ---------------------------------------------------------------- the sounds
+# name: (group, when it plays, loudness in dB, how many variants, recipe)
+# The loudness is baked into the files, so the game needs no volume table.
+
+C5, D5, E5, G5, A5, C6, D6, E6, G6, C7 = 523.3, 587.3, 659.3, 784, 880, 1046.5, 1174.7, 1318.5, 1568, 2093
+FS5, B5 = 740, 987.8
+
+def impact():
+    """The deep soft blow the level up opens with."""
+    return [tone([(0, 130), (.12, 55), (.6, 40)], hit(1.1, .7, .004), "sine"),
+            noise(hit(.8, .35, .004), low=[(0, 2600), (.35, 200)]),
+            noise(swell(.12, .4, 1.1), low=[(0, 1500), (.4, 9000), (1.5, 3000)], high=1500)]
+
+def sparkle(r, a, b):
+    return sum((bell(r.choice((D6, FS5 * 2, A5 * 2, D6 * 2)) * 2, r.uniform(.012, .03), .5, r.uniform(a, b)) for _ in range(10)), [])
+
+def voice(pitch, buzz):
+    """One blip of speech."""
+    return [tone([(0, pitch * 1.06), (.045, pitch * .94)], [(0, 0), (.008, 1), (.025, .7), (.055, 0)], "triangle", 2600),
+            tone([(0, pitch * 1.06), (.045, pitch * .94)], [(0, 0), (.008, buzz), (.05, 0)], "square", 1500, duty=.3)]
+
+HALL = {"LevelUpA": (.55, 3.2), "LevelUpB": (.55, 3.2), "LevelUpC": (.5, 2.8)}   # echo: how much, how long. These are stereo.
+TAIL = 1.3   # seconds added for it
+
+SOUNDS = {
+ "Swing": ("Sword", "Every sword swing", -30, 3, lambda r: [
+    noise(swell(1, .02, .09), low=[(0, 1500), (.02, 3000), (.11, 900)], high=500, grain=14000)]),
+ "HeavySwing": ("Sword", "Third Strike skill: the strong third swing", -26, 1, lambda r: [
+    noise(swell(1, .025, .17), low=[(0, 900), (.03, 2600), (.2, 600)], high=300),
+    tone([(0, 190), (.2, 90)], swell(.4, .025, .14), "triangle", 900)]),
+ "Hit": ("Sword", "The sword hits an enemy", -23, 3, lambda r: [
+    noise(hit(1, .07), low=[(0, 6000), (.07, 900)], grain=11000),
+    tone([(0, 300), (.08, 95)], hit(1, .1), "triangle", 3000)]),
+ "Crit": ("Sword", "Critical hit (instead of the normal hit)", -21, 3, lambda r: [
+    noise(hit(1, .1), low=[(0, 8000), (.1, 900)], grain=13000),
+    tone([(0, 340), (.12, 70)], hit(1.1, .16), "triangle", 3000),
+    tone(E6, hit(.18, .14), "square", 6000, .015, duty=.25),
+    tone(C7, hit(.12, .14), "square", 7000, .045, duty=.25)]),
+ "EnemyDeath": ("Sword", "A slime dies", -22, 2, lambda r: [
+    noise(hit(.9, .13), low=[(0, 5000), (.13, 500)], grain=8000),
+    tone([(0, 420), (.09, 130), (.2, 70)], hit(1, .22), "triangle", 2500),
+    bubble(.08, 320, 900, .06, .5), bubble(.15, 420, 1200, .05, .35)]),
+
+ "Hurt": ("Hero", "The hero is hurt", -21, 2, lambda r: [
+    tone([(0, 330), (.05, 210), (.18, 120)], hit(.8, .2), "square", [(0, 3500), (.18, 700)], duty=.35),
+    noise(hit(.9, .08), low=2600, grain=7000)]),
+ "HeroDeath": ("Hero", "The hero dies", -20, 1, lambda r: [
+    noise(hit(.9, .16), low=[(0, 5000), (.16, 400)], grain=7000),
+    tone([(0, 392), (.2, 370)], hit(.6, .34), "square", 2600, .06, duty=.35),
+    tone([(0, 311), (.2, 294)], hit(.6, .34), "square", 2300, .3, duty=.35),
+    tone([(0, 233), (.7, 98)], hit(.75, .95), "square", [(0, 2200), (.8, 400)], .6, (6, .02), .35),
+    tone([(0, 116), (.7, 49)], hit(.9, .95), "triangle", 1200, .6)]),
+ "Dash": ("Hero", "Dash", -27, 2, lambda r: [
+    noise(swell(1, .05, .2), low=[(0, 900), (.06, 3600), (.25, 500)], high=250),
+    tone([(0, 180), (.09, 420), (.22, 210)], swell(.22, .04, .16), "triangle", 1500)]),
+ "StepGrass": ("Hero", "Footstep outside", -39, 4, lambda r: [
+    noise(swell(1, .012, .05), low=2400, high=500, grain=9000),
+    noise(hit(.6, .03), low=3500, high=900, grain=6000, at=.022 + r.uniform(0, .012)),
+    tone([(0, 120), (.04, 70)], hit(.5, .05), "sine")]),
+ "StepStone": ("Hero", "Footstep in the dungeon", -37, 4, lambda r: [
+    noise(hit(1, .025), low=3200, high=500, grain=12000),
+    tone([(0, 260), (.03, 130)], hit(.8, .045), "triangle", 1800),
+    noise(hit(.25, .06), low=1800, high=600, at=.05)]),
+ "LevelUp": ("Hero", "Level up, the first one, until a new one is chosen", -21, 1, lambda r:
+    notes([C5, E5, G5, C6], .085, .22, .45) + notes([C5 / 2, C5 / 2, G5 / 2, C6 / 2], .085, .2, .5, "triangle")
+    + [tone(p, hit(v, .75), "square", 4500, .36, (5.5, .006), .25) for p, v in ((E6, .4), (C6, .3), (G5, .25))]
+    + [tone(C5 / 2, hit(.6, .7), "triangle", at=.36)]),
+ "LevelUpA": ("Hero", "Version A, Cathedral: one great chord opens up, a bell on top", -18, 1, lambda r: impact()
+    + [choir([D5 / 4, A5 / 4, D5 / 2, FS5 / 2, A5 / 2, D5], [(0, 0), (.12, .5), (.55, 1), (1.3, .8), (2.2, 0)])]
+    + bell(D5, .2, 1.6, .02) + bell(A5, .14, 1.5, .3) + bell(D6, .14, 1.6, .55) + sparkle(r, .7, 1.8)),
+ "LevelUpB": ("Hero", "Version B, Amen: two chords, the second one lifts it to heaven", -18, 1, lambda r: impact()
+    + [choir([G5 / 4, D5 / 2, G5 / 2, B5 / 2, D5], [(0, 0), (.1, .7), (.45, .85), (.75, 0)]),
+       choir([D5 / 4, A5 / 4, D5 / 2, FS5 / 2, A5 / 2, D5, FS5], [(0, 0), (.2, .8), (.5, 1), (1.2, .8), (2, 0)], at=.5)]
+    + bell(G5, .18, .9, .02) + bell(D6, .2, 1.8, .55) + bell(FS5 * 2, .1, 1.5, .68) + bell(A5 * 2, .08, 1.4, .81) + sparkle(r, .9, 2)),
+ "LevelUpC": ("Hero", "Version C, Radiance: a big golden bell at once, the choir high behind it", -18, 1, lambda r: impact()
+    + bell(D5 / 2, .4, 2.2) + bell(D5, .3, 1.9) + bell(A5, .2, 1.6, .06) + bell(D6, .16, 1.5, .12) + bell(FS5 * 2, .12, 1.4, .18)
+    + [choir([D5 / 2, A5 / 2, D5, FS5, A5], [(0, 0), (.25, .5), (.6, .8), (1, .6), (1.8, 0)])] + sparkle(r, .3, 1.5)),
+ "Unbroken": ("Hero", "Unbroken skill: saved from a killing blow", -21, 1, lambda r: [
+    noise(hit(.6, .06), low=6000, high=800),
+    tone(D5, hit(.5, .5), "square", 4500, 0, (6, .008), .25), tone(A5, hit(.4, .55), "square", 5000, .02, (6, .008), .25),
+    tone(D5 / 2, hit(.8, .5), "triangle"), tone(D6, hit(.2, .5), "square", 6000, .08, (6, .008), .25)]),
+ "Potion": ("Hero", "Drinking a potion", -26, 1, lambda r: [
+    bubble(0, 210, 420, .09), bubble(.11, 240, 500, .09), bubble(.22, 280, 640, .1),
+    tone(G5, hit(.3, .3), "triangle", at=.33), tone(C6, hit(.3, .35), "triangle", at=.4)]),
+
+ "Pickup": ("Items and world", "Picking up an item", -27, 1, lambda r:
+    notes([E5, 987.8], .06, .13, .5, low=4500)),
+ "Refused": ("Items and world", "Not possible: life full, no potions, bag full, no points", -28, 1, lambda r:
+    notes([196, 165], .09, .1, .6, low=1500, duty=.5)),
+ "Chest": ("Items and world", "A chest opens", -23, 1, lambda r: [
+    tone([(0, 100), (.12, 165)], [(0, 0), (.01, .6), (.09, .45), (.12, 0)], "saw", 900, 0, (23, .12)),
+    noise(hit(.7, .07), low=1800, grain=6000, at=.1)]
+    + notes([G5, C6, E6, G6], .065, .26, .3, at=.14)),
+ "Travel": ("Items and world", "Leaving through an altar", -23, 1, lambda r: [
+    tone([(0, 196), (.4, 784)], [(0, 0), (.25, .4), (.4, .6), (.75, 0)], "triangle", 4000, 0, (7, .02)),
+    tone([(0, 294), (.4, 1175)], [(0, 0), (.25, .14), (.4, .21), (.75, 0)], "square", 3000, 0, (7, .02), .25),
+    noise([(0, 0), (.36, .5), (.7, 0)], low=[(0, 500), (.4, 5000)], high=400)]),
+ "Arrive": ("Items and world", "Stepping out of an altar, or back to life", -26, 1, lambda r: [
+    tone([(0, 1175), (.3, 588)], hit(.5, .36, .01), "triangle", 4000, 0, (9, .02)),
+    noise(hit(.5, .28, .01), low=[(0, 4500), (.28, 900)], high=500)] + notes([G6, D6], .06, .16, .1)),
+ "Learn": ("Items and world", "A skill point is spent", -24, 1, lambda r:
+    notes([G5 / 2, D5, G5], .05, .3, .45, "triangle", 5000) + notes([D6, G6], .06, .22, .14, at=.13)),
+
+ "MenuMove": ("Menus", "The choice moves", -36, 1, lambda r: notes([C5], .01, .035, .5, low=3500)),
+ "Click": ("Menus", "Click, confirm, next line, tab, moving an item", -31, 1, lambda r: notes([C5, G5], .028, .05, .5, low=4000)),
+ "WindowOpen": ("Menus", "Bag, skill tree, pause or conversation opens", -31, 1, lambda r: [
+    noise(swell(.7, .04, .08), low=[(0, 1200), (.1, 3500)], high=500)] + notes([G5 / 2, C5, E5], .04, .09, .4, "triangle")),
+ "WindowClose": ("Menus", "It closes", -32, 1, lambda r: [
+    noise(swell(.6, .02, .09), low=[(0, 3200), (.1, 1000)], high=400)] + notes([E5, C5, G5 / 2], .035, .08, .4, "triangle")),
+
+ "VoiceElda": ("Conversations", "Elda's text appears", -37, 3, lambda r: voice(430, .12)),
+ "VoiceHero": ("Conversations", "The Swordsman's text appears (his thoughts in brackets: half as loud)", -36, 3, lambda r: voice(185, .3)),
+ "VoiceOther": ("Conversations", "Anyone else's text appears", -37, 3, lambda r: voice(290, .2)),
+
+ "BossWake": ("Old Gulper", "He wakes up: a wet growl", -19, 1, lambda r: [
+    tone([(0, 62), (.35, 105), (1.1, 48)], [(0, 0), (.12, .8), (.7, .7), (1.15, 0)], "saw", [(0, 300), (.4, 1500), (1.1, 300)], 0, (19, .14)),
+    tone([(0, 93), (.35, 158), (1.1, 72)], [(0, 0), (.12, .4), (.7, .35), (1.15, 0)], "square", [(0, 300), (.4, 1200), (1.1, 300)], 0, (17, .16)),
+    noise([(0, 0), (.3, .5), (.8, .3), (1.15, 0)], low=1100, high=150, grain=2500)]
+    + [bubble(r.uniform(.05, 1), r.uniform(110, 220), r.uniform(280, 520), .09, .45) for _ in range(7)]),
+ "BossHit": ("Old Gulper", "The sword hits him (with the normal hit)", -26, 3, lambda r: [
+    noise(hit(.8, .09), low=[(0, 2200), (.09, 400)], grain=5000),
+    tone([(0, 190), (.05, 95), (.14, 150)], hit(1, .16), "sine"), bubble(.06, 300, 800, .08, 1)]),
+ "BossWarn": ("Old Gulper", "A gurgle: he is about to jump, spit or rush", -24, 2, lambda r: [
+    tone([(0, 85), (.3, 150)], [(0, 0), (.05, .6), (.25, .5), (.34, 0)], "saw", 1000, 0, (24, .16))]
+    + [bubble(i * .06, 170 + i * 35, 420 + i * 80, .07, .6) for i in range(5)]),
+ "BossJump": ("Old Gulper", "He jumps", -21, 1, lambda r: [
+    tone([(0, 75), (.28, 330)], swell(1, .08, .24), "triangle", 1500),
+    noise(swell(.8, .06, .3), low=[(0, 700), (.2, 2600), (.36, 600)], high=200, grain=9000)]),
+ "BossLand": ("Old Gulper", "He lands, or a rush ends at the wall", -16, 2, lambda r: [
+    tone([(0, 150), (.07, 62), (.4, 38)], hit(1.3, .45), "triangle", 700),
+    tone([(0, 420), (.09, 130)], hit(.7, .14), "triangle", 2500),
+    noise(hit(1, .28), low=[(0, 3500), (.28, 250)], grain=5000)]
+    + [bubble(.12 + i * .06, r.uniform(150, 260), r.uniform(380, 700), .07, .3) for i in range(4)]),
+ "BossSpit": ("Old Gulper", "He spits", -21, 1, lambda r: [
+    noise(hit(.9, .16), low=[(0, 1200), (.05, 4000), (.16, 600)], high=250, grain=8000),
+    tone([(0, 120), (.06, 480), (.24, 160)], hit(1, .26), "triangle", 1800), bubble(.12, 260, 620, .08, .4)]),
+ "Splat": ("Old Gulper", "The three blobs land", -21, 2, lambda r: sum(([
+    noise(hit(.8, .11), low=[(0, 3600), (.11, 400)], grain=6000, at=a),
+    tone([(0, 260), (.08, 90)], hit(.7, .12), "sine", at=a), bubble(a + .06, 240, 620, .06, .35)] for a in (0, .045, .1)), [])),
+ "BossRush": ("Old Gulper", "He rushes across the room (cut short at the wall)", -20, 1, lambda r: [
+    noise([(0, 0), (.08, 1), (.8, .8), (1.1, 0)], low=[(0, 500), (.12, 2000), (1.1, 500)], high=120, grain=5000),
+    tone([(0, 70), (.15, 130), (.95, 80)], [(0, 0), (.08, .9), (.8, .7), (1.1, 0)], "saw", 700, 0, (14, .1))]
+    + [bubble(.08 + i * .11, r.uniform(140, 220), r.uniform(330, 520), .08, .35) for i in range(9)]),
+ "BossSplit": ("Old Gulper", "Half life: small slimes break off", -20, 1, lambda r: [
+    tone([(0, 290), (.36, 110)], swell(.8, .36, .05), "saw", 1300, 0, (26, .1)),
+    noise(hit(1, .2), low=[(0, 4500), (.2, 400)], grain=6000, at=.4),
+    tone([(0, 300), (.12, 80)], hit(1, .2), "triangle", 1800, .4),
+    bubble(.5, 260, 760, .08, .6), bubble(.6, 330, 950, .08, .6)]),
+ "BossDie": ("Old Gulper", "He is beaten: he shivers for 0.8 s", -20, 1, lambda r: [
+    tone([(0, 90), (.8, 420)], [(0, 0), (.05, .6), (.75, .9), (.82, 0)], "saw", [(0, 500), (.8, 2400)], 0, (20, .16)),
+    noise([(0, 0), (.75, .5), (.82, 0)], low=[(0, 500), (.8, 3000)], high=200, grain=4000)]
+    + [bubble(i * .1 + r.uniform(0, .04), 160 + i * 45, 420 + i * 110, .07, .4) for i in range(8)]),
+ "BossBurst": ("Old Gulper", "...and bursts", -15.5, 1, lambda r: [
+    noise(hit(1.2, .5), low=[(0, 7000), (.12, 2500), (.5, 250)], grain=9000),
+    tone([(0, 220), (.1, 70), (.6, 34)], hit(1.4, .65), "triangle", 900)]
+    + [bubble(.18 + i * .07 + r.uniform(0, .03), r.uniform(200, 420), r.uniform(600, 1300), .06, .45 - i * .04) for i in range(9)]),
+}
+
+# ---------------------------------------------------------------- output
+
+PROPOSED = {"LevelUpA", "LevelUpB", "LevelUpC", "VoiceElda", "VoiceHero", "VoiceOther"}   # only on the page, not in the game yet
+
+def wav(sides):
+    f, x = io.BytesIO(), [v for pair in zip(*sides) for v in pair]
+    with wave.open(f, "wb") as w:
+        w.setnchannels(len(sides)); w.setsampwidth(2); w.setframerate(RATE)
+        w.writeframes(b"".join(int(v * 32767).to_bytes(2, "little", signed=True) for v in x))
+    return f.getvalue()
+
+def take(job):
+    """One version of one sound: its name, the WAV, and a line of measurements."""
+    name, v = job
+    group, when, target, variants, recipe = SOUNDS[name]
+    speed = 1 + (v - (variants - 1) / 2) * .05   # the takes differ a little in pitch too
+    if name in HALL:
+        sides = []
+        for side in "LR": # slightly other voices and echoes left and right
+            other = random.Random(name + side)
+            dry = render(recipe(random.Random(name)), speed, other) + [0.0] * int(TAIL * RATE)
+            sides.append(finish(hall(dry, *HALL[name], other), target + LOUDER))
+    else:
+        rng = random.Random(f"{name}{v}")
+        sides = [finish(render(recipe(rng), speed, rng), target + LOUDER)]
+    x = sides[0]
+    line = f"{name:14}{v + 1:2}{len(x) / RATE:9.2f}{loudness(x):9.1f}{20 * math.log10(max(map(abs, x))):9.1f}{x[0]:8.4f}{x[-1]:8.4f}"
+    return f"{name}_{v + 1}" if variants > 1 else name, wav(sides), line
+
+def make():
+    jobs = [(name, v) for name, s in SOUNDS.items() for v in range(s[3])]
+    print(f"{'sound':14}{'n':>2}{'seconds':>9}{'loud dB':>9}{'peak dB':>9}{'start':>8}{'end':>8}")
+    page, files = {}, {}
+    with Pool(max(1, (cpu_count() or 2) - 2)) as pool:
+        for (name, _), (file, data, line) in zip(jobs, pool.imap(take, jobs)):
+            print(line)
+            files[file] = data
+            page.setdefault(name, dict(name=name, group=SOUNDS[name][0], when=SOUNDS[name][1], takes=[]))["takes"].append(base64.b64encode(data).decode())
+    return list(page.values()), files
+
+if __name__ == "__main__":
+    page, files = make()
+    html = (HERE / "listen_template.html").read_text("utf8").replace("/*SOUNDS*/[]", json.dumps(page))
+    (HERE / "listen.html").write_text(html, "utf8")
+    if "--install" in sys.argv:
+        OUT.mkdir(parents=True, exist_ok=True)
+        files = {n: d for n, d in files.items() if n.split("_")[0] not in PROPOSED}
+        for name, data in files.items(): (OUT / f"{name}.wav").write_bytes(data)
+        for old in OUT.glob("*.wav"):
+            if old.stem not in files: print("No longer made, delete it in Unity:", old.name)
+        print(len(files), "files written to", OUT)

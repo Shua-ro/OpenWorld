@@ -27,6 +27,7 @@ public class DeathEffect : MonoBehaviour
 
     void OnDied(Health _)
     {
+        Sfx.Play(Sound.EnemyDeath);
         var source = GetComponent<SpriteRenderer>();
         if (source == null) source = GetComponentInChildren<SpriteRenderer>();
         if (source == null || source.sprite == null) return;

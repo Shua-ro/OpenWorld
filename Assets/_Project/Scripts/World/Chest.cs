@@ -92,6 +92,7 @@ public class Chest : MonoBehaviour
         }
 
         opened = true;
+        Sfx.Play(Sound.Chest);
         // Story/tutorial hooks, as for items picked up off the ground.
         if (item.equipSlot != EquipSlot.None) StoryFlags.Set("Picked_" + item.equipSlot);
         StoryFlags.Set(OpenedFlag);
@@ -102,6 +103,7 @@ public class Chest : MonoBehaviour
     // Says why above the chest for a moment.
     void Refuse(string why)
     {
+        Sfx.Play(Sound.Refused);
         refusal = why;
         refusalUntil = Time.time + 1.5f;
     }

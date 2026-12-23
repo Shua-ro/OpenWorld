@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>OpenWorld: listen to the sounds</title>
+<style>
+body{background:#0e1222;color:#e2d6c8;font:16px/1.45 system-ui,sans-serif;margin:0 auto;max-width:860px;padding:24px 20px 140px}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:18px;color:#6ccfe3;margin:28px 0 8px}
+p{margin:4px 0 12px;color:#b5b0b4}
+.row{display:grid;grid-template-columns:170px 1fr auto;gap:12px;align-items:center;background:#1c1e26;border:1px solid #3e3c4b;padding:7px 10px;margin-bottom:5px}
+.row small{color:#b5b0b4;font-size:14px}
+button{background:#2a3350;color:#e2d6c8;border:1px solid #4a5478;padding:8px 12px;font:inherit;cursor:pointer;text-align:left}
+button:hover,button:focus-visible{border-color:#6ccfe3;color:#d6faff}
+b{color:#ffd83d;font-size:12px} label{white-space:nowrap;font-size:14px;cursor:pointer} input[type=text]{width:150px;background:#0e1222;color:#e2d6c8;border:1px solid #3e3c4b;padding:6px;font:inherit;font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#1c1e26;border-top:1px solid #3e3c4b;padding:12px 20px;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
+.scenes{display:flex;gap:8px;flex-wrap:wrap}
+</style></head><body>
+<h1>Listen to the sounds</h1>
+<p>Click a name to hear it. Sounds that repeat often have several takes, so click those a few times. If one is wrong, write a word or two beside it ("too harsh", "too long", "cut"), then press Copy my notes and paste them into the chat.</p>
+<h2>Together, as in the game</h2>
+<div class="scenes" id="scenes"></div>
+<div id="list"></div>
+<div class="bar">
+ <label>Volume <input type="range" id="volume" min="0" max="10" value="8"> <span id="shown">8</span></label>
+ <button id="copy">Copy my notes</button><span id="copied" role="status"></span>
+</div>
+<script>
+const SOUNDS = /*SOUNDS*/[];
+const ctx = new AudioContext(), out = ctx.createGain(); out.connect(ctx.destination);
+const buffers = {}, last = {}, lastTake = {}; let timers = [], playing = [];
+const volume = document.getElementById("volume");
+const setVolume = () => { out.gain.value = (volume.value / 10) ** 2; shown.textContent = volume.value; };
+volume.oninput = setVolume; setVolume();
+
+const ready = Promise.all(SOUNDS.flatMap(s => (buffers[s.name] = [], s.takes.map(async (t, i) => {
+  buffers[s.name][i] = await ctx.decodeAudioData(Uint8Array.from(atob(t), c => c.charCodeAt(0)).buffer);
+}))));
+
+// The same rules the game uses: another take than last time, pitch 4% up or down, not twice within 50 ms.
+const VARY = ["Swing","HeavySwing","Hit","Crit","EnemyDeath","Hurt","Dash","StepGrass","StepStone","BossHit","Splat","VoiceElda","VoiceHero","VoiceOther"];
+const NEW = ["LevelUpA","LevelUpB","LevelUpC","VoiceElda","VoiceHero","VoiceOther"];
+async function play(name, soft) {
+  if (name === "cut") { playing.filter(p => p.of === "BossRush").forEach(p => p.stop()); return; }
+  await ready; if (ctx.state !== "running") await ctx.resume();
+  if (ctx.currentTime - (last[name] ?? -1) < .05) return;
+  last[name] = ctx.currentTime;
+  const takes = buffers[name]; let i = Math.floor(Math.random() * takes.length);
+  if (takes.length > 1 && i === lastTake[name]) i = (i + 1) % takes.length;
+  lastTake[name] = i;
+  const s = ctx.createBufferSource(); s.buffer = takes[i];
+  s.playbackRate.value = VARY.includes(name) ? .96 + Math.random() * .08 : 1;
+  s.of = name;
+  if (soft === true) { const g = ctx.createGain(); g.gain.value = .5; s.connect(g); g.connect(out); } else s.connect(out); s.start(); playing.push(s); s.onended = () => playing = playing.filter(p => p !== s);
+}
+const at = (t, ...names) => timers.push(setTimeout(() => names.forEach(n => play(n)), t * 1000));
+const stop = () => { timers.forEach(clearTimeout); timers = []; playing.forEach(p => p.stop()); };
+const steps = (name, from, to, gap) => { for (let t = from; t < to; t += gap) at(t, name); };
+
+// Types a line like the game does: 0.035 s a letter, longer after . and , with a blip every second letter.
+function talk(t, who, line) {
+  let since = 9;
+  for (const c of line) {
+    since++;
+    if (/[a-z0-9]/i.test(c) && since >= 2) { const now = t, soft = line[0] === "("; timers.push(setTimeout(() => play(who, soft), now * 1000)); since = 0; }
+    t += ".!?".includes(c) ? .28 : c === "," ? .14 : .035;
+  }
+  return t;
+}
+const SCENES = {
+  "NEW Conversation": () => {
+    let t = talk(0, "VoiceElda", "You there! Are you hurt, or only lost?"); at(t + .4, "Click");
+    t = talk(t + .5, "VoiceHero", "(Where am I?)"); at(t + .4, "Click");
+    t = talk(t + .5, "VoiceHero", "I am fine. I think."); at(t + .4, "Click");
+    t = talk(t + .5, "VoiceOther", "Everyone else sounds like this."); at(t + .3, "MenuMove"); at(t + .6, "Click"); at(t + .7, "WindowClose"); },
+  "NEW Level up A": () => { at(0, "Swing"); at(.02, "Hit", "EnemyDeath", "LevelUpA"); steps("StepGrass", .5, 3, .3); },
+  "NEW Level up B": () => { at(0, "Swing"); at(.02, "Hit", "EnemyDeath", "LevelUpB"); steps("StepGrass", .5, 3, .3); },
+  "NEW Level up C": () => { at(0, "Swing"); at(.02, "Hit", "EnemyDeath", "LevelUpC"); steps("StepGrass", .5, 3, .3); },
+  "Walk, then sprint": () => { steps("StepGrass", 0, 3, .3); steps("StepGrass", 3, 5.5, .215); },
+  "Walk in the dungeon": () => steps("StepStone", 0, 4, .3),
+  "Fast swings": () => { for (let i = 0; i < 12; i++) at(i * .19, "Swing", ...(i % 3 ? [i % 4 ? "Hit" : "Crit"] : [])); },
+  "Altar trip": () => { at(0, "Travel"); at(1.2, "Arrive"); },
+  "Fight with slimes": () => {
+    steps("StepGrass", 0, .8, .3);
+    at(.9, "Swing"); at(0.92, "Hit"); at(1.35, "Swing"); at(1.37, "Hit"); at(1.8, "Swing"); at(1.82, "Crit", "EnemyDeath");
+    at(2.5, "Hurt"); at(2.8, "Dash"); at(3.3, "Swing"); at(3.32, "Hit", "Hit", "Hit"); at(3.75, "Swing"); at(3.77, "Hit", "EnemyDeath", "EnemyDeath");
+    at(4.7, "LevelUp"); at(6.2, "Pickup"); },
+  "Old Gulper, short version": () => {
+    at(0, "BossWake"); at(1.4, "BossWarn"); at(1.9, "BossJump"); at(3.2, "BossLand"); at(3.7, "Swing"); at(3.72, "Hit", "BossHit");
+    at(4.15, "Swing"); at(4.17, "Crit", "BossHit"); at(4.6, "BossWarn"); at(5.2, "BossSpit"); at(6.1, "Splat"); at(6.1, "Hurt"); at(6.3, "BossWarn"); at(7.2, "BossRush"); at(8.05, "cut", "BossLand");
+    at(9, "BossSplit"); at(10.4, "Swing"); at(10.42, "Hit", "BossDie"); at(11.28, "BossBurst"); },
+  "Menus": () => { at(0, "WindowOpen"); at(.6, "MenuMove"); at(.8, "MenuMove"); at(1.2, "Click"); at(1.6, "Click"); at(2.1, "Refused"); at(2.8, "WindowClose"); },
+};
+for (const [name, run] of Object.entries(SCENES)) {
+  const b = document.createElement("button"); b.textContent = "▶ " + name;
+  b.onclick = async () => { stop(); await ready; await ctx.resume(); run(); }; scenes.append(b);
+}
+const stopButton = document.createElement("button"); stopButton.textContent = "■ Stop"; stopButton.onclick = stop; scenes.append(stopButton);
+
+let group = "";
+for (const s of SOUNDS) {
+  if (s.group !== group) { const h = document.createElement("h2"); h.textContent = group = s.group; list.append(h); }
+  const row = document.createElement("div"); row.className = "row";
+  row.innerHTML = `<button>▶ ${s.name}${NEW.includes(s.name) ? " <b>NEW</b>" : ""}</button><small>${s.when}${s.takes.length > 1 ? ` (${s.takes.length} takes)` : ""}</small><input type="text" placeholder="note" aria-label="Note for ${s.name}">`;
+  row.querySelector("button").onclick = () => play(s.name);
+  row.querySelector("input").dataset.name = s.name; list.append(row);
+}
+copy.onclick = async () => {
+  const notes = [...document.querySelectorAll("input[data-name]")].filter(i => i.value.trim()).map(i => `${i.dataset.name}: ${i.value.trim()}`);
+  const text = notes.length ? notes.join("\n") : "All sounds are fine.";
+  try { await navigator.clipboard.writeText(text); }
+  catch { const a = document.createElement("textarea"); a.value = text; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); }
+  copied.textContent = notes.length ? `${notes.length} copied` : "Copied: all fine";
+};
+</script></body></html>

@@ -91,6 +91,7 @@ public class Waypoint : MonoBehaviour
     {
         busy = true;
         GamePause.Request(this);
+        Sfx.Play(Sound.Travel);
         label.SetActive(false);
         air.enabled = false;
         glow.color = Color.white;
@@ -151,6 +152,7 @@ public class Waypoint : MonoBehaviour
         glow.sprite = floorFrames[Full];
         air.sprite = airFrames[BeamFull];
         yield return null; // let the camera draw the new place before the black lifts
+        Sfx.Play(Sound.Arrive);
 
         StartCoroutine(ScreenFade.To(0f, 0.15f));
         yield return Wait(0.12f);

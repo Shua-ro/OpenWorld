@@ -23,6 +23,8 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("Seconds to reach full speed")] public float accelerationTime = 0.06f;
     [Tooltip("Seconds to stop")] public float decelerationTime = 0.04f;
 
+    [Tooltip("Units walked between two footstep sounds")] public float stepLength = 1.5f;
+
     [Header("Dash (Space)")]
     public float dashDistance = 3.5f;
     public float dashDuration = 0.25f;
@@ -68,6 +70,8 @@ public class PlayerMovement : MonoBehaviour
     SwordSlashVfx slashVfx;
     AfterimageTrail dashTrail;
     float attackBufferTimer, dashBufferTimer;
+    Vector2 lastSpot;
+    float walked;            // since the last footstep
     int dashesUsed;          // since the dash last recharged (Twin Dash allows two)
     bool cutting;            // Cutting Dash is running
     Vector2 cutFrom;
@@ -132,6 +136,7 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         float dt = Time.fixedDeltaTime;
+        Footsteps();
 
         if (cutting)
         {
@@ -164,6 +169,19 @@ public class PlayerMovement : MonoBehaviour
         float rate = Mathf.Max(walkSpeed, current.magnitude, target.magnitude) / time;
 
         rb.linearVelocity = Vector2.MoveTowards(current, target, rate * dt);
+    }
+
+    // By the distance really covered, so walking against a wall is silent and sprinting is quicker.
+    void Footsteps()
+    {
+        float moved = Vector2.Distance(rb.position, lastSpot);
+        lastSpot = rb.position;
+        if (moveInput == Vector2.zero || IsDashing || IsKnockedBack) { walked = stepLength * 0.6f; return; }
+        if (moved > 1f) return; // moved by an altar, not by walking
+        walked += moved;
+        if (walked < stepLength) return;
+        walked -= stepLength;
+        Sfx.Play(Zones.StepSound);
     }
 
     // ----------------------------------------------------------------- input
@@ -222,6 +240,7 @@ public class PlayerMovement : MonoBehaviour
             health.MakeInvulnerable(dashInvulnerableTime);
 
         dashTrail.Play(dashDuration);
+        Sfx.Play(Sound.Dash);
 
         var skills = PlayerSkills.Instance;
         if (skills == null) return;
@@ -269,6 +288,7 @@ public class PlayerMovement : MonoBehaviour
 
         // The slash effect and hitbox point at the exact aim angle.
         bool heavy = PlayerSkills.Instance != null && PlayerSkills.Instance.StartSwing();
+        Sfx.Play(heavy ? Sound.HeavySwing : Sound.Swing);
         slashVfx?.Play(aim, CurrentSlashColor(), swingTimer, heavy);
     }
 

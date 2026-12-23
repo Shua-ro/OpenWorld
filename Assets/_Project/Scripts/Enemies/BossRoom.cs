@@ -104,12 +104,13 @@ public class BossRoom : MonoBehaviour
         if (BossBar.Instance != null) BossBar.Instance.Show(bossName, bossHealth);
         bossHealth.expWhenKilled = StoryFlags.Has(beatenFlag) ? laterExp : firstExp;
         boss.Wake();
-        // SOUND: the boss wakes, boss music starts
+        Sfx.Play(Sound.BossWake); // boss music would start here
     }
 
     /// <summary>Bar, door and camera back to normal. Safe to call at any time.</summary>
     void EndFight()
     {
+        Sfx.Stop(Sound.BossRush);
         if (BossBar.Instance != null) BossBar.Instance.Hide();
         if (doorMove != null) StopCoroutine(doorMove);
         doorMove = null;
@@ -128,7 +129,8 @@ public class BossRoom : MonoBehaviour
     void OnBossDied(Health _)
     {
         state = State.Won;
-        // SOUND: the boss dies, boss music stops
+        Sfx.Stop(Sound.BossRush);
+        Sfx.Play(Sound.BossDie); // boss music would stop here
         foreach (var other in run.GetComponentsInChildren<Health>())
             if (!other.IsDead) other.TakeDamage(other.CurrentHealth); // the small slimes go with it
         StartCoroutine(Burst(boss.Leftover(transform)));
@@ -146,7 +148,7 @@ public class BossRoom : MonoBehaviour
         }
         Destroy(body.gameObject);
         SlimeSplash.Show(at + Vector3.up * 0.4f, new Vector2(8f, 4.5f), 70);
-        // SOUND: the burst
+        Sfx.Play(Sound.BossBurst);
 
         bool first = !StoryFlags.Has(beatenFlag);
         int count = loot.Length + (first ? firstLoot.Length : 0), n = 0;
@@ -175,7 +177,6 @@ public class BossRoom : MonoBehaviour
     {
         if (doorMove != null) StopCoroutine(doorMove);
         doorMove = StartCoroutine(DoorRoutine(up));
-        // SOUND: slime closes or leaves the door
     }
 
     IEnumerator DoorRoutine(bool up)

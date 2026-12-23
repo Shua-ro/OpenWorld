@@ -58,6 +58,7 @@ public class LevelUpEffect : MonoBehaviour
     /// <summary>Plays from the start (a second level-up mid-effect restarts it).</summary>
     public void Play(int level)
     {
+        Sfx.Play(Sound.LevelUp);
         foreach (var t in labelTexts) t.text = "LEVEL " + level;
         if (body.parent != hero.transform)
         {

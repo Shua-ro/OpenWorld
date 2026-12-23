@@ -5,8 +5,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The title screen (pick one of three saved heroes or start a new game) and the pause menu (Esc).
-/// W/S or arrows choose, F/Enter/Space or a click confirms.
+/// The title screen (pick one of three saved heroes or start a new game) and the pause menu (Esc), and the
+/// settings both open. W/S or arrows choose, A/D change a setting, F/Enter/Space or a click confirms.
 /// Lives in the Bootstrap scene; built by Tools > OpenWorld > Build Game Menu.
 /// </summary>
 public class GameMenu : MonoBehaviour
@@ -25,8 +25,10 @@ public class GameMenu : MonoBehaviour
 
     [Header("Set by the builder")]
     public CanvasScaler scaler;
-    public GameObject titlePanel, pausePanel;
-    public Row[] titleRows, pauseRows;  // title: the slots, then Quit. Pause: Resume, menu, quit
+    public GameObject titlePanel, pausePanel, settingsPanel;
+    public Row[] titleRows, pauseRows;  // title: the slots, Settings, Quit. Pause: Resume, Settings, menu, quit
+    public Row[] settingsRows;          // Sound, Screen, Back. There top and bottom are the < and >, action is the value
+    public Image[] volumePips;          // each in its own box, which takes the click
     public TMP_Text pauseNote;
     public Image glow, air, hero;
     public Sprite[] airFrames, heroFrames;
@@ -35,8 +37,10 @@ public class GameMenu : MonoBehaviour
     static readonly Color Cyan = new Color32(108, 207, 227, 255), Grey = new Color32(62, 60, 75, 255), Red = new Color32(226, 110, 98, 255);
     static readonly Color Hot = new Color32(214, 250, 255, 255), Normal = new Color32(226, 214, 200, 255), Dim = new Color32(150, 146, 150, 255);
 
+    static readonly Color SettingsSolid = new Color32(14, 18, 34, 255), SettingsClear = new Color32(14, 18, 34, 200);
+
     bool open, busyBefore;
-    int selected, deleting = -1;
+    int selected, deleting = -1, cameFrom; // cameFrom: the row that opened the settings
     Vector2 lastPointer;
     readonly SaveFiles.State[] states = new SaveFiles.State[SaveFiles.Slots];
     readonly SaveData[] saves = new SaveData[SaveFiles.Slots];
@@ -50,6 +54,7 @@ public class GameMenu : MonoBehaviour
         Instance = this;
         titlePanel.SetActive(false);
         pausePanel.SetActive(false);
+        settingsPanel.SetActive(false);
     }
 
     void LateUpdate() => busyBefore = open || GamePause.IsPaused || Zones.Travelling || RespawnManager.IsDying;
@@ -69,7 +74,8 @@ public class GameMenu : MonoBehaviour
         {
             Fit();
             AnimateAltar();
-            TitleInput();
+            if (settingsPanel.activeSelf) SettingsInput();
+            else TitleInput();
             yield return null;
         }
         ScreenFade.Set(1f);
@@ -98,18 +104,20 @@ public class GameMenu : MonoBehaviour
         {
             // Needs its own key, and a double click lands on Keep: nobody deletes a hero by accident.
             bool yes = GameInput.ClickPressed && Over(titleRows[deleting].action.rectTransform);
-            if (GameInput.DeletePressed || yes) { SaveFiles.Delete(deleting); ReadSlots(); deleting = -1; Draw(); }
-            else if (GameInput.CancelPressed || GameInput.ClickPressed) { deleting = -1; Draw(); }
+            if (GameInput.DeletePressed || yes) { SaveFiles.Delete(deleting); ReadSlots(); deleting = -1; Draw(); Sfx.Play(Sound.Click); }
+            else if (GameInput.CancelPressed || GameInput.ClickPressed) { deleting = -1; Draw(); Sfx.Play(Sound.Click); }
             return;
         }
 
         bool filled = selected < saves.Length && states[selected] != SaveFiles.State.Empty;
         bool overDelete = filled && Over(titleRows[selected].delete.rectTransform);
-        if (filled && (GameInput.DeletePressed || (overDelete && GameInput.ClickPressed))) { deleting = selected; Draw(); return; }
+        if (filled && (GameInput.DeletePressed || (overDelete && GameInput.ClickPressed))) { deleting = selected; Draw(); Sfx.Play(Sound.Click); return; }
 
         if (!Choose(titleRows)) return;
-        if (selected == saves.Length) { Quit(); return; }
-        if (saves[selected] == null && states[selected] != SaveFiles.State.Empty) return; // only Delete works on it
+        if (selected == saves.Length) { OpenSettings(); return; }
+        if (selected > saves.Length) { Quit(); return; }
+        if (saves[selected] == null && states[selected] != SaveFiles.State.Empty) { Sfx.Play(Sound.Refused); return; } // only Delete works on it
+        Sfx.Play(Sound.Click);
         PickedSave = saves[selected];
         PickedSlot = selected;
     }
@@ -141,11 +149,14 @@ public class GameMenu : MonoBehaviour
         if (open)
         {
             Fit();
+            if (settingsPanel.activeSelf) { SettingsInput(); return; }
             if (GameInput.CancelPressed) { StartCoroutine(Resume()); return; }
             if (!pausePanel.activeSelf || !Choose(pauseRows)) return;
-            if (selected == 0) StartCoroutine(Resume());
-            else if (!SaveNow()) return; // stay, or the progress would be gone
-            else if (selected == 1) Zones.BackToTitle();
+            if (selected == 0) { StartCoroutine(Resume()); return; }
+            if (selected == 1) { OpenSettings(); return; }
+            if (!SaveNow()) { Sfx.Play(Sound.Refused); return; } // stay, or the progress would be gone
+            Sfx.Play(Sound.Click);
+            if (selected == 2) Zones.BackToTitle();
             else Quit();
             return;
         }
@@ -163,6 +174,7 @@ public class GameMenu : MonoBehaviour
         selected = 0;
         lastPointer = GameInput.PointerPosition;
         SaveNow();
+        Sfx.Play(Sound.WindowOpen);
         Show(pausePanel);
     }
 
@@ -177,6 +189,7 @@ public class GameMenu : MonoBehaviour
 
     IEnumerator Resume()
     {
+        Sfx.Play(Sound.WindowClose);
         pausePanel.SetActive(false);
         yield return null; // or the same key press would also dash, or use the altar
         open = false;
@@ -192,7 +205,74 @@ public class GameMenu : MonoBehaviour
 #endif
     }
 
-    // ------------------------------------------------------------ both
+    // ------------------------------------------------------------ settings
+
+    void OpenSettings()
+    {
+        Sfx.Play(Sound.Click);
+        cameFrom = selected;
+        selected = 0;
+        lastPointer = GameInput.PointerPosition;
+        // The title stays underneath (it runs this); the pause menu steps aside, the game shows through.
+        bool title = titlePanel.activeSelf;
+        if (!title) pausePanel.SetActive(false);
+        settingsPanel.GetComponent<Image>().color = title ? SettingsSolid : SettingsClear;
+        settingsPanel.SetActive(true);
+        DrawSettings();
+        Draw();
+    }
+
+    void CloseSettings()
+    {
+        Sfx.Play(Sound.Click);
+        settingsPanel.SetActive(false);
+        if (!titlePanel.activeSelf) pausePanel.SetActive(true);
+        selected = cameFrom;
+        lastPointer = GameInput.PointerPosition;
+        Draw();
+    }
+
+    void SettingsInput()
+    {
+        if (GameInput.CancelPressed) { CloseSettings(); return; }
+
+        bool confirmed = Choose(settingsRows), clicked = GameInput.ClickPressed;
+        int step = GameInput.MenuRightPressed ? 1 : GameInput.MenuLeftPressed ? -1 : 0;
+        if (clicked && selected < 2)
+        {
+            if (Over(settingsRows[selected].top.rectTransform)) step = -1;
+            else if (Over(settingsRows[selected].bottom.rectTransform)) step = 1;
+        }
+
+        if (selected == 0)
+        {
+            int before = GameSettings.Volume, volume = before + step;
+            for (int i = 0; clicked && i < volumePips.Length; i++)
+                if (Over((RectTransform)volumePips[i].transform.parent)) volume = i + 1;
+            volume = Mathf.Clamp(volume, 0, GameSettings.MaxVolume);
+            if (volume != before) { GameSettings.Volume = volume; Sfx.Play(Sound.Click); } // hear how loud it is now
+        }
+        else if (selected == 1 && (step != 0 || confirmed)) { GameSettings.ToggleFullscreen(); Sfx.Play(Sound.Click); }
+        else if (selected == 2 && confirmed) { CloseSettings(); return; }
+
+        DrawSettings(); // every frame: the screen changes a frame later, and Alt+Enter does it too
+    }
+
+    void DrawSettings()
+    {
+        for (int i = 0; i < 2; i++)
+        {
+            bool on = i == selected;
+            settingsRows[i].top.enabled = settingsRows[i].bottom.enabled = on;
+            settingsRows[i].action.color = on ? Hot : Dim;
+        }
+        int volume = GameSettings.Volume;
+        for (int i = 0; i < volumePips.Length; i++) volumePips[i].color = i >= volume ? Grey : selected == 0 ? Cyan : Dim;
+        settingsRows[0].action.text = volume == 0 ? "Off" : volume.ToString();
+        settingsRows[1].action.text = GameSettings.Fullscreen ? "Fullscreen" : "Window";
+    }
+
+    // ------------------------------------------------------------ all
 
     void Show(GameObject panel)
     {
@@ -223,14 +303,14 @@ public class GameMenu : MonoBehaviour
             for (int i = 0; i < rows.Length; i++)
                 if (Over(rows[i].box)) { selected = i; confirmed |= clicked; }
         }
-        if (selected != before) Draw();
+        if (selected != before) { Draw(); if (!confirmed) Sfx.Play(Sound.MenuMove); }
         return confirmed;
     }
 
     void Draw()
     {
-        bool title = titlePanel.activeSelf;
-        var rows = title ? titleRows : pauseRows;
+        bool settings = settingsPanel.activeSelf, title = titlePanel.activeSelf && !settings;
+        var rows = settings ? settingsRows : title ? titleRows : pauseRows;
         for (int i = 0; i < rows.Length; i++)
         {
             Row row = rows[i];
