@@ -776,7 +776,7 @@ public static partial class InventoryUIBuilder
         box.gameObject.SetActive(false);
     }
 
-    /// <summary>Gives text a dark outline + drop shadow so it reads over anything (shared material).</summary>
+    /// <summary>Gives text a dark outline so it reads over anything (shared material).</summary>
     static void Outlined(TMP_Text t)
     {
         if (font == null || font.material == null) return;
@@ -784,15 +784,13 @@ public static partial class InventoryUIBuilder
         var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
         bool created = mat == null;
         if (created) mat = new Material(font.material) { name = font.name + " Outlined" };
-        // Thin outline for a pixel font (a thick one eats its 1-pixel strokes).
         mat.EnableKeyword("OUTLINE_ON");
-        mat.SetFloat("_OutlineWidth", pixelFont ? 0.12f : 0.3f);
+        // An outline grows half inward, which hides a pixel font's 1-pixel strokes. Dilating the
+        // face by the same amount cancels that: full strokes, and 0.2 is 1 font pixel of outline.
+        mat.SetFloat("_OutlineWidth", pixelFont ? 0.2f : 0.3f);
+        mat.SetFloat("_FaceDilate", pixelFont ? 0.2f : 0f);
         mat.SetColor("_OutlineColor", new Color32(34, 24, 20, 255));
-        mat.EnableKeyword("UNDERLAY_ON");
-        mat.SetColor("_UnderlayColor", new Color32(20, 14, 12, 220));
-        mat.SetFloat("_UnderlayOffsetX", 0.8f);
-        mat.SetFloat("_UnderlayOffsetY", -0.8f);
-        mat.SetFloat("_UnderlayDilate", 0.2f);
+        mat.DisableKeyword("UNDERLAY_ON"); // a shadow fills the gaps inside such small letters
         if (created) AssetDatabase.CreateAsset(mat, path); else EditorUtility.SetDirty(mat);
         t.fontSharedMaterial = mat;
     }
@@ -858,7 +856,7 @@ public static partial class InventoryUIBuilder
 
         string assetPath = System.IO.Path.ChangeExtension(ttf, null) + " (Pixel).asset";
         var existing = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(assetPath);
-        if (existing != null) return existing;
+        if (existing != null) { BakeAll(existing); return existing; }
 
         var source = AssetDatabase.LoadAssetAtPath<Font>(ttf);
         var asset = TMP_FontAsset.CreateFontAsset(source, PixelFontSampling, 5,
@@ -870,9 +868,29 @@ public static partial class InventoryUIBuilder
         AssetDatabase.AddObjectToAsset(asset.atlasTexture, asset);
         asset.material.name = asset.name + " Material";
         AssetDatabase.AddObjectToAsset(asset.material, asset);
-        AssetDatabase.SaveAssets();
+        BakeAll(asset);
         return asset;
     }
+
+    /// <summary>
+    /// Puts every character of the font in the asset and locks it. A Dynamic font asset is emptied
+    /// when Unity closes and refilled as text is shown, so its file would change all the time.
+    /// </summary>
+    static void BakeAll(TMP_FontAsset asset)
+    {
+        if (asset.atlasPopulationMode == AtlasPopulationMode.Static) return;
+        asset.ClearFontAssetData();
+        asset.TryAddCharacters(PixelFontCharacters, out string missing);
+        if (!string.IsNullOrEmpty(missing)) { Debug.LogWarning(asset.name + " could not add: " + missing); return; }
+        asset.atlasPopulationMode = AtlasPopulationMode.Static;
+        EditorUtility.SetDirty(asset);
+        EditorUtility.SetDirty(asset.atlasTexture);
+        AssetDatabase.SaveAssetIfDirty(asset);
+    }
+
+    // Everything monogram has, except special blank spaces.
+    static readonly string PixelFontCharacters =
+        new string(Enumerable.Range(32, 95).Concat(Enumerable.Range(0xA0, 10)).Select(i => (char)i).ToArray()) + "\u20AC";
 
     static Sprite Load(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(Art + name + ".png");
 
