@@ -112,6 +112,9 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] A big fight (four slimes, dash, crits, a level up) stays clear, and nothing cuts off the level up
 - [ ] A whole boss fight by ear: the gurgle before each attack helps, and the rush stops at the wall
 - [ ] Refused sounds: full life, no potions, five potions, full bag (now also says so), wrong equipment slot, a skill that can't be taken
+- [ ] By ear: the voices in a whole talk with Elda and with another villager: easy to tell apart, not tiring, right for "???"
+- [ ] By ear: the louder footsteps, menu move and refused sounds are not too loud over a long walk
+- [ ] By ear: the new level up (choir and bells, 3.5 s) in the middle of a fight
 - [ ] The skills Third Strike, Unbroken and Riposte sound right
 - [ ] Settings: the volume stays after closing the game, and is the same in every save slot
 - [ ] In a real build (.exe): fullscreen and window, both ways, also with Alt+Enter, on the second screen, and after a restart
