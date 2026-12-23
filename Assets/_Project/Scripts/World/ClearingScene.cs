@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// The first minutes of a new game, right after the prologue video: the hero wakes in the magic circle at night, dark mist
+/// The first minutes of a new game, right after the prologue video: the hero wakes in the magic circle at night, dark smoke
 /// closes in, words are cut into the ground, then tips teach the controls (sword in the rock, slimes, points) and the warp
 /// stone takes him to Ashford. The words are in Dialogue/Clearing_*, everything is placed by Tools > OpenWorld > Build Clearing.
 /// Each finished part is a story flag, so a save made halfway goes on from there. Once <see cref="Done"/> is set it is day,
@@ -31,7 +31,7 @@ public class ClearingScene : MonoBehaviour
     public Sprite[] wakeFrames;    // 0 asleep, 1 eyes open, 2 rising, 3 looks right, 4 blink, 5 looks left, 6 crouching up, 7 side, 8 front
     public SpriteRenderer groundText;
     public Light2D wordsLight;     // moonlight on them
-    public Material unlit;
+    public Material unlit, smoke;
     public DialogueData wakeTalk, lookTalk, mistTalk, carvedTalk;
 
     [Header("Sword and slimes")]
@@ -56,6 +56,9 @@ public class ClearingScene : MonoBehaviour
     bool ready, firstAwake, restAwake, wasLit;
     Vector3 lastSpot;
     float walked;
+    Camera lens; // while it moves in
+    PixelPerfectCamera pixels;
+    float lensSize;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => Running = false;
@@ -120,6 +123,7 @@ public class ClearingScene : MonoBehaviour
     void OnDestroy()
     {
         TipBox.Hide();
+        LetGoOfCamera();
         if (Running) StopRunning();
     }
 
@@ -167,25 +171,49 @@ public class ClearingScene : MonoBehaviour
 
         mist = new GameObject("Mist").AddComponent<MistVfx>();
         mist.transform.SetParent(transform, false);
-        mist.transform.position = spawn.position;
-        mist.Build(unlit);
+        mist.Build(smoke, unlit, spawn.position + Vector3.up * 0.4f);
         Sfx.Play(Sound.Mist);
-        yield return mist.CloseIn(2.6f);
+        StartCoroutine(PushIn(4.4f));
+        yield return mist.CloseIn(4.4f);
+        LetGoOfCamera(); // nobody can see it now
         yield return Say(mistTalk);
-        yield return Wait(0.35f);
+        yield return Wait(0.6f);
         Vector3 words = groundText.transform.position;
         yield return mist.Slash(words + new Vector3(-1.6f, 0f), 62f);
         yield return mist.Slash(words + new Vector3(1.5f, 0.1f), -55f);
         yield return mist.Slash(words, 8f);
         groundText.enabled = true;
-        yield return Wait(0.5f);
-        yield return mist.Lift(0.9f);
+        yield return Wait(0.35f);
+        yield return mist.TearApart(1.1f);
         Destroy(mist.gameObject);
         yield return Wait(0.5f);
         yield return Say(carvedTalk);
 
         StopRunning();
         StoryFlags.Set(Awake_); // only now: a save made before starts from the beginning
+    }
+
+    // The camera moves in a little on the hero. The pixel-perfect camera only knows whole steps, so it rests meanwhile.
+    IEnumerator PushIn(float seconds)
+    {
+        lens = Camera.main;
+        if (lens == null) yield break;
+        lensSize = lens.orthographicSize;
+        pixels = lens.GetComponent<PixelPerfectCamera>();
+        if (pixels != null) pixels.enabled = false;
+        for (float t = 0f; t < seconds && lens != null; t += Time.unscaledDeltaTime)
+        {
+            lens.orthographicSize = lensSize * Mathf.Lerp(1f, 0.86f, Mathf.SmoothStep(0f, 1f, t / seconds));
+            yield return null;
+        }
+    }
+
+    void LetGoOfCamera()
+    {
+        if (lens == null) return;
+        lens.orthographicSize = lensSize;
+        if (pixels != null) pixels.enabled = true;
+        lens = null;
     }
 
     // ------------------------------------------------------------ every frame

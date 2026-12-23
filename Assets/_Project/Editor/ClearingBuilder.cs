@@ -53,6 +53,9 @@ public static class ClearingBuilder
         s.sky = sky;
         s.spawn = spawn;
         s.unlit = unlit;
+        const string SmokePath = "Assets/_Project/Art/VFX/SolidSmoke.mat";
+        s.smoke = AssetDatabase.LoadAssetAtPath<Material>(SmokePath);
+        if (s.smoke == null) { s.smoke = new Material(Shader.Find("OpenWorld/Solid Smoke")); AssetDatabase.CreateAsset(s.smoke, SmokePath); }
 
         // ---- magic circle (glows by itself, so the night doesn't touch it) and carved words, flat on the ground
         var circle = Flat(root, "MagicCircle", Picture("MagicCircle"), home + new Vector3(-0.15f, -0.31f), 1);
@@ -82,11 +85,11 @@ public static class ClearingBuilder
         new GameObject("Ground").transform.SetParent(sword.transform, false); // tells GroundLook: no shadow
 
         // ---- one slime, then two more
-        s.firstGroup = Slimes(root, "FirstSlime", ClearingScene.FirstSlime, ("Slime_1", home + new Vector3(0f, -6.2f)));
-        s.restGroup = Slimes(root, "MoreSlimes", ClearingScene.Slimes, ("Slime_2", home + new Vector3(-1.7f, -9.6f)), ("Slime_3", home + new Vector3(1.2f, -7.9f)));
+        s.firstGroup = Slimes(root, "FirstSlime", ClearingScene.FirstSlime, ("Slime_First", home + new Vector3(0f, -6.6f)));
+        s.restGroup = Slimes(root, "MoreSlimes", ClearingScene.Slimes, ("Slime_Left", home + new Vector3(-1.4f, -12.2f)), ("Slime_Right", home + new Vector3(0.9f, -13f)));
 
-        // ---- the warp stone beside the road, and boulders across the road behind it
-        var stone = Standing(root, "WarpStone", Picture("WarpStone"), home + new Vector3(1.7f, -11.4f), new Vector2(1.6f, 0.4f));
+        // ---- the warp stone at the very bottom of the path, and boulders behind it before the first meadow
+        var stone = Standing(root, "AshfordStone", Picture("WarpStone"), home + new Vector3(-3.6f, -18.7f), new Vector2(1.6f, 0.4f));
         s.stone = stone.transform.parent;
         s.stoneGlow = Object.Instantiate(stone, stone.transform.parent);
         s.stoneGlow.name = "Glow";
@@ -96,13 +99,13 @@ public static class ClearingBuilder
         s.stoneGlow.color = Color.clear;
         s.stoneLight = Light(s.stone, "StoneLight", s.stone.position + Vector3.up * 1.3f, new Color(0.45f, 0.95f, 1f), 0f, 4.5f);
 
-        var gate = new GameObject("RoadBlock");
+        var gate = new GameObject("PathBoulders");
         gate.transform.SetParent(root, false);
-        gate.transform.position = Place("RoadBlock", new Vector3(20f, 17.6f));
-        gate.AddComponent<BoxCollider2D>().size = new Vector2(7f, 0.8f);
+        gate.transform.position = Place("PathBoulders", new Vector3(16f, 11.4f));
+        gate.AddComponent<BoxCollider2D>().size = new Vector2(8.6f, 0.8f);
         s.gate = gate;
         foreach (var (sprite, x, y) in new[] { (47, -2.5f, 0.1f), (49, -1.5f, -0.1f), (43, 0f, 0f), (48, 1.5f, 0.1f), (46, 2.5f, -0.1f), (45, -0.9f, -0.5f), (44, 1f, -0.5f) })
-            Standing(gate.transform, "Boulder_" + sprite, RouteBuilder.FindSprite("TX Props_" + sprite), gate.transform.position + new Vector3(x, y - 0.4f), Vector2.zero);
+            Standing(gate.transform, "Rock_" + sprite, RouteBuilder.FindSprite("TX Props_" + sprite), gate.transform.position + new Vector3(x * 1.3f, y - 0.4f), Vector2.zero);
 
         // ---- light at night
         s.nightLights = new GameObject("NightLights");

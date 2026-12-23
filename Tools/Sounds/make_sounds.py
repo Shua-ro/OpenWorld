@@ -317,8 +317,8 @@ SOUNDS = {
     tone([(0, 220), (.1, 70), (.6, 34)], hit(1.4, .65), "triangle", 900)]
     + [bubble(.18 + i * .07 + r.uniform(0, .03), r.uniform(200, 420), r.uniform(600, 1300), .06, .45 - i * .04) for i in range(9)]),
  "Mist": ("Story", "Dark mist closes in around the hero (the clearing)", -26, 1, lambda r: [
-    noise([(0, 0), (1.2, .4), (2.6, 1), (3.6, .8), (4.6, 0)], low=[(0, 300), (2.6, 1500), (4.6, 400)], high=80),
-    tone([(0, 60), (2.6, 92), (4.6, 55)], [(0, 0), (2.4, .4), (4.6, 0)], "triangle", 500, 0, (5, .05))]),
+    noise([(0, 0), (1.8, .3), (4.2, 1), (5.2, .7), (6.6, 0)], low=[(0, 300), (4.2, 1700), (6.6, 400)], high=80),
+    tone([(0, 55), (4.2, 98), (6.6, 52)], [(0, 0), (4, .4), (6.6, 0)], "triangle", 500, 0, (5, .05))]),
  "StoneCut": ("Story", "A sword cuts words into stone (the clearing, three times)", -20, 3, lambda r: [
     noise(swell(.7, .02, .08), low=[(0, 2500), (.03, 7000), (.1, 2000)], high=900),
     noise(hit(1, .22), low=[(0, 7000), (.22, 1400)], high=500, grain=9000, at=.05),

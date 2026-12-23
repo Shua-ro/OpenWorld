@@ -2,109 +2,127 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Dark mist that spins around a spot like a tornado and closes in until almost nothing is seen, the sword cuts in it, and
-/// soft round glows. Drawn in code, in real time (the game is paused meanwhile). Used by <see cref="ClearingScene"/>.
+/// The solid black-violet smoke of the clearing: it creeps in along the ground, spins around the hero, closes over the whole
+/// screen, and is cut apart by three sword cuts. The look is all in the shader (Art/VFX/SolidSmoke.shader); this moves it on,
+/// in real time, because the game is paused meanwhile. Also makes the round light of the warp stone. Used by <see cref="ClearingScene"/>.
 /// </summary>
 public class MistVfx : MonoBehaviour
 {
-    const int Puffs = 190, PPU = 32;
-    const float Darkest = 0.985f;
+    const int PPU = 32;
     const string Layer = "2ndLayer"; // above everything in the world
+    const float Slit = 0.07f, Open = 13f; // half the width of a cut, at first and when nothing is left
 
-    struct Puff { public SpriteRenderer look; public float angle, height, far, speed, size; }
+    static readonly int Centre = Shader.PropertyToID("_Centre"), T = Shader.PropertyToID("_T"), Grow = Shader.PropertyToID("_Grow"), Cuts = Shader.PropertyToID("_Cuts");
+    static readonly int[] CutAt = { Shader.PropertyToID("_Cut1"), Shader.PropertyToID("_Cut2"), Shader.PropertyToID("_Cut3") };
 
-    readonly Puff[] puffs = new Puff[Puffs];
-    SpriteRenderer dark, cut;
-    float thick; // 0 none, 1 closed
+    SpriteRenderer smoke, flash;
+    Material look;
+    Vector4 widths;
+    float time, speed = 1f;
+    int cuts;
 
     static Sprite soft, dot;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => soft = dot = null;
 
-    public void Build(Material unlit)
+    /// <param name="centre">What it spins around: the hero.</param>
+    public void Build(Material smokeLook, Material unlit, Vector3 centre)
     {
-        for (int i = 0; i < Puffs; i++)
-            puffs[i] = new Puff
-            {
-                look = Part(transform, Soft(), unlit, 500), angle = Random.value * Mathf.PI * 2f, height = Random.Range(-1f, 1f),
-                far = Random.Range(0.75f, 1.25f), speed = Random.Range(0.8f, 1.3f), size = Random.Range(1.1f, 2.4f),
-            };
-        dark = Part(transform, Dot(), unlit, 510);
-        dark.transform.localScale = new Vector3(60f, 40f, 1f) * PPU;
-        cut = Part(transform, Dot(), unlit, 520);
-        cut.enabled = false;
-        Draw();
+        look = new Material(smokeLook);
+        look.SetVector(Centre, centre);
+        smoke = Part(transform, Dot(), look, 500);
+        smoke.transform.position = centre;
+        smoke.transform.localScale = new Vector3(60f, 40f, 1f) * PPU;
+        flash = Part(transform, Dot(), unlit, 520);
+        flash.enabled = false;
+        Set(0f);
     }
 
-    void Update() => Draw();
-
-    void Draw()
+    void OnDestroy()
     {
-        float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
-        for (int i = 0; i < Puffs; i++)
-        {
-            ref var p = ref puffs[i];
-            p.angle += dt * p.speed * Mathf.Lerp(1.5f, 6f, thick);
-            float width = Mathf.Lerp(9f, 3.4f, thick) * p.far * (1f + 0.35f * p.height); // wider at the top
-            p.look.transform.localPosition = Snap(new Vector3(Mathf.Cos(p.angle) * width, p.height * 5.5f + Mathf.Sin(p.angle) * width * 0.35f));
-            p.look.transform.localScale = Vector3.one * p.size;
-            float shade = 0.05f + 0.07f * (0.5f + 0.5f * Mathf.Sin(p.angle)); // a little lighter at the back
-            p.look.color = new Color(shade, shade * 0.9f, shade * 1.5f, Mathf.Clamp01(thick * 1.6f) * 0.85f);
-        }
-        dark.color = new Color(0.015f, 0.01f, 0.03f, Darkest * thick * thick);
+        if (look != null) Destroy(look);
     }
 
-    static Vector3 Snap(Vector3 v) => new Vector3(Mathf.Round(v.x * PPU) / PPU, Mathf.Round(v.y * PPU) / PPU);
+    void Update()
+    {
+        time += Mathf.Min(Time.unscaledDeltaTime, 0.05f) * speed;
+        look.SetFloat(T, time);
+    }
 
-    public IEnumerator CloseIn(float seconds) => Go(0f, 1f, seconds);
-    public IEnumerator Lift(float seconds) => Go(thick, 0f, seconds);
+    void Set(float grown) => look.SetFloat(Grow, grown);
 
-    IEnumerator Go(float from, float to, float seconds)
+    /// <summary>From the first wisps to a black screen, faster and faster.</summary>
+    public IEnumerator CloseIn(float seconds)
     {
         for (float t = 0f; t < seconds; t += Time.unscaledDeltaTime)
         {
-            thick = Mathf.SmoothStep(from, to, t / seconds);
+            float p = t / seconds;
+            speed = Mathf.Lerp(0.8f, 2.6f, p * p);
+            Set(p);
             yield return null;
         }
-        thick = to;
+        Set(1f);
+        speed = 0.8f;
     }
 
-    /// <summary>One cut of a sword into stone: a thin white line that is there and gone.</summary>
+    /// <summary>One sword cut: a thin white line that is there and gone, and a slit in the smoke that stays.</summary>
     public IEnumerator Slash(Vector3 at, float angle)
     {
-        const float Time_ = 0.2f, Length = 7f;
+        const float Seconds = 0.2f, Length = 9f;
         Sfx.Play(Sound.StoneCut);
-        cut.enabled = true;
-        cut.transform.rotation = Quaternion.Euler(0f, 0f, angle);
-        Vector3 along = cut.transform.right;
-        for (float t = 0f; t < Time_; t += Time.unscaledDeltaTime)
+        Vector3 from = at - smoke.transform.position;
+        look.SetVector(CutAt[cuts], new Vector4(from.x, from.y, angle * Mathf.Deg2Rad));
+        flash.enabled = true;
+        flash.transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        Vector3 along = flash.transform.right;
+        for (float t = 0f; t < Seconds; t += Time.unscaledDeltaTime)
         {
-            float p = t / Time_, head = Mathf.Clamp01(p * 3f), tail = Mathf.Clamp01(p * 1.6f - 0.6f);
-            cut.transform.position = at + along * (Length * ((head + tail) / 2f - 0.5f));
-            cut.transform.localScale = new Vector3(Length * Mathf.Max(0.02f, head - tail), Mathf.Lerp(0.14f, 0.03f, p), 1f) * PPU;
-            cut.color = new Color(0.9f, 0.93f, 1f, 1f - p * 0.4f);
+            float p = t / Seconds, head = Mathf.Clamp01(p * 3f), tail = Mathf.Clamp01(p * 1.6f - 0.6f);
+            flash.transform.position = at + along * (Length * ((head + tail) / 2f - 0.5f));
+            flash.transform.localScale = new Vector3(Length * Mathf.Max(0.02f, head - tail), Mathf.Lerp(0.16f, 0.06f, p), 1f) * PPU;
+            if (p > 0.3f) Widen(cuts, Slit);
             yield return null;
         }
-        cut.enabled = false;
+        flash.enabled = false;
+        cuts++;
         yield return new WaitForSecondsRealtime(0.22f);
     }
 
-    /// <summary>A soft round light, one unit wide at scale 1.</summary>
+    void Widen(int cut, float width)
+    {
+        widths[cut] = width;
+        look.SetVector(Cuts, widths);
+    }
+
+    /// <summary>The three slits tear open until nothing is left.</summary>
+    public IEnumerator TearApart(float seconds)
+    {
+        speed = 1.6f;
+        for (float t = 0f; t < seconds; t += Time.unscaledDeltaTime)
+        {
+            float p = t / seconds;
+            for (int i = 0; i < 3; i++) Widen(i, Mathf.Lerp(Slit, Open, p * p * p));
+            yield return null;
+        }
+        smoke.enabled = false;
+    }
+
+    /// <summary>A round light, one unit wide at scale 1.</summary>
     public static SpriteRenderer Glow(Transform parent, Material unlit, int order) => Part(parent, Soft(), unlit, order);
 
-    static SpriteRenderer Part(Transform parent, Sprite sprite, Material unlit, int order)
+    static SpriteRenderer Part(Transform parent, Sprite sprite, Material material, int order)
     {
         var r = new GameObject("Part").AddComponent<SpriteRenderer>();
         r.transform.SetParent(parent, false);
         r.sprite = sprite;
-        r.sharedMaterial = unlit;
+        r.sharedMaterial = material;
         r.sortingLayerName = Layer;
         r.sortingOrder = order;
         return r;
     }
 
-    // A disc whose edge fades in a few steps, like the rest of the pixel art.
+    // A disc whose edge fades in a few steps.
     static Sprite Soft()
     {
         if (soft != null) return soft;
