@@ -49,7 +49,7 @@ Assets/_Project/Scripts
   Player/     The player: Player, PlayerMovement, Experience, SwordHitbox, PlayerInteractor
   Combat/     Things that fight: Health, PlayerCombatStats
   Enemies/    Slimes and what they do: SlimeMovement, SlimeAttack, SlimeData, Aggro, MobDrops
-  Items/      What an item is: Item, Gear (rolls gear), LootRules (its numbers), ItemPickup, ItemLookup, ItemDropper, Weapon, WeaponData
+  Items/      What an item is: Item, Gear (rolls gear), LootRules (its numbers), Crafting (what mana stones do), ItemPickup, ItemLookup, ItemDropper, Weapon, WeaponData
   Inventory/  Bag, hotbar, crafting grid, equipment: the slot data, the slot drawing, the managers
   UI/         Screens and HUD: HealthGlobeUI, ExpBarUI, DialogueSystem, RespawnManager, FloatingText, DungeonEntryScreen
   World/      Things placed in the world: Waypoint, Chest, DungeonPortal
@@ -161,7 +161,7 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 | `HeldItem` | The stack on the mouse cursor. Shared by all panels via `InventoryManager.Hand`. |
 | `InventoryManager` | The bag, opening and closing (B), the cursor icon. |
 | `HotbarManager` | 5 slots, keys 1-5, drop with G, drink a potion with Q, the Item Database. |
-| `CraftingManager` | Crafting grid slots (no recipes yet). |
+| `CraftingManager` | The old 3x3 grid: only holds items. The crafting rules are in `Items/Crafting.cs`; the new screen (`Tools/Redesign/Crafting_Tab/BRIEF.md`) isn't built yet. |
 | `EquipmentManager` | Equipment slots. Tells `PlayerCombatStats` when the weapon changes, and `PlayerStats.SetGear` what all worn lines add up to. |
 
 The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` scripts are glue plus input. When data changes, `SlotChanged` fires and the view redraws that slot.
@@ -172,7 +172,7 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 **Gear, rarity and lines** (the plan is `Loot_Proposal.md`)
 - Every piece of gear is its own `Item` with a `Rarity` and `Lines`, and never stacks. Potions and stones are shared and do. The `grade` (F to S) belongs to the base item and is set on its prefab.
 - **An item is never changed after it is made.** To change one (crafting), make a new one with `item.With(rarity, title, lines)` and put that in the slot. `ItemLookup.FindItem` gives the prefab's own item: never put that in a slot if it is gear.
-- **Making gear:** `Gear.Roll(item, Rarity.Rare)` or `Gear.Roll(item, LootRules.OldGulper.rarity)`. Nothing else rolls. **All numbers are in `Items/LootRules.cs`**; items that exist keep what they rolled.
+- **Making gear:** `Gear.Roll(item, Rarity.Rare)` or `Gear.Roll(item, LootRules.OldGulper.rarity)`. `Gear.AddLines` picks kinds by `weight` in `LootRules.Lines`. Nothing else rolls. **All numbers are in `Items/LootRules.cs`**; items that exist keep what they rolled.
 - **What enemies drop:** one table per enemy in `LootRules` (`Slime`, `OldGulper`), picked with the `Mob` enum. `Loot.Roll(table, zone)` rolls it; `LootRules.GradeOf(zone)` gives the gear's grade. A new zone needs a row in `ZoneGrades`. **After changing a number**, press "Check the chances" in Give Item: `LootSimulation` plays thousands of runs with the real tables.
 - **Into the world:** `ItemDropper.Spawn(item, place, count)`, never `Instantiate` alone, or the lines are lost. `ItemDropper.Scatter` lets a whole roll fly out onto free floor.
 - **On the ground:** every `ItemPickup` makes its own `GroundLook` (name, count, shadow, light rays), drawn in code. Use `pickup.Home` for its place, not `transform.position`, which bobs.
@@ -180,7 +180,9 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 - **A new kind of line:** add it at the end of `LineKind`, add a row to `LootRules.Lines`, add it to the pools (`WeaponLines`, `ArmourLines`) and to `GearBonus`, and use it in `PlayerStats` or `PlayerSkills.Hit`.
 - **Elements:** a hit has one damage type, `PlayerStats.HitElement`: the weapon's `Item.Element`, else the hero's, else physical. Lines for another element do nothing (`GearBonus.Matching`) and are grey in the tooltip. Only `Loot.Roll` gives a weapon an element (`Gear.RollElement`); `item.With` and `Gear.Roll` keep it, so crafting must not roll it again.
 - **Armour:** the pieces and how much they protect are in `LootRules.Armour`. `Health.Defence` is where the hero's dodge and less damage taken work; both have a cap in `LootRules`. An attack that was dodged by luck is used up (`Health.Dodged`); one that i-frames ignored may try again.
-- **Turning basic armour on:** put `WornLeatherCap.png`, `WornLeatherVest.png` and `WornLeatherTrousers.png` (32 x 32) in `Art/Items/Armour`, then **Tools > OpenWorld > Build Basic Armour**. Gear without a picture never drops.
+- **Armour never drops:** `ItemLookup.GearOf` leaves it out, because merchants will sell it later. The pictures (36 x 36) are in `Art/Items/Armour`; **Tools > OpenWorld > Build Basic Armour** makes the prefabs. Slots show them at 36 instead of 32, so the pixels stay whole.
+- **Element icons** (20 x 20) are in `Art/UI/LiteUI/Elements`, set on `ItemTooltip.elementIcons` in the order of the `Element` enum.
+- **Crafting** (`Crafting.cs`, no UI in it): `PlanFor` says what would happen, the cost, stones owned, the risk, and `why` if it can't. `Craft` takes the stones from the given slots, hands the new item to `put` (which places it where the old one was) and saves at once; its `Result` lists the lines kept, added and lost. `BreakDown` destroys the gear, so ask the player first. Costs and the risk are in `LootRules`.
 - Life from gear never heals: putting it on only raises the maximum, taking it off cuts life down to the new one.
 - Colours and the slot frame are in `UI/RarityLook.cs`. The tooltip's "If equipped" is `PlayerStats.CalculateWith`, so caps and skills count.
 - **Trying it out:** Tools > OpenWorld > Give Item (in Play).

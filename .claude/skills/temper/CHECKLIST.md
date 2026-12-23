@@ -159,9 +159,17 @@ Checked once by script on 2026-12-23: an old save, fire, wind and physical sword
 - [ ] Tooltip with many rows (a Rare against a Rare) near the screen edges, and at 720p
 - [ ] Stats page: Damage and Armour boxes with every row filled still fit
 - [ ] Life steal and life on kill with Cutting Dash, Third Strike, Riposte and on several enemies at once
-- [ ] Basic armour once the icons are there: it drops in the forest, looks right on the ground, in the bag and worn
+- [ ] Basic armour (Give Item; it never drops): on the ground, in the bag, on the cursor and worn
+- [ ] Tooltip icons of ice, wind and lightning (only fire was seen)
 - [ ] Feel: an elemental weapon can't be told from a physical one on the ground or by its name. Is that fine?
 - [ ] Balance: all new numbers, the caps (dodge 30%, less damage 50%), and how rare a wanted pair is now
+
+## Crafting rules
+Checked once by script on 2026-12-23, without a screen: every craft and refusal, breaking down, a full bag, stones spread over bag and hotbar, armour, save and load.
+- [ ] Craft and break down gear that is worn: life and stats follow, nothing is lost
+- [ ] Alt+F4 right after a craft: new item, stones gone (only the save file was checked)
+- [ ] An old save with items in the 3x3 grid, once that grid is gone
+- [ ] Balance: Rare sword with damage and life by run 9 (half) and 28 (90%); by drops alone 42 and 141
 
 ## Framed dialogue portrait
 Checked once on 2026-12-23: every line fits, the hero, choices, name entry, a long line, no face.

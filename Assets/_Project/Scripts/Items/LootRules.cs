@@ -135,6 +135,15 @@ public static class LootRules
     // The most that everything worn can add up to.
     public const float MaxDodge = 30f, MaxLessDamage = 50f;
 
+    // ------------------------------------------------------------ crafting
+
+    // How many stones: F makes Common Magic, E rerolls every line, D makes Magic Rare.
+    public const int AwakenCost = 3, ReshapeMagicCost = 1, ReshapeRareCost = 4, AscendCost = 1;
+    // D: the chance that one old line is swapped for a random one.
+    public const float AscendRisk = 25f;
+    // Breaking gear down gives one of these. Common gives nothing.
+    public const string MagicBreaksInto = "ManaStoneFGrade", RareBreaksInto = "ManaStoneEGrade";
+
     // ------------------------------------------------------------ elements
 
     // The element of a weapon that drops. Uniques have their own.

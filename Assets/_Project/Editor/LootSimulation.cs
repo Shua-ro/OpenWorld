@@ -26,7 +26,8 @@ public static class LootSimulation
         text.AppendLine("Weapon elements: " + string.Join(", ", elements.GroupBy(e => e).OrderBy(g => g.Key).Select(g => $"{g.Key} {100f * g.Count() / kills:0.0}%")));
 
         Runs(text, "First Rare that drops", players, i => i.Rarity == Rarity.Rare);
-        Runs(text, "Rare sword with damage and life", players, i => i.Rarity == Rarity.Rare && i.Lines.Any(l => l.kind == LineKind.Damage) && i.Lines.Any(l => l.kind == LineKind.Life));
+        Runs(text, "Rare sword with damage and life", players, i => i.Rarity == Rarity.Rare && Wanted(i) == 2);
+        Crafted(text, players);
         Runs(text, "Gulper's Tooth", players, i => i.Rarity == Rarity.Unique);
         return text.ToString();
     }
@@ -60,6 +61,63 @@ public static class LootSimulation
                 done |= boss.Exists(f => wanted(f.item));
             }
         }
+        Print(text, goal, runs);
+    }
+
+    static int Wanted(Item item) => item.Lines.Count(l => l.kind == LineKind.Damage || l.kind == LineKind.Life);
+
+    /// <summary>A player who uses every stone for this goal: rerolls a Rare with E (4 each); without one, makes a Magic (F),
+    /// rerolls that (E) once there is a D to raise it with, and breaks down all other gear.</summary>
+    static void Crafted(StringBuilder text, int players)
+    {
+        Item f = ItemLookup.FindItem("ManaStoneFGrade"), e = ItemLookup.FindItem("ManaStoneEGrade"), d = ItemLookup.FindItem("ManaStoneDGrade");
+        var runs = new int[players];
+        for (int p = 0; p < players; p++)
+        {
+            var have = new Dictionary<string, int> { [f.itemName] = 0, [e.itemName] = 0, [d.itemName] = 0 };
+            Item best = null;
+            void Keep(Item item)
+            {
+                if (item.Rarity == Rarity.Unique) return;
+                Item worse = item;
+                if (best == null || item.Rarity > best.Rarity || (item.Rarity == best.Rarity && Wanted(item) > Wanted(best))) { worse = best; best = item; }
+                Item stone = worse != null ? Crafting.BreaksInto(worse, out _) : null;
+                if (stone != null) have[stone.itemName]++;
+            }
+            bool Use(Item stone)
+            {
+                var plan = Crafting.PlanFor(best, stone, have[stone.itemName]);
+                if (!plan.Can) return false;
+                have[stone.itemName] -= plan.cost;
+                best = Crafting.Make(best, plan.action, out _);
+                return true;
+            }
+
+            bool Done() => best != null && best.Rarity == Rarity.Rare && Wanted(best) == 2;
+            while (!Done())
+            {
+                runs[p]++;
+                var found = Enumerable.Range(0, 6).SelectMany(_ => Loot.Roll(LootRules.Slime, "DGrade")).Concat(Loot.Roll(LootRules.OldGulper, "DGrade"));
+                foreach (var one in found)
+                    if (one.item.IsGear) Keep(one.item);
+                    else if (have.ContainsKey(one.item.itemName)) have[one.item.itemName] += one.count;
+
+                if (best == null) continue;
+                if (best.Rarity == Rarity.Common) Use(f);
+                if (best.Rarity == Rarity.Magic && have[d.itemName] > 0)
+                {
+                    while (Wanted(best) < best.Lines.Count && Use(e)) { }
+                    Use(d);
+                }
+                while (best.Rarity == Rarity.Rare && !Done() && Use(e)) { }
+            }
+        }
+        Print(text, "The same, with crafting", runs);
+    }
+
+    static void Print(StringBuilder text, string goal, int[] runs)
+    {
+        int players = runs.Length;
         Array.Sort(runs);
         text.AppendLine($"{goal}: half of players by run {runs[players / 2]}, 90% by run {runs[players * 9 / 10]}, last at run {runs[players - 1]}");
     }
