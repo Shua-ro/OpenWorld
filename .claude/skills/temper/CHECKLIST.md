@@ -179,6 +179,14 @@ Checked by script with simulated clicks on 2026-12-24 at 1920x1080: the states o
 - [ ] An old save with items in the 3x3 grid, once that grid is gone
 - [ ] Balance: Rare sword with damage and life by run 9 (half) and 28 (90%); by drops alone 42 and 141
 
+## Hold Alt for item details
+Checked by script on 2026-12-24 at 1920x1080, with a separate save folder: gear in the bag, hotbar, worn, crafting row and centre, F, E, D and locked stones, a core, a potion, a Unique, all corners, Alt with the mouse still, Alt + left click. Alt+Tab with real keys.
+- [ ] By hand: is the text easy to read, and does the long box cover too much of the Craft tab
+- [ ] 720p and other window sizes: sharp text, the whole box on screen
+- [ ] The longest box: a Rare against a Rare with six different lines, also worn armour with three lines
+- [ ] In a real build (.exe), windowed and full screen: Alt alone, Alt+Tab, Alt+Enter
+- [ ] Alt while walking, fighting and with something on the cursor
+
 ## Framed dialogue portrait
 Checked once on 2026-12-23: every line fits, the hero, choices, name entry, a long line, no face.
 - [ ] A whole talk by hand: letter sounds, mouse on the choices, typing a name, dimmed background over the world
