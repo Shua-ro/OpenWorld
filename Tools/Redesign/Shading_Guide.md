@@ -22,6 +22,7 @@ Colour `#39160a` at 30% (alpha 77), as baked into the pack. At night: `#0a0c1e` 
 
 - Small things (items, hero, enemies, pebbles): contact only.
 - Trees: a wide leafy ellipse under the crown, about 75% of its width, plus a small contact shadow at the trunk.
+- **Low stones** (lower than they are wide, or lying flat): no ellipse and no normal cast. Instead a dark strip that follows the stone's WHOLE bottom edge, corner to corner, 1 to 2 pixels thick, 45%. Optional cast: at most 2 pixels to the lower right, 30%. Never a shadow under only the lowest corner: that makes the stone look balanced on its tip. If it still does, let 1 to 3 grass pixels cover that corner so it sits in the ground. Trees and tall props keep their normal shadows.
 - Walls and cliffs: a 4 to 6 pixel strip of shadow along the bottom, and 1 light line on the top edge.
 - Overlapping shadows must not become darker: put them on one layer. Do not add one to a sprite that already has it (`... with Shadow.png`, the clearing's rock and stone: check first).
 

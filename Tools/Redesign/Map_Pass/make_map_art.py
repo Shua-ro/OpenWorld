@@ -164,7 +164,17 @@ def shadow(sprite, m, cast, contact=1.0, foot=None):
     if contact:
         wd = (low[2] - low[0]) * contact; cx = m + (low[0] + low[2]) / 2 + 1; cy = m + box[3] - 1; hh = max(2, wd / 8)
         ImageDraw.Draw(im).ellipse((cx - wd / 2 - 1, cy - hh, cx + wd / 2 + 1, cy + hh), fill=CONTACT)
+    return finish(im)
+
+def finish(im):
     out = Image.new('RGBA', im.size, (255, 255, 255, 0)); out.putalpha(im); return out
+
+def low_shadow(sprite, m):
+    """low stones: a dark line along the whole bottom edge, so all of it lies on the ground, and a cast of 2 pixels beyond it"""
+    im = Image.new('L', (sprite.width + 2 * m, sprite.height + 2 * m)); a = sprite.getchannel('A').point(lambda v: 255 * (v > 100))
+    for d, tone in ((3, CAST), (2, CAST), (1, CONTACT)):      # the stone itself covers the rest of each copy
+        im.paste(tone, (m + d - 1 if d > 1 else m, m + d), a)
+    return finish(im)
 
 def sheet(file, items):
     W = 512; x = y = row = 0; places = []
@@ -183,7 +193,9 @@ for i in (0, 1, 2, 3, 4, 5, 6, 7, 8):
     im, box = cut(B + 'TX Plant.png', n); print(n, box)
     items.append((n, shadow(im.crop(box), 20, pack_shadow(B + 'TX Shadow Plant.png', box, 20), 1.7 if i < 3 else .9, 4 if i < 3 else None)))
 for i in (1, 2, 6, 24, 25, 28, 33, 38, 43, 44, 45, 46, 47, 48, 49, 50, 51):
-    im, box = cut(B + 'TX Props.png', f'TX Props_{i}'); s = pack_shadow(B + 'TX Shadow.png', box, 14)
+    im, box = cut(B + 'TX Props.png', f'TX Props_{i}')
+    if i >= 43: items.append((f'TX Props_{i}', low_shadow(im.crop(box), 14))); continue
+    s = pack_shadow(B + 'TX Shadow.png', box, 14)
     if not s: print('no drawn shadow', i)
     items.append((f'TX Props_{i}', shadow(im.crop(box), 14, s or 'lean', .95 if i < 43 else .8)))
 P = T + 'PiyoyaRPG/Base/[Base]BaseChip_pipo.png'
