@@ -29,6 +29,9 @@ public class Waypoint : MonoBehaviour
     [Tooltip("Something else stands here and shows that it works (the warp stone): no light on the floor.")]
     public bool plain;
 
+    [Tooltip("No altar here (any more): nothing to see or use, only a spot to arrive on.")]
+    public bool arrivalOnly;
+
     [Header("Set by the builder")]
     public SpriteRenderer glow;      // flat light on the stone, under the player
     public SpriteRenderer air;       // motes and beam, over the player
@@ -41,13 +44,11 @@ public class Waypoint : MonoBehaviour
     const int Ready = 0, Near = 1, Charge = 2, Full = 6;
     const int BeamThin = 8, BeamFull = 9, BeamMedium = 10, BeamEnd = 11;
 
-    /// <summary>Dormant for now, whatever it leads to (ClearingScene sets both).</summary>
-    [System.NonSerialized] public bool asleep;
     /// <summary>It works, but the warp stone's own scene comes first.</summary>
     [System.NonSerialized] public bool heldBack;
 
     /// <summary>False = dormant.</summary>
-    public bool Leads => !asleep && (destination != null || !string.IsNullOrEmpty(destinationScene));
+    public bool Leads => !arrivalOnly && (destination != null || !string.IsNullOrEmpty(destinationScene));
 
     bool busy;
     readonly List<SpriteRenderer> hidden = new List<SpriteRenderer>();
@@ -56,7 +57,7 @@ public class Waypoint : MonoBehaviour
     /// <summary>F belongs to an altar now.</summary>
     public static bool HeroIsOnOne => under != null;
     /// <summary>Whether an altar of this zone is at this spot.</summary>
-    public static bool Covers(Vector2 at) => System.Array.Exists(FindObjectsByType<Waypoint>(), w => w.IsInside(at));
+    public static bool Covers(Vector2 at) => System.Array.Exists(FindObjectsByType<Waypoint>(), w => !w.arrivalOnly && w.IsInside(at));
     /// <summary>A click now belongs to the altar, not the sword. In a fight it's always the sword.</summary>
     public static bool TakesClick => under != null && !under.busy && PlayerSkills.Instance != null && PlayerSkills.Instance.CanReset
         && under.PointerIsOn();

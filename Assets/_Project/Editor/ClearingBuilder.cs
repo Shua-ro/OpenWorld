@@ -92,7 +92,6 @@ public static class ClearingBuilder
         // ---- the warp stone at the far end of the road, the bottom of the whole map. The altar that was there stays as an
         // invisible Waypoint at its foot: arriving from Ashford, the world map and older saves all use it.
         s.stoneAltarHere = Altar(all, "Waypoint_ToVillage");
-        s.dungeonAltar = Altar(all, "Waypoint_ToDungeon");
         if (s.stoneAltarHere == null) { Debug.LogError("[Clearing] No Waypoint_ToVillage: run Build Route first."); return; }
         s.stoneAltarHere.plain = true;
         var plate = s.stoneAltarHere.transform.Find("Altar").GetComponent<SpriteRenderer>();

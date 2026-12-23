@@ -140,7 +140,7 @@ public static class RouteBuilder
         Prop(route, "TX Props_33", At(18, -92), true); Prop(route, "TX Props_33", At(21, -92), true); // gate pillars
         // Waypoint in the clearing -> the Village scene.
         WaypointBuilder.Place(route.transform, "Waypoint_ToVillage", At(20, -101), "the village", "Village", "Waypoint_ToRoad");
-        DungeonBuilder.AddToForest(route.transform); // the altar to the dungeon and the camp's chest
+        DungeonBuilder.AddToForest(route.transform); // where he leaves the dungeon, and the camp's chest
 
         // Plants on open grass (no collider): tufts, bushes, pebbles.
         string[] deco = { "TX Plant_9", "TX Plant_11", "TX Plant_14", "TX Plant_17", "TX Plant_20", "TX Plant_3", "TX Plant_5", "TX Props_44", "TX Props_50" };

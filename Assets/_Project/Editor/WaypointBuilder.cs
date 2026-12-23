@@ -18,8 +18,8 @@ public static class WaypointBuilder
         Debug.Log("[Waypoints] Built the prefab.");
     }
 
-    /// <summary>(Re)places an altar that leads to one in another zone.</summary>
-    internal static void Place(Transform parent, string name, Vector3 pos, string destinationName, string scene, string arriveAt)
+    /// <summary>(Re)places an altar that leads to one in another zone. arrivalOnly: no altar, only the spot to arrive on.</summary>
+    internal static void Place(Transform parent, string name, Vector3 pos, string destinationName, string scene, string arriveAt, bool arrivalOnly = false)
     {
         if (AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath) == null) BuildPrefab();
         var old = parent.Find(name);
@@ -31,6 +31,8 @@ public static class WaypointBuilder
         w.destinationName = destinationName;
         w.destinationScene = scene;
         w.arriveAt = arriveAt;
+        w.arrivalOnly = w.plain = arrivalOnly;
+        if (arrivalOnly) go.transform.Find("Altar").GetComponent<SpriteRenderer>().enabled = false;
     }
 
     static void BuildPrefab()

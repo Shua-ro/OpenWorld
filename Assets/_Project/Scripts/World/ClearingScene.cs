@@ -48,7 +48,6 @@ public class ClearingScene : MonoBehaviour
     public Light2D stoneLight;
     public DialogueData stoneTalk, ashfordTalk;
     public Waypoint stoneAltarHere;  // at its foot; does the work once he has been to Ashford
-    public Waypoint dungeonAltar;    // dormant until then
     public string stoneZone = "Village", stoneAltar = "Waypoint_ToRoad";
 
     // The end of the prologue video: it glows, goes out in six steps, and only a faint dark trace is left.
@@ -135,7 +134,6 @@ public class ClearingScene : MonoBehaviour
     void SetAltars()
     {
         if (stoneAltarHere != null) stoneAltarHere.heldBack = StoneFirst;
-        if (dungeonAltar != null) dungeonAltar.asleep = !Has(Done);
     }
 
     void OnDestroy()
