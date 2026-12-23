@@ -19,18 +19,6 @@ Forge adds what it did not test. Temper ticks what it saw working.
 ## Waypoint
 - [x] Travel both ways again now that death can cancel a trip (2026-12-22)
 
-## Elda (NPC)
-- [x] Turns to face the player from all four sides, without flickering on diagonals (2026-12-22)
-- [x] Breathes and blinks, also while a conversation pauses the game (2026-12-22)
-- [x] Portraits: worried in the arrival talk, happy after the fight, calm in later talks (2026-12-22)
-- [ ] Portrait on the equip tip
-- [x] Arrival talk: Elda surprised then worried on the left, Swordsman shocked then confused on the right, choices beside him (2026-12-22)
-- [ ] New art: happy Elda and confused Swordsman after the fight, calm Elda in later talks
-- [ ] New sprite breathes and blinks
-- [ ] Dialogue: long lines and four choices fit; an NPC without a painted portrait shows only the box
-- [x] Walking in front of her sorts correctly (2026-12-22)
-- [ ] Walking right behind her sorts correctly
-
 ## Player stats
 - [x] Crit from a real swing shows a gold slash and gold flash (2026-12-22)
 - [ ] Feel: is the tiny freeze on a crit right?
@@ -112,7 +100,7 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] A big fight (four slimes, dash, crits, a level up) stays clear, and nothing cuts off the level up
 - [ ] A whole boss fight by ear: the gurgle before each attack helps, and the rush stops at the wall
 - [ ] Refused sounds: full life, no potions, five potions, full bag (now also says so), wrong equipment slot, a skill that can't be taken
-- [ ] By ear: the voices in a whole talk with Elda and with another villager: easy to tell apart, not tiring, right for "???"
+- [ ] By ear: the voices in a whole talk, the hero and a villager: easy to tell apart, not tiring
 - [ ] By ear: the louder footsteps, menu move and refused sounds are not too loud over a long walk
 - [ ] By ear: the new level up (choir and bells, 3.5 s) in the middle of a fight
 - [ ] The skills Third Strike, Unbroken and Riposte sound right
@@ -163,10 +151,9 @@ Use Tools > OpenWorld > Give Item (in Play): the buttons at the bottom let loot 
 - [ ] Names and rays in a real build (.exe), and on a window smaller than 1080p
 
 ## Framed dialogue portrait
-Checked once on 2026-12-23: every line fits, Elda, the hero, choices, name entry, a long line, no face.
+Checked once on 2026-12-23: every line fits, the hero, choices, name entry, a long line, no face.
 - [ ] A whole talk by hand: letter sounds, mouse on the choices, typing a name, dimmed background over the world
-- [ ] "Tip" lines show Elda's face, though nobody is speaking: should the frame be hidden?
-- [ ] Elda's head crop at 720p; the hero's new faces soft_smile and afraid are not on any line yet
+- [ ] The hero's faces the clearing doesn't use yet: each whole and centred, also at 720p
 
 ## Hoodie hero and held sword
 Checked once on 2026-12-23: walk, idle and swing four ways, all four swords, empty hands, dash, level up, death, respawn, zone change, load.
@@ -179,3 +166,30 @@ Checked once on 2026-12-23: walk, idle and swing four ways, all four swords, emp
 
 ## Prologue video
 - [ ] Only played by hand on New Game: not tried with Esc skip, a missing or broken video, other screen shapes, or in a built .exe
+
+## The clearing (tutorial)
+Seen working on 2026-12-23: a whole run by script and keys, two older saves, faces in the waking-up lines. The user playtested up to the sword fix (smoke and its sound, water, circle, stones, shadows, removed altar, sword pose).
+- [ ] A whole run by hand on New Game, from the video to Ashford, and back to the stone by day
+- [ ] Die during the opening (slimes), and quit at each part (waking up, smoke, sword in the rock, slimes, points): loading goes on from there
+- [ ] Smoke, water and magic circle in motion
+- [ ] By ear: every sound in the clearing (smoke, sword cuts, stone lighting up, warp)
+- [ ] Draw order: in front of and behind trees, stones, props and slimes, all along the road
+- [ ] Solid stones: walk at them from all sides; nothing closes a path for the hero or the slimes
+- [ ] Shadows: under trees, stones, camp things and slimes, by day and at night
+- [ ] All four swords by hand: the pose and the full swing in all four directions
+- [ ] Warp stone: dark and does nothing until the clearing is finished, then lights and works
+- [ ] Dungeon and boss with the new layers (open `DGrade` with Play From Open Scene)
+- [ ] Older saves (copies): from before the clearing, stopped halfway, and finished
+
+## Blue level-up screen
+Seen on 2026-12-23 in the editor at 1920x1080, with copies of saves. The user has not playtested it.
+- [ ] By hand: last slime killed facing left, right, up and down
+- [ ] Against a wall or rock: he doesn't jump into it
+- [ ] Without the Rusty Sword: empty hands, another sword
+- [ ] Closed in the middle: it plays again on loading
+- [ ] Older saves past the slimes don't get it
+- [ ] A dash at the last moment
+- [ ] Other window sizes
+
+## Built game
+- [ ] A built .exe: a whole New Game to Ashford, with the smoke, water, tips and the blue screen

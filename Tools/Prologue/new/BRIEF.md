@@ -1,6 +1,6 @@
 # Prologue video: put it in the game
 
-The user approved this version and wants it to **play after clicking New game, before the tutorial** (the clearing with Elda).
+The user approved this version and wants it to **play after clicking New game, before the tutorial** (the clearing, where he wakes alone; see `Clearing_Script.md`).
 
 **File:** `Tools/Prologue/new/Prologue_Clean.mp4` (28.5 s, 1920x1080, 24 fps, H.264 with AAC sound, 1.9 MB, no text in it).
 `Prologue_Draft2.mp4` is the same video with the text, only to see how it should look. Don't put that one in the game.
@@ -19,7 +19,7 @@ The user approved this version and wants it to **play after clicking New game, b
 
 ## Where it fits in the code (read, not tried)
 `Zones.Start()`: after `SaveGame.Instance.Begin(...)` and before `Enter(...)`, only when `save == null`. The `testZone` path returns earlier, so test runs skip the video by themselves. The screen is black there through `ScreenFade` (sorting order 30000), so the video has to show above it or the black has to lift while it plays, then return before `Enter`. `Enter` fades in by itself.
-Elda's first talk (`Elda_Arrival`) starts 1 second after the scene does, so the zone must not be running while the video plays.
+The clearing's waking-up (`ClearingScene`) starts as soon as the zone does, so the zone must not be running while the video plays.
 
 ## Text, drawn live by the game
 | From | To | Line |
@@ -33,7 +33,7 @@ Game font (monogram), near-white (232,238,244) with a 1-pixel dark outline (8,12
 Pixels are 4x4 on the 1920x1080 picture (480x270 grid). Use point filtering. Keep 16:9 with black bars on other screens.
 
 ## Known gaps
-- The clearing still has the old stone circle, but the video shows a glowing magic circle drawn on the ground. The user said it's a summoning circle, not a stone circle. I can draw a matching one.
+- Done since: the clearing now has a glowing magic circle like the video's, which fades as he wakes.
 - I checked the pictures frame by frame, but nobody but the user has listened to the sound.
-- None of this has been tried in Unity.
+- Since then the video is in the game (`UI/Prologue.cs`). Not tried in a built game.
 - The old clips in `Tools/Prologue/clips` still must not go into Assets or git.
