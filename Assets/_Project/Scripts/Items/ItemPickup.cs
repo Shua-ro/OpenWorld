@@ -19,9 +19,13 @@ public class ItemPickup : MonoBehaviour
         Destroy(gameObject);
     }
 
+    /// <summary>Picked up already: the object itself only goes at the end of the frame.</summary>
+    public bool IsTaken { get; private set; }
+
     /// <summary>Called when the player picks it up.</summary>
     public void Taken()
     {
+        IsTaken = true;
         if (!string.IsNullOrEmpty(onceId)) StoryFlags.Set(TakenFlag);
     }
 }

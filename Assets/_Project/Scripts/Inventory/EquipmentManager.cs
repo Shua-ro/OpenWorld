@@ -3,8 +3,8 @@ using UnityEngine.Serialization;
 
 /// <summary>
 /// The equipment panel (helmet, armour, greaves, sword, shield, ring, amulet).
-/// When the sword slot changes it tells PlayerCombatStats the new damage, once,
-/// instead of checking every physics step.
+/// When a slot changes it tells PlayerCombatStats the weapon and PlayerStats what
+/// all lines add up to, once, instead of checking every physics step.
 /// </summary>
 public class EquipmentManager : MonoBehaviour
 {
@@ -31,10 +31,18 @@ public class EquipmentManager : MonoBehaviour
 
         if (combatStats == null)
             combatStats = PlayerCombatStats.Instance;
-        UpdateWeaponStats();
+        UpdateStats();
     }
 
     public Item GetEquipped(EquipSlot slot) => equipped[SlotIndex(slot)];
+
+    /// <summary>What all worn lines would add up to with this item in its slot.</summary>
+    public GearBonus BonusWith(Item item)
+    {
+        var worn = (Item[])equipped.Clone();
+        worn[SlotIndex(item.equipSlot)] = item;
+        return GearBonus.Of(worn);
+    }
 
     /// <summary>Equip straight into an empty slot. Returns false if the slot is taken or the item can't be equipped.</summary>
     public bool AddEquipment(Item item)
@@ -61,16 +69,7 @@ public class EquipmentManager : MonoBehaviour
 
         Item old = equipped[index];
 
-        if (hand.Count > 1)
-        {
-            // Holding a stack: equip one if the slot is free, keep the rest on the cursor.
-            if (old != null) return;
-            SetSlot(index, hand.Item);
-            hand.Set(hand.Item, hand.Count - 1);
-            return;
-        }
-
-        // Holding one item or nothing: swap with the slot.
+        // Swap with the slot. Gear doesn't stack: the hand holds one item or nothing.
         SetSlot(index, hand.Item);
         hand.Set(old, old != null ? 1 : 0);
     }
@@ -79,16 +78,16 @@ public class EquipmentManager : MonoBehaviour
     {
         equipped[index] = item;
         view.Refresh(index, item, item != null ? 1 : 0);
-
-        if (index == WeaponSlot)
-            UpdateWeaponStats();
+        UpdateStats();
     }
 
-    void UpdateWeaponStats()
+    void UpdateStats()
     {
-        if (combatStats == null) return;
-
-        Item weapon = equipped[WeaponSlot];
-        combatStats.SetWeapon(weapon != null ? ItemLookup.FindWeaponData(weapon.itemName) : null);
+        if (combatStats != null)
+        {
+            Item weapon = equipped[WeaponSlot];
+            combatStats.SetWeapon(weapon != null ? ItemLookup.FindWeaponData(weapon.itemName) : null);
+        }
+        if (PlayerStats.Instance != null) PlayerStats.Instance.SetGear(GearBonus.Of(equipped));
     }
 }

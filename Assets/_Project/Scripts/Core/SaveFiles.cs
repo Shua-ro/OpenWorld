@@ -7,10 +7,21 @@ using UnityEngine;
 [Serializable]
 public class SaveData
 {
-    public const int CurrentVersion = 1;
+    public const int CurrentVersion = 2; // 2: gear has a rarity and lines. A field an older file lacks is just empty.
 
-    [Serializable] public struct Stack { public int slot; public string item; public int count; }
-    [Serializable] public struct Drop { public string zone, item; public Vector3 at; }
+    /// <summary>What one piece of gear rolled. Empty = Common (also in version 1 files, where lines may be null).</summary>
+    [Serializable]
+    public struct Roll
+    {
+        public int rarity;
+        public string title;
+        public List<ItemLine> lines;
+
+        public static Roll Of(Item item) => new Roll { rarity = (int)item.Rarity, title = item.Title, lines = new List<ItemLine>(item.Lines) };
+    }
+
+    [Serializable] public struct Stack { public int slot; public string item; public int count; public Roll roll; }
+    [Serializable] public struct Drop { public string zone, item; public Vector3 at; public Roll roll; }
 
     public int version = CurrentVersion;
     public string savedAt;              // sortable date, to find the newest slot
@@ -83,7 +94,9 @@ public static class SaveFiles
             // Whole file first, then swap: a crash halfway never leaves half a save.
             File.WriteAllText(path + ".tmp", JsonUtility.ToJson(data, true));
             // A damaged file must not push the good backup out.
-            if (ReadFile(path, out _) == State.Good) File.Replace(path + ".tmp", path, path + ".bak");
+            State state = ReadFile(path, out SaveData old);
+            if (state == State.Good && old.version < SaveData.CurrentVersion) KeepOldVersion(path, old.version);
+            if (state == State.Good) File.Replace(path + ".tmp", path, path + ".bak");
             else { File.Delete(path); File.Move(path + ".tmp", path); }
             return true;
         }
@@ -94,10 +107,21 @@ public static class SaveFiles
         }
     }
 
+    // The .bak is soon a new one too. This copy (slot1.json.v1) is only for getting an old save back by hand.
+    static void KeepOldVersion(string path, int version)
+    {
+        try { File.Copy(path, path + ".v" + version, true); }
+        catch (Exception e) { Debug.LogWarning($"[Save] Couldn't keep a copy of the old save {path}: {e.Message}"); }
+    }
+
     public static void Delete(int slot)
     {
         string path = PathOf(slot);
-        try { foreach (string end in new[] { ".tmp", ".bak", "" }) File.Delete(path + end); }
+        try
+        {
+            for (int v = 1; v < SaveData.CurrentVersion; v++) File.Delete(path + ".v" + v);
+            foreach (string end in new[] { ".tmp", ".bak", "" }) File.Delete(path + end);
+        }
         catch (Exception e) { Debug.LogError($"[Save] Couldn't delete {path}: {e.Message}"); }
     }
 }

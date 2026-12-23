@@ -1,34 +1,59 @@
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 /// <summary>
-/// Shows a small box with an item's name, type and stats when the mouse rests on
-/// any slot (bag, hotbar, equipment, crafting). Weapons compare their damage to
-/// the equipped weapon; potions say what they restore. Works for every slot drawn by SlotGridView, no wiring needed.
+/// Shows a small box about an item when the mouse rests on any slot (bag, hotbar, equipment, crafting):
+/// name in its rarity's colour, grade, lines, and what would change if it were equipped. Works for every
+/// slot drawn by SlotGridView, no wiring needed. The box is as large as what it says.
 /// </summary>
 public class ItemTooltip : MonoBehaviour
 {
     public RectTransform box;
     public TMP_Text nameText;
     public TMP_Text typeText;
+    [Tooltip("The rows under the type are copies of this one.")]
     public TMP_Text statText;
-    public TMP_Text compareText;
+    public TMP_Text compareText; // not used any more: rows took its place
     [Tooltip("Seconds the mouse must rest on a slot before the tooltip shows.")]
     public float delay = 0.15f;
     public Vector2 offset = new Vector2(14f, -14f);
 
     public Color better = new Color32(70, 140, 60, 255);
     public Color worse = new Color32(170, 60, 60, 255);
-    public Color same = new Color32(150, 128, 110, 255);
+
+    static readonly Color32 Ink = new Color32(62, 46, 38, 255), Soft = new Color32(112, 90, 78, 255);
+    const float Side = 10f, FirstRow = 36f, RowHeight = 13f, RuleGap = 6f, MinWidth = 150f, Between = 18f;
 
     readonly List<RaycastResult> hits = new List<RaycastResult>();
+    readonly List<(TMP_Text left, TMP_Text right)> rows = new();
+    EquipmentManager equipment;
+    RectTransform rule; // the thin line above the comparison
     PointerEventData pointer;
     Item hovered;
     float hoverTime;
+    int used;           // rows filled so far
+    float nextY;
 
-    void Start() => box.gameObject.SetActive(false);
+    void Start()
+    {
+        equipment = FindAnyObjectByType<EquipmentManager>(FindObjectsInactive.Include);
+        compareText.gameObject.SetActive(false);
+        statText.gameObject.SetActive(false);
+        typeText.color = Soft;
+
+        rule = (RectTransform)new GameObject("Rule", typeof(RectTransform), typeof(Image)).transform;
+        rule.SetParent(box, false);
+        rule.anchorMin = rule.anchorMax = rule.pivot = new Vector2(0f, 1f);
+        var line = rule.GetComponent<Image>();
+        line.color = new Color32(200, 184, 168, 255);
+        line.raycastTarget = false;
+
+        box.gameObject.SetActive(false);
+    }
 
     void Update()
     {
@@ -71,38 +96,106 @@ public class ItemTooltip : MonoBehaviour
         return null;
     }
 
+    // ------------------------------------------------------------ what it says
+
     void Fill(Item item)
     {
+        used = 0;
+        nextY = FirstRow;
+        rule.gameObject.SetActive(false);
         nameText.text = item.Label;
-        typeText.text = item.equipSlot != EquipSlot.None ? item.equipSlot.ToString() : item.itemType;
+        nameText.color = RarityLook.OnPaper(item.Rarity);
+        typeText.text = item.itemType;
 
-        if (item.heals > 0f)
+        if (item.IsGear) FillGear(item);
+        else if (item.heals > 0f)
         {
-            statText.text = $"Restores {item.heals} life";
-            compareText.text = "Press Q to drink";
-            compareText.color = same;
-            return;
+            Row($"Restores {item.heals} life", Ink);
+            Row("Press Q to drink", Soft);
         }
+        Fit();
+    }
 
+    void FillGear(Item item)
+    {
         WeaponData weapon = ItemLookup.FindWeaponData(item.itemName);
-        if (weapon == null)
+        // "Long Sword" is a sword.
+        string kind = weapon != null && !string.IsNullOrEmpty(weapon.weaponClass) ? weapon.weaponClass.Split(' ').Last() : item.equipSlot.ToString();
+        typeText.text = $"{item.Rarity} {kind.ToLowerInvariant()} - Grade {item.grade}";
+
+        if (weapon != null) Row($"Damage {weapon.Total}", Ink);
+        foreach (ItemLine line in item.Lines)
         {
-            statText.text = "";
-            compareText.text = "";
-            return;
+            bool perfect = line.strength == LineStrength.Perfect;
+            Row(Gear.Words(line) + (perfect ? "  PERFECT" : ""), RarityLook.OnPaper(perfect ? Rarity.Rare : Rarity.Magic));
         }
 
-        statText.text = $"Damage {weapon.meleeAttack}";
-        WeaponData equipped = PlayerCombatStats.Instance != null ? PlayerCombatStats.Instance.CurrentWeapon : null;
-        if (equipped == null)
-        {
-            compareText.text = "";
-            return;
-        }
+        var stats = PlayerStats.Instance;
+        if (stats == null || equipment == null) return;
+        Rule();
+        if (equipment.GetEquipped(item.equipSlot) == item) { Row("Equipped", Soft); return; }
 
-        int diff = weapon.meleeAttack - equipped.meleeAttack;
-        compareText.text = diff > 0 ? $"+{diff} vs equipped" : diff < 0 ? $"{diff} vs equipped" : "same as equipped";
-        compareText.color = diff > 0 ? better : diff < 0 ? worse : same;
+        // The hero's real numbers with this on instead, so caps and skills count.
+        Row("If equipped:", Soft);
+        PlayerStats.Sheet now = stats.Calculate();
+        PlayerStats.Sheet then = stats.CalculateWith(equipment.BonusWith(item),
+            item.equipSlot == EquipSlot.Weapon ? weapon : PlayerCombatStats.Instance.CurrentWeapon);
+        int before = used;
+        Change("Damage", then.damage - now.damage, "0.#", "");
+        Change("Attack speed", (then.attackSpeed - now.attackSpeed) * 100f, "0", "%");
+        Change("Crit chance", (then.crit - now.crit) * 100f, "0", "%");
+        Change("Life", then.life - now.life, "0", "");
+        if (used == before) Row("No change", Soft);
+    }
+
+    void Change(string what, float by, string format, string unit)
+    {
+        string number = Mathf.Abs(by).ToString(format);
+        if (number == "0") return;
+        Row(what, Ink, (by > 0f ? "+" : "-") + number + unit, by > 0f ? better : worse);
+    }
+
+    // ------------------------------------------------------------ layout
+
+    void Row(string text, Color color, string number = "", Color numberColor = default)
+    {
+        if (used == rows.Count) rows.Add((Instantiate(statText, box), Instantiate(statText, box)));
+        var (left, right) = rows[used++];
+        left.text = text;
+        left.color = color;
+        right.text = number;
+        right.color = numberColor;
+        right.alignment = TextAlignmentOptions.Right;
+        left.rectTransform.anchoredPosition = right.rectTransform.anchoredPosition = new Vector2(Side, -nextY);
+        nextY += RowHeight;
+    }
+
+    void Rule()
+    {
+        rule.gameObject.SetActive(true);
+        rule.anchoredPosition = new Vector2(Side, -nextY);
+        nextY += RuleGap;
+    }
+
+    void Fit()
+    {
+        float inside = Mathf.Max(MinWidth - 2f * Side, nameText.preferredWidth, typeText.preferredWidth);
+        for (int i = 0; i < used; i++)
+        {
+            float number = rows[i].right.text != "" ? Between + rows[i].right.preferredWidth : 0f;
+            inside = Mathf.Max(inside, rows[i].left.preferredWidth + number);
+        }
+        inside = Mathf.Ceil(inside / 2f) * 2f; // the art is drawn at 2x: whole steps only
+
+        for (int i = 0; i < rows.Count; i++)
+        {
+            bool on = i < used;
+            rows[i].left.gameObject.SetActive(on);
+            rows[i].right.gameObject.SetActive(on);
+            rows[i].left.rectTransform.sizeDelta = rows[i].right.rectTransform.sizeDelta = new Vector2(inside, 10f);
+        }
+        rule.sizeDelta = new Vector2(inside, 1f);
+        box.sizeDelta = new Vector2(inside + 2f * Side, Mathf.Ceil((nextY + 5f) / 2f) * 2f);
     }
 
     /// <summary>Next to the mouse, flipped if it would leave the screen.</summary>
@@ -117,7 +210,7 @@ public class ItemTooltip : MonoBehaviour
         Vector2 half = canvasRect.rect.size * 0.5f;
         Vector2 pos = local + offset; // box pivot is its top-left corner
         if (pos.x + size.x > half.x) pos.x = local.x - offset.x - size.x;
-        if (pos.y - size.y < -half.y) pos.y = local.y - offset.y + size.y;
+        if (pos.y - size.y < -half.y) pos.y = Mathf.Min(local.y - offset.y + size.y, half.y);
         box.anchoredPosition = new Vector2(Mathf.Round(pos.x), Mathf.Round(pos.y));
     }
 }

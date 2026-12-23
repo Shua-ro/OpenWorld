@@ -18,6 +18,7 @@ public class SlotGridView
     readonly Image[] icons;
     readonly TMP_Text[] countTexts;
     readonly GameObject[] hints;
+    readonly Image[] rarityFrames; // made when first needed
     readonly Transform[] slotTransforms;
 
     // Which item each slot on screen shows, so tooltips can ask "what is under the mouse?".
@@ -41,6 +42,7 @@ public class SlotGridView
         icons = new Image[slots.Count];
         countTexts = new TMP_Text[slots.Count];
         hints = new GameObject[slots.Count];
+        rarityFrames = new Image[slots.Count];
         slotTransforms = new Transform[slots.Count];
 
         for (int i = 0; i < slots.Count; i++)
@@ -72,10 +74,11 @@ public class SlotGridView
     // Heard only when the click moved something.
     void Click(int index, Action<int> onClick)
     {
-        Sprite icon = icons[index] != null ? icons[index].sprite : null;
+        shown.TryGetValue(slotTransforms[index], out Item item);
         string count = countTexts[index] != null ? countTexts[index].text : null;
         onClick(index);
-        if ((icons[index] != null && icons[index].sprite != icon) || (countTexts[index] != null && countTexts[index].text != count))
+        shown.TryGetValue(slotTransforms[index], out Item now);
+        if (now != item || (countTexts[index] != null && countTexts[index].text != count))
             Sfx.Play(Sound.Click);
     }
 
@@ -107,9 +110,11 @@ public class SlotGridView
             IconFrames.Show(icon, hasItem ? item.iconFrames : null);
         }
 
+        RarityLook.Frame(ref rarityFrames[index], icon, hasItem ? item.Rarity : Rarity.Common);
+
         TMP_Text text = countTexts[index];
         if (text != null)
-            text.text = hasItem && count >= 1 ? count.ToString() : "";
+            text.text = hasItem && !item.IsGear && count >= 1 ? count.ToString() : "";
     }
 
     public void Refresh(ItemSlots model, int index) => Refresh(index, model.GetItem(index), model.GetCount(index));

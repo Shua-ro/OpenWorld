@@ -24,7 +24,8 @@ Two scenes are always loaded. On top of them sits exactly one **zone**, and trav
 - `Core/SaveGame.cs` saves by itself: after a story flag, a level up or arriving in a zone, every 15 seconds, when the pause menu opens, and when quitting. Never while travelling, dying or talking.
 - `Core/SaveFiles.cs` is the disk side: three slots as JSON in `AppData/LocalLow/DefaultCompany/OpenWorld/saves`, each with a backup.
 - **Something new to remember?** A one-time event: set a flag in `StoryFlags`, done. Anything else: add a field to `SaveData`, fill it in `SaveGame.Capture`, put it back in `SaveGame.Restore`.
-- Items are saved by `itemName`, zones by scene name, skills by id. Renaming one loses it in old saves (skill points are given back).
+- Items are saved by `itemName`, plus what gear had rolled (`SaveData.Roll`). A new field needs no new save version: in an older file it is simply empty. The first save over a file from an older version keeps that file as `slot1.json.v1`.
+- Zones are saved by scene name, skills by id. Renaming an item, zone or skill loses it in old saves (skill points are given back).
 - The menus are built by **Tools > OpenWorld > Build Game Menu**.
 
 ### Sounds and settings
@@ -45,7 +46,7 @@ Assets/_Project/Scripts
   Player/     The player: Player, PlayerMovement, Experience, SwordHitbox, PlayerInteractor
   Combat/     Things that fight: Health, PlayerCombatStats
   Enemies/    Slimes and what they do: SlimeMovement, SlimeAttack, SlimeData, Aggro, MobDrops
-  Items/      What an item is: Item, ItemPickup, ItemLookup, ItemDropper, Weapon, WeaponData
+  Items/      What an item is: Item, Gear (rolls gear), LootRules (its numbers), ItemPickup, ItemLookup, ItemDropper, Weapon, WeaponData
   Inventory/  Bag, hotbar, crafting grid, equipment: the slot data, the slot drawing, the managers
   UI/         Screens and HUD: HealthGlobeUI, ExpBarUI, DialogueSystem, RespawnManager, FloatingText, DungeonEntryScreen
   World/      Things placed in the world: Waypoint, Chest, DungeonPortal
@@ -158,12 +159,22 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 | `InventoryManager` | The bag, opening and closing (B), the cursor icon. |
 | `HotbarManager` | 5 slots, keys 1-5, drop with G, drink a potion with Q, the Item Database. |
 | `CraftingManager` | Crafting grid slots (no recipes yet). |
-| `EquipmentManager` | Equipment slots. Tells `PlayerCombatStats` when the weapon changes. |
+| `EquipmentManager` | Equipment slots. Tells `PlayerCombatStats` when the weapon changes, and `PlayerStats.SetGear` what all worn lines add up to. |
 
 The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` scripts are glue plus input. When data changes, `SlotChanged` fires and the view redraws that slot.
 
 ### Items (`Items/`)
 `Item` (name, icon, equip slot, `heals`: life given back when drunk, 0 = not a potion; the hero can carry 5, `HotbarManager.MaxPotions`, checked by pickups and chests but not when loading a save), `ItemPickup` (an item lying in the world), `ItemLookup` (finds a prefab or weapon stats by item name), `ItemDropper` (drops an item in front of the player), `Weapon` and `WeaponData` (weapon stats), `ItemSpin` (bobbing).
+
+**Gear, rarity and lines** (the plan is `Loot_Proposal.md`)
+- Every piece of gear is its own `Item` with a `Rarity` and `Lines`, and never stacks. Potions and stones are shared and do. The `grade` (F to S) belongs to the base item and is set on its prefab.
+- **An item is never changed after it is made.** To change one (crafting), make a new one with `item.With(rarity, title, lines)` and put that in the slot. `ItemLookup.FindItem` gives the prefab's own item: never put that in a slot if it is gear.
+- **Making gear:** `Gear.Roll(item, Rarity.Rare)` or `Gear.Roll(item, LootRules.Boss)`. Nothing else rolls. **All numbers are in `Items/LootRules.cs`**; items that exist keep what they rolled.
+- **Into the world:** `ItemDropper.Spawn(item, place)`, never `Instantiate` alone, or the lines are lost.
+- **A new kind of line:** add it at the end of `LineKind`, add a row to `LootRules.Lines`, add it to `GearBonus`, and use it in `PlayerStats`.
+- Life from gear never heals: putting it on only raises the maximum, taking it off cuts life down to the new one.
+- Colours and the slot frame are in `UI/RarityLook.cs`. The tooltip's "If equipped" is `PlayerStats.CalculateWith`, so caps and skills count.
+- **Trying it out:** Tools > OpenWorld > Give Item (in Play).
 
 ### UI (`UI/`)
 `HealthGlobeUI` and `ExpBarUI` (HUD, event driven), `DialogueSystem` (NPC box), `RespawnManager` (death screen, respawn), `DungeonEntryScreen` (the "enter dungeon?" panel, not used now), `FloatingText.Show(place, words, colour)` (words that rise and fade), `BossBar.Instance.Show(name, health)` / `Hide()` (a boss's name and life above the hotbar; **Tools > OpenWorld > Build Boss Bar**).
@@ -206,7 +217,7 @@ In a conversation the speaker stands behind the box: NPCs on the left, lines by 
 ### Add a new item
 1. Make a world prefab with `ItemPickup` (fill in `item`) and tag it `Item`.
 2. Open the `HotbarManager` in the UI scene. Add a row to **Item Database**: same `itemName`, plus the prefab. Without the row, the item can't be dropped or equipped as a weapon.
-3. For a weapon, also add `Weapon` and fill in its stats. For a potion, fill in `heals`.
+3. For gear, set its equip slot and `grade`. For a weapon, also add `Weapon` and fill in its stats. For a potion, fill in `heals`.
 
 ### Add a new UI window that pauses
 1. Make the panel and a script that shows and hides it.
@@ -237,7 +248,8 @@ In a conversation the speaker stands behind the box: NPCs on the left, lines by 
 - Leftover XP now carries over when you level up.
 - Closing the inventory puts the cursor item back into the bag (or hotbar).
 - Pressing G on an item with no prefab in the Item Database no longer deletes it.
-- Equipping from a stack keeps the rest on the cursor.
+- G is refused when a wall is in the way: the item could never be picked up again.
+- Closing the bag with everything full puts the cursor item at the hero's feet.
 - Dungeon, dialogue and respawn pauses no longer cancel each other.
 
 ## 9. Movement and controls (feature/movement)

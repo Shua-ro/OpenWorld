@@ -1,6 +1,6 @@
 # Loot, rarity and crafting
 
-Approved 2026-12-23, not built yet. Picture: `Loot_Board.png`. Run counts come from a simulation, not from play testing.
+Approved 2026-12-23. Part 1 of the build order is built; its numbers are in `Assets/_Project/Scripts/Items/LootRules.cs`. Picture: `Loot_Board.png`. Run counts come from a simulation, not from play testing.
 One run = 6 dungeon slimes + Old Gulper.
 
 ## The idea

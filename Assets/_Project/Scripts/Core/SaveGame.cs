@@ -25,6 +25,7 @@ public class SaveGame : MonoBehaviour
     float seconds, nextSave;
     Vector2 safeSpot; // where the hero last stood without having been hit for a while
     List<SaveData.Stack> unknown = new();
+    readonly List<Item> homeless = new(); // from a loaded save, with no free slot: put at the hero's feet on arrival
 
     void Awake() => Instance = this;
 
@@ -58,7 +59,13 @@ public class SaveGame : MonoBehaviour
     public void Soon() => nextSave = Mathf.Min(nextSave, Time.unscaledTime + After);
 
     /// <summary>The hero was put somewhere (a new zone, a respawn).</summary>
-    public void Arrived(Vector2 at) { safeSpot = at; Soon(); }
+    public void Arrived(Vector2 at)
+    {
+        safeSpot = at;
+        foreach (Item item in homeless) ItemDropper.Spawn(item, at);
+        homeless.Clear();
+        Soon();
+    }
 
     static bool Talking => DialogueSystem.Instance != null && DialogueSystem.Instance.IsOpen;
 
@@ -119,13 +126,13 @@ public class SaveGame : MonoBehaviour
         Copy(hotbar.Slots, data.hotbar);
         var craft = FindAnyObjectByType<CraftingManager>(FindObjectsInactive.Include);
         if (craft != null && craft.Slots != null) Copy(craft.Slots, data.craft);
-        if (!bag.Hand.IsEmpty) data.bag.Add(new SaveData.Stack { slot = -1, item = bag.Hand.Item.itemName, count = bag.Hand.Count });
+        if (!bag.Hand.IsEmpty) data.bag.Add(StackOf(-1, bag.Hand.Item, bag.Hand.Count));
 
         var equipment = FindAnyObjectByType<EquipmentManager>(FindObjectsInactive.Include);
         foreach (EquipSlot slot in Enum.GetValues(typeof(EquipSlot)))
         {
             Item item = slot != EquipSlot.None && equipment != null ? equipment.GetEquipped(slot) : null;
-            if (item != null) data.worn.Add(new SaveData.Stack { slot = (int)slot, item = item.itemName, count = 1 });
+            if (item != null) data.worn.Add(StackOf((int)slot, item, 1));
         }
         return data;
     }
@@ -133,8 +140,11 @@ public class SaveGame : MonoBehaviour
     static void Copy(ItemSlots from, List<SaveData.Stack> to)
     {
         for (int i = 0; i < from.Count; i++)
-            if (!from.IsEmpty(i)) to.Add(new SaveData.Stack { slot = i, item = from.GetItem(i).itemName, count = from.GetCount(i) });
+            if (!from.IsEmpty(i)) to.Add(StackOf(i, from.GetItem(i), from.GetCount(i)));
     }
+
+    static SaveData.Stack StackOf(int slot, Item item, int count) =>
+        new SaveData.Stack { slot = slot, item = item.itemName, count = count, roll = SaveData.Roll.Of(item) };
 
     // ------------------------------------------------------------ data -> game
 
@@ -149,40 +159,47 @@ public class SaveGame : MonoBehaviour
         player.Experience.Restore(data.level, data.exp);
         player.Stats.Restore(player.Experience.currentLevel, data.strength, data.dexterity, data.intellect);
         PlayerSkills.Instance.Restore(player.Experience.currentLevel, data.skills);
-        player.Health.Restore(data.life); // last: the lines above set the maximum
 
         var equipment = FindAnyObjectByType<EquipmentManager>(FindObjectsInactive.Include);
+        // First everything into its own slot, then what found no place.
+        var left = new List<(Item item, int count)>();
         foreach (var worn in data.worn)
         {
-            Item item = ItemLookup.FindItem(worn.item);
+            Item item = ItemLookup.Make(worn.item, worn.roll);
             if (item == null) Unknown(worn);
-            else if (equipment == null || !equipment.AddEquipment(item)) Give(item, 1, data);
+            else if (equipment == null || !equipment.AddEquipment(item)) left.Add((item, 1));
         }
-        Put(data.hotbar, HotbarManager.Instance.Slots, data);
-        Put(data.bag, InventoryManager.Instance.Slots, data);
+        player.Health.Restore(data.life); // after everything that sets the maximum: stats, skills, gear
+        Put(data.hotbar, HotbarManager.Instance.Slots, left);
+        Put(data.bag, InventoryManager.Instance.Slots, left);
         var craft = FindAnyObjectByType<CraftingManager>(FindObjectsInactive.Include);
-        Put(data.craft, craft != null ? craft.Slots : null, data);
-        Put(data.unknown, null, data); // maybe they exist again
+        Put(data.craft, craft != null ? craft.Slots : null, left);
+        Put(data.unknown, null, left); // maybe they exist again
+
+        homeless.Clear();
+        foreach (var (item, count) in left)
+            for (int i = 0; i < count; i++)
+            {
+                Item one = item.IsGear ? item.Copy() : item;
+                if (!HotbarManager.Instance.AddItem(one)) homeless.Add(one); // never lost
+            }
     }
 
-    void Put(List<SaveData.Stack> stacks, ItemSlots slots, SaveData data)
+    void Put(List<SaveData.Stack> stacks, ItemSlots slots, List<(Item, int)> left)
     {
-        foreach (var stack in stacks.OrderBy(s => s.slot < 0)) // what was on the cursor goes last
+        foreach (var stack in stacks)
         {
-            Item item = ItemLookup.FindItem(stack.item);
-            if (item == null) Unknown(stack);
-            else if (slots != null && stack.slot >= 0 && stack.slot < slots.Count && slots.IsEmpty(stack.slot) && stack.count <= slots.MaxStack)
-                slots.Set(stack.slot, item, stack.count);
-            else Give(item, stack.count, data);
-        }
-    }
+            Item item = ItemLookup.Make(stack.item, stack.roll);
+            if (item == null) { Unknown(stack); continue; }
 
-    // Its place is gone or taken: anywhere else, or at the hero's feet. Never lost.
-    static void Give(Item item, int count, SaveData data)
-    {
-        for (; count > 0; count--)
-            if (!HotbarManager.Instance.AddItem(item))
-                Zones.AddDrop(data.zone, item.itemName, data.position);
+            int placed = 0;
+            if (slots != null && stack.slot >= 0 && stack.slot < slots.Count && slots.IsEmpty(stack.slot))
+            {
+                placed = Mathf.Min(stack.count, slots.StackLimit(item)); // swords from a version 1 save may be in stacks
+                slots.Set(stack.slot, item, placed);
+            }
+            if (stack.count > placed) left.Add((item, stack.count - placed));
+        }
     }
 
     void Unknown(SaveData.Stack stack)

@@ -111,10 +111,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
   item:
     itemName: Sword Level 2
+    displayName: Steel Sword
     icon: {fileID: -128329653036700854, guid: 7df0f695fbc13d34486bdfe04e1ac43e, type: 3}
     itemType: Weapon
     worldPrefab: {fileID: 6394776586529296840}
     equipSlot: 4
+    grade: 1
 --- !u!61 &6213955558654025834
 BoxCollider2D:
   m_ObjectHideFlags: 0

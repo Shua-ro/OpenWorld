@@ -32,7 +32,7 @@ public class Zones : MonoBehaviour
     const float SafeTime = 1.5f; // nothing can hurt you right after loading a game
 
     // Dropped items per zone: they're still lying there when you come back.
-    static readonly Dictionary<string, List<(string item, Vector3 at)>> leftBehind = new();
+    static readonly Dictionary<string, List<SaveData.Drop>> leftBehind = new();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() { Instance = null; Current = null; Travelling = false; leftBehind.Clear(); }
@@ -129,7 +129,7 @@ public class Zones : MonoBehaviour
         yield return ScreenFade.To(1f, 0.15f);
 
         Scene old = SceneManager.GetSceneByName(Current);
-        foreach (var drop in OnTheGround(old)) AddDrop(drop.zone, drop.item, drop.at);
+        foreach (var drop in OnTheGround(old)) AddDrop(drop);
         Current = null;
         SceneManager.SetActiveScene(gameObject.scene);
         if (old.isLoaded) yield return SceneManager.UnloadSceneAsync(old);
@@ -175,22 +175,25 @@ public class Zones : MonoBehaviour
     }
 
     /// <summary>Not inside a wall or tree: the zone may have been painted over since the game was saved.</summary>
-    static bool IsFree(Vector2 at)
+    public static bool IsFree(Vector2 at)
     {
         foreach (var map in FindObjectsByType<TilemapCollider2D>(FindObjectsSortMode.None))
             if (!map.isTrigger && map.TryGetComponent(out Tilemap tiles) && tiles.HasTile(tiles.WorldToCell(at))) return false;
         Physics2D.SyncTransforms();
         foreach (var solid in Physics2D.OverlapCircleAll(at, 0.2f))
-            if (!solid.isTrigger && !solid.CompareTag("Enemy") && solid.GetComponentInParent<Player>() == null) return false;
+            if (IsSolid(solid)) return false;
         return true;
     }
+
+    /// <summary>Something that stays in the way: not the hero, an enemy or a trigger.</summary>
+    public static bool IsSolid(Collider2D c) => !c.isTrigger && !c.CompareTag("Enemy") && c.GetComponentInParent<Player>() == null;
 
     // ------------------------------------------------------------ dropped items
 
     /// <summary>Everything lying around in every zone, for the save file.</summary>
     public static List<SaveData.Drop> AllDrops()
     {
-        var all = leftBehind.SelectMany(z => z.Value.Select(d => new SaveData.Drop { zone = z.Key, item = d.item, at = d.at })).ToList();
+        var all = leftBehind.SelectMany(z => z.Value).ToList();
         all.AddRange(OnTheGround(SceneManager.GetSceneByName(Current)));
         return all;
     }
@@ -198,13 +201,13 @@ public class Zones : MonoBehaviour
     public static void LoadDrops(List<SaveData.Drop> drops)
     {
         leftBehind.Clear();
-        foreach (var drop in drops) AddDrop(drop.zone, drop.item, drop.at);
+        foreach (var drop in drops) AddDrop(drop);
     }
 
-    public static void AddDrop(string zone, string item, Vector3 at)
+    static void AddDrop(SaveData.Drop drop)
     {
-        if (!leftBehind.TryGetValue(zone, out var list)) leftBehind[zone] = list = new List<(string, Vector3)>();
-        list.Add((item, at));
+        if (!leftBehind.TryGetValue(drop.zone, out var list)) leftBehind[drop.zone] = list = new List<SaveData.Drop>();
+        list.Add(drop);
     }
 
     static List<SaveData.Drop> OnTheGround(Scene zone)
@@ -212,19 +215,15 @@ public class Zones : MonoBehaviour
         var drops = new List<SaveData.Drop>();
         if (!zone.isLoaded) return drops;
         foreach (var root in zone.GetRootGameObjects())
-            if (root.name.EndsWith("(Clone)") && root.TryGetComponent(out ItemPickup drop) && drop.item != null) // not the ones placed in the scene
-                drops.Add(new SaveData.Drop { zone = zone.name, item = drop.item.itemName, at = root.transform.position });
+            if (root.name.EndsWith("(Clone)") && root.TryGetComponent(out ItemPickup drop) && drop.item != null && !drop.IsTaken) // not the ones placed in the scene
+                drops.Add(new SaveData.Drop { zone = zone.name, item = drop.item.itemName, at = root.transform.position, roll = SaveData.Roll.Of(drop.item) });
         return drops;
     }
 
     static void PutDropsBack(string zone)
     {
         if (!leftBehind.TryGetValue(zone, out var drops)) return;
-        foreach (var (item, at) in drops)
-        {
-            GameObject prefab = ItemLookup.FindPrefab(item);
-            if (prefab != null) Instantiate(prefab, at, Quaternion.identity);
-        }
-        drops.RemoveAll(d => ItemLookup.FindPrefab(d.item) != null); // unknown items stay on the list
+        // Unknown items stay on the list.
+        drops.RemoveAll(d => ItemLookup.FindItem(d.item) != null && ItemDropper.Spawn(ItemLookup.Make(d.item, d.roll), d.at));
     }
 }

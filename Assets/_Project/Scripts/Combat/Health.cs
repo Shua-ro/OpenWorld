@@ -79,13 +79,14 @@ public class Health : MonoBehaviour
     }
 
     /// <summary>Changes max health. Current health moves by the same amount, never below 1.
-    /// <paramref name="keepShare"/>: it keeps the same percentage instead.</summary>
-    public void SetMaxHealth(float max, bool keepShare = false)
+    /// <paramref name="keepShare"/>: it keeps the same percentage instead.
+    /// <paramref name="keepLife"/>: it stays the same, cut off at the new max, so it can never heal.</summary>
+    public void SetMaxHealth(float max, bool keepShare = false, bool keepLife = false)
     {
         float change = max - maxHealth;
         if (Mathf.Approximately(change, 0f)) return;
 
-        float moved = keepShare && maxHealth > 0f ? CurrentHealth * (max / maxHealth) : CurrentHealth + change;
+        float moved = keepLife ? CurrentHealth : keepShare && maxHealth > 0f ? CurrentHealth * (max / maxHealth) : CurrentHealth + change;
         maxHealth = max;
         if (!IsDead) CurrentHealth = Mathf.Clamp(moved, Mathf.Min(1f, max), max);
         HealthChanged?.Invoke(CurrentHealth, maxHealth);

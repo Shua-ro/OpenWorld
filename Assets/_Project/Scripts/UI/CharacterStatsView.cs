@@ -145,8 +145,9 @@ public class CharacterStatsView : MonoBehaviour
             else
             {
                 Item weapon = equipment != null ? equipment.GetEquipped(EquipSlot.Weapon) : null;
-                lines.Add((weapon != null ? weapon.itemName : "Weapon", combat.TotalDamage.ToString()));
+                lines.Add((weapon != null ? weapon.Label : "Weapon", combat.TotalDamage.ToString()));
                 if (str > 0) lines.Add(($"Strength {str}", $"+{str * 4}%"));
+                if (stats.Gear.damage > 0f) lines.Add(("Gear", $"+{Mathf.RoundToInt(stats.Gear.damage * 100f)}%"));
                 if (Tree(Mod.Damage) > 0f) lines.Add(("Skills", $"+{Mathf.RoundToInt(Tree(Mod.Damage) * 100f)}%"));
                 if (skills != null && skills.NormalHitFactor < 1f) lines.Add(("All In", "-10%"));
                 if (skills != null && skills.DamageFactor < 1f) lines.Add(("Unbroken", "-10%"));
@@ -158,6 +159,7 @@ public class CharacterStatsView : MonoBehaviour
             lines.Add(("Base", Mathf.RoundToInt(stats.BaseLife).ToString()));
             if (stats.Level > 1) lines.Add(($"Level {stats.Level}", $"+{Mathf.RoundToInt(PlayerStats.LifePerLevel * (stats.Level - 1))}"));
             if (str > 0) lines.Add(($"Strength {str}", $"+{str * 3}"));
+            if (stats.Gear.life > 0f) lines.Add(("Gear", $"+{Mathf.RoundToInt(stats.Gear.life)}"));
             if (Tree(Mod.Life) > 0f) lines.Add(("Skills", $"+{Mathf.RoundToInt(Tree(Mod.Life))}"));
             if (skills != null && skills.Has("KWK")) lines.Add(("Twin Dash", "-10%"));
         }
@@ -166,20 +168,32 @@ public class CharacterStatsView : MonoBehaviour
             lines.Add(("Crit chance", Format(Value.Crit, now)));
             lines.Add(("Base", $"{Mathf.RoundToInt(PlayerStats.BaseCrit * 100f)}%"));
             if (dex > 0) lines.Add(($"Dexterity {dex}", $"+{dex}%"));
+            if (stats.Gear.crit > 0f) lines.Add(("Gear", $"+{Mathf.RoundToInt(stats.Gear.crit * 100f)}%"));
             if (Tree(Mod.Crit) > 0f) lines.Add(("Skills", $"+{Mathf.RoundToInt(Tree(Mod.Crit) * 100f)}%"));
-            int over = Mathf.RoundToInt((PlayerStats.BaseCrit + 0.01f * dex + Tree(Mod.Crit) - PlayerStats.MaxCrit) * 100f);
+            int over = Mathf.RoundToInt((PlayerStats.BaseCrit + 0.01f * dex + Tree(Mod.Crit) + stats.Gear.crit - PlayerStats.MaxCrit) * 100f);
             if (over > 0) lines.Add(($"Cap {Mathf.RoundToInt(PlayerStats.MaxCrit * 100f)}%", $"-{over}%"));
             float critical = skills != null ? skills.CritMultiplier : PlayerStats.CritDamage;
             lines.Add(("Crit damage", $"{Mathf.RoundToInt(critical * 100f)}%"));
         }
 
+        while (breakdownLeft.Length < lines.Count) { AddRow(ref breakdownLeft); AddRow(ref breakdownRight); }
         for (int i = 0; i < breakdownLeft.Length; i++)
         {
             bool used = i < lines.Count;
             breakdownLeft[i].text = used ? lines[i].Item1 : "";
             breakdownRight[i].text = used ? lines[i].Item2 : "";
         }
-        breakdown.sizeDelta = new Vector2(breakdown.sizeDelta.x, 14 + 13 * Mathf.Min(lines.Count, breakdownLeft.Length));
+        breakdown.sizeDelta = new Vector2(breakdown.sizeDelta.x, 14 + 13 * lines.Count);
         breakdown.gameObject.SetActive(true);
+    }
+
+    // One more line than the scene has: a copy of the last one, a step lower.
+    static void AddRow(ref TMP_Text[] column)
+    {
+        TMP_Text last = column[column.Length - 1];
+        TMP_Text row = Instantiate(last, last.transform.parent);
+        row.rectTransform.anchoredPosition = last.rectTransform.anchoredPosition + Vector2.down * 13f;
+        System.Array.Resize(ref column, column.Length + 1);
+        column[column.Length - 1] = row;
     }
 }

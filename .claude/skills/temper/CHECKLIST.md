@@ -131,3 +131,18 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] Dying right after choosing a place
 - [ ] By ear: opening, moving the choice, a locked place, and that travelling has no closing sound on top
 - [ ] On a window smaller than 1080p, and in a real build (.exe)
+
+## Gear with rarity and lines
+Use Tools > OpenWorld > Give Item (in Play).
+- [ ] The dungeon chest still gives a Common Steel Sword and Old Gulper's first win a Common Iron Sword; both stay the same after saving
+- [ ] A real version 1 save (a copy was seen working): nothing missing, and `slot1.json.v1` is there
+- [ ] Ctrl + click gear between bag, hotbar and craft grid, also when the other side is full
+- [ ] Rare and Unique frames on the selected hotbar slot: is it still clear which slot is selected?
+- [ ] Tooltip near the screen edges, over the craft grid, and with a sword that is worse (red numbers) or changes nothing
+- [ ] Stats page: Damage, Life and Crit with gear, Strength and skills together (7 or 8 rows still fit)
+- [ ] Attack speed and crit lines measured in real swings; crit stops at 50%
+- [ ] Refused drop: not annoying in narrow places, near trees, NPCs and altars
+- [ ] A dropped potion or sword on the edge of a door or bridge can be picked up again
+- [ ] Balance: attack speed 3-5 / 6-7 / 8%, crit 1-2 / 3 / 4%, life 10-15 / 16-22 / 23-25, second Magic line 50% (chosen without play)
+- [ ] Balance: skills keep the share of life, gear keeps the number. Life skill + life gear + skill reset outside a fight can give about 4 life
+- [ ] Swords with lines on the ground look like plain ones until part 2 adds name labels: is that a problem before then?

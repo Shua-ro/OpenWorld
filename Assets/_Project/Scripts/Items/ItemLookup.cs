@@ -22,12 +22,21 @@ public static class ItemLookup
         return null;
     }
 
-    /// <summary>The item itself, taken from its world prefab. Null if it isn't in the Item Database.</summary>
+    /// <summary>The item on its world prefab, shared by everyone who asks: gear needs Make or Gear.Roll. Null if it isn't in the Item Database.</summary>
     public static Item FindItem(string itemName)
     {
         GameObject prefab = FindPrefab(itemName);
         var pickup = prefab != null ? prefab.GetComponentInChildren<ItemPickup>(true) : null;
         return pickup != null ? pickup.item : null;
+    }
+
+    /// <summary>An item from a save file or from the ground: gear is its own copy with what it had rolled.
+    /// Nothing rolled (also in old saves) = Common. Null if it isn't in the Item Database.</summary>
+    public static Item Make(string itemName, SaveData.Roll roll)
+    {
+        Item item = FindItem(itemName);
+        if (item == null || !item.IsGear) return item;
+        return item.Rarity == Rarity.Unique ? item.Copy() : item.With((Rarity)roll.rarity, roll.title, roll.lines);
     }
 
     /// <summary>Weapon stats for an item, or null if it isn't a weapon.</summary>

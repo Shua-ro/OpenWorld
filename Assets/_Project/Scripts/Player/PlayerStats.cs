@@ -5,7 +5,7 @@ using UnityEngine;
 public enum Stat { Strength, Dexterity, Intellect }
 
 /// <summary>
-/// The three attributes, the points to spend on them, and every formula that uses them
+/// The three attributes, the points to spend on them, and every formula that uses them, skills and gear
 /// (damage, crit, attack speed, life, regen, dash). Player adds this itself if it is missing.
 /// Kept through death and saved with the game.
 /// </summary>
@@ -38,15 +38,18 @@ public class PlayerStats : MonoBehaviour
     public float BaseLife => baseLife;
     /// <summary>True once something was spent since the inventory window opened.</summary>
     public bool CanUndo => spent[0] + spent[1] + spent[2] > 0;
-    public float AttackSpeed => AttackSpeedFor(dexterity) + Tree(Mod.AttackSpeed);
+    public float AttackSpeed => AttackSpeedFor(dexterity) + Tree(Mod.AttackSpeed) + gear.attackSpeed;
     public float DashCooldown => DashFor(intellect);
-    public float CritChance => CritFor(dexterity);
-    /// <summary>Damage multiplier from Strength and skills.</summary>
-    public float Damage => DamageMultiplier(strength);
+    public float CritChance => CritFor(dexterity, gear);
+    /// <summary>Damage multiplier from Strength, skills and gear.</summary>
+    public float Damage => DamageMultiplier(strength, gear);
+    /// <summary>What the lines on everything worn add up to.</summary>
+    public GearBonus Gear => gear;
     /// <summary>The "spend your points" message was seen; comes back with the next level.</summary>
     public bool HintSeen { get; private set; }
 
     readonly int[] spent = new int[3];
+    GearBonus gear;
     Health health;
     PlayerMovement movement;
     Experience experience;
@@ -93,10 +96,10 @@ public class PlayerStats : MonoBehaviour
     // What the skill tree adds.
     static float Tree(Mod mod) => PlayerSkills.Instance != null ? PlayerSkills.Instance.Sum(mod) : 0f;
 
-    public static float DamageMultiplier(int str) => 1f + 0.04f * str + Tree(Mod.Damage);
-    /// <summary>The Dexterity part only: it is capped, the skill tree's comes on top.</summary>
+    public static float DamageMultiplier(int str, GearBonus gear) => 1f + 0.04f * str + Tree(Mod.Damage) + gear.damage;
+    /// <summary>The Dexterity part only: it is capped, the skill tree's and gear's come on top.</summary>
     public static float AttackSpeedFor(int dex) => 1f + Mathf.Min(0.04f * dex, MaxAttackSpeedBonus);
-    public static float CritFor(int dex) => Mathf.Min(BaseCrit + 0.01f * dex + Tree(Mod.Crit), MaxCrit);
+    public static float CritFor(int dex, GearBonus gear) => Mathf.Min(BaseCrit + 0.01f * dex + Tree(Mod.Crit) + gear.crit, MaxCrit);
 
     float DashFor(int intel)
     {
@@ -104,9 +107,9 @@ public class PlayerStats : MonoBehaviour
         return Mathf.Max(MinDashCooldown, cooldown / (1f + 0.03f * intel + Tree(Mod.DashRecovery)));
     }
 
-    float MaxLifeFor(int str)
+    float MaxLifeFor(int str, GearBonus gear)
     {
-        float life = baseLife + LifePerLevel * (level - 1) + 3f * str + Tree(Mod.Life);
+        float life = baseLife + LifePerLevel * (level - 1) + 3f * str + Tree(Mod.Life) + gear.life;
         bool twin = PlayerSkills.Instance != null && PlayerSkills.Instance.Has("KWK");
         return Mathf.Round(twin ? life * PlayerSkills.TwinDashLife : life);
     }
@@ -121,14 +124,22 @@ public class PlayerStats : MonoBehaviour
         int str = strength + (extra == Stat.Strength ? 1 : 0);
         int dex = dexterity + (extra == Stat.Dexterity ? 1 : 0);
         int intel = intellect + (extra == Stat.Intellect ? 1 : 0);
-        var weapon = PlayerCombatStats.Instance;
+        var combat = PlayerCombatStats.Instance;
+        return Calculate(str, dex, intel, gear, combat != null ? combat.TotalDamage : 0);
+    }
 
+    /// <summary>The numbers with other gear on.</summary>
+    public Sheet CalculateWith(GearBonus otherGear, WeaponData weapon) =>
+        Calculate(strength, dexterity, intellect, otherGear, weapon != null ? weapon.Total : 0);
+
+    Sheet Calculate(int str, int dex, int intel, GearBonus gear, int weaponDamage)
+    {
         var s = new Sheet
         {
-            hasWeapon = weapon != null && weapon.HasWeapon,
-            attackSpeed = AttackSpeedFor(dex) + Tree(Mod.AttackSpeed),
-            crit = CritFor(dex),
-            life = MaxLifeFor(str),
+            hasWeapon = weaponDamage > 0,
+            attackSpeed = AttackSpeedFor(dex) + Tree(Mod.AttackSpeed) + gear.attackSpeed,
+            crit = CritFor(dex, gear),
+            life = MaxLifeFor(str, gear),
             regen = RegenFor(intel),
             dash = DashFor(intel),
         };
@@ -137,7 +148,7 @@ public class PlayerStats : MonoBehaviour
         float less = skills != null ? skills.DamageFactor : 1f;
         float normal = skills != null ? skills.NormalHitFactor : 1f;
         float critical = skills != null ? skills.CritMultiplier : CritDamage;
-        float full = s.hasWeapon ? weapon.TotalDamage * DamageMultiplier(str) * less : 0f;
+        float full = weaponDamage * DamageMultiplier(str, gear) * less;
         s.damage = full * normal;
 
         float swing = movement != null ? movement.SwingSeconds + movement.swingRecovery : 0f;
@@ -146,9 +157,9 @@ public class PlayerStats : MonoBehaviour
         return s;
     }
 
-    /// <summary>True when another point would change nothing (only Dexterity has every effect capped).</summary>
+    /// <summary>True when another point would change nothing (only Dexterity has every effect capped). Gear doesn't count: it comes off again.</summary>
     public bool IsMaxed(Stat stat) =>
-        stat == Stat.Dexterity && AttackSpeedFor(dexterity) >= 1f + MaxAttackSpeedBonus - 0.001f && CritFor(dexterity) >= MaxCrit - 0.001f;
+        stat == Stat.Dexterity && AttackSpeedFor(dexterity) >= 1f + MaxAttackSpeedBonus - 0.001f && CritFor(dexterity, default) >= MaxCrit - 0.001f;
 
     // ------------------------------------------------------------ spending
 
@@ -214,13 +225,21 @@ public class PlayerStats : MonoBehaviour
     /// <summary>The skill tree changed. Life keeps the same share, so taking and resetting never heals.</summary>
     public void ApplySkills()
     {
-        if (health != null) health.SetMaxHealth(MaxLifeFor(strength), keepShare: true);
+        if (health != null) health.SetMaxHealth(MaxLifeFor(strength, gear), keepShare: true);
+        Changed?.Invoke();
+    }
+
+    /// <summary>Something else is worn. Life stays the same number, cut off at the new maximum: swapping never heals.</summary>
+    public void SetGear(GearBonus worn)
+    {
+        gear = worn;
+        if (health != null) health.SetMaxHealth(MaxLifeFor(strength, gear), keepLife: true);
         Changed?.Invoke();
     }
 
     void Apply()
     {
-        if (health != null) health.SetMaxHealth(MaxLifeFor(strength));
+        if (health != null) health.SetMaxHealth(MaxLifeFor(strength, gear));
         Changed?.Invoke();
     }
 

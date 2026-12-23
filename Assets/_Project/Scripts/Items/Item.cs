@@ -1,5 +1,12 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
-[System.Serializable]
+
+/// <summary>
+/// One item. Potions and stones are all alike and stack; every piece of gear is its own copy with a rarity and lines.
+/// An item is never changed after it is made: crafting makes a new one with <see cref="With"/> and puts it in the slot.
+/// </summary>
+[Serializable]
 public class Item
 {
     [Tooltip("Also what save files store: don't rename it, change Display Name instead.")]
@@ -12,9 +19,60 @@ public class Item
     public string itemType;
     public GameObject worldPrefab;
     public EquipSlot equipSlot;
+    [Tooltip("Gear only: how strong the base is.")]
+    public Grade grade;
     [Tooltip("Life given back when drunk (Q). 0 = not a potion.")]
     public float heals;
 
-    public string Label => string.IsNullOrEmpty(displayName) ? itemName : displayName;
+    [Tooltip("Leave this on Common: Magic and Rare are rolled. Unique = hand-made.")]
+    [SerializeField] Rarity rarity;
+    [SerializeField, HideInInspector] string title; // a Rare's own name
+    [SerializeField, HideInInspector] List<ItemLine> lines = new();
+
+    static readonly ItemLine[] NoLines = new ItemLine[0];
+
+    public bool IsGear => equipSlot != EquipSlot.None;
+    public Rarity Rarity => rarity;
+    public string Title => title;
+    public IReadOnlyList<ItemLine> Lines => lines != null ? lines : NoLines;
+
+    public string Label
+    {
+        get
+        {
+            if (!string.IsNullOrEmpty(title)) return title;
+            string name = string.IsNullOrEmpty(displayName) ? itemName : displayName;
+            return rarity == Rarity.Magic ? LootRules.MagicWord + " " + name : name;
+        }
+    }
+
+    /// <summary>A new item of the same kind with this rarity and these lines.</summary>
+    public Item With(Rarity newRarity, string newTitle, IEnumerable<ItemLine> newLines)
+    {
+        var copy = (Item)MemberwiseClone();
+        copy.rarity = newRarity;
+        copy.title = newTitle ?? "";
+        copy.lines = newLines != null ? new List<ItemLine>(newLines) : new List<ItemLine>();
+        return copy;
+    }
+
+    public Item Copy() => With(rarity, title, lines);
 }
+
 public enum EquipSlot { None, Head, Chest, Legs, Weapon, Shield, Ring, Amulet }
+
+// Save files store the numbers of the three below: only add at the end, never reorder.
+public enum Rarity { Common = 0, Magic = 1, Rare = 2, Unique = 3 }
+public enum LineKind { Damage = 0, AttackSpeed = 1, Crit = 2, Life = 3 }
+public enum LineStrength { Weak = 0, Good = 1, Perfect = 2 }
+
+public enum Grade { F, E, D, C, B, A, S }
+
+/// <summary>One random line on a piece of gear. The rolled number itself is kept, so changing LootRules later leaves old items alone.</summary>
+[Serializable]
+public struct ItemLine
+{
+    public LineKind kind;
+    public LineStrength strength;
+    public int value; // percent, or points of life
+}

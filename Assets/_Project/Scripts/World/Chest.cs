@@ -39,7 +39,7 @@ public class Chest : MonoBehaviour
         if (string.IsNullOrEmpty(onceId)) Debug.LogError("[Chest] onceId is empty: give this chest a unique name.", this);
         var pickup = itemPrefab != null ? itemPrefab.GetComponent<ItemPickup>() : null;
         if (pickup == null) Debug.LogError("[Chest] itemPrefab has no ItemPickup.", this);
-        else item = pickup.item;
+        else item = pickup.item.IsGear ? pickup.item.Copy() : pickup.item;
 
         opened = StoryFlags.Has(OpenedFlag);
         Show(opened ? open : closed);

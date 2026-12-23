@@ -10,4 +10,6 @@ public class WeaponData
     public float attackRange;
     [Tooltip("Colour of this weapon's slash effect. Leave fully transparent to use the default.")]
     public Color slashColor;
+
+    public int Total => meleeAttack + magicAttack;
 }

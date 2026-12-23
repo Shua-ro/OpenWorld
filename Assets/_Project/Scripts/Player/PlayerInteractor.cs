@@ -14,7 +14,7 @@ public class PlayerInteractor : MonoBehaviour
         if (!other.CompareTag("Item")) return;
 
         ItemPickup pickup = other.GetComponent<ItemPickup>();
-        if (pickup == null || HotbarManager.Instance == null) return;
+        if (pickup == null || pickup.IsTaken || HotbarManager.Instance == null) return;
 
         if (HotbarManager.Instance.TooManyPotions(pickup.item))
         {

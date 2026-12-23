@@ -124,7 +124,7 @@ public class InventoryManager : MonoBehaviour
         if (bgTransparent != null) bgTransparent.SetActive(open);
     }
 
-    /// <summary>Put whatever is on the cursor back into the bag (or hotbar) when closing.</summary>
+    /// <summary>Put whatever is on the cursor back into the bag (or hotbar) when closing. Both full: at the hero's feet.</summary>
     void ReturnHeldItem()
     {
         if (Hand == null || Hand.IsEmpty) return;
@@ -133,7 +133,11 @@ public class InventoryManager : MonoBehaviour
             (hotbarManager != null && hotbarManager.AddItem(Hand.Item, Hand.Count, allowOverflowToInventory: false)))
         {
             Hand.Clear();
+            return;
         }
+        if (Player.Instance == null || Zones.Current == null) return;
+        while (!Hand.IsEmpty && ItemDropper.Spawn(Hand.Item, Player.Instance.transform.position))
+            Hand.Set(Hand.Item, Hand.Count - 1);
     }
 
     void OnSlotClicked(int index)
