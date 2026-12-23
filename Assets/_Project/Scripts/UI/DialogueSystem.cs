@@ -18,7 +18,7 @@ public class DialogueSystem : MonoBehaviour
     public GameObject DialogueSys;          // the whole box: shown while talking
     public GameObject portraitFrame;        // the bordered box on the left
     public Image face;                      // whoever is speaking, inside it
-    [Tooltip("Smaller pictures (world sprites) are not shown: only 96x96 faces and the big paintings.")]
+    [Tooltip("Smaller pictures (world sprites) are not shown: only the faces made for the frame and the big paintings.")]
     public int minPortraitPixels = 256;
     public RectTransform nameTab, textPanel;
     public TMP_Text nameText, bodyText;
@@ -128,14 +128,14 @@ public class DialogueSystem : MonoBehaviour
         if (l.askName && HeroName.Known) FinishTyping(); // "No, wait.": straight back to typing
     }
 
-    const float FaceSize = 96f;
+    const float FaceSize = 96f, HeroFaceSize = 400f; // the window; the hero's pictures, scaled down to fill it
     // The part of a 768x768 painting that shows: head and shoulders.
     const float CropLeft = 100f, CropTop = 30f, CropSize = 560f, PaintingSize = 768f;
 
     void ShowFace(Sprite picture)
     {
         if (face == null) return;
-        bool small = picture != null && Mathf.Approximately(picture.rect.height, FaceSize); // drawn for the frame
+        bool small = picture != null && (Mathf.Approximately(picture.rect.height, FaceSize) || Mathf.Approximately(picture.rect.height, HeroFaceSize)); // drawn for the frame
         bool shown = small || (picture != null && picture.rect.height >= minPortraitPixels);
         portraitFrame.SetActive(shown);
         if (shown)

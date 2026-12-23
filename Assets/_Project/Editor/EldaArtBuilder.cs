@@ -13,8 +13,8 @@ using UnityEngine;
 /// Elda.png is 3x3 frames of 48x48 at 48 pixels per unit, so she is as tall as the player.
 /// Elda_Portraits.png is 3x2 pictures of 768x768, waist up:
 /// calm, worried, happy on top, then sad, surprised (sad is not used yet, and a guilty one is still missing).
-/// The hero's faces are pixel art, 8 cells of 96x96 (HeroFaces below), copied from
-/// Tools/Redesign/Swordsman_Game/Portraits.png: replace that file and run this again to swap them.
+/// The hero's faces are the user's original pictures, 8 cells of 400x400 (HeroFaces below), copied as they are from
+/// Tools/Redesign/Swordsman_Game/Portraits_Original.png (Build Hero Faces does only these): replace that file and run this again to swap them.
 /// Which face each line of a conversation gets is in Faces below.
 /// Safe to run again: sprite names and IDs stay the same.
 /// </summary>
@@ -23,7 +23,7 @@ public static class EldaArtBuilder
     const string Art = "Assets/_Project/Art/Npc/Elda/";
     const string SheetPath = Art + "Elda.png";
     const string PortraitPath = Art + "Elda_Portraits.png";
-    const string HeroSource = "Tools/Redesign/Swordsman_Game/Portraits.png";
+    const string HeroSource = "Tools/Redesign/Swordsman_Game/Portraits_Original.png";
     const string HeroPath = "Assets/_Project/Art/Character/Portraits/Swordsman_Faces.png";
     // In the sheet's order: four on top, four below.
     static readonly string[] HeroFaces = { "serious", "shocked", "confused", "awkward_laugh", "frozen_smile", "resolute", "soft_smile", "afraid" };
@@ -58,9 +58,7 @@ public static class EldaArtBuilder
                 frames.Add(($"Elda_{rows[row]}_{col}", new Rect(col * 48, (2 - row) * 48, 48, 48)));
         Slice(SheetPath, frames, SpriteAlignment.Custom, new Vector2(0.5f, 17.5f / 48), ppu: 48);
         SlicePortraits(PortraitPath, "Elda_", "calm", "worried", "happy", "sad", "surprised");
-        File.Copy(HeroSource, HeroPath, true);
-        Slice(HeroPath, HeroFaces.Select((f, i) => ("Swordsman_" + f, new Rect(i % 4 * 96, i < 4 ? 96 : 0, 96, 96))).ToList(),
-              SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+        BuildHeroFaces();
 
         // ---- the prefab
         var sprites = AssetDatabase.LoadAllAssetsAtPath(SheetPath).OfType<Sprite>().ToDictionary(s => s.name);
@@ -87,6 +85,15 @@ public static class EldaArtBuilder
         Debug.Log("Elda art built: 9 frames and 13 portraits, Npc prefab and dialogue portraits updated.");
     }
 
+    [MenuItem("Tools/OpenWorld/Build Hero Faces")]
+    static void BuildHeroFaces()
+    {
+        File.Copy(HeroSource, HeroPath, true);
+        Slice(HeroPath, HeroFaces.Select((f, i) => ("Swordsman_" + f, new Rect(i % 4 * 400, i < 4 ? 400 : 0, 400, 400))).ToList(),
+              SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true, maxSize: 2048);
+        Debug.Log("[Faces] Hero faces installed.");
+    }
+
     static void SlicePortraits(string path, string prefix, params string[] moods) =>
         Slice(path, moods.Select((m, i) => (prefix + m, new Rect(i % 3 * 768, i < 3 ? 768 : 0, 768, 768))).ToList(),
               SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true);
@@ -107,14 +114,14 @@ public static class EldaArtBuilder
         EditorUtility.SetDirty(data);
     }
 
-    internal static void Slice(string path, List<(string name, Rect rect)> frames, SpriteAlignment alignment, Vector2 pivot, bool smooth = false, int ppu = 32)
+    internal static void Slice(string path, List<(string name, Rect rect)> frames, SpriteAlignment alignment, Vector2 pivot, bool smooth = false, int ppu = 32, int maxSize = 4096)
     {
         AssetDatabase.ImportAsset(path);
         var ti = (TextureImporter)AssetImporter.GetAtPath(path);
         ti.textureType = TextureImporterType.Sprite;
         ti.spriteImportMode = SpriteImportMode.Multiple;
         ti.spritePixelsPerUnit = ppu;
-        ti.maxTextureSize = 4096; // the portrait sheet is wider than the default 2048
+        ti.maxTextureSize = maxSize; // the portrait sheet is wider than the default 2048
         ti.filterMode = smooth ? FilterMode.Bilinear : FilterMode.Point; // portraits are painted, not pixel art
         ti.mipmapEnabled = smooth;
         ti.alphaIsTransparency = true;
