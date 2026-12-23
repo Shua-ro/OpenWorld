@@ -1,6 +1,6 @@
 # ASHFORD AND MAIN QUEST 1
 
-**Script parts 1 to 7: LOCKED by the user in the night of 2026-12-23 to 24.** Main Quest 1 is not written yet. The "Suggested" and "Open" lists are not locked.
+**Script parts 1 to 7: LOCKED by the user in the night of 2026-12-23 to 24.** **Parts 8 and 9 (the start of Main Quest 1): LOCKED by the user on 2026-12-24.** Part 10 is not locked. The "Suggested" and "Open" lists are not locked.
 
 Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropped Elda story. It follows straight after `Clearing_Script.md`.
 
@@ -111,7 +111,72 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > **[Name]:** The slimes are nothing. The fat one is a D.
 > **Elda:** ...A D? We sent them into a D?
 
-*The locked part ends here. Main Quest 1 has not started yet.*
+## Script, part 8 (LOCKED)
+
+Decided by the user: she is still doubtful and wants to go in herself. A short cutscene: she grabs a sword, the guards get ready, and she drags him to the gate. The quest screen appears there, and the player enters the gate himself. The wording is suggested.
+
+**8. Dragged to the gate.**
+> **Elda:** No. I don't believe you.
+> **Elda:** I'm going to see it myself.
+
+*She reaches under the counter and pulls out a sword.*
+> **[Name]:** (...Why does a shopkeeper have that?)
+> **[Name]:** Good luck.
+
+*She grabs him by the hood.*
+> **Elda:** You're coming too.
+> **[Name]:** ...Of course I am.
+
+*Cut to the square. The crowd moves aside. The guards line up in front of the gate, and she drags him past them by his hood, still in his socks. She lets go.*
+> **Elda:** If it's an E, I'm punching you again.
+> **[Name]:** And if it's a D?
+> **Elda:** ...
+
+*The blue screen from the clearing pops up (place and content by the user):*
+
+> **MAIN QUEST ISSUED**
+> Defeat Old Gulper.
+> Reward: Sword Level 3, Health Potion, bonus XP (suggested: what the first win already gives)
+> Affinity with Elda increases
+
+*Only he can see the screen.* (these three lines are suggested)
+> **[Name]:** (...Affinity?)
+> **Elda:** What are you staring at?
+> **[Name]:** ...Nothing.
+
+*The player gets full control, with no more dialogue. He walks up to the gate and clicks Enter Gate himself. White light.*
+
+Decided by the user: Elda is there for the story only and never fights. She stands at the dungeon's entrance with a few lines, then teleports ahead when the player reaches certain checkpoints, with a few lines at each.
+Open: where the guards go; why they follow her while she is undercover.
+
+## Script, part 9 (LOCKED)
+
+Decided by the user: the stops in the dungeon are dialogue only. The cutscene is at the boss room (part 10). The wording is suggested.
+
+**9. Inside the gate.** The light fades. Cold stone, torches.
+
+**The entrance.** Elda is already here and has a few lines.
+> **Elda:** ...It looks like an E.
+> **[Name]:** It always does.
+> **Elda:** Then walk. You're the one who knows this place.
+> **[Name]:** (I'm in socks.)
+
+**The hall, once the slimes are dead.** She is already standing there.
+> **Elda:** Slimes. Weak ones.
+> **Elda:** So it IS an E. Come here, I owe you a punch.
+> **[Name]:** We're not done yet.
+> **Elda:** ...What do you mean?
+
+**The safe room.** She waits by the last door. She isn't shouting any more.
+> **Elda:** Eight people came in here.
+> **Elda:** So where are they? There's nobody. Not even a sword.
+> **[Name]:** Keep your voice down.
+> **Elda:** Why?
+> **[Name]:** It's behind that door.
+> **Elda:** ...
+> **[Name]:** Stay behind me.
+
+*The locked part ends here. Part 10 (the boss room) is still being written.*
 
 ## Suggested, waiting for the user
 - About 1890s Europe with magic instead of electricity: dark brick and stone, steep slate roofs, iron balconies, shop windows with gold lettering, wet cobblestone. Long coats, waistcoats, gloves, hats. No cars, phones, guns or straw roofs.
@@ -138,4 +203,4 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 - What Main Quest 1 asks for, what he finds inside.
 - When he gets his world outfit.
 - Prices for gear and armour.
-- Limits: the first dungeon boss is not a quest boss, so the quest must work without killing it. No new mobs for now.
+- Limits: no new mobs for now.
