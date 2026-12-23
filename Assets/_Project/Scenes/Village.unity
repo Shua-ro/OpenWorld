@@ -667,6 +667,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 435276646734924360, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 726186208}
+    - targetCorrespondingSourceObject: {fileID: 435276646734924360, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 726186210}
   m_SourcePrefab: {fileID: 100100000, guid: 7bd412fc36627ca408e7ab62d965a65e, type: 3}
 --- !u!4 &726186206 stripped
 Transform:
@@ -709,6 +712,19 @@ MonoBehaviour:
   portrait: {fileID: 0}
   dialogue: {fileID: 0}
   byFlag: []
+--- !u!114 &726186210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 726186207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d5ba355861953c4a904053b06381ade, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SortAtFeet
+  feet: 0.44
 --- !u!1 &802298406
 GameObject:
   m_ObjectHideFlags: 0

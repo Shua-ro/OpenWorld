@@ -87,7 +87,7 @@ public static class WorldKit
     [MenuItem("Tools/OpenWorld/World Kit/1. Setup Y-Sorting")]
     static void SetupSorting()
     {
-        var axis = new Vector3(0, 1, 0);
+        var axis = new Vector3(0, 1, 1); // z: see MapSorting
         GraphicsSettings.transparencySortMode = TransparencySortMode.CustomAxis;
         GraphicsSettings.transparencySortAxis = axis;
         int n = 0;
