@@ -166,7 +166,7 @@ def finish(x, target):
 # The loudness is baked into the files, so the game needs no volume table.
 
 C5, D5, E5, G5, A5, C6, D6, E6, G6, C7 = 523.3, 587.3, 659.3, 784, 880, 1046.5, 1174.7, 1318.5, 1568, 2093
-FS5, B5 = 740, 987.8
+FS5 = 740
 
 def impact():
     """The deep soft blow the level up opens with."""
@@ -177,12 +177,15 @@ def impact():
 def sparkle(r, a, b):
     return sum((bell(r.choice((D6, FS5 * 2, A5 * 2, D6 * 2)) * 2, r.uniform(.012, .03), .5, r.uniform(a, b)) for _ in range(10)), [])
 
-def voice(pitch, buzz):
-    """One blip of speech."""
-    return [tone([(0, pitch * 1.06), (.045, pitch * .94)], [(0, 0), (.008, 1), (.025, .7), (.055, 0)], "triangle", 2600),
-            tone([(0, pitch * 1.06), (.045, pitch * .94)], [(0, 0), (.008, buzz), (.05, 0)], "square", 1500, duty=.3)]
+def voice(pitch, mouth):
+    """One blip of speech. mouth = the bright part, around 1000 Hz: without it a laptop plays almost nothing."""
+    glide = lambda f: [(0, f * 1.06), (.05, f * .94)]
+    short = lambda v: [(0, 0), (.006, v), (.035, v * .75), (.065, 0)]
+    return [tone(glide(pitch), short(.5), "square", 3500, duty=.35), tone(glide(pitch), short(.5), "triangle"),
+            tone(glide(mouth), short(.55), "sine")]
 
-HALL = {"LevelUpA": (.55, 3.2), "LevelUpB": (.55, 3.2), "LevelUpC": (.5, 2.8)}   # echo: how much, how long. These are stereo.
+HALL = {"LevelUp": (.55, 3.2)}   # echo: how much, how long. These are stereo.
+SEED = {"LevelUp": "LevelUpA"}   # which random choir sings: this one was chosen by ear
 TAIL = 1.3   # seconds added for it
 
 SOUNDS = {
@@ -216,28 +219,17 @@ SOUNDS = {
  "Dash": ("Hero", "Dash", -27, 2, lambda r: [
     noise(swell(1, .05, .2), low=[(0, 900), (.06, 3600), (.25, 500)], high=250),
     tone([(0, 180), (.09, 420), (.22, 210)], swell(.22, .04, .16), "triangle", 1500)]),
- "StepGrass": ("Hero", "Footstep outside", -39, 4, lambda r: [
+ "StepGrass": ("Hero", "Footstep outside", -34, 4, lambda r: [
     noise(swell(1, .012, .05), low=2400, high=500, grain=9000),
     noise(hit(.6, .03), low=3500, high=900, grain=6000, at=.022 + r.uniform(0, .012)),
     tone([(0, 120), (.04, 70)], hit(.5, .05), "sine")]),
- "StepStone": ("Hero", "Footstep in the dungeon", -37, 4, lambda r: [
-    noise(hit(1, .025), low=3200, high=500, grain=12000),
-    tone([(0, 260), (.03, 130)], hit(.8, .045), "triangle", 1800),
+ "StepStone": ("Hero", "Footstep in the dungeon", -34, 4, lambda r: [
+    noise(hit(1, .03), low=4200, high=700, grain=14000),
+    tone([(0, 520), (.03, 260)], hit(.6, .045), "triangle", 2600),
     noise(hit(.25, .06), low=1800, high=600, at=.05)]),
- "LevelUp": ("Hero", "Level up, the first one, until a new one is chosen", -21, 1, lambda r:
-    notes([C5, E5, G5, C6], .085, .22, .45) + notes([C5 / 2, C5 / 2, G5 / 2, C6 / 2], .085, .2, .5, "triangle")
-    + [tone(p, hit(v, .75), "square", 4500, .36, (5.5, .006), .25) for p, v in ((E6, .4), (C6, .3), (G5, .25))]
-    + [tone(C5 / 2, hit(.6, .7), "triangle", at=.36)]),
- "LevelUpA": ("Hero", "Version A, Cathedral: one great chord opens up, a bell on top", -18, 1, lambda r: impact()
+ "LevelUp": ("Hero", "Level up: a choir and bells in a cathedral", -18, 1, lambda r: impact()
     + [choir([D5 / 4, A5 / 4, D5 / 2, FS5 / 2, A5 / 2, D5], [(0, 0), (.12, .5), (.55, 1), (1.3, .8), (2.2, 0)])]
     + bell(D5, .2, 1.6, .02) + bell(A5, .14, 1.5, .3) + bell(D6, .14, 1.6, .55) + sparkle(r, .7, 1.8)),
- "LevelUpB": ("Hero", "Version B, Amen: two chords, the second one lifts it to heaven", -18, 1, lambda r: impact()
-    + [choir([G5 / 4, D5 / 2, G5 / 2, B5 / 2, D5], [(0, 0), (.1, .7), (.45, .85), (.75, 0)]),
-       choir([D5 / 4, A5 / 4, D5 / 2, FS5 / 2, A5 / 2, D5, FS5], [(0, 0), (.2, .8), (.5, 1), (1.2, .8), (2, 0)], at=.5)]
-    + bell(G5, .18, .9, .02) + bell(D6, .2, 1.8, .55) + bell(FS5 * 2, .1, 1.5, .68) + bell(A5 * 2, .08, 1.4, .81) + sparkle(r, .9, 2)),
- "LevelUpC": ("Hero", "Version C, Radiance: a big golden bell at once, the choir high behind it", -18, 1, lambda r: impact()
-    + bell(D5 / 2, .4, 2.2) + bell(D5, .3, 1.9) + bell(A5, .2, 1.6, .06) + bell(D6, .16, 1.5, .12) + bell(FS5 * 2, .12, 1.4, .18)
-    + [choir([D5 / 2, A5 / 2, D5, FS5, A5], [(0, 0), (.25, .5), (.6, .8), (1, .6), (1.8, 0)])] + sparkle(r, .3, 1.5)),
  "Unbroken": ("Hero", "Unbroken skill: saved from a killing blow", -21, 1, lambda r: [
     noise(hit(.6, .06), low=6000, high=800),
     tone(D5, hit(.5, .5), "square", 4500, 0, (6, .008), .25), tone(A5, hit(.4, .55), "square", 5000, .02, (6, .008), .25),
@@ -249,7 +241,7 @@ SOUNDS = {
  "Pickup": ("Items and world", "Picking up an item", -27, 1, lambda r:
     notes([E5, 987.8], .06, .13, .5, low=4500)),
  "Refused": ("Items and world", "Not possible: life full, no potions, bag full, no points", -28, 1, lambda r:
-    notes([196, 165], .09, .1, .6, low=1500, duty=.5)),
+    notes([233, 196], .09, .1, .6, low=4500, duty=.5)),
  "Chest": ("Items and world", "A chest opens", -23, 1, lambda r: [
     tone([(0, 100), (.12, 165)], [(0, 0), (.01, .6), (.09, .45), (.12, 0)], "saw", 900, 0, (23, .12)),
     noise(hit(.7, .07), low=1800, grain=6000, at=.1)]
@@ -264,16 +256,16 @@ SOUNDS = {
  "Learn": ("Items and world", "A skill point is spent", -24, 1, lambda r:
     notes([G5 / 2, D5, G5], .05, .3, .45, "triangle", 5000) + notes([D6, G6], .06, .22, .14, at=.13)),
 
- "MenuMove": ("Menus", "The choice moves", -36, 1, lambda r: notes([C5], .01, .035, .5, low=3500)),
+ "MenuMove": ("Menus", "The choice moves", -33, 1, lambda r: notes([C5], .01, .035, .5, low=3500)),
  "Click": ("Menus", "Click, confirm, next line, tab, moving an item", -31, 1, lambda r: notes([C5, G5], .028, .05, .5, low=4000)),
  "WindowOpen": ("Menus", "Bag, skill tree, pause or conversation opens", -31, 1, lambda r: [
     noise(swell(.7, .04, .08), low=[(0, 1200), (.1, 3500)], high=500)] + notes([G5 / 2, C5, E5], .04, .09, .4, "triangle")),
  "WindowClose": ("Menus", "It closes", -32, 1, lambda r: [
     noise(swell(.6, .02, .09), low=[(0, 3200), (.1, 1000)], high=400)] + notes([E5, C5, G5 / 2], .035, .08, .4, "triangle")),
 
- "VoiceElda": ("Conversations", "Elda's text appears", -37, 3, lambda r: voice(430, .12)),
- "VoiceHero": ("Conversations", "The Swordsman's text appears (his thoughts in brackets: half as loud)", -36, 3, lambda r: voice(185, .3)),
- "VoiceOther": ("Conversations", "Anyone else's text appears", -37, 3, lambda r: voice(290, .2)),
+ "VoiceElda": ("Conversations", "Elda's text appears", -29, 3, lambda r: voice(440, 1320)),
+ "VoiceHero": ("Conversations", "The Swordsman's text appears (his thoughts in brackets: a little softer)", -28.5, 3, lambda r: voice(220, 880)),
+ "VoiceOther": ("Conversations", "Anyone else's text appears", -29, 3, lambda r: voice(311, 1090)),
 
  "BossWake": ("Old Gulper", "He wakes up: a wet growl", -19, 1, lambda r: [
     tone([(0, 62), (.35, 105), (1.1, 48)], [(0, 0), (.12, .8), (.7, .7), (1.15, 0)], "saw", [(0, 300), (.4, 1500), (1.1, 300)], 0, (19, .14)),
@@ -321,7 +313,7 @@ SOUNDS = {
 
 # ---------------------------------------------------------------- output
 
-PROPOSED = {"LevelUpA", "LevelUpB", "LevelUpC", "VoiceElda", "VoiceHero", "VoiceOther"}   # only on the page, not in the game yet
+PROPOSED = set()   # names listed here are only on the page, not in the game: for trying something new
 
 def wav(sides):
     f, x = io.BytesIO(), [v for pair in zip(*sides) for v in pair]
@@ -336,10 +328,10 @@ def take(job):
     group, when, target, variants, recipe = SOUNDS[name]
     speed = 1 + (v - (variants - 1) / 2) * .05   # the takes differ a little in pitch too
     if name in HALL:
-        sides = []
+        sides, seed = [], SEED.get(name, name)
         for side in "LR": # slightly other voices and echoes left and right
-            other = random.Random(name + side)
-            dry = render(recipe(random.Random(name)), speed, other) + [0.0] * int(TAIL * RATE)
+            other = random.Random(seed + side)
+            dry = render(recipe(random.Random(seed)), speed, other) + [0.0] * int(TAIL * RATE)
             sides.append(finish(hall(dry, *HALL[name], other), target + LOUDER))
     else:
         rng = random.Random(f"{name}{v}")

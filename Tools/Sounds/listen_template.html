@@ -13,7 +13,7 @@ b{color:#ffd83d;font-size:12px} label{white-space:nowrap;font-size:14px;cursor:p
 .scenes{display:flex;gap:8px;flex-wrap:wrap}
 </style></head><body>
 <h1>Listen to the sounds</h1>
-<p>Click a name to hear it. Sounds that repeat often have several takes, so click those a few times. If one is wrong, write a word or two beside it ("too harsh", "too long", "cut"), then press Copy my notes and paste them into the chat.</p>
+<p>Open this page in your normal browser (Chrome, Edge): the viewer inside the Claude app may stay silent. Click a name to hear it. Sounds that repeat often have several takes, so click those a few times. If one is wrong, write a word or two beside it ("too harsh", "too long", "cut"), then press Copy my notes and paste them into the chat.</p>
 <h2>Together, as in the game</h2>
 <div class="scenes" id="scenes"></div>
 <div id="list"></div>
@@ -35,8 +35,8 @@ const ready = Promise.all(SOUNDS.flatMap(s => (buffers[s.name] = [], s.takes.map
 
 // The same rules the game uses: another take than last time, pitch 4% up or down, not twice within 50 ms.
 const VARY = ["Swing","HeavySwing","Hit","Crit","EnemyDeath","Hurt","Dash","StepGrass","StepStone","BossHit","Splat","VoiceElda","VoiceHero","VoiceOther"];
-const NEW = ["LevelUpA","LevelUpB","LevelUpC","VoiceElda","VoiceHero","VoiceOther"];
-async function play(name, soft) {
+const NEW = []; // names to mark as new
+async function play(name, volume = 1) {
   if (name === "cut") { playing.filter(p => p.of === "BossRush").forEach(p => p.stop()); return; }
   await ready; if (ctx.state !== "running") await ctx.resume();
   if (ctx.currentTime - (last[name] ?? -1) < .05) return;
@@ -47,7 +47,7 @@ async function play(name, soft) {
   const s = ctx.createBufferSource(); s.buffer = takes[i];
   s.playbackRate.value = VARY.includes(name) ? .96 + Math.random() * .08 : 1;
   s.of = name;
-  if (soft === true) { const g = ctx.createGain(); g.gain.value = .5; s.connect(g); g.connect(out); } else s.connect(out); s.start(); playing.push(s); s.onended = () => playing = playing.filter(p => p !== s);
+  if (volume < 1) { const g = ctx.createGain(); g.gain.value = volume; s.connect(g); g.connect(out); } else s.connect(out); s.start(); playing.push(s); s.onended = () => playing = playing.filter(p => p !== s);
 }
 const at = (t, ...names) => timers.push(setTimeout(() => names.forEach(n => play(n)), t * 1000));
 const stop = () => { timers.forEach(clearTimeout); timers = []; playing.forEach(p => p.stop()); };
@@ -58,20 +58,20 @@ function talk(t, who, line) {
   let since = 9;
   for (const c of line) {
     since++;
-    if (/[a-z0-9]/i.test(c) && since >= 2) { const now = t, soft = line[0] === "("; timers.push(setTimeout(() => play(who, soft), now * 1000)); since = 0; }
+    if (/[a-z0-9]/i.test(c) && since >= 2) { const now = t, volume = line[0] === "(" ? .65 : 1; timers.push(setTimeout(() => play(who, volume), now * 1000)); since = 0; }
     t += ".!?".includes(c) ? .28 : c === "," ? .14 : .035;
   }
   return t;
 }
+function conversation() {
+  let t = talk(0, "VoiceElda", "You there! Are you hurt, or only lost?"); at(t + .4, "Click");
+  t = talk(t + .5, "VoiceHero", "(Where am I?)"); at(t + .4, "Click");
+  t = talk(t + .5, "VoiceHero", "I am fine. I think."); at(t + .4, "Click");
+  t = talk(t + .5, "VoiceOther", "Everyone else sounds like this."); at(t + .3, "MenuMove"); at(t + .6, "Click"); at(t + .7, "WindowClose");
+}
 const SCENES = {
-  "NEW Conversation": () => {
-    let t = talk(0, "VoiceElda", "You there! Are you hurt, or only lost?"); at(t + .4, "Click");
-    t = talk(t + .5, "VoiceHero", "(Where am I?)"); at(t + .4, "Click");
-    t = talk(t + .5, "VoiceHero", "I am fine. I think."); at(t + .4, "Click");
-    t = talk(t + .5, "VoiceOther", "Everyone else sounds like this."); at(t + .3, "MenuMove"); at(t + .6, "Click"); at(t + .7, "WindowClose"); },
-  "NEW Level up A": () => { at(0, "Swing"); at(.02, "Hit", "EnemyDeath", "LevelUpA"); steps("StepGrass", .5, 3, .3); },
-  "NEW Level up B": () => { at(0, "Swing"); at(.02, "Hit", "EnemyDeath", "LevelUpB"); steps("StepGrass", .5, 3, .3); },
-  "NEW Level up C": () => { at(0, "Swing"); at(.02, "Hit", "EnemyDeath", "LevelUpC"); steps("StepGrass", .5, 3, .3); },
+  "Conversation": conversation,
+  "Level up": () => { at(0, "Swing"); at(.02, "Hit", "EnemyDeath", "LevelUp"); steps("StepGrass", .5, 3, .3); },
   "Walk, then sprint": () => { steps("StepGrass", 0, 3, .3); steps("StepGrass", 3, 5.5, .215); },
   "Walk in the dungeon": () => steps("StepStone", 0, 4, .3),
   "Fast swings": () => { for (let i = 0; i < 12; i++) at(i * .19, "Swing", ...(i % 3 ? [i % 4 ? "Hit" : "Crit"] : [])); },

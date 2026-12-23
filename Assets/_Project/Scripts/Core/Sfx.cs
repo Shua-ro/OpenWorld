@@ -10,6 +10,7 @@ public enum Sound
     Hurt, HeroDeath, Dash, StepGrass, StepStone, LevelUp, Unbroken, Potion,
     Pickup, Refused, Chest, Travel, Arrive, Learn,
     MenuMove, Click, WindowOpen, WindowClose,
+    VoiceElda, VoiceHero, VoiceOther,
     BossWake, BossHit, BossWarn, BossJump, BossLand, BossSpit, Splat, BossRush, BossSplit, BossDie, BossBurst,
 }
 
@@ -30,6 +31,7 @@ public class Sfx : MonoBehaviour
     {
         Sound.Swing, Sound.HeavySwing, Sound.Hit, Sound.Crit, Sound.EnemyDeath, Sound.Hurt, Sound.Dash,
         Sound.StepGrass, Sound.StepStone, Sound.BossHit, Sound.BossWarn, Sound.BossLand, Sound.Splat,
+        Sound.VoiceElda, Sound.VoiceHero, Sound.VoiceOther,
     };
 
     class Voice

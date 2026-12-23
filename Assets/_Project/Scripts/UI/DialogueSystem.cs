@@ -42,6 +42,9 @@ public class DialogueSystem : MonoBehaviour
     Sprite npcPortrait;
     int line, visible, selected, openedFrame;
     float typeTimer;
+    Sound voice;             // whose blips the text makes
+    float voiceVolume;
+    int sinceBlip;
     bool typing;
     Vector2 arrowHome;
 
@@ -112,6 +115,12 @@ public class DialogueSystem : MonoBehaviour
         if (choicePanel != null)
             choicePanel.anchoredPosition = new Vector2(playerSprite != null && playerSprite.enabled ? 216 : 424, choicePanel.anchoredPosition.y);
         if (bodyText != null) { bodyText.text = l.text; bodyText.maxVisibleCharacters = 0; bodyText.ForceMeshUpdate(); }
+        string who = string.IsNullOrEmpty(l.speaker) ? npcName : l.speaker;
+        bool elda = who == "???" ? (npcName + data.name).Contains("Elda") : who != null && who.Contains("Elda"); // "???" until she says her name
+        voice = playerTalks ? Sound.VoiceHero : elda ? Sound.VoiceElda : Sound.VoiceOther;
+        bool thought = bodyText != null && bodyText.textInfo.characterCount > 0 && bodyText.textInfo.characterInfo[0].character == '(';
+        voiceVolume = who == "Tip" ? 0f : thought ? 0.65f : 1f; // a tip is nobody talking
+        sinceBlip = LettersPerBlip;
         visible = 0; typeTimer = 0f; typing = true;
         SetChoices(false);
         if (continueArrow != null) continueArrow.gameObject.SetActive(false);
@@ -189,6 +198,7 @@ public class DialogueSystem : MonoBehaviour
                 typeTimer -= Delay();
                 visible++;
                 bodyText.maxVisibleCharacters = visible;
+                Speak();
                 if (visible >= bodyText.textInfo.characterCount) FinishTyping();
             }
             if (typing && (GameInput.AdvancePressed || GameInput.ClickPressed)) FinishTyping();
@@ -204,6 +214,18 @@ public class DialogueSystem : MonoBehaviour
 
         if (continueArrow != null && continueArrow.gameObject.activeSelf)
             continueArrow.anchoredPosition = arrowHome + Vector2.down * (Mathf.Repeat(Time.unscaledTime, 0.6f) < 0.3f ? 0f : 2f);
+    }
+
+    const int LettersPerBlip = 2;
+
+    // The voice: a blip every second letter, none for spaces and marks.
+    void Speak()
+    {
+        sinceBlip++;
+        var info = bodyText.textInfo;
+        if (voiceVolume <= 0f || sinceBlip < LettersPerBlip || visible > info.characterCount || !char.IsLetterOrDigit(info.characterInfo[visible - 1].character)) return;
+        sinceBlip = 0;
+        Sfx.Play(voice, voiceVolume);
     }
 
     // Short pause after punctuation so sentences breathe.
