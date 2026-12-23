@@ -1,0 +1,938 @@
+fileFormatVersion: 2
+guid: 4d5a3da6221f864448b5bca135e22377
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8632807521500629345
+    second: Shadows_0
+  - first:
+      213: 814388298513811021
+    second: Shadows_1
+  - first:
+      213: -7032082532594847741
+    second: Shadows_2
+  - first:
+      213: -7139420109098843469
+    second: Shadows_3
+  - first:
+      213: -8397274355043489899
+    second: Shadows_4
+  - first:
+      213: -1329030765393020640
+    second: Shadows_5
+  - first:
+      213: 1338951785223815922
+    second: Shadows_6
+  - first:
+      213: -3628213252276099817
+    second: Shadows_7
+  - first:
+      213: -8966324891129881086
+    second: Shadows_8
+  - first:
+      213: -1758932221201393751
+    second: Shadows_9
+  - first:
+      213: 7146294975149136044
+    second: Shadows_10
+  - first:
+      213: -3824989436561125996
+    second: Shadows_11
+  - first:
+      213: -3442800617264749213
+    second: Shadows_12
+  - first:
+      213: 4838278068609023490
+    second: Shadows_13
+  - first:
+      213: 486213550561621098
+    second: Shadows_14
+  - first:
+      213: 5518589950979201362
+    second: Shadows_15
+  - first:
+      213: 4120818550873844718
+    second: Shadows_16
+  - first:
+      213: 2175664982477393602
+    second: Shadows_17
+  - first:
+      213: -2357460208106181704
+    second: Shadows_18
+  - first:
+      213: 6277820078480326649
+    second: Shadows_19
+  - first:
+      213: -6852921070330944721
+    second: Shadows_20
+  - first:
+      213: 1209530011223858307
+    second: Shadows_21
+  - first:
+      213: -7012211231169708452
+    second: Shadows_22
+  - first:
+      213: -5844100361734328983
+    second: Shadows_23
+  - first:
+      213: 5320508859866078380
+    second: Shadows_24
+  - first:
+      213: -7944105243747464633
+    second: Shadows_25
+  - first:
+      213: 4924004532532259175
+    second: Shadows_26
+  - first:
+      213: -7569216132588606271
+    second: Shadows_27
+  - first:
+      213: -2905913306363194374
+    second: Shadows_28
+  - first:
+      213: -2131040875234634516
+    second: Shadows_29
+  - first:
+      213: -5438933124523894600
+    second: Shadows_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Shadow TX Plant_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 438
+        width: 153
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e44e0a9f8244a0d4fbb56ce99ac75a39
+      internalID: 1753537932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Plant_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 426
+        width: 137
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2db05c8b3c46cc3429ae49390a72796e
+      internalID: 2039751099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Plant_2
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 457
+        width: 119
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87af5d39d751ece439c9cc31105f14d9
+      internalID: 1141109643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Plant_3
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 558
+        width: 62
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e62f8293ce2df9140a9ea17b769748a4
+      internalID: -571456243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Plant_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 359
+        width: 67
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f2cf006537cb1d4797b6dbdb8e5a468
+      internalID: -1890471048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Plant_5
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 352
+        width: 78
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2882b474a1dfc54983630b05eead861
+      internalID: 340137103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Plant_6
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 342
+        width: 87
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0adcf5e9c63ca04a861042c129ebd07
+      internalID: -1154683004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Plant_7
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 339
+        width: 79
+        height: 85
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7b87b60b9908714299f861b9c5d2f16
+      internalID: -22199481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Plant_8
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 349
+        width: 80
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a034b78d3aa247c42aec79f9ffd8e389
+      internalID: -1869138116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_1
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 363
+        width: 62
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf300c3bfeb061a48a4fdd47df179f19
+      internalID: 43742046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 261
+        width: 62
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd6dd6dc6e1224f46a237b3bcb0b94c3
+      internalID: 1187260749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_6
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 266
+        width: 86
+        height: 71
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd7fecc58715e6843bad26605e61d60a
+      internalID: -1839446263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_24
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 275
+        width: 57
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3468b33af35160489bb77fe8f2310c1
+      internalID: 480590827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_25
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 271
+        width: 58
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9292cfc533325b40b61e13c907494a1
+      internalID: 1523776754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_28
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 230
+        width: 62
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41ca630bbf9e4904981c0f8937b5449e
+      internalID: 1293753537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_33
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 250
+        width: 62
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a4b2beed0e987e48beb5bd482fc7e26
+      internalID: 860541717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_38
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 280
+        width: 55
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 102a1711ebec60040b7ce730a6a1643e
+      internalID: -373799023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_43
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 154
+        width: 87
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 928074b34622ea24e9fe3a9c6f1334e3
+      internalID: 495323825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_44
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 188
+        width: 41
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55e909ae31330ac4abdde51d1d3adf5d
+      internalID: -1356212175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_45
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 184
+        width: 46
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8522a9d4a231da3449904b89d7ea55de
+      internalID: 904927707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_46
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 179
+        width: 54
+        height: 49
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 910debf9f7d032c4e9808e190985709c
+      internalID: -110083988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_47
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 179
+        width: 54
+        height: 49
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62117d420446ce840814d379a1e0578a
+      internalID: 1629644868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_48
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 176
+        width: 57
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbaf021bb3c5bbd4a82ebd6f7da77823
+      internalID: -1305014873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_49
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 171
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1687c080d86ab143ba957ea5d653cc3
+      internalID: 887222289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_50
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 182
+        width: 48
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5cc3fddfb2836b45a715b6abc411f2e
+      internalID: -1598612639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow TX Props_51
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 182
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bc17a01d68086546baa947ef39efd23
+      internalID: 982942898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow [Base]BaseChip_pipo_184
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 108
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97df1c94f8609dc44aac15be985c2eb0
+      internalID: 770799943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow [Base]BaseChip_pipo_186
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 108
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef594ba36ac84754a88312a805ebee7c
+      internalID: 840015890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow [Base]BaseChip_pipo_187
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 108
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67f816c2bb94d9146a8e6bd99e4490fa
+      internalID: 190799122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow WarpStone
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 0
+        width: 128
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc8bbb3cc5c8f0e40940ee28dcba45d5
+      internalID: -1878563414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shadow Slime
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 120
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b56da12e73ebc424b93c59d307023cf5
+      internalID: 320905095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 43c24d3a4820de545b70369ab787e082
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Shadow Slime: 320905095
+      Shadow TX Plant_0: 1753537932
+      Shadow TX Plant_1: 2039751099
+      Shadow TX Plant_2: 1141109643
+      Shadow TX Plant_3: -571456243
+      Shadow TX Plant_4: -1890471048
+      Shadow TX Plant_5: 340137103
+      Shadow TX Plant_6: -1154683004
+      Shadow TX Plant_7: -22199481
+      Shadow TX Plant_8: -1869138116
+      Shadow TX Props_1: 43742046
+      Shadow TX Props_2: 1187260749
+      Shadow TX Props_24: 480590827
+      Shadow TX Props_25: 1523776754
+      Shadow TX Props_28: 1293753537
+      Shadow TX Props_33: 860541717
+      Shadow TX Props_38: -373799023
+      Shadow TX Props_43: 495323825
+      Shadow TX Props_44: -1356212175
+      Shadow TX Props_45: 904927707
+      Shadow TX Props_46: -110083988
+      Shadow TX Props_47: 1629644868
+      Shadow TX Props_48: -1305014873
+      Shadow TX Props_49: 887222289
+      Shadow TX Props_50: -1598612639
+      Shadow TX Props_51: 982942898
+      Shadow TX Props_6: -1839446263
+      Shadow WarpStone: -1878563414
+      Shadow [Base]BaseChip_pipo_184: 770799943
+      Shadow [Base]BaseChip_pipo_186: 840015890
+      Shadow [Base]BaseChip_pipo_187: 190799122
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

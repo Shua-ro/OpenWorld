@@ -39,7 +39,7 @@ public class HitFeedback : MonoBehaviour
     {
         health = GetComponent<Health>();
         rb = GetComponent<Rigidbody2D>();
-        renderers = GetComponentsInChildren<SpriteRenderer>();
+        renderers = System.Array.FindAll(GetComponentsInChildren<SpriteRenderer>(), r => r.name != "Shadow");
         baseColors = new Color[renderers.Length];
         baseMaterials = new Material[renderers.Length];
         for (int i = 0; i < renderers.Length; i++)

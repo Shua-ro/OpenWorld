@@ -64,13 +64,9 @@ public static class ForestPainter
                 var pos = new Vector3(x + R(rng) * Jitter, y + R(rng) * Jitter, 0f);
                 var cell = area.WorldToCell(area.transform.TransformPoint(pos));
                 if (!cells.Contains(cell)) continue;
-                var t = (GameObject)PrefabUtility.InstantiatePrefab(tree, forest.transform);
-                t.name = "Tree";
-                t.transform.position = area.GetCellCenterWorld(cell) + new Vector3(R(rng) * Jitter, R(rng) * Jitter, 0f);
                 float s = 0.9f + (float)rng.NextDouble() * 0.2f;
-                t.transform.localScale = new Vector3(rng.Next(2) == 0 ? s : -s, s, 1f);
-                if (Surrounded(cells, cell, 2, 1))
-                    foreach (var c2 in t.GetComponentsInChildren<Collider2D>()) Object.DestroyImmediate(c2);
+                Vector3 at = area.GetCellCenterWorld(cell) + new Vector3(R(rng) * Jitter, R(rng) * Jitter - 2.17f * s, 0f);
+                MapShadows.Place(MapShadows.Tree(rng.Next(3), Surrounded(cells, cell, 2, 1)), forest.transform, "Tree", at, s);
                 count++;
             }
 
