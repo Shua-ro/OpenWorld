@@ -20,6 +20,7 @@ Two scenes are always loaded. On top of them sits exactly one **zone**, and trav
 **Never put a player, main camera or event system in a zone.**
 
 - A new game first plays the prologue video (`UI/Prologue.cs`, `Resources/Prologue/Prologue_Clean.mp4`) before its first zone loads. Its lines and their times are at the top of the script; holding Esc skips it.
+- After the video a new game wakes up in the clearing, the tutorial in `WorldMap` (section 4, "The clearing").
 
 ### Saving
 
@@ -187,9 +188,32 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 ### Hero art
 **Tools > OpenWorld > Build Hero Art** (`Editor/HeroArtBuilder.cs`) takes the sheets in `Tools/Redesign/Swordsman_Game` (96x96 cells, 48 pixels per unit, `Body` without a sword and one sheet per sword) into `Art/Character/Hero`, the player's animation clips, the four weapon prefabs, the player and the title and inventory pictures. The sword is its own sprite, `HeldSword`, which shows the cell with the same number as the body's: `WeaponData.handSprites`, empty means the plain sword. A new weapon needs its sheet in the builder's lists. The old `Swordsman_lvl3_*` sheets are not used any more.
 
+**The swing** shows its full length in all four directions. To the left and right the sword points forward and the cut goes downward, and the slash sweeps down with it (`SwordSlashVfx`). Length and hit time are set in `HeroArtBuilder`.
+
 ### NPCs (`Dialogue/`)
-`NpcSprite` (breathes, blinks, faces a nearby player). **Tools > OpenWorld > Build Elda Art** slices Elda's and the Swordsman's PNGs and sets up the `Npc` prefab and dialogue portraits.
-In a conversation one bordered frame on the left shows the face of whoever is speaking, the hero's included (**Tools > OpenWorld > Build Dialogue UI**). The hero's faces are 96x96 pixel art, copied from `Tools/Redesign/Swordsman_Game/Portraits.png` by **Build Elda Art**. A painting (Elda's) is cut to head and shoulders (the numbers are by `DialogueSystem.ShowFace`); a 96x96 face is shown as it is. Without a face, or with a world sprite under 256 px tall, the frame is hidden and the text takes the whole box.
+`NpcSprite` (breathes, blinks, faces a nearby player). **Tools > OpenWorld > Build Elda Art** slices Elda's and the Swordsman's PNGs and sets up the `Npc` prefab and dialogue portraits. Elda is hidden in Ashford (switched off by `StoryPresence`) until her new part is written; her files are kept.
+In a conversation one bordered frame on the left shows the face of whoever is speaking, the hero's included (**Tools > OpenWorld > Build Dialogue UI**). The hero's faces are his original ones (`Tools/Redesign/Swordsman_Game/Portraits_Original.png`), unchanged, scaled into the same window by **Tools > OpenWorld > Build Hero Faces**. The old sheet `Portraits.png` is kept. A painting (Elda's) is cut to head and shoulders (the numbers are by `DialogueSystem.ShowFace`); a 96x96 face is shown as it is. Without a face, or with a world sprite under 256 px tall, the frame is hidden and the text takes the whole box.
+
+### The clearing (the tutorial)
+The first minutes of a new game, all in `WorldMap`. The story words are locked in `Clearing_Script.md`. `ClearingScene` (`World/`) plays it; **Tools > OpenWorld > Build Clearing** (`Editor/ClearingBuilder.cs`) imports the art from `Tools/Redesign/Clearing` and `Tools/Redesign/Level_Screen`, writes the conversations (`Dialogue/Clearing_*`) and places everything under "Clearing". Things moved by hand keep their places.
+
+1. He wakes at night in a magic circle. It glows, goes out in six steps and leaves a faint trace.
+2. Solid dark smoke closes in (`MistVfx`, shader `Art/VFX/SolidSmoke.shader`), three sword cuts clear it, and words are left carved in the ground.
+3. Tips teach Move, Dash, picking up and equipping the sword in the rock, and Attack on one slime, then two more. They take him to level 2.
+4. The blue screen, then the attribute points and skill point tips.
+5. The warp stone at the bottom of the map is dark until all that is done. F reads it, he types his name and warps to Ashford. From then on it is day and the stone is an ordinary altar.
+
+- **Flags:** each finished part is a story flag (`Clearing_Awake`, `Clearing_Slimes`, `Clearing_Done` ...), so a save made halfway goes on from there. Older saves that are past a part count it as done.
+- **`ClearingScene.Running`** is true while a part plays by itself. It blocks walking, attacking, pickups and the pause menu.
+- **Tips:** `UI/TipBox` draws one tip at the top of the screen and never stops the game. `TipBox.Show` every frame it is needed, `TipBox.Hide` after. Key names come from `GameInput`.
+- **Blue screen:** `World/LevelScreen` is only the picture and his jump back. `UI/ScreenBox` is the blue text box: it knows no words and can be reused (`yield return box.Play("TITLE", "line", "line")`, the caller holds the pause). `ClearingScene.BlueScreen` sets the order. It plays once (`Clearing_Screen`); a game closed in the middle plays it again.
+
+### Map look and draw order
+- **Draw order** is y + z of a thing's root, so what stands lower on the screen is in front. A root that isn't at the feet carries the difference as z: `SortAtFeet` on characters, `Editor/MapSorting.cs` for trees and props. Pebbles lie flat under everybody.
+- **Solid stones:** stones from about knee height up have a base about 70% as deep as they look. Pebbles are walkable.
+- **Shadows** fall to the lower right and darken what is under them, so they work by day and at night (`Editor/MapShadows.cs`; rules in `Tools/Redesign/Shading_Guide.md`).
+- **Water** is one moving tile that draws its own banks (`World/EdgeTile`, `Editor/MapWater.cs`).
+- **Rebuilding:** Tools > OpenWorld > Map: 1. Fix Layers, 2. Add Shadows, 3. Fix Water, 4. Dress Ground. After Build Route run 3, 2, 4, then Bake Minimap. Build Clearing does its own sorting and shadows. The pictures come from `Tools/Redesign/Map_Pass/make_map_art.py`.
 
 ### World (`World/`)
 `Waypoint`: an altar; F or a click opens the world map. Its `destinationScene` and `arriveAt` say where its own path leads: that place is chosen first on the map (F, F travels there), and standing on the altar unlocks it. That is how the hero first reaches a new zone.
@@ -201,6 +225,8 @@ In a conversation one bordered frame on the left shows the face of whoever is sp
 `DungeonPortal`: the older dungeon panel, not used now; altars do this.
 
 **The first dungeon (`DGrade`)** is built by **Tools > OpenWorld > World Kit > 10. Build First Dungeon** (`Editor/DungeonBuilder.cs`) from a list of rooms: floor, walls, collision, torches, slimes, chest, potions and the boss. Running it again replaces everything in the scene, including changes made by hand. The boss room at the top has no pillars on purpose: the boss rushes from wall to wall.
+
+The dungeon has **no entrance for new players** until Ashford's story is built. Its altar is gone from the road; `Waypoint_ToDungeon` is only an invisible spot (`arrivalOnly`) for leaving the dungeon and older saves. A save that had found the dungeon can still pick it on the world map. Scene, code and travel data stay. To test it, open `Scenes/DungeonScene/DGrade`, tick **Play From Open Scene** and press Play.
 
 ## 5. Rename/move safety
 
