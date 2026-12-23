@@ -14,6 +14,8 @@ public class WeaponData
     public int burstEvery;
     [Tooltip("That hit's damage: 2 = double.")]
     public float burstDamage = 2f;
+    [Tooltip("The sword in the hero's hand, one per body cell. Empty: the plain sword.")]
+    public Sprite[] handSprites;
 
     public int Total => meleeAttack + magicAttack;
 }

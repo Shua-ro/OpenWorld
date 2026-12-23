@@ -48,7 +48,7 @@ public class SwordSlashVfx
         if (ownerRenderer != null)
         {
             renderer.sortingLayerID = ownerRenderer.sortingLayerID;
-            renderer.sortingOrder = ownerRenderer.sortingOrder + 1; // draw over the player
+            renderer.sortingOrder = ownerRenderer.sortingOrder + 2; // over the player and the sword
         }
     }
 

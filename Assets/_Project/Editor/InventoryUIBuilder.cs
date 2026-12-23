@@ -145,10 +145,8 @@ public static partial class InventoryUIBuilder
         var equipPanel = Img("EquipmentPanel", window, "Panel_2", 14, 58, 176, 206, true);
         Label("Label", equipPanel, "EQUIPMENT", 0, 7, 176, 12, 9, Ink, TextAlignmentOptions.Center);
         var portrait = NewRect("Portrait", equipPanel);
-        Place(portrait, 54, 56, 68, 68);
         var portraitImage = portrait.gameObject.AddComponent<Image>();
-        portraitImage.sprite = PlayerPortrait();
-        portraitImage.preserveAspect = true;
+        HeroArtBuilder.FitPicture(portraitImage);
         portraitImage.raycastTarget = false;
         portraitImage.enabled = portraitImage.sprite != null;
 
@@ -893,14 +891,6 @@ public static partial class InventoryUIBuilder
         new string(Enumerable.Range(32, 95).Concat(Enumerable.Range(0xA0, 10)).Select(i => (char)i).ToArray()) + "\u20AC";
 
     static Sprite Load(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(Art + name + ".png");
-
-    static Sprite PlayerPortrait()
-    {
-        string guid = AssetDatabase.FindAssets("Swordsman_lvl3_Idle_with_shadow t:Texture2D").FirstOrDefault();
-        if (guid == null) return null;
-        return AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GUIDToAssetPath(guid)).OfType<Sprite>()
-                            .OrderByDescending(s => s.rect.y).ThenBy(s => s.rect.x).FirstOrDefault();
-    }
 
     // ------------------------------------------------------------------ helpers
 

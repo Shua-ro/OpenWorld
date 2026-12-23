@@ -29,6 +29,7 @@ public class LevelUpEffect : MonoBehaviour
 
     const int Frames = 16;
     const float Pixel = 1f / 32f;
+    const float HeroPixel = 1f / 48f;
     const float LabelIn = 0.14f, LabelHold = 1.2f, LabelOut = 1.5f;
     static readonly float[] FlashAlpha = { 1f, 0.6f, 0.25f, 0.1f };
     static readonly Vector2[] Sides = { Vector2.left, Vector2.right, Vector2.up, Vector2.down };
@@ -97,7 +98,7 @@ public class LevelUpEffect : MonoBehaviour
 
         Silhouette(flash, Vector2.zero, f == 0 ? flashStart : gold, f < FlashAlpha.Length ? FlashAlpha[f] : 0f);
         float edge = f <= 8 ? 1f : Mathf.Clamp01(1f - (f - 8) / 7f);
-        for (int i = 0; i < outline.Length; i++) Silhouette(outline[i], Sides[i] * Pixel, gold, edge);
+        for (int i = 0; i < outline.Length; i++) Silhouette(outline[i], Sides[i] * HeroPixel, gold, edge);
 
         // Callout: rises 6px, holds, then fades.
         label.gameObject.SetActive(time >= LabelIn);

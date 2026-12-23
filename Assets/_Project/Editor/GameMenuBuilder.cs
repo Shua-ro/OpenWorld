@@ -14,9 +14,7 @@ public static class GameMenuBuilder
 {
     const string ScenePath = "Assets/_Project/Scenes/Bootstrap.unity";
     const string FontPath = "Assets/_Project/Fonts/Pixel/monogram (Pixel).asset";
-    const string HeroPath = "Assets/_Project/Art/Character/idle shadow/Swordsman_lvl3_Idle_with_shadow.png";
     const string AltarPath = "Assets/_Project/Art/World/Waypoint/waypoint_";
-    const int HeroFrames = 12; // facing the camera: the sheet's first row
 
     static readonly Color32 Night = new Color32(14, 18, 34, 255), Plate = new Color32(28, 30, 38, 255), Grey = new Color32(62, 60, 75, 255);
     static readonly Color32 Light = new Color32(226, 214, 200, 255), Dim = new Color32(150, 146, 150, 255), Hot = new Color32(214, 250, 255, 255);
@@ -32,8 +30,7 @@ public static class GameMenuBuilder
         var stone = RouteBuilder.FindSprite("TX Props_37");
         var glow = AssetDatabase.LoadAssetAtPath<Sprite>(AltarPath + "floor_01.png");
         var air = Enumerable.Range(0, 8).Select(i => AssetDatabase.LoadAssetAtPath<Sprite>($"{AltarPath}air_{i:00}.png")).ToArray();
-        var sheet = AssetDatabase.LoadAllAssetsAtPath(HeroPath).OfType<Sprite>().ToDictionary(s => s.name);
-        var hero = Enumerable.Range(0, HeroFrames).Select(i => sheet.TryGetValue($"Swordsman_lvl3_Idle_with_shadow_{i}", out var s) ? s : null).ToArray();
+        var hero = HeroArtBuilder.MenuFrames();
         if (font == null || stone == null || glow == null || air.Any(s => s == null) || hero.Any(s => s == null))
         {
             Debug.LogError("[Menu] Missing art: pixel font, altar or hero sprites.");

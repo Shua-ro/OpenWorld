@@ -182,6 +182,9 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 ### UI (`UI/`)
 `HealthGlobeUI` and `ExpBarUI` (HUD, event driven), `DialogueSystem` (NPC box), `RespawnManager` (death screen, respawn), `DungeonEntryScreen` (the "enter dungeon?" panel, not used now), `FloatingText.Show(place, words, colour)` (words that rise and fade), `BossBar.Instance.Show(name, health)` / `Hide()` (a boss's name and life above the hotbar; **Tools > OpenWorld > Build Boss Bar**).
 
+### Hero art
+**Tools > OpenWorld > Build Hero Art** (`Editor/HeroArtBuilder.cs`) takes the sheets in `Tools/Redesign/Swordsman_Game` (96x96 cells, 48 pixels per unit, `Body` without a sword and one sheet per sword) into `Art/Character/Hero`, the player's animation clips, the four weapon prefabs, the player and the title and inventory pictures. The sword is its own sprite, `HeldSword`, which shows the cell with the same number as the body's: `WeaponData.handSprites`, empty means the plain sword. A new weapon needs its sheet in the builder's lists. The old `Swordsman_lvl3_*` sheets are not used any more.
+
 ### NPCs (`Dialogue/`)
 `NpcSprite` (breathes, blinks, faces a nearby player). **Tools > OpenWorld > Build Elda Art** slices Elda's and the Swordsman's PNGs and sets up the `Npc` prefab and dialogue portraits.
 In a conversation the speaker stands behind the box: NPCs on the left, lines by "You" on the right. Portraits under 256 px tall (pixel sprites) are not shown; only the box is.

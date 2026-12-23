@@ -161,3 +161,12 @@ Use Tools > OpenWorld > Give Item (in Play): the buttons at the bottom let loot 
 - [ ] Gulper's Tooth: the burst with Cutting Dash, Riposte and Third Strike, on a dying enemy, and after swapping swords
 - [ ] Balance: is plain gear on the floor too much after a long hunt?
 - [ ] Names and rays in a real build (.exe), and on a window smaller than 1080p
+
+## Hoodie hero and held sword
+Checked once on 2026-12-23: walk, idle and swing four ways, all four swords, empty hands, dash, level up, death, respawn, zone change, load.
+- [ ] By hand: the walk speed (70 ms a frame), the idle breath and blink
+- [ ] Trees, walls and doors: the longer sword against things in front of and behind him
+- [ ] Hit flash on body and sword together; the level up flash and outline with a sword
+- [ ] Altar travel: hero and sword disappear and come back together
+- [ ] The fallen hero on the death screen has no sword: is that fine?
+- [ ] Title and inventory pictures at 720p (uneven pixels?); both show him without a sword

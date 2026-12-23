@@ -113,10 +113,19 @@ MonoBehaviour:
     itemName: Sword Level 3
     displayName: Iron Sword
     icon: {fileID: 5467184202298744723, guid: 7df0f695fbc13d34486bdfe04e1ac43e, type: 3}
+    iconFrames: []
     itemType: Weapon
     worldPrefab: {fileID: 7269754460090501036}
     equipSlot: 4
     grade: 2
+    heals: 0
+    effect: 
+    flavour: 
+    rarity: 0
+    title: 
+    lines: []
+  count: 1
+  onceId: 
 --- !u!61 &1977615550284339705
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -195,6 +204,77 @@ MonoBehaviour:
     magicAttack: 0
     attackRange: 15
     slashColor: {r: 0.9254902, g: 0.2509804, b: 0.47843137, a: 1}
+    burstEvery: 0
+    burstDamage: 2
+    handSprites:
+    - {fileID: -1185836175237326733, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 9071703033844179826, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 499764791610113792, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -4652191046054281535, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -9083116862239537733, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -1264439020348542508, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -5715597546585846797, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 3563251688491319314, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 1483664025674169950, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -3833271743878329146, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 4664235123290505916, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 5492277623302099617, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -3839135664646741221, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 255046519846423716, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 5335284417184565965, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 6335214450315658809, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -9045422453698684608, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -6986570306347838829, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 1907885922135806768, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 6777767578060483569, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 5044739952589284657, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -2293074201839041048, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -8899618901009825037, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -8615493531187540751, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -5977304837173900067, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 8912457494543944690, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 7255726919750978455, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 294754263448813627, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -4040125450472751519, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 8805383163032420215, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -5487802852005495016, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -1709065269932349485, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 7423075423185006595, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 1934546522879258316, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -4709541466818766738, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -5089054773083053816, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 6952483881882156323, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -4869702432102430771, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 2132026567931027941, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 2759145111804360059, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 7582544582341764879, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 6476514506559110308, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 835563972098180919, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 1530813654937965273, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 8736771489266437519, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 412792238140582099, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -5973289676765301925, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 1049295552259215188, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -7640131984679996205, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -1330857152876963033, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -4597830651972163636, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -8274845826202557536, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 1184857363353564621, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -3819672294105862470, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 98991010734821928, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -2591611300692856258, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -4994794285313341849, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -7795353071864960312, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 5653212924864188147, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -3993292929866241380, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -6203721885420168292, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 3160814168116216528, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -1095149585436271004, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -3380686628973994183, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 269930795776901735, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -8836069701848808536, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: 4987279355858014508, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
+    - {fileID: -23177068660932831, guid: 5795731deedf09f4f9cd4df9e53e5cbe, type: 3}
 --- !u!210 &5020983688885984484
 SortingGroup:
   m_ObjectHideFlags: 0

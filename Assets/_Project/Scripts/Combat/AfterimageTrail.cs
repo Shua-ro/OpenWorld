@@ -23,6 +23,7 @@ public class AfterimageTrail : MonoBehaviour
     class Ghost { public SpriteRenderer renderer; public float age; }
 
     SpriteRenderer source;
+    HeldSword held; // the hero's sword leaves ghosts too
     readonly List<Ghost> ghosts = new List<Ghost>();
     Transform pool;
     float playTimer, spawnTimer;
@@ -30,6 +31,7 @@ public class AfterimageTrail : MonoBehaviour
     void Awake()
     {
         source = GetComponent<SpriteRenderer>();
+        held = GetComponentInChildren<HeldSword>(true);
         EnsurePool();
     }
 
@@ -94,7 +96,12 @@ public class AfterimageTrail : MonoBehaviour
     {
         if (source.sprite == null) return;
         EnsurePool();
+        Spawn(source);
+        if (held != null && held.Renderer != null && held.Renderer.enabled) Spawn(held.Renderer);
+    }
 
+    void Spawn(SpriteRenderer from)
+    {
         Ghost g = ghosts.Find(x => !x.renderer.enabled);
         if (g == null)
         {
@@ -105,18 +112,18 @@ public class AfterimageTrail : MonoBehaviour
         }
 
         SpriteRenderer r = g.renderer;
-        r.sprite = source.sprite;
-        r.flipX = source.flipX;
-        r.flipY = source.flipY;
-        r.sortingLayerID = source.sortingLayerID;
+        r.sprite = from.sprite;
+        r.flipX = from.flipX;
+        r.flipY = from.flipY;
+        r.sortingLayerID = from.sortingLayerID;
         r.sortingOrder = source.sortingOrder - 1; // behind the character
-        r.sharedMaterial = source.sharedMaterial;
+        r.sharedMaterial = from.sharedMaterial;
         r.color = tint;
         r.enabled = true;
 
         Transform t = r.transform;
-        t.SetPositionAndRotation(source.transform.position, source.transform.rotation);
-        t.localScale = source.transform.lossyScale;
+        t.SetPositionAndRotation(from.transform.position, from.transform.rotation);
+        t.localScale = from.transform.lossyScale;
         g.age = 0f;
     }
 }

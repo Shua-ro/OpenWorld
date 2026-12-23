@@ -131,14 +131,9 @@ public class GameMenu : MonoBehaviour
         ShowHero(heroFrames[(int)(Time.unscaledTime * 8f) % heroFrames.Length]);
     }
 
-    // Each frame is cut tight out of its 64x64 cell: put it back where it was in the cell.
     void ShowHero(Sprite frame)
     {
-        if (hero.sprite == frame) return;
-        hero.sprite = frame;
-        Rect cut = frame.rect;
-        hero.rectTransform.sizeDelta = cut.size;
-        hero.rectTransform.anchoredPosition = heroCell + new Vector2(cut.x % 64f, cut.yMax - frame.texture.height);
+        if (hero.sprite != frame) hero.sprite = frame;
     }
 
     // ------------------------------------------------------------ pause

@@ -41,6 +41,7 @@ public static class LootBuilder
             slashColor = new Color32(44, 232, 245, 255),
             burstEvery = 5,
             burstDamage = 2f,
+            handSprites = HeroArtBuilder.Frames("GulpersTooth"),
         };
         PrefabUtility.SaveAsPrefabAsset(go, path);
         PrefabUtility.UnloadPrefabContents(go);
