@@ -328,7 +328,7 @@ public static class DungeonBuilder
         SetLayers(light, SortingLayer.layers);
     }
 
-    static Light2D NewLight(Transform parent, string name, Vector2 at, Color color, float intensity, Light2D.LightType type)
+    internal static Light2D NewLight(Transform parent, string name, Vector2 at, Color color, float intensity, Light2D.LightType type)
     {
         var light = new GameObject(name).AddComponent<Light2D>();
         light.transform.SetParent(parent, false);
@@ -339,7 +339,7 @@ public static class DungeonBuilder
         return light;
     }
 
-    static void SetLayers(Light2D light, IEnumerable<SortingLayer> layers)
+    internal static void SetLayers(Light2D light, IEnumerable<SortingLayer> layers)
     {
         var ids = layers.Select(l => l.id).ToArray();
         var data = new SerializedObject(light);

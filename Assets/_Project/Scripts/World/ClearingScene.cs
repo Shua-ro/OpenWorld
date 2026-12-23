@@ -1,0 +1,357 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+
+/// <summary>
+/// The first minutes of a new game, right after the prologue video: the hero wakes in the magic circle at night, dark mist
+/// closes in, words are cut into the ground, then tips teach the controls (sword in the rock, slimes, points) and the warp
+/// stone takes him to Ashford. The words are in Dialogue/Clearing_*, everything is placed by Tools > OpenWorld > Build Clearing.
+/// Each finished part is a story flag, so a save made halfway goes on from there. Once <see cref="Done"/> is set it is day,
+/// the road is open and the stone is an ordinary way to Ashford.
+/// </summary>
+[DefaultExecutionOrder(-50)] // the flags for older saves must be set before EnemyGroup and ItemPickup look at them
+public class ClearingScene : MonoBehaviour
+{
+    public const string Awake_ = "Clearing_Awake", FirstSlime = "Clearing_FirstSlime", Slimes = "Clearing_Slimes", Done = "Clearing_Done", SwordId = "ArrivalSword";
+    const string Moved = "Tip_Move", Dashed = "Tip_Dash", Attacked = "Tip_Attack", Levelled = "Tip_Level", Skilled = "Tip_Skill";
+
+    /// <summary>A part that plays by itself: no bag, no menus, no control.</summary>
+    public static bool Running { get; private set; }
+
+    [Header("Night")]
+    public Light2D sky;
+    public Color nightColor = new Color(0.24f, 0.29f, 0.5f);
+    public GameObject nightLights; // the glow of the circle, moonlight on what matters
+
+    [Header("Waking up")]
+    public Transform spawn;
+    public SpriteRenderer waker;   // the lying hero, shown instead of the real one
+    public Sprite[] wakeFrames;    // 0 asleep, 1 eyes open, 2 rising, 3 looks right, 4 blink, 5 looks left, 6 crouching up, 7 side, 8 front
+    public SpriteRenderer groundText;
+    public Light2D wordsLight;     // moonlight on them
+    public Material unlit;
+    public DialogueData wakeTalk, lookTalk, mistTalk, carvedTalk;
+
+    [Header("Sword and slimes")]
+    public SpriteRenderer rock;
+    public Sprite rockEmpty;
+    public EnemyGroup firstGroup, restGroup;
+    public GameObject gate;
+
+    [Header("Warp stone")]
+    public Transform stone;
+    public SpriteRenderer stoneGlow;
+    public Light2D stoneLight;
+    public DialogueData stoneTalk, ashfordTalk;
+    public string stoneZone = "Village", stoneAltar = "Waypoint_ToRoad";
+
+    const float StoneReach = 1.9f, StoneBrightness = 0.8f;
+
+    readonly List<SpriteRenderer> hidden = new List<SpriteRenderer>();
+    readonly List<CanvasGroup> hud = new List<CanvasGroup>();
+    MistVfx mist;
+    SpriteRenderer cover;
+    bool ready, firstAwake, restAwake, wasLit;
+    Vector3 lastSpot;
+    float walked;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay() => Running = false;
+
+    static bool Has(string flag) => StoryFlags.Has(flag);
+    static Player Hero => Player.Instance;
+    static bool HasSword => PlayerCombatStats.Instance != null && PlayerCombatStats.Instance.HasWeapon;
+    static bool SwordTaken => Has("Taken_" + SwordId);
+
+    // ------------------------------------------------------------ start
+
+    void Awake()
+    {
+        // Saves from before this scene, when Elda was here.
+        if (Has("SlimesCleared") || Has("Arrival_Done") || Has("Place_Village") || Has("Place_DGrade")) Finish();
+        else if (Has("Played_Elda_Arrival")) StoryFlags.Set(Awake_);
+
+        waker.enabled = false;
+        wordsLight.enabled = groundText.enabled = Has(Awake_);
+        SetAsleep(firstGroup, true);
+        SetAsleep(restGroup, true);
+        foreach (var h in GetComponentsInChildren<Health>()) h.Damaged += OnSlimeHurt;
+        ShowTime();
+        if (Has(Awake_)) return;
+
+        // Before the screen fades in, so he is never seen standing.
+        Running = true;
+        GamePause.Request(this);
+        HideHero();
+        waker.sprite = wakeFrames[0];
+        waker.enabled = true;
+    }
+
+    IEnumerator Start()
+    {
+        while (Zones.Travelling || Hero == null || DialogueSystem.Instance == null) yield return null;
+        // Older saves could walk past the clearing without finishing it.
+        if (!Has(Done) && Hero.transform.position.y < gate.transform.position.y) Finish();
+        ShowTime();
+        if (Running && !Has(Done)) yield return WakeUp();
+        else if (Running) StopRunning();
+        lastSpot = Hero.transform.position;
+        ready = true;
+    }
+
+    // Everything here counts as played.
+    void Finish()
+    {
+        foreach (var flag in new[] { Awake_, FirstSlime, Slimes, Done }) StoryFlags.Set(flag);
+        foreach (var group in new[] { firstGroup, restGroup })
+            foreach (Transform slime in group.transform) slime.gameObject.SetActive(false);
+    }
+
+    void ShowTime()
+    {
+        bool night = !Has(Done);
+        if (sky != null) sky.color = night ? nightColor : Color.white;
+        nightLights.SetActive(night);
+        gate.SetActive(night);
+    }
+
+    void OnDestroy()
+    {
+        TipBox.Hide();
+        if (Running) StopRunning();
+    }
+
+    void StopRunning()
+    {
+        Running = false;
+        waker.enabled = false;
+        Waypoint.Show(hidden);
+        hidden.Clear();
+        foreach (var g in hud) if (g != null) { g.alpha = 1f; g.blocksRaycasts = true; }
+        hud.Clear();
+        GamePause.Release(this);
+    }
+
+    void HideHero()
+    {
+        foreach (var r in Hero.GetComponentsInChildren<SpriteRenderer>())
+            if (r.enabled) { r.enabled = false; hidden.Add(r); }
+    }
+
+    // ------------------------------------------------------------ waking up, mist, message (the game is paused)
+
+    static WaitForSecondsRealtime Wait(float seconds) => new WaitForSecondsRealtime(seconds);
+
+    IEnumerator Show(params (int frame, float seconds)[] frames)
+    {
+        foreach (var (frame, seconds) in frames) { waker.sprite = wakeFrames[frame]; yield return Wait(seconds); }
+    }
+
+    IEnumerator Say(DialogueData talk)
+    {
+        while (DialogueSystem.Instance.IsOpen) yield return null;
+        DialogueSystem.Instance.StartDialogue(talk, "", null);
+        while (DialogueSystem.Instance.IsOpen) yield return null;
+    }
+
+    IEnumerator WakeUp()
+    {
+        Waypoint.MovePlayer(spawn.position);
+        yield return Show((0, 1.6f), (1, 0.8f), (0, 0.12f), (1, 0.6f), (2, 0.15f), (3, 0.6f));
+        yield return Say(wakeTalk);
+        yield return Show((5, 0.8f), (3, 0.8f), (4, 0.12f), (3, 0.3f));
+        yield return Say(lookTalk);
+        yield return Show((6, 0.18f), (7, 0.2f), (8, 0.3f));
+
+        mist = new GameObject("Mist").AddComponent<MistVfx>();
+        mist.transform.SetParent(transform, false);
+        mist.transform.position = spawn.position;
+        mist.Build(unlit);
+        Sfx.Play(Sound.Mist);
+        yield return mist.CloseIn(2.6f);
+        yield return Say(mistTalk);
+        yield return Wait(0.35f);
+        Vector3 words = groundText.transform.position;
+        yield return mist.Slash(words + new Vector3(-1.6f, 0f), 62f);
+        yield return mist.Slash(words + new Vector3(1.5f, 0.1f), -55f);
+        yield return mist.Slash(words, 8f);
+        groundText.enabled = true;
+        yield return Wait(0.5f);
+        yield return mist.Lift(0.9f);
+        Destroy(mist.gameObject);
+        yield return Wait(0.5f);
+        yield return Say(carvedTalk);
+
+        StopRunning();
+        StoryFlags.Set(Awake_); // only now: a save made before starts from the beginning
+    }
+
+    // ------------------------------------------------------------ every frame
+
+    void LateUpdate()
+    {
+        if (Running) HideHud();
+    }
+
+    // The conversation box brings the HUD back whenever it closes.
+    void HideHud()
+    {
+        if (hud.Count == 0 && DialogueSystem.Instance != null) hud.AddRange(DialogueSystem.Instance.hideWhileTalking);
+        foreach (var g in hud) if (g != null) { g.alpha = 0f; g.blocksRaycasts = false; }
+    }
+
+    void Update()
+    {
+        if (SwordTaken) rock.sprite = rockEmpty;
+        wordsLight.enabled = groundText.enabled; // it would give them away
+
+        bool lit = Has(Done) || (Has(Slimes) && Has(Skilled));
+        if (lit && !wasLit && ready && !Has(Done)) Sfx.Play(Sound.Arrive);
+        wasLit = lit;
+        float glow = Mathf.MoveTowards(stoneGlow.color.a, lit ? 1f : 0f, Time.unscaledDeltaTime / 1.2f);
+        stoneGlow.color = new Color(1f, 1f, 1f, glow);
+        stoneLight.intensity = glow * StoneBrightness * (0.92f + 0.08f * Mathf.Sin(Time.unscaledTime * 2f));
+
+        if (!ready || Running) return;
+        if (Zones.Travelling || RespawnManager.IsDying || Hero == null) { TipBox.Hide(); return; }
+
+        WakeSlimes();
+        // Three slimes are exactly level 2; whatever happened to one of them, he must get there.
+        var exp = Hero.Experience;
+        if (Has(Slimes) && !Has(Done) && exp.currentLevel < 2) exp.AddExperience(Mathf.CeilToInt(exp.requiredExp - exp.currentExp));
+        if (!Has(Done)) WatchTips();
+        ShowTip(lit);
+    }
+
+    // ------------------------------------------------------------ slimes: one, then the others
+
+    void WakeSlimes()
+    {
+        if (!firstAwake && HasSword) { firstAwake = true; SetAsleep(firstGroup, false); }
+        if (!restAwake && Has(FirstSlime) && HasSword) { restAwake = true; SetAsleep(restGroup, false); }
+    }
+
+    void OnSlimeHurt(float amount, Vector2? from)
+    {
+        StoryFlags.Set(Attacked);
+        firstAwake = restAwake = true; // hit from afar or out of order: they all fight
+        SetAsleep(firstGroup, false);
+        SetAsleep(restGroup, false);
+    }
+
+    // Asleep it doesn't see, follow or hurt the hero, but it can be hit.
+    static void SetAsleep(EnemyGroup group, bool asleep)
+    {
+        foreach (var part in group.GetComponentsInChildren<Aggro>(true)) SetPart(part, asleep);
+        foreach (var part in group.GetComponentsInChildren<SlimeAttack>(true)) SetPart(part, asleep);
+    }
+
+    static void SetPart(Component part, bool asleep)
+    {
+        foreach (var c in part.GetComponents<Collider2D>()) c.enabled = !asleep;
+    }
+
+    // ------------------------------------------------------------ tips
+
+    void WatchTips()
+    {
+        if (!Has(Moved))
+        {
+            walked += Mathf.Min(Vector2.Distance(Hero.transform.position, lastSpot), 0.5f);
+            lastSpot = Hero.transform.position;
+            if (walked > 1.2f) StoryFlags.Set(Moved);
+        }
+        if (GameInput.DashPressed && !GamePause.IsPaused) StoryFlags.Set(Dashed);
+        if (!Has(Slimes)) return;
+        // After closing the window: until then a point can still be taken back.
+        bool bag = InventoryManager.Instance != null && InventoryManager.Instance.IsOpen;
+        bool tree = SkillTreeScreen.Instance != null && SkillTreeScreen.Instance.IsOpen;
+        var stats = Hero.Stats;
+        if (!bag && stats.Get(Stat.Strength) + stats.Get(Stat.Dexterity) + stats.Get(Stat.Intellect) > 0) StoryFlags.Set(Levelled);
+        if (!tree && PlayerSkills.Instance.AnyTaken) StoryFlags.Set(Skilled);
+    }
+
+    void ShowTip(bool stoneLit)
+    {
+        bool bag = InventoryManager.Instance != null && InventoryManager.Instance.IsOpen;
+        bool tree = SkillTreeScreen.Instance != null && SkillTreeScreen.Instance.IsOpen;
+        bool otherWindow = DialogueSystem.Instance.IsOpen || GameMenu.IsOpen || WorldMapScreen.IsOpen;
+        if (otherWindow) { TipBox.Hide(); return; }
+
+        if (stoneLit)
+        {
+            if (AtStone() && !GamePause.IsPaused)
+            {
+                TipBox.Show(new[] { GameInput.InteractKey }, Has(Done) ? "Travel to Ashford" : "Read the stone");
+                if (GameInput.InteractPressed && DialogueSystem.Instance.ClosedFrame != Time.frameCount) StartCoroutine(UseStone());
+            }
+            else TipBox.Hide();
+            return;
+        }
+
+        if (!Has(Moved)) TipBox.Show(GameInput.MoveKeys, "Move");
+        else if (!SwordTaken)
+        {
+            bool near = Vector2.Distance(Hero.transform.position, rock.transform.position) < 3f;
+            if (!Has(Dashed) && !near) TipBox.Show(new[] { GameInput.DashKey }, "Dash");
+            else TipBox.Show(null, "Walk up to the sword to pick it up");
+        }
+        else if (!HasSword && !Has(Slimes))
+        {
+            if (bag) TipBox.Show(null, "Drag the sword onto the weapon slot");
+            else TipBox.Show(new[] { GameInput.BagKey }, "Open your bag to equip the sword");
+        }
+        else if (!Has(Slimes))
+        {
+            if (bag) TipBox.Show(new[] { GameInput.BagKey }, "Close the bag");
+            else if (!Has(Attacked)) TipBox.Show(new[] { GameInput.AttackKey }, "Attack");
+            else if (!Has(Dashed)) TipBox.Show(new[] { GameInput.DashKey }, "Dash");
+            else TipBox.Hide();
+        }
+        else if (!Has(Levelled))
+        {
+            if (bag) TipBox.Show(null, "Spend your points, then close the window");
+            else TipBox.Show(new[] { GameInput.StatsKey }, "Level up! Spend your points");
+        }
+        else if (!Has(Skilled))
+        {
+            if (tree) TipBox.Show(null, "Choose a skill, then close the skill tree");
+            else TipBox.Show(new[] { GameInput.SkillsKey }, "Spend your skill point");
+        }
+    }
+
+    // ------------------------------------------------------------ the warp stone
+
+    bool AtStone() => PlayerInteractor.KeyTarget == null && Vector2.Distance(Hero.transform.position, stone.position) < StoneReach;
+
+    IEnumerator UseStone()
+    {
+        Running = true;
+        TipBox.Hide();
+        GamePause.Request(this);
+        if (Hero.Movement != null) Hero.Movement.Halt(false);
+        bool first = !Has(Done) || !HeroName.Known;
+        if (first) yield return Say(stoneTalk);
+
+        // The light covers him.
+        Sfx.Play(Sound.Travel);
+        cover = MistVfx.Glow(transform, unlit, 530);
+        cover.transform.position = Hero.transform.position + Vector3.up * 0.5f;
+        for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / 0.9f)
+        {
+            cover.transform.localScale = Vector3.one * Mathf.Lerp(0.5f, 4.5f, t);
+            cover.color = new Color(0.84f, 0.98f, 1f, Mathf.Clamp01(t * 1.6f));
+            yield return null;
+        }
+        HideHero();
+        if (first) yield return Say(ashfordTalk);
+
+        StoryFlags.Set(Done);
+        var carried = new List<SpriteRenderer>(hidden);
+        if (Zones.Travel(stoneZone, stoneAltar, carried)) hidden.Clear(); // they come back on arrival
+        else { Destroy(cover.gameObject); ShowTime(); StopRunning(); }
+        // On success the zone goes away with this object: OnDestroy gives the HUD and the pause back.
+    }
+}

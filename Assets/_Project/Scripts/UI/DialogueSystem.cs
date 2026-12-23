@@ -120,7 +120,7 @@ public class DialogueSystem : MonoBehaviour
         bool elda = who == "???" ? (npcName + data.name).Contains("Elda") : who != null && who.Contains("Elda"); // "???" until she says her name
         voice = playerTalks ? Sound.VoiceHero : elda ? Sound.VoiceElda : Sound.VoiceOther;
         bool thought = bodyText != null && bodyText.textInfo.characterCount > 0 && bodyText.textInfo.characterInfo[0].character == '(';
-        voiceVolume = who == "Tip" ? 0f : thought ? 0.65f : 1f; // a tip is nobody talking
+        voiceVolume = who == "Tip" || who == "Stone" ? 0f : thought ? 0.65f : 1f; // nobody is talking
         sinceBlip = LettersPerBlip;
         visible = 0; typeTimer = 0f; typing = true;
         SetChoices(false);

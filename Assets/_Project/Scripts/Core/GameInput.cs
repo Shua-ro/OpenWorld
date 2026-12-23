@@ -67,6 +67,22 @@ public static class GameInput
         }
     }
 
+    // --- What the keys are called (for tips) ---------------------------------
+    // As they are printed on the player's own keyboard. Change these together with the bindings above.
+    public static string[] MoveKeys => new[] { Name(k => k.wKey, "W"), Name(k => k.aKey, "A"), Name(k => k.sKey, "S"), Name(k => k.dKey, "D") };
+    public static string DashKey => Name(k => k.spaceKey, "Space");
+    public static string InteractKey => Name(k => k.fKey, "F");
+    public static string BagKey => Name(k => k.bKey, "B");
+    public static string StatsKey => Name(k => k.cKey, "C");
+    public static string SkillsKey => Name(k => k.kKey, "K");
+    public static string AttackKey => "Left click";
+
+    static string Name(Func<Keyboard, InputControl> key, string usual)
+    {
+        string name = Keyboard.current != null ? key(Keyboard.current).displayName : null;
+        return string.IsNullOrWhiteSpace(name) ? usual : name;
+    }
+
     // --- Typing a name ------------------------------------------------------
     static Action<char> typed;
     static Keyboard typedOn;

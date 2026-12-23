@@ -690,9 +690,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0c36631bb3c5a044a944b9dc137e2b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryPresence
-  needs: Arrival_Done
+  needs: Elda_Returns
   goneAfter: 
-  setWhenHere: Elda_InAshford
+  setWhenHere: 
 --- !u!114 &726186209
 MonoBehaviour:
   m_ObjectHideFlags: 0
