@@ -50,7 +50,7 @@ Assets/_Project/Scripts
   Combat/     Things that fight: Health, PlayerCombatStats
   Enemies/    Slimes and what they do: SlimeMovement, SlimeAttack, SlimeData, Aggro, MobDrops
   Items/      What an item is: Item, Gear (rolls gear), LootRules (its numbers), Crafting (what mana stones do), ItemPickup, ItemLookup, ItemDropper, Weapon, WeaponData
-  Inventory/  Bag, hotbar, crafting grid, equipment: the slot data, the slot drawing, the managers
+  Inventory/  Bag, hotbar, equipment: the slot data, the slot drawing, the managers
   UI/         Screens and HUD: HealthGlobeUI, ExpBarUI, DialogueSystem, RespawnManager, FloatingText, DungeonEntryScreen
   World/      Things placed in the world: Waypoint, Chest, DungeonPortal
 ```
@@ -161,8 +161,7 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 | `HeldItem` | The stack on the mouse cursor. Shared by all panels via `InventoryManager.Hand`. |
 | `InventoryManager` | The bag, opening and closing (B), the cursor icon. |
 | `HotbarManager` | 5 slots, keys 1-5, drop with G, drink a potion with Q, the Item Database. |
-| `CraftingManager` | The old 3x3 grid: only holds items. The crafting rules are in `Items/Crafting.cs`; the new screen (`Tools/Redesign/Crafting_Tab/BRIEF.md`) isn't built yet. |
-| `EquipmentManager` | Equipment slots. Tells `PlayerCombatStats` when the weapon changes, and `PlayerStats.SetGear` what all worn lines add up to. |
+| `EquipmentManager` | Equipment slots. Tells `PlayerCombatStats` when the weapon changes, and `PlayerStats.SetGear` what all worn lines add up to. `Replace` swaps a worn item for crafting: stats follow at once, it never heals. |
 
 The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` scripts are glue plus input. When data changes, `SlotChanged` fires and the view redraws that slot.
 
@@ -183,6 +182,8 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 - **Armour never drops:** `ItemLookup.GearOf` leaves it out, because merchants will sell it later. The pictures (36 x 36) are in `Art/Items/Armour`; **Tools > OpenWorld > Build Basic Armour** makes the prefabs. Slots show them at 36 instead of 32, so the pixels stay whole.
 - **Element icons** (20 x 20) are in `Art/UI/LiteUI/Elements`, set on `ItemTooltip.elementIcons` in the order of the `Element` enum.
 - **Crafting** (`Crafting.cs`, no UI in it): `PlanFor` says what would happen, the cost, stones owned, the risk, and `why` if it can't. `Craft` takes the stones from the given slots, hands the new item to `put` (which places it where the old one was) and saves at once; its `Result` lists the lines kept, added and lost. `BreakDown` destroys the gear, so ask the player first. Costs and the risk are in `LootRules`.
+- **Craft tab** (`UI/CraftScreen.cs`, the Stone Circle; plan in `Tools/Redesign/Crafting_Tab/BRIEF.md`): only shows and calls `Crafting`. Gear stays in the bag, hotbar or worn slot and is swapped there; stones are counted in bag and hotbar together, so closing the tab has nothing to give back. Layout: `Editor/CraftTabBuilder.cs`, **Tools > OpenWorld > Build Craft Tab** rebuilds only this page. Its art is in `Art/UI/Crafting`, 1 pixel = 1 canvas unit (LiteUI is 2). A stone unlocks by itself once `Crafting.PlanFor` knows an action for it.
+- **Old saves** could hold items in a 3x3 crafting grid (`SaveData.craft`, no longer written). `SaveGame.Restore` puts them in the hotbar or bag, or at the hero's feet if both are full.
 - Life from gear never heals: putting it on only raises the maximum, taking it off cuts life down to the new one.
 - Colours and the slot frame are in `UI/RarityLook.cs`. The tooltip's "If equipped" is `PlayerStats.CalculateWith`, so caps and skills count.
 - **Trying it out:** Tools > OpenWorld > Give Item (in Play).
@@ -302,5 +303,5 @@ The dungeon has **no entrance for new players** until Ashford's story is built. 
 - Dash effect: `AfterimageTrail` (Combat) leaves fading copies of the sprite behind while playing. PlayerMovement adds it automatically and calls `Play(dashDuration)` on dash. Reusable on any sprite (e.g. an enemy lunge). Colour and spacing are set on the component.
 - Death effect: `DeathEffect` (Combat) listens to `Health.Died` and plays a red pop plus a burst of pixel bits on a temporary object, so it shows even though the enemy is destroyed. Add it to any enemy prefab. The player gets a flash-only `HitFeedback` (added by PlayerMovement) because it already has its own knockback.
 - One-time editor setup: `Editor/OneTimeSetup.cs` adds the Pixel Perfect Camera to WorldMap/DGrade and runs Organize Project Folders on the first Unity load, then writes `ProjectSettings/OpenWorldSetupDone.txt` so it never runs again.
-- Inventory UI: built by `Editor/InventoryUIBuilder.cs` (Tools > OpenWorld > Build Inventory UI; also runs once automatically) on its own `InventoryUI` canvas in the UI scene: 640x360 reference, LiteUI Fantasy art (`Art/UI/LiteUI`, by cathean) drawn at 2x. One window with Bag/Craft tabs (`InventoryTabs`), equipment around the player portrait with silhouette hints (`slot_hint` children, hidden by SlotGridView when filled), 6x4 bag, `ItemTooltip` (works on any SlotGridView slot via `SlotGridView.ItemShownAt`), `InventoryStatsView`, and the hotbar at bottom centre. To change the layout, edit the builder and run it again; it replaces the old canvas. The previous gothic panels are switched off in the scene, not deleted.
+- Inventory UI: built by `Editor/InventoryUIBuilder.cs` (Tools > OpenWorld > Build Inventory UI; also runs once automatically) on its own `InventoryUI` canvas in the UI scene: 640x360 reference, LiteUI Fantasy art (`Art/UI/LiteUI`, by cathean) drawn at 2x. One window with Bag/Stats/Craft tabs (`InventoryTabs`), equipment around the player portrait with silhouette hints (`slot_hint` children, hidden by SlotGridView when filled), 6x4 bag, `ItemTooltip` (works on any SlotGridView slot via `SlotGridView.ItemShownAt`), `InventoryStatsView`, and the hotbar at bottom centre. To change the layout, edit the builder and run it again; it replaces the old canvas. The previous gothic panels are switched off in the scene, not deleted.
 - HUD: the same builder adds a top-left status panel (level badge, HP bar with numbers, XP bar; driven by the existing `HealthGlobeUI` / `ExpBarUI`) and a top-right drawn minimap (`MinimapUI`). The minimap image is baked by `Editor/MinimapBaker.cs` (Tools > OpenWorld > Bake Minimap): one pixel per world unit, each the average colour of the tiles there, walls outlined; saved as `Art/UI/Minimap/<Scene>_map.png` + a `MinimapData` asset in `Resources/Minimaps`. Re-bake after editing the world. Markers: player, enemies (any Health), NPCs (tag Npc), portals (DungeonPortal). Hidden in scenes without a baked map.

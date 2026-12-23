@@ -46,7 +46,6 @@ Forge adds what it did not test. Temper ticks what it saw working.
 
 ## Mana stones and materials
 - [x] All eleven: on the ground, stacking, bag, hotbar, saving, one dropped on the ground (2026-12-23)
-- [ ] In the craft grid: the moving ones play, stacks work
 - [ ] S stone: its light sorts correctly with the hero in front of and behind it; seen in the dungeon
 
 ## World
@@ -89,7 +88,7 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] Die in the same moment the boss dies; die to a small slime
 - [ ] Quit with Alt+F4 in the fight, and right after winning with the loot still on the floor
 - [ ] Win with a full bag: the sword stays on the floor and is still there after leaving and loading
-- [ ] Potion limit: a chest with a potion when carrying 5 (stays closed, says why), potions in the crafting grid or on the cursor count too
+- [ ] Potion limit: a chest with a potion when carrying 5 (stays closed, says why), potions on the cursor count too
 - [ ] After a refused potion: drink one and step on it again
 - [ ] On a window smaller than 1080p, and in a real build (.exe)
 
@@ -124,9 +123,9 @@ Forge adds what it did not test. Temper ticks what it saw working.
 Use Tools > OpenWorld > Give Item (in Play).
 - [ ] The dungeon chest still gives a Common Steel Sword and Old Gulper's first win a Common Iron Sword; both stay the same after saving
 - [ ] A real version 1 save (a copy was seen working): nothing missing, and `slot1.json.v1` is there
-- [ ] Ctrl + click gear between bag, hotbar and craft grid, also when the other side is full
+- [ ] Ctrl + click gear between bag and hotbar, also when the other side is full
 - [ ] Rare and Unique frames on the selected hotbar slot: is it still clear which slot is selected?
-- [ ] Tooltip near the screen edges, over the craft grid, and with a sword that is worse (red numbers) or changes nothing
+- [ ] Tooltip near the screen edges, over the Craft tab, and with a sword that is worse (red numbers) or changes nothing
 - [ ] Stats page: Damage, Life and Crit with gear, Strength and skills together (7 or 8 rows still fit)
 - [ ] Attack speed and crit lines measured in real swings; crit stops at 50%
 - [ ] Refused drop: not annoying in narrow places, near trees, NPCs and altars
@@ -166,8 +165,17 @@ Checked once by script on 2026-12-23: an old save, fire, wind and physical sword
 
 ## Crafting rules
 Checked once by script on 2026-12-23, without a screen: every craft and refusal, breaking down, a full bag, stones spread over bag and hotbar, armour, save and load.
-- [ ] Craft and break down gear that is worn: life and stats follow, nothing is lost
 - [ ] Alt+F4 right after a craft: new item, stones gone (only the save file was checked)
+
+## Craft tab (Stone Circle)
+Checked by script with simulated clicks on 2026-12-24 at 1920x1080: the states of the picture except four lines, worn and hotbar gear, 20 fast rerolls, the pause after a PERFECT line, stones in several stacks, breaking down with a full bag, 9 or more pieces, Esc, G, save and load, an old save with items in the grid.
+- [ ] By ear: Learn, DropRare (Ascend and PERFECT), Refused, StoneCut
+- [ ] By hand: is 0.8 s after a PERFECT line right, does fast rerolling feel good, is the white flash too much
+- [ ] Tooltip over the gear row and the centre slot: does it cover the card in a bad way
+- [ ] Hold something on the cursor or Ctrl + click the hotbar while the tab is open
+- [ ] No gear at all: "No gear yet. Enemies drop it."
+- [ ] Other window sizes: sharp art, arrows and link in place
+- [ ] Build Inventory UI (the whole window) still builds the Craft tab: only Build Craft Tab was run
 - [ ] An old save with items in the 3x3 grid, once that grid is gone
 - [ ] Balance: Rare sword with damage and life by run 9 (half) and 28 (90%); by drops alone 42 and 141
 
