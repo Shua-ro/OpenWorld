@@ -21,6 +21,13 @@ public static class RarityLook
         r == Rarity.Rare ? new Color32(160, 104, 8, 255) :
         r == Rarity.Unique ? new Color32(184, 72, 24, 255) : new Color32(62, 46, 38, 255);
 
+    /// <summary>The colour of a damage type on the light tooltip.</summary>
+    public static Color32 OnPaper(Element e) =>
+        e == Element.Fire ? new Color32(186, 60, 20, 255) :
+        e == Element.Ice ? new Color32(28, 104, 150, 255) :
+        e == Element.Wind ? new Color32(44, 116, 72, 255) :
+        e == Element.Lightning ? new Color32(122, 70, 168, 255) : new Color32(62, 46, 38, 255);
+
     /// <summary>Makes (once) and colours the frame behind a slot's icon. Common and empty slots have none.</summary>
     public static void Frame(ref Image frame, Image icon, Rarity rarity)
     {

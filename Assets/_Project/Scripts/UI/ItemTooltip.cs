@@ -25,7 +25,7 @@ public class ItemTooltip : MonoBehaviour
     public Color better = new Color32(70, 140, 60, 255);
     public Color worse = new Color32(170, 60, 60, 255);
 
-    static readonly Color32 Ink = new Color32(62, 46, 38, 255), Soft = new Color32(112, 90, 78, 255);
+    static readonly Color32 Ink = new Color32(62, 46, 38, 255), Soft = new Color32(112, 90, 78, 255), Off = new Color32(164, 150, 140, 255);
     const float Side = 10f, FirstRow = 36f, RowHeight = 13f, RuleGap = 6f, MinWidth = 150f, Between = 18f;
 
     readonly List<RaycastResult> hits = new List<RaycastResult>();
@@ -120,43 +120,62 @@ public class ItemTooltip : MonoBehaviour
     {
         WeaponData weapon = ItemLookup.FindWeaponData(item.itemName);
         // "Long Sword" is a sword.
-        string kind = weapon != null && !string.IsNullOrEmpty(weapon.weaponClass) ? weapon.weaponClass.Split(' ').Last() : item.equipSlot.ToString();
+        string kind = weapon != null && !string.IsNullOrEmpty(weapon.weaponClass) ? weapon.weaponClass.Split(' ').Last()
+            : item.equipSlot <= EquipSlot.Legs ? item.equipSlot + " armour" : item.equipSlot.ToString();
         typeText.text = $"{item.Rarity} {kind.ToLowerInvariant()} - Grade {item.grade}";
 
-        if (weapon != null) Row($"Damage {weapon.Total}", Ink);
+        if (weapon != null) Row(item.Element == Element.Physical ? $"Damage {weapon.Total}" : $"{item.Element} damage {weapon.Total}", RarityLook.OnPaper(item.Element));
+        float armour = LootRules.ArmourOf(item);
+        if (armour > 0f) Row($"-{armour:0.#}% damage taken", Ink);
+
+        // Grey: a line for another element than the hero's hits have with this item on.
+        var stats = PlayerStats.Instance;
+        bool known = stats != null && equipment != null;
+        GearBonus with = known ? equipment.BonusWith(item) : default;
+        Element hit = known ? stats.HitElement(with) : item.Element;
         foreach (ItemLine line in item.Lines)
         {
             bool perfect = line.strength == LineStrength.Perfect;
-            Row(Gear.Words(line) + (perfect ? "  PERFECT" : ""), RarityLook.OnPaper(perfect ? Rarity.Rare : Rarity.Magic));
+            Element? needs = Gear.Needs(line.kind);
+            Row(Gear.Words(line) + (perfect ? "  PERFECT" : ""),
+                needs != null && needs != hit ? Off : RarityLook.OnPaper(perfect ? Rarity.Rare : Rarity.Magic));
         }
 
         if (!string.IsNullOrEmpty(item.effect))
             foreach (string part in item.effect.Split('\n')) Row(part, RarityLook.OnPaper(item.Rarity));
         if (!string.IsNullOrEmpty(item.flavour)) Row("\"" + item.flavour + "\"", Soft);
 
-        var stats = PlayerStats.Instance;
-        if (stats == null || equipment == null) return;
+        if (!known) return;
         Rule();
         if (equipment.GetEquipped(item.equipSlot) == item) { Row("Equipped", Soft); return; }
 
         // The hero's real numbers with this on instead, so caps and skills count.
         Row("If equipped:", Soft);
         PlayerStats.Sheet now = stats.Calculate();
-        PlayerStats.Sheet then = stats.CalculateWith(equipment.BonusWith(item),
+        PlayerStats.Sheet then = stats.CalculateWith(with,
             item.equipSlot == EquipSlot.Weapon ? weapon : PlayerCombatStats.Instance.CurrentWeapon);
         int before = used;
         Change("Damage", then.damage - now.damage, "0.#", "");
         Change("Attack speed", (then.attackSpeed - now.attackSpeed) * 100f, "0", "%");
         Change("Crit chance", (then.crit - now.crit) * 100f, "0", "%");
         Change("Life", then.life - now.life, "0", "");
+        GearBonus worn = stats.Gear;
+        Change("Crit damage", (then.critDamage - now.critDamage) * 100f, "0", "%");
+        Change("Boss damage", (with.bossDamage - worn.bossDamage) * 100f, "0", "%");
+        Change("Life steal", (with.lifeSteal - worn.lifeSteal) * 100f, "0.#", "%");
+        Change("Life on kill", with.lifeOnKill - worn.lifeOnKill, "0", "");
+        Change("Damage taken", (now.lessDamage - then.lessDamage) * 100f, "0", "%", lessIsBetter: true);
+        Change("Dodge", (then.dodge - now.dodge) * 100f, "0", "%");
+        Change("Move speed", (with.moveSpeed - worn.moveSpeed) * 100f, "0", "%");
+        Change("Stone find", (with.stoneFind - worn.stoneFind) * 100f, "0", "%");
         if (used == before) Row("No change", Soft);
     }
 
-    void Change(string what, float by, string format, string unit)
+    void Change(string what, float by, string format, string unit, bool lessIsBetter = false)
     {
         string number = Mathf.Abs(by).ToString(format);
         if (number == "0") return;
-        Row(what, Ink, (by > 0f ? "+" : "-") + number + unit, by > 0f ? better : worse);
+        Row(what, Ink, (by > 0f ? "+" : "-") + number + unit, by > 0f != lessIsBetter ? better : worse);
     }
 
     // ------------------------------------------------------------ layout

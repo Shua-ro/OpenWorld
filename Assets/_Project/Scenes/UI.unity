@@ -5902,6 +5902,15 @@ MonoBehaviour:
   - itemName: GulpersTooth
     itemType: Weapon
     prefab: {fileID: 5821216822304737548, guid: a471b3c7d5ba42447abfcc9902e32dd4, type: 3}
+  - itemName: WornLeatherCap
+    itemType: Armour
+    prefab: {fileID: 6056191419760074197, guid: 9498cfeec0fa6a64b8a69ea0d4ae8faf, type: 3}
+  - itemName: WornLeatherVest
+    itemType: Armour
+    prefab: {fileID: 8185645330227015817, guid: 8d3760152f39aac40885e33853346fee, type: 3}
+  - itemName: WornLeatherTrousers
+    itemType: Armour
+    prefab: {fileID: 1878783214789880419, guid: 2254873a9d4fd3e4fbaca0626ea91853, type: 3}
 --- !u!1 &193983867
 GameObject:
   m_ObjectHideFlags: 0

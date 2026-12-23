@@ -4,14 +4,14 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The Stats tab: spend points, see what they change, and where Damage, Life and
-/// Crit chance come from. Redraws only when something changes.
+/// The Stats tab: spend points, see what they change, and where Damage, Life,
+/// Crit chance and Armour (with the rest that gear gives) come from. Redraws only when something changes.
 /// Built by Tools > OpenWorld > Build Inventory UI. Arrays follow the Stat order
 /// (Strength, Dexterity, Intellect) and the Value order below.
 /// </summary>
 public class CharacterStatsView : MonoBehaviour
 {
-    public enum Value { DamagePerSecond, Damage, AttacksPerSecond, Crit, Life, Regen, Dash }
+    public enum Value { DamagePerSecond, Damage, AttacksPerSecond, Crit, Life, Regen, Dash, Armour }
 
     public EquipmentManager equipment;
     public TMP_Text header;
@@ -43,7 +43,25 @@ public class CharacterStatsView : MonoBehaviour
             var stat = (Stat)i;
             plusButtons[i].onClick.AddListener(() => { if (stats != null) { stats.Spend(stat); Sfx.Play(Sound.Learn); } });
         }
+        AddArmourRow();
         undoButton.onClick.AddListener(() => { if (stats != null) { stats.Undo(); Sfx.Play(Sound.Click); } });
+    }
+
+    // One more row under Dash delay than the scene has: copies of the Life row.
+    void AddArmourRow()
+    {
+        Transform page = values[(int)Value.Life].transform.parent;
+        RectTransform Copy(string name)
+        {
+            var copy = (RectTransform)Instantiate(page.Find(name + (int)Value.Life), page);
+            copy.name = name + (int)Value.Armour;
+            copy.anchoredPosition += Vector2.down * 17f * (Value.Armour - Value.Life);
+            return copy;
+        }
+        Copy("Key").GetComponent<TMP_Text>().text = "Armour";
+        System.Array.Resize(ref values, (int)Value.Armour + 1);
+        values[(int)Value.Armour] = Copy("Number").GetComponent<TMP_Text>();
+        Copy("Hover").GetComponent<StatHover>().index = (int)Value.Armour;
     }
 
     // The tab is only opened by the player, so both scenes are loaded by now.
@@ -73,7 +91,7 @@ public class CharacterStatsView : MonoBehaviour
         Redraw();
     }
 
-    /// <summary>The pointer entered (or left) a Damage, Life or Crit row.</summary>
+    /// <summary>The pointer entered (or left) a Damage, Life, Crit or Armour row.</summary>
     public void Explain(Value value, bool on)
     {
         if (on) explained = value;
@@ -123,10 +141,13 @@ public class CharacterStatsView : MonoBehaviour
             case Value.AttacksPerSecond: return s.attacksPerSecond.ToString("0.0");
             case Value.Crit: return $"{Mathf.RoundToInt(s.crit * 100f)}%";
             case Value.Life: return Mathf.RoundToInt(s.life).ToString();
+            case Value.Armour: return Percent(s.lessDamage);
             case Value.Regen: return $"{s.regen:0.0}/s";
             default: return $"{s.dash:0.00}s";
         }
     }
+
+    static string Percent(float share) => $"{share * 100f:0.#}%";
 
     void DrawBreakdown()
     {
@@ -148,9 +169,12 @@ public class CharacterStatsView : MonoBehaviour
                 lines.Add((weapon != null ? weapon.Label : "Weapon", combat.TotalDamage.ToString()));
                 if (str > 0) lines.Add(($"Strength {str}", $"+{str * 4}%"));
                 if (stats.Gear.damage > 0f) lines.Add(("Gear", $"+{Mathf.RoundToInt(stats.Gear.damage * 100f)}%"));
+                Element hit = stats.HitElement(stats.Gear);
+                if (hit != Element.Physical) lines.Add(($"{hit} gear", "+" + Percent(stats.Gear.Matching(hit))));
                 if (Tree(Mod.Damage) > 0f) lines.Add(("Skills", $"+{Mathf.RoundToInt(Tree(Mod.Damage) * 100f)}%"));
                 if (skills != null && skills.NormalHitFactor < 1f) lines.Add(("All In", "-10%"));
                 if (skills != null && skills.DamageFactor < 1f) lines.Add(("Unbroken", "-10%"));
+                if (stats.Gear.bossDamage > 0f) lines.Add(("Against bosses", "+" + Percent(stats.Gear.bossDamage)));
             }
         }
         else if (explained == Value.Life)
@@ -163,6 +187,19 @@ public class CharacterStatsView : MonoBehaviour
             if (Tree(Mod.Life) > 0f) lines.Add(("Skills", $"+{Mathf.RoundToInt(Tree(Mod.Life))}"));
             if (skills != null && skills.Has("KWK")) lines.Add(("Twin Dash", "-10%"));
         }
+        else if (explained == Value.Armour)
+        {
+            GearBonus gear = stats.Gear;
+            void Add(string what, float share, string sign) { if (share > 0f) lines.Add((what, sign + Percent(share))); }
+            lines.Add(("Damage taken", (now.lessDamage > 0f ? "-" : "") + Percent(now.lessDamage)));
+            Add("Armour worn", gear.armour, "-");
+            Add("Gear", gear.lessDamage, "-");
+            Add("Dodge", now.dodge, "");
+            Add("Life steal", gear.lifeSteal, "");
+            if (gear.lifeOnKill > 0f) lines.Add(("Life on kill", $"+{gear.lifeOnKill:0}"));
+            Add("Move speed", gear.moveSpeed, "+");
+            Add("Stone find", gear.stoneFind, "+");
+        }
         else
         {
             lines.Add(("Crit chance", Format(Value.Crit, now)));
@@ -172,8 +209,7 @@ public class CharacterStatsView : MonoBehaviour
             if (Tree(Mod.Crit) > 0f) lines.Add(("Skills", $"+{Mathf.RoundToInt(Tree(Mod.Crit) * 100f)}%"));
             int over = Mathf.RoundToInt((PlayerStats.BaseCrit + 0.01f * dex + Tree(Mod.Crit) + stats.Gear.crit - PlayerStats.MaxCrit) * 100f);
             if (over > 0) lines.Add(($"Cap {Mathf.RoundToInt(PlayerStats.MaxCrit * 100f)}%", $"-{over}%"));
-            float critical = skills != null ? skills.CritMultiplier : PlayerStats.CritDamage;
-            lines.Add(("Crit damage", $"{Mathf.RoundToInt(critical * 100f)}%"));
+            lines.Add(("Crit damage", $"{Mathf.RoundToInt(now.critDamage * 100f)}%"));
         }
 
         while (breakdownLeft.Length < lines.Count) { AddRow(ref breakdownLeft); AddRow(ref breakdownRight); }

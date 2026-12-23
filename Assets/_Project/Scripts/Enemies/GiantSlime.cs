@@ -369,11 +369,11 @@ public class GiantSlime : MonoBehaviour
 
     static bool InOval(Vector2 point, Vector2 middle, Vector2 radius) => ((point - middle) / radius).sqrMagnitude <= 1f;
 
-    /// <summary>False if the hero dodged it.</summary>
+    /// <summary>False if it went past the hero (i-frames), so it may still hit. Dodged by luck = the attack is over.</summary>
     bool Hurt(float damage, Vector2 push, float force = 1f)
     {
         var hero = Player.Instance;
-        if (hero == null || !hero.Health.TakeDamage(damage, transform.position, name)) return false;
+        if (hero == null || !hero.Health.TakeDamage(damage, transform.position, name)) return hero != null && hero.Health.Dodged;
         if (push.sqrMagnitude < 0.01f) push = Vector2.down;
         if (hero.Movement != null) hero.Movement.ApplyKnockback(push.normalized * (knockback * force));
         return true;

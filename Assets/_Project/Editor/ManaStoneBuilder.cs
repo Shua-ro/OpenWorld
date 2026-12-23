@@ -118,7 +118,7 @@ public static class ManaStoneBuilder
 
     static T Get<T>(GameObject go) where T : Component => go.TryGetComponent(out T found) ? found : go.AddComponent<T>();
 
-    static Sprite[] Slice(string art, string name, int w, int h, Vector2 pivot)
+    internal static Sprite[] Slice(string art, string name, int w, int h, Vector2 pivot)
     {
         string path = art + name + ".png";
         AssetDatabase.ImportAsset(path);

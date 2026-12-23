@@ -31,7 +31,7 @@ public static class ItemLookup
         return pickup != null ? pickup.item : null;
     }
 
-    /// <summary>The bases of this grade that enemies can drop: all gear except Uniques. Shared, like FindItem.</summary>
+    /// <summary>The bases of this grade that enemies can drop: all gear except Uniques and what has no picture yet. Shared, like FindItem.</summary>
     public static List<Item> GearOf(Grade grade)
     {
         var found = new List<Item>();
@@ -40,18 +40,18 @@ public static class ItemLookup
         foreach (var entry in hotbar.itemDatabase)
         {
             Item item = FindItem(entry.itemName);
-            if (item != null && item.IsGear && item.grade == grade && item.Rarity != Rarity.Unique) found.Add(item);
+            if (item != null && item.IsGear && item.grade == grade && item.Rarity != Rarity.Unique && item.icon != null) found.Add(item);
         }
         return found;
     }
 
     /// <summary>An item from a save file or from the ground: gear is its own copy with what it had rolled.
-    /// Nothing rolled (also in old saves) = Common. Null if it isn't in the Item Database.</summary>
+    /// Nothing rolled (also in old saves) = Common and physical. Null if it isn't in the Item Database.</summary>
     public static Item Make(string itemName, SaveData.Roll roll)
     {
         Item item = FindItem(itemName);
         if (item == null || !item.IsGear) return item;
-        return item.Rarity == Rarity.Unique ? item.Copy() : item.With((Rarity)roll.rarity, roll.title, roll.lines);
+        return item.Rarity == Rarity.Unique ? item.Copy() : item.With((Rarity)roll.rarity, roll.title, roll.lines).WithElement((Element)roll.element);
     }
 
     /// <summary>Weapon stats for an item, or null if it isn't a weapon.</summary>

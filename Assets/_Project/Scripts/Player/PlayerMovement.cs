@@ -160,7 +160,7 @@ public class PlayerMovement : MonoBehaviour
 
         float speed = GameInput.Sprint && !IsSwinging ? sprintSpeed : walkSpeed;
         if (IsSwinging) speed *= swingMoveMultiplier;
-        if (PlayerSkills.Instance != null) speed *= 1f + PlayerSkills.Instance.Sum(Mod.MoveSpeed);
+        if (PlayerStats.Instance != null) speed *= PlayerStats.Instance.MoveSpeed;
 
         Vector2 target = moveInput * speed;
         Vector2 current = rb.linearVelocity;

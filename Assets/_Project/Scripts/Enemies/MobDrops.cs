@@ -17,5 +17,5 @@ public class MobDrops : MonoBehaviour
     void OnEnable() => health.Died += OnDied;
     void OnDisable() => health.Died -= OnDied;
 
-    void OnDied(Health _) => ItemDropper.Scatter(Loot.Roll(LootRules.Of(mob), Zones.Current), transform.position, ItemDropper.Close);
+    void OnDied(Health _) => ItemDropper.Scatter(Loot.Roll(LootRules.Of(mob), Zones.Current, stoneFind: PlayerStats.StoneFind), transform.position, ItemDropper.Close);
 }

@@ -9,6 +9,7 @@ public class GiveItemWindow : EditorWindow
     int picked;
     Rarity rarity = Rarity.Rare;
     bool chooseLines;
+    Element element;
     readonly bool[] on = new bool[LootRules.Lines.Length];
     readonly LineStrength[] strength = new LineStrength[LootRules.Lines.Length];
     string given = "";
@@ -30,11 +31,13 @@ public class GiveItemWindow : EditorWindow
         Item from = ItemLookup.FindItem(names[picked]);
         if (from != null && from.IsGear)
         {
+            if (from.equipSlot == EquipSlot.Weapon && from.Rarity != Rarity.Unique) element = (Element)EditorGUILayout.EnumPopup("Element", element);
             chooseLines = EditorGUILayout.Toggle("Choose the lines", chooseLines);
             if (!chooseLines) rarity = (Rarity)EditorGUILayout.EnumPopup("Rarity", rarity == Rarity.Unique ? Rarity.Rare : rarity);
             else
                 for (int i = 0; i < on.Length; i++)
                 {
+                    if (!CanRoll(from, i)) continue;
                     EditorGUILayout.BeginHorizontal();
                     on[i] = EditorGUILayout.ToggleLeft(LootRules.Lines[i].kind.ToString(), on[i], GUILayout.Width(120));
                     strength[i] = (LineStrength)EditorGUILayout.EnumPopup(strength[i]);
@@ -43,11 +46,11 @@ public class GiveItemWindow : EditorWindow
         }
 
         EditorGUILayout.Space();
-        if (GUILayout.Button("Give")) Give(chooseLines && from.IsGear ? Chosen(from) : Gear.Roll(from, rarity));
-        if (GUILayout.Button("Give a random sword (Old Gulper's chances)"))
+        if (GUILayout.Button("Give")) Give(WithElement(chooseLines && from.IsGear ? Chosen(from) : Gear.Roll(from, rarity)));
+        if (GUILayout.Button("Give random gear (Old Gulper's chances)"))
         {
-            var gear = names.Select(ItemLookup.FindItem).Where(i => i != null && i.IsGear && i.Rarity != Rarity.Unique).ToList();
-            if (gear.Count > 0) Give(Gear.Roll(gear[Random.Range(0, gear.Count)], LootRules.OldGulper.rarity));
+            var gear = names.Select(ItemLookup.FindItem).Where(i => i != null && i.IsGear && i.Rarity != Rarity.Unique && i.icon != null).ToList();
+            if (gear.Count > 0) Give(Gear.Roll(Gear.RollElement(gear[Random.Range(0, gear.Count)]), LootRules.OldGulper.rarity));
         }
         EditorGUILayout.LabelField(given, EditorStyles.wordWrappedLabel);
 
@@ -69,19 +72,23 @@ public class GiveItemWindow : EditorWindow
         ItemDropper.Scatter(loot, (Vector2)Player.Instance.transform.position + Vector2.up * 2f, apart);
     }
 
+    static bool CanRoll(Item item, int line) => LootRules.LinesFor(item.equipSlot).Contains(LootRules.Lines[line].kind);
+
+    Item WithElement(Item item) => item.equipSlot == EquipSlot.Weapon && item.Rarity != Rarity.Unique ? item.WithElement(element) : item;
+
     Item Chosen(Item from)
     {
         var lines = new List<ItemLine>();
         for (int i = 0; i < on.Length; i++)
-            if (on[i]) lines.Add(Gear.RollLine(LootRules.Lines[i].kind, strength[i]));
+            if (on[i] && CanRoll(from, i)) lines.Add(Gear.RollLine(LootRules.Lines[i].kind, strength[i]));
         return lines.Count == 0 ? Gear.Roll(from, Rarity.Common)
              : lines.Count < LootRules.RareLines ? from.With(Rarity.Magic, "", lines)
-             : from.With(Rarity.Rare, Gear.RareName(), lines);
+             : from.With(Rarity.Rare, Gear.RareName(from.equipSlot), lines);
     }
 
     void Give(Item item)
     {
         bool fits = HotbarManager.Instance.AddItem(item);
-        given = !fits ? "The hotbar and bag are full." : $"{item.Label}: {item.Rarity}, {string.Join(", ", item.Lines.Select(Gear.Words))}";
+        given = !fits ? "The hotbar and bag are full." : $"{item.Label}: {item.Rarity}, {item.Element}, {string.Join(", ", item.Lines.Select(Gear.Words))}";
     }
 }

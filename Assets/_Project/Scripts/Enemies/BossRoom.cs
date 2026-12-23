@@ -143,7 +143,7 @@ public class BossRoom : MonoBehaviour
     {
         LootRules.Table table = LootRules.Of(mob);
         var save = SaveGame.Instance;
-        var loot = Loot.Roll(table, Zones.Current, uniqueNow: save.WinsWithoutTooth + 1 >= table.uniqueBy);
+        var loot = Loot.Roll(table, Zones.Current, uniqueNow: save.WinsWithoutTooth + 1 >= table.uniqueBy, stoneFind: PlayerStats.StoneFind);
         save.WinsWithoutTooth = loot.Exists(l => l.item.itemName == table.unique) ? 0 : save.WinsWithoutTooth + 1;
 
         if (!StoryFlags.Has(beatenFlag))

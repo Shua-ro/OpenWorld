@@ -33,6 +33,7 @@ public class PlayerSkills : MonoBehaviour
     /// <summary>Not hit for a while, so the tree may be reset.</summary>
     public bool CanReset => Time.time - lastHitAt >= ResetDelay;
 
+    /// <summary>Before gear: see PlayerStats.CritMultiplier.</summary>
     public float CritMultiplier => Has("KBK") ? AllInCrit : PlayerStats.CritDamage;
     public float NormalHitFactor => Has("KBK") ? AllInNormal : 1f;
     public float DamageFactor => Has("KSK") ? UnbrokenDamage : 1f;
@@ -264,12 +265,13 @@ public class PlayerSkills : MonoBehaviour
             if (stats != null)
             {
                 crit = UnityEngine.Random.value < stats.CritChance;
-                damage *= stats.Damage * (crit ? CritMultiplier : NormalHitFactor);
+                damage *= (IsBoss(enemy) ? stats.DamageToBoss : stats.Damage) * (crit ? stats.CritMultiplier : NormalHitFactor);
             }
             if (Has("KBN2") && enemy.CurrentHealth <= enemy.maxHealth * 0.5f) damage *= ExecuteBonus;
             if (Has("KWN2") && Time.time < slipstreamUntil) damage *= SlipstreamBonus;
         }
 
+        float before = enemy.CurrentHealth;
         if (!enemy.TakeDamage(damage, (Vector2)transform.position)) return;
         Sfx.Play(crit ? Sound.Crit : Sound.Hit);
         if (!plain) burstHits = burst ? 0 : burstHits + 1;
@@ -280,7 +282,13 @@ public class PlayerSkills : MonoBehaviour
         }
         if (crit) stats.CritFeedback(enemy);
         if (enemy.IsDead && health != null && Has("KSN2")) health.Heal(health.maxHealth * BreathShare);
+        if (health == null || stats == null) return;
+        // Life from gear: a share of the life the enemy really lost, and some for each kill. Heal does nothing for a dead hero and stops at full life.
+        if (!plain) health.Heal((before - enemy.CurrentHealth) * stats.Gear.lifeSteal);
+        if (enemy.IsDead) health.Heal(stats.Gear.lifeOnKill);
     }
+
+    static bool IsBoss(Health enemy) => enemy.TryGetComponent(out GiantSlime _);
 
     /// <summary>A swing starts. True if it is a Third Strike.</summary>
     public bool StartSwing()

@@ -30,6 +30,7 @@ public class Item
 
     [Tooltip("Leave this on Common: Magic and Rare are rolled. Unique = hand-made.")]
     [SerializeField] Rarity rarity;
+    [SerializeField, Tooltip("Weapons: the damage type of its hits. The ones that drop roll it.")] Element element;
     [SerializeField, HideInInspector] string title; // a Rare's own name
     [SerializeField, HideInInspector] List<ItemLine> lines = new();
 
@@ -37,6 +38,7 @@ public class Item
 
     public bool IsGear => equipSlot != EquipSlot.None;
     public Rarity Rarity => rarity;
+    public Element Element => element;
     public string Title => title;
     public IReadOnlyList<ItemLine> Lines => lines != null ? lines : NoLines;
 
@@ -60,15 +62,29 @@ public class Item
         return copy;
     }
 
+    /// <summary>The same item with another damage type. Its rarity and lines stay.</summary>
+    public Item WithElement(Element newElement)
+    {
+        Item copy = Copy();
+        copy.element = newElement;
+        return copy;
+    }
+
     public Item Copy() => With(rarity, title, lines);
 }
 
 public enum EquipSlot { None, Head, Chest, Legs, Weapon, Shield, Ring, Amulet }
 
-// Save files store the numbers of the three below: only add at the end, never reorder.
+// Save files store the numbers of the four below: only add at the end, never reorder.
 public enum Rarity { Common = 0, Magic = 1, Rare = 2, Unique = 3 }
-public enum LineKind { Damage = 0, AttackSpeed = 1, Crit = 2, Life = 3 }
+public enum LineKind
+{
+    Damage = 0, AttackSpeed = 1, Crit = 2, Life = 3,
+    CritDamage = 4, LifeSteal = 5, LifeOnKill = 6, BossDamage = 7, MoveSpeed = 8, Dodge = 9, StoneFind = 10, LessDamage = 11,
+    Fire = 12, Ice = 13, Wind = 14, Lightning = 15,
+}
 public enum LineStrength { Weak = 0, Good = 1, Perfect = 2 }
+public enum Element { Physical = 0, Fire = 1, Ice = 2, Wind = 3, Lightning = 4 }
 
 public enum Grade { F, E, D, C, B, A, S }
 
@@ -78,5 +94,5 @@ public struct ItemLine
 {
     public LineKind kind;
     public LineStrength strength;
-    public int value; // percent, or points of life
+    public int value; // percent, or points of life; tenths where LootRules says so
 }

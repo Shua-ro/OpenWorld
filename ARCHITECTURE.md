@@ -177,7 +177,10 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 - **Into the world:** `ItemDropper.Spawn(item, place, count)`, never `Instantiate` alone, or the lines are lost. `ItemDropper.Scatter` lets a whole roll fly out onto free floor.
 - **On the ground:** every `ItemPickup` makes its own `GroundLook` (name, count, shadow, light rays), drawn in code. Use `pickup.Home` for its place, not `transform.position`, which bobs.
 - **Uniques** are made by hand in `Editor/LootBuilder` (**Tools > OpenWorld > Build Uniques**): `effect` and `flavour` are the tooltip's words, the effect itself is in `WeaponData` (`burstEvery`) and `PlayerSkills.Hit`. `SaveGame.WinsWithoutTooth` counts wins for the guarantee.
-- **A new kind of line:** add it at the end of `LineKind`, add a row to `LootRules.Lines`, add it to `GearBonus`, and use it in `PlayerStats`.
+- **A new kind of line:** add it at the end of `LineKind`, add a row to `LootRules.Lines`, add it to the pools (`WeaponLines`, `ArmourLines`) and to `GearBonus`, and use it in `PlayerStats` or `PlayerSkills.Hit`.
+- **Elements:** a hit has one damage type, `PlayerStats.HitElement`: the weapon's `Item.Element`, else the hero's, else physical. Lines for another element do nothing (`GearBonus.Matching`) and are grey in the tooltip. Only `Loot.Roll` gives a weapon an element (`Gear.RollElement`); `item.With` and `Gear.Roll` keep it, so crafting must not roll it again.
+- **Armour:** the pieces and how much they protect are in `LootRules.Armour`. `Health.Defence` is where the hero's dodge and less damage taken work; both have a cap in `LootRules`. An attack that was dodged by luck is used up (`Health.Dodged`); one that i-frames ignored may try again.
+- **Turning basic armour on:** put `WornLeatherCap.png`, `WornLeatherVest.png` and `WornLeatherTrousers.png` (32 x 32) in `Art/Items/Armour`, then **Tools > OpenWorld > Build Basic Armour**. Gear without a picture never drops.
 - Life from gear never heals: putting it on only raises the maximum, taking it off cuts life down to the new one.
 - Colours and the slot frame are in `UI/RarityLook.cs`. The tooltip's "If equipped" is `PlayerStats.CalculateWith`, so caps and skills count.
 - **Trying it out:** Tools > OpenWorld > Give Item (in Play).

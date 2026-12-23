@@ -9,15 +9,15 @@ public class SaveData
 {
     public const int CurrentVersion = 2; // 2: gear has a rarity and lines. A field an older file lacks is just empty.
 
-    /// <summary>What one piece of gear rolled. Empty = Common (also in version 1 files, where lines may be null).</summary>
+    /// <summary>What one piece of gear rolled. Empty = Common and physical (also in version 1 files, where lines may be null).</summary>
     [Serializable]
     public struct Roll
     {
-        public int rarity;
+        public int rarity, element;
         public string title;
         public List<ItemLine> lines;
 
-        public static Roll Of(Item item) => new Roll { rarity = (int)item.Rarity, title = item.Title, lines = new List<ItemLine>(item.Lines) };
+        public static Roll Of(Item item) => new Roll { rarity = (int)item.Rarity, element = (int)item.Element, title = item.Title, lines = new List<ItemLine>(item.Lines) };
     }
 
     [Serializable] public struct Stack { public int slot; public string item; public int count; public Roll roll; }

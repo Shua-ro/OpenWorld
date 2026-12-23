@@ -89,7 +89,9 @@ public static class LootRules
     public class Line
     {
         public LineKind kind;
-        public string words; // after the number
+        public string words;      // after the number
+        public string sign = "+"; // before it
+        public float unit = 1f;   // the numbers are whole; 0.1 = they are tenths
         public (int min, int max) weak, good, perfect;
     }
 
@@ -100,12 +102,70 @@ public static class LootRules
         new Line { kind = LineKind.AttackSpeed, words = "% attack speed", weak = (3, 5),   good = (6, 7),   perfect = (8, 8) },
         new Line { kind = LineKind.Crit,        words = "% crit chance",  weak = (1, 2),   good = (3, 3),   perfect = (4, 4) },
         new Line { kind = LineKind.Life,        words = " life",          weak = (10, 15), good = (16, 22), perfect = (23, 25) },
+        new Line { kind = LineKind.CritDamage,  words = "% crit damage",  weak = (8, 12),  good = (13, 18), perfect = (19, 22) },
+        new Line { kind = LineKind.LifeSteal,   words = "% life steal",   weak = (5, 5),   good = (10, 10), perfect = (15, 15), unit = 0.1f },
+        new Line { kind = LineKind.LifeOnKill,  words = " life on kill",  weak = (1, 2),   good = (3, 4),   perfect = (5, 5) },
+        new Line { kind = LineKind.BossDamage,  words = "% boss damage",  weak = (8, 12),  good = (13, 17), perfect = (18, 20) },
+        new Line { kind = LineKind.MoveSpeed,   words = "% move speed",   weak = (2, 3),   good = (4, 5),   perfect = (6, 6) },
+        new Line { kind = LineKind.Dodge,       words = "% dodge",        weak = (1, 1),   good = (2, 2),   perfect = (3, 3) },
+        new Line { kind = LineKind.StoneFind,   words = "% stone find",   weak = (4, 6),   good = (7, 9),   perfect = (10, 10) },
+        new Line { kind = LineKind.LessDamage,  words = "% damage taken", weak = (1, 1),   good = (2, 2),   perfect = (3, 3), sign = "-" },
+        new Line { kind = LineKind.Fire,        words = "% fire damage",      weak = (4, 6), good = (7, 9), perfect = (10, 10) },
+        new Line { kind = LineKind.Ice,         words = "% ice damage",       weak = (4, 6), good = (7, 9), perfect = (10, 10) },
+        new Line { kind = LineKind.Wind,        words = "% wind damage",      weak = (4, 6), good = (7, 9), perfect = (10, 10) },
+        new Line { kind = LineKind.Lightning,   words = "% lightning damage", weak = (4, 6), good = (7, 9), perfect = (10, 10) },
     };
+
+    // Which kinds each slot can roll, all equally likely.
+    static readonly LineKind[] WeaponLines =
+    {
+        LineKind.Damage, LineKind.AttackSpeed, LineKind.Crit, LineKind.CritDamage, LineKind.Life, LineKind.LifeSteal, LineKind.LifeOnKill,
+        LineKind.BossDamage, LineKind.StoneFind, LineKind.Fire, LineKind.Ice, LineKind.Wind, LineKind.Lightning,
+    };
+    static readonly LineKind[] ArmourLines =
+    {
+        LineKind.Life, LineKind.LessDamage, LineKind.Dodge, LineKind.MoveSpeed, LineKind.StoneFind,
+        LineKind.Fire, LineKind.Ice, LineKind.Wind, LineKind.Lightning,
+    };
+    public static LineKind[] LinesFor(EquipSlot slot) => slot == EquipSlot.Weapon ? WeaponLines : ArmourLines;
+
+    // The most that everything worn can add up to.
+    public const float MaxDodge = 30f, MaxLessDamage = 50f;
+
+    // ------------------------------------------------------------ elements
+
+    // The element of a weapon that drops. Uniques have their own.
+    public static readonly (Element element, float share)[] WeaponElements =
+    {
+        (Element.Physical, 60f), (Element.Fire, 10f), (Element.Ice, 10f), (Element.Wind, 10f), (Element.Lightning, 10f),
+    };
+
+    // ------------------------------------------------------------ armour
+
+    /// <summary>A plain piece of armour. LootBuilder makes its prefab. It only drops once it has a picture.</summary>
+    public class ArmourBase
+    {
+        public string item, label;  // item: in save files, and the name of its picture
+        public EquipSlot slot;
+        public Grade grade;
+        public float lessDamage;    // how much less damage the hero takes
+    }
+
+    public static readonly ArmourBase[] Armour =
+    {
+        new ArmourBase { item = "WornLeatherCap",      label = "Worn Leather Cap",      slot = EquipSlot.Head,  grade = Grade.F, lessDamage = 2f },
+        new ArmourBase { item = "WornLeatherVest",     label = "Worn Leather Vest",     slot = EquipSlot.Chest, grade = Grade.F, lessDamage = 4f },
+        new ArmourBase { item = "WornLeatherTrousers", label = "Worn Leather Trousers", slot = EquipSlot.Legs,  grade = Grade.F, lessDamage = 3f },
+    };
+
+    /// <summary>How much less damage this item gives by itself, without its lines. 0 = it isn't armour.</summary>
+    public static float ArmourOf(Item item) => System.Array.Find(Armour, a => a.item == item.itemName)?.lessDamage ?? 0f;
 
     // Names: "Fine Iron Sword" for Magic, two words such as "Grim Edge" for Rare.
     public const string MagicWord = "Fine";
     public static readonly string[] RareFirst = { "Grim", "Bitter", "Hollow", "Pale", "Ashen", "Cruel", "Silent", "Storm", "Dusk", "Iron" };
     public static readonly string[] RareLast = { "Edge", "Fang", "Bite", "Thorn", "Talon", "Sting", "Cleaver", "Oath", "Whisper", "Sorrow" };
+    public static readonly string[] RareLastArmour = { "Ward", "Shell", "Hide", "Guard", "Veil", "Shroud", "Mantle", "Husk", "Vow", "Refuge" };
 }
 
 /// <summary>Whose loot table. Prefabs store the number: only add at the end.</summary>

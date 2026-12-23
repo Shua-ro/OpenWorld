@@ -150,6 +150,19 @@ Use Tools > OpenWorld > Give Item (in Play): the buttons at the bottom let loot 
 - [ ] Balance: is plain gear on the floor too much after a long hunt?
 - [ ] Names and rays in a real build (.exe), and on a window smaller than 1080p
 
+## New stats, elements and basic armour
+Checked once by script on 2026-12-23: an old save, fire, wind and physical swords with matching and other lines, boss damage, crit damage, life steal, life on kill, armour, dodge, caps, stone find, save and load.
+- [ ] By hand: a whole fight with an elemental sword that really dropped, picked up and equipped with the mouse
+- [ ] Old Gulper by hand with dodge: a dodged jump, spit and rush is over (only the small slime's touch was tested)
+- [ ] Move speed measured while walking and sprinting (only the number was checked)
+- [ ] The word "Dodged" over the hero: readable, not annoying
+- [ ] Tooltip with many rows (a Rare against a Rare) near the screen edges, and at 720p
+- [ ] Stats page: Damage and Armour boxes with every row filled still fit
+- [ ] Life steal and life on kill with Cutting Dash, Third Strike, Riposte and on several enemies at once
+- [ ] Basic armour once the icons are there: it drops in the forest, looks right on the ground, in the bag and worn
+- [ ] Feel: an elemental weapon can't be told from a physical one on the ground or by its name. Is that fine?
+- [ ] Balance: all new numbers, the caps (dodge 30%, less damage 50%), and how rare a wanted pair is now
+
 ## Framed dialogue portrait
 Checked once on 2026-12-23: every line fits, the hero, choices, name entry, a long line, no face.
 - [ ] A whole talk by hand: letter sounds, mouse on the choices, typing a name, dimmed background over the world

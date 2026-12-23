@@ -6,7 +6,7 @@ public enum Stat { Strength, Dexterity, Intellect }
 
 /// <summary>
 /// The three attributes, the points to spend on them, and every formula that uses them, skills and gear
-/// (damage, crit, attack speed, life, regen, dash). Player adds this itself if it is missing.
+/// (damage, crit, attack speed, life, regen, dash, dodge, less damage taken). Player adds this itself if it is missing.
 /// Kept through death and saved with the game.
 /// </summary>
 public class PlayerStats : MonoBehaviour
@@ -18,17 +18,18 @@ public class PlayerStats : MonoBehaviour
     public const float BaseCrit = 0.05f, MaxCrit = 0.5f, CritDamage = 1.5f;
     public const float MaxAttackSpeedBonus = 0.5f, MinDashCooldown = 0.4f;
     const float HitStopTime = 0.04f;
-    static readonly Color CritGold = new Color32(255, 204, 64, 255);
+    static readonly Color CritGold = new Color32(255, 204, 64, 255), DodgeGrey = new Color32(220, 220, 225, 255);
 
     /// <summary>What the attributes add up to.</summary>
     public struct Sheet
     {
-        public float damage, attackSpeed, attacksPerSecond, crit, life, regen, dash, damagePerSecond;
+        public float damage, attackSpeed, attacksPerSecond, crit, critDamage, life, regen, dash, damagePerSecond, lessDamage, dodge;
         public bool hasWeapon;
     }
 
     [SerializeField] int points;
     [SerializeField] int strength, dexterity, intellect;
+    [SerializeField, Tooltip("The hero's own damage type. A weapon with an element goes before it.")] Element element;
 
     /// <summary>Raised when points, attributes or level change.</summary>
     public event Action Changed;
@@ -43,6 +44,13 @@ public class PlayerStats : MonoBehaviour
     public float CritChance => CritFor(dexterity, gear);
     /// <summary>Damage multiplier from Strength, skills and gear.</summary>
     public float Damage => DamageMultiplier(strength, gear);
+    /// <summary>The same against a boss, where boss damage counts too.</summary>
+    public float DamageToBoss => Damage + gear.bossDamage;
+    public float CritMultiplier => CritMultiplierFor(gear);
+    /// <summary>Walking speed multiplier from skills and gear.</summary>
+    public float MoveSpeed => 1f + Tree(Mod.MoveSpeed) + gear.moveSpeed;
+    /// <summary>How much likelier mana stones are: 0.1 = a tenth.</summary>
+    public static float StoneFind => Instance != null ? Instance.gear.stoneFind : 0f;
     /// <summary>What the lines on everything worn add up to.</summary>
     public GearBonus Gear => gear;
     /// <summary>The "spend your points" message was seen; comes back with the next level.</summary>
@@ -73,7 +81,11 @@ public class PlayerStats : MonoBehaviour
             level = experience.currentLevel;
             experience.LeveledUp += OnLeveledUp;
         }
-        if (health != null) health.Damaged += OnDamaged;
+        if (health != null)
+        {
+            health.Damaged += OnDamaged;
+            health.Defence = Defend;
+        }
         Apply();
     }
 
@@ -87,7 +99,11 @@ public class PlayerStats : MonoBehaviour
     void OnDestroy()
     {
         if (experience != null) experience.LeveledUp -= OnLeveledUp;
-        if (health != null) health.Damaged -= OnDamaged;
+        if (health != null)
+        {
+            health.Damaged -= OnDamaged;
+            health.Defence = null;
+        }
         if (Instance == this) Instance = null;
     }
 
@@ -96,7 +112,16 @@ public class PlayerStats : MonoBehaviour
     // What the skill tree adds.
     static float Tree(Mod mod) => PlayerSkills.Instance != null ? PlayerSkills.Instance.Sum(mod) : 0f;
 
-    public static float DamageMultiplier(int str, GearBonus gear) => 1f + 0.04f * str + Tree(Mod.Damage) + gear.damage;
+    /// <summary>The one damage type of every hit with this gear: the weapon's element, else the hero's, else physical.</summary>
+    public Element HitElement(GearBonus gear) => gear.element != Element.Physical ? gear.element : element;
+
+    // Lines for another element than the hit's do nothing.
+    float DamageMultiplier(int str, GearBonus gear) =>
+        1f + 0.04f * str + Tree(Mod.Damage) + gear.damage + gear.Matching(HitElement(gear));
+    static float CritMultiplierFor(GearBonus gear) =>
+        (PlayerSkills.Instance != null ? PlayerSkills.Instance.CritMultiplier : CritDamage) + gear.critDamage;
+    public static float LessDamageFor(GearBonus gear) => Mathf.Min(gear.armour + gear.lessDamage, LootRules.MaxLessDamage / 100f);
+    public static float DodgeFor(GearBonus gear) => Mathf.Min(gear.dodge, LootRules.MaxDodge / 100f);
     /// <summary>The Dexterity part only: it is capped, the skill tree's and gear's come on top.</summary>
     public static float AttackSpeedFor(int dex) => 1f + Mathf.Min(0.04f * dex, MaxAttackSpeedBonus);
     public static float CritFor(int dex, GearBonus gear) => Mathf.Min(BaseCrit + 0.01f * dex + Tree(Mod.Crit) + gear.crit, MaxCrit);
@@ -139,6 +164,9 @@ public class PlayerStats : MonoBehaviour
             hasWeapon = weaponDamage > 0,
             attackSpeed = AttackSpeedFor(dex) + Tree(Mod.AttackSpeed) + gear.attackSpeed,
             crit = CritFor(dex, gear),
+            critDamage = CritMultiplierFor(gear),
+            lessDamage = LessDamageFor(gear),
+            dodge = DodgeFor(gear),
             life = MaxLifeFor(str, gear),
             regen = RegenFor(intel),
             dash = DashFor(intel),
@@ -147,13 +175,12 @@ public class PlayerStats : MonoBehaviour
         var skills = PlayerSkills.Instance;
         float less = skills != null ? skills.DamageFactor : 1f;
         float normal = skills != null ? skills.NormalHitFactor : 1f;
-        float critical = skills != null ? skills.CritMultiplier : CritDamage;
         float full = weaponDamage * DamageMultiplier(str, gear) * less;
         s.damage = full * normal;
 
         float swing = movement != null ? movement.SwingSeconds + movement.swingRecovery : 0f;
         if (swing > 0f) s.attacksPerSecond = s.attackSpeed / swing;
-        s.damagePerSecond = full * s.attacksPerSecond * ((1f - s.crit) * normal + s.crit * critical);
+        s.damagePerSecond = full * s.attacksPerSecond * ((1f - s.crit) * normal + s.crit * s.critDamage);
         return s;
     }
 
@@ -253,6 +280,17 @@ public class PlayerStats : MonoBehaviour
     }
 
     // ------------------------------------------------------------ combat
+
+    // Health asks this for every hit on the hero. Returns what is left of it, 0 = dodged.
+    float Defend(float amount)
+    {
+        if (UnityEngine.Random.value < DodgeFor(gear))
+        {
+            FloatingText.Show(transform.position + new Vector3(0f, 1.1f), "Dodged", DodgeGrey);
+            return 0f;
+        }
+        return amount * (1f - LessDamageFor(gear));
+    }
 
     /// <summary>Gold slash and enemy flash, plus a tiny hitstop.</summary>
     public void CritFeedback(Health enemy)

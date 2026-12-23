@@ -35,7 +35,7 @@ public class Player : MonoBehaviour
     }
 
     [ContextMenu("Test: Die")]
-    void TestDie() { if (Application.isPlaying) Health.TakeDamage(Health.CurrentHealth); }
+    void TestDie() { if (Application.isPlaying) Health.TakeDamage(99999f); } // armour takes some off
 
     void OnDestroy()
     {

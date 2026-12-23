@@ -21,8 +21,12 @@ public static class LootSimulation
         for (int i = 0; i < kills; i++) lines.AddRange(Gear.Roll(sword, Rarity.Rare).Lines);
         text.AppendLine("Lines: " + string.Join(", ", lines.GroupBy(l => l.strength).OrderBy(g => g.Key).Select(g => $"{g.Key} {100f * g.Count() / lines.Count:0.0}%")));
 
+        var elements = new List<Element>();
+        for (int i = 0; i < kills; i++) elements.Add(Gear.RollElement(sword).Element);
+        text.AppendLine("Weapon elements: " + string.Join(", ", elements.GroupBy(e => e).OrderBy(g => g.Key).Select(g => $"{g.Key} {100f * g.Count() / kills:0.0}%")));
+
         Runs(text, "First Rare that drops", players, i => i.Rarity == Rarity.Rare);
-        Runs(text, "Rare with damage and life", players, i => i.Rarity == Rarity.Rare && i.Lines.Any(l => l.kind == LineKind.Damage) && i.Lines.Any(l => l.kind == LineKind.Life));
+        Runs(text, "Rare sword with damage and life", players, i => i.Rarity == Rarity.Rare && i.Lines.Any(l => l.kind == LineKind.Damage) && i.Lines.Any(l => l.kind == LineKind.Life));
         Runs(text, "Gulper's Tooth", players, i => i.Rarity == Rarity.Unique);
         return text.ToString();
     }

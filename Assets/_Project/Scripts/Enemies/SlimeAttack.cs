@@ -38,7 +38,11 @@ public class SlimeAttack : MonoBehaviour
         Health health = other.GetComponentInParent<Health>();
         // This sits on the slime's attack box: the name to show is the slime's own.
         Health self = GetComponentInParent<Health>();
-        if (health == null || !health.TakeDamage(data.attackMelee, myCollider.bounds.center, self != null ? self.name : null)) return;
+        if (health == null || !health.TakeDamage(data.attackMelee, myCollider.bounds.center, self != null ? self.name : null))
+        {
+            if (health != null && health.Dodged) cooldown = AttackInterval; // dodged by luck: this attack is over
+            return;
+        }
         cooldown = AttackInterval;
 
         PlayerMovement movement = other.GetComponentInParent<PlayerMovement>();
