@@ -52,6 +52,7 @@ Assets/_Project/Scripts
   Enemies/    Slimes and what they do: SlimeMovement, SlimeAttack, SlimeData, Aggro, MobDrops
   Items/      What an item is: Item, Gear (rolls gear), LootRules (its numbers), Crafting (what mana stones do), ItemPickup, ItemLookup, ItemDropper, Weapon, WeaponData
   Inventory/  Bag, hotbar, equipment: the slot data, the slot drawing, the managers
+  Quests/     Quests as data: QuestData, Quests (who is where), QuestTracker (the list), QuestTarget (for the arrows)
   UI/         Screens and HUD: HealthGlobeUI, ExpBarUI, DialogueSystem, RespawnManager, FloatingText, DungeonEntryScreen
   World/      Things placed in the world: Waypoint, Chest, DungeonPortal
 ```
@@ -193,6 +194,15 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 ### UI (`UI/`)
 `HealthGlobeUI` and `ExpBarUI` (HUD, event driven), `DialogueSystem` (NPC box), `RespawnManager` (death screen, respawn), `DungeonEntryScreen` (the "enter dungeon?" panel, not used now), `FloatingText.Show(place, words, colour)` (words that rise and fade), `BossBar.Instance.Show(name, health)` / `Hide()` (a boss's name and life above the hotbar; **Tools > OpenWorld > Build Boss Bar**).
 
+### Quests (`Quests/`)
+The list on the right under the minimap and the yellow arrows. A quest is data: one `QuestData` asset in `Resources/Quests`. No quest has code of its own.
+
+- `Quests` works out from `StoryFlags` which quests are active and on which step, each time a flag is set. **Nothing about quests is saved**, so old saves are on the right step by themselves. After loading only `Quests.Loaded` is raised, so nothing counts twice.
+- **Events:** `Quests.Started`, `GoalDone`, `StepDone`, `Finished`. They are raised only for what happens during play. Sounds, rewards and affinity belong there later; a quest log can read `Quests.Active`.
+- `QuestTracker` draws the list and makes itself. It hides during conversations, windows, travelling, scenes without control, and with the HUD. Exception: while the player only strolls (`StoryScene.Stroll`) it shows without the HUD. A goal that is done just as a scene begins may still light up for 1.8 seconds.
+- `UI/SpotMarkers` is the only thing that draws arrows. It takes them from the active steps: one for each goal that is still open and has a target. If the target is in another zone, the arrow points at an open `Door` that leads straight there; if there is none, no arrow.
+- `QuestTarget` (an id and an offset) goes on the thing or person the arrow points at. It counts only while it is switched on. In Ashford and the shop `AshfordStoryBuilder` places them, because building the town again replaces everything under it.
+
 ### Hero art
 **Tools > OpenWorld > Build Hero Art** (`Editor/HeroArtBuilder.cs`) takes the sheets in `Tools/Redesign/Swordsman_Game` (96x96 cells, 48 pixels per unit, `Body` without a sword and one sheet per sword) into `Art/Character/Hero`, the player's animation clips, the four weapon prefabs, the player and the title and inventory pictures. The sword is its own sprite, `HeldSword`, which shows the cell with the same number as the body's: `WeaponData.handSprites`, empty means the plain sword. A new weapon needs its sheet in the builder's lists. The old `Swordsman_lvl3_*` sheets are not used any more.
 
@@ -243,7 +253,7 @@ The outside of the town. **Tools > OpenWorld > Ashford > Build Town** (`Editor/T
 
 - **When:** `Ashford_FirstEvening` is set, `Ashford_Day` and `Ashford_MetElda` are not. The last one is set at the end. Older saves know Ashford by day and never get it. If something goes wrong inside, it still ends and gives control back.
 - **Thoughts:** the table `spots` in the builder: a place, how near his feet must come, a flag (`Ashford_SawWell`, `Ashford_SawBakery`, `Ashford_SawLamp`) and the words. Any order, each once. Closed before the first one, the scene starts at the stone again; after it, he goes on where he was with what is missing; with all three it starts at the memory.
-- **Yellow arrows:** `UI/SpotMarkers` points to every place he has not looked at yet (`Spot.mark`, over its picture; at the edge of the screen when it is outside). Only while the player can walk.
+- **Quest:** the three places are the quest "Back in Ashford" (section 4, "Quests"). Its yellow arrows point at the objects `Story/Quest_*`; the scene itself knows nothing of arrows.
 - **After the third thought:** `MakeRoom()` walks him to a free place if Elda would not fit behind him (he is never moved while he can be seen), the crowd goes quiet, two thoughts, then `Memory()`: `Town.Show` goes 1 to 0 while `World/MemoryLight` and the people fade in, and back again. Nobody pops: `Fade` changes the alpha of pictures and shadows, `EndMemory` puts everything back, also when something went wrong. Elda is switched on, clear, in the last half of the way back. All lengths are fields of `AshfordScene` under "The memory".
 - **A thought that goes by itself:** `DialogueData.goesOnAfter` above 0: no key, no pause, no dark edges. Everybody goes on walking under it.
 - **Crooked lamp:** `World/CrookedLamp.Working` = false keeps it dark whatever the time of day. It goes out for good in part 5b (`EldaShopScene.LampIsOut`).
@@ -327,6 +337,16 @@ The dungeon has **no entrance for new players** until Ashford's story is built. 
 1. Make a world prefab with `ItemPickup` (fill in `item`) and tag it `Item`.
 2. Open the `HotbarManager` in the UI scene. Add a row to **Item Database**: same `itemName`, plus the prefab. Without the row, the item can't be dropped or equipped as a weapon.
 3. For gear, set its equip slot and `grade`. For a weapon, also add `Weapon` and fill in its stats. For a potion, fill in `heals`.
+
+### Add a quest
+1. In `Resources/Quests`: right click > Create > OpenWorld > Quest. Give it an `id` (never change it later), a title, Main or Sub, and an order.
+2. `startsWith`: the story flags that must all be set. `endsWith`: flags that take it off the list when the story has moved on (may be empty).
+3. Steps, one after the other: a short text and its goals. A goal is a story flag; several give a counter (1/3).
+   The flags come from what the game already sets: a conversation line, a chest, an enemy group, a boss, a story scene.
+4. An arrow? Put a `QuestTarget` with an id on the object in the scene, and write the same id and the scene's name in the goal. In a zone made by a builder, add it in the builder too.
+5. **Tools > OpenWorld > Quests > Check Quests** reports flags nobody sets, missing or double targets, and double ids.
+
+**Build Quests** in the same menu makes the first three quests if they are missing. It never changes one that exists.
 
 ### Add a new UI window that pauses
 1. Make the panel and a script that shows and hides it.
