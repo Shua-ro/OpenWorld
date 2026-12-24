@@ -19,7 +19,8 @@ using UnityEngine.Tilemaps;
 public static class DungeonBuilder
 {
     const string ScenePath = "Assets/_Project/Scenes/DungeonScene/DGrade.unity";
-    const string Tiles = "Assets/_Project/Art/Tiles/Dungeon/shi/free D_";
+    // A blue-grey copy of "free D.png", cut the same way. STAND-IN until the final tiles are painted.
+    const string Stone = "Assets/_Project/Art/Tiles/Dungeon/free D blue.png", Tiles = "Assets/_Project/Tiles/WorldKit/DungeonBlue/";
     const string Kit = "Assets/_Project/Tiles/WorldKit";
     const string ChestPath = "Assets/_Project/Prefabs/Chest.prefab";
     const string PotionPath = "Assets/_Project/Prefabs/Items/HealthPotion.prefab";
@@ -41,9 +42,9 @@ public static class DungeonBuilder
 
     static readonly Vector2 Altar = new(4.5f, 1.8f), Spawn = new(4.5f, 3.6f);
 
-    static readonly Color StoneLight = new Color(0.60f, 0.58f, 0.66f), ThingLight = new Color(0.88f, 0.86f, 0.92f);
+    static readonly Color StoneLight = new Color(0.34f, 0.41f, 0.51f), ThingLight = new Color(0.80f, 0.85f, 0.93f);
     static readonly Color Torchlight = new Color(1f, 0.62f, 0.34f), AltarLight = new Color(0.35f, 0.8f, 0.9f);
-    static readonly Color DimProp = new Color(0.7f, 0.68f, 0.74f); // stone props share the hero's brighter light
+    static readonly Color DimProp = new Color(0.60f, 0.66f, 0.74f); // stone props share the hero's brighter light
 
     static RectInt Area(int x0, int y0, int x1, int y1) => new RectInt(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
 
@@ -63,8 +64,9 @@ public static class DungeonBuilder
 
         Scene scene = EditorSceneManager.OpenScene(ScenePath);
         foreach (var old in scene.GetRootGameObjects())
-            if (old.name is "Grid" or "World" or "DungeonProps" or "DungeonThings" or "DungeonLights" or "Global Light 2D") Object.DestroyImmediate(old);
+            if (old.name is "Grid" or "World" or "DungeonProps" or "DungeonThings" or "DungeonMap" or "DungeonLights" or "Global Light 2D") Object.DestroyImmediate(old);
 
+        BuildPlan();
         BuildWalls();
         BuildProps(new GameObject("DungeonProps").transform);
         BuildThings(new GameObject("DungeonThings").transform);
@@ -77,6 +79,15 @@ public static class DungeonBuilder
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene); // this also bakes its minimap
         Debug.Log("[Dungeon] Built.");
+    }
+
+    // The rooms and ways as data: fog of war on the minimap, and what is floor.
+    static void BuildPlan()
+    {
+        var plan = new GameObject("DungeonMap").AddComponent<DungeonMap>();
+        plan.areas = Rooms.Concat(Ways).ToArray();
+        plan.bossDoor = System.Array.IndexOf(plan.areas, BossDoor);
+        plan.lostThings = Spawn;
     }
 
     // ------------------------------------------------------------ floor and walls
@@ -122,6 +133,7 @@ public static class DungeonBuilder
                     if (Floor(x - 1, y + 1)) draw.Add((4, 1));
                 }
                 if (top && left && right && !above) Dark(world, new Vector2(x + 0.5f, y + 27f / 32f), new Vector2(8f, 10f) / 32f, -78);
+                else if (top && left != right && !above) Dark(world, new Vector2(x + (right ? 10f : 22f) / 32f, y + 27f / 32f), new Vector2(20f, 10f) / 32f, -78); // no floor showing over the wall's end
                 draw.Add(left && right ? (5, top ? 7 : 8) : right ? (1, top ? 11 : 12) : left ? (3, top ? 11 : 12) : (third, top ? 0 : 1));
             }
             else
@@ -175,7 +187,7 @@ public static class DungeonBuilder
         back.transform.position = at;
         back.transform.localScale = new Vector3(size.x, size.y, 1f);
         back.sprite = WhiteSprite();
-        back.color = new Color32(12, 9, 16, 255);
+        back.color = new Color32(7, 10, 16, 255);
         back.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
         back.sortingOrder = order;
     }
@@ -192,17 +204,29 @@ public static class DungeonBuilder
 
     static readonly Dictionary<(int, int), TileBase> sheet = new();
 
-    /// <summary>The tile asset at this column and row (from the top) of "free D.png".</summary>
+    /// <summary>The tile asset at this column and row (from the top) of the stone picture, made when it is first needed.</summary>
     static TileBase Sheet((int col, int row) at)
     {
         if (sheet.TryGetValue(at, out var tile) && tile != null) return tile;
         Sprite sprite = SheetSprite(at.col, at.row);
-        tile = sprite == null ? null : AssetDatabase.LoadAssetAtPath<TileBase>(Tiles + sprite.name.Substring("free D_".Length) + ".asset");
+        if (sprite != null)
+        {
+            string path = Tiles + sprite.name + ".asset";
+            tile = AssetDatabase.LoadAssetAtPath<TileBase>(path);
+            if (tile == null)
+            {
+                System.IO.Directory.CreateDirectory(Tiles);
+                var made = ScriptableObject.CreateInstance<Tile>();
+                made.sprite = sprite;
+                AssetDatabase.CreateAsset(made, path);
+                tile = made;
+            }
+        }
         if (tile == null) Debug.LogError($"[Dungeon] No tile at column {at.col}, row {at.row} of free D.png.");
         return sheet[at] = tile;
     }
 
-    static Sprite SheetSprite(int col, int row) => AssetDatabase.LoadAllAssetsAtPath("Assets/_Project/Art/Tiles/Dungeon/free D.png").OfType<Sprite>()
+    static Sprite SheetSprite(int col, int row) => AssetDatabase.LoadAllAssetsAtPath(Stone).OfType<Sprite>()
         .FirstOrDefault(s => (int)s.rect.x == col * 32 && (int)s.rect.y == 448 - 32 - row * 32);
 
     // ------------------------------------------------------------ what stands in the rooms
@@ -328,7 +352,7 @@ public static class DungeonBuilder
             Standing(post, art);
         }
         var box = root.AddComponent<BoxCollider2D>();
-        box.size = front ? new Vector2(tiles.width, 0.6f) : new Vector2(0.4f, tiles.height);
+        box.size = front ? new Vector2(tiles.width, 0.6f) : new Vector2(0.9f, tiles.height); // nearly the whole tile: his feet must not reach it, or the map shows what is behind
         box.offset = new Vector2(0f, box.size.y / 2f);
         return box;
     }
@@ -357,8 +381,9 @@ public static class DungeonBuilder
         string[] stone = { "Default", "Ground", "Ground2" };
         Global(parent, "Stone light", StoneLight, SortingLayer.layers.Where(l => stone.Contains(l.name)));
         Global(parent, "Things light", ThingLight, SortingLayer.layers.Where(l => !stone.Contains(l.name)));
-        foreach (var at in Torches) Point(parent, "Torchlight", at + new Vector2(0f, 0.3f), Torchlight, 0.8f, 5f);
+        foreach (var at in Torches) Point(parent, "Torchlight", at + new Vector2(0f, 0.3f), Torchlight, 0.9f, 5f);
         Point(parent, "Altar light", Altar, AltarLight, 0.55f, 4.5f);
+        Point(parent, "Boss door light", new Vector2(BossDoor.center.x, BossDoor.y + 0.5f), AltarLight, 0.4f, 5f); // faint: something is behind it
     }
 
     static void Global(Transform parent, string name, Color color, IEnumerable<SortingLayer> layers)

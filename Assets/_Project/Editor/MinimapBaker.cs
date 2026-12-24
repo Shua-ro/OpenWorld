@@ -27,7 +27,7 @@ public static class MinimapBaker
 
     static readonly Color32 Grass = new Color32(134, 160, 78, 255), Dirt = new Color32(217, 176, 119, 255),
         Water = new Color32(70, 112, 168, 255), Forest = new Color32(52, 78, 44, 255), ForestEdge = new Color32(32, 50, 32, 255),
-        Rock = new Color32(44, 36, 50, 255), RockEdge = new Color32(84, 72, 92, 255), Floor = new Color32(150, 142, 164, 255);
+        Rock = new Color32(8, 10, 14, 255), RockEdge = new Color32(50, 62, 76, 255), Floor = new Color32(120, 134, 150, 255);
 
     enum Kind : byte { Forest, Grass, Dirt, Water, Thing }
 
