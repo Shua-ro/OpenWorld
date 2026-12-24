@@ -21,6 +21,7 @@ public class LevelScreen : MonoBehaviour
     static readonly float[] OpenTimes = { 0.05f, 0.05f, 0.05f, 0.06f }, JumpTimes = { 0.12f, 0.06f, 0.05f, 0.09f, 0.06f, 0.12f };
     const float ScanTime = 0.3f, StareTime = 0.45f, FoldTime = 0.05f, CalmTime = 0.14f;
     const float LeavesGround = 0.18f, BackInAir = 0.5f / 48f; // when column 2 starts; closer than this to a wall counts as touching
+    const float DrawnForSize = 1.5f;                          // the hero's scale in the clearing
     const float JumpBack = 0.375f, Feet = 0.44f;              // Feet: as in SortAtFeet
 
     enum Part { Off, Open, Folding, Calming }
@@ -28,15 +29,18 @@ public class LevelScreen : MonoBehaviour
     Part part;
     float time;
     int row;
+    bool startled;
     Vector2 from, way; // where he stood, and the way back with its length
     SpriteRenderer picture, body;
     HeldSword sword;
 
     static float AirTime => JumpTimes[2] + JumpTimes[3] + JumpTimes[4];
 
-    /// <summary>Opens where he looks while he jumps back. Done once he has landed; it stays open until Close.</summary>
-    public IEnumerator Open()
+    /// <summary>Opens where he looks while he jumps back. Done once he has landed; it stays open until Close.
+    /// Not startled: he knows it by now and stands still.</summary>
+    public IEnumerator Open(bool startled = true)
     {
+        this.startled = startled;
         var hero = Player.Instance;
         Vector2 looks = hero.Movement.lastDirection;
         if (looks.y < -0.5f) looks = Vector2.right; // from the front it would cover him and show its back
@@ -47,8 +51,8 @@ public class LevelScreen : MonoBehaviour
         body = hero.GetComponent<SpriteRenderer>();
         sword = hero.GetComponentInChildren<HeldSword>();
         var weapon = PlayerCombatStats.Instance != null ? PlayerCombatStats.Instance.CurrentWeapon : null;
-        bool rusty = weapon != null && weapon.handSprites != null && weapon.handSprites.Length > 0 && weapon.handSprites[0] == rustyInHand[0];
-        if (sword != null) sword.Instead = rusty ? shockSword : new Sprite[0];
+        bool rusty = startled && weapon != null && weapon.handSprites != null && weapon.handSprites.Length > 0 && weapon.handSprites[0] == rustyInHand[0];
+        if (startled && sword != null) sword.Instead = rusty ? shockSword : new Sprite[0];
 
         from = hero.transform.position;
         way = -looks * FreeWay(hero, -looks);
@@ -57,6 +61,7 @@ public class LevelScreen : MonoBehaviour
         root.transform.SetParent(transform, false);
         // Just behind him, or standing where its light falls on the ground.
         root.transform.position = new Vector3(from.x, from.y, -Feet + (row == 3 ? 0.3f : 0.01f));
+        root.transform.localScale = Vector3.one * (hero.transform.lossyScale.y / DrawnForSize);
         root.AddComponent<SortingGroup>().sortingLayerName = "Players";
         picture = new GameObject("Picture").AddComponent<SpriteRenderer>();
         picture.transform.SetParent(root.transform, false);
@@ -66,7 +71,7 @@ public class LevelScreen : MonoBehaviour
         Sfx.Play(Sound.WindowOpen);
         Begin(Part.Open);
         float landed = 0f;
-        foreach (float t in JumpTimes) landed += t;
+        foreach (float t in startled ? JumpTimes : OpenTimes) landed += t;
         while (part == Part.Open && time < landed + 0.25f) yield return null;
     }
 
@@ -116,6 +121,7 @@ public class LevelScreen : MonoBehaviour
         if (part == Part.Open)
         {
             picture.sprite = screen[row * ScreenColumns + Column(OpenTimes, ScanTime)];
+            if (!startled) return;
             body.sprite = shockBody[row * BodyColumns + Column(JumpTimes, StareTime)];
             Vector3 at = from + way * Mathf.Clamp01((time - LeavesGround) / AirTime);
             at.z = body.transform.position.z; // SortAtFeet
@@ -124,7 +130,7 @@ public class LevelScreen : MonoBehaviour
             return;
         }
         if (part == Part.Folding) picture.sprite = screen[row * ScreenColumns + Mathf.Clamp(2 - (int)(time / FoldTime), 0, 2)];
-        body.sprite = shockBody[row * BodyColumns + (part == Part.Calming ? 8 : 6)];
+        if (startled) body.sprite = shockBody[row * BodyColumns + (part == Part.Calming ? 8 : 6)];
     }
 
     // The columns one after the other, then the two that follow by turns.

@@ -240,9 +240,14 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
 
 - **Doors** (`World/Door.cs`): walk against one and you are in the other zone, at the door named in `arriveAt`. `opensWith` keeps it shut until a story flag is set; it is also shut during story scenes. The shop opens with `Ashford_MetElda`, so older saves that never play parts 1 to 4 can't go in.
 - **Light** (`World/ShopRoom.cs`): four pictures of light (`Light_*.png`, made by `Tools/Redesign/Elda_Shop/light.py` from the approved room) instead of lamps, faded between day and evening by `DayClock.Dark` like the town. Going into the shop does not count as leaving Ashford, so the first evening lasts until he really leaves.
-- **Parts 5 to 7** (`World/EldaShopScene.cs`) play when `Ashford_MetElda` is set and `Ashford_ShopTalk` is not, wherever he came from; the second is set at the end. Closed halfway, they start again at part 5. **Part 8 starts from `Ashford_ShopTalk`.**
+- **Parts 5 to 7** (`World/EldaShopScene.cs`) play when `Ashford_MetElda` is set and `Ashford_ShopTalk` is not, wherever he came from; the second is set at the end. Closed halfway, they start again at part 5.
+- **Part 8** follows at once. In the shop (`EldaShopScene.TakeTheSword`): the sword, his hood, then `Ashford_Dragged` is set and they travel to town. In the square (`World/GateScene.cs`): people stand aside, guards in a row, she drags him to the gate, the quest on the blue screen; `Ashford_AtTheGate` is set at the end. Closed halfway, it starts again in the shop or in the square, whichever flag is set. A save that ended after part 7 gets it on entering the shop, or at once if it was made there. Afterwards Elda stands at the gate and her shop is empty.
+  - `World/DragPair.cs` is the shared picture of her dragging him. It hides the real hero and moves him along, so the camera follows. Never mirror it; time and speed belong together.
+  - Who stands aside where is the table `Aside` in `AshfordStoryBuilder.cs` (a stop of everybody's own way in `TownBuilder.Routes`, same order): `Townsperson.StandAt`.
+  - The quest is only shown. No reward, and affinity does not exist.
+  - **Stand-in:** `World/ClosedGate.cs` shows "Enter Gate" from then on, and F only says that the gate is not open yet. Part 9 replaces `Use()`.
 - **Elda's poses:** sheets in `Art/Npc/Elda`, cells and times in `Tools/Redesign/Elda_Actions/PROGRESS.md`. The collar and punch are one picture of both; both people are hidden meanwhile. In the slam her arms are a picture of their own above the counter.
-- **Words:** `Dialogue/Ashford_5` to `Ashford_7`, written by `AshfordStoryBuilder.PlaceInShop`. `StoryScene.Say` can tell a scene which line is on show, for a pose per line.
+- **Words:** `Dialogue/Ashford_5` to `Ashford_8`, one asset per beat, written by `AshfordStoryBuilder` (`PlaceInShop`, and `PlaceAtGate` for the square). `StoryScene.Say` can tell a scene which line is on show, for a pose per line.
 - `WorldPlaces.rooms` holds the name and floor of rooms like this one, which are not on the world map.
 - There is no trade window yet: prices are not decided.
 

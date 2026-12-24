@@ -45,6 +45,8 @@ public class AshfordScene : StoryScene
 
     const float Pixel = 1f / 48f;
 
+    bool mine; // Running is for all story scenes, and GateScene is in this zone too
+
     Transform Her => elda.transform.parent; // elda is only the picture
 
     static bool Due => StoryFlags.Has(Town.Evening) && !StoryFlags.Has(Town.Day) && !StoryFlags.Has(Met);
@@ -52,8 +54,9 @@ public class AshfordScene : StoryScene
     void Awake()
     {
         Her.gameObject.SetActive(false);
-        Running = Due; // before the screen fades in
-        if (!Running) return;
+        mine = Due;
+        if (!mine) return;
+        Running = true; // before the screen fades in
         townspeople = FindObjectsByType<Townsperson>().Where(p => p.name == "Sprite").Select(p => p.transform.parent.gameObject).ToArray();
         ShowTownspeople(false);
         crowd.Silence(0f);
@@ -70,7 +73,7 @@ public class AshfordScene : StoryScene
 
     IEnumerator Start()
     {
-        if (!Running) yield break;
+        if (!mine) yield break;
         // A save made halfway: back to the stone while the screen is still black.
         while (Zones.Travelling || Hero == null || DialogueSystem.Instance == null)
         {
@@ -84,10 +87,10 @@ public class AshfordScene : StoryScene
     void OnDestroy()
     {
         LetGoOfCamera();
-        if (Running) GiveBack();
+        if (mine && Running) GiveBack();
     }
 
-    void LateUpdate() { if (Running) HideHud(); }
+    void LateUpdate() { if (mine && Running) HideHud(); }
 
     void GiveBack()
     {

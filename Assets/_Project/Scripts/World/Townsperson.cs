@@ -49,6 +49,17 @@ public class Townsperson : MonoBehaviour
         if (way.Length > 1) { row = way[0].look; waiting = way[0].wait * Random.Range(0.3f, 1.3f); }
     }
 
+    /// <summary>A story scene puts them at one of their stops, looking this way (0 down, 1 left, 2 right, 3 up). They go on from there.</summary>
+    public void StandAt(int stop, int look)
+    {
+        root.position = new Vector3(way[stop].at.x, way[stop].at.y, root.position.z);
+        side = stop == way.Length - 1 ? -1 : 1;
+        next = stop + side;
+        row = look;
+        waiting = Random.Range(0.5f, 4f);
+        walked = blocked = 0f;
+    }
+
     void OnBecameInvisible() => enabled = false;
     void OnBecameVisible() => enabled = true;
 

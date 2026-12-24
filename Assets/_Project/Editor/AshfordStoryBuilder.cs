@@ -3,10 +3,11 @@ using System.Linq;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Parts 5 to 7 (EldaShopScene) are placed by <see cref="PlaceInShop"/>, which Build Elda Shop calls.
-/// Tools > OpenWorld > Ashford > Build Story: Elda, the crowd's noise and the conversations of AshfordScene (parts 1 to 4),
+/// Parts 5 to 8 (EldaShopScene) are placed by <see cref="PlaceInShop"/>, which Build Elda Shop calls.
+/// Tools > OpenWorld > Ashford > Build Story: Elda, the crowd's noise and the conversations of AshfordScene (parts 1 to 4) and GateScene (the end of part 8),
 /// all under "Ashford/Story". Build Town calls it too, so a rebuilt town keeps its story. Run Build Elda Art first if her pictures changed.
 /// The words are LOCKED in Ashford_Script.md: change them there first. Faces per line are chosen here.
 /// </summary>
@@ -14,6 +15,15 @@ public static class AshfordStoryBuilder
 {
     const string Talks = "Assets/_Project/Dialogue/", CrowdSound = "Assets/_Project/Resources/Sounds/Crowd.wav", Word = "\u25A0\u25A0\u25A0\u25A0"; // the word that won't come out
     const string PixelFont = "Assets/_Project/Fonts/Pixel/monogram (Pixel).asset", BlockFont = "Assets/_Project/Fonts/Pixel/Blocked Word.asset", Letters = "Assets/TextMesh Pro/Fonts/LiberationSans.ttf";
+
+    const string HerArt = "Assets/_Project/Art/Npc/Elda/", ScreenArt = "Assets/_Project/Art/World/LevelScreen/";
+
+    // Part 8: where the townspeople stand aside, in the order of TownBuilder's Routes: which stop of their own way, and where they look.
+    static readonly (string name, int stop, char look)[] Aside =
+    {
+        ("Lady", 2, 'v'), ("Old_Woman", 2, '^'), ("Worker", 0, 'v'), ("Market_Woman", 1, '^'), ("Gentleman", 0, '^'),
+        ("Gentleman", 3, '<'), ("Market_Woman", 1, '<'), ("Lady", 0, '<'), ("Worker", 1, '<'), ("Old_Woman", 1, '<'),
+    };
 
     static Dictionary<string, Sprite> faces;
 
@@ -88,16 +98,94 @@ public static class AshfordStoryBuilder
             ("Elda", "suspicious", "And yet you walked out of it."),
             ("You", "serious", "(...So that's why she came over.)"),
             ("Elda", "suspicious", "My shop. Now. You have one minute."));
+
+        PlaceAtGate(town, root, s.crowd);
     }
 
-    /// <summary>Parts 5 to 7: Elda, her poses and the words, in the finished room. counter = the group of its pieces.</summary>
+    /// <summary>The end of part 8: the square, the gate, the quest.</summary>
+    static void PlaceAtGate(Transform town, Transform story, CrowdNoise crowd)
+    {
+        var root = TownBuilder.Group(story, "Gate");
+        var s = root.gameObject.AddComponent<GateScene>();
+        s.crowd = crowd;
+        // Left of the crooked lamp, over the big tree, then down in front of the gate. Her feet.
+        s.way = new Vector2[] { TownBuilder.At(11.9f, 12.5f), TownBuilder.At(8.9f, 12.5f), TownBuilder.At(5.6f, 12.5f), TownBuilder.At(2f, 13.3f) };
+        s.heStands = Feet(3.4f, 13.3f);
+        s.pair = Pair(root, s.way[0]);
+
+        s.withSword = Sword()[4];
+        var elda = TownBuilder.Stand(root, "Elda", s.withSword, s.way[^1], new Vector4(-0.25f, -0.25f, 0.25f, 0f));
+        EldaShopBuilder.Shadow(elda, "Shadow_Elda", Vector2.zero, 2);
+        s.elda = elda.Find("Sprite").gameObject.AddComponent<NpcSprite>();
+        elda.gameObject.SetActive(false);
+
+        s.town = town.GetComponent<Town>();
+        s.onThem = DungeonBuilder.NewLight(root, "OnThem", s.way[0], new Color(0.8f, 0.9f, 1f), 0f, Light2D.LightType.Point);
+        s.onThem.pointLightInnerRadius = 0.8f;
+        s.onThem.pointLightOuterRadius = 2.6f;
+        DungeonBuilder.SetLayers(s.onThem, SortingLayer.layers.Where(l => l.name == "Players")); // people, not the ground
+        s.onThem.enabled = false;
+
+        // In a row over their way, the gate's own two next to it.
+        s.guards = new[] { ("Guard1_Moustache", 5.3f), ("Guard2_Young", 6.2f), ("Guard3_Old", 7.1f), ("Guard4_Woman", 8f) }
+            .Select(g => new GateScene.Guard { who = town.Find("People/" + g.Item1), at = Feet(g.Item2, 11.3f) }).ToArray();
+
+        var people = town.Find("People").GetComponentsInChildren<Townsperson>(true);
+        if (!people.Select(p => p.transform.parent.name).SequenceEqual(Aside.Select(a => a.name))) Debug.LogError("[Ashford] Aside does not fit the townspeople in TownBuilder.Routes.");
+        s.watchers = people.Zip(Aside, (p, a) => new GateScene.Watcher { who = p, stop = a.stop, look = "v<>^".IndexOf(a.look) }).ToArray();
+
+        // The blue screen's art is made by Build Clearing.
+        s.levelScreen = root.gameObject.AddComponent<LevelScreen>();
+        s.levelScreen.screen = Enumerable.Range(0, 24).Select(i => Named(ScreenArt + "Screen_World.png", "Screen_World_" + i)).ToArray();
+        s.levelScreen.unlit = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
+        s.screenBox = root.gameObject.AddComponent<ScreenBox>();
+        s.screenBox.box = AssetDatabase.LoadAssetAtPath<Sprite>(ScreenArt + "Screen_Box.png");
+        s.screenBox.divider = AssetDatabase.LoadAssetAtPath<Sprite>(ScreenArt + "Screen_Divider.png");
+        s.screenBox.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(PixelFont);
+        s.screenBox.plateSize = new Vector2(320f, 114f);
+        s.questTitle = "MAIN QUEST ISSUED";
+        s.questLines = new[] { "Defeat Old Gulper.", "Reward: Sword Level 3, Health Potion, bonus XP", "Affinity with Elda increases" };
+
+        s.gateTalk = Talk("Ashford_8_Gate",
+            ("Elda", "suspicious", "If it is an E, I will strike you again."),
+            ("You", "serious", "And if it's a D?"),
+            ("Elda", "worried", "..."));
+        s.affinityTalk = Talk("Ashford_8_Affinity",
+            ("You", "confused", "(...Affinity?)"),
+            ("Elda", "doubtful", "What are you staring at?"),
+            ("You", "frozen_smile", "...Nothing."));
+
+        var prompt = TownBuilder.Group(root, "ClosedGate");
+        prompt.position = TownBuilder.At(TownBuilder.Gate.x, TownBuilder.Gate.y);
+        prompt.gameObject.AddComponent<ClosedGate>();
+    }
+
+    static Sprite Named(string path, string name) => AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().First(s => s.name == name);
+
+    static Sprite[] Sword() => EldaShopBuilder.Grid(HerArt + "Elda_Sword.png", 6, 1, new Vector2(0.5f, 20f / 96f));
+
+    // Her with the hero by his hood, a shadow under each.
+    static DragPair Pair(Transform parent, Vector2 at)
+    {
+        var root = TownBuilder.Group(parent, "Drag");
+        root.position = at;
+        root.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerName = "Players";
+        var pair = root.gameObject.AddComponent<DragPair>();
+        pair.cells = EldaShopBuilder.Grid(HerArt + "Pair_Drag.png", 7, 1, new Vector2(34f / 96f, 20f / 96f));
+        pair.picture = TownBuilder.Picture(root, "Sprite", pair.cells[0], root.position, "Players", 0);
+        EldaShopBuilder.Shadow(root, "Shadow_Elda", Vector2.zero, 2);
+        EldaShopBuilder.Shadow(root, "Shadow_Hero", new Vector2(30f / 48f, -2f / 48f), 4);
+        root.gameObject.SetActive(false);
+        return pair;
+    }
+
+    /// <summary>Parts 5 to 8: Elda, her poses and the words, in the finished room. counter = the group of its pieces.</summary>
     internal static void PlaceInShop(Transform shop, ShopRoom room, Transform counter)
     {
         BlockedLetter();
         faces = EldaArtBuilder.AllFaces();
-        const string Her = "Assets/_Project/Art/Npc/Elda/";
         var feet = new Vector2(0.5f, 20f / 96f);
-        Sprite[] walk = EldaShopBuilder.Grid(Her + "Elda_Walk.png", 9, 4, feet), slam = EldaShopBuilder.Grid(Her + "Elda_Slam.png", 7, 2, feet);
+        Sprite[] walk = EldaShopBuilder.Grid(HerArt + "Elda_Walk.png", 9, 4, feet), slam = EldaShopBuilder.Grid(HerArt + "Elda_Slam.png", 7, 2, feet);
         Sprite[] Row(int row, int from, int count) => walk.Skip(row * 9 + from).Take(count).ToArray(); // down, left, right, up
 
         var s = TownBuilder.Group(shop, "Story").gameObject.AddComponent<EldaShopScene>();
@@ -122,7 +210,7 @@ public static class AshfordStoryBuilder
         s.steps = Enumerable.Range(0, 4).SelectMany(row => Row(row, 3, 6)).ToArray();
         s.herShadow = EldaShopBuilder.Shadow(elda, "Shadow_Elda", Vector2.zero, 2);
         s.herShadow.gameObject.SetActive(false);
-        s.door = EldaShopBuilder.Grid(Her + "Elda_Door.png", 5, 1, feet);
+        s.door = EldaShopBuilder.Grid(HerArt + "Elda_Door.png", 5, 1, feet);
         s.slamBody = slam.Take(7).ToArray();
         s.slamArms = slam.Skip(7).ToArray();
         s.arms = TownBuilder.Picture(counter, "HerArms", s.slamArms[3], s.counterSpot, "Players", 5); // above everything on the counter
@@ -134,7 +222,7 @@ public static class AshfordStoryBuilder
         both.position = s.punchSpot;
         both.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerName = "Players";
         s.both = both.gameObject;
-        s.pairCells = EldaShopBuilder.Grid(Her + "Pair_Collar.png", 12, 1, new Vector2(34f / 96f, 20f / 96f));
+        s.pairCells = EldaShopBuilder.Grid(HerArt + "Pair_Collar.png", 12, 1, new Vector2(34f / 96f, 20f / 96f));
         s.pair = TownBuilder.Picture(both, "Sprite", s.pairCells[0], both.position, "Players", 0);
         EldaShopBuilder.Shadow(both, "Shadow_Elda", Vector2.zero, 2);
         s.hisShadow = EldaShopBuilder.Shadow(both, "Shadow_Hero", new Vector2(27f / 48f, -2f / 48f), 4);
@@ -142,6 +230,12 @@ public static class AshfordStoryBuilder
         s.hePunched = s.punchSpot + new Vector2(27f, 19f) / 48f;
         s.heStarts = (Vector2)EldaShopBuilder.At(10.9f, 7.7f) + Vector2.up * TownBuilder.HeroRoot;
         s.heTalks = (Vector2)EldaShopBuilder.At(13.188f, 6.156f) + Vector2.up * TownBuilder.HeroRoot;
+
+        // Part 8
+        s.sword = Sword();
+        s.heComesIn = (Vector2)EldaShopBuilder.At(10f, 8.688f) + Vector2.up * TownBuilder.HeroRoot;
+        s.drag = Pair(s.transform, s.heTalks - DragPair.HisPlace);
+        s.toHim = new Vector2[] { EldaShopBuilder.At(10.625f, 4.094f), EldaShopBuilder.At(10.625f, 5.5f), s.heTalks - DragPair.HisPlace };
 
         s.shopTalk = Talk("Ashford_5_Shop",
             ("Elda", "suspicious", "No one in this town knows that name."),
@@ -178,6 +272,15 @@ public static class AshfordStoryBuilder
             ("You", "serious", "...That's not an E."),
             ("You", "resolute", "The slimes are nothing. The fat one is a D."),
             ("Elda", "shocked", "...A D? We sent them into a D?"));
+        s.doubtTalk = Talk("Ashford_8_Doubt",
+            ("Elda", "doubtful", "No. I do not believe you."),
+            ("Elda", "suspicious", "I shall see it for myself."));
+        s.swordTalk = Talk("Ashford_8_Sword",
+            ("You", "shocked", "(...Why does a shopkeeper have that?)"),
+            ("You", "frozen_smile", "Good luck."));
+        s.hoodTalk = Talk("Ashford_8_Hood", // the picture changes with the second line
+            ("Elda", "suspicious", "You are coming with me."),
+            ("You", "serious", "...Of course I am."));
     }
 
     // A place in the layout (feet, y down) as the root of somebody cut like the hero.

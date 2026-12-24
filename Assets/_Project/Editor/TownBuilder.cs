@@ -55,6 +55,7 @@ public static class TownBuilder
     // The townspeople, two of each and far apart: from stop to stop in straight lines, and the same way back. x, y, where they look (v < > ^), about
     // how many seconds they stay (0 = only a corner). The first stop is where they stand when the town loads.
     // After a change run Tools/Redesign/Ashford_Town/routes_check.py: it reads this table and says what is in the way.
+    // AshfordStoryBuilder.Aside names a stop of each for part 8.
     static readonly (string name, (float x, float y, char look, float wait)[] way)[] Routes =
     {
         // chatting, the bakery's window, a look at the gate
@@ -88,7 +89,8 @@ public static class TownBuilder
     static readonly (string name, float x, float y)[] Guards =
         { ("Guard1_Moustache", 1.15f, 13.55f), ("Guard2_Young", 5.45f, 13.55f), ("Guard3_Old", 11.2f, 8.25f), ("Guard4_Woman", 13.95f, 8.25f) };
 
-    static readonly Vector2 Gate = new(3.3f, 12.5f), Arch = new(12.6f, 7.65f), Stone = new(12.6f, 4.9f), Stall = new(18.5f, 13.3f), Crooked = new(10.3f, 11.5f);
+    internal static readonly Vector2 Gate = new(3.3f, 12.5f);
+    static readonly Vector2 Arch = new(12.6f, 7.65f), Stone = new(12.6f, 4.9f), Stall = new(18.5f, 13.3f), Crooked = new(10.3f, 11.5f);
     internal static readonly Vector2 Arrival = new(14f, 5.35f); // beside the warp stone: right in front of it the top of the arch hides him
 
     static readonly Color Lamplight = new(1f, 0.69f, 0.18f);

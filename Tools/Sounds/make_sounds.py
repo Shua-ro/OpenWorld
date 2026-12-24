@@ -360,6 +360,14 @@ SOUNDS = {
     tone([(0, 260), (.04, 125), (.25, 78)], hit(1.2, .3), "triangle", 1800),
     noise(hit(.4, .2), low=[(0, 1500), (.2, 300)], at=.01)]
     + bell(1900, .1, .3, .05) + bell(2350, .06, .25, .12) + [noise(hit(.18, .03), low=5000, high=1500, at=.08 + i * .06) for i in range(3)]),
+ "Rummage": ("Story", "Elda feels about under the counter for the sword", -26, 1, lambda r: [
+    noise(swell(.5, .06, .1), low=[(0, 900), (.16, 1800)], high=250, grain=8000, at=a) for a in (0, .2, .42)]
+    + [noise(hit(.8, .05), low=[(0, 2600), (.05, 600)], grain=9000, at=a) for a in (.12, .3, .52)]
+    + [tone([(0, 210), (.06, 110)], hit(.7, .09), "triangle", 1300, a) for a in (.12, .3, .52)] + bell(1500, .06, .12, .34)),
+ "Steel": ("Story", "She pulls the sword out", -22, 1, lambda r: [
+    noise(swell(.7, .16, .1), low=[(0, 3500), (.2, 9000), (.26, 6000)], high=1800),
+    tone([(0, 1500), (.2, 2900)], swell(.14, .17, .06), "square", 7000, duty=.25)]
+    + bell(2100, .3, .7, .19) + bell(3150, .14, .5, .19)),
 }
 
 # These play round and round: the last seconds are laid over the first ones, so no seam is heard.

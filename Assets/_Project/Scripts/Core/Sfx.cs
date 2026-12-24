@@ -14,7 +14,7 @@ public enum Sound
     BossWake, BossHit, BossWarn, BossJump, BossLand, BossSpit, Splat, BossRush, BossSplit, BossDie, BossBurst,
     DropRare, DropUnique,
     Mist, StoneCut, Static,
-    Door, Lock, Punch, Slam,
+    Door, Lock, Punch, Slam, Rummage, Steel,
 }
 
 /// <summary>

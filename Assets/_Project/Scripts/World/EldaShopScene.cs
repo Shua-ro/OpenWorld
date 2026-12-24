@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Parts 5 to 7 of Ashford_Script.md in Elda's shop: she locks the door, grabs him by the collar, punches him, slams the counter
-/// and hears about the slimes. It plays once, right after <see cref="AshfordScene"/>; the flag <see cref="Over"/> is set at its end.
-/// Closed halfway, or in a save from before this existed, it starts from part 5 as soon as he is in the shop.
-/// Afterwards she stands behind the counter. The words are in Dialogue/Ashford_5 to 7; AshfordStoryBuilder places everything.
+/// Parts 5 to 8 of Ashford_Script.md in Elda's shop: she locks the door, grabs him by the collar, punches him, slams the counter
+/// and hears about the slimes (then the flag <see cref="Over"/> is set), takes her sword and drags him out by his hood
+/// (<see cref="GateScene.Dragged"/>); <see cref="GateScene"/> goes on in the square. It plays once, right after <see cref="AshfordScene"/>.
+/// Closed halfway, it starts from part 5 or part 8 as soon as he is in the shop; so do saves that ended after part 7.
+/// Afterwards she is at the gate and the shop is empty. The words are in Dialogue/Ashford_5 to 8; AshfordStoryBuilder places everything.
 ///
 /// Her pictures (Tools/Redesign/Elda_Actions/PROGRESS.md) have the times that belong to them: change both or neither.
-/// PART 8 (the sword, the drag to the gate) starts where <see cref="Over"/> is set.
 /// </summary>
 public class EldaShopScene : StoryScene
 {
@@ -34,13 +34,20 @@ public class EldaShopScene : StoryScene
     public Sprite[] pairCells;
     public Transform hisShadow;
 
+    [Header("Part 8")]
+    public Sprite[] sword;            // 0 stands, 1 bends down, 2 deep under the counter, 3 sword upright, 4 from the side
+    public DragPair drag;
+    public Vector2[] toHim;           // round the counter to his left side; the last is her place when she has his hood
+    public Vector2 heComesIn;         // from the door
+    public float dragLeft = 1.4f;
+
     [Header("Where he goes (his root)")]
     public Vector2 heStarts;
     public Vector2 hePunched, heTalks;
 
     [Header("Words")]
     public DialogueData shopTalk;
-    public DialogueData grabTalk, looseTalk, punchTalk, truthTalk, notLyingTalk, gateTalk, gradesTalk, slamTalk, slimesTalk;
+    public DialogueData grabTalk, looseTalk, punchTalk, truthTalk, notLyingTalk, gateTalk, gradesTalk, slamTalk, slimesTalk, doubtTalk, swordTalk, hoodTalk;
 
     const float Pixel = 1f / 48f;
     const float Calm = 0.11f, Angry = 0.09f;      // seconds a step picture
@@ -51,15 +58,16 @@ public class EldaShopScene : StoryScene
 
     Transform Her => elda.transform;
 
-    static bool Due => StoryFlags.Has(AshfordScene.Met) && !StoryFlags.Has(Over);
+    static bool TalkDue => StoryFlags.Has(AshfordScene.Met) && !StoryFlags.Has(Over);
+    static bool SwordDue => StoryFlags.Has(Over) && !StoryFlags.Has(GateScene.Dragged);
 
     void Awake()
     {
         pairAt = pair.transform.localPosition;
         hisShadowAt = hisShadow.localPosition;
         Rest();
-        Running = Due; // before the screen fades in
-        if (!Running) return;
+        Running = TalkDue || SwordDue; // before the screen fades in
+        if (!TalkDue) return;
         room.DoorIsOpen = true;
         Her.position = lockSpot;
         Pose(door[0]);
@@ -70,23 +78,36 @@ public class EldaShopScene : StoryScene
         if (!Running) yield break;
         while (Zones.Travelling || Hero == null || DialogueSystem.Instance == null)
         {
-            if (Hero != null) Waypoint.MovePlayer(heStarts);
+            if (Hero != null && TalkDue) Waypoint.MovePlayer(heStarts);
+            else if (Hero != null && Vector2.Distance(Hero.transform.position, heTalks) > 1f) Waypoint.MovePlayer(heComesIn);
             yield return null;
         }
-        yield return Careful(Play());
-        Finish();
+        if (TalkDue)
+        {
+            yield return Careful(Play());
+            ShowHero();
+            Rest();
+            StoryFlags.Set(Over); // only now: a save made before starts from part 5
+        }
+        yield return Careful(TakeTheSword());
+        yield return ScreenFade.To(1f, 0.6f);
+        Leave();
     }
 
     void OnDestroy() { if (Running) GiveBack(); }
 
     void LateUpdate() { if (Running) HideHud(); }
 
-    void Finish()
+    // The flag is set in the same moment, so no save falls in between: before it part 8 starts here again, after it in the square.
+    void Leave()
     {
         StopAllCoroutines(); // she may still be on her way if something went wrong
+        StoryFlags.Set(GateScene.Dragged);
+        Sfx.Play(Sound.Door);
+        if (Zones.Travel("Village", "Door_EldaShop")) return; // OnDestroy gives everything back
         Rest();
-        StoryFlags.Set(Over); // only now: a save made before starts from part 5
         GiveBack();
+        ScreenFade.Set(0f);
     }
 
     void GiveBack()
@@ -97,16 +118,17 @@ public class EldaShopScene : StoryScene
         Running = false;
     }
 
-    // As the room is when nothing happens: she stands behind the counter and looks at him.
+    // As the room is when nothing happens: she stands behind the counter and looks at him, until she has gone to the gate.
     void Rest()
     {
         room.DoorIsOpen = false;
-        elda.gameObject.SetActive(true);
+        elda.gameObject.SetActive(!StoryFlags.Has(GateScene.Dragged));
         elda.look = Vector2.zero;
         Pose(null);
         Her.position = counterSpot;
         arms.enabled = false;
         both.SetActive(false);
+        drag.End();
     }
 
     // ------------------------------------------------------------ the scene
@@ -201,6 +223,68 @@ public class EldaShopScene : StoryScene
         yield return Wait(0.4f);
         yield return Say(slimesTalk);
         yield return Wait(0.2f);
+    }
+
+    // 8. The sword, and his hood
+    IEnumerator TakeTheSword()
+    {
+        while (GamePause.IsPaused) yield return null;
+        yield return WalkHero(heTalks, 1.6f);
+        Hero.Movement.Lead(Vector2.zero);
+        Hero.Movement.Face(Vector2.up);
+        elda.look = Vector2.down;
+        yield return Wait(0.3f);
+        yield return Say(doubtTalk);
+
+        yield return AtCounter(1, 0.14f);
+        Sfx.Play(Sound.Rummage);
+        yield return AtCounter(2, 0.7f);
+        yield return AtCounter(1, 0.11f);
+        Sfx.Play(Sound.Steel);
+        yield return AtCounter(3, 0.7f);
+        yield return Say(swordTalk);
+
+        // Behind the counter nobody sees the sword; from its end on she holds it low. That picture has no steps: her skirt hides the feet.
+        yield return Walk(toHim[0], Angry);
+        elda.look = Vector2.right;
+        for (int i = 1; i < toHim.Length; i++)
+        {
+            bool last = i == toHim.Length - 1; // she stops short of him, or the sword would go through him, and jumps the rest
+            if (last) Hero.Movement.Face(Vector2.left); // he hears her coming
+            yield return WalkWithSword(toHim[i] + (last ? Vector2.left * 0.45f : Vector2.zero));
+        }
+        yield return Wait(0.15f);
+        Sfx.Play(Sound.Dash, 0.6f);
+        elda.gameObject.SetActive(false);
+        drag.Show(0);
+        drag.Put(toHim[toHim.Length - 1]);
+        yield return Wait(0.35f);
+        yield return Say(hoodTalk, line => drag.Show(line));
+        StartCoroutine(drag.Drag((Vector2)drag.transform.position + Vector2.left * dragLeft, 1, 4)); // and the screen goes black
+        yield return Wait(0.6f);
+    }
+
+    IEnumerator AtCounter(int cell, float seconds)
+    {
+        Pose(sword[cell]);
+        herShadow.gameObject.SetActive(false); // the counter hides it
+        yield return Wait(seconds);
+    }
+
+    IEnumerator WalkWithSword(Vector2 to)
+    {
+        Pose(sword[4]);
+        Vector2 at = Her.position;
+        int heard = 0;
+        for (float t = 0f; at != to; t += Time.unscaledDeltaTime)
+        {
+            int n = (int)(t / (3f * Angry));
+            if (n > heard) { heard = n; Sfx.Play(Zones.StepSound, 0.5f); }
+            at = Vector2.MoveTowards(at, to, Stride / (6f * Angry) * Time.unscaledDeltaTime);
+            Her.position = at + Vector2.up * (n % 2 * Pixel);
+            yield return null;
+        }
+        Her.position = to;
     }
 
     IEnumerator HeComesIn()

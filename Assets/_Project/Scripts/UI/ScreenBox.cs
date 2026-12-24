@@ -15,8 +15,10 @@ public class ScreenBox : MonoBehaviour
     public Sprite box;
     public Sprite divider;
     public TMP_FontAsset font;
+    [Tooltip("Two lines need a height of 96, each more 18.")]
+    public Vector2 plateSize = new Vector2(208f, 96f);
 
-    const float Width = 208f, Height = 96f, Bottom = 16f, DividerWidth = 136f, DividerTop = 35f, LinePause = 0.35f;
+    const float Bottom = 16f, DividerWidth = 136f, DividerTop = 35f, LinePause = 0.35f;
     const float TitleFoot = 27f, FirstFoot = 53f, LineStep = 18f; // where the letters stand, from the top of the box
     static readonly Color32 TitleInk = new(0xE2, 0xF7, 0xFF, 255), LineInk = new(0xBE, 0xE2, 0xFF, 255), Edge = new(0x0E, 0x28, 0x7C, 255);
     static readonly Vector2[] Around = { Vector2.left, Vector2.right, Vector2.up, Vector2.down, Vector2.zero }; // the letters themselves last
@@ -88,7 +90,7 @@ public class ScreenBox : MonoBehaviour
         var plate = Picture(canvas.transform, box, Image.Type.Tiled); // tiled: stretching would blur the scan lines
         plate.anchorMin = plate.anchorMax = plate.pivot = new Vector2(0.5f, 0f);
         plate.anchoredPosition = new Vector2(0f, Bottom);
-        plate.sizeDelta = new Vector2(Width, Height);
+        plate.sizeDelta = plateSize;
         var line = Picture(plate, divider, Image.Type.Sliced);
         line.anchorMin = line.anchorMax = line.pivot = new Vector2(0.5f, 1f);
         line.anchoredPosition = new Vector2(0f, -DividerTop);
@@ -119,7 +121,7 @@ public class ScreenBox : MonoBehaviour
         {
             var t = new GameObject("Text", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
             t.transform.SetParent(place, false);
-            t.rectTransform.sizeDelta = new Vector2(Width - 28f, 0f);
+            t.rectTransform.sizeDelta = new Vector2(plateSize.x - 28f, 0f);
             t.rectTransform.anchoredPosition = side;
             t.font = font;
             t.fontSize = size;
