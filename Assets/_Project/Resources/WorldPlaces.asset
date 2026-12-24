@@ -28,7 +28,7 @@ MonoBehaviour:
     altar: Waypoint_ToRoad
     trailFrom: WorldMap
     startsFound: 0
-    stoneFloor: 0
+    stoneFloor: 1
   - scene: DGrade
     name: The Dungeon
     at: {x: 448, y: 178}

@@ -189,6 +189,31 @@ public static class MapLook
         Debug.Log("[Map] Moving things done.");
     }
 
+    /// <summary>Cloud shadows and leaves by day and a little light on the hero at night, as on the map. For another zone; run 8 first.</summary>
+    internal static void ThingsForTown(DayNightLook look)
+    {
+        Remove(look.transform, "Day");
+        Remove(look.transform, "Night");
+        var day = Child(look.transform, "Day");
+        var night = Child(look.transform, "Night");
+        look.dayThings = day.gameObject;
+        look.nightThings = night.gameObject;
+        Quad(day, "CloudShadows", AssetDatabase.LoadAssetAtPath<Material>(Vfx + "Clouds.mat"), 900);
+        LeavesIn(day, AssetDatabase.LoadAssetAtPath<Material>(Vfx + "Leaves.mat"));
+        var his = DungeonBuilder.NewLight(night, "HeroLight", Vector2.zero, Moon, 0.16f, Light2D.LightType.Point);
+        his.pointLightInnerRadius = 0.5f;
+        his.pointLightOuterRadius = 3.5f;
+        his.falloffIntensity = 0.6f;
+        DungeonBuilder.SetLayers(his, SortingLayer.layers);
+        night.gameObject.SetActive(false);
+        EditorUtility.SetDirty(look);
+    }
+
+    internal static (VolumeProfile day, VolumeProfile night) Filters() =>
+        (AssetDatabase.LoadAssetAtPath<VolumeProfile>(Profiles + "Look_Day.asset"), AssetDatabase.LoadAssetAtPath<VolumeProfile>(Profiles + "Look_Night.asset"));
+
+    internal static Color SunColor => Sun;
+
     static void LeavesIn(Transform parent, Material look)
     {
         var p = Particles(parent, "Leaves", look, 950, 8f, 1.1f, 0.25f);

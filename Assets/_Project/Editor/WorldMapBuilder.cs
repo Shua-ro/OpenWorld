@@ -138,7 +138,7 @@ public static class WorldMapBuilder
             rows.Add(new WorldPlaces.Place { scene = scene, name = name, at = new Vector2(x, y), picture = Import(picture), altar = altar, trailFrom = trailFrom, startsFound = startsFound, stoneFloor = stoneFloor });
         }
         Add("WorldMap", "Forest Road", 292, 124, "place_road", "Waypoint_ToVillage", "", true);
-        Add("Village", "Ashford", 260, 240, "place_village", "Waypoint_ToRoad", "WorldMap");
+        Add("Village", "Ashford", 260, 240, "place_village", "Waypoint_ToRoad", "WorldMap", false, true);
         Add("DGrade", "The Dungeon", 448, 178, "place_dungeon", "Waypoint_ToRoad", "WorldMap", false, true);
         asset.places = rows.ToArray();
         EditorUtility.SetDirty(asset);

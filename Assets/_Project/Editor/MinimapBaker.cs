@@ -267,7 +267,8 @@ public static class MinimapBaker
         }
     }
 
-    static MinimapData Save(string sceneName, Color32[] pixels, int w, int h, Vector2Int min)
+    /// <summary>Also used by TownBuilder, whose zone has no tiles to bake.</summary>
+    internal static MinimapData Save(string sceneName, Color32[] pixels, int w, int h, Vector2Int min)
     {
         var map = new Texture2D(w, h, TextureFormat.RGBA32, false);
         map.SetPixels32(pixels);

@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MinimapData
   sceneName: Village
   map: {fileID: 2800000, guid: 78f03e998e55eeb4a802bd31955ac48b, type: 3}
-  worldMin: {x: -3, y: -3}
+  worldMin: {x: -1, y: -1}
   pixelsPerUnit: 2
