@@ -11,6 +11,19 @@ public class CameraFollow : MonoBehaviour
     public float smoothSpeed;
     public Vector3 offset;
 
+    Camera lens; // only the main camera stops at the edges of a zone, the minimap's doesn't
+
+    void Awake() { if (CompareTag("MainCamera")) lens = GetComponent<Camera>(); }
+
+    Vector3 Goal
+    {
+        get
+        {
+            Vector3 at = target.position + offset;
+            return lens != null && ZoneLimits.Current != null ? ZoneLimits.Current.Keep(at, lens) : at;
+        }
+    }
+
     void Start()
     {
         if (target == null && Player.Instance != null)
@@ -21,14 +34,13 @@ public class CameraFollow : MonoBehaviour
     public static void SnapAll()
     {
         foreach (var c in FindObjectsByType<CameraFollow>(FindObjectsSortMode.None))
-            if (c.target != null) c.transform.position = c.target.position + c.offset;
+            if (c.target != null) c.transform.position = c.Goal;
     }
 
     void LateUpdate()
     {
         if (target == null) return;
 
-        Vector3 desiredPosition = target.position + offset;
-        transform.position = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed * Time.deltaTime);
+        transform.position = Vector3.Lerp(transform.position, Goal, smoothSpeed * Time.deltaTime);
     }
 }

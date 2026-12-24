@@ -1,0 +1,51 @@
+using UnityEngine;
+
+/// <summary>
+/// The edges of a zone that is one closed picture (a town): the camera stops there, and nothing outside counts as a free spot.
+/// Zones without this have no edges.
+/// </summary>
+public class ZoneLimits : MonoBehaviour
+{
+    public static ZoneLimits Current { get; private set; }
+
+    public Rect area;
+    [Tooltip("Where things reappear that were dropped on a spot that is solid now (saves from before a zone was rebuilt).")]
+    public Vector2 lostThings;
+
+    [Tooltip("How big the hero is here. 0 = as everywhere else. The town is drawn for people as tall as their pictures (1).")]
+    public float heroSize;
+
+    Vector3 usualSize;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay() => Current = null;
+
+    // Zones come and go behind the black screen, so nobody sees him change.
+    void Awake()
+    {
+        Current = this;
+        if (heroSize <= 0f || Player.Instance == null) return;
+        usualSize = Player.Instance.transform.localScale;
+        Player.Instance.transform.localScale = new Vector3(heroSize, heroSize, usualSize.z);
+    }
+
+    void OnDestroy()
+    {
+        if (Current == this) Current = null;
+        if (usualSize != Vector3.zero && Player.Instance != null) Player.Instance.transform.localScale = usualSize;
+    }
+
+    /// <summary>The nearest spot for the middle of the camera at which it only sees the zone.</summary>
+    public Vector3 Keep(Vector3 at, Camera lens)
+    {
+        Vector2 half = new Vector2(lens.orthographicSize * lens.aspect, lens.orthographicSize);
+        at.x = Within(at.x, area.xMin + half.x, area.xMax - half.x);
+        at.y = Within(at.y, area.yMin + half.y, area.yMax - half.y);
+        return at;
+    }
+
+    // A window wider than the zone: the middle.
+    static float Within(float at, float from, float to) => from > to ? (from + to) / 2f : Mathf.Clamp(at, from, to);
+
+    void OnDrawGizmos() => Gizmos.DrawWireCube(area.center, area.size);
+}

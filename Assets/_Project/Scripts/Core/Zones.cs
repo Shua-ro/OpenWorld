@@ -160,7 +160,7 @@ public class Zones : MonoBehaviour
 
         if (Player.Instance.Movement != null) Player.Instance.Movement.Halt(true);
         Vector3 place = waypoint != null ? waypoint.transform.position : spawn != null ? spawn.transform.position : Vector3.zero;
-        if (at.HasValue && IsFree(at.Value)) place = at.Value;
+        if (at.HasValue && IsFree(at.Value + HeroBody())) place = at.Value;
         Waypoint.MovePlayer(place);
         SaveGame.Instance.Arrived(place);
         yield return null; // everything in the zone has started, and the camera has drawn it
@@ -176,9 +176,13 @@ public class Zones : MonoBehaviour
         GamePause.Release(this);
     }
 
+    // The middle of his collider, from his root. That is what has to fit, not his waist.
+    static Vector2 HeroBody() => Player.Instance.TryGetComponent(out CapsuleCollider2D body) ? body.offset * (Vector2)body.transform.localScale : Vector2.zero;
+
     /// <summary>Not inside a wall or tree: the zone may have been painted over since the game was saved.</summary>
     public static bool IsFree(Vector2 at)
     {
+        if (ZoneLimits.Current != null && !ZoneLimits.Current.area.Contains(at)) return false;
         foreach (var map in FindObjectsByType<TilemapCollider2D>(FindObjectsSortMode.None))
             if (!map.isTrigger && map.TryGetComponent(out Tilemap tiles) && tiles.HasTile(tiles.WorldToCell(at))) return false;
         Physics2D.SyncTransforms();
@@ -225,6 +229,18 @@ public class Zones : MonoBehaviour
     static void PutDropsBack(string zone)
     {
         if (!leftBehind.TryGetValue(zone, out var drops)) return;
+        // The place was rebuilt since: what would lie inside a wall moves to where he passes.
+        var edges = ZoneLimits.Current;
+        int lost = 0;
+        if (edges != null)
+            for (int i = 0; i < drops.Count; i++)
+            {
+                var d = drops[i];
+                if (IsFree(d.at)) continue;
+                d.at = edges.lostThings + new Vector2(lost % 5 - 2, -0.6f * (lost / 5));
+                drops[i] = d;
+                lost++;
+            }
         // Unknown items stay on the list.
         drops.RemoveAll(d => ItemLookup.FindItem(d.item) != null && ItemDropper.Spawn(ItemLookup.Make(d.item, d.roll), d.at, d.count));
     }
