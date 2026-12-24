@@ -277,15 +277,61 @@ public static class DungeonBuilder
         WaypointBuilder.Place(parent, "Waypoint_ToRoad", Altar, "the forest road", "WorldMap", "Waypoint_ToDungeon");
         PlaceChest(parent, new Vector2(13.5f, 23.8f), "Dungeon1", "Assets/_Project/Prefabs/Items/Weapons/sword_lvl2.prefab");
         foreach (var at in new Vector2[] { new(-5.5f, 20.5f), new(38.5f, 22.5f) }) Put(parent, PotionPath, at);
-        Slimes(parent, new(6.5f, 11.5f), new(4.5f, 13.5f));
-        Slimes(parent, new(17.5f, 13.5f), new(21.5f, 12.5f));
-        Slimes(parent, new(22.5f, 23.5f), new(25.5f, 22.5f));
+        // Corners to clear: their slimes, the floor before their bars, and bars on EVERY way ahead, so they don't show the right one.
+        RectInt[] first = { Entrance, ToCorner1, Corner1 },
+                  second = { Entrance, ToCorner1, Corner1, West1, West2, SideWest, ToHall, Hall },
+                  third = second.Concat(new[] { ToNorth, SideNorth, ToEast, SideEast, ToCorner3, Corner3 }).ToArray();
+        Corner(parent, "Corner 1", Slimes(parent, new(6.5f, 11.5f), new(4.5f, 13.5f)), first, Area(9, 10, 9, 12), Area(0, 10, 0, 12));
+        Corner(parent, "Hall", Slimes(parent, new(17.5f, 13.5f), new(21.5f, 12.5f)), second, Area(21, 16, 23, 16), Area(15, 16, 17, 16), Area(25, 9, 25, 11));
+        Corner(parent, "Corner 3", Slimes(parent, new(22.5f, 23.5f), new(25.5f, 22.5f)), third, Area(28, 21, 28, 23));
         Slimes(parent, new(-3.5f, 20.5f), new(15.5f, 22.5f)); // the side rooms
         BossBuilder.Place(parent, new Rect(Boss.x, Boss.y, Boss.width, Boss.height), new Vector2(BossDoor.center.x, Boss.y), BossDoor.width);
     }
 
     static Health[] Slimes(Transform parent, params Vector2[] places) =>
         places.Select(at => Put(parent, "Assets/_Project/Prefabs/Enemy/slime.prefab", at).GetComponentInChildren<Health>()).ToArray();
+
+    const string BarsArt = "Assets/_Project/Art/World/Dungeon/bars_";
+
+    static Sprite BarsSprite(string side, int w, int h)
+    {
+        EldaArtBuilder.Slice(BarsArt + side + ".png", new List<(string, Rect)> { ("bars_" + side, new Rect(0, 0, w, h)) }, SpriteAlignment.BottomCenter, new Vector2(0.5f, 0f));
+        return AssetDatabase.LoadAllAssetsAtPath(BarsArt + side + ".png").OfType<Sprite>().First();
+    }
+
+    static void Corner(Transform parent, string name, Health[] guards, RectInt[] before, params RectInt[] gates)
+    {
+        var corner = new GameObject("Bars of " + name).AddComponent<DungeonCorner>();
+        corner.transform.SetParent(parent, false);
+        corner.guards = guards;
+        corner.before = before.Concat(gates).Select(ToRect).ToArray();
+        corner.bars = gates.Select(g => Bars(corner.transform, g)).ToArray();
+    }
+
+    static Rect ToRect(RectInt r) => new Rect(r.x, r.y, r.width, r.height);
+
+    // Wide = seen from the front, 3 tiles in one picture. Tall = seen from the side, a row of posts.
+    static Collider2D Bars(Transform parent, RectInt tiles)
+    {
+        bool front = tiles.width > tiles.height;
+        var root = new GameObject(front ? "Bars" : "Bars (side)");
+        root.transform.SetParent(parent, false);
+        root.transform.position = new Vector3(tiles.center.x, tiles.y + (front ? 0.2f : 0f));
+        var picture = new GameObject("Picture").transform;
+        picture.SetParent(root.transform, false);
+        Sprite art = front ? BarsSprite("front", 96, 60) : BarsSprite("side", 12, 52);
+        for (float y = front ? 0f : 0.1f; y < (front ? 0.1f : tiles.height); y += 0.5f)
+        {
+            var post = new GameObject("Post");
+            post.transform.SetParent(picture, false);
+            post.transform.localPosition = new Vector3(0f, y);
+            Standing(post, art);
+        }
+        var box = root.AddComponent<BoxCollider2D>();
+        box.size = front ? new Vector2(tiles.width, 0.6f) : new Vector2(0.4f, tiles.height);
+        box.offset = new Vector2(0f, box.size.y / 2f);
+        return box;
+    }
 
     static GameObject Put(Transform parent, string prefab, Vector2 at)
     {
