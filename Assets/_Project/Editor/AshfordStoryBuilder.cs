@@ -262,7 +262,7 @@ public static class AshfordStoryBuilder
         both.position = s.punchSpot;
         both.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerName = "Players";
         s.both = both.gameObject;
-        s.pairCells = EldaShopBuilder.Grid(HerArt + "Pair_Collar.png", 12, 1, new Vector2(34f / 96f, 20f / 96f));
+        s.pairCells = EldaShopBuilder.Grid(HerArt + "Pair_Collar.png", 13, 1, new Vector2(34f / 96f, 20f / 96f));
         s.pair = TownBuilder.Picture(both, "Sprite", s.pairCells[0], both.position, "Players", 0);
         EldaShopBuilder.Shadow(both, "Shadow_Elda", Vector2.zero, 2);
         s.hisShadow = EldaShopBuilder.Shadow(both, "Shadow_Hero", new Vector2(27f / 48f, -2f / 48f), 4);

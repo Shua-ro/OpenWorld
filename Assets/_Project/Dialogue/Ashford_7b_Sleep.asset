@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   mustFinish: 1
   inTheDark: 1
+  goesOnAfter: 0
   lines:
   - speaker: Elda
     portrait: {fileID: 257820660, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}

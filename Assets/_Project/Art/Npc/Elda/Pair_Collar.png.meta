@@ -429,6 +429,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Pair_Collar_12
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.35416666, y: 0.20833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0714728560aa028448cddb5bd267444a
+      internalID: 622487647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -455,6 +477,7 @@ TextureImporter:
       Pair_Collar_09: -559826994
       Pair_Collar_10: 7753036080285586366
       Pair_Collar_11: -4169367453522301731
+      Pair_Collar_12: 622487647
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

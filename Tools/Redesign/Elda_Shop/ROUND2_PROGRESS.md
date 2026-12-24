@@ -1,4 +1,4 @@
-**FLASHBACK DONE** (commit "Ashford part 1: the memory comes and goes without a cut, yellow arrows to the three places"). Video: `Tools/Redesign/Elda_Shop/game/flashback.mp4` (no sound in it), strip: `game/flashback_strip.png`.
+**FLASHBACK DONE**, commit `0934c86`. Video: `Tools/Redesign/Elda_Shop/game/flashback.mp4` (no sound in it), strip: `game/flashback_strip.png`.
 
 # Slower story, ROUND 2 (Ashford parts 5 to 8, before the dungeon)
 Started 2026-12-24 21:21. Words and staging: `Ashford_Script.md` only. How it works: ARCHITECTURE.md, "Elda's shop".
@@ -55,3 +55,11 @@ A part starts again from its beginning: 5b goes back to the door being locked (p
 - **Yellow arrows** over the well, the bakery and the crooked lamp (asked by the user): at the edge of the screen when the place is outside, gone after the thought. Picture: `game/arrows.png`.
 - Checked in Play, no console errors: two different last places (lamp, bakery), High and Low, about 14 ms a frame in both; bag, map, F, dash, W, skills, Esc and Shift pressed all through the memory on Low: nothing opened, nothing hung, afterwards night, nobody there, Elda behind him, all pictures solid again. Not checked: the sound by ear; a walk to all three arrows by hand.
 - **Green edge:** taken out of `Swordsman_Faces.png` with `Elda_Actions/degreen.py`; alpha, size and eyes unchanged. The other `Swordsman_*.png` show the old hero, have no rim and were left alone. Before and after: `game/portrait_green_edge.png`.
+- **Elda's arm (version A, approved by the user):** new `Pair_Collar.png` with 13 cells, `Elda_Smile.png` made again; the new cell 12 (she has let go) shows for 0.16 s before cell 0. One run of part 5 and 5b: every pose in order, no console errors. Pictures: `game/elda_arm.png`; portrait without the green edge: `game/portrait_in_game.png`.
+
+## For Temper (not tested)
+- The silences and the flashback at reading speed, by hand; walking to all three yellow arrows.
+- All sound by ear: the crowd swelling and going dull in the flashback, the lamp, the counter slam.
+- A real New Game in one go up to the closed gate.
+- Esc and the pause menu while the arrows show; a game closed in the middle of the flashback.
+- Controller, a built .exe, other window sizes.

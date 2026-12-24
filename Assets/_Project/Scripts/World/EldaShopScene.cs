@@ -311,7 +311,8 @@ public class EldaShopScene : StoryScene
         yield return Silence(1.2f);
         yield return Outside(0f, 0.18f);
         yield return Silence(1.3f);
-        Together(0); // her hand slips from his collar
+        yield return Hold(12, 0.16f); // her hand slips from his collar
+        Together(0);
         yield return Silence(1.1f);
         Apart();
         elda.look = Vector2.up; // to the window
