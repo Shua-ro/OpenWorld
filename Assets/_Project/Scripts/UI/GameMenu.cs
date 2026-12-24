@@ -5,8 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The title screen (pick one of three saved heroes or start a new game) and the pause menu (Esc), and the
-/// settings both open. W/S or arrows choose, A/D change a setting, F/Enter/Space or a click confirms.
+/// The pause menu (Esc) and the settings, which the title opens too; TitleScreen has the title's own pages. W/S or arrows choose, A/D change a setting, F/Enter/Space or a click confirms.
 /// Lives in the Bootstrap scene; built by Tools > OpenWorld > Build Game Menu.
 /// </summary>
 public class GameMenu : MonoBehaviour
@@ -19,32 +18,26 @@ public class GameMenu : MonoBehaviour
     public class Row
     {
         public RectTransform box;
-        public Image border;            // empty for the plain "Quit"
-        public TMP_Text middle, top, bottom, action, delete;
+        public Image border;
+        public TMP_Text middle, top, bottom, action;
     }
 
     [Header("Set by the builder")]
     public CanvasScaler scaler;
-    public GameObject titlePanel, pausePanel, settingsPanel;
-    public Row[] titleRows, pauseRows;  // title: the slots, Settings, Quit. Pause: Resume, Settings, menu, quit
+    public TitleScreen title;
+    public GameObject pausePanel, settingsPanel;
+    public Row[] pauseRows;             // Resume, Settings, menu, quit
     public Row[] settingsRows;          // Sound, Screen, Back (Graphics is added in Awake). There top and bottom are the < and >, action is the value
     public Image[] volumePips;          // each in its own box, which takes the click
     public TMP_Text pauseNote;
-    public Image glow, air, hero;
-    public Sprite[] airFrames, heroFrames;
-    public Vector2 heroCell;            // top left of the hero's cell
 
     static readonly Color Cyan = new Color32(108, 207, 227, 255), Grey = new Color32(62, 60, 75, 255), Red = new Color32(226, 110, 98, 255);
-    static readonly Color Hot = new Color32(214, 250, 255, 255), Normal = new Color32(226, 214, 200, 255), Dim = new Color32(150, 146, 150, 255);
-
-    static readonly Color SettingsSolid = new Color32(14, 18, 34, 255), SettingsClear = new Color32(14, 18, 34, 200);
+    static readonly Color Hot = new Color32(214, 250, 255, 255), Dim = new Color32(150, 146, 150, 255);
 
     bool open, busyBefore;
-    int deleting = -1, cameFrom; // cameFrom: the row that opened the settings
+    int cameFrom; // cameFrom: the row that opened the settings
     readonly MenuChooser chooser = new();
-    RectTransform[] titleBoxes, pauseBoxes, settingsBoxes;
-    readonly SaveFiles.State[] states = new SaveFiles.State[SaveFiles.Slots];
-    readonly SaveData[] saves = new SaveData[SaveFiles.Slots];
+    RectTransform[] pauseBoxes, settingsBoxes;
 
     /// <summary>What was picked on the title screen: the slot, and its save (null = new game).</summary>
     public int PickedSlot { get; private set; } = -1;
@@ -55,11 +48,10 @@ public class GameMenu : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        titlePanel.SetActive(false);
+        title.gameObject.SetActive(false);
         pausePanel.SetActive(false);
         settingsPanel.SetActive(false);
         AddGraphicsRow();
-        titleBoxes = Boxes(titleRows);
         pauseBoxes = Boxes(pauseRows);
         settingsBoxes = Boxes(settingsRows);
     }
@@ -88,85 +80,25 @@ public class GameMenu : MonoBehaviour
 
     // ------------------------------------------------------------ title
 
-    /// <summary>Shows the title and waits until a slot is picked. Leaves the screen black.</summary>
+    /// <summary>Shows the title and waits until a game is picked. Leaves the screen black.</summary>
     public IEnumerator Title()
     {
-        PickedSlot = -1;
-        ReadSlots();
-        chooser.Begin(Newest());
-        Show(titlePanel);
-        ScreenFade.Set(0f); // the panel covers everything itself
-        while (PickedSlot < 0)
-        {
-            Fit();
-            AnimateAltar();
-            if (settingsPanel.activeSelf) SettingsInput();
-            else TitleInput();
-            yield return null;
-        }
+        open = true;
+        Fit();
+        ScreenFade.Set(0f); // the title covers everything itself
+        yield return title.Run(this);
+        PickedSlot = title.PickedSlot;
+        PickedSave = title.PickedSave;
+        PickedHero = title.PickedHero;
         ScreenFade.Set(1f);
-        titlePanel.SetActive(false);
         open = false;
-    }
-
-    void ReadSlots()
-    {
-        for (int i = 0; i < saves.Length; i++) states[i] = SaveFiles.Read(i, out saves[i]);
-    }
-
-    int Newest()
-    {
-        int best = -1;
-        for (int i = 0; i < saves.Length; i++)
-            if (saves[i] != null && (best < 0 || string.CompareOrdinal(saves[i].savedAt, saves[best].savedAt) > 0)) best = i;
-        for (int i = 0; best < 0 && i < saves.Length; i++)
-            if (states[i] == SaveFiles.State.Empty) best = i;
-        return Mathf.Max(0, best);
-    }
-
-    void TitleInput()
-    {
-        if (deleting >= 0)
-        {
-            // Needs its own key, and a double click lands on Keep: nobody deletes a hero by accident.
-            bool yes = GameInput.ClickPressed && Over(titleRows[deleting].action.rectTransform);
-            if (GameInput.DeletePressed || yes) { SaveFiles.Delete(deleting); ReadSlots(); deleting = -1; Draw(); Sfx.Play(Sound.Click); }
-            else if (GameInput.CancelPressed || GameInput.ClickPressed) { deleting = -1; Draw(); Sfx.Play(Sound.Click); }
-            return;
-        }
-
-        bool filled = chooser.Selected < saves.Length && states[chooser.Selected] != SaveFiles.State.Empty;
-        bool overDelete = filled && Over(titleRows[chooser.Selected].delete.rectTransform);
-        if (filled && (GameInput.DeletePressed || (overDelete && GameInput.ClickPressed))) { deleting = chooser.Selected; Draw(); Sfx.Play(Sound.Click); return; }
-
-        if (!chooser.Choose(titleBoxes, Draw)) return;
-        if (chooser.Selected == saves.Length) { OpenSettings(); return; }
-        if (chooser.Selected > saves.Length) { Quit(); return; }
-        if (saves[chooser.Selected] == null && states[chooser.Selected] != SaveFiles.State.Empty) { Sfx.Play(Sound.Refused); return; } // only Delete works on it
-        Sfx.Play(Sound.Click);
-        PickedSave = saves[chooser.Selected];
-        PickedSlot = chooser.Selected;
-    }
-
-    void AnimateAltar()
-    {
-        bool slot = chooser.Selected < saves.Length;
-        glow.enabled = air.enabled = slot;
-        air.sprite = airFrames[(int)(Time.unscaledTime * 8f) % airFrames.Length];
-        hero.enabled = slot && saves[chooser.Selected] != null && deleting < 0;
-        ShowHero(heroFrames[(int)(Time.unscaledTime * 8f) % heroFrames.Length]);
-    }
-
-    void ShowHero(Sprite frame)
-    {
-        if (hero.sprite != frame) hero.sprite = frame;
     }
 
     // ------------------------------------------------------------ pause
 
     void Update()
     {
-        if (titlePanel.activeSelf) return; // Title() runs it
+        if (OnTitle) return; // TitleScreen runs it
         if (open)
         {
             Fit();
@@ -216,7 +148,7 @@ public class GameMenu : MonoBehaviour
         GamePause.Release(this);
     }
 
-    static void Quit()
+    public static void Quit()
     {
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false; // SaveGame saves on the way out
@@ -227,15 +159,15 @@ public class GameMenu : MonoBehaviour
 
     // ------------------------------------------------------------ settings
 
-    void OpenSettings()
+    bool OnTitle => title.gameObject.activeSelf;
+    public bool SettingsOpen => settingsPanel.activeSelf;
+
+    public void OpenSettings()
     {
         Sfx.Play(Sound.Click);
         cameFrom = chooser.Selected;
         chooser.Begin(0);
-        // The title stays underneath (it runs this); the pause menu steps aside, the game shows through.
-        bool title = titlePanel.activeSelf;
-        if (!title) pausePanel.SetActive(false);
-        settingsPanel.GetComponent<Image>().color = title ? SettingsSolid : SettingsClear;
+        if (!OnTitle) pausePanel.SetActive(false); // what is behind shows through
         settingsPanel.SetActive(true);
         DrawSettings();
         Draw();
@@ -245,12 +177,12 @@ public class GameMenu : MonoBehaviour
     {
         Sfx.Play(Sound.Click);
         settingsPanel.SetActive(false);
-        if (!titlePanel.activeSelf) pausePanel.SetActive(true);
+        if (!OnTitle) pausePanel.SetActive(true);
         chooser.Begin(cameFrom);
         Draw();
     }
 
-    void SettingsInput()
+    public void SettingsInput()
     {
         if (GameInput.CancelPressed) { CloseSettings(); return; }
 
@@ -297,50 +229,24 @@ public class GameMenu : MonoBehaviour
     void Show(GameObject panel)
     {
         open = true;
-        deleting = -1;
         Fit();
         panel.SetActive(true);
         Draw();
     }
 
     // Whole screen pixels per art pixel, like the pixel-perfect camera.
-    void Fit() => scaler.scaleFactor = Mathf.Max(1, Mathf.Min(Screen.width / 640, Screen.height / 360));
+    public void Fit() => scaler.scaleFactor = Mathf.Max(1, Mathf.Min(Screen.width / 640, Screen.height / 360));
 
     static bool Over(RectTransform box) => MenuChooser.Over(box);
 
     void Draw()
     {
-        bool settings = settingsPanel.activeSelf, title = titlePanel.activeSelf && !settings;
-        var rows = settings ? settingsRows : title ? titleRows : pauseRows;
+        var rows = SettingsOpen ? settingsRows : pauseRows;
         for (int i = 0; i < rows.Length; i++)
         {
-            Row row = rows[i];
             bool on = i == chooser.Selected;
-            if (row.border != null) row.border.color = !on ? Grey : deleting == i ? Red : Cyan;
-            row.middle.color = on ? Hot : Dim;
-            if (title && i < saves.Length) DrawSlot(row, i, on);
+            rows[i].border.color = on ? Cyan : Grey;
+            rows[i].middle.color = on ? Hot : Dim;
         }
-    }
-
-    void DrawSlot(Row row, int i, bool on)
-    {
-        SaveData save = saves[i];
-        bool asking = deleting == i, filled = states[i] != SaveFiles.State.Empty;
-        string name = save != null ? HeroName.Clean(save.heroName) : "";
-        row.top.text = save == null ? "" : name != "" ? $"{name}  Level {save.level}" : $"Level {save.level} Swordsman";
-        row.top.color = on ? Hot : Normal;
-        row.bottom.text = asking ? "Delete for good?" : save != null ? $"{Zones.NameOf(save.zone)}  {Played(save.seconds)}" : "";
-        row.bottom.color = asking ? Red : Dim;
-        row.action.text = asking ? "Del  Yes, delete" : save != null && on ? "F  Continue" : "";
-        row.delete.text = asking ? "Keep" : filled && on ? "Delete" : "";
-        row.delete.color = asking ? Hot : Dim;
-        row.middle.text = asking || save != null ? "" : states[i] == SaveFiles.State.Newer ? "Save from a newer version"
-                        : filled ? "This save can't be read" : "New game";
-    }
-
-    static string Played(float seconds)
-    {
-        int minutes = Mathf.Max(1, (int)(seconds / 60f));
-        return minutes < 60 ? $"{minutes} min" : $"{minutes / 60} h {minutes % 60} min";
     }
 }

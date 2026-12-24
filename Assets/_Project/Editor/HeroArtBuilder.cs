@@ -40,14 +40,6 @@ public static class HeroArtBuilder
     public static Sprite Picture() =>
         AssetDatabase.LoadAllAssetsAtPath(Folder + "Body.png").OfType<Sprite>().FirstOrDefault(s => s.name == "Body_picture");
 
-    /// <summary>Stand, breathe, blink: 4 seconds at the title screen's 8 frames a second.</summary>
-    public static Sprite[] MenuFrames()
-    {
-        var body = Frames("Body");
-        return new[] { (0, 8), (1, 5), (0, 8), (1, 5), (0, 5), (2, 1) }
-            .SelectMany(p => Enumerable.Repeat(body[p.Item1], p.Item2)).ToArray();
-    }
-
     [MenuItem("Tools/OpenWorld/Build Hero Art")]
     static void Build()
     {
@@ -169,14 +161,6 @@ public static class HeroArtBuilder
         sword.sortingLayerID = body.sortingLayerID;
         sword.sortingOrder = body.sortingOrder + 1;
         sword.enabled = false;
-
-        foreach (var menu in All<GameMenu>(scene))
-        {
-            menu.heroFrames = MenuFrames();
-            menu.hero.rectTransform.sizeDelta = new Vector2(64f, 64f);
-            menu.hero.rectTransform.anchoredPosition = menu.heroCell;
-            EditorUtility.SetDirty(menu);
-        }
         Close(scene, opened);
     }
 
