@@ -263,5 +263,13 @@ Seen on 2026-12-24 in the editor at 1920x1080 by script: from the clearing's war
 - [ ] Other window sizes: the camera moving in and jumping back
 - [ ] With another sword, or none, in his hand
 
+## Ashford, walking townspeople and the small stall
+Tested by script in the editor on 2026-12-24 (results in `Tools/Redesign/Townspeople/PROGRESS.md`).
+- [ ] By eye: the walks look natural, no sliding feet, nobody seems to walk on the spot
+- [ ] By hand: running, dashing and swinging the sword into a walker
+- [ ] Saving and loading while standing on a walker's way or first stop
+- [ ] Things dropped on a walker's way can still be picked up
+- [ ] Frame rate in a built game
+
 ## Built game
 - [ ] A built .exe: a whole New Game to Ashford, with the smoke, water, tips and the blue screen
