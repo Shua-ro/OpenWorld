@@ -216,6 +216,16 @@ The first minutes of a new game, all in `WorldMap`. The story words are locked i
 - **Tips:** `UI/TipBox` draws one tip at the top of the screen and never stops the game. `TipBox.Show` every frame it is needed, `TipBox.Hide` after. Key names come from `GameInput`.
 - **Blue screen:** `World/LevelScreen` is only the picture and his jump back. `UI/ScreenBox` is the blue text box: it knows no words and can be reused (`yield return box.Play("TITLE", "line", "line")`, the caller holds the pause). `ClearingScene.BlueScreen` sets the order. It plays once (`Clearing_Screen`); a game closed in the middle plays it again.
 
+### Ashford (`Village`)
+The outside of the town. **Tools > OpenWorld > Ashford > Build Town** (`Editor/TownBuilder.cs`) builds it from the layout tables at the top of the file (tiles, y down from the top left; in Unity that is `x, 22 - y`) and the art in `Art/World/Ashford`. Running it again replaces the town, including changes made by hand.
+
+- **Edges:** `World/ZoneLimits` holds the size of the map. The camera stops there, and a save made outside it or inside a wall starts at the arrival spot. Dropped items that now lie in a wall move to `lostThings`. Zones without `ZoneLimits` have no such edges.
+- **Hero size:** elsewhere the hero is shown at 1.5 times his picture. Ashford is drawn for size 1, so `ZoneLimits.heroSize` sets that while he is there.
+- **Day and evening:** `World/Town` switches light, shadows and lamps. The first visit straight from the clearing is in the evening (flag `Ashford_FirstEvening`). Once he leaves (`Ashford_Day`), and in older saves, it is day.
+- **The gate:** `World/GateAura` moves the light, mist, stones, motes and portal, and dims the ground. It leads nowhere. On Low graphics the glow and its moving parts are off; the dimmed ground, the turning portal and the lamps stay.
+- **Sprite shaders:** `GroundDim` and `PlainGlow` (`Art/VFX`) show how. In Unity 6 a SpriteRenderer's colour comes from `unity_SpriteColor`, not from the vertices.
+- **Elda** is in the scene but hidden. The east and south roads stop at the map's edge.
+
 ### Map look and draw order
 - **Draw order** is y + z of a thing's root, so what stands lower on the screen is in front. A root that isn't at the feet carries the difference as z: `SortAtFeet` on characters, `Editor/MapSorting.cs` for trees and props. Pebbles lie flat under everybody.
 - **Solid stones:** stones from about knee height up have a base about 70% as deep as they look. Pebbles are walkable.
@@ -267,11 +277,11 @@ The dungeon has **no entrance for new players** until Ashford's story is built. 
 3. Read keys through `GameInput`. Add a new binding there if you need one.
 
 ### Add a new zone
-1. Make a scene with a `World` grid (copy Village and rename it is easiest), a `Global Light 2D` and an object tagged `RespawnPoint`.
+1. Make a scene with a `World` grid (copy DGrade and rename it is easiest), a `Global Light 2D` and an object tagged `RespawnPoint`. To stop the camera at the map's edge, add a `ZoneLimits`.
 2. Add it to the build's scene list (File > Build Profiles).
 3. Place a `Waypoint` in each of the two scenes. On each, set `destinationScene` to the other scene and `arriveAt` to the name of the waypoint there.
 4. Add a row to `Resources/WorldPlaces.asset`: scene, name, place on the map, a 76x58 picture, the altar to arrive on, and `stoneFloor` for stone footsteps. The map, the save slots and the step sounds all read it.
-5. The minimap is baked when you save the scene (or with **Tools > OpenWorld > Bake Minimap**). A zone without a `ForestArea` tilemap counts as indoors: `Ground` tiles are floor, tilemaps whose name starts with `Wall` are stone.
+5. The minimap is baked when you save the scene (or with **Tools > OpenWorld > Bake Minimap**). A zone without a `ForestArea` tilemap counts as indoors: `Ground` tiles are floor, tilemaps whose name starts with `Wall` are stone. Ashford has no tilemaps; Build Town makes its minimap.
 
 ## 7. Phase 2: next steps (need the Unity editor)
 
