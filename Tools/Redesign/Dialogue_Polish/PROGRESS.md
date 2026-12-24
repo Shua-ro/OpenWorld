@@ -6,6 +6,9 @@
 
 **Open:** a real playthrough by hand (speed, feel, sound), a built .exe, long names. In a 4:3 window the camera shows the blue outside the map: older, not the box.
 
+**Words (Story Director, 2026-12-24):** parts 1 to 4 and the clearing are correct, speakers and thoughts too. Parts 5 to 8: the nine old lines in `WORDS_CHECK.md` all go in round 2, and "No. I do not believe you." moves from `Ashford_8_Doubt` to the night (7b); part 8 then opens with her pulling out the sword.
+**Waiting for the user:** in part 2 her face shows before he turns around, which spoils "....Elda...?". Picture `7_Before_He_Turns.png`: a dark shape until he turns. Same question for the talk in the dark in 7b (round 2). Not built.
+
 ## What is wrong (seen in `Elda_Shop/game/round1` and the code)
 - `Panel` is cut 6 px from the edge (`Sprite("Panel", 6)`), its corners are about 9 px: they get smeared. The ornament of `Title_Panel_1` is stretched too, and the name is drawn over it.
 - The frame is drawn at twice the pixel size of words and world (`ArtScale` 0.5), two frames inside each other. One short line in a box 288 px high.
@@ -25,3 +28,6 @@
 Mockups: `python Tools/Redesign/Dialogue_Polish/mock.py` and `motion.py` from the repo root. The ground behind the old box is pieced together from the other real shots; a strip at the far left is mirrored.
 Not allowed: full-screen faces, zoom on portraits, retouched faces, changed words.
 
+
+## Dark shape: DONE (2026-12-24)
+The user said "dark". While the speaker is "???" the face is a dark shape; it shows in the next conversation without "???" (part 2: "....Elda...?"). Played parts 1 to 3 in Unity: right, no errors. Picture: `game/6_dark_shape.png`. This replaces the waiting question above.

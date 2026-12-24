@@ -64,7 +64,7 @@ public class DialogueSystem : MonoBehaviour
     // Faces seen since the zone was loaded: whoever takes part again is there from the first line on.
     string otherName;
     Sprite otherPicture, heroPicture;
-    bool otherHere, heroHere;
+    bool otherHere, heroHere, otherHidden; // hidden: a dark shape while the name is still "???"
     float closedAt = float.NegativeInfinity;
     Canvas canvas;
 
@@ -169,7 +169,7 @@ public class DialogueSystem : MonoBehaviour
         var picture = playerTalks || l.portrait != null ? l.portrait : npcPortrait;
         bool hasFace = SpeakerFace.Fits(picture);
         if (hasFace && playerTalks) heroPicture = picture;
-        else if (hasFace) { otherPicture = picture; otherName = who; otherHere = true; }
+        else if (hasFace) { otherPicture = picture; otherName = who; otherHere = true; otherHidden = l.speaker == "???"; }
         if (thinking) { if (hasFace) thinkFace.Show(picture, true); else thinkFace.Hide(); PlaceChoices(96); }
         else
         {
@@ -177,7 +177,7 @@ public class DialogueSystem : MonoBehaviour
             // Nobody listens beside a speaker without a face: the name would seem to belong to the wrong one.
             bool left = hasFace && (playerTalks || heroHere && heroPicture != null), right = hasFace && (!playerTalks || otherHere);
             if (left) heroFace.Show(heroPicture, playerTalks); else heroFace.Hide();
-            if (right) otherFace.Show(otherPicture, !playerTalks); else otherFace.Hide();
+            if (right) otherFace.Show(otherPicture, !playerTalks, otherHidden); else otherFace.Hide();
             Arrange(left, right, hasFace && !playerTalks);
         }
         bubble.gameObject.SetActive(!thinking && !hasFace && !playerTalks && figureLook != null);
@@ -213,6 +213,7 @@ public class DialogueSystem : MonoBehaviour
     void MeetFaces()
     {
         heroHere = otherHere = false;
+        otherHidden = System.Array.Exists(data.lines, l => l.speaker == "???"); // the next talk shows the face
         Sprite first = null;
         foreach (var l in data.lines)
         {

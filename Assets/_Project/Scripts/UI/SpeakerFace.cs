@@ -25,13 +25,15 @@ public class SpeakerFace : MonoBehaviour
 
     public void Hide() => gameObject.SetActive(false);
 
-    public void Show(Sprite picture, bool speaks)
+    /// <param name="hidden">Only a dark shape: nobody has seen this one yet.</param>
+    public void Show(Sprite picture, bool speaks, bool hidden = false)
     {
         bool fresh = !gameObject.activeSelf;
         gameObject.SetActive(true);
         if (fresh) Alpha(old, 0f);
-        else if (face.sprite != picture) { Put(old, face.sprite); Alpha(old, 1f); }
+        else if (face.sprite != picture || face.color != Tint(hidden)) { Put(old, face.sprite); old.color = face.color; Alpha(old, 1f); }
         Put(face, picture);
+        face.color = Tint(hidden);
         shadeGoal = speaks ? 0f : ListenerShade;
         if (fresh && shade != null) Alpha(shade, shadeGoal);
     }
@@ -41,6 +43,8 @@ public class SpeakerFace : MonoBehaviour
         if (old.color.a > 0f) Alpha(old, Mathf.MoveTowards(old.color.a, 0f, dt / FadeTime));
         if (shade != null) Alpha(shade, Mathf.MoveTowards(shade.color.a, shadeGoal, dt / FadeTime * ListenerShade));
     }
+
+    static Color Tint(bool hidden) => hidden ? Color.black : Color.white;
 
     static void Put(Image image, Sprite picture)
     {

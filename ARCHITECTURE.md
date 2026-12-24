@@ -205,6 +205,7 @@ In a conversation the hero's face is on the left and the other one on the right;
 **How the box behaves** (`DialogueSystem`; mockups and choices: `Tools/Redesign/Dialogue_Polish/PROGRESS.md`):
 - **Thoughts:** a line that begins with "(" has no box, only his face and the words over a dark fade. Nothing to set.
 - **Who is there:** the hero from the first line on if he has one in the conversation; someone else from their first line on. Pieces of one talk less than 10 s apart keep both. Forgotten when a zone loads.
+- **"???"** as the speaker makes the face a dark shape. It shows in the next conversation without "???": in Ashford part 2 when he has turned around.
 - **Someone without a face** gets a small bubble over the figure: `StoryScene.Say(talk, onLine, who)`; an `NpcDialogue` does it by itself.
 - **Movement** runs on unscaled time and never holds up a key. `QuitDialogue` lets the box fade; `CloseNow` is for death and travelling, where it must be gone at once.
 - **Light:** no flat grey any more; the picture gets darker away from the hero (or from the middle between him and a speaker with a bubble).
