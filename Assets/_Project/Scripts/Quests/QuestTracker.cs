@@ -6,13 +6,14 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The list on the right, under the minimap: what the player has to do. It only shows what <see cref="Quests"/> says and makes itself.
+/// The list on the right, a bit above the middle of the screen: what the player has to do. It only shows what <see cref="Quests"/> says and makes itself.
 /// A new quest slides in; a step that is done lights up, then the next one slides in. What changes while the list can't be seen
 /// is simply right when it comes back. It has a canvas of its own, because in Ashford's first scene he walks without the HUD.
 /// Sounds for a new or finished quest belong to the events of Quests, not here.
 /// </summary>
 public class QuestTracker : MonoBehaviour
 {
+    const float FromTop = 0.36f; // where the first title stands: this part of the screen's height from the top (0.5 = the middle)
     const float Side = 6f, Under = 6f, Wide = 190f, FadeOver = 60f, Between = 7f, Slide = 20f; // canvas pixels
     const float Bottom = 60f;                                              // stays free for the hotbar
     const float FadeTime = 0.2f, SlideTime = 0.3f, DoneTime = 1.1f, PulseTime = 0.8f;
@@ -211,17 +212,17 @@ public class QuestTracker : MonoBehaviour
 
     // ------------------------------------------------------------ where everything stands
 
-    // Under the minimap. Where there is none (a room, or the HUD is away) at the top.
+    // Always at the same height, a bit above the middle; longer lists grow downwards. Only a minimap that reaches lower pushes it down.
     void Place()
     {
         float scale = scaler.scaleFactor = Mathf.Max(1, Mathf.Min(Screen.width / 640, Screen.height / 360));
         if (minimap == null) minimap = FindAnyObjectByType<MinimapUI>();
-        float top = Side;
+        float top = Mathf.Round(Screen.height / scale * FromTop);
         if (minimap != null && minimap.frame != null && minimap.frame.activeInHierarchy && HudIsOn)
         {
             var corners = new Vector3[4];
             ((RectTransform)minimap.frame.transform).GetWorldCorners(corners);
-            top = Mathf.Round((Screen.height - corners[0].y) / scale) + Under;
+            top = Mathf.Max(top, Mathf.Round((Screen.height - corners[0].y) / scale) + Under);
         }
         shade.anchoredPosition = new Vector2(0f, -top + 4f);
         list.anchoredPosition = new Vector2(-Side, -4f);

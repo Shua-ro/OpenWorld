@@ -18,6 +18,7 @@ They are in `Assets/_Project/Resources/Quests` and can be changed in the Inspect
 - "Talk to Elda" starts with `Ashford_ShopTalk` + `Ashford_Day`, not with `Ashford_Morning`. So it also comes in older saves that left town before the night was written.
 - "Defeat Old Gulper" is finished by `Boss_OldGulper`. An old save that already beat him never sees this quest. Decide when the gate opens.
 - From another zone the arrow only knows doors that lead straight to the target. On the road there is no arrow, only the text.
+- The list stands a bit above the middle of the screen (the user, 2026-12-25). One number: `FromTop` at the top of `QuestTracker.cs`.
 - Arrows at the edge of the screen stay clear of the minimap, the list, the health bar and the hotbar.
 - Build Quests never changes a quest that exists.
 

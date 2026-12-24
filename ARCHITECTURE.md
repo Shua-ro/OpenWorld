@@ -195,7 +195,7 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 `HealthGlobeUI` and `ExpBarUI` (HUD, event driven), `DialogueSystem` (NPC box), `RespawnManager` (death screen, respawn), `DungeonEntryScreen` (the "enter dungeon?" panel, not used now), `FloatingText.Show(place, words, colour)` (words that rise and fade), `BossBar.Instance.Show(name, health)` / `Hide()` (a boss's name and life above the hotbar; **Tools > OpenWorld > Build Boss Bar**).
 
 ### Quests (`Quests/`)
-The list on the right under the minimap and the yellow arrows. A quest is data: one `QuestData` asset in `Resources/Quests`. No quest has code of its own.
+The list on the right, a bit above the middle of the screen (`QuestTracker.FromTop`), and the yellow arrows. A quest is data: one `QuestData` asset in `Resources/Quests`. No quest has code of its own.
 
 - `Quests` works out from `StoryFlags` which quests are active and on which step, each time a flag is set. **Nothing about quests is saved**, so old saves are on the right step by themselves. After loading only `Quests.Loaded` is raised, so nothing counts twice.
 - **Events:** `Quests.Started`, `GoalDone`, `StepDone`, `Finished`. They are raised only for what happens during play. Sounds, rewards and affinity belong there later; a quest log can read `Quests.Active`.
