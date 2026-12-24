@@ -61,7 +61,6 @@ public static class AshfordStoryBuilder
             Spot("Ashford_SawBakery", 6.4f, 7.6f, 9.2f, 8.4f, 1.25f, "Ashford_1_Bakery", "(The bakery.)", "(...It smells like bread. It never smelled like anything before.)"),
             Spot("Ashford_SawLamp", 10.1f, 11.3f, 10.5f, 11.5f, 1.1f, "Ashford_1_Lamp", "(The crooked lamp. Still on.)", "(Give it an hour.)"),
         };
-        s.closeUp = faces["Swordsman_shocked"]; // the nearest there is to a blank shock
         s.inTheWay = new[] { town.Find("Things"), town.Find("Buildings") };
 
         // Only her walking sheet, so she never changes size or place between standing and walking.
@@ -97,7 +96,8 @@ public static class AshfordStoryBuilder
         s.crowd = noise.gameObject.AddComponent<CrowdNoise>();
 
         // No face: the close-up is on the screen.
-        s.shockTalk = Talk("Ashford_1_Shock", ("You", "", "(...I've stood here a thousand times.)"), ("You", "", "(No. I haven't.)"), ("You", "", "(...Not like this.)"));
+        // "shocked" is the nearest there is to a blank shock
+        s.shockTalk = Talk("Ashford_1_Shock", ("You", "shocked", "(...I've stood here a thousand times.)"), ("You", "shocked", "(No. I haven't.)"), ("You", "shocked", "(...Not like this.)"));
         s.voiceTalk = Talk("Ashford_2_Elda", // her name in the file's name: the box gives "???" her voice
             ("???", "shop_smile", "You must be new here."),
             ("You", "serious", "Something like that."),

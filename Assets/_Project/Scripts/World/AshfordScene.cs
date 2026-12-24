@@ -31,7 +31,6 @@ public class AshfordScene : StoryScene
     public Vector2 start;            // his root, beside the warp stone
     public float strollSpeed = 2.2f;
     public Spot[] spots;
-    public Sprite closeUp;
     public Transform[] inTheWay;     // their pictures can hide somebody who stands behind them
 
     [Header("Elda (switched off outside the scene)")]
@@ -101,7 +100,6 @@ public class AshfordScene : StoryScene
     void GiveBack()
     {
         mine = false;
-        if (face != null) Destroy(face.gameObject);
         if (Hero != null && Hero.Movement != null) Hero.Movement.Lead(Vector2.zero);
         ShowHud();
         Stroll = 0f;
@@ -109,8 +107,6 @@ public class AshfordScene : StoryScene
     }
 
     // ------------------------------------------------------------ the scene
-
-    FaceCloseUp face;
 
     IEnumerator Play()
     {
@@ -130,16 +126,16 @@ public class AshfordScene : StoryScene
             yield return Wait(0.25f);
         }
         yield return Wait(0.9f);
-        face = FaceCloseUp.Open(closeUp);
-        crowd.Silence(3f);
-        yield return face.Fade(1f, 0.7f);
+        crowd.Silence(2.5f);
+        yield return Wait(1.2f);
+        yield return ScreenFade.To(1f, 0.3f);
         ShowTownspeople(false); // nobody sees it
         PlaceThem();
-        yield return Wait(2.4f);
+        yield return Wait(0.1f);
+        yield return ScreenFade.To(0f, 0.3f);
+        yield return Wait(1.2f);
         yield return Say(shockTalk);
-        yield return Wait(0.7f);
-        yield return face.Fade(0f, 0.9f);
-        yield return Wait(1.3f);
+        yield return Wait(1.6f);
 
         // 2. The woman. He doesn't turn around until she has said it was a nice town.
         yield return Say(voiceTalk);
@@ -239,7 +235,7 @@ public class AshfordScene : StoryScene
     // ------------------------------------------------------------ where the two of them stand
 
     // She stands beside him, behind his back. He stays where he stopped if there is room for her and nothing in front of them;
-    // otherwise the nearest place that has both. Only behind the close-up.
+    // otherwise the nearest place that has both. Only while the screen is black.
     void PlaceThem()
     {
         Vector2 feet = HisFeet;

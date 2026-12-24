@@ -43,7 +43,7 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > **[Name]:** (The crooked lamp. Still on.)
 > **[Name]:** (Give it an hour.)
 
-*After the third one he stops. Close-up, blank shock. The noise of the crowd fades out, and the people are gone while the two of them talk (user, 2026-12-24); they are back when the scene ends.*
+*After the third one he stops. Blank shock (normal portrait, no close-up: user, 2026-12-24). A short dip to black. The noise of the crowd fades out, and the people are gone while the two of them talk (user, 2026-12-24); they are back when the scene ends.*
 > **[Name]:** (...I've stood here a thousand times.)
 > **[Name]:** (No. I haven't.)
 > **[Name]:** (...Not like this.)
