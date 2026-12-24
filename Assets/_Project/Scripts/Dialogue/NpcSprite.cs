@@ -2,13 +2,13 @@ using UnityEngine;
 
 /// <summary>
 /// Brings an NPC sprite to life: breathes, blinks, and turns to face the player when near.
-/// Each array is idle, breathe, blink. The side sprites face right.
+/// Each array is idle, breathe, blink. The side sprites face right; without own ones for the left they are mirrored.
 /// Uses unscaled time, so a talk that pauses the game never freezes a blink.
 /// </summary>
 [RequireComponent(typeof(SpriteRenderer))]
 public class NpcSprite : MonoBehaviour
 {
-    public Sprite[] front, side, back;
+    public Sprite[] front, side, back, left;
     public float breatheSeconds = 0.5f;
     public float faceRadius = 4f;
 
@@ -59,7 +59,8 @@ public class NpcSprite : MonoBehaviour
         {
             float x = Mathf.Abs(to.x), y = Mathf.Abs(to.y);
             sideways = sideways ? y <= x + TurnBias : x > y + TurnBias;
-            if (sideways) { frames = side; flip = to.x < 0f; }
+            if (sideways && to.x < 0f && left != null && left.Length > 0) frames = left;
+            else if (sideways) { frames = side; flip = to.x < 0f; }
             else if (to.y > 0f) frames = back;
         }
         else sideways = false;

@@ -9,11 +9,11 @@ using UnityEngine;
 /// set at its end. Closed halfway, it starts again from the warp stone. Saves that know Ashford by day never get it.
 /// The words are in Dialogue/Ashford_*, everything is placed by Tools > OpenWorld > Ashford > Build Story.
 ///
-/// PART 5 (her shop) goes into <see cref="AfterTheSquare"/>.
+/// Then <see cref="AfterTheSquare"/> takes him to her shop, where <see cref="EldaShopScene"/> goes on with part 5.
 /// </summary>
 public class AshfordScene : StoryScene
 {
-    /// <summary>Parts 1 to 4 are over: she told him to come to her shop. Part 5 starts from here.</summary>
+    /// <summary>Parts 1 to 4 are over: she told him to come to her shop. From now on her door is open and part 5 waits behind it.</summary>
     public const string Met = "Ashford_MetElda";
 
     [Serializable]
@@ -105,7 +105,7 @@ public class AshfordScene : StoryScene
         yield return Wait(0.7f);
 
         // 1. The square
-        for (int i = 1; i < way.Length; i++) yield return WalkHero(way[i]);
+        for (int i = 1; i < way.Length; i++) yield return WalkHero(way[i], strollSpeed);
         Hero.Movement.Lead(Vector2.zero);
         elda.look = Vector2.left;
         yield return Wait(0.6f);
@@ -153,34 +153,24 @@ public class AshfordScene : StoryScene
         elda.pose = null;
         Her.gameObject.SetActive(false);
         foreach (var g in guards) BackToPost(g);
-        yield return AfterTheSquare();
-        StoryFlags.Set(Met); // only now: a save made before starts from the beginning
+        if (AfterTheSquare()) yield break;
         yield return Wait(0.4f);
         GiveBack();
         yield return ScreenFade.To(0f, 0.6f);
     }
 
     /// <summary>
-    /// The screen is black, she is gone and the player still has no control. PART 5 STARTS HERE: take him into her shop.
-    /// Until her shop is drawn nothing happens and he stays in the evening square. Saves made after this have the flag
-    /// <see cref="Met"/>, so give those a way into part 5 as well (for example at her door).
+    /// The screen is black, she is gone and the player still has no control: on to her shop, where <see cref="EldaShopScene"/>
+    /// plays parts 5 to 7. The flag is set in the same moment, so no save falls in between: before it this scene starts again,
+    /// after it the shop's scene does, there or as soon as he goes in at her door.
     /// </summary>
-    IEnumerator AfterTheSquare() { yield break; }
+    bool AfterTheSquare()
+    {
+        StoryFlags.Set(Met);
+        return Zones.Travel(Town.Shop);
+    }
 
     // ------------------------------------------------------------ people moving
-
-    IEnumerator WalkHero(Vector2 to)
-    {
-        float left = Vector2.Distance(Hero.transform.position, to) / strollSpeed * 1.5f + 1f;
-        while (true)
-        {
-            Vector2 d = to - (Vector2)Hero.transform.position;
-            if (d.magnitude < 0.05f) yield break;
-            if ((left -= Time.deltaTime) < 0f) { Waypoint.MovePlayer(to); yield break; } // something stands in his way: never stuck
-            Hero.Movement.Lead(d / 0.12f, strollSpeed); // slower over the last bit
-            yield return null;
-        }
-    }
 
     void PlaceElda(Vector2 at)
     {

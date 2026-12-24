@@ -32,6 +32,8 @@ public class WorldPlaces : ScriptableObject
     }
 
     public Place[] places = Array.Empty<Place>();
+    [Tooltip("Zones that are a room inside a place (a shop): only their name and floor count, they are not on the map.")]
+    public Place[] rooms = Array.Empty<Place>();
 
     static WorldPlaces loaded;
     public static Place[] All
@@ -43,7 +45,7 @@ public class WorldPlaces : ScriptableObject
         }
     }
 
-    public static Place Find(string scene) => Array.Find(All, p => p.scene == scene);
+    public static Place Find(string scene) => Array.Find(All, p => p.scene == scene) ?? (loaded != null ? Array.Find(loaded.rooms, p => p.scene == scene) : null);
 
     public static string NameOf(string scene) => Find(scene)?.name ?? scene;
 

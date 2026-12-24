@@ -37,6 +37,8 @@ public class DialogueSystem : MonoBehaviour
     public DialogueData fallbackDialogue;
 
     public bool IsOpen { get; private set; }
+    /// <summary>The line on show, from 0. A story scene changes poses with it.</summary>
+    public int Line => line;
     /// <summary>Frame the box closed on, so the same F press doesn't reopen it.</summary>
     public int ClosedFrame { get; private set; } = -1;
 

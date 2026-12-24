@@ -37,3 +37,12 @@ MonoBehaviour:
     trailFrom: WorldMap
     startsFound: 0
     stoneFloor: 1
+  rooms:
+  - scene: EldaShop
+    name: Elda's Shop
+    at: {x: 0, y: 0}
+    picture: {fileID: 0}
+    altar: 
+    trailFrom: 
+    startsFound: 0
+    stoneFloor: 1

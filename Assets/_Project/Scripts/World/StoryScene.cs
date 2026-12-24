@@ -27,11 +27,29 @@ public abstract class StoryScene : MonoBehaviour
 
     protected static WaitForSecondsRealtime Wait(float seconds) => new WaitForSecondsRealtime(seconds);
 
-    protected static IEnumerator Say(DialogueData talk)
+    /// <summary>onLine: told the number of each line when it comes, for poses that go with the words.</summary>
+    protected static IEnumerator Say(DialogueData talk, Action<int> onLine = null)
     {
         while (DialogueSystem.Instance.IsOpen) yield return null;
         DialogueSystem.Instance.StartDialogue(talk, "", null);
-        while (DialogueSystem.Instance.IsOpen) yield return null;
+        for (int told = -1; DialogueSystem.Instance.IsOpen;)
+        {
+            if (told != DialogueSystem.Instance.Line) onLine?.Invoke(told = DialogueSystem.Instance.Line);
+            yield return null;
+        }
+    }
+
+    protected static IEnumerator WalkHero(Vector2 to, float speed)
+    {
+        float left = Vector2.Distance(Hero.transform.position, to) / speed * 1.5f + 1f;
+        while (true)
+        {
+            Vector2 d = to - (Vector2)Hero.transform.position;
+            if (d.magnitude < 0.05f) yield break;
+            if ((left -= Time.deltaTime) < 0f) { Waypoint.MovePlayer(to); yield break; } // something stands in his way: never stuck
+            Hero.Movement.Lead(d / 0.12f, speed); // slower over the last bit
+            yield return null;
+        }
     }
 
     // Runs it to the end. An error inside stops only the part itself, so what comes after always happens.

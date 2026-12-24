@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Village.unity
     guid: e769e0072e58e9e4f9316b71a44dcd2b
+  - enabled: 1
+    path: Assets/_Project/Scenes/EldaShop.unity
+    guid: e880580b66c4b4e42bc1b88e99b4eea9
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

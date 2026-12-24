@@ -1,0 +1,38 @@
+using UnityEngine;
+
+/// <summary>
+/// A way through a wall into another zone (a house in town and its room): he walks against it and is on the other side.
+/// Zones.Travel(zone, "name of the door there") brings him out at that door's <see cref="arriveSpot"/>, his back to it.
+/// Shut during story scenes, and until <see cref="opensWith"/> is set.
+/// </summary>
+public class Door : MonoBehaviour
+{
+    [Tooltip("The zone behind it, and the door there (empty = its SpawnPoint).")]
+    public string zone, arriveAt;
+    [Tooltip("Where his feet must be, in the world.")]
+    public Rect step;
+    [Tooltip("The way through it: he must look there, so nobody walks in by passing by.")]
+    public Vector2 way = Vector2.up;
+    [Tooltip("Where he comes out (his root). Outside of the step above.")]
+    public Vector2 arriveSpot;
+    [Tooltip("Story flag. Empty = always open.")]
+    public string opensWith;
+    [Tooltip("Seen from inside (may be empty).")]
+    public ShopRoom room;
+
+    const float Feet = 0.4375f;
+
+    public bool IsShut => !string.IsNullOrEmpty(opensWith) && !StoryFlags.Has(opensWith);
+
+    void Update()
+    {
+        if (Player.Instance == null || Zones.Travelling || GamePause.IsPaused || StoryScene.Running || RespawnManager.IsDying || IsShut) return;
+        if (Player.Instance.Movement.lastDirection != way || !step.Contains(Player.Instance.transform.position + Vector3.down * Feet)) return;
+        if (room != null) room.DoorIsOpen = true;
+        Sfx.Play(Sound.Door);
+        enabled = false; // this zone is on its way out
+        Zones.Travel(zone, arriveAt);
+    }
+
+    void OnDrawGizmos() => Gizmos.DrawWireCube(step.center, step.size);
+}

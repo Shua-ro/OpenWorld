@@ -138,6 +138,7 @@ public static class TownBuilder
             var (lamp, glass) = Things(Group(root, "Things"), lights);
             People(Group(root, "People"));
             Traveling(root);
+            ShopDoor(root);
             Portal(Group(root, "Gate"), town, lamp, glass);
 
             atNight.Add(lights.gameObject);
@@ -267,6 +268,23 @@ public static class TownBuilder
         var spawn = Group(root, "SpawnPoint");
         spawn.tag = "RespawnPoint";
         spawn.position = At(Arrival);
+    }
+
+    /// <summary>The way into Elda's shop (<see cref="EldaShopBuilder"/>), shut until she has told him to come.</summary>
+    internal static void ShopDoor(Transform root)
+    {
+        var old = root.Find("Door_EldaShop");
+        if (old != null) Object.DestroyImmediate(old.gameObject);
+        var door = Group(root, "Door_EldaShop").gameObject.AddComponent<Door>();
+        door.transform.position = At(23.62f, 8.9f);
+        door.zone = Town.Shop;
+        door.arriveAt = "Door_Street";
+        // His collider reaches half a tile over his feet: against the wall they are at 9.4.
+        Vector2 corner = At(23.22f, 9.55f);
+        door.step = new Rect(corner, new Vector2(0.8f, 0.65f));
+        door.way = Vector2.up;
+        door.arriveSpot = At(23.62f, 9.8f - HeroRoot);
+        door.opensWith = AshfordScene.Met;
     }
 
     // ------------------------------------------------------------ the gate (closed to the player: it leads nowhere yet)
@@ -440,7 +458,7 @@ public static class TownBuilder
         return t;
     }
 
-    static SpriteRenderer Picture(Transform parent, string name, Sprite sprite, Vector3 at, string layer, int order)
+    internal static SpriteRenderer Picture(Transform parent, string name, Sprite sprite, Vector3 at, string layer, int order)
     {
         var r = new GameObject(name).AddComponent<SpriteRenderer>();
         r.transform.SetParent(parent, false);
@@ -465,7 +483,7 @@ public static class TownBuilder
 
     // The layout was tested with a hero 0.3 deep; his real collider is 0.52. The difference comes off the front of every thing,
     // so he can walk where the layout says (behind the cart to the trader, for one).
-    static void Box(GameObject go, Vector4 solid)
+    internal static void Box(GameObject go, Vector4 solid)
     {
         solid.w -= Mathf.Clamp(solid.w - solid.y - 0.15f, 0f, 0.22f);
         Shape(go.AddComponent<BoxCollider2D>(), solid);
