@@ -5,6 +5,7 @@ using UnityEngine.UI;
 /// <summary>
 /// The drawn minimap: shows the baked map of the current zone (Resources/Minimaps/&lt;scene name&gt;), centred on the
 /// player, with markers for the player, enemies, NPCs and dungeon portals.
+/// In a zone with a <see cref="DungeonMap"/> only what he has explored shows, markers included.
 /// Built by Tools > OpenWorld > Build Inventory UI; maps come from Bake Minimap.
 /// </summary>
 public class MinimapUI : MonoBehaviour
@@ -26,6 +27,7 @@ public class MinimapUI : MonoBehaviour
     readonly List<Image> pool = new List<Image>();
     readonly List<(Transform target, Sprite art, bool clamp)> tracked = new List<(Transform, Sprite, bool)>();
     Image playerMarker;
+    RawImage fog; // over the map, under the markers
     MinimapData current;
     string currentZone;
     float rescanTimer;
@@ -37,6 +39,13 @@ public class MinimapUI : MonoBehaviour
         npcDot = Dot(7, new Color32(255, 216, 61, 255), true, false);
         portalDot = Dot(6, new Color32(190, 120, 255, 255), false, false);
         waypointDot = Dot(9, new Color32(92, 242, 255, 255), true, true);
+        fog = new GameObject("Fog", typeof(RectTransform)).AddComponent<RawImage>();
+        fog.raycastTarget = false;
+        fog.enabled = false;
+        fog.rectTransform.SetParent(mapImage.transform, false);
+        fog.rectTransform.anchorMin = Vector2.zero;
+        fog.rectTransform.anchorMax = Vector2.one;
+        fog.rectTransform.offsetMin = fog.rectTransform.offsetMax = Vector2.zero;
         playerMarker = NewMarker(playerDot);
         playerMarker.rectTransform.SetAsLastSibling();
     }
@@ -62,6 +71,13 @@ public class MinimapUI : MonoBehaviour
         Vector2 viewPx = markers.rect.size / zoom;
         Vector2 mapPx = new Vector2(current.map.width, current.map.height);
         mapImage.uvRect = new Rect((centerPx - viewPx * 0.5f) / mapPx, viewPx / mapPx);
+        DungeonMap plan = DungeonMap.Current;
+        fog.enabled = plan != null;
+        if (plan != null)
+        {
+            fog.texture = plan.FogFor(current);
+            fog.uvRect = mapImage.uvRect;
+        }
 
         rescanTimer -= Time.unscaledDeltaTime;
         if (rescanTimer <= 0f)
@@ -74,7 +90,7 @@ public class MinimapUI : MonoBehaviour
         int used = 0;
         foreach (var (target, art, clamp) in tracked)
         {
-            if (target == null) continue;
+            if (target == null || (plan != null && !plan.Explored(target.position))) continue;
             Vector2 offset = ((Vector2)target.position - centerWorld) * ppu * zoom;
             Vector2 half = viewPx * zoom * 0.5f;
             if (clamp) // off the map: sit on the edge and point the way

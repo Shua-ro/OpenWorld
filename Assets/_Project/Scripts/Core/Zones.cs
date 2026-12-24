@@ -190,6 +190,7 @@ public class Zones : MonoBehaviour
     public static bool IsFree(Vector2 at)
     {
         if (ZoneLimits.Current != null && !ZoneLimits.Current.area.Contains(at)) return false;
+        if (DungeonMap.Current != null && !DungeonMap.Current.IsFloor(at)) return false;
         foreach (var map in FindObjectsByType<TilemapCollider2D>(FindObjectsSortMode.None))
             if (!map.isTrigger && map.TryGetComponent(out Tilemap tiles) && tiles.HasTile(tiles.WorldToCell(at))) return false;
         Physics2D.SyncTransforms();
@@ -238,13 +239,14 @@ public class Zones : MonoBehaviour
         if (!leftBehind.TryGetValue(zone, out var drops)) return;
         // The place was rebuilt since: what would lie inside a wall moves to where he passes.
         var edges = ZoneLimits.Current;
+        var plan = DungeonMap.Current;
         int lost = 0;
-        if (edges != null)
+        if (edges != null || plan != null)
             for (int i = 0; i < drops.Count; i++)
             {
                 var d = drops[i];
-                if (IsFree(d.at)) continue;
-                d.at = edges.lostThings + new Vector2(lost % 5 - 2, -0.6f * (lost / 5));
+                if (edges != null ? IsFree(d.at) : plan.IsFloor(d.at)) continue;
+                d.at = (edges != null ? edges.lostThings : plan.lostThings) + new Vector2(lost % 5 - 2, -0.6f * (lost / 5));
                 drops[i] = d;
                 lost++;
             }
