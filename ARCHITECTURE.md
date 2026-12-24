@@ -8,7 +8,7 @@ Two scenes are always loaded. On top of them sits exactly one **zone**, and trav
 
 | Scene | What it holds |
 |---|---|
-| Bootstrap | Always loaded. The player, the camera, the event system, the title and pause menu (`GameMenu`), and `Zones`, which swaps zones. |
+| Bootstrap | Always loaded. The player, the camera, the event system, the title pages (`TitleScreen`), the pause menu and settings (`GameMenu`), and `Zones`, which swaps zones. |
 | UI | Always loaded. Bag, hotbar, HUD, skill tree, dialogue, respawn screen. |
 | WorldMap, Village, EldaShop, DGrade | Zones. Only their own ground, props, enemies, light and spawn point. |
 
@@ -29,7 +29,14 @@ Two scenes are always loaded. On top of them sits exactly one **zone**, and trav
 - **Something new to remember?** A one-time event: set a flag in `StoryFlags`, done. Anything else: add a field to `SaveData`, fill it in `SaveGame.Capture`, put it back in `SaveGame.Restore`.
 - Items are saved by `itemName`, plus what gear had rolled (`SaveData.Roll`). A new field needs no new save version: in an older file it is simply empty. The first save over a file from an older version keeps that file as `slot1.json.v1`.
 - Zones are saved by scene name, skills by id. Renaming an item, zone or skill loses it in old saves (skill points are given back).
-- The menus are built by **Tools > OpenWorld > Build Game Menu**.
+- `SaveData.hero` is the class, `enum Hero` as a number: never reorder that list, only add at the end. An older file lacks it, which is 0, Swordsman. When a second class becomes playable, raise `SaveData.CurrentVersion` in that job, or an older build loads a Mage as a Swordsman.
+
+### The main menu
+
+- `UI/TitleScreen.cs` has the three pages (main menu, hero cards, saved games) and their rules: a new game takes the first empty slot and never overwrites; F on an empty slot uses that slot. `UI/TitleBackdrop.cs` is only the picture behind them. `UI/MenuChooser.cs` is choosing by keys or mouse, for these pages, the pause menu and the settings. `GameMenu.Title()` runs it all and hands `Zones` the slot, save and class.
+- **Adding a class to the menu:** fill in its entry in `Art/UI/Title/HeroClasses.asset` (title, weapon, sentence, portrait for the card, picture behind its saves, accent colour, `playable`). No menu code and no rebuild. Without a portrait the card shows a question mark, without a save picture the sunset. The game itself needs more for a second class: `SkillTree.Start`, the start zone, the prologue and the weapon are Swordsman only.
+- The menus are built by **Tools > OpenWorld > Build Game Menu**; change `Editor/GameMenuBuilder.cs`, not the objects in Bootstrap. The game's title is one text, `Title/Main/Words/Name`.
+- The big letters use the font `monogram (Hard)`: square pixels, only in sizes 16, 32, 48 and so on. The glows, dark sides and round corners are drawn by `Tools/Redesign/Main_Menu/ui_bits.py`.
 
 ### Sounds and settings
 
