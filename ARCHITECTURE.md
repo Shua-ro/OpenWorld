@@ -200,7 +200,16 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 
 ### NPCs (`Dialogue/`)
 `NpcSprite` (breathes, blinks, faces a nearby player). **Tools > OpenWorld > Build Elda Art** slices Elda's and the Swordsman's PNGs and sets up the `Npc` prefab and dialogue portraits. Her sheet and faces come from `Tools/Redesign/Elda_Chibi_Sheet.png` and `Tools/Redesign/Elda_Game`; the conversations `Elda_*` belong to her dropped story and are not used.
-In a conversation one bordered frame on the left shows the face of whoever is speaking, the hero's included (**Tools > OpenWorld > Build Dialogue UI**). The hero's faces are his original ones (`Tools/Redesign/Swordsman_Game/Portraits_Original.png`), unchanged, scaled into the same window by **Tools > OpenWorld > Build Hero Faces**. The old sheet `Portraits.png` is kept. Elda's are cut to the same size in `EldaArtBuilder.FaceCut`; a face is never retouched. A 768 px painting is cut to head and shoulders (the numbers are by `DialogueSystem.ShowFace`); a 96x96 face is shown as it is. Without a face, or with a world sprite under 256 px tall, the frame is hidden and the text takes the whole box.
+In a conversation the hero's face is on the left and the other one on the right; whoever only listens is dark (`SpeakerFace`, built by **Tools > OpenWorld > Build Dialogue UI**). The hero's faces are his original ones (`Tools/Redesign/Swordsman_Game/Portraits_Original.png`), unchanged, scaled into the same window by **Tools > OpenWorld > Build Hero Faces**. The old sheet `Portraits.png` is kept. Elda's are cut to the same size in `EldaArtBuilder.FaceCut`; a face is never retouched. A 768 px painting is cut to head and shoulders (the numbers are in `SpeakerFace`); a 96x96 face is shown as it is. Without a face, or with a world sprite under 256 px tall, both frames are hidden and the text takes the whole box.
+
+**How the box behaves** (`DialogueSystem`; mockups and choices: `Tools/Redesign/Dialogue_Polish/PROGRESS.md`):
+- **Thoughts:** a line that begins with "(" has no box, only his face and the words over a dark fade. Nothing to set.
+- **Who is there:** the hero from the first line on if he has one in the conversation; someone else from their first line on. Pieces of one talk less than 10 s apart keep both. Forgotten when a zone loads.
+- **Someone without a face** gets a small bubble over the figure: `StoryScene.Say(talk, onLine, who)`; an `NpcDialogue` does it by itself.
+- **Movement** runs on unscaled time and never holds up a key. `QuitDialogue` lets the box fade; `CloseNow` is for death and travelling, where it must be gone at once.
+- **Light:** no flat grey any more; the picture gets darker away from the hero (or from the middle between him and a speaker with a bubble).
+- **Words** are as large as whole screen pixels allow (4 per dot at 1920x1080) and get smaller only if a line would not fit.
+- **Pictures:** `Art/UI/Talk`, made by `Tools/Redesign/Dialogue_Polish/make_ui.py`. The frame is cut 9 dots from its edge; less smears the corners.
 
 ### The clearing (the tutorial)
 The first minutes of a new game, all in `WorldMap`. The story words are locked in `Clearing_Script.md`. `ClearingScene` (`World/`) plays it; **Tools > OpenWorld > Build Clearing** (`Editor/ClearingBuilder.cs`) imports the art from `Tools/Redesign/Clearing` and `Tools/Redesign/Level_Screen`, writes the conversations (`Dialogue/Clearing_*`) and places everything under "Clearing". Things moved by hand keep their places.

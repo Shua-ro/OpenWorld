@@ -114,6 +114,7 @@ public class DialogueSystem : MonoBehaviour
         openedFrame = Time.frameCount;
         figure = who;
         figureLook = who != null ? who.GetComponentInChildren<SpriteRenderer>() : null;
+        bubble.gameObject.SetActive(false); // the last talk may have ended with it
         MeetFaces();
         if (shown <= 0f) { rise = 0f; heroFace.Hide(); otherFace.Hide(); thinkFace.Hide(); middle = Middle(); }
         if (DialogueSys != null) DialogueSys.SetActive(true);
@@ -315,7 +316,7 @@ public class DialogueSystem : MonoBehaviour
     {
         if (Player.Instance == null) return ((RectTransform)canvas.transform).rect.size / 2f;
         Vector2 him = OnCanvas(Player.Instance.transform.position);
-        return bubble.gameObject.activeSelf ? (him + OnCanvas(figureLook.bounds.center)) / 2f : him;
+        return bubble.gameObject.activeSelf && figureLook != null ? (him + OnCanvas(figureLook.bounds.center)) / 2f : him;
     }
 
     // Clear in the middle, darker outside. It is stretched, and its rim goes on past the picture.
