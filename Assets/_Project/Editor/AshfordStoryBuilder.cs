@@ -77,7 +77,7 @@ public static class AshfordStoryBuilder
             ("You", "confused", "(...The word won't come out.)"));
         s.angerTalk = Talk("Ashford_3_Anger",
             ("Elda", "suspicious", "Are you messing with me?"),
-            ("Elda", "furious", "You know who I am, and you still dare?"),
+            ("Elda", "furious", "Who do you think you are?"),
             ("Elda", "suspicious", "Who sent you?"),
             ("Elda", "furious", "You've got some explaining to do. Guards--"));
         s.waitTalk = Talk("Ashford_3_Wait", ("You", "resolute", "Wait. I can explain."), ("You", "serious", "...Just not here."));
