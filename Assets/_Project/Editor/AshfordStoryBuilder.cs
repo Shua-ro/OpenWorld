@@ -80,7 +80,7 @@ public static class AshfordStoryBuilder
             ("Elda", "furious", "Who do you think you are?"),
             ("Elda", "suspicious", "Who sent you?"),
             ("Elda", "furious", "You've got some explaining to do. Guards--"));
-        s.waitTalk = Talk("Ashford_3_Wait", ("You", "resolute", "Wait. I can explain."), ("You", "serious", "...Just not here."));
+        s.waitTalk = Talk("Ashford_3_Wait", ("You", "shocked", "Wait. I can explain."), ("You", "serious", "...Just not here."));
         s.stoneTalk = Talk("Ashford_4_Stone",
             ("Elda", "doubtful", "...That stone hasn't worked in years."),
             ("Elda", "suspicious", "And you just walked out of it."),
