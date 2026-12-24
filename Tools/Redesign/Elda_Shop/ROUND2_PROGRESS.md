@@ -1,4 +1,4 @@
-**FLASHBACK DONE** (commit: "Ashford part 1: the memory comes and goes without a cut"). Video: `Tools/Redesign/Elda_Shop/game/flashback.mp4` (no sound in it), strip: `game/flashback_strip.png`.
+**FLASHBACK DONE** (commit "Ashford part 1: the memory comes and goes without a cut, yellow arrows to the three places"). Video: `Tools/Redesign/Elda_Shop/game/flashback.mp4` (no sound in it), strip: `game/flashback_strip.png`.
 
 # Slower story, ROUND 2 (Ashford parts 5 to 8, before the dungeon)
 Started 2026-12-24 21:21. Words and staging: `Ashford_Script.md` only. How it works: ARCHITECTURE.md, "Elda's shop".
