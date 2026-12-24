@@ -22,7 +22,7 @@ MonoBehaviour:
     askName: 0
     choices: []
   - speaker: You
-    portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
+    portrait: {fileID: -1824295317, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
     text: ...Just not here.
     setFlag: 
     endHere: 0
