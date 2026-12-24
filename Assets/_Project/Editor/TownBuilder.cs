@@ -52,30 +52,31 @@ public static class TownBuilder
 
     static readonly (float x, float y)[] Lamps = { (5.5f, 9.2f), (12.05f, 15.35f), (16.5f, 15.3f), (26.5f, 9.3f) }; // the first is the gate's
 
-    // Those who only stand. "-" = mirrored.
-    static readonly (string name, float x, float y)[] Crowd =
-    {
-        ("Old_Woman", 7.85f, 11.1f), ("Worker-", 9.4f, 10.4f), ("Worker-", 16.2f, 8.9f), ("Market_Woman-", 18.9f, 8.75f),
-        ("Gentleman", 19.6f, 14.5f), ("Worker", 24.6f, 11.3f), ("Old_Woman-", 25.3f, 11f), ("Lady-", 9.9f, 19.3f),
-    };
-
-    // Those who walk: from stop to stop in straight lines, and the same way back. x, y, where they look (v < > ^), about how many
-    // seconds they stay (0 = only a corner). The first stop is where they stand in the layout and during the story.
+    // The townspeople, two of each and far apart: from stop to stop in straight lines, and the same way back. x, y, where they look (v < > ^), about
+    // how many seconds they stay (0 = only a corner). The first stop is where they stand when the town loads.
     // After a change run Tools/Redesign/Ashford_Town/routes_check.py: it reads this table and says what is in the way.
     static readonly (string name, (float x, float y, char look, float wait)[] way)[] Routes =
     {
         // chatting, the bakery's window, a look at the gate
-        ("Lady", new[] { (7.2f, 10.8f, 'v', 7f), (7.2f, 9.5f, '^', 0f), (9.1f, 9.3f, '^', 5f), (7.2f, 9.6f, '<', 0f), (6.8f, 12.9f, '<', 5f) }),
+        ("Lady", new[] { (7.2f, 10.8f, 'v', 5f), (7.2f, 9.5f, '^', 0f), (9.1f, 9.3f, '^', 4f), (7.2f, 9.6f, '<', 0f), (6.8f, 12.9f, '<', 4f) }),
+        // chatting, the gate, the water
+        ("Old_Woman", new[] { (7.9f, 11.1f, '<', 4f), (7.9f, 12.7f, '<', 4f), (8.7f, 14.4f, 'v', 5f) }),
+        // the crooked lamp from both sides, a rest
+        ("Worker", new[] { (9.4f, 10.4f, '>', 4f), (9.4f, 12.3f, '>', 3f), (8.9f, 12.9f, 'v', 5f) }),
         // her goods, the bridge from the side, the well
-        ("Market_Woman", new[] { (9.5f, 13.8f, 'v', 6f), (10.9f, 14f, 'v', 4f), (11f, 12.4f, '^', 0f), (10.95f, 10.8f, '>', 5f) }),
-        // the crooked lamp, a rest, the gate from afar
-        ("Merchant", new[] { (8.9f, 12.4f, 'v', 6f), (9.5f, 11.8f, '^', 4f), (8.1f, 13.5f, '<', 5f) }),
-        // the goods on the cart, the well
-        ("Gentleman", new[] { (11.9f, 12.7f, 'v', 6f), (12.3f, 13.6f, '>', 6f), (12.4f, 11.2f, '>', 5f) }),
+        ("Market_Woman", new[] { (9.5f, 13.8f, 'v', 4f), (10.7f, 14f, 'v', 3f), (10.7f, 12.6f, '>', 5f) }),
+        // the bridge: the boats, the water on the other side, the way south
+        ("Gentleman", new[] { (10.3f, 17.5f, '>', 5f), (8.7f, 17.4f, '<', 4f), (9.8f, 20.2f, 'v', 4f) }),
         // from the stall to the well
-        ("Old_Woman", new[] { (16.9f, 14.6f, '^', 6f), (16.7f, 13.4f, '^', 0f), (16.7f, 12.2f, '<', 0f), (15.7f, 11.6f, '<', 7f) }),
+        ("Gentleman", new[] { (16.9f, 14.6f, '^', 5f), (16.7f, 13.4f, '^', 0f), (16.7f, 12.2f, '<', 0f), (15.7f, 11.6f, '<', 5f) }),
+        // the armour shop's two windows
+        ("Market_Woman", new[] { (18.8f, 8.9f, '^', 4f), (16.8f, 8.9f, '^', 5f) }),
         // the armour shop, Elda's bench
-        ("Lady", new[] { (19.5f, 9f, 'v', 7f), (20.2f, 9.25f, '>', 0f), (22.3f, 9.25f, 'v', 0f), (22.4f, 10.1f, '>', 0f), (24.2f, 10.2f, '>', 6f) }),
+        ("Lady", new[] { (19.6f, 9f, 'v', 5f), (20.2f, 9.25f, '>', 0f), (22.3f, 9.25f, 'v', 0f), (22.4f, 10.1f, '>', 0f), (24.2f, 10.2f, '>', 4f) }),
+        // the stall from the front and from the side
+        ("Worker", new[] { (19.6f, 14.5f, '^', 4f), (17.9f, 14.6f, '^', 5f), (19.6f, 14.5f, '^', 0f), (20.1f, 13.8f, '<', 3f) }),
+        // the road out, Elda's shop from afar, the back of the stall
+        ("Old_Woman", new[] { (24.8f, 11.3f, '>', 4f), (22.8f, 11.2f, '^', 4f), (20.2f, 11.2f, '<', 0f), (20.15f, 12.2f, '<', 4f) }),
     };
 
     // How they walk (Tools/Redesign/Townspeople/PROGRESS.md): pixels of ground in one round of six steps, milliseconds a step.
@@ -136,7 +137,9 @@ public static class TownBuilder
             var lights = Group(root, "Lights");
             Buildings(Group(root, "Buildings"), lights);
             var (lamp, glass) = Things(Group(root, "Things"), lights);
-            People(Group(root, "People"));
+            var people = Group(root, "People");
+            Townspeople(people);
+            TownGuards(people);
             Traveling(root);
             ShopDoor(root);
             Portal(Group(root, "Gate"), town, lamp, glass);
@@ -210,13 +213,8 @@ public static class TownBuilder
         return nearGate;
     }
 
-    static void People(Transform parent)
+    static void Townspeople(Transform parent)
     {
-        foreach (var (name, x, y) in Crowd)
-        {
-            string who = name.TrimEnd('-');
-            Person(Citizen(who, x, y), who).body.flipX = name.EndsWith("-");
-        }
         foreach (var (name, way) in Routes)
         {
             var body = Citizen(name, way[0].x, way[0].y);
@@ -232,7 +230,10 @@ public static class TownBuilder
 
         SpriteRenderer Citizen(string who, float x, float y) =>
             Stand(parent, who, Cells("People/" + who)[0], At(x, y), new(-0.3f, -0.3f, 0.3f, 0)).Find("Sprite").GetComponent<SpriteRenderer>();
+    }
 
+    static void TownGuards(Transform parent)
+    {
         foreach (var (name, x, y) in Guards)
         {
             // Cut like the hero: the root is at the waist, z makes him count from his feet.
