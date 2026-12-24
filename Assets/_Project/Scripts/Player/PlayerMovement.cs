@@ -447,9 +447,21 @@ public class PlayerMovement : MonoBehaviour
 
     // ---------------------------------------------------------------- facing
 
+    const float LedTurn = 1.25f; // so much longer must the other way be
+
     void UpdateFacingFromMovement()
     {
         if (IsSwinging || moveInput == Vector2.zero) return;
+
+        // Led by a story scene he goes straight to a point, so there is nearly always a little up or down in it: the longer way counts.
+        // He keeps facing as he does until the other way is clearly longer, or he would flicker on a slope near 45 degrees.
+        if (StoryScene.Running)
+        {
+            float across = Mathf.Abs(moveInput.x), along = Mathf.Abs(moveInput.y);
+            bool sideways = facing == Facing.Left || facing == Facing.Right ? across * LedTurn >= along : across > along * LedTurn;
+            SetFacing(sideways ? (moveInput.x > 0f ? Facing.Right : Facing.Left) : (moveInput.y > 0f ? Facing.Up : Facing.Down));
+            return;
+        }
 
         // Diagonals face up/down, matching the walk animation.
         SetFacing(moveInput.y != 0f
