@@ -43,6 +43,8 @@ public static class MapBake
         if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
         var holder = new GameObject(Holder).transform;
         holder.SetParent(world, false);
+        // Completely hidden under the picture. Still there for the minimap and for the next painting.
+        foreach (var hidden in new[] { "Ground", "GroundPatches" }) MapWater.Map(scene, hidden).GetComponent<TilemapRenderer>().enabled = false;
         Directory.CreateDirectory(Folder);
         for (int y = 0; y < H; y += Piece) for (int x = 0; x < W; x += Piece)
         {
