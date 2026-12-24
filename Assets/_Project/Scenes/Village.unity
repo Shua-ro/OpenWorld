@@ -4601,10 +4601,9 @@ MonoBehaviour:
   strollSpeed: 2.3
   elda: {fileID: 1548147628}
   handRaised: {fileID: -1736028263, guid: aa39b40452202dc479d1c535a96d514c, type: 3}
-  herShop: {x: 21.6, y: 12.7375}
-  heardFrom: {x: 16.8, y: 12.7375}
+  heardFrom: {x: 16.2, y: 12.7375}
   besideHim: {x: 13.75, y: 12.7375}
-  herSpeed: 2.6
+  herSpeed: 1.5
   guards:
   - who: {fileID: 1432251709}
     turned:

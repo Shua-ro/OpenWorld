@@ -40,11 +40,10 @@ public static class AshfordStoryBuilder
 
         // From the stone through the middle of the arch to the first view of the square.
         s.way = new[] { (Vector2)TownBuilder.At(TownBuilder.Arrival.x, TownBuilder.Arrival.y), Feet(12.6f, 6.3f), Feet(12.6f, 9.6f) };
-        s.herShop = Feet(21.6f, 9.7f);
-        s.heardFrom = Feet(16.8f, 9.7f);
+        s.heardFrom = Feet(16.2f, 9.7f);
         s.besideHim = Feet(13.75f, 9.7f);
 
-        var elda = TownBuilder.Stand(root, "Elda", EldaArtBuilder.Row("front")[0], (Vector3)s.herShop + new Vector3(0f, 0f, -TownBuilder.HeroRoot), default);
+        var elda = TownBuilder.Stand(root, "Elda", EldaArtBuilder.Row("front")[0], (Vector3)s.heardFrom + new Vector3(0f, 0f, -TownBuilder.HeroRoot), default);
         s.elda = elda.Find("Sprite").gameObject.AddComponent<NpcSprite>();
         s.elda.front = EldaArtBuilder.Row("front");
         s.elda.side = EldaArtBuilder.Row("side");

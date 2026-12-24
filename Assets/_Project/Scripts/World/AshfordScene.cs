@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>
@@ -32,8 +33,8 @@ public class AshfordScene : StoryScene
     [Header("Elda (switched off outside the scene)")]
     public NpcSprite elda;
     public Sprite handRaised;
-    public Vector2 herShop, heardFrom, besideHim;
-    public float herSpeed = 2.6f;
+    public Vector2 heardFrom, besideHim; // she stands at the first from the start and watches him
+    public float herSpeed = 1.5f;
 
     public Guard[] guards;
     public CrowdNoise crowd;
@@ -52,6 +53,19 @@ public class AshfordScene : StoryScene
     {
         Her.gameObject.SetActive(false);
         Running = Due; // before the screen fades in
+        if (!Running) return;
+        townspeople = FindObjectsByType<Townsperson>().Where(p => p.name == "Sprite").Select(p => p.transform.parent.gameObject).ToArray();
+        ShowTownspeople(false);
+        crowd.Silence(0f);
+    }
+
+    // The square is empty while the two of them talk (the user, 2026-12-24). The guards and the trader in his stall stay:
+    // he is part of the stall and not called "Sprite".
+    GameObject[] townspeople = Array.Empty<GameObject>();
+
+    void ShowTownspeople(bool there)
+    {
+        foreach (var one in townspeople) one.SetActive(there);
     }
 
     IEnumerator Start()
@@ -87,7 +101,7 @@ public class AshfordScene : StoryScene
     IEnumerator Play()
     {
         while (GamePause.IsPaused) yield return null; // the light he arrives in
-        PlaceElda(herShop);
+        PlaceElda(heardFrom);
         yield return Wait(0.7f);
 
         // 1. The square
@@ -96,14 +110,11 @@ public class AshfordScene : StoryScene
         elda.look = Vector2.left;
         yield return Wait(0.6f);
         yield return Say(squareTalk);
-        crowd.Silence(1.4f);
         StartCoroutine(PushIn(2.4f));
         yield return Wait(2.6f);
         yield return Say(shockTalk);
 
-        // 2. The woman. She has come closer while he heard nothing.
-        yield return Walk(heardFrom, herSpeed);
-        crowd.Return(0.25f);
+        // 2. The woman. She stood there all along.
         LetGoOfCamera();
         yield return Say(voiceTalk);
         Hero.Movement.Face(Vector2.right);
@@ -137,6 +148,7 @@ public class AshfordScene : StoryScene
     {
         yield return ScreenFade.To(1f, 0.6f);
         LetGoOfCamera();
+        ShowTownspeople(true); // while the screen is black
         crowd.Return(0.5f);
         elda.pose = null;
         Her.gameObject.SetActive(false);
