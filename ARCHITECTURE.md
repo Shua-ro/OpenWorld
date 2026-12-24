@@ -38,6 +38,7 @@ Two scenes are always loaded. On top of them sits exactly one **zone**, and trav
 - **A new sound:** add a recipe, add its name to the `Sound` list in `Sfx.cs`, call `Sfx.Play`.
 - **Conversation voices:** `DialogueSystem` plays a short blip every second letter while a line types out. The speaker picks the voice: `VoiceHero`, `VoiceElda` (also while she is still "???") or `VoiceOther` for everyone else. Thoughts (lines that start with a bracket) are softer, tips are silent. A voice for a new character: a recipe, a name in `Sound`, and a line in `ShowLine`.
 - **Settings** (`Core/GameSettings.cs`): sound volume 0 to 10, in PlayerPrefs, so it belongs to the computer and not to a save slot. Fullscreen or window is remembered by Unity itself. The menu is the third panel of `GameMenu`.
+- **Graphics** High or Low (`GameSettings.HighGraphics`, PlayerPrefs; High by default): `DayNightLook` applies it at once. Low turns off Bloom (by its own runtime volume, the profile assets are never changed) and the moving things; colours and lights stay. `GameMenu` adds the row itself (a copy of Screen), so the menu builder and the Bootstrap scene know nothing of it.
 - **Music later:** one looping AudioSource of its own beside `Sfx`, with its volume in `GameSettings` and its own row in the settings. `GameSettings` now turns everything down through `AudioListener.volume`; with music, give `Sfx` and the music each their own volume instead. Boss music starts and stops where `BossRoom` plays `BossWake` and `BossDie`.
 
 ## 2. Folder map

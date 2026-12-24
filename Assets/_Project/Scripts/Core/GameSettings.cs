@@ -22,9 +22,25 @@ public static class GameSettings
         }
     }
 
+    const string GraphicsKey = "HighGraphics";
+    static bool high = true; // kept here: DayNightLook asks every frame
+
+    /// <summary>High (the default) = glow and moving things on the map. Low = without them, the same colours.</summary>
+    public static bool HighGraphics
+    {
+        get => high;
+        set
+        {
+            high = value;
+            PlayerPrefs.SetInt(GraphicsKey, value ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Apply()
     {
+        high = PlayerPrefs.GetInt(GraphicsKey, 1) != 0;
         float share = Volume / (float)MaxVolume;
         AudioListener.volume = share * share; // ears: this makes the steps sound even
     }

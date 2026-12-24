@@ -27,7 +27,7 @@ public class GameMenu : MonoBehaviour
     public CanvasScaler scaler;
     public GameObject titlePanel, pausePanel, settingsPanel;
     public Row[] titleRows, pauseRows;  // title: the slots, Settings, Quit. Pause: Resume, Settings, menu, quit
-    public Row[] settingsRows;          // Sound, Screen, Back. There top and bottom are the < and >, action is the value
+    public Row[] settingsRows;          // Sound, Screen, Back (Graphics is added in Awake). There top and bottom are the < and >, action is the value
     public Image[] volumePips;          // each in its own box, which takes the click
     public TMP_Text pauseNote;
     public Image glow, air, hero;
@@ -55,6 +55,25 @@ public class GameMenu : MonoBehaviour
         titlePanel.SetActive(false);
         pausePanel.SetActive(false);
         settingsPanel.SetActive(false);
+        AddGraphicsRow();
+    }
+
+    // A copy of the Screen row under it, so the built menu in the Bootstrap scene stays as it is.
+    void AddGraphicsRow()
+    {
+        Row screen = settingsRows[1], back = settingsRows[2];
+        var box = Instantiate(screen.box, screen.box.parent);
+        box.name = "Graphics";
+        TMP_Text Part(string part) => box.Find(part).GetComponent<TMP_Text>();
+        var row = new Row { box = box, border = box.GetComponent<Image>(), middle = Part("Text"), top = Part("Less"), bottom = Part("More"), action = Part("Value") };
+        row.middle.text = "Graphics";
+
+        Vector2 down = new Vector2(0f, back.box.anchoredPosition.y < screen.box.anchoredPosition.y ? screen.box.anchoredPosition.y - settingsRows[0].box.anchoredPosition.y : 0f);
+        box.anchoredPosition += down;
+        back.box.anchoredPosition += down;
+        var hint = box.parent.Find("Hint") as RectTransform;
+        if (hint != null) hint.anchoredPosition += down;
+        settingsRows = new[] { settingsRows[0], screen, row, back };
     }
 
     void LateUpdate() => busyBefore = open || GamePause.IsPaused || Zones.Travelling || RespawnManager.IsDying;
@@ -233,7 +252,7 @@ public class GameMenu : MonoBehaviour
 
         bool confirmed = Choose(settingsRows), clicked = GameInput.ClickPressed;
         int step = GameInput.MenuRightPressed ? 1 : GameInput.MenuLeftPressed ? -1 : 0;
-        if (clicked && selected < 2)
+        if (clicked && selected < 3)
         {
             if (Over(settingsRows[selected].top.rectTransform)) step = -1;
             else if (Over(settingsRows[selected].bottom.rectTransform)) step = 1;
@@ -248,14 +267,15 @@ public class GameMenu : MonoBehaviour
             if (volume != before) { GameSettings.Volume = volume; Sfx.Play(Sound.Click); } // hear how loud it is now
         }
         else if (selected == 1 && (step != 0 || confirmed)) { GameSettings.ToggleFullscreen(); Sfx.Play(Sound.Click); }
-        else if (selected == 2 && confirmed) { CloseSettings(); return; }
+        else if (selected == 2 && (step != 0 || confirmed)) { GameSettings.HighGraphics = !GameSettings.HighGraphics; Sfx.Play(Sound.Click); }
+        else if (selected == 3 && confirmed) { CloseSettings(); return; }
 
         DrawSettings(); // every frame: the screen changes a frame later, and Alt+Enter does it too
     }
 
     void DrawSettings()
     {
-        for (int i = 0; i < 2; i++)
+        for (int i = 0; i < 3; i++)
         {
             bool on = i == selected;
             settingsRows[i].top.enabled = settingsRows[i].bottom.enabled = on;
@@ -265,6 +285,7 @@ public class GameMenu : MonoBehaviour
         for (int i = 0; i < volumePips.Length; i++) volumePips[i].color = i >= volume ? Grey : selected == 0 ? Cyan : Dim;
         settingsRows[0].action.text = volume == 0 ? "Off" : volume.ToString();
         settingsRows[1].action.text = GameSettings.Fullscreen ? "Fullscreen" : "Window";
+        settingsRows[2].action.text = GameSettings.HighGraphics ? "High" : "Low";
     }
 
     // ------------------------------------------------------------ all
