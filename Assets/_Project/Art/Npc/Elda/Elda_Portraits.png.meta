@@ -115,35 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Elda_calm
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 768
-        width: 768
-        height: 768
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 27a0391a03f7f29449eb820961219ede
-      internalID: -1628539144
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: Elda_worried
       rect:
         serializedVersion: 2
-        x: 768
-        y: 768
-        width: 768
-        height: 768
+        x: 1040
+        y: 60
+        width: 420
+        height: 420
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,13 +137,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elda_happy
+      name: Elda_shop_smile
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 768
-        width: 768
-        height: 768
+        x: 40
+        y: 560
+        width: 420
+        height: 420
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -174,20 +152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 343907da54891a04488bbb4ccc79564c
-      internalID: -1355008918
+      spriteID: 2728c49392464f74084057a2b10f992e
+      internalID: 980822848
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elda_sad
+      name: Elda_scared
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 768
-        height: 768
+        x: 540
+        y: 560
+        width: 420
+        height: 420
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -196,20 +174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e4c04cc9140b824ea113f94254d978c
-      internalID: -763564919
+      spriteID: 8aa119a3a496f1649b9e08c35adea29a
+      internalID: -1637500382
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Elda_surprised
+      name: Elda_furious
       rect:
         serializedVersion: 2
-        x: 768
-        y: 0
-        width: 768
-        height: 768
+        x: 1040
+        y: 560
+        width: 420
+        height: 420
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -218,8 +196,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c6319d0ec72c17546aec7c3d1023a7f7
-      internalID: -1823651473
+      spriteID: eb256332e9df2294481d2ae726981d18
+      internalID: 1532628430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Elda_suspicious
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 560
+        width: 420
+        height: 420
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56c05aafc99188b4e91f0b3738395332
+      internalID: -302665896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Elda_shocked
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 60
+        width: 420
+        height: 420
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdf3528ca3feb7f4ea473d050e806a29
+      internalID: -829549981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Elda_doubtful
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 60
+        width: 420
+        height: 420
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24001a1da3edfb541bbe003596f58ba6
+      internalID: 257820660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Elda_reluctant_smile
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 60
+        width: 420
+        height: 420
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 129f4ef5b77e2764c89af7ac4a091152
+      internalID: -1827458546
       vertices: []
       indices: 
       edges: []
@@ -238,10 +304,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Elda_calm: -1628539144
-      Elda_happy: -1355008918
-      Elda_sad: -763564919
-      Elda_surprised: -1823651473
+      Elda_doubtful: 257820660
+      Elda_furious: 1532628430
+      Elda_reluctant_smile: -1827458546
+      Elda_scared: -1637500382
+      Elda_shocked: -829549981
+      Elda_shop_smile: 980822848
+      Elda_suspicious: -302665896
       Elda_worried: -312694736
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0

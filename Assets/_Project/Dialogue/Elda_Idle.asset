@@ -15,7 +15,7 @@ MonoBehaviour:
   mustFinish: 0
   lines:
   - speaker: Elda
-    portrait: {fileID: -1628539144, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    portrait: {fileID: 980822848, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
     text: Go on, I'm right behind you.
     setFlag: 
     endHere: 1

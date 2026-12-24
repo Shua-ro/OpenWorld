@@ -15,14 +15,14 @@ MonoBehaviour:
   mustFinish: 0
   lines:
   - speaker: ???
-    portrait: {fileID: -1628539144, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    portrait: {fileID: 980822848, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
     text: Now hold it properly!
     setFlag: 
     endHere: 0
     askName: 0
     choices: []
   - speaker: Tip
-    portrait: {fileID: -1628539144, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    portrait: {fileID: 980822848, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
     text: Press B to open your bag, then drag the sword onto the weapon slot to equip it. Left click to attack.
     setFlag: 
     endHere: 1
