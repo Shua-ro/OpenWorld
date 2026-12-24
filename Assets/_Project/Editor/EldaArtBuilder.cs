@@ -96,8 +96,6 @@ public static class EldaArtBuilder
         return Enumerable.Range(0, 3).Select(i => sprites[$"Elda_{name}_{i}"]).ToArray();
     }
 
-    internal static Sprite HandRaised => AssetDatabase.LoadAllAssetsAtPath(RaisePath).OfType<Sprite>().First();
-
     /// <summary>Every face for the conversation box: "Elda_scared", "Swordsman_shocked".</summary>
     internal static Dictionary<string, Sprite> AllFaces() =>
         new[] { PortraitPath, HeroPath }.SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToDictionary(s => s.name);

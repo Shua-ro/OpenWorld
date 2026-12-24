@@ -4,9 +4,11 @@ using System.Linq;
 using UnityEngine;
 
 /// <summary>
-/// The first story scene in Ashford, parts 1 to 4 of Ashford_Script.md: he walks out of the courtyard into the square,
-/// recognises it, and Elda finds him. It plays once, on the evening he arrives from the clearing; the flag <see cref="Met"/> is
-/// set at its end. Closed halfway, it starts again from the warp stone. Saves that know Ashford by day never get it.
+/// The first story scene in Ashford, parts 1 to 4 of Ashford_Script.md. He strolls from the warp stone into the square: the player walks,
+/// slowly, and nothing else. The well, the bakery and the crooked lamp give him a thought each, in any order. After the third the square
+/// is empty and Elda stands behind him.
+/// It plays once, on the evening he arrives from the clearing; the flag <see cref="Met"/> is set at its end. Every thought has a flag of
+/// its own, so a game closed halfway goes on with what is missing. Saves that know Ashford by day never get it.
 /// The words are in Dialogue/Ashford_*, everything is placed by Tools > OpenWorld > Ashford > Build Story.
 ///
 /// Then <see cref="AfterTheSquare"/> takes him to her shop, where <see cref="EldaShopScene"/> goes on with part 5.
@@ -17,33 +19,39 @@ public class AshfordScene : StoryScene
     public const string Met = "Ashford_MetElda";
 
     [Serializable]
-    public class Guard
+    public class Spot
     {
-        public GuardIdle who;
-        public Sprite[] turned;      // stand, breath, blink, facing the hero
-        public Vector2 firstStep, secondStep;
-        [NonSerialized] public Vector3 post;
-        [NonSerialized] public Sprite[] usual;
+        public string flag;          // he has had this thought
+        public Rect at;              // the thing, on the ground
+        public float near;           // his feet, so far from it
+        public DialogueData thought;
     }
 
-    [Header("Where he walks (his root), from the warp stone to the first view of the square")]
-    public Vector2[] way;
-    public float strollSpeed = 2.3f;
+    [Header("1. The square")]
+    public Vector2 start;            // his root, beside the warp stone
+    public float strollSpeed = 2.2f;
+    public Spot[] spots;
+    public Sprite closeUp;
+    public Transform[] inTheWay;     // their pictures can hide somebody who stands behind them
 
     [Header("Elda (switched off outside the scene)")]
     public NpcSprite elda;
-    public Sprite handRaised;
-    public Vector2 heardFrom, besideHim; // she stands at the first from the start and watches him
-    public float herSpeed = 1.5f;
+    [Tooltip("Four rows of six steps: down, left, right, up.")]
+    public Sprite[] steps;
+    public float behindHim = 1.15f, closeToHim = 0.75f;
 
-    public Guard[] guards;
+    [Header("3. The guard who looks over")]
+    public GuardIdle guard;
+    public Sprite[] guardLeft, guardRight; // stand, breath, blink
+
     public CrowdNoise crowd;
 
     [Header("Words")]
-    public DialogueData squareTalk;
-    public DialogueData shockTalk, voiceTalk, nameTalk, scaredTalk, wordTalk, angerTalk, waitTalk, stoneTalk;
+    public DialogueData shockTalk;
+    public DialogueData voiceTalk, nameTalk, coldTalk, wordTalk, guardTalk, questionTalk, stoneTalk;
 
-    const float Pixel = 1f / 48f;
+    const float Feet = 0.4375f;          // his root is this far over them
+    const float Stride = 28f / 48f, StepSeconds = 0.12f; // her walk: ground in one round of six
 
     bool mine; // Running is for all story scenes, and GateScene is in this zone too
 
@@ -58,8 +66,7 @@ public class AshfordScene : StoryScene
         if (!mine) return;
         Running = true; // before the screen fades in
         townspeople = FindObjectsByType<Townsperson>().Where(p => p.name == "Sprite").Select(p => p.transform.parent.gameObject).ToArray();
-        ShowTownspeople(false);
-        crowd.Silence(0f);
+        if (Missing() == 0) ShowTownspeople(false);
     }
 
     // The square is empty while the two of them talk (the user, 2026-12-24). The guards and the trader in his stall stay:
@@ -71,92 +78,124 @@ public class AshfordScene : StoryScene
         foreach (var one in townspeople) one.SetActive(there);
     }
 
+    int Missing() => spots.Count(s => !StoryFlags.Has(s.flag));
+
     IEnumerator Start()
     {
         if (!mine) yield break;
-        // A save made halfway: back to the stone while the screen is still black.
+        // A save made before the first thought: back to the stone while the screen is still black. Later he stays where he was.
+        bool fromTheStone = Missing() == spots.Length;
         while (Zones.Travelling || Hero == null || DialogueSystem.Instance == null)
         {
-            if (Hero != null) Waypoint.MovePlayer(way[0]);
+            if (Hero != null && fromTheStone) Waypoint.MovePlayer(start);
             yield return null;
         }
         yield return Careful(Play());
         yield return Finish();
     }
 
-    void OnDestroy()
-    {
-        LetGoOfCamera();
-        if (mine && Running) GiveBack();
-    }
+    void OnDestroy() { if (mine) GiveBack(); }
 
-    void LateUpdate() { if (mine && Running) HideHud(); }
+    void LateUpdate() { if (mine) HideHud(); }
 
     void GiveBack()
     {
+        mine = false;
+        if (face != null) Destroy(face.gameObject);
         if (Hero != null && Hero.Movement != null) Hero.Movement.Lead(Vector2.zero);
         ShowHud();
+        Stroll = 0f;
         Running = false;
     }
 
     // ------------------------------------------------------------ the scene
 
+    FaceCloseUp face;
+
     IEnumerator Play()
     {
         while (GamePause.IsPaused) yield return null; // the light he arrives in
-        PlaceElda(heardFrom);
-        yield return Wait(0.7f);
 
         // 1. The square
-        for (int i = 1; i < way.Length; i++) yield return WalkHero(way[i], strollSpeed);
-        Hero.Movement.Lead(Vector2.zero);
-        elda.look = Vector2.left;
-        yield return Wait(0.6f);
-        yield return Say(squareTalk);
-        StartCoroutine(PushIn(2.4f));
-        yield return Wait(2.6f);
+        while (Missing() > 0)
+        {
+            Walks(true);
+            Spot here;
+            while ((here = Reached()) == null) yield return null;
+            Walks(false);
+            Hero.Movement.Face(here.at.center - HisFeet);
+            yield return Wait(0.45f);
+            yield return Say(here.thought);
+            StoryFlags.Set(here.flag);
+            yield return Wait(0.25f);
+        }
+        yield return Wait(0.9f);
+        face = FaceCloseUp.Open(closeUp);
+        crowd.Silence(3f);
+        yield return face.Fade(1f, 0.7f);
+        ShowTownspeople(false); // nobody sees it
+        PlaceThem();
+        yield return Wait(2.4f);
         yield return Say(shockTalk);
+        yield return Wait(0.7f);
+        yield return face.Fade(0f, 0.9f);
+        yield return Wait(1.3f);
 
-        // 2. The woman. She stood there all along.
-        LetGoOfCamera();
+        // 2. The woman. He doesn't turn around until she has said it was a nice town.
         yield return Say(voiceTalk);
-        Hero.Movement.Face(Vector2.right);
-        yield return Walk(besideHim, herSpeed);
-        yield return Wait(0.3f);
+        yield return Wait(0.9f);
+        Hero.Movement.Face(ToHer);
+        yield return Wait(0.9f);
         yield return Say(nameTalk);
-        yield return Flinch();
-        yield return Say(scaredTalk);
+        yield return Wait(1f);
+        yield return StepClose();
+        yield return Wait(0.35f);
+        yield return Say(coldTalk);
+        yield return Wait(0.7f);
 
         // 3. The blocked word
-        yield return Wait(0.3f);
         yield return Say(wordTalk);
-        yield return Wait(0.35f);
-        yield return Walk(besideHim + Vector2.left * 0.15f, 1.6f); // up to him, angry
-        yield return Say(angerTalk);
-        yield return GuardsStep(g => g.firstStep, 2.2f, turn: true);
-        yield return Say(waitTalk);
+        yield return Wait(0.5f);
+        yield return TheGuard();
+        yield return Say(questionTalk);
+        yield return Wait(1f);
 
         // 4. Why she listens
-        StartCoroutine(GuardsStep(g => g.secondStep, 1.2f, turn: false));
-        yield return Wait(0.25f);
-        elda.pose = handRaised;
-        Sfx.Play(Sound.Dash, 0.35f);
-        yield return Wait(1.1f);
-        elda.pose = null;
-        yield return Wait(0.3f);
         yield return Say(stoneTalk);
+        yield return Wait(0.3f);
+        elda.look = Vector2.right; // to her shop
+        yield return Wait(0.5f);
     }
+
+    IEnumerator TheGuard()
+    {
+        var usual = new[] { guard.stand, guard.breath, guard.blink };
+        Vector2 toHim = guard.transform.position - Her.position;
+        Turn(toHim.x > 0f ? guardLeft : guardRight);
+        yield return Wait(0.7f);
+        yield return Say(guardTalk, line =>
+        {
+            if (line != 0) return;
+            elda.look = toHim;
+            Hero.Movement.Face(guard.transform.position - Hero.transform.position);
+        });
+        yield return Wait(0.3f);
+        Turn(usual);
+        yield return Wait(0.35f);
+        elda.look = -ToHer; // and her smile is gone
+        Hero.Movement.Face(ToHer);
+        yield return Wait(0.35f);
+    }
+
+    void Turn(Sprite[] cells) { guard.stand = cells[0]; guard.breath = cells[1]; guard.blink = cells[2]; }
 
     IEnumerator Finish()
     {
         yield return ScreenFade.To(1f, 0.6f);
-        LetGoOfCamera();
         ShowTownspeople(true); // while the screen is black
         crowd.Return(0.5f);
-        elda.pose = null;
         Her.gameObject.SetActive(false);
-        foreach (var g in guards) BackToPost(g);
-        if (AfterTheSquare()) yield break;
+        if (AfterTheSquare()) yield break; // OnDestroy gives everything back
         yield return Wait(0.4f);
         GiveBack();
         yield return ScreenFade.To(0f, 0.6f);
@@ -173,87 +212,92 @@ public class AshfordScene : StoryScene
         return Zones.Travel(Town.Shop);
     }
 
-    // ------------------------------------------------------------ people moving
+    // ------------------------------------------------------------ him
 
-    void PlaceElda(Vector2 at)
+    static Vector2 HisFeet => (Vector2)Hero.transform.position + Vector2.down * Feet;
+    Vector2 ToHer => (Vector2)Her.position - HisFeet;
+
+    // The player walks him, or he stands.
+    void Walks(bool free)
     {
-        Her.gameObject.SetActive(true);
-        elda.pose = null;
-        elda.look = Vector2.zero;
-        Her.position = Standing(at);
+        Hero.Movement.Lead(Vector2.zero);
+        Stroll = free ? strollSpeed : 0f;
+        Running = !free;
     }
 
-    // z makes them count from their feet, like the hero.
-    static Vector3 Standing(Vector2 at) => new Vector3(at.x, at.y, -SortAtFeetDepth);
-    const float SortAtFeetDepth = 0.4375f;
-
-    // She has no steps drawn: her skirt hides the feet, so she only goes up and down a pixel.
-    IEnumerator Walk(Vector2 to, float speed)
+    Spot Reached()
     {
-        elda.look = to - (Vector2)Her.position;
-        var body = elda.transform;
-        float walked = 0f;
-        int steps = 0;
-        while ((Vector2)Her.position != to)
+        if (GamePause.IsPaused) return null;
+        foreach (var s in spots)
         {
-            float step = speed * Time.unscaledDeltaTime;
-            Her.position = Standing(Vector2.MoveTowards(Her.position, to, step));
-            walked += step;
-            body.localPosition = new Vector3(0f, (int)(walked / 0.35f) % 2 * Pixel);
-            if ((int)(walked / 0.7f) > steps) { steps++; Sfx.Play(Zones.StepSound, 0.5f); }
-            yield return null;
+            Vector2 feet = HisFeet, nearest = new Vector2(Mathf.Clamp(feet.x, s.at.xMin, s.at.xMax), Mathf.Clamp(feet.y, s.at.yMin, s.at.yMax));
+            if (Vector2.Distance(feet, nearest) < s.near && !StoryFlags.Has(s.flag)) return s;
         }
-        body.localPosition = Vector3.zero;
+        return null;
     }
 
-    // A small jump back.
-    IEnumerator Flinch()
-    {
-        elda.look = Vector2.left;
-        Vector2 from = Her.position, to = from + Vector2.right * 0.3f;
-        var body = elda.transform;
-        for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / 0.18f)
-        {
-            Her.position = Standing(Vector2.Lerp(from, to, t));
-            body.localPosition = new Vector3(0f, Mathf.Round(Mathf.Sin(t * Mathf.PI) * 5f) * Pixel);
-            yield return null;
-        }
-        Her.position = Standing(to);
-        body.localPosition = Vector3.zero;
-        yield return Wait(0.35f);
-    }
+    // ------------------------------------------------------------ where the two of them stand
 
-    IEnumerator GuardsStep(Func<Guard, Vector2> to, float speed, bool turn)
+    // She stands beside him, behind his back. He stays where he stopped if there is room for her and nothing in front of them;
+    // otherwise the nearest place that has both. Only behind the close-up.
+    void PlaceThem()
     {
-        foreach (var g in guards)
+        Vector2 feet = HisFeet;
+        float faces = Hero.Movement.lastDirection.x < 0f ? -1f : 1f;
+        Vector2 his = feet;
+        float side = -faces;
+        for (float far = 0f; far < 4f; far += 0.25f)
         {
-            if (!turn) continue;
-            g.post = g.who.transform.position;
-            g.usual = new[] { g.who.stand, g.who.breath, g.who.blink };
-            Turn(g, g.turned);
-        }
-        if (turn) yield return Wait(0.25f);
-        for (bool moving = true; moving;)
-        {
-            moving = false;
-            foreach (var g in guards)
+            int around = far == 0f ? 1 : 16;
+            for (int i = 0; i < around; i++)
             {
-                var t = g.who.transform;
-                Vector2 next = Vector2.MoveTowards(t.position, to(g), speed * Time.unscaledDeltaTime);
-                moving |= next != to(g);
-                t.position = new Vector3(next.x, next.y, t.position.z);
+                float turn = i * 2f * Mathf.PI / around;
+                Vector2 at = feet + new Vector2(Mathf.Cos(turn), Mathf.Sin(turn)) * far;
+                if (!IsClear(at)) continue;
+                foreach (float s in new[] { -faces, faces })
+                {
+                    if (!IsClear(at + Vector2.right * (s * behindHim))) continue;
+                    (his, side, far) = (at, s, 99f);
+                    break;
+                }
+                if (far > 4f) break;
             }
+        }
+        if (his != feet) Waypoint.MovePlayer(his + Vector2.up * Feet);
+        Hero.Movement.Face(Vector2.left * side);
+        Her.gameObject.SetActive(true);
+        Her.position = his + Vector2.right * (side * behindHim);
+        elda.look = Vector2.left * side;
+        Pose(null);
+    }
+
+    bool IsClear(Vector2 feet)
+    {
+        foreach (var c in Physics2D.OverlapBoxAll(feet + Vector2.up * 0.1f, new Vector2(0.5f, 0.3f), 0f))
+            if (!c.isTrigger && !c.transform.IsChildOf(Hero.transform)) return false;
+        var body = new Bounds(feet + Vector2.up * 0.5f, new Vector3(0.4f, 0.8f, 100f));
+        foreach (var group in inTheWay)
+            foreach (var picture in group.GetComponentsInChildren<SpriteRenderer>())
+                if (picture.transform.position.y < feet.y && picture.bounds.Intersects(body)) return false;
+        return true;
+    }
+
+    // ------------------------------------------------------------ her
+
+    IEnumerator StepClose()
+    {
+        Vector2 to = HisFeet + ToHer.normalized * closeToHim;
+        int row = to.x < Her.position.x ? 1 : 2;
+        elda.look = to - (Vector2)Her.position;
+        Sfx.Play(Zones.StepSound, 0.5f);
+        for (float t = 0f; (Vector2)Her.position != to; t += Time.unscaledDeltaTime)
+        {
+            Pose(steps[row * 6 + (int)(t / StepSeconds) % 6]);
+            Her.position = Vector2.MoveTowards(Her.position, to, Stride / (6f * StepSeconds) * Time.unscaledDeltaTime);
             yield return null;
         }
-        Sfx.Play(Zones.StepSound, 0.7f);
+        Pose(null);
     }
 
-    static void Turn(Guard g, Sprite[] cells) { g.who.stand = cells[0]; g.who.breath = cells[1]; g.who.blink = cells[2]; }
-
-    static void BackToPost(Guard g)
-    {
-        if (g.usual == null) return;
-        g.who.transform.position = g.post;
-        Turn(g, g.usual);
-    }
+    void Pose(Sprite cell) => elda.pose = cell;
 }

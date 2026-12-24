@@ -15,36 +15,15 @@ MonoBehaviour:
   mustFinish: 1
   lines:
   - speaker: You
-    portrait: {fileID: 1915168003, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
-    text: <i>(Should I tell her...?)</i>
-    setFlag: 
-    endHere: 0
-    askName: 0
-    choices: []
-  - speaker: You
     portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
-    text: <i>(She'll think I'm crazy.)</i>
-    setFlag: 
-    endHere: 0
-    askName: 0
-    choices: []
-  - speaker: You
-    portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
-    text: "...I know you from a \u25A0\u25A0\u25A0\u25A0."
+    text: "From a \u25A0\u25A0\u25A0\u25A0."
     setFlag: 
     endHere: 0
     askName: 0
     choices: []
   - speaker: Elda
     portrait: {fileID: 257820660, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
-    text: From a... what?
-    setFlag: 
-    endHere: 0
-    askName: 0
-    choices: []
-  - speaker: You
-    portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
-    text: "A \u25A0\u25A0\u25A0\u25A0."
+    text: From a what?
     setFlag: 
     endHere: 0
     askName: 0
@@ -52,6 +31,27 @@ MonoBehaviour:
   - speaker: You
     portrait: {fileID: 1915168003, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
     text: <i>(...The word won't come out.)</i>
+    setFlag: 
+    endHere: 0
+    askName: 0
+    choices: []
+  - speaker: Elda
+    portrait: {fileID: -302665896, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    text: Do you take me for a fool?
+    setFlag: 
+    endHere: 0
+    askName: 0
+    choices: []
+  - speaker: You
+    portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
+    text: No.
+    setFlag: 
+    endHere: 0
+    askName: 0
+    choices: []
+  - speaker: Elda
+    portrait: {fileID: -302665896, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    text: Then who sent you?
     setFlag: 
     endHere: 0
     askName: 0

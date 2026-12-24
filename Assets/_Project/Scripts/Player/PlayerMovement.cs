@@ -191,6 +191,7 @@ public class PlayerMovement : MonoBehaviour
         if (IsSwinging) speed *= swingMoveMultiplier;
         if (PlayerStats.Instance != null) speed *= PlayerStats.Instance.MoveSpeed;
         if (StoryScene.Running) speed = ledSpeed;
+        else if (StoryScene.Stroll > 0f) speed = StoryScene.Stroll;
 
         Vector2 target = moveInput * speed;
         Vector2 current = rb.linearVelocity;
@@ -235,6 +236,8 @@ public class PlayerMovement : MonoBehaviour
             moveInput = GamePause.IsPaused ? Vector2.zero : ledWay;
             return;
         }
+
+        if (StoryScene.HandsOff) return;
 
         if (GameInput.AttackPressed && !Waypoint.TakesClick) attackBufferTimer = inputBufferTime;
         if (GameInput.DashPressed) dashBufferTimer = inputBufferTime;

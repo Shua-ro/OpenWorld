@@ -213,6 +213,7 @@ The first minutes of a new game, all in `WorldMap`. The story words are locked i
 
 - **Flags:** each finished part is a story flag (`Clearing_Awake`, `Clearing_Slimes`, `Clearing_Done` ...), so a save made halfway goes on from there. Older saves that are past a part count it as done.
 - **`StoryScene.Running`** (`World/StoryScene.cs`, the base of every scene that plays by itself) is true meanwhile. It blocks walking, attacking, pickups, altars and the pause menu. The base also has `Say`, `Careful`, the hidden HUD and the camera moving in.
+- **`StoryScene.Stroll`** above 0: the player walks him, at that speed, and can do nothing else (no sprint, dash, sword, bag, altar). The pause menu works. Ask `StoryScene.HandsOff` for "running or strolling".
 - **Tips:** `UI/TipBox` draws one tip at the top of the screen and never stops the game. `TipBox.Show` every frame it is needed, `TipBox.Hide` after. Key names come from `GameInput`.
 - **Blue screen:** `World/LevelScreen` is only the picture and his jump back. `UI/ScreenBox` is the blue text box, always in the exact middle of the view on whole pixels (also for the sub quest at the gate): it knows no words and can be reused (`yield return box.Play("TITLE", "line", "line")`, the caller holds the pause). `ClearingScene.BlueScreen` sets the order. It plays once (`Clearing_Screen`); a game closed in the middle plays it again.
 
@@ -227,11 +228,14 @@ The outside of the town. **Tools > OpenWorld > Ashford > Build Town** (`Editor/T
 - **Sprite shaders:** `GroundDim` and `PlainGlow` (`Art/VFX`) show how. In Unity 6 a SpriteRenderer's colour comes from `unity_SpriteColor`, not from the vertices.
 - The east and south roads stop at the map's edge.
 
-**The first story scene** (`World/AshfordScene.cs`, parts 1 to 4 of `Ashford_Script.md`) plays on the first evening: he walks into the square, Elda comes, the blocked word, the guards. **Tools > OpenWorld > Ashford > Build Story** (`Editor/AshfordStoryBuilder.cs`) places everything under "Ashford/Story" and writes the conversations (`Dialogue/Ashford_*`); Build Town calls it too.
+**The first story scene** (`World/AshfordScene.cs`, parts 1 to 4 of `Ashford_Script.md`) plays on the first evening: the player strolls into the square (`strollSpeed`), three thoughts, the close-up, Elda behind him, the blocked word, a guard who looks over. **Tools > OpenWorld > Ashford > Build Story** (`Editor/AshfordStoryBuilder.cs`) places everything under "Ashford/Story" and writes the conversations (`Dialogue/Ashford_*`); Build Town calls it too.
 
-- **When:** `Ashford_FirstEvening` is set, `Ashford_Day` and `Ashford_MetElda` are not. The last one is set at the end, so a game closed halfway starts the scene again at the stone. Older saves know Ashford by day and never get it. If something goes wrong inside, it still ends and gives control back.
+- **When:** `Ashford_FirstEvening` is set, `Ashford_Day` and `Ashford_MetElda` are not. The last one is set at the end. Older saves know Ashford by day and never get it. If something goes wrong inside, it still ends and gives control back.
+- **Thoughts:** the table `spots` in the builder: a place, how near his feet must come, a flag (`Ashford_SawWell`, `Ashford_SawBakery`, `Ashford_SawLamp`) and the words. Any order, each once. Closed before the first one, the scene starts at the stone again; after it, he goes on where he was with what is missing; with all three it starts at the close-up.
+- **Close-up:** `World/FaceCloseUp` lays a face from the conversation box over the whole picture. Behind it the townspeople vanish and `PlaceThem` puts Elda at his back. If there is no room, or something hides them, it takes the nearest place that is free for both.
+- **Crooked lamp:** `World/CrookedLamp.Working` = false keeps it dark whatever the time of day.
 - **Then** `AfterTheSquare()` sets the flag and travels to the shop in the same moment, so no save falls between parts 4 and 5.
-- **Moving people:** `PlayerMovement.Lead(way, speed)` walks the hero, `NpcSprite.look` and `.pose` turn Elda or give her another picture.
+- **Moving people:** `PlayerMovement.Lead(way, speed)` walks the hero, `NpcSprite.look` and `.pose` turn Elda or give her another picture. In the square she uses only `Elda_Walk.png`, standing and walking.
 - **The blocked word** is written with the letter U+25A0. `DialogueSystem` plays `Sound.Static` for it instead of his voice, in any conversation. The pixel font borrows that letter from `Fonts/Pixel/Blocked Word`.
 - **The crowd** (`World/CrowdNoise.cs`) is always there: silent in the courtyard, full in the square. `Silence` and `Return` are for the story. Its sound loops (`LOOPS` in `make_sounds.py`).
 

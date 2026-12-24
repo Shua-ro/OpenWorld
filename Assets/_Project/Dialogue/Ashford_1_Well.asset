@@ -10,20 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b0560699f0b1e94095b201297c8b7ce, type: 3}
-  m_Name: Ashford_1_Square
+  m_Name: Ashford_1_Well
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   mustFinish: 1
   lines:
   - speaker: You
     portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
-    text: <i>(The well. The bakery. The crooked lamp.)</i>
+    text: <i>(The well. There's a coin at the bottom nobody can reach.)</i>
     setFlag: 
     endHere: 0
     askName: 0
     choices: []
   - speaker: You
-    portrait: {fileID: 1915168003, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
-    text: <i>(...I've stood here a thousand times.)</i>
+    portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
+    text: <i>(...It's there.)</i>
     setFlag: 
     endHere: 0
     askName: 0

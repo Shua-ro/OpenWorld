@@ -78,7 +78,7 @@ public class Waypoint : MonoBehaviour
         if (busy) return;
         if (RespawnManager.IsDying) { label.SetActive(false); return; }
 
-        bool active = Leads && !heldBack && !StoryScene.Running;
+        bool active = Leads && !heldBack && !StoryScene.HandsOff;
         bool near = active && PlayerIsOn();
         if (near) under = this;
         else if (under == this) under = null;

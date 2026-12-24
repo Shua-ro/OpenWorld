@@ -13,8 +13,15 @@ public abstract class StoryScene : MonoBehaviour
     /// <summary>A part that plays by itself: no bag, no menus, no control.</summary>
     public static bool Running { get; protected set; }
 
+    /// <summary>Above 0 the player walks him, this many tiles a second, and can do nothing else: no sprint, dash, sword, bag or altar.
+    /// The pause menu works.</summary>
+    public static float Stroll { get; protected set; }
+
+    /// <summary>The player has no control, or only walks.</summary>
+    public static bool HandsOff => Running || Stroll > 0f;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetOnPlay() => Running = false;
+    static void ResetOnPlay() { Running = false; Stroll = 0f; }
 
     protected static Player Hero => Player.Instance;
 
