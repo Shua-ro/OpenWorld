@@ -228,5 +228,17 @@ Seen on 2026-12-23 in the editor at 1920x1080, with copies of saves. The user ha
 - [ ] A dash at the last moment
 - [ ] Other window sizes
 
+## Map look (ground, light, filters, moving things)
+Seen on 2026-12-24 in the editor at 1920x1080 by script. The user has not playtested it.
+- [ ] Clouds, leaves, fireflies and mist in motion: calm, no jumps, also while walking and dashing
+- [ ] The smoke and the camera moving in during the waking scene, with the filters on
+- [ ] The real change from night to day: warp stone to Ashford and back
+- [ ] Side ways and fields away from the main road, by day and at night
+- [ ] A fight at night by hand: slimes, damage numbers and loot in the dark corners
+- [ ] World map, death screen and level-up burst with the filters on
+- [ ] Dungeon and Ashford look as before (filters off there)
+- [ ] Other window sizes: dark corners, pixels stay crisp, clouds cover the whole screen
+- [ ] Frame rate in a built .exe on a quiet computer
+
 ## Built game
 - [ ] A built .exe: a whole New Game to Ashford, with the smoke, water, tips and the blue screen

@@ -27,7 +27,7 @@ Give the zone a `DayNightLook` with the two profiles (`MapLook.Look(scene, day, 
 - Frame rate, new and old look switched in turn in the same run. Standing by day, warmed up: 58-59 new, 60-62 old. Walking by day: 53-58 new, 54-70 old. The computer was busy and single values swing a lot (28 to 79). For the first seconds after loading it is lower.
 - After these tests only the moonlight in the clearing was lowered (0.38 to 0.22) and seen once.
 
-## Not checked (belongs in `.claude/skills/temper/CHECKLIST.md`, which this session was not allowed to write)
+## Not checked (also in `.claude/skills/temper/CHECKLIST.md`)
 - [ ] Clouds, leaves, fireflies and mist in motion: calm, no jumps, also while walking and dashing
 - [ ] The smoke and the camera moving in during the waking scene, with the filters on
 - [ ] The real change from night to day: warp stone to Ashford and back
