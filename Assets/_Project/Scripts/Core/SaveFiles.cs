@@ -27,6 +27,7 @@ public class SaveData
     public string savedAt;              // sortable date, to find the newest slot
     public float seconds;               // played
     public string heroName = "";        // empty: not asked yet, or a save from before there were names
+    public int hero;                    // enum Hero; an older file lacks it: 0 = Swordsman, right for all of them
     public string zone;
     public Vector2 position;
     public int level = 1;

@@ -3,6 +3,7 @@ using System.Linq;
 
 public enum SkillKind { Start, Small, Notable, Keystone }
 
+// Saved as a number (SaveData.hero): never reorder, only add at the end.
 public enum Hero { Swordsman, Archer, Mage, Saint, Between }
 
 public enum Mod { Damage, AttackSpeed, Crit, MoveSpeed, DashRecovery, Life, Regen }

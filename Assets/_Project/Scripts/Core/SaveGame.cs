@@ -19,6 +19,8 @@ public class SaveGame : MonoBehaviour
 
     /// <summary>The slot being played, or -1: nothing is saved (title screen, or playing a scene from the editor).</summary>
     public int Slot { get; private set; } = -1;
+    /// <summary>The class being played.</summary>
+    public Hero Hero { get; private set; }
     /// <summary>False if the last try didn't reach the disk.</summary>
     public bool LastSaveWorked { get; private set; } = true;
 
@@ -35,11 +37,12 @@ public class SaveGame : MonoBehaviour
     void OnDestroy() => Stop();
 
     /// <summary>From now on this game is saved in <paramref name="slot"/>.</summary>
-    public void Begin(int slot, float secondsPlayed)
+    public void Begin(int slot, float secondsPlayed, Hero hero)
     {
         Stop();
         Slot = slot;
         seconds = secondsPlayed;
+        Hero = hero;
         LastSaveWorked = true;
         nextSave = Time.unscaledTime + After;
         StoryFlags.Changed += OnFlag;
@@ -106,6 +109,7 @@ public class SaveGame : MonoBehaviour
             savedAt = DateTime.UtcNow.ToString("s"),
             seconds = seconds,
             heroName = HeroName.Value,
+            hero = (int)Hero,
             zone = Zones.Current,
             position = safeSpot,
             level = player.Experience.currentLevel,

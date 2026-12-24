@@ -48,6 +48,8 @@ public class GameMenu : MonoBehaviour
     /// <summary>What was picked on the title screen: the slot, and its save (null = new game).</summary>
     public int PickedSlot { get; private set; } = -1;
     public SaveData PickedSave { get; private set; }
+    /// <summary>The class for a new game.</summary>
+    public Hero PickedHero { get; private set; }
 
     void Awake()
     {
