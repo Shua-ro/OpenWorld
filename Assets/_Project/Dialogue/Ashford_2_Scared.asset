@@ -15,8 +15,8 @@ MonoBehaviour:
   mustFinish: 1
   lines:
   - speaker: Elda
-    portrait: {fileID: -1637500382, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
-    text: H-have we met before...?
+    portrait: {fileID: -302665896, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    text: How do you know that name?
     setFlag: 
     endHere: 0
     askName: 0

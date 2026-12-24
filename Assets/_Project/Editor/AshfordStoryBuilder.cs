@@ -67,7 +67,7 @@ public static class AshfordStoryBuilder
         s.shockTalk = Talk("Ashford_1_Shock", ("You", "shocked", "(...No way.)"));
         s.voiceTalk = Talk("Ashford_2_Elda", ("???", "shop_smile", "You must be new here.")); // her name in the file's name: the box gives "???" her voice
         s.nameTalk = Talk("Ashford_2_Name", ("You", "shocked", "....Elda...?"));
-        s.scaredTalk = Talk("Ashford_2_Scared", ("Elda", "scared", "H-have we met before...?"));
+        s.scaredTalk = Talk("Ashford_2_Scared", ("Elda", "suspicious", "How do you know that name?"));
         s.wordTalk = Talk("Ashford_3_Word",
             ("You", "confused", "(Should I tell her...?)"),
             ("You", "serious", "(She'll think I'm crazy.)"),
