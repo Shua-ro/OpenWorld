@@ -236,9 +236,21 @@ Seen on 2026-12-24 in the editor at 1920x1080 by script. The user has not playte
 - [ ] Side ways and fields away from the main road, by day and at night
 - [ ] A fight at night by hand: slimes, damage numbers and loot in the dark corners
 - [ ] World map, death screen and level-up burst with the filters on
-- [ ] Dungeon and Ashford look as before (filters off there)
+- [ ] Dungeon looks as before (filters off there)
 - [ ] Other window sizes: dark corners, pixels stay crisp, clouds cover the whole screen
 - [ ] Frame rate in a built .exe on a quiet computer
+
+## Ashford, outside
+Seen on 2026-12-24 in the editor at 1920x1080 by script: walls, reach, arrival, warp stone, day, evening, Graphics Low, an older save. The user has not playtested it.
+- [ ] By hand on New Game: from the clearing's warp stone into Ashford in the evening, away and back by day
+- [ ] The gate on High graphics in motion: light, mist, stones, motes, the lamp going down
+- [ ] Walk everywhere by hand: canal, bridge, courtyard, both exits, behind the arch, stall and trees
+- [ ] Hero's smaller size in town: attack, dash, loot, level-up burst; usual size again on the road
+- [ ] Drop items in town, leave and come back: still there and can be picked up
+- [ ] Older saves (copies) that stood in the old Village
+- [ ] Other window sizes: the camera never shows outside the map
+- [ ] By ear: stone steps
+- [ ] Frame rate on High in a built .exe on a quiet computer
 
 ## Built game
 - [ ] A built .exe: a whole New Game to Ashford, with the smoke, water, tips and the blue screen
