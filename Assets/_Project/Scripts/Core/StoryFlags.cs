@@ -9,19 +9,22 @@ public static class StoryFlags
 {
     static readonly HashSet<string> flags = new HashSet<string>();
     public static event Action<string> Changed;
+    /// <summary>All of them were replaced at once: a game was loaded, or a new one begins.</summary>
+    public static event Action Loaded;
 
     // Fresh flags every time Play starts (also when domain reload is off).
     [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetOnPlay() { flags.Clear(); Changed = null; }
+    static void ResetOnPlay() { flags.Clear(); Changed = null; Loaded = null; }
 
     /// <summary>Every flag that is set, for the save file.</summary>
     public static List<string> All() => new List<string>(flags);
 
-    /// <summary>Exactly these flags (a loaded game, or none for a new one). Tells nobody: no zone is loaded yet.</summary>
+    /// <summary>Exactly these flags (a loaded game, or none for a new one). Changed is not raised for them, only Loaded: nothing happened, it is only known again.</summary>
     public static void Load(IEnumerable<string> saved)
     {
         flags.Clear();
         if (saved != null) flags.UnionWith(saved);
+        Loaded?.Invoke();
     }
 
     public static bool Has(string flag) => !string.IsNullOrEmpty(flag) && flags.Contains(flag);

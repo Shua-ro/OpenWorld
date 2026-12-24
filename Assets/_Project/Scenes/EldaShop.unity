@@ -1996,6 +1996,7 @@ GameObject:
   - component: {fileID: 709750219}
   - component: {fileID: 709750218}
   - component: {fileID: 709750217}
+  - component: {fileID: 709750220}
   m_Layer: 0
   m_Name: Elda
   m_TagString: Untagged
@@ -2122,6 +2123,20 @@ SortingGroup:
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &709750220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 709750215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a450f6aec7d757f4b8d740042a5e6bb0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestTarget
+  id: Elda
+  offset: {x: 0, y: 1.5}
 --- !u!1 &709780717
 GameObject:
   m_ObjectHideFlags: 0

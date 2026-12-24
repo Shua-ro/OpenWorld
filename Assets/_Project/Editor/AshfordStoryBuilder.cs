@@ -57,10 +57,11 @@ public static class AshfordStoryBuilder
         s.start = TownBuilder.At(TownBuilder.Arrival.x, TownBuilder.Arrival.y);
         s.spots = new[]
         {
-            Marked(new Vector2(14.2f, 12.35f), Spot("Ashford_SawWell", 13.41f, 11.04f, 14.99f, 11.9f, 1.1f, "Ashford_1_Well", "(The well. There's a coin at the bottom nobody can reach.)", "(...It's there.)")),
-            Marked(new Vector2(7.62f, 15.25f), Spot("Ashford_SawBakery", 6.4f, 7.6f, 9.2f, 8.4f, 1.25f, "Ashford_1_Bakery", "(The bakery.)", "(...It smells like bread. It never smelled like anything before.)")),
-            Marked(new Vector2(10.4f, 12.8f), Spot("Ashford_SawLamp", 10.1f, 11.3f, 10.5f, 11.5f, 1.1f, "Ashford_1_Lamp", "(The crooked lamp. Still on.)", "(Give it an hour.)")),
+            Spot("Ashford_SawWell", 13.41f, 11.04f, 14.99f, 11.9f, 1.1f, "Ashford_1_Well", "(The well. There's a coin at the bottom nobody can reach.)", "(...It's there.)"),
+            Spot("Ashford_SawBakery", 6.4f, 7.6f, 9.2f, 8.4f, 1.25f, "Ashford_1_Bakery", "(The bakery.)", "(...It smells like bread. It never smelled like anything before.)"),
+            Spot("Ashford_SawLamp", 10.1f, 11.3f, 10.5f, 11.5f, 1.1f, "Ashford_1_Lamp", "(The crooked lamp. Still on.)", "(Give it an hour.)"),
         };
+        QuestTargets(root);
         s.inTheWay = new[] { town.Find("Things"), town.Find("Buildings") };
 
         // Only her walking sheet, so she never changes size or place between standing and walking.
@@ -213,6 +214,24 @@ public static class AshfordStoryBuilder
         return pair;
     }
 
+    // What quests in town point at: the tip of the arrow, over the thing's picture.
+    static void QuestTargets(Transform story)
+    {
+        foreach (var (id, at) in new[] { ("Well", new Vector2(14.2f, 12.35f)), ("Bakery", new Vector2(7.62f, 15.25f)), ("CrookedLamp", new Vector2(10.4f, 12.8f)) })
+        {
+            var t = TownBuilder.Group(story, "Quest_" + id);
+            t.position = at;
+            t.gameObject.AddComponent<QuestTarget>().id = id;
+        }
+    }
+
+    static void QuestTargetOnElda(GameObject elda)
+    {
+        var t = elda.AddComponent<QuestTarget>();
+        t.id = "Elda";
+        t.offset = new Vector2(0f, 1.5f); // over her head; she is 1.5 times as big in here
+    }
+
     /// <summary>Parts 5 to 8: Elda, her poses and the words, in the finished room. counter = the group of its pieces.</summary>
     internal static void PlaceInShop(Transform shop, ShopRoom room, Transform counter)
     {
@@ -234,6 +253,7 @@ public static class AshfordStoryBuilder
 
         var elda = TownBuilder.Group(s.transform, "Elda");
         elda.position = s.counterSpot;
+        QuestTargetOnElda(elda.gameObject);
         elda.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerName = "Players";
         var body = elda.gameObject.AddComponent<SpriteRenderer>();
         body.sortingLayerName = "Players";
@@ -414,9 +434,6 @@ public static class AshfordStoryBuilder
     static Vector2 Feet(float x, float y) => (Vector2)TownBuilder.At(x, y) + Vector2.up * TownBuilder.HeroRoot;
 
     // left, top, right, bottom on the layout; near = how close his feet must come.
-    // The arrow's place is in the world, over the thing's picture.
-    static AshfordScene.Spot Marked(Vector2 at, AshfordScene.Spot spot) { spot.mark = at; return spot; }
-
     static AshfordScene.Spot Spot(string flag, float left, float top, float right, float bottom, float near, string talk, params string[] thoughts) => new AshfordScene.Spot
     {
         flag = flag,

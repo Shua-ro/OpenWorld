@@ -25,7 +25,6 @@ public class AshfordScene : StoryScene
         public string flag;          // he has had this thought
         public Rect at;              // the thing, on the ground
         public float near;           // his feet, so far from it
-        public Vector2 mark;         // the tip of the yellow arrow over it
         public DialogueData thought;
     }
 
@@ -100,7 +99,6 @@ public class AshfordScene : StoryScene
             if (Hero != null && fromTheStone) Waypoint.MovePlayer(start);
             yield return null;
         }
-        markers = SpotMarkers.Open(spots.Length, i => StoryFlags.Has(spots[i].flag) ? null : spots[i].mark);
         yield return Careful(Play());
         yield return Finish();
     }
@@ -112,7 +110,6 @@ public class AshfordScene : StoryScene
     void GiveBack()
     {
         mine = false;
-        if (markers != null) Destroy(markers.gameObject);
         PeopleWalk = false;
         if (Hero != null && Hero.Movement != null) Hero.Movement.Lead(Vector2.zero);
         ShowHud();
@@ -175,7 +172,6 @@ public class AshfordScene : StoryScene
     }
 
     MemoryLight memory;
-    SpotMarkers markers;
 
     // The square as he knows it: a bright day, everybody about. Then what is really there: night, nobody, and somebody behind him.
     // Nothing jumps and nothing ever covers the picture (the user, 2026-12-24: the cut and the full light felt clunky).

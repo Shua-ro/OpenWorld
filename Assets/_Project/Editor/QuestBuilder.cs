@@ -1,0 +1,122 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using UnityEditor;
+using UnityEngine;
+
+/// <summary>
+/// Tools > OpenWorld > Quests. "Build Quests" makes the first quests of the game where they are missing; it never changes one that exists,
+/// so quests are changed in the Inspector. "Check Quests" looks for mistakes in all of them. How to add a quest: ARCHITECTURE.md.
+/// </summary>
+public static class QuestBuilder
+{
+    const string Folder = "Assets/_Project/Resources/Quests", Scenes = "Assets/_Project/Scenes/";
+
+    [MenuItem("Tools/OpenWorld/Quests/Build Quests")]
+    static void Build()
+    {
+        Directory.CreateDirectory(Folder);
+        AssetDatabase.Refresh();
+
+        Make("Ashford_FirstEvening", "Back in Ashford", QuestData.Kind.Main, 10, "",
+            new[] { Town.Evening }, new[] { Town.Day, AshfordScene.Met },
+            Step("Look at the well, the bakery and the crooked lamp", ("Ashford_SawWell", "Well", "Village"), ("Ashford_SawBakery", "Bakery", "Village"), ("Ashford_SawLamp", "CrookedLamp", "Village")));
+
+        // Over and Day: also saves in which he had left the town before the night was written. Over the counter she waits for him all the same.
+        Make("Ashford_TalkToElda", "The Next Morning", QuestData.Kind.Main, 20, "",
+            new[] { EldaShopScene.Over, Town.Day }, new[] { GateScene.Over },
+            Step("Talk to Elda", (GateScene.Dragged, "Elda", Town.Shop)));
+
+        // No arrow: the gate is still closed.
+        Make("Ashford_OldGulper", "Behind the Gate", QuestData.Kind.Sub, 10, "???",
+            new[] { GateScene.Over }, new string[0],
+            Step("Defeat Old Gulper", ("Boss_OldGulper", "", "")));
+
+        AssetDatabase.SaveAssets();
+        Check();
+    }
+
+    static QuestData.Step Step(string text, params (string flag, string target, string scene)[] goals) => new QuestData.Step
+    {
+        text = text,
+        goals = goals.Select(g => new QuestData.Goal { flag = g.flag, target = g.target, scene = g.scene }).ToArray(),
+    };
+
+    static void Make(string id, string title, QuestData.Kind kind, int order, string reward, string[] startsWith, string[] endsWith, params QuestData.Step[] steps)
+    {
+        string path = $"{Folder}/{id}.asset";
+        if (AssetDatabase.LoadAssetAtPath<QuestData>(path) != null) return;
+        var q = ScriptableObject.CreateInstance<QuestData>();
+        (q.id, q.title, q.kind, q.order, q.reward, q.startsWith, q.endsWith, q.steps) = (id, title, kind, order, reward, startsWith, endsWith, steps);
+        AssetDatabase.CreateAsset(q, path);
+    }
+
+    // ------------------------------------------------------------ the check
+
+    [MenuItem("Tools/OpenWorld/Quests/Check Quests")]
+    static void Check()
+    {
+        var wrong = Problems();
+        foreach (var p in wrong) Debug.LogError("[Quests] " + p);
+        if (wrong.Count == 0) Debug.Log($"[Quests] {All().Length} quests, nothing wrong.");
+    }
+
+    static QuestData[] All() => AssetDatabase.FindAssets("t:QuestData").Select(g => AssetDatabase.LoadAssetAtPath<QuestData>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
+
+    public static List<string> Problems()
+    {
+        var wrong = new List<string>();
+        var all = All();
+        foreach (var twice in all.GroupBy(q => q.id).Where(g => g.Count() > 1))
+            wrong.Add($"The id '{twice.Key}' is used by {twice.Count()} quests: {string.Join(", ", twice.Select(q => q.name))}.");
+
+        // Everything that can set a flag: code, conversations and scenes. The quests themselves don't count.
+        string text = string.Join("\n", new[] { "*.cs", "*.asset", "*.unity", "*.prefab" }
+            .SelectMany(kind => Directory.GetFiles("Assets/_Project", kind, SearchOption.AllDirectories))
+            .Select(f => f.Replace('\\', '/'))
+            .Where(f => !f.StartsWith(Folder) && !f.EndsWith("/QuestBuilder.cs") && new FileInfo(f).Length < 20_000_000)
+            .Select(File.ReadAllText));
+        bool Known(string flag) => Regex.IsMatch(text, $@"(?<![\w]){Regex.Escape(flag)}(?![\w])");
+
+        var targets = new Dictionary<string, List<string>>(); // scene -> ids
+        foreach (var q in all)
+        {
+            void Bad(string what) => wrong.Add($"{q.name}: {what}");
+            if (!AssetDatabase.GetAssetPath(q).StartsWith(Folder + "/")) Bad($"it is not in {Folder}, so the game doesn't know it.");
+            if (string.IsNullOrWhiteSpace(q.id)) Bad("it has no id.");
+            if (string.IsNullOrWhiteSpace(q.title)) Bad("it has no title.");
+            if (q.startsWith.Length == 0) Bad("it has no flag to start with, so everybody has it from the first second.");
+            if (q.steps.Length == 0) Bad("it has no steps.");
+            foreach (var flag in q.startsWith.Concat(q.endsWith).Concat(q.steps.SelectMany(s => s.goals).Select(g => g.flag)).Distinct())
+                if (string.IsNullOrWhiteSpace(flag)) Bad("one of its flags is empty.");
+                else if (!Known(flag)) Bad($"nothing in the game sets the flag '{flag}'.");
+            for (int i = 0; i < q.steps.Length; i++)
+            {
+                var s = q.steps[i];
+                if (string.IsNullOrWhiteSpace(s.text)) Bad($"step {i + 1} has no text.");
+                if (s.goals.Length == 0) Bad($"step {i + 1} has no goal, so it can never be done.");
+                foreach (var g in s.goals.Where(g => !string.IsNullOrEmpty(g.target)))
+                {
+                    if (string.IsNullOrEmpty(g.scene)) { Bad($"the target '{g.target}' has no scene."); continue; }
+                    if (!targets.TryGetValue(g.scene, out var ids)) targets[g.scene] = ids = TargetsIn(g.scene);
+                    int count = ids == null ? -1 : ids.Count(id => id == g.target);
+                    if (count < 0) Bad($"there is no scene '{g.scene}'.");
+                    else if (count != 1) Bad($"{count} objects in {g.scene} have a QuestTarget '{g.target}', it must be one.");
+                }
+            }
+        }
+        return wrong;
+    }
+
+    // Read from the file, so no scene has to be opened. A target inside a prefab is not seen: put it on an object of the scene.
+    static List<string> TargetsIn(string scene)
+    {
+        string path = Directory.GetFiles(Scenes, scene + ".unity", SearchOption.AllDirectories).FirstOrDefault();
+        if (path == null) return null;
+        string guid = AssetDatabase.AssetPathToGUID("Assets/_Project/Scripts/Quests/QuestTarget.cs");
+        return File.ReadAllText(path).Split(new[] { "--- !u!" }, StringSplitOptions.None).Where(part => part.Contains(guid))
+            .Select(part => Regex.Match(part, @"^  id: (.*?)\r?$", RegexOptions.Multiline).Groups[1].Value.Trim()).ToList();
+    }
+}

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3666559e70acde41909fbe633e6ca47, type: 3}
+  m_Name: Ashford_FirstEvening
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: Ashford_FirstEvening
+  title: Back in Ashford
+  kind: 0
+  order: 10
+  startsWith:
+  - Ashford_FirstEvening
+  endsWith:
+  - Ashford_Day
+  - Ashford_MetElda
+  reward: 
+  steps:
+  - text: Look at the well, the bakery and the crooked lamp
+    goals:
+    - flag: Ashford_SawWell
+      target: Well
+      scene: Village
+    - flag: Ashford_SawBakery
+      target: Bakery
+      scene: Village
+    - flag: Ashford_SawLamp
+      target: CrookedLamp
+      scene: Village

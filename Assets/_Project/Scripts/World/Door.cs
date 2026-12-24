@@ -22,6 +22,9 @@ public class Door : MonoBehaviour
 
     const float Feet = 0.4375f; // under his root, at size 1
 
+    /// <summary>Where a quest's arrow points when what it wants is behind this door.</summary>
+    public Vector2 Tip => step.center + new Vector2(0f, way.y > 0f ? 1.7f : 0.6f);
+
     public bool IsShut => !string.IsNullOrEmpty(opensWith) && !StoryFlags.Has(opensWith);
 
     void Update()
