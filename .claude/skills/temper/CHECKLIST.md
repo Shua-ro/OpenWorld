@@ -252,5 +252,16 @@ Seen on 2026-12-24 in the editor at 1920x1080 by script: walls, reach, arrival, 
 - [ ] By ear: stone steps
 - [ ] Frame rate on High in a built .exe on a quiet computer
 
+## Ashford story, parts 1 to 4
+Seen on 2026-12-24 in the editor at 1920x1080 by script: from the clearing's warp stone to the end, stopped halfway and replayed, second visit, an older save, Graphics Low, every line fits. The user has not playtested it.
+- [ ] By hand, reading at a normal speed: the walk, the shock, her coming closer, the flinch, the guards, the raised hand
+- [ ] By ear: the crowd (loudness, no seam when it loops), its fading out and coming back, the static on the blocked word
+- [ ] The static when the text is skipped to its end
+- [ ] A whole New Game in one go, from the video to the end of the scene
+- [ ] Closed with Alt+F4 or the window's X in the middle of the scene
+- [ ] A name of 12 letters above the box
+- [ ] Other window sizes: the camera moving in and jumping back
+- [ ] With another sword, or none, in his hand
+
 ## Built game
 - [ ] A built .exe: a whole New Game to Ashford, with the smoke, water, tips and the blue screen
