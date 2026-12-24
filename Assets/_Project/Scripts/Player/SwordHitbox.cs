@@ -1,8 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// The sword's hit area. Turned on/off by the swing animation
-/// (PlayerMovement.enableHitbox / disableHitbox) and damages enemies it touches.
+/// The sword's hit area. Turned on for the cut of a swing
+/// by PlayerMovement and damages enemies it touches.
 /// </summary>
 public class SwordHitbox : MonoBehaviour
 {

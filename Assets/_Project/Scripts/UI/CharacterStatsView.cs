@@ -167,6 +167,7 @@ public class CharacterStatsView : MonoBehaviour
             {
                 Item weapon = equipment != null ? equipment.GetEquipped(EquipSlot.Weapon) : null;
                 lines.Add((weapon != null ? weapon.Label : "Weapon", combat.TotalDamage.ToString()));
+                if (stats.SwingPower != 1f) lines.Add(("Sword swing", $"x{stats.SwingPower:0.#}"));
                 if (str > 0) lines.Add(($"Strength {str}", $"+{str * 4}%"));
                 if (stats.Gear.damage > 0f) lines.Add(("Gear", $"+{Mathf.RoundToInt(stats.Gear.damage * 100f)}%"));
                 Element hit = stats.HitElement(stats.Gear);

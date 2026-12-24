@@ -17,7 +17,6 @@ public class PlayerStats : MonoBehaviour
     public const float LifePerLevel = 10f, BaseRegen = 2f, RegenDelay = 3f;
     public const float BaseCrit = 0.05f, MaxCrit = 0.5f, CritDamage = 1.5f;
     public const float MaxAttackSpeedBonus = 0.5f, MinDashCooldown = 0.4f;
-    const float HitStopTime = 0.04f;
     static readonly Color CritGold = new Color32(255, 204, 64, 255), DodgeGrey = new Color32(220, 220, 225, 255);
 
     /// <summary>What the attributes add up to.</summary>
@@ -64,6 +63,7 @@ public class PlayerStats : MonoBehaviour
     float baseLife, regenPool, regenAt;
     int level = 1;
     bool hitStopping;
+    float hitStopUntil;
 
     void Awake()
     {
@@ -139,6 +139,9 @@ public class PlayerStats : MonoBehaviour
         return Mathf.Round(twin ? life * PlayerSkills.TwinDashLife : life);
     }
 
+    /// <summary>What every swing of the sword is multiplied by.</summary>
+    public float SwingPower => movement != null ? movement.swingPower : 1f;
+
     static float RegenFor(int intel) => BaseRegen + 0.5f * intel + Tree(Mod.Regen);
 
     public int Get(Stat stat) => stat == Stat.Strength ? strength : stat == Stat.Dexterity ? dexterity : intellect;
@@ -176,6 +179,7 @@ public class PlayerStats : MonoBehaviour
         float less = skills != null ? skills.DamageFactor : 1f;
         float normal = skills != null ? skills.NormalHitFactor : 1f;
         float full = weaponDamage * DamageMultiplier(str, gear) * less;
+        full *= SwingPower;
         s.damage = full * normal;
 
         float swing = movement != null ? movement.SwingSeconds + movement.swingRecovery : 0f;
@@ -292,19 +296,29 @@ public class PlayerStats : MonoBehaviour
         return amount * (1f - LessDamageFor(gear));
     }
 
-    /// <summary>Gold slash and enemy flash, plus a tiny hitstop.</summary>
+    /// <summary>Gold slash and enemy flash.</summary>
     public void CritFeedback(Health enemy)
     {
         if (enemy != null && enemy.TryGetComponent(out HitFeedback hit)) hit.Flash(CritGold, solid: true);
         if (movement != null) movement.TintSlash(CritGold);
-        if (!hitStopping && !GamePause.IsPaused && isActiveAndEnabled) StartCoroutine(HitStop());
     }
+
+    /// <summary>The game stands still for a moment because a hit landed. Attack speed shortens it, or fast swings would lose the most.</summary>
+    public void HitFreeze(bool crit)
+    {
+        float seconds = movement == null ? 0f : (crit ? movement.critFreeze : movement.hitFreeze) / AttackSpeed;
+        if (seconds <= 0f || GamePause.IsPaused || !isActiveAndEnabled) return;
+        hitStopUntil = Mathf.Max(hitStopUntil, Time.unscaledTime + seconds); // two at once: the longer one
+        if (!hitStopping) StartCoroutine(HitStop());
+    }
+
+    public bool IsFrozen => hitStopping;
 
     IEnumerator HitStop()
     {
         hitStopping = true;
         GamePause.SetHitStop(true);
-        yield return new WaitForSecondsRealtime(HitStopTime);
+        while (Time.unscaledTime < hitStopUntil) yield return null;
         GamePause.SetHitStop(false); // stays stopped if something else paused meanwhile
         hitStopping = false;
     }

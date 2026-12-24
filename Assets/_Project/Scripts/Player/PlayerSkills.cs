@@ -15,7 +15,7 @@ public class PlayerSkills : MonoBehaviour
     public const float AllInCrit = 2.5f, AllInNormal = 0.9f, UnbrokenDamage = 0.9f, TwinDashLife = 0.9f;
     const float ThirdStrikeBonus = 1.6f, SwingGap = 1f;
     const float ExecuteBonus = 1.5f, SlipstreamBonus = 1.25f, SlipstreamTime = 2f;
-    const float CutBonus = 1.5f, CutRadius = 0.6f;
+    const float CutRadius = 0.6f;
     const float RiposteShare = 0.1f, RiposteRadius = 2f, RiposteCooldown = 2f;
     const float UnbrokenLife = 0.3f, UnbrokenSafe = 1.5f, UnbrokenCooldown = 60f;
     const float BreathShare = 0.03f;
@@ -47,6 +47,7 @@ public class PlayerSkills : MonoBehaviour
     int level = 1, swings;
     bool riposteQueued;
     float swingBonus = 1f; // Third Strike
+    bool swingFroze;       // this swing already stopped the game for a moment
     WeaponData burstWeapon; // Gulper's Tooth: every 5th hit that lands bursts
     int burstHits;
     readonly HashSet<Health> swingHit = new HashSet<Health>();
@@ -245,9 +246,9 @@ public class PlayerSkills : MonoBehaviour
     /// <summary>
     /// Every hit of the player's. Normally weapon damage x <paramref name="multiplier"/>, with
     /// attributes, skills and a crit roll. <paramref name="plain"/>: the multiplier IS the damage,
-    /// with no crit and no bonuses (Riposte).
+    /// with no crit and no bonuses (Riposte). <paramref name="swing"/>: the sword itself, so the game freezes on any hit, not only on crits.
     /// </summary>
-    public void Hit(Health enemy, float multiplier, bool plain = false)
+    public void Hit(Health enemy, float multiplier, bool plain = false, bool swing = false)
     {
         if (enemy == null || enemy.IsDead) return;
 
@@ -281,6 +282,9 @@ public class PlayerSkills : MonoBehaviour
             Sfx.Play(Sound.Splat);
         }
         if (crit) stats.CritFeedback(enemy);
+        // Once a swing, however many it hits (those hit in the same moment share it).
+        if (stats != null && (swing ? !swingFroze || stats.IsFrozen : crit)) stats.HitFreeze(crit);
+        if (swing) swingFroze = true;
         if (enemy.IsDead && health != null && Has("KSN2")) health.Heal(health.maxHealth * BreathShare);
         if (health == null || stats == null) return;
         // Life from gear: a share of the life the enemy really lost, and some for each kill. Heal does nothing for a dead hero and stops at full life.
@@ -300,13 +304,15 @@ public class PlayerSkills : MonoBehaviour
         bool third = swings % 3 == 0 && Has("KBN1");
         swingBonus = third ? ThirdStrikeBonus : 1f;
         swingHit.Clear();
+        swingFroze = false;
         return third;
     }
 
     /// <summary>The sword touched an enemy. Once per swing: a knocked back enemy can leave the hitbox and come back.</summary>
     public void SwingHit(Health enemy)
     {
-        if (enemy != null && swingHit.Add(enemy)) Hit(enemy, swingBonus);
+        if (enemy == null || !swingHit.Add(enemy)) return;
+        Hit(enemy, swingBonus * (PlayerStats.Instance != null ? PlayerStats.Instance.SwingPower : 1f), swing: true);
     }
 
     public void StartDash() => slipstreamUntil = Time.time + SlipstreamTime;
@@ -314,11 +320,12 @@ public class PlayerSkills : MonoBehaviour
     /// <summary>Cutting Dash: hits every enemy along the way that isn't in <paramref name="alreadyHit"/> yet.</summary>
     public void CutAlong(Vector2 from, Vector2 to, HashSet<Health> alreadyHit)
     {
+        float cut = Player.Instance.Movement.cuttingDashDamage;
         Vector2 way = to - from;
         foreach (var found in Physics2D.CircleCastAll(from, CutRadius, way.normalized, way.magnitude))
         {
             Health enemy = EnemyBody(found.collider);
-            if (enemy != null && alreadyHit.Add(enemy)) Hit(enemy, CutBonus);
+            if (enemy != null && alreadyHit.Add(enemy)) Hit(enemy, cut);
         }
     }
 

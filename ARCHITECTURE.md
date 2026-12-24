@@ -196,7 +196,7 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 ### Hero art
 **Tools > OpenWorld > Build Hero Art** (`Editor/HeroArtBuilder.cs`) takes the sheets in `Tools/Redesign/Swordsman_Game` (96x96 cells, 48 pixels per unit, `Body` without a sword and one sheet per sword) into `Art/Character/Hero`, the player's animation clips, the four weapon prefabs, the player and the title and inventory pictures. The sword is its own sprite, `HeldSword`, which shows the cell with the same number as the body's: `WeaponData.handSprites`, empty means the plain sword. A new weapon needs its sheet in the builder's lists. The old `Swordsman_lvl3_*` sheets are not used any more.
 
-**The swing** shows its full length in all four directions. To the left and right the sword points forward and the cut goes downward, and the slash sweeps down with it (`SwordSlashVfx`). Length and hit time are set in `HeroArtBuilder`.
+**The swing** shows its full length in all four directions. To the left and right the sword points forward and the cut goes downward, and the slash sweeps down with it (`SwordSlashVfx`). Length and hit time are fields of `PlayerMovement`, see "Movement and controls".
 
 ### NPCs (`Dialogue/`)
 `NpcSprite` (breathes, blinks, faces a nearby player). **Tools > OpenWorld > Build Elda Art** slices Elda's and the Swordsman's PNGs and sets up the `Npc` prefab and dialogue portraits. Her sheet and faces come from `Tools/Redesign/Elda_Chibi_Sheet.png` and `Tools/Redesign/Elda_Game`; the conversations `Elda_*` belong to her dropped story and are not used.
@@ -333,8 +333,15 @@ The dungeon has **no entrance for new players** until Ashford's story is built. 
 
 ## 9. Movement and controls (feature/movement)
 
-- WASD move (8 directions, quick acceleration/deceleration), Shift sprint, Space dash (i-frames for the first ~0.12 s), left click swing.
-- The swing aims at the mouse when `PlayerMovement.aimWithMouse` is on, locks facing for the swing, and slows movement instead of stopping it.
+- WASD move (8 directions, quick acceleration/deceleration), Shift sprint, Space dash (i-frames at its start), left click swing.
+- **The numbers are the set "Medium"** (user's choice, 2026-12-24; research and reasons: `Tools/GameFeel/PROPOSAL.md`): walk 3.6 and sprint 5 tiles a second, 2.5 swings a second, dash 2.4 tiles every 0.8 s. **Tools > OpenWorld > Feel > Now / Soft / Medium / Strong** (`Editor/FeelMenu.cs`) changes the running hero in Play to compare; "Now" is the game before that day. It lasts until Play stops or the title screen. The game starts with what is on the Player in Bootstrap; to make another set the real one, change it there, in the defaults of `PlayerMovement` and the text of Cutting Dash in `SkillTree`.
+- **A swing has three parts**, fields of `PlayerMovement`: wind-up (`swingWindUp`: nothing can be hit yet), the cut (`swingHit`: hitbox, slash, sound and the step forward `swingStep`), follow-through (`swingFollowThrough`), then `swingRecovery`. Attack speed shortens all of them. The code shows the 8 pictures of the `Sword_Swing_*` clips by these times (`ShowSwing`, which picture belongs to which part: `SidePictures`...); the times and events in the clips are not used any more. A dash cancels a swing at any time, also in the wind-up: then nothing is hit.
+- The step forward stops 0.3 tiles before an enemy (touching a slime hurts) and at walls.
+- **Slow swings hit harder:** every swing deals `swingPower` (x2.4) times the damage, so damage a second stayed as it was. It is in `PlayerStats.Sheet.damage`, so the stats page and tooltips show it. Cutting Dash (`cuttingDashDamage`, 200%), Riposte and the weapons' own numbers don't have it.
+- **Hit freeze:** the game stands still for `hitFreeze` when a swing lands, `critFreeze` on a crit, once a swing, divided by attack speed (`PlayerStats.HitFreeze`).
+- The legs go by his real speed (`legLoop`, `legsFollowSpeed`), also when a story scene leads him.
+- All speeds and distances are tiles, the same at every hero size (1 in Ashford, 1.5 elsewhere); only the sword's reach, a child of the hero, grows with him.
+- The swing aims at the mouse when `PlayerMovement.aimWithMouse` is on, locks facing for the swing, and slows movement (`swingMoveMultiplier`).
 - All tuning numbers are on the PlayerMovement component in the Inspector. `Health.MakeInvulnerable(seconds)` provides i-frames; `TakeDamage` returns false for a dodged hit.
 - Tools > OpenWorld > Add Pixel Perfect Camera sets up the main camera for 32 pixels-per-unit art.
 - Slash effect: `SwordSlashVfx` (plain C# helper inside PlayerMovement) draws a pixel-art slash in code each frame: a blade-led crescent that sweeps across the exact aim angle and alternates direction every swing. Its colour comes from the equipped weapon's `WeaponData.slashColor` (sword lvl1 grey, lvl2 green, lvl3 pink-red), falling back to `PlayerMovement.slashColor`. Shape numbers are at the top of SwordSlashVfx.cs.

@@ -5,10 +5,12 @@ using UnityEngine;
 /// Everything about how the player moves and swings:
 ///   - 8-way walking with quick acceleration/deceleration, sprint on Shift
 ///   - dash on Space with i-frames and a cooldown
-///   - sword swing: slows you down, locks your facing, can aim at the mouse
+///   - sword swing in three parts: wind-up (nothing can be hit yet), hit (with a step forward), follow-through.
+///     It slows you down, locks your facing and can aim at the mouse; a dash cancels it at any time
 ///   - knockback when hit
 ///   - input buffering: pressing attack/dash slightly early still works
-/// Every number is tunable in the Inspector.
+/// Every number is tunable in the Inspector. Tools > OpenWorld > Feel tries whole sets of them while playing.
+/// The numbers and why: Tools/GameFeel/PROPOSAL.md.
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : MonoBehaviour
@@ -18,23 +20,34 @@ public class PlayerMovement : MonoBehaviour
     enum Facing { Down, Up, Left, Right }
 
     [Header("Walking")]
-    public float walkSpeed = 5f;
-    public float sprintSpeed = 7f;
-    [Tooltip("Seconds to reach full speed")] public float accelerationTime = 0.06f;
-    [Tooltip("Seconds to stop")] public float decelerationTime = 0.04f;
+    public float walkSpeed = 3.6f;
+    public float sprintSpeed = 5f;
+    [Tooltip("Seconds to reach full speed")] public float accelerationTime = 0.1f;
+    [Tooltip("Seconds to stop")] public float decelerationTime = 0.06f;
 
-    [Tooltip("Units walked between two footstep sounds")] public float stepLength = 1.5f;
+    [Tooltip("Units walked between two footstep sounds")] public float stepLength = 1.1f;
+    [Tooltip("Seconds for two steps of the legs at walking speed")] public float legLoop = 0.467f;
+    [Tooltip("The legs go faster in a sprint and slower on a stroll")] public bool legsFollowSpeed = true;
 
     [Header("Dash (Space)")]
-    public float dashDistance = 3.5f;
-    public float dashDuration = 0.25f;
-    public float dashCooldown = 0.6f;
-    [Tooltip("Invincible for this long from the start of the dash")] public float dashInvulnerableTime = 0.12f;
+    public float dashDistance = 2.4f;
+    public float dashDuration = 0.22f;
+    public float dashCooldown = 0.8f;
+    [Tooltip("He stands after exactly this distance. Off = he slides on for more than half a tile, as before 2026-12-24")] public bool dashStopsExactly = true;
+    [Tooltip("Invincible for this long from the start of the dash")] public float dashInvulnerableTime = 0.15f;
+    [Tooltip("The skill Cutting Dash, times the weapon's damage. Its text is in SkillTree")] public float cuttingDashDamage = 2f;
 
     [Header("Sword swing (left click)")]
     [Tooltip("Swing toward the mouse cursor instead of the way you're facing")] public bool aimWithMouse = true;
+    [Tooltip("The sword goes back and nothing can be hit yet. Attack speed shortens all of these")] public float swingWindUp = 0.08f;
+    [Tooltip("The cut itself")] public float swingHit = 0.1f;
+    [Tooltip("The sword comes to rest")] public float swingFollowThrough = 0.17f;
     [Tooltip("Short pause after a swing before the next one can start")] public float swingRecovery = 0.05f;
-    [Tooltip("Movement speed while swinging, as a fraction of walk speed. 0 = stand still while swinging")] [Range(0f, 1f)] public float swingMoveMultiplier = 0f;
+    [Tooltip("Movement speed while swinging, as a fraction of walk speed. 0 = stand still while swinging")] [Range(0f, 1f)] public float swingMoveMultiplier = 0.2f;
+    [Tooltip("Tiles he steps forward during the cut. Less if an enemy or a wall is in the way")] public float swingStep = 0.2f;
+    [Tooltip("Every swing deals this many times the damage. It belongs to how slow the swing is")] public float swingPower = 2.4f;
+    [Tooltip("The game freezes this long when a swing lands")] public float hitFreeze = 0.05f;
+    [Tooltip("The same for a crit")] public float critFreeze = 0.08f;
     public float swordReach = 0.5f;
     [Tooltip("Slash colour when the equipped weapon doesn't set its own")]
     public Color slashColor = new Color32(224, 224, 224, 255);
@@ -46,7 +59,7 @@ public class PlayerMovement : MonoBehaviour
     public float knockbackDuration = 0.2f;
 
     [Header("Input")]
-    [Tooltip("An attack/dash pressed this many seconds early still happens")] public float inputBufferTime = 0.12f;
+    [Tooltip("An attack/dash pressed this many seconds early still happens")] public float inputBufferTime = 0.18f;
 
     /// <summary>The direction the player faces (one of the 4 directions). Used for dropping items and fallback knockback.</summary>
     public Vector2 lastDirection = Vector2.down;
@@ -65,8 +78,15 @@ public class PlayerMovement : MonoBehaviour
     float knockbackTimer;
     float dashTimer, dashCooldownTimer;
     Vector2 dashVelocity;
-    float swingTimer, swingRecoveryTimer;
+    float dashLeft;          // tiles still to go
+    float swingRecoveryTimer;
+    float swingAge = -1f;    // seconds into the swing, below 0 = none
     float swingSpeed = 1f;   // attack speed of the current swing
+    Vector2 swingAim;
+    int swingState, swingPicture;
+    bool struck, hitboxOn;   // the cut has begun / the hitbox is on
+    int hitSteps;            // physics steps the hitbox was on
+    float stepLeft;          // of the step forward
     float normalAnimSpeed = 1f;
     string currentState;
     SwordSlashVfx slashVfx;
@@ -78,8 +98,10 @@ public class PlayerMovement : MonoBehaviour
     bool cutting;            // Cutting Dash is running
     Vector2 cutFrom;
     readonly HashSet<Health> cutEnemies = new HashSet<Health>();
+    readonly RaycastHit2D[] ahead = new RaycastHit2D[8];
+    static readonly ContactFilter2D solids = new ContactFilter2D { useTriggers = false };
 
-    bool IsSwinging => swingTimer > 0f;
+    bool IsSwinging => swingAge >= 0f;
     bool IsDashing => dashTimer > 0f;
     bool IsKnockedBack => knockbackTimer > 0f;
     /// <summary>In the middle of a swing, a dash or being pushed.</summary>
@@ -148,6 +170,7 @@ public class PlayerMovement : MonoBehaviour
             if (!IsDashing) cutting = false;
         }
 
+        if (hitboxOn) hitSteps++;
         if (IsKnockedBack)
         {
             knockbackTimer -= dt;
@@ -157,6 +180,10 @@ public class PlayerMovement : MonoBehaviour
         if (IsDashing)
         {
             rb.linearVelocity = dashVelocity;
+            if (!dashStopsExactly) return;
+            float dashSpeed = dashVelocity.magnitude;
+            rb.linearVelocity = dashVelocity * Mathf.Clamp01(dashLeft / (dashSpeed * dt));
+            dashLeft -= dashSpeed * dt;
             return;
         }
 
@@ -174,6 +201,12 @@ public class PlayerMovement : MonoBehaviour
         float rate = Mathf.Max(walkSpeed, current.magnitude, target.magnitude) / time;
 
         rb.linearVelocity = Vector2.MoveTowards(current, target, rate * dt);
+
+        // The step forward, spread over the cut. It ends exactly there: no sliding on.
+        if (stepLeft <= 0f || !struck) return;
+        float step = Mathf.Min(stepLeft, swingStep / Mathf.Max(swingHit / swingSpeed, dt) * dt);
+        stepLeft -= step;
+        rb.linearVelocity = target + swingAim * (step / dt);
     }
 
     // By the distance really covered, so walking against a wall is silent and sprinting is quicker.
@@ -215,12 +248,24 @@ public class PlayerMovement : MonoBehaviour
         swingRecoveryTimer -= dt;
 
         if (IsDashing)
+        {
             dashTimer -= dt;
+            // Physics has steps of its own: wait until they have covered the whole distance, then don't slide on.
+            if (dashStopsExactly && dashTimer <= 0f)
+            {
+                if (dashLeft > 0f) dashTimer = 0.0001f;
+                else rb.linearVelocity = Vector2.ClampMagnitude(rb.linearVelocity, moveInput == Vector2.zero ? 0f : walkSpeed);
+            }
+        }
 
         if (IsSwinging)
         {
-            swingTimer -= dt;
-            if (swingTimer <= 0f) EndSwing();
+            swingAge += dt * swingSpeed;
+            if (!struck && swingAge >= swingWindUp) Strike();
+            // On a slow computer the cut may be over within a frame: physics must have seen the hitbox once.
+            bool seen = hitSteps > 0;
+            if (hitboxOn && seen && swingAge >= swingWindUp + swingHit) SetHitboxEnabled(false);
+            if (struck && seen && swingAge >= SwingSeconds) EndSwing();
         }
     }
 
@@ -247,6 +292,7 @@ public class PlayerMovement : MonoBehaviour
         Vector2 direction = moveInput != Vector2.zero ? moveInput : lastDirection;
         dashVelocity = direction.normalized * (dashDistance / Mathf.Max(dashDuration, 0.01f));
         dashTimer = dashDuration;
+        dashLeft = dashDistance;
         // Charges come back together, one cooldown after the latest dash started.
         if (dashCooldownTimer <= 0f) dashesUsed = 0;
         dashesUsed++;
@@ -293,19 +339,65 @@ public class PlayerMovement : MonoBehaviour
         if (aim == Vector2.zero) aim = lastDirection;
         SetFacing(ToFacing(aim));
 
-        string state = "Sword_Swing_" + facing;
-        // The swing lasts exactly as long as its animation, both sped up by attack speed.
+        // Pictures and hitbox go by our own three times, sped up by attack speed, not by the clip's.
+        swingState = Animator.StringToHash("Sword_Swing_" + facing);
         swingSpeed = PlayerStats.Instance != null ? PlayerStats.Instance.AttackSpeed : 1f;
-        swingTimer = ClipLength(anim.runtimeAnimatorController, state, 0.15f) / swingSpeed;
-        anim.speed = normalAnimSpeed * swingSpeed;
+        swingAim = aim.normalized;
+        swingAge = 0f;
+        swingPicture = -1;
+        struck = false;
+        currentState = null;
         AimHitbox(aim);
-        PlayState(state, restart: true);
-        SetHitboxEnabled(true); // the animation's disableHitbox event (or EndSwing) turns it off
+        if (swingWindUp <= 0f) Strike();
+        ShowSwing();
+    }
+
+    // The cut begins.
+    void Strike()
+    {
+        struck = true;
+        hitSteps = 0;
+        stepLeft = RoomAhead(swingStep);
+        SetHitboxEnabled(true);
 
         // The slash effect and hitbox point at the exact aim angle.
         bool heavy = PlayerSkills.Instance != null && PlayerSkills.Instance.StartSwing();
         Sfx.Play(heavy ? Sound.HeavySwing : Sound.Swing);
-        slashVfx?.Play(aim, CurrentSlashColor(), swingTimer, heavy);
+        float shown = swingWindUp > 0f ? swingHit + SlashStays : SwingSeconds;
+        slashVfx?.Play(swingAim, CurrentSlashColor(), shown / swingSpeed, heavy);
+    }
+
+    const float SlashStays = 0.06f;  // the slash fades out after the cut
+    const float KeepAway = 0.3f;     // the step forward ends this far from an enemy: touching a slime hurts
+
+    float RoomAhead(float wanted)
+    {
+        if (wanted <= 0f) return 0f;
+        int found = rb.Cast(swingAim, solids, ahead, wanted + KeepAway);
+        for (int i = 0; i < found; i++)
+            if (ahead[i].collider.CompareTag("Enemy")) wanted = Mathf.Min(wanted, ahead[i].distance - KeepAway);
+        return Mathf.Max(0f, wanted);
+    }
+
+    // Which of the 8 pictures of each swing belong to the wind-up, the cut and the follow-through (first, last).
+    static readonly (int, int)[] SidePictures = { (0, 0), (1, 3), (4, 7) }, DownPictures = { (1, 2), (3, 5), (6, 7) }, UpPictures = { (1, 2), (3, 5), (6, 6) };
+
+    void ShowSwing()
+    {
+        int picture;
+        if (swingWindUp <= 0f) picture = Mathf.Min(7, (int)(swingAge / SwingSeconds * 8f)); // no parts: the whole swing evenly
+        else
+        {
+            int part = !struck ? 0 : swingAge < swingWindUp + swingHit ? 1 : 2;
+            float start = part == 0 ? 0f : part == 1 ? swingWindUp : swingWindUp + swingHit;
+            float length = part == 0 ? swingWindUp : part == 1 ? swingHit : swingFollowThrough;
+            var (first, last) = (facing == Facing.Down ? DownPictures : facing == Facing.Up ? UpPictures : SidePictures)[part];
+            picture = Mathf.Clamp(first + (int)((swingAge - start) / Mathf.Max(length, 0.001f) * (last - first + 1)), first, last);
+        }
+        if (picture == swingPicture) return;
+        swingPicture = picture;
+        anim.speed = 0f; // the clip stands still on this picture
+        anim.Play(swingState, 0, (picture + 0.5f) / 8f);
     }
 
     Color CurrentSlashColor()
@@ -325,7 +417,9 @@ public class PlayerMovement : MonoBehaviour
 
     void EndSwing()
     {
-        swingTimer = 0f;
+        swingAge = -1f;
+        struck = false;
+        stepLeft = 0f;
         swingRecoveryTimer = swingRecovery / swingSpeed;
         anim.speed = normalAnimSpeed; // never leave walking sped up
         SetHitboxEnabled(false); // safety: never leave the hitbox on
@@ -333,19 +427,11 @@ public class PlayerMovement : MonoBehaviour
         currentState = null;     // UpdateAnimator picks the right walk/idle pose this frame
     }
 
-    /// <summary>Length of a sword swing before attack speed, even while no sword is held.</summary>
-    public float SwingSeconds => ClipLength(swordController != null ? swordController : anim.runtimeAnimatorController, "Sword_Swing_Down", 0.15f);
+    /// <summary>Length of a sword swing before attack speed, without the pause after it.</summary>
+    public float SwingSeconds => swingWindUp + swingHit + swingFollowThrough;
 
     /// <summary>Recolours the slash being shown (gold on a crit).</summary>
     public void TintSlash(Color color) => slashVfx?.Recolor(color);
-
-    static float ClipLength(RuntimeAnimatorController controller, string clipName, float fallback)
-    {
-        if (controller == null) return fallback;
-        foreach (AnimationClip clip in controller.animationClips)
-            if (clip.name == clipName) return clip.length;
-        return fallback;
-    }
 
     Vector2 DirectionToMouse()
     {
@@ -406,7 +492,7 @@ public class PlayerMovement : MonoBehaviour
     // transitions agree with the code instead of switching back to idle.
     void UpdateAnimator()
     {
-        if (IsSwinging) return; // let the swing play out untouched
+        if (IsSwinging) { ShowSwing(); return; }
 
         bool moving = moveInput != Vector2.zero || IsDashing;
         Vector2 animDir = moving ? lastDirection : Vector2.zero;
@@ -415,7 +501,13 @@ public class PlayerMovement : MonoBehaviour
         anim.SetBool("isMoving", moving);
 
         PlayState((moving ? "Player_Walk_" : "Idle_") + facing);
+        anim.speed = normalAnimSpeed * (moving && !IsDashing ? LegSpeed : 1f);
     }
+
+    const float WalkClip = 0.42f; // seconds of the walking clips
+
+    // By how fast he really goes, so his feet slide less.
+    float LegSpeed => WalkClip / legLoop * (legsFollowSpeed ? Mathf.Clamp(rb.linearVelocity.magnitude / walkSpeed, 0.6f, 1.8f) : 1f);
 
     void PlayState(string state, bool restart = false)
     {
@@ -475,14 +567,15 @@ public class PlayerMovement : MonoBehaviour
         anim.Update(0f); // show the pose now, although the game is paused
     }
 
-    // ------------------------------------------- hitbox (animation events)
+    // ------------------------------------------------------------- hitbox
 
     void SetHitboxEnabled(bool on)
     {
+        hitboxOn = on;
         if (swordCollider != null) swordCollider.enabled = on;
     }
 
-    // Called by events on the Sword_Swing_* animations: keep these names.
-    void enableHitbox() => SetHitboxEnabled(IsSwinging);
-    void disableHitbox() => SetHitboxEnabled(false);
+    // The Sword_Swing_* animations still call these. The times above decide now, so they do nothing, but must exist.
+    void enableHitbox() { }
+    void disableHitbox() { }
 }

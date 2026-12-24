@@ -41,7 +41,7 @@ public static class SkillTree
 
         // Wind
         ["KW0"] = S("Light Feet", T("+8% move speed"), (Mod.MoveSpeed, 0.08f)),
-        ["KWN1"] = S("Cutting Dash", T("Dashing cuts enemies", "for 150% damage")),
+        ["KWN1"] = S("Cutting Dash", T("Dashing cuts enemies", "for 200% damage")),
         ["KWN2"] = S("Slipstream", T("After a dash, deal", "25% more damage", "for 2 seconds")),
         ["KW1"] = S("Quick Recovery", T("Dash ready 10% faster"), (Mod.DashRecovery, 0.10f)),
         ["KW2"] = S("Fast Hands", T("+5% attack speed"), (Mod.AttackSpeed, 0.05f)),

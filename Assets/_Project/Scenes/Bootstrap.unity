@@ -8377,25 +8377,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97c3b4383a9df6243b49f6cc0b5fa245, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  walkSpeed: 5
-  sprintSpeed: 7
-  accelerationTime: 0.06
-  decelerationTime: 0.04
-  stepLength: 1.5
-  dashDistance: 3.5
-  dashDuration: 0.25
-  dashCooldown: 0.6
-  dashInvulnerableTime: 0.12
+  walkSpeed: 3.6
+  sprintSpeed: 5
+  accelerationTime: 0.1
+  decelerationTime: 0.06
+  stepLength: 1.1
+  legLoop: 0.467
+  legsFollowSpeed: 1
+  dashDistance: 2.4
+  dashDuration: 0.22
+  dashCooldown: 0.8
+  dashInvulnerableTime: 0.15
+  cuttingDashDamage: 2
   aimWithMouse: 1
+  swingWindUp: 0.08
+  swingHit: 0.1
+  swingFollowThrough: 0.17
   swingRecovery: 0.05
-  swingMoveMultiplier: 0
+  swingMoveMultiplier: 0.2
+  swingStep: 0.2
+  swingPower: 2.4
+  hitFreeze: 0.05
+  critFreeze: 0.08
   swordReach: 0.5
   slashColor: {r: 0.8784314, g: 0.8784314, b: 0.8784314, a: 1}
   swordHitbox: {fileID: 1896511929}
   swordController: {fileID: 9100000, guid: bceb01bf6f4484643a4d28df98e74cb6, type: 2}
   noSwordController: {fileID: 22100000, guid: 2ae2c8389a61ba64b987729bab790fb4, type: 2}
   knockbackDuration: 0.2
-  inputBufferTime: 0.12
+  inputBufferTime: 0.18
   lastDirection: {x: 0, y: 0}
 --- !u!114 &960902789
 MonoBehaviour:
