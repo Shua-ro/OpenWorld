@@ -94,6 +94,7 @@ public static class AshfordStoryBuilder
         noise.spatialBlend = 0f;
         noise.volume = 0f;
         s.crowd = noise.gameObject.AddComponent<CrowdNoise>();
+        s.town = Object.FindAnyObjectByType<Town>();
 
         // No face: the close-up is on the screen.
         // "shocked" is the nearest there is to a blank shock

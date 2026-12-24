@@ -1,12 +1,13 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 /// <summary>
 /// The first story scene in Ashford, parts 1 to 4 of Ashford_Script.md. He strolls from the warp stone into the square: the player walks,
-/// slowly, and nothing else. The well, the bakery and the crooked lamp give him a thought each, in any order. After the third the square
-/// is empty and Elda stands behind him.
+/// slowly, and nothing else. The well, the bakery and the crooked lamp give him a thought each, in any order. After the third he sees the
+/// square as he remembers it, by day and full of people; then it is night again, empty, and Elda stands behind him.
 /// It plays once, on the evening he arrives from the clearing; the flag <see cref="Met"/> is set at its end. Every thought has a flag of
 /// its own, so a game closed halfway goes on with what is missing. Saves that know Ashford by day never get it.
 /// The words are in Dialogue/Ashford_*, everything is placed by Tools > OpenWorld > Ashford > Build Story.
@@ -44,6 +45,7 @@ public class AshfordScene : StoryScene
     public Sprite[] guardLeft, guardRight; // stand, breath, blink
 
     public CrowdNoise crowd;
+    public Town town;
 
     [Header("Words")]
     public DialogueData shockTalk;
@@ -100,6 +102,7 @@ public class AshfordScene : StoryScene
     void GiveBack()
     {
         mine = false;
+        PeopleWalk = false;
         if (Hero != null && Hero.Movement != null) Hero.Movement.Lead(Vector2.zero);
         ShowHud();
         Stroll = 0f;
@@ -126,14 +129,10 @@ public class AshfordScene : StoryScene
             yield return Wait(0.25f);
         }
         yield return Wait(0.9f);
-        crowd.Silence(2.5f);
-        yield return Wait(1.2f);
-        yield return ScreenFade.To(1f, 0.3f);
-        ShowTownspeople(false); // nobody sees it
-        PlaceThem();
-        yield return Wait(0.1f);
-        yield return ScreenFade.To(0f, 0.3f);
-        yield return Wait(1.2f);
+        crowd.Silence(1.4f);
+        yield return Wait(1.7f);
+        yield return Memory();
+        yield return Wait(1.6f);
         yield return Say(shockTalk);
         yield return Wait(1.6f);
 
@@ -163,6 +162,63 @@ public class AshfordScene : StoryScene
         yield return Wait(0.5f);
     }
 
+    MemoryLight memory;
+
+    // The square as he knows it: a bright day, everybody about. Then, from one frame to the next, what is really there.
+    // He stands on the same spot in both, so only the world around him changes.
+    IEnumerator Memory()
+    {
+        memory = MemoryLight.Open(town.look.gameObject.layer);
+        yield return memory.Glare(1f, 0.45f);
+        ShowTownspeople(false); // nobody sees it
+        PlaceThem();
+        Her.gameObject.SetActive(false);
+        town.Show(0f);
+        memory.Begin();
+        GatherTownspeople();
+        PeopleWalk = true;
+        crowd.Return(0.5f);
+        yield return Wait(0.1f);
+        yield return memory.Glare(0f, 0.8f);
+        yield return Wait(1.7f);
+        EndMemory();
+        ShowTownspeople(false);
+        Her.gameObject.SetActive(true);
+    }
+
+    void EndMemory()
+    {
+        if (memory == null) return;
+        memory.Close();
+        memory = null;
+        PeopleWalk = false;
+        crowd.Cut();
+        town.Show(1f);
+    }
+
+    // Everybody at the stop of their way that is nearest to him, but not on top of him or each other, and going on from there.
+    void GatherTownspeople()
+    {
+        var taken = new List<Vector2> { HisFeet };
+        foreach (var one in townspeople)
+        {
+            one.SetActive(true);
+            var person = one.GetComponentInChildren<Townsperson>();
+            if (person.way.Length < 2) { taken.Add(one.transform.position); continue; }
+            int best = -1;
+            float nearest = float.MaxValue;
+            for (int i = 0; i < person.way.Length; i++)
+            {
+                Vector2 at = person.way[i].at;
+                float far = Vector2.Distance(at, HisFeet);
+                if (far > nearest || taken.Any(t => Vector2.Distance(t, at) < 1.3f)) continue;
+                (best, nearest) = (i, far);
+            }
+            if (best >= 0) person.StandAt(best, person.way[best].look, 0f);
+            taken.Add(one.transform.position);
+        }
+    }
+
     IEnumerator TheGuard()
     {
         var usual = new[] { guard.stand, guard.breath, guard.blink };
@@ -188,6 +244,7 @@ public class AshfordScene : StoryScene
     IEnumerator Finish()
     {
         yield return ScreenFade.To(1f, 0.6f);
+        EndMemory(); // only if something went wrong in it
         ShowTownspeople(true); // while the screen is black
         crowd.Return(0.5f);
         Her.gameObject.SetActive(false);
@@ -235,7 +292,7 @@ public class AshfordScene : StoryScene
     // ------------------------------------------------------------ where the two of them stand
 
     // She stands beside him, behind his back. He stays where he stopped if there is room for her and nothing in front of them;
-    // otherwise the nearest place that has both. Only while the screen is black.
+    // otherwise the nearest place that has both. Only while nothing can be seen.
     void PlaceThem()
     {
         Vector2 feet = HisFeet;

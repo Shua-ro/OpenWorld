@@ -23,6 +23,8 @@ public class CrowdNoise : MonoBehaviour
     public float Share => share;
 
     public void Silence(float seconds) => Fade(0f, seconds);
+    /// <summary>Cut off, not faded.</summary>
+    public void Cut() => share = wanted = source.volume = 0f;
     public void Return(float seconds) => Fade(1f, seconds);
 
     void Fade(float to, float seconds)
