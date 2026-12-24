@@ -61,7 +61,15 @@ Colour `#39160a` at 30% (alpha 77), as baked into the pack. At night: `#0a0c1e` 
 - The circle and the stone's glow are light sources: keep them unlit, so the night does not darken them.
 - One cool rim: 1 pixel of `#8fa3d0` on the upper-left edge of the rock and the warp stone.
 
-## 5. Check before pushing
+## 5. Filters and moving things (built 2026-12-24)
+- Profiles `Rendering/Look_Day` (strong) and `Look_Night` (soft), values in `MapLook.cs`. Paint sprites without them: they only add contrast, a little colour, glow and dark corners.
+- At night everything brighter than about 60% glows. Only light sources may be that bright. Lit lines that are not lights (carved words: `#96ace8` at 50%) stay below it.
+- Lights add up. Where several meet (the clearing), the hero's face must not turn white.
+- Cloud shadows: about a third of the ground, two steps (16% and 29%), whole pixels, bent outlines, no straight sides. Mist at most 7%, none around the hero.
+- Few moving things: about 8 leaves or 10 fireflies on the screen.
+- Shade under trees is painted into the ground, with broken edges; the tree's own shadow lies on top.
+
+## 6. Check before pushing
 1. Screenshot in greyscale: are the hero, sword and path still easy to find?
 2. Shrink it to 25%: is the first thing you see the thing the player should go to?
 3. Do all shadows fall to the lower right, and does everything touch the ground?

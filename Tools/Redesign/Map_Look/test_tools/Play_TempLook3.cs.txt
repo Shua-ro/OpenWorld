@@ -1,0 +1,73 @@
+using System; using System.Collections.Generic; using System.IO; using System.Linq; using System.Reflection; using UnityEditor; using UnityEditor.SceneManagement; using UnityEngine; using UnityEngine.InputSystem; using UnityEngine.InputSystem.LowLevel;
+static partial class TempLook
+{
+    static double release, fpsEnd, fpsStart; static int fpsFrame; static float worst; static int lastFrame; static bool hooked;
+    static Vector3 walkTo; static bool walking; static double stuckAt; static float bestLeft;
+    static Vector2[] tour; static int tourI; static double tourAt; static bool snap; static string tourName;
+    static string[] tests; static int testI; static double testAt; static int testFrame; static double testStart; static bool settled;
+    static GameObject Obj(string n) => UnityEngine.SceneManagement.SceneManager.GetSceneByName("WorldMap").GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Transform>(true)).First(t => t.name == n).gameObject;
+    static void Set(string t, bool off)
+    {
+        var look = UnityEngine.Object.FindObjectsByType<DayNightLook>(FindObjectsInactive.Include).First(); var prof = look.GetComponent<UnityEngine.Rendering.Volume>().sharedProfile;
+        if (t.Contains("+")) { foreach (var q in t.Split('+')) Set(q, off); return; } if (t == "all") return; if (t == "tilesback") { foreach (var n in new[] { "Ground", "GroundPatches" }) Obj(n).GetComponent<Renderer>().enabled = off; return; } if (t == "post") { look.enabled = !off; return; }
+        if (t == "bloom") { prof.TryGet(out UnityEngine.Rendering.Universal.Bloom b); b.active = !off; return; }
+        if (t == "GroundTiles") { foreach (var n in new[] { "Ground", "GroundPatches" }) Obj(n).GetComponent<Renderer>().enabled = !off; return; }
+        Obj(t).SetActive(!off);
+    }
+    static Vector2[] way; static int wayI, wayShot; static double wayStart, wayShotAt, wayMoved; static Vector2 wayLast; static string wayName; static int wayFrame;
+    static void Walker()
+    {
+        if (way == null) return; double now = EditorApplication.timeSinceStartup; Vector2 at = Player.Instance.transform.position; Player.Instance.Health.Heal(999);
+        if ((at - wayLast).sqrMagnitude > 0.04f) { wayLast = at; wayMoved = now; }
+        while (wayI < way.Length && (way[wayI] - at).magnitude < 0.45f) wayI++;
+        if (wayI >= way.Length || now - wayMoved > 4 || now - wayStart > 90) { InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState()); File.WriteAllText(SP + "out/walk_" + wayName + ".txt", $"{(wayI >= way.Length ? "ARRIVED" : "STUCK")} at {at} step {wayI}/{way.Length} in {now - wayStart:0}s, {(Time.frameCount - wayFrame) / (now - wayStart):0.0} fps\n"); way = null; return; }
+        var d = way[wayI] - at; var k = new List<Key>(); if (d.x > 0.15f) k.Add(Key.D); if (d.x < -0.15f) k.Add(Key.A); if (d.y > 0.15f) k.Add(Key.W); if (d.y < -0.15f) k.Add(Key.S);
+        InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(k.ToArray()));
+        if (now > wayShotAt) { wayShotAt = now + 3; ScreenCapture.CaptureScreenshot(SP + $"out/{wayName}_{wayShot++:00}.png"); }
+    }
+    static void Bench()
+    {
+        double now = EditorApplication.timeSinceStartup; if (tests == null || now < testAt) return;
+        if (!settled) { settled = true; testStart = now; testFrame = Time.frameCount; testAt = now + 2.5; return; }
+        File.AppendAllText(SP + "out/bench.txt", $"without {tests[testI]}: {(Time.frameCount - testFrame) / (now - testStart):0.0}\n"); Set(tests[testI], false);
+        if (++testI >= tests.Length) { tests = null; File.AppendAllText(SP + "out/bench.txt", "end\n"); return; }
+        Set(tests[testI], true); settled = false; testAt = now + 0.6;
+    }
+    static void PlayTick()
+    {
+        if (EditorApplication.isPlaying) { Bench(); Walker(); }
+        if (!EditorApplication.isPlaying) { hooked = false; return; }
+        if (!hooked) { hooked = true; Application.runInBackground = true; InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus; InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView; Application.logMessageReceived += (m, st, t) => { if (t != LogType.Log && t != LogType.Warning) File.AppendAllText(SP + "out/console.txt", t + ": " + m + " | " + st.Split('\n').FirstOrDefault() + "\n"); }; }
+        EditorApplication.QueuePlayerLoopUpdate();
+        if (tour != null && EditorApplication.timeSinceStartup > tourAt)
+        {
+            if (!snap) { if (DialogueSystem.Instance.IsOpen) DialogueSystem.Instance.QuitDialogue(); Waypoint.MovePlayer(tour[tourI]); snap = true; tourAt = EditorApplication.timeSinceStartup + 0.45; }
+            else { ScreenCapture.CaptureScreenshot(SP + "out/" + tourName + "_" + tourI.ToString("00") + ".png"); snap = false; tourAt = EditorApplication.timeSinceStartup + 0.12; if (++tourI >= tour.Length) { tour = null; File.WriteAllText(SP + "out/tour.txt", "done"); } }
+        }
+        if (release > 0 && EditorApplication.timeSinceStartup > release) { release = 0; InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState()); }
+        if (fpsEnd > 0) { if (Time.frameCount != lastFrame) { lastFrame = Time.frameCount; worst = Mathf.Max(worst, Time.unscaledDeltaTime); } if (EditorApplication.timeSinceStartup > fpsEnd) { File.AppendAllText(SP + "out/fps.txt", $"{(Time.frameCount - fpsFrame) / (EditorApplication.timeSinceStartup - fpsStart):0.0} fps, worst frame {worst * 1000:0} ms\n"); fpsEnd = 0; } }
+    }
+    static void Play(string[] a, ref string r)
+    {
+        switch (a[0])
+        {
+            case "play": SessionState.SetString("SaveFolder", SP + "saves"); if (a.Length > 1 && Directory.Exists(SP + "saves")) Directory.Delete(SP + "saves", true); EditorSceneManager.OpenScene("Assets/_Project/Scenes/Bootstrap.unity"); File.WriteAllText(SP + "out/console.txt", ""); EditorApplication.EnterPlaymode(); r = "ok"; break;
+            case "stop": EditorApplication.ExitPlaymode(); r = "ok"; break;
+            case "endsaves": SessionState.EraseString("SaveFolder"); r = "ok"; break;
+            case "key": if (Keyboard.current == null) InputSystem.AddDevice<Keyboard>(); InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(a.Skip(1).Where(k => !char.IsDigit(k[0])).Select(k => (Key)Enum.Parse(typeof(Key), k)).ToArray())); release = EditorApplication.timeSinceStartup + (char.IsDigit(a[^1][0]) ? F(a[^1]) : 0.08f); r = "ok"; break;
+            case "tp": Waypoint.MovePlayer(new Vector2(F(a[1]), F(a[2]))); r = "ok"; break;
+            case "cap": ScreenCapture.CaptureScreenshot(SP + "out/" + a[1] + ".png"); r = "ok"; break;
+            case "flag": StoryFlags.Set(a[1]); r = "ok"; break;
+            case "time": { var c = UnityEngine.Object.FindObjectsByType<ClearingScene>(FindObjectsInactive.Include).First(); c.GetType().GetMethod("ShowTime", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(c, null); r = "ok"; break; }
+            case "fps": fpsStart = EditorApplication.timeSinceStartup; fpsEnd = fpsStart + F(a[1]); fpsFrame = Time.frameCount; worst = 0; r = "ok"; break;
+            case "quittalk": if (DialogueSystem.Instance != null && DialogueSystem.Instance.IsOpen) DialogueSystem.Instance.QuitDialogue(); r = "ok"; break;
+            case "state": r = $"playing {EditorApplication.isPlaying} zone {Zones.Current} hero {(Player.Instance ? Player.Instance.transform.position.ToString() : "-")} paused {GamePause.IsPaused} clearing {ClearingScene.Running} talk {(DialogueSystem.Instance ? DialogueSystem.Instance.IsOpen : false)} scale {Time.timeScale}"; break;
+            case "tour": File.Delete(SP + "out/tour.txt"); tour = File.ReadAllLines(SP + "route.txt").Select(l => l.Split(' ')).Select(q => new Vector2(F(q[0]), F(q[1]))).ToArray(); tourI = 0; snap = false; tourName = a[1]; r = "ok"; break;
+            case "bench": File.WriteAllText(SP + "out/bench.txt", ""); tests = a.Skip(1).ToArray(); testI = 0; settled = false; Set(tests[0], true); testAt = EditorApplication.timeSinceStartup + 0.6; r = "ok"; break;
+            case "walk": File.Delete(SP + "out/walk_" + a[1] + ".txt"); way = File.ReadAllLines(SP + "full.txt").Select(l => l.Split(' ')).Select(q => new Vector2(F(q[0]), F(q[1]))).ToArray(); wayI = wayShot = 0; wayName = a[1]; wayStart = wayMoved = EditorApplication.timeSinceStartup; wayShotAt = 0; wayFrame = Time.frameCount; r = "ok"; break;
+            case "kill": { int n = 0; foreach (var h in UnityEngine.Object.FindObjectsByType<Health>(FindObjectsSortMode.None).Where(h => h.GetComponent<Player>() == null && (h.transform.position - Player.Instance.transform.position).magnitude < 10)) { h.TakeDamage(9999); n++; } r = n.ToString(); break; }
+            case "post": r = Camera.main.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderPostProcessing.ToString(); break;
+            case "travel": r = Zones.Travel(a[1]).ToString(); break;
+        }
+    }
+}

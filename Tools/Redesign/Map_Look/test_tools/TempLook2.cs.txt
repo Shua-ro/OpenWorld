@@ -1,0 +1,27 @@
+using System; using System.Collections.Generic; using System.IO; using System.Linq; using UnityEditor; using UnityEngine; using UnityEngine.Rendering; using UnityEngine.Rendering.Universal; using UnityEngine.Tilemaps;
+static partial class TempLook
+{
+    static readonly System.Globalization.CultureInfo Inv = System.Globalization.CultureInfo.InvariantCulture;
+    static partial void More(string[] a, ref string r)
+    {
+        var s = Map(); var all = MapSorting.All(s).ToList();
+        if (a[0] == "clean") // what the game hides in Play
+        {
+            foreach (var n in new[] { "Collision", "ForestCollision", "ForestArea" }) foreach (var t in all.Where(t => t.name == n)) if (t.TryGetComponent(out TilemapRenderer tr)) tr.enabled = false;
+            foreach (var h in all.SelectMany(t => t.GetComponents<HideInPlay>())) foreach (var q in h.GetComponentsInChildren<Renderer>()) q.enabled = false;
+            foreach (var w in all.SelectMany(t => t.GetComponents<Waypoint>())) foreach (var cv in w.GetComponentsInChildren<Canvas>(true)) cv.gameObject.SetActive(false);
+            r = "ok"; foreach (var tx in all.SelectMany(t => t.GetComponentsInChildren<TMPro.TMP_Text>())) tx.gameObject.SetActive(false); foreach (var q in all.SelectMany(t => t.GetComponents<SpriteRenderer>()).Where(q => q.GetComponentInParent<Waypoint>())) q.enabled = false;
+        }
+        if (a[0] == "dump")
+        {
+            var o = new List<string>();
+            foreach (var m in all.Select(t => t.GetComponent<Tilemap>()).Where(m => m)) { var tr = m.GetComponent<TilemapRenderer>(); o.Add($"MAP {m.name} {(tr ? tr.sortingLayerName + " " + tr.sortingOrder + " " + tr.enabled + " " + tr.sharedMaterial.name : "-")}"); }
+            foreach (var n in new[] { "GroundDetail", "Collision", "ForestCollision" }) { var m = MapWater.Map(s, n); foreach (var c in m.cellBounds.allPositionsWithin) { var t = m.GetTile(c); if (t) o.Add($"CELL {n} {c.x} {c.y} {t.name.Replace(' ', '_')} {(t is Tile q && q.sprite ? q.sprite.name.Replace(' ', '_') : "-")}"); } }
+            foreach (var t in all.Where(t => t.name == "Tree" || t.name == "Spawn_Tree")) o.Add(string.Format(Inv, "TREE {0} {1} {2} {3}", t.position.x, t.position.y + t.position.z, t.localScale.x, t.GetComponentInChildren<Collider2D>(true) ? 0 : 1));
+            foreach (var l in all.SelectMany(t => t.GetComponents<Light2D>())) o.Add($"LIGHT {l.name} {l.lightType} {l.intensity} {l.color} {l.pointLightOuterRadius} {l.transform.position}");
+            File.WriteAllLines(SP + "out/dump.txt", o); r = o.Count.ToString();
+        }
+        More2(a, ref r);
+    }
+    static partial void More2(string[] a, ref string r);
+}

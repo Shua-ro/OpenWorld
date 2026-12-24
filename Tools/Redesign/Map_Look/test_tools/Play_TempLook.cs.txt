@@ -1,0 +1,76 @@
+using System; using System.Collections.Generic; using System.IO; using System.Linq;
+using UnityEditor; using UnityEditor.SceneManagement; using UnityEngine; using UnityEngine.Rendering; using UnityEngine.Rendering.Universal; using UnityEngine.SceneManagement; using UnityEngine.Tilemaps;
+// TEMPORARY map look tests. Not committed.
+[InitializeOnLoad]
+static partial class TempLook
+{
+    const string SP = "C:/Users/Shua/AppData/Local/Temp/claude/s/839420189029/scratchpad/", MapPath = "Assets/_Project/Scenes/WorldMap.unity";
+    static double next;
+    static TempLook() { EditorApplication.update += Tick; }
+    static void Tick()
+    {
+        PlayTick();
+        if (EditorApplication.timeSinceStartup < next || EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode != EditorApplication.isPlaying) return;
+        next = EditorApplication.timeSinceStartup + 0.2;
+        string f = SP + "cmd.txt"; if (!File.Exists(f)) return;
+        var lines = File.ReadAllLines(f); File.Delete(f); var log = new List<string>();
+        foreach (var l in lines) { try { log.Add(l + " -> " + Do(l.Split(' '))); } catch (Exception e) { log.Add(l + " ERROR " + e); } }
+        File.WriteAllLines(SP + "done.txt", log);
+    }
+    static Scene Map() { var s = SceneManager.GetSceneByPath(MapPath); return s.isLoaded ? s : EditorSceneManager.OpenScene(MapPath, OpenSceneMode.Additive); }
+    static float F(string s) => float.Parse(s, System.Globalization.CultureInfo.InvariantCulture);
+    static partial void More(string[] a, ref string r);
+    static string Do(string[] a)
+    {
+        switch (a[0])
+        {
+            case "refresh": AssetDatabase.Refresh(); return "ok";
+            case "menu": return EditorApplication.ExecuteMenuItem(string.Join(" ", a.Skip(1))).ToString();
+            case "close": EditorSceneManager.CloseScene(Map(), true); return "ok";
+            case "day": Night(false); return "ok";
+            case "night": Night(true); return "ok";
+            case "shot": Shot(a[1], F(a[2]), F(a[3]), 5.625f, 1920, 1080, a.Length < 5); return "ok";
+            case "wide": Shot(a[1], F(a[2]), F(a[3]), F(a[4]), int.Parse(a[5]), int.Parse(a[6]), false); return "ok";
+            case "void": return Void();
+        }
+        string r = "?"; More(a, ref r); return r;
+    }
+    static void Night(bool night)
+    {
+        Map(); var c = UnityEngine.Object.FindObjectsByType<ClearingScene>(FindObjectsInactive.Include).First();
+        c.sky.color = night ? c.nightColor : Color.white; c.nightLights.SetActive(night); foreach (var r in c.moonRims) r.SetActive(night);
+    }
+    static void Shot(string name, float x, float y, float size, int w, int h, bool hero)
+    {
+        Map(); GameObject man = null; var real = SceneManager.GetSceneByName("Bootstrap").GetRootGameObjects().First(g => g.name == "Player"); bool on = real.activeSelf; real.SetActive(false);
+        if (hero)
+        {
+            var p = SceneManager.GetSceneByName("Bootstrap").GetRootGameObjects().First(g => g.name == "Player");
+            man = UnityEngine.Object.Instantiate(p); man.hideFlags = HideFlags.HideAndDontSave; man.transform.position = new Vector3(x, y, -0.44f); man.SetActive(true); foreach (var cv in man.GetComponentsInChildren<Canvas>()) cv.gameObject.SetActive(false); foreach (var tx in man.GetComponentsInChildren<TMPro.TMP_Text>()) tx.gameObject.SetActive(false);
+        }
+        var go = new GameObject("cam") { hideFlags = HideFlags.HideAndDontSave }; var cam = go.AddComponent<Camera>();
+        go.transform.position = new Vector3(x, y, -200); cam.orthographic = true; cam.orthographicSize = size; cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(1, 0, 1); cam.allowMSAA = false; cam.allowHDR = true;
+        var u = go.AddComponent<UniversalAdditionalCameraData>(); u.renderPostProcessing = post;
+        var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32); cam.targetTexture = rt; cam.Render(); cam.Render();
+        RenderTexture.active = rt; var t = new Texture2D(w, h, TextureFormat.RGB24, false); t.ReadPixels(new Rect(0, 0, w, h), 0, 0); t.Apply(); RenderTexture.active = null;
+        File.WriteAllBytes(SP + "out/" + name + ".png", t.EncodeToPNG());
+        cam.targetTexture = null; UnityEngine.Object.DestroyImmediate(rt); UnityEngine.Object.DestroyImmediate(t); UnityEngine.Object.DestroyImmediate(go); if (man) UnityEngine.Object.DestroyImmediate(man); real.SetActive(on);
+    }
+    static bool post;
+    static HashSet<Vector3Int> Walk(Scene s)
+    {
+        Tilemap g = MapWater.Map(s, "Ground"), c = MapWater.Map(s, "Collision"), f = MapWater.Map(s, "ForestCollision");
+        var start = new Vector3Int(20, 31); var seen = new HashSet<Vector3Int> { start }; var q = new Queue<Vector3Int>(); q.Enqueue(start);
+        while (q.Count > 0 && seen.Count < 60000) { var p = q.Dequeue(); foreach (var d in new[] { Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right }) { var n = p + d; if (!c.HasTile(n) && !f.HasTile(n) && seen.Add(n)) q.Enqueue(n); } }
+        return seen;
+    }
+    static string Void()
+    {
+        var s = Map(); var g = MapWater.Map(s, "Ground"); var walk = Walk(s); var empty = new Dictionary<Vector3Int, int>(); var worst = new Dictionary<Vector3Int, int>();
+        foreach (var p in walk) { int n = 0; for (int x = -10; x <= 10; x++) for (int y = -6; y <= 6; y++) { var k = p + new Vector3Int(x, y); if (!g.HasTile(k)) { n++; empty[k] = 1; } } if (n > 0) worst[p] = n; }
+        string b = walk.Min(p => p.x) + ".." + walk.Max(p => p.x) + "," + walk.Min(p => p.y) + ".." + walk.Max(p => p.y);
+        File.WriteAllLines(SP + "out/void.txt", worst.OrderByDescending(k => k.Value).Take(400).Select(k => k.Key.x + " " + k.Key.y + " " + k.Value));
+        File.WriteAllLines(SP + "out/walk.txt", walk.Select(k => k.x + " " + k.y));
+        return $"walk {walk.Count} [{b}] ground {g.cellBounds} empty cells seen {empty.Count} from {worst.Count} spots " + string.Join("; ", empty.Keys.GroupBy(k => (Mathf.FloorToInt(k.x / 10f) * 10, Mathf.FloorToInt(k.y / 10f) * 10)).Select(k => k.Key + ":" + k.Count()));
+    }
+}

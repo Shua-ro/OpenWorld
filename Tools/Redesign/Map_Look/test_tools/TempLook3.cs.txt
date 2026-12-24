@@ -1,0 +1,27 @@
+using System; using System.Collections.Generic; using System.IO; using System.Linq; using UnityEditor; using UnityEngine; using UnityEngine.Rendering; using UnityEngine.Rendering.Universal; using UnityEngine.Tilemaps;
+static partial class TempLook
+{
+    static Material Lit => AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+    static partial void More2(string[] a, ref string r)
+    {
+        var s = Map(); var all = MapSorting.All(s).ToList();
+        if (a[0] == "unbake") { int k = 0; foreach (var g in Resources.FindObjectsOfTypeAll<GameObject>().Where(g => g.name == "TMPBAKE" || g.name == "TMPLOOK").ToList()) { UnityEngine.Object.DestroyImmediate(g); k++; } r = "removed " + k; }
+        if (a[0] == "fill") r = MapFill.Fill(s).ToString();
+        if (a[0] == "bake")
+        {
+            foreach (var g in Resources.FindObjectsOfTypeAll<GameObject>().Where(g => g.name == "TMPBAKE").ToList()) UnityEngine.Object.DestroyImmediate(g);
+            var sw = System.Diagnostics.Stopwatch.StartNew(); var img = MapBake.Paint(s); r = sw.ElapsedMilliseconds + " ms";
+            var ground = MapWater.Map(s, "Ground").GetComponent<TilemapRenderer>(); MapWater.Map(s, "GroundPatches").GetComponent<TilemapRenderer>().enabled = false;
+            var root = new GameObject("TMPBAKE") { hideFlags = HideFlags.DontSave };
+            for (int y = 0; y < MapBake.H; y += 512) for (int x = 0; x < MapBake.W; x += 512)
+            {
+                int w = Math.Min(512, MapBake.W - x), h = Math.Min(512, MapBake.H - y); var t = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, hideFlags = HideFlags.DontSave };
+                var c = new Color32[w * h]; for (int q = 0; q < h; q++) Array.Copy(img, (y + q) * MapBake.W + x, c, q * w, w); t.SetPixels32(c); t.Apply();
+                var go = new GameObject("c") { hideFlags = HideFlags.DontSave }; go.transform.SetParent(root.transform); go.transform.position = new Vector3(MapBake.X0 + x / 32f, MapBake.Y0 + y / 32f);
+                var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = Sprite.Create(t, new Rect(0, 0, w, h), Vector2.zero, 32, 0, SpriteMeshType.FullRect); sr.sharedMaterial = ground.sharedMaterial; sr.sortingLayerID = ground.sortingLayerID; sr.sortingOrder = -88;
+            }
+        }
+        More3(a, ref r);
+    }
+    static partial void More3(string[] a, ref string r);
+}

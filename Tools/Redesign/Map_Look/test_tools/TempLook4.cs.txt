@@ -1,0 +1,44 @@
+using System; using System.Collections.Generic; using System.IO; using System.Linq; using UnityEditor; using UnityEngine; using UnityEngine.Rendering; using UnityEngine.Rendering.Universal;
+static partial class TempLook
+{
+    static Texture2D Tex(int w, int h, Func<int, int, Color> f) { var t = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, hideFlags = HideFlags.DontSave }; for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) t.SetPixel(x, y, f(x, y)); t.Apply(); return t; }
+    static SpriteRenderer Put(Transform p, Texture2D t, float ppu, Vector2 at, string layer, int order, Material m, Color c)
+    { var go = new GameObject("fx") { hideFlags = HideFlags.DontSave }; go.transform.SetParent(p); go.transform.position = at; var r = go.AddComponent<SpriteRenderer>(); r.sprite = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(.5f, .5f), ppu, 0, SpriteMeshType.FullRect); r.sortingLayerName = layer; r.sortingOrder = order; if (m) r.sharedMaterial = m; r.color = c; return r; }
+    // look day|night soft|strong x y
+    static partial void More3(string[] a, ref string r)
+    {
+        if (a[0] == "nolook") { foreach (var g in Resources.FindObjectsOfTypeAll<GameObject>().Where(g => g.name == "TMPLOOK").ToList()) UnityEngine.Object.DestroyImmediate(g); post = false; r = "ok"; return; }
+        if (a[0] != "look") return;
+        string _ = ""; More3(new[] { "nolook" }, ref _); post = true;
+        bool night = a[1] == "night"; float k = a[2] == "strong" ? 1.6f : 1f; var c = new Vector2(F(a[3]), F(a[4])); Night(night);
+        var root = new GameObject("TMPLOOK") { hideFlags = HideFlags.DontSave }.transform;
+        var v = root.gameObject.AddComponent<Volume>(); v.isGlobal = true; var p = ScriptableObject.CreateInstance<VolumeProfile>(); p.hideFlags = HideFlags.DontSave; v.sharedProfile = p;
+        var ca = p.Add<ColorAdjustments>(); var bl = p.Add<Bloom>(); var vi = p.Add<Vignette>(); var wb = p.Add<WhiteBalance>(); var sm = p.Add<ShadowsMidtonesHighlights>();
+        ca.contrast.Override((night ? 14 : 10) * k); ca.saturation.Override(night ? -14 * k : 3 * k); ca.colorFilter.Override(night ? new Color(.95f, .97f, 1.05f) : new Color(1f, .995f, .985f)); ca.postExposure.Override(night ? 0.12f : 0.04f);
+        bl.threshold.Override(night ? .62f : .95f); bl.intensity.Override((night ? .9f : .25f) * k); bl.scatter.Override(.6f);
+        vi.intensity.Override((night ? .30f : .17f) * k); vi.smoothness.Override(.45f); vi.color.Override(night ? new Color(.02f, .03f, .09f) : new Color(.10f, .09f, .16f));
+        wb.temperature.Override(night ? -5 * k : 1.5f * k);
+        sm.shadows.Override(night ? new Vector4(.88f, .95f, 1.12f, 0f) : new Vector4(.93f, .98f, 1.12f, 0f)); sm.highlights.Override(night ? new Vector4(.95f, 1f, 1.1f, 0f) : new Vector4(1.03f, 1.01f, .97f, 0f));
+        var unlit = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
+        var rng = new System.Random(5); float R(float s) => (float)(rng.NextDouble() * 2 - 1) * s;
+        if (!night)
+        {
+            UnityEngine.Object.FindObjectsByType<ClearingScene>(FindObjectsInactive.Include).First().sky.color = new Color(1f, .985f, .95f);
+            var cloud = Tex(256, 160, (x, y) => { float n = Mathf.PerlinNoise(x / 46f + 3, y / 30f + 9) * .75f + Mathf.PerlinNoise(x / 15f, y / 11f) * .25f; return new Color(0, 0, 0, n > .60f ? .30f : n > .55f ? .17f : 0); });
+            var mat = new Material(Shader.Find("OpenWorld/Ground Shadow")) { hideFlags = HideFlags.DontSave }; mat.SetColor("_Dim", new Color(.95f, .85f, .55f));
+            Put(root, cloud, 8, c, "Players", 900, mat, Color.white);
+            var leaf = Tex(4, 3, (x, y) => (x + y) % 5 < 3 && !(x == 0 && y == 0) ? Color.white : Color.clear);
+            for (int i = 0; i < 9; i++) Put(root, leaf, 32, c + new Vector2(R(9.5f), R(5.2f)), "Players", 950, null, i % 3 == 0 ? new Color(.82f, .62f, .22f) : new Color(.66f, .68f, .24f));
+        }
+        else
+        {
+            var halo = Tex(24, 24, (x, y) => { float d = Vector2.Distance(new Vector2(x, y), new Vector2(11.5f, 11.5f)); return new Color(.75f, 1f, .45f, d < 1.6f ? 1 : d < 4 ? .30f : d < 7.5f ? .13f : d < 11 ? .05f : 0); });
+            for (int i = 0; i < 16; i++) { var at = c + new Vector2(R(9.6f), R(5.3f)); if (Mathf.Abs(at.x - 20.5f) < 4.5f && Mathf.Abs(at.y - 32) < 4) continue; Put(root, halo, 32, at, "Players", 950, unlit, new Color(1, 1, 1, .55f + R(.4f))); }
+            var mist = Tex(256, 150, (x, y) => { float n = Mathf.PerlinNoise(x / 52f + 1, y / 15f + 4) * .7f + Mathf.PerlinNoise(x / 17f, y / 7f) * .3f; float e = Mathf.Clamp01((Vector2.Distance(new Vector2(x, y * 1.7f), new Vector2(128, 128)) - 62) / 50); n *= e; return new Color(.62f, .70f, .84f, n > .60f ? .06f : n > .48f ? .04f : n > .38f ? .02f : 0); });
+            Put(root, mist, 10, c, "Players", 940, unlit, Color.white);
+            var words = UnityEngine.Object.FindObjectsByType<Light2D>(FindObjectsInactive.Include).First(l => l.name == "WordsLight");
+            var moon = UnityEngine.Object.Instantiate(words, root); moon.gameObject.hideFlags = HideFlags.DontSave; moon.enabled = true; moon.gameObject.SetActive(true); moon.transform.position = new Vector3(20.5f, 31.5f); moon.intensity = .38f; moon.pointLightOuterRadius = 11; moon.pointLightInnerRadius = 2; moon.color = new Color(.62f, .74f, 1f);
+        }
+        r = "ok";
+    }
+}
