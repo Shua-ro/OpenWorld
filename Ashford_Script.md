@@ -20,10 +20,13 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 - **Elda is undercover in Ashford.** What she wants to know is how he knows her real name.
 - **Elda has quite a temper.** In the shop he tries the truth again, it is blocked, and she grabs his collar. He quickly tells a lie: the stone showed him her name. She loosens her grip, then tightens it again and punches him hard in the stomach, because she knows a liar. Then he admits that he knows her and this world, and that he doesn't know how this happened.
 - **How Elda speaks (user, 2026-12-24):** like a noble. Full, polished sentences, orders instead of questions, few contractions, no old words like "thou". When angry she gets colder and more formal; she rarely shouts. All her lines in parts 1 to 9 were rewritten this way and LOCKED. Part 10 keeps "that's them", because it is drawn into the video and shock breaks her polish.
+- **Ranks (user, 2026-12-25):** Elda is a D rank adventurer. The town knows her rank, but not her real name. It takes four adventurers of a rank to bring down one boss of the same rank; normal monsters don't need four.
+- **Why a weak team was sent (user, 2026-12-25):** the gate was supposed to be weak, and weak gates are how adventurers gain experience and level up. The eight were four E ranks, two F ranks and two guards.
+- **Clearer for new players (user, 2026-12-24):** lines in parts 2, 5b, 6, 7 and 7b were changed and LOCKED again, because a new player could not follow gates, grades and her anger.
 - **Map:** layout A, The Closed Square.
 - **The dungeon entrance (user's idea):** a warp portal that opens at random, like in Solo Leveling, instead of a fixed gate.
 - **Portals have grades, F to S,** like the mana stones, and each takes its stone's colour (from the orchestrator chat).
-- **What happened to the last group:** the gate's colour showed E, but it is really a D. The town sent normal soldiers with a few E and F adventurers.
+- **What happened to the last group:** the gate's colour showed E, but it is really a D. The town sent two guards with four E and two F adventurers.
 
 ## Script, parts 1 to 7 (LOCKED)
 
@@ -66,6 +69,7 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 
 *He turns around.*
 > **[Name]:** ....Elda...?
+> **[Name]:** (Elda. She welcomes every beginner. Always smiling.)
 
 *Her smile stays. Her eyes don't. She steps close and lowers her voice.*
 > **Elda:** ...Where did you hear that name?
@@ -130,27 +134,32 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 
 *Through the window, the light flickers. Once. Twice. Dark. Silence. Her hand slips from his collar. (The lamp in the square stays out for good.)*
 > **Elda:** ...What are you?
-> **[Name]:** Tired. And you hit hard.
-> **Elda:** That name does not leave this room.
+> **[Name]:** You're overthinking it.
+
+*She looks at the dark lamp a moment too long. Then she turns away from the window.*
+> **Elda:** ...In any case. That name does not leave this room.
 > **[Name]:** Then what do I call you?
 > **Elda:** You do not.
 
 **6. That gate.**
-> **Elda:** Tell me what you know of the gate in the square.
-> **[Name]:** Gates pop up at random. They're graded F to S. The higher the grade, the harder it--
+*Through the window: the gate, glowing, with guards around it.*
+> **Elda:** That gate. Tell me what you know of it.
+> **[Name]:** It's a way into a dungeon. Monsters inside, and a master at the end.
+> **[Name]:** The colour is the grade. F is the weakest, then E, then D. All the way up to S.
 
 *She slams her hand on the counter.*
 > **Elda:** I DID NOT ASK FOR A LESSON! Every child knows that!
 > **[Name]:** (...She's insane.)
-> **Elda:** What is INSIDE it?!
+> **Elda:** What is INSIDE that one?!
+> **[Name]:** (...What got her so worked up?)
 
 *She hears herself. She straightens her sleeve, and her voice drops again.*
 > **Elda:** Every gate has its own master. No one knows what waits in that one.
 > **Elda:** Eight people went in. No one returned.
 > **[Name]:** ...How long ago?
 > **Elda:** Long enough.
-> **Elda:** One of the guards bought a stone from me that morning. He said he would pay when he came back.
-> **[Name]:** ...
+> **Elda:** One of the guards bought a mana stone from me that morning, for his lantern. He said he would pay when he came back.
+> **[Name]:** (...So that's it.)
 > **Elda:** I must assume they are dead.
 
 **7. Slimes.**
@@ -159,12 +168,15 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > **Elda:** ...Slimes.
 > **[Name]:** Slimes.
 > **Elda:** Farmers kill slimes. With SHOVELS.
-> **Elda:** It is an E gate. We sent soldiers, and adventurers besides. And you expect me to believe they fell to SLIMES?
-> **[Name]:** What grade were the adventurers?
-> **Elda:** E. A few F. For an E gate, that is more than enough.
+> **Elda:** It is an E gate. We sent guards, and adventurers besides. And you expect me to believe they fell to SLIMES?
+> **[Name]:** Who did you send?
+> **Elda:** Four E ranks, as the rule demands. Two F ranks, to learn. And two guards.
+> **Elda:** For an E gate, that is more than enough. It was supposed to be training.
 > **[Name]:** ...That's not an E.
 > **[Name]:** The slimes are nothing. The fat one is a D.
-> **Elda:** ...A D? We sent them into a D?
+> **Elda:** ...A D?
+> **Elda:** That takes four D ranks.
+> **Elda:** ...And we sent them in.
 
 ## Script, part 7b: the night (LOCKED by the user 2026-12-24)
 
@@ -188,7 +200,12 @@ Added because the story went far too fast. The walk through the square (part 1) 
 
 *She looks away first.*
 > **Elda:** No. I do not believe you.
-> **Elda:** I shall see it for myself. At first light.
+> **[Name]:** Then forget I said it.
+> **Elda:** ...I cannot.
+> **Elda:** I shall go in and see it for myself. At first light.
+> **[Name]:** (She's going in...?)
+> **[Name]:** (She's a D rank adventurer. But it takes four D ranks to bring down one D rank boss.)
+> **[Name]:** (...And she'd be alone.)
 > **Elda:** Until then, you stay here. Where I can see you.
 > **[Name]:** And if I'd rather leave?
 > **Elda:** In those socks?
@@ -204,9 +221,9 @@ Added because the story went far too fast. The walk through the square (part 1) 
 > **[Name]:** And if I hadn't talked?
 
 *A long silence.*
-> **Elda:** ...There are tools in the cellar.
-> **[Name]:** Tools.
-> **Elda:** I had already decided on the order.
+> **Elda:** ...I would have tortured you.
+> **[Name]:** ...
+> **Elda:** In the cellar. I had already chosen the pliers.
 > **[Name]:** (...I'm locked in with her.)
 > **Elda:** I SAID I was sorry!
 
@@ -234,7 +251,7 @@ Decided by the user: she is still doubtful and wants to go in herself. A short c
 **8. Dragged to the gate.** The next morning, in the shop.
 
 *She reaches under the counter and pulls out a sword.*
-> **[Name]:** (...Why does a shopkeeper have that?)
+> **[Name]:** (...She's really going.)
 > **[Name]:** Good luck.
 
 *She grabs him by the hood.*
@@ -242,26 +259,40 @@ Decided by the user: she is still doubtful and wants to go in herself. A short c
 > **[Name]:** ...Of course I am.
 
 *Cut to the square. The crowd moves aside. The guards line up in front of the gate, and she drags him past them by his hood, still in his socks. She lets go.*
-> **Elda:** If it is an E, I will strike you again.
+> **[Name]:** Are you sure you want us to go in there?
+> **[Name]:** If I'm right, that boss takes four D ranks. There are two of us.
+> **Elda:** I do not need to defeat it. I need to see it.
+> **Elda:** And if it is an E, I will strike you again.
 > **[Name]:** And if it's a D?
 > **Elda:** ...
 
 *The blue screen from the clearing pops up (place and content by the user; changed by the user on 2026-12-24 from main quest to SUB QUEST, reward shown as ???):*
 
 > **SUB QUEST ISSUED**
-> Defeat Old Gulper.
-> Reward: ???
+>
+> **THE ONE THAT SWALLOWS**
+> Eight entered this gate. None returned.
+>
+> **Objective:** Defeat Old Gulper **ALONE**
+> **Location:** Ashford Gate
+> **True grade:** D
+> **Time limit:** 3 hours
+>
+> **Reward:** ???
 > Affinity with Elda increases
+> **Failure:** ???
 
-*Only he can see the screen.* (these three lines are suggested)
-> **[Name]:** (...Affinity?)
+*Only he can see the screen. (Screen and reaction LOCKED by the user on 2026-12-25. The time limit is story only: no timer, no mechanic, and it does not go into the quest system. ALONE is why he shoves Elda out in part 10; he does not tell her. He can wonder about affinity after the boss.)*
+> **[Name]:** (True grade, D. ...I was right.)
+> **[Name]:** (...Alone?)
+> **[Name]:** (That takes four people.)
 > **Elda:** What are you staring at?
 > **[Name]:** ...Nothing.
 
 *The player gets full control, with no more dialogue. He walks up to the gate and clicks Enter Gate himself. White light.*
 
 Decided by the user: Elda is there for the story only and never fights. She stands at the dungeon's entrance with a few lines, then teleports ahead when the player reaches certain checkpoints, with a few lines at each.
-Open: where the guards go; why they follow her while she is undercover.
+The guards follow her because the town knows she is a D rank (2026-12-25). Open: where the guards go.
 
 ## Script, part 9 (LOCKED)
 
