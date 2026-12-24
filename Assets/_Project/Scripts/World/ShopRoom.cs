@@ -15,6 +15,8 @@ public class ShopRoom : MonoBehaviour
     [Header("The night (night.py): the evening without its lamps, and each lamp in the order she puts them out")]
     public Light2D night;
     public Light2D[] lamps;           // after the one on the counter, which has a light of its own: right and left on the panel, chandelier
+    [Tooltip("Through the curtain and on the floor. It is only seen when the last lamp is out.")]
+    public Light2D moon;
     [Tooltip("The crooked lamp in the square, through the curtain.")]
     public Light2D window;
     [Tooltip("Scale, ledger, lamp: they jump when she slams the counter.")]
@@ -68,6 +70,7 @@ public class ShopRoom : MonoBehaviour
         // From the first one on the evening is made of its parts, which add up to the same.
         bool parts = lampsOut > 0f;
         Light(night, parts ? evening.intensity : 0f);
+        Light(moon, parts ? evening.intensity * Mathf.Clamp01(lampsOut - lamps.Length) : 0f);
         for (int i = 0; i < lamps.Length; i++) Light(lamps[i], parts ? evening.intensity * (1f - Mathf.Clamp01(lampsOut - i - 1)) : 0f);
         if (parts) evening.intensity = 0f;
     }

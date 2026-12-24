@@ -1,5 +1,5 @@
 # The night in the shop (part 7b) and the crooked lamp behind the curtain (5b). Same method and numbers as light.py, which stays as it is.
-# py -3.14 night.py -> Assets/_Project/Art/World/EldaShop/Light_Night, Light_Night_1 to 3, Light_Window
+# py -3.14 night.py -> Assets/_Project/Art/World/EldaShop/Light_Night, Light_Night_1 to 3, Light_Moon, Light_Window
 # Light_Evening without its counter lamp = Light_Night + Light_Night_1 (right panel lamp) + _2 (left one) + _3 (chandelier),
 # so she can put them out one by one and nothing jumps when the room changes over.
 import os
@@ -24,10 +24,9 @@ s3=E([chand,seats,middle,stones],(.35,.37,.55))                           # left
 # Moonlight through the curtain: blue, a pale patch on the floor below the window where he lies.
 moon=Image.new("L",(640,360)); ImageDraw.Draw(moon).polygon([(190,100),(240,100),(292,236),(212,236)],fill=60)
 moon=moon.filter(ImageFilter.GaussianBlur(9)); cur=Image.new("L",(640,360)); ImageDraw.Draw(cur).rectangle((193,26,234,77),fill=70); cur=cur.filter(ImageFilter.GaussianBlur(3))
-m=Image.new("RGB",(640,360),tuple(int(v*160) for v in (.28,.31,.49)))
+m=Image.new("RGB",(640,360),tuple(int(v*160) for v in (.28,.31,.49))); night=[tuple((v/160)**2.2 for v in p) for p in m.resize((160,90),Image.BOX).getdata()]
 for q in (moon,cur): m=ImageChops.add(m,Image.merge("RGB",[q.point(lambda v,c=c:int(v*c*.63)) for c in (.62,.78,1)]))
-night=[tuple((v/160)**2.2 for v in p) for p in m.resize((160,90),Image.BOX).getdata()]
-night=[tuple(min(x,y) for x,y in zip(p,q)) for p,q in zip(night,s3)]
+moonlit=[tuple((v/160)**2.2 for v in p) for p in m.resize((160,90),Image.BOX).getdata()]; save(sub(moonlit,night),"Light_Moon")   # comes up when the last lamp goes out
 save(night,"Light_Night"); save(sub(s1,s2),"Light_Night_1"); save(sub(s2,s3),"Light_Night_2"); save(sub(s3,night),"Light_Night_3")
 # The crooked lamp: warm on the curtain, a little on the sill, the cabinets beside it and the floor below.
 w=Image.new("L",(640,360)); ImageDraw.Draw(w).rectangle((193,27,234,77),fill=235); w=w.filter(ImageFilter.GaussianBlur(3))

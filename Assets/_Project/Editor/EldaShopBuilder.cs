@@ -122,8 +122,9 @@ public static class EldaShopBuilder
         room.eveningLamp = Glow(lights, "Light_Evening_Lamp");
         room.night = Glow(lights, "Light_Night");
         room.lamps = new[] { Glow(lights, "Light_Night_1"), Glow(lights, "Light_Night_2"), Glow(lights, "Light_Night_3") };
+        room.moon = Glow(lights, "Light_Moon");
         room.window = Glow(lights, "Light_Window");
-        foreach (var l in room.lamps.Concat(new[] { room.evening, room.eveningLamp, room.night, room.window })) l.intensity = 0f; // the editor shows it by day
+        foreach (var l in room.lamps.Concat(new[] { room.evening, room.eveningLamp, room.night, room.moon, room.window })) l.intensity = 0f; // the editor shows it by day
 
         var spawn = TownBuilder.Group(root, "SpawnPoint"); // just inside the door
         spawn.tag = "RespawnPoint";
