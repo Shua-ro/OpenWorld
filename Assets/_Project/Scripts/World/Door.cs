@@ -20,14 +20,14 @@ public class Door : MonoBehaviour
     [Tooltip("Seen from inside (may be empty).")]
     public ShopRoom room;
 
-    const float Feet = 0.4375f;
+    const float Feet = 0.4375f; // under his root, at size 1
 
     public bool IsShut => !string.IsNullOrEmpty(opensWith) && !StoryFlags.Has(opensWith);
 
     void Update()
     {
         if (Player.Instance == null || Zones.Travelling || GamePause.IsPaused || StoryScene.Running || RespawnManager.IsDying || IsShut) return;
-        if (Player.Instance.Movement.lastDirection != way || !step.Contains(Player.Instance.transform.position + Vector3.down * Feet)) return;
+        if (Player.Instance.Movement.lastDirection != way || !step.Contains(Player.Instance.transform.position + Vector3.down * (Feet * Player.Instance.transform.localScale.y))) return;
         if (room != null) room.DoorIsOpen = true;
         Sfx.Play(Sound.Door);
         enabled = false; // this zone is on its way out

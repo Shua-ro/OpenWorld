@@ -16,6 +16,7 @@ public class ZoneLimits : MonoBehaviour
     public float heroSize;
 
     Vector3 usualSize;
+    float usualFeet;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => Current = null;
@@ -27,12 +28,17 @@ public class ZoneLimits : MonoBehaviour
         if (heroSize <= 0f || Player.Instance == null) return;
         usualSize = Player.Instance.transform.localScale;
         Player.Instance.transform.localScale = new Vector3(heroSize, heroSize, usualSize.z);
+        if (!Player.Instance.TryGetComponent(out SortAtFeet sorting)) return;
+        usualFeet = sorting.feet;
+        sorting.feet *= heroSize; // measured on a hero of size 1
     }
 
     void OnDestroy()
     {
         if (Current == this) Current = null;
-        if (usualSize != Vector3.zero && Player.Instance != null) Player.Instance.transform.localScale = usualSize;
+        if (usualSize == Vector3.zero || Player.Instance == null) return;
+        Player.Instance.transform.localScale = usualSize;
+        if (usualFeet > 0f && Player.Instance.TryGetComponent(out SortAtFeet sorting)) sorting.feet = usualFeet;
     }
 
     /// <summary>The nearest spot for the middle of the camera at which it only sees the zone.</summary>

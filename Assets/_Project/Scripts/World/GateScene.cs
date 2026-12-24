@@ -5,7 +5,7 @@ using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Part 8 of Ashford_Script.md, in the square: people have moved aside, the guards stand in a row, Elda drags him past them to the gate
-/// and lets go, and the blue screen gives him the main quest. It follows right after her shop (<see cref="EldaShopScene"/> sets
+/// and lets go, and the blue screen gives him a sub quest. It follows right after her shop (<see cref="EldaShopScene"/> sets
 /// <see cref="Dragged"/>); <see cref="Over"/> is set at its end. Closed halfway, it starts again from the square.
 /// Afterwards Elda stands beside the gate and <see cref="ClosedGate"/> offers the way in.
 /// The quest is only shown: nothing is given, and affinity does not exist yet.

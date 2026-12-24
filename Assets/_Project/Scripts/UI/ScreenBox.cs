@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The blue text box of the screen, in the place of the conversation box: a title, a line under it, then the lines one by
+/// The blue text box of the screen, in the middle of the view: a title, a line under it, then the lines one by
 /// one. It knows nothing about the words or the picture in the world: yield return box.Play("TITLE", "a line", "another").
 /// The caller holds the pause. Made for 208x96 with two lines; sizes come from Tools/Redesign/Level_Screen/BRIEF.md.
 /// </summary>
@@ -18,13 +18,14 @@ public class ScreenBox : MonoBehaviour
     [Tooltip("Two lines need a height of 96, each more 18.")]
     public Vector2 plateSize = new Vector2(208f, 96f);
 
-    const float Bottom = 16f, DividerWidth = 136f, DividerTop = 35f, LinePause = 0.35f;
+    const float DividerWidth = 136f, DividerTop = 35f, LinePause = 0.35f;
     const float TitleFoot = 27f, FirstFoot = 53f, LineStep = 18f; // where the letters stand, from the top of the box
     static readonly Color32 TitleInk = new(0xE2, 0xF7, 0xFF, 255), LineInk = new(0xBE, 0xE2, 0xFF, 255), Edge = new(0x0E, 0x28, 0x7C, 255);
     static readonly Vector2[] Around = { Vector2.left, Vector2.right, Vector2.up, Vector2.down, Vector2.zero }; // the letters themselves last
 
     GameObject canvas;
     CanvasScaler scaler;
+    RectTransform plate;
 
     public bool IsOpen => canvas != null;
 
@@ -32,10 +33,10 @@ public class ScreenBox : MonoBehaviour
     public IEnumerator Play(string title, params string[] lines)
     {
         Hide();
-        var plate = Build();
-        Write(plate, title, 32f, TitleFoot, TitleInk);
+        Build();
+        Write(title, 32f, TitleFoot, TitleInk);
         var rows = new List<GameObject>();
-        for (int i = 0; i < lines.Length; i++) rows.Add(Write(plate, lines[i], 16f, FirstFoot + i * LineStep, LineInk));
+        for (int i = 0; i < lines.Length; i++) rows.Add(Write(lines[i], 16f, FirstFoot + i * LineStep, LineInk));
         foreach (var row in rows) row.SetActive(false);
         Sfx.Play(Sound.WindowOpen);
 
@@ -68,9 +69,16 @@ public class ScreenBox : MonoBehaviour
 
     void Update() { if (IsOpen) Fit(); }
 
-    void Fit() => scaler.scaleFactor = Mathf.Max(1, Mathf.Min(Screen.width / 640, Screen.height / 360)); // whole pixels, like TipBox
+    // Whole pixels, like TipBox. The corner is placed and not the middle, which lies between two pixels in a window of an odd size.
+    void Fit()
+    {
+        int scale = Mathf.Max(1, Mathf.Min(Screen.width / 640, Screen.height / 360));
+        scaler.scaleFactor = scale;
+        Vector2 left = new Vector2(Screen.width, Screen.height) - plateSize * scale;
+        plate.anchoredPosition = new Vector2(Mathf.Floor(left.x / 2f), Mathf.Floor(left.y / 2f)) / scale;
+    }
 
-    RectTransform Build()
+    void Build()
     {
         canvas = new GameObject("ScreenBox");
         canvas.transform.SetParent(transform, false);
@@ -79,7 +87,6 @@ public class ScreenBox : MonoBehaviour
         c.sortingOrder = 400; // over the HUD, under the tips and the black of ScreenFade
         scaler = canvas.AddComponent<CanvasScaler>();
         scaler.referencePixelsPerUnit = box.pixelsPerUnit; // or the borders come out at the wrong size
-        Fit();
 
         // The same light dim as behind a conversation, so the world doesn't blink between the two.
         var dim = Picture(canvas.transform, null, Image.Type.Simple);
@@ -87,15 +94,14 @@ public class ScreenBox : MonoBehaviour
         dim.anchorMin = dim.offsetMin = dim.offsetMax = Vector2.zero;
         dim.anchorMax = Vector2.one;
 
-        var plate = Picture(canvas.transform, box, Image.Type.Tiled); // tiled: stretching would blur the scan lines
-        plate.anchorMin = plate.anchorMax = plate.pivot = new Vector2(0.5f, 0f);
-        plate.anchoredPosition = new Vector2(0f, Bottom);
+        plate = Picture(canvas.transform, box, Image.Type.Tiled); // tiled: stretching would blur the scan lines
+        plate.anchorMin = plate.anchorMax = plate.pivot = Vector2.zero;
         plate.sizeDelta = plateSize;
+        Fit();
         var line = Picture(plate, divider, Image.Type.Sliced);
         line.anchorMin = line.anchorMax = line.pivot = new Vector2(0.5f, 1f);
         line.anchoredPosition = new Vector2(0f, -DividerTop);
         line.sizeDelta = new Vector2(DividerWidth, divider.rect.height);
-        return plate;
     }
 
     static RectTransform Picture(Transform parent, Sprite sprite, Image.Type type)
@@ -109,7 +115,7 @@ public class ScreenBox : MonoBehaviour
     }
 
     // Four dark copies around the letters make the outline: the font is pixels, so it has none of its own.
-    GameObject Write(RectTransform plate, string text, float size, float foot, Color ink)
+    GameObject Write(string text, float size, float foot, Color ink)
     {
         var row = new GameObject(text, typeof(RectTransform));
         var place = (RectTransform)row.transform;

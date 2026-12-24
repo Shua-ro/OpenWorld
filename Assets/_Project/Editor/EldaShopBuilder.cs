@@ -18,6 +18,9 @@ public static class EldaShopBuilder
 {
     const string ScenePath = "Assets/_Project/Scenes/EldaShop.unity", Art = "Assets/_Project/Art/World/EldaShop/", Places = "Assets/_Project/Resources/WorldPlaces.asset";
     const float W = 20f, H = 11.25f;
+    /// <summary>How big people are in here: 1.5 makes a pixel of theirs as big as one of the furniture. Everything about them in this room
+    /// goes by it: the hero, Elda, her poses, how far they stand from each other in those, and their speed. In town it is 1.</summary>
+    internal const float People = 1.5f;
     const float LightStrength = 2.8f; // the light pictures hold their values divided by this (light.py)
     const string Standing = "Players", Flat = "FrontObjects";
 
@@ -37,7 +40,8 @@ public static class EldaShopBuilder
         ("Plant", 3.797f, 9.375f, new(3.312f, 8.562f, 4.25f, 9.375f)), ("Plant", 12.016f, 9.438f, new(11.531f, 8.625f, 12.469f, 9.438f)),
     };
     static readonly Vector2 CounterFoot = new(13.188f, 5.219f);
-    static readonly Vector4 CounterSolid = new(11.094f, 4.094f, 15.281f, 5.219f);
+    // Its back edge is further down than in the layout (4.094): people of this size got stuck between it and the safe.
+    static readonly Vector4 CounterSolid = new(11.094f, 4.4f, 15.281f, 5.219f);
     static readonly (string name, float x, float y)[] Counter = // in this order, the last on top
         { ("Counter_Front", 13.188f, 5.219f), ("Counter_Top", 13.188f, 4.531f), ("Scale", 11.781f, 4.375f), ("Ledger", 13.719f, 4.438f), ("Lamp", 14.875f, 4.375f) };
 
@@ -77,7 +81,7 @@ public static class EldaShopBuilder
         var edges = root.gameObject.AddComponent<ZoneLimits>();
         edges.area = new Rect(0f, 0f, W, H); // one view: the camera stands still
         edges.lostThings = At(10f, 7.5f);
-        edges.heroSize = 1f;
+        edges.heroSize = People;
         var room = root.gameObject.AddComponent<ShopRoom>();
 
         var back = TownBuilder.Group(root, "Pictures");
@@ -101,7 +105,8 @@ public static class EldaShopBuilder
         var pieces = Counter.Select((c, i) => Pic(counter, c.name, At(c.x, c.y), Standing, i).transform).ToArray();
         room.onCounter = pieces.Skip(2).ToArray();
 
-        // The hero's collider reaches half a tile over his feet: the back wall is solid down to where they stand at 3.77.
+        // The hero's collider reaches 0.75 over his feet at this size: with the back wall solid down to here they stop at 4.03,
+        // and he just fits behind the counter.
         var walls = TownBuilder.Group(root, "Walls").gameObject;
         foreach (var (x0, y0, x1, y1) in new[] { (-2f, -2f, W + 2f, 3.27f), (-2f, 3.27f, 3.19f, H + 2f), (16.81f, 3.27f, W + 2f, H + 2f), (3.19f, 9.45f, 16.81f, H + 2f) })
         {
@@ -119,7 +124,7 @@ public static class EldaShopBuilder
 
         var spawn = TownBuilder.Group(root, "SpawnPoint"); // just inside the door
         spawn.tag = "RespawnPoint";
-        spawn.position = At(10f, 8.688f - TownBuilder.HeroRoot);
+        spawn.position = At(10f, 8.688f - TownBuilder.HeroRoot * People);
         var door = TownBuilder.Group(root, "Door_Street").gameObject.AddComponent<Door>();
         door.transform.position = At(10f, 9.5f);
         door.zone = "Village";

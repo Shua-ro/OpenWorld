@@ -25,6 +25,9 @@ public static class AshfordStoryBuilder
         ("Gentleman", 3, '<'), ("Market_Woman", 1, '<'), ("Lady", 0, '<'), ("Worker", 1, '<'), ("Old_Woman", 1, '<'),
     };
 
+    // Elda's way round the counter in her shop, tiles from the top left: her feet behind it, and beside its left end.
+    const float Behind = 4.25f, BesideCounter = 10.5f;
+
     static Dictionary<string, Sprite> faces;
 
     [MenuItem("Tools/OpenWorld/Ashford/Build Story")]
@@ -143,8 +146,8 @@ public static class AshfordStoryBuilder
         s.screenBox.divider = AssetDatabase.LoadAssetAtPath<Sprite>(ScreenArt + "Screen_Divider.png");
         s.screenBox.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(PixelFont);
         s.screenBox.plateSize = new Vector2(320f, 114f);
-        s.questTitle = "MAIN QUEST ISSUED";
-        s.questLines = new[] { "Defeat Old Gulper.", "Reward: Sword Level 3, Health Potion, bonus XP", "Affinity with Elda increases" };
+        s.questTitle = "SUB QUEST ISSUED";
+        s.questLines = new[] { "Defeat Old Gulper.", "Reward: ???", "Affinity with Elda increases" };
 
         s.gateTalk = Talk("Ashford_8_Gate",
             ("Elda", "suspicious", "If it is an E, I will strike you again."),
@@ -189,11 +192,14 @@ public static class AshfordStoryBuilder
         Sprite[] Row(int row, int from, int count) => walk.Skip(row * 9 + from).Take(count).ToArray(); // down, left, right, up
 
         var s = TownBuilder.Group(shop, "Story").gameObject.AddComponent<EldaShopScene>();
+        const float Size = EldaShopBuilder.People; // whoever is scaled gets it when all their parts are in place
+        Vector2 HisFeet(float x, float y) => (Vector2)EldaShopBuilder.At(x, y) + Vector2.up * (TownBuilder.HeroRoot * Size);
         s.room = room;
-        s.lockSpot = EldaShopBuilder.At(10.188f, 8.75f);
+        s.people = Size;
+        s.lockSpot = EldaShopBuilder.At(10.375f - 10f / 48f * Size, 8.75f); // her hand, 10 pixels beside her, over the handle
         s.punchSpot = EldaShopBuilder.At(11.5f, 6.719f);
-        s.counterSpot = EldaShopBuilder.At(13.188f, 4.094f);
-        s.toCounter = new Vector2[] { EldaShopBuilder.At(10.625f, 5.938f), EldaShopBuilder.At(10.625f, 4.094f) };
+        s.counterSpot = EldaShopBuilder.At(13.188f, Behind);
+        s.toCounter = new Vector2[] { EldaShopBuilder.At(BesideCounter, 5.938f), EldaShopBuilder.At(BesideCounter, Behind) };
 
         var elda = TownBuilder.Group(s.transform, "Elda");
         elda.position = s.counterSpot;
@@ -210,10 +216,12 @@ public static class AshfordStoryBuilder
         s.steps = Enumerable.Range(0, 4).SelectMany(row => Row(row, 3, 6)).ToArray();
         s.herShadow = EldaShopBuilder.Shadow(elda, "Shadow_Elda", Vector2.zero, 2);
         s.herShadow.gameObject.SetActive(false);
+        elda.localScale = new Vector3(Size, Size, 1f);
         s.door = EldaShopBuilder.Grid(HerArt + "Elda_Door.png", 5, 1, feet);
         s.slamBody = slam.Take(7).ToArray();
         s.slamArms = slam.Skip(7).ToArray();
         s.arms = TownBuilder.Picture(counter, "HerArms", s.slamArms[3], s.counterSpot, "Players", 5); // above everything on the counter
+        s.arms.transform.localScale = new Vector3(Size, Size, 1f);
         s.arms.enabled = false;
 
         // Cell 0 is exactly the two game sprites side by side: hers 14 pixels left of the middle of the cell, his 27 to the right of
@@ -226,16 +234,22 @@ public static class AshfordStoryBuilder
         s.pair = TownBuilder.Picture(both, "Sprite", s.pairCells[0], both.position, "Players", 0);
         EldaShopBuilder.Shadow(both, "Shadow_Elda", Vector2.zero, 2);
         s.hisShadow = EldaShopBuilder.Shadow(both, "Shadow_Hero", new Vector2(27f / 48f, -2f / 48f), 4);
+        both.localScale = new Vector3(Size, Size, 1f);
         both.gameObject.SetActive(false);
-        s.hePunched = s.punchSpot + new Vector2(27f, 19f) / 48f;
-        s.heStarts = (Vector2)EldaShopBuilder.At(10.9f, 7.7f) + Vector2.up * TownBuilder.HeroRoot;
-        s.heTalks = (Vector2)EldaShopBuilder.At(13.188f, 6.156f) + Vector2.up * TownBuilder.HeroRoot;
+        s.hePunched = s.punchSpot + new Vector2(27f, 19f) / 48f * Size;
+        s.heStarts = HisFeet(10.9f, 7.7f);
+        s.heTalks = HisFeet(13.188f, 6.281f);
 
         // Part 8
         s.sword = Sword();
-        s.heComesIn = (Vector2)EldaShopBuilder.At(10f, 8.688f) + Vector2.up * TownBuilder.HeroRoot;
-        s.drag = Pair(s.transform, s.heTalks - DragPair.HisPlace);
-        s.toHim = new Vector2[] { EldaShopBuilder.At(10.625f, 4.094f), EldaShopBuilder.At(10.625f, 5.5f), s.heTalks - DragPair.HisPlace };
+        s.drag = Pair(s.transform, s.heTalks - DragPair.HisPlace * Size);
+        s.drag.transform.localScale = new Vector3(Size, Size, 1f);
+        s.toHim = new Vector2[] { EldaShopBuilder.At(BesideCounter, Behind), EldaShopBuilder.At(BesideCounter, 5.5f), s.heTalks - DragPair.HisPlace * Size };
+        var place = TownBuilder.Group(s.transform, "HerPlace");
+        place.position = s.counterSpot;
+        TownBuilder.Box(place.gameObject, new Vector4(-0.4f, -0.4f, 0.4f, 0f));
+        s.herPlace = place.GetComponent<Collider2D>();
+        s.herPlace.enabled = false;
 
         s.shopTalk = Talk("Ashford_5_Shop",
             ("Elda", "suspicious", "No one in this town knows that name."),

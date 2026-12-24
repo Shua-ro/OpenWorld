@@ -5,8 +5,9 @@ using UnityEngine;
 /// <summary>
 /// Parts 5 to 8 of Ashford_Script.md in Elda's shop: she locks the door, grabs him by the collar, punches him, slams the counter
 /// and hears about the slimes (then the flag <see cref="Over"/> is set), takes her sword and drags him out by his hood
-/// (<see cref="GateScene.Dragged"/>); <see cref="GateScene"/> goes on in the square. It plays once, right after <see cref="AshfordScene"/>.
-/// Closed halfway, it starts from part 5 or part 8 as soon as he is in the shop; so do saves that ended after part 7.
+/// (<see cref="GateScene.Dragged"/>); <see cref="GateScene"/> goes on in the square. Parts 5 to 7 play once, right after <see cref="AshfordScene"/>.
+/// Closed halfway in parts 5 to 7, it starts from part 5 as soon as he is in the shop. Part 8 (<see cref="BeginPartEight"/>) begins when
+/// he talks to her at the counter: after closing halfway, and in saves that ended after part 7. Now part 7 also runs straight into it.
 /// Afterwards she is at the gate and the shop is empty. The words are in Dialogue/Ashford_5 to 8; AshfordStoryBuilder places everything.
 ///
 /// Her pictures (Tools/Redesign/Elda_Actions/PROGRESS.md) have the times that belong to them: change both or neither.
@@ -17,6 +18,8 @@ public class EldaShopScene : StoryScene
     public const string Over = "Ashford_ShopTalk";
 
     public ShopRoom room;
+    [Tooltip("How big people are in this room (EldaShopBuilder.People). Every distance in pixels of the pictures and every speed grows with it.")]
+    public float people = 1f;
 
     [Header("Elda. All spots are where the feet stand.")]
     public NpcSprite elda;
@@ -38,8 +41,12 @@ public class EldaShopScene : StoryScene
     public Sprite[] sword;            // 0 stands, 1 bends down, 2 deep under the counter, 3 sword upright, 4 from the side
     public DragPair drag;
     public Vector2[] toHim;           // round the counter to his left side; the last is her place when she has his hood
-    public Vector2 heComesIn;         // from the door
-    public float dragLeft = 1.4f;
+    public float dragLeft = 1.4f;     // at size 1
+    [Tooltip("While she waits for him to talk to her: nobody walks through her.")]
+    public Collider2D herPlace;
+    [Tooltip("His root must be in this oval around where he talks.")]
+    public Vector2 talkReach = new Vector2(1.5f, 1f);
+    public string talkPrompt = "Talk";
 
     [Header("Where he goes (his root)")]
     public Vector2 heStarts;
@@ -55,6 +62,9 @@ public class EldaShopScene : StoryScene
 
     readonly List<SpriteRenderer> hidden = new List<SpriteRenderer>();
     Vector3 pairAt, hisShadowAt;
+    bool tipOn;
+
+    float HisPace => 1.6f * people;
 
     Transform Her => elda.transform;
 
@@ -66,7 +76,7 @@ public class EldaShopScene : StoryScene
         pairAt = pair.transform.localPosition;
         hisShadowAt = hisShadow.localPosition;
         Rest();
-        Running = TalkDue || SwordDue; // before the screen fades in
+        Running = TalkDue; // before the screen fades in
         if (!TalkDue) return;
         room.DoorIsOpen = true;
         Her.position = lockSpot;
@@ -78,21 +88,43 @@ public class EldaShopScene : StoryScene
         if (!Running) yield break;
         while (Zones.Travelling || Hero == null || DialogueSystem.Instance == null)
         {
-            if (Hero != null && TalkDue) Waypoint.MovePlayer(heStarts);
-            else if (Hero != null && Vector2.Distance(Hero.transform.position, heTalks) > 1f) Waypoint.MovePlayer(heComesIn);
+            if (Hero != null) Waypoint.MovePlayer(heStarts);
             yield return null;
         }
-        if (TalkDue)
-        {
-            yield return Careful(Play());
-            ShowHero();
-            Rest();
-            StoryFlags.Set(Over); // only now: a save made before starts from part 5
-        }
+        yield return Careful(Play());
+        Rest();
+        StoryFlags.Set(Over); // only now: a save made before starts from part 5
+        GiveBack();
+        BeginPartEight(); // without this line he is free here, and part 8 waits until he talks to her
+    }
+
+    /// <summary>From anywhere in the room, once parts 5 to 7 are over.</summary>
+    void BeginPartEight()
+    {
+        Running = true;
+        StartCoroutine(PartEight());
+    }
+
+    IEnumerator PartEight()
+    {
         yield return Careful(TakeTheSword());
         yield return ScreenFade.To(1f, 0.6f);
         Leave();
     }
+
+    // F at the counter, while part 8 is still to come.
+    void Update()
+    {
+        herPlace.enabled = SwordDue && !Running;
+        bool here = herPlace.enabled && Hero != null && !GamePause.IsPaused && !Zones.Travelling && !RespawnManager.IsDying
+            && (((Vector2)Hero.transform.position - heTalks) / talkReach).sqrMagnitude < 1f;
+        if (here) TipBox.Show(new[] { GameInput.InteractKey }, talkPrompt);
+        else if (tipOn) TipBox.Hide();
+        tipOn = here;
+        if (here && GameInput.InteractPressed && PlayerInteractor.KeyTarget == null && DialogueSystem.Instance.ClosedFrame != Time.frameCount) BeginPartEight();
+    }
+
+    void OnDisable() { if (tipOn) TipBox.Hide(); }
 
     void OnDestroy() { if (Running) GiveBack(); }
 
@@ -199,7 +231,7 @@ public class EldaShopScene : StoryScene
         bool there = false;
         StartCoroutine(ToTheCounter(() => there = true));
         yield return Wait(0.5f);
-        yield return WalkHero(heTalks, 1.6f);
+        yield return WalkHero(heTalks, HisPace);
         Hero.Movement.Lead(Vector2.zero);
         Hero.Movement.Face(Vector2.up);
         yield return Wait(0.3f);
@@ -229,7 +261,7 @@ public class EldaShopScene : StoryScene
     IEnumerator TakeTheSword()
     {
         while (GamePause.IsPaused) yield return null;
-        yield return WalkHero(heTalks, 1.6f);
+        yield return WalkHero(heTalks, HisPace);
         Hero.Movement.Lead(Vector2.zero);
         Hero.Movement.Face(Vector2.up);
         elda.look = Vector2.down;
@@ -251,7 +283,7 @@ public class EldaShopScene : StoryScene
         {
             bool last = i == toHim.Length - 1; // she stops short of him, or the sword would go through him, and jumps the rest
             if (last) Hero.Movement.Face(Vector2.left); // he hears her coming
-            yield return WalkWithSword(toHim[i] + (last ? Vector2.left * 0.45f : Vector2.zero));
+            yield return WalkWithSword(toHim[i] + (last ? Vector2.left * (0.45f * people) : Vector2.zero));
         }
         yield return Wait(0.15f);
         Sfx.Play(Sound.Dash, 0.6f);
@@ -260,7 +292,7 @@ public class EldaShopScene : StoryScene
         drag.Put(toHim[toHim.Length - 1]);
         yield return Wait(0.35f);
         yield return Say(hoodTalk, line => drag.Show(line));
-        StartCoroutine(drag.Drag((Vector2)drag.transform.position + Vector2.left * dragLeft, 1, 4)); // and the screen goes black
+        StartCoroutine(drag.Drag((Vector2)drag.transform.position + Vector2.left * (dragLeft * people), 1, 4)); // and the screen goes black
         yield return Wait(0.6f);
     }
 
@@ -280,8 +312,8 @@ public class EldaShopScene : StoryScene
         {
             int n = (int)(t / (3f * Angry));
             if (n > heard) { heard = n; Sfx.Play(Zones.StepSound, 0.5f); }
-            at = Vector2.MoveTowards(at, to, Stride / (6f * Angry) * Time.unscaledDeltaTime);
-            Her.position = at + Vector2.up * (n % 2 * Pixel);
+            at = Vector2.MoveTowards(at, to, Stride * people / (6f * Angry) * Time.unscaledDeltaTime);
+            Her.position = at + Vector2.up * (n % 2 * Pixel * people);
             yield return null;
         }
         Her.position = to;
@@ -289,16 +321,16 @@ public class EldaShopScene : StoryScene
 
     IEnumerator HeComesIn()
     {
-        yield return WalkHero(hePunched, 1.6f);
+        yield return WalkHero(hePunched, HisPace);
         Hero.Movement.Lead(Vector2.zero);
         yield return Wait(0.3f);
         Hero.Movement.Face(Vector2.down); // to the sound of the door
     }
 
-    // She stands this much closer to it.
+    // She stands this much closer to it (at size 1).
     IEnumerator AtTheDoor(float down, float seconds)
     {
-        Her.position = lockSpot + Vector2.down * down;
+        Her.position = lockSpot + Vector2.down * (down * people);
         yield return Wait(seconds);
     }
 
@@ -332,7 +364,7 @@ public class EldaShopScene : StoryScene
             int n = (int)(t / step);
             Pose(steps[row * 6 + n % 6]);
             if (n / 3 > heard) { heard = n / 3; Sfx.Play(Zones.StepSound, 0.5f); }
-            Her.position = Vector2.MoveTowards(Her.position, to, Stride / (6f * step) * Time.unscaledDeltaTime);
+            Her.position = Vector2.MoveTowards(Her.position, to, Stride * people / (6f * step) * Time.unscaledDeltaTime);
             yield return null;
         }
     }
