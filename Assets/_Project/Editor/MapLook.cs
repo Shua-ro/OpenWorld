@@ -39,7 +39,7 @@ public static class MapLook
             pool.name = "MoonPool";
             pool.enabled = true;
             pool.transform.position = c.spawn.position;
-            pool.intensity = 0.38f;
+            pool.intensity = 0.22f; // with the circle and the words it must not bleach his face
             pool.pointLightInnerRadius = 2f;
             pool.pointLightOuterRadius = 11f;
             pool.color = Moon;
@@ -178,7 +178,7 @@ public static class MapLook
             his.name = "HeroLight";
             his.enabled = true;
             his.transform.localPosition = Vector3.zero;
-            his.intensity = 0.3f;
+            his.intensity = 0.16f; // the clearing has its own light
             his.pointLightInnerRadius = 0.5f;
             his.pointLightOuterRadius = 3.5f;
             his.color = Moon;
