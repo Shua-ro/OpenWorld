@@ -125,7 +125,7 @@ public class Zones : MonoBehaviour
         if (InventoryManager.Instance != null && InventoryManager.Instance.IsOpen) InventoryManager.Instance.CloseInventory();
         if (SkillTreeScreen.Instance != null) SkillTreeScreen.Instance.Close();
         if (WorldMapScreen.Instance != null) WorldMapScreen.Instance.Close();
-        if (DialogueSystem.Instance != null) DialogueSystem.Instance.QuitDialogue();
+        if (DialogueSystem.Instance != null) DialogueSystem.Instance.CloseNow();
         GamePause.Request(Instance);
         Instance.StartCoroutine(Instance.Go(zone, arriveAt, hiddenHero));
         return true;

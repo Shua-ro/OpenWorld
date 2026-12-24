@@ -37,11 +37,11 @@ public abstract class StoryScene : MonoBehaviour
 
     protected static WaitForSecondsRealtime Wait(float seconds) => new WaitForSecondsRealtime(seconds);
 
-    /// <summary>onLine: told the number of each line when it comes, for poses that go with the words.</summary>
-    protected static IEnumerator Say(DialogueData talk, Action<int> onLine = null)
+    /// <summary>onLine: told the number of each line when it comes, for poses that go with the words. who: a speaker without a face, for the bubble.</summary>
+    protected static IEnumerator Say(DialogueData talk, Action<int> onLine = null, Transform who = null)
     {
         while (DialogueSystem.Instance.IsOpen) yield return null;
-        DialogueSystem.Instance.StartDialogue(talk, "", null);
+        DialogueSystem.Instance.StartDialogue(talk, "", null, who);
         for (int told = -1; DialogueSystem.Instance.IsOpen;)
         {
             if (told != DialogueSystem.Instance.Line) onLine?.Invoke(told = DialogueSystem.Instance.Line);

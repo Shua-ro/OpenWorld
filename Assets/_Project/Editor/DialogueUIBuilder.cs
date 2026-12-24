@@ -12,7 +12,8 @@ using UnityEngine.UI;
 ///
 /// Builds the NPC conversation box in the UI scene on its own "DialogueUI" canvas
 /// (640x360, same LiteUI art and pixel font as the inventory):
-/// bottom box, one framed face on the left for whoever is speaking, name tab, typed text, continue arrow,
+/// bottom box, two framed faces (the hero left, the other right), name tab, typed text, continue arrow, thoughts without a box,
+/// the bubble over someone without a face,
 /// a choice panel above the box on the right, and the name entry in the same place. The HUD canvas fades out while talking.
 /// Safe to run again: it replaces the previous DialogueUI. The old dialogue panel is switched off.
 /// Shares the helpers in InventoryUIBuilder (partial class).
@@ -22,6 +23,7 @@ public static partial class InventoryUIBuilder
     const string DialogueCanvasName = "DialogueUI";
     const string SampleDialoguePath = "Assets/_Project/Dialogue/SampleDialogue.asset";
     const int MaxChoices = 4;
+    const string TalkArt = "Assets/_Project/Art/UI/Talk/"; // made by Tools/Redesign/Dialogue_Polish/make_ui.py
 
     [MenuItem("Tools/OpenWorld/Build Dialogue UI")]
     static void BuildDialogueFromMenu()
@@ -34,6 +36,8 @@ public static partial class InventoryUIBuilder
     static string BuildDialogue()
     {
         ImportArt();
+        ImportSprite(TalkArt + "Box.png", 9); // its corners are 9 dots: a smaller border smears them
+        ImportSprite(TalkArt + "Bubble.png", 0); ImportSprite(TalkArt + "Arrow_Light.png", 0);
         string scenePath = FindScene("UI");
         if (scenePath == null) return "UI scene not found.";
         Scene scene = SceneManager.GetSceneByPath(scenePath);
@@ -71,46 +75,94 @@ public static partial class InventoryUIBuilder
         var all = NewRect("Box", rootRect);
         Stretch(all);
 
-        // Light dim over the frozen world; also blocks clicks to it.
-        var dim = NewRect("Dim", all);
-        Stretch(dim);
-        dim.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.25f);
+        all.gameObject.AddComponent<CanvasGroup>();
 
-        // ---- bottom box: 608x96, 16 from the edges
-        var box = Img("DialogueBox", all, "Panel", 16, 248, 608, 96, true);
+        // The world gets darker away from the speakers; also blocks clicks to it. DialogueSystem draws the picture.
+        var edges = Raw("Edges", all, new Color(0.012f, 0.012f, 0.05f, 0.55f));
+        Stretch(edges.rectTransform);
+        edges.raycastTarget = true;
 
-        // Where these three go with and without a face is set by DialogueSystem, per line.
-        var nameTab = Img("NameTab", box, "Title_Panel_1", 118, -12, 104, 24, true);
-        var nameText = Label("Name", nameTab, "???", 0, 2, 104, 20, SmallText, Cream, TextAlignmentOptions.Center);
-        Outlined(nameText);
+        // ---- the box: 16 from the edges, 76 high. It moves up a little when it comes.
+        var talk = NewRect("Talk", all);
+        Stretch(talk);
+        talk.gameObject.AddComponent<CanvasGroup>();
+        var box = Framed("DialogueBox", talk);
+        box.anchorMin = Vector2.zero; box.anchorMax = new Vector2(1f, 0f); box.pivot = new Vector2(0.5f, 0f);
+        box.offsetMin = new Vector2(16, 16); box.offsetMax = new Vector2(-16, 92);
 
-        var textPanel = Img("TextPanel", box, "Panel_2", 118, 10, 478, 76, true);
-        var body = Label("Text", textPanel, "", 12, 6, 450, 64, SmallText, Ink, TextAlignmentOptions.TopLeft);
-        body.textWrappingMode = TextWrappingModes.Normal;
-        body.overflowMode = TextOverflowModes.Truncate;
+        // The sides of the words and the place and width of the name are set by DialogueSystem, per line.
+        var textPanel = NewRect("TextPanel", box);
+        Stretch(textPanel);
+        textPanel.offsetMin = new Vector2(121, 6); textPanel.offsetMax = new Vector2(-20, -12);
+        var body = Words("Text", textPanel, Ink);
+        Stretch(body.rectTransform);
+        body.rectTransform.offsetMax = new Vector2(-8, 0);
+        var arrow = Arrow("Continue", textPanel, Load("Arrow_Icon"));
 
-        var arrow = Img("Continue", textPanel, "Arrow_Icon", 450, 66, 10, 10, false);
-        arrow.GetComponent<Image>().raycastTarget = false;
-        arrow.localEulerAngles = new Vector3(0, 0, 90); // the art points left: turn it to point down
+        var heroFace = Face("HeroFace", talk, 0f);
+        var otherFace = Face("OtherFace", talk, 1f);
 
-        // ---- the speaker's face: a frame over the box's left end, standing above it
-        var frame = Img("PortraitFrame", all, "Panel", 20, 234, 108, 108, true);
-        Fill("Line", frame, 5, 5, 98, 98, new Color32(30, 30, 42, 255));
-        var window = Fill("Window", frame, 6, 6, 96, 96, new Color32(126, 136, 160, 255));
-        window.gameObject.AddComponent<RectMask2D>(); // the pictures are waist up: only head and shoulders show
-        var face = NewRect("Face", window).gameObject.AddComponent<Image>();
-        face.raycastTarget = false;
-        face.preserveAspect = true;
+        var nameTab = NewRect("NameTab", box);
+        nameTab.anchorMin = nameTab.anchorMax = nameTab.pivot = new Vector2(0f, 1f);
+        nameTab.anchoredPosition = new Vector2(117, 11);
+        nameTab.sizeDelta = new Vector2(60, 20);
+        nameTab.gameObject.AddComponent<Image>().color = new Color32(240, 235, 220, 255);
+        var tabFill = NewRect("Fill", nameTab);
+        Stretch(tabFill);
+        tabFill.offsetMin = Vector2.one; tabFill.offsetMax = -Vector2.one;
+        tabFill.gameObject.AddComponent<Image>().color = new Color32(38, 38, 54, 255);
+        var nameText = Label("Name", nameTab, "???", 0, 0, 10, 10, SmallText, Cream, TextAlignmentOptions.Center);
+        Stretch(nameText.rectTransform);
 
-        // ---- choices: above the box, right side; grows upward
-        var choices = Img("Choices", all, "Panel", 424, 0, 200, 12 + MaxChoices * 18, true);
-        choices.pivot = new Vector2(0f, 0f);
-        choices.anchoredPosition = new Vector2(424, -(248 - 6));
+        // ---- a thought: his face and the words, no box
+        var think = NewRect("Think", all);
+        Stretch(think);
+        think.gameObject.AddComponent<CanvasGroup>();
+        var darkness = Raw("Darkness", think, new Color(0.05f, 0.055f, 0.1f, 0.97f));
+        darkness.rectTransform.anchorMin = Vector2.zero; darkness.rectTransform.anchorMax = new Vector2(1f, 0f);
+        darkness.rectTransform.pivot = new Vector2(0.5f, 0f);
+        darkness.rectTransform.offsetMin = Vector2.zero; darkness.rectTransform.offsetMax = new Vector2(0, 150);
+        var thinkWindow = NewRect("ThinkFace", think);
+        thinkWindow.anchorMin = thinkWindow.anchorMax = thinkWindow.pivot = Vector2.zero;
+        thinkWindow.anchoredPosition = new Vector2(50, 0);
+        thinkWindow.sizeDelta = new Vector2(96, 96);
+        var thinkFace = Pictures(thinkWindow);
+        var thoughtPanel = NewRect("Thought", think);
+        thoughtPanel.anchorMin = Vector2.zero; thoughtPanel.anchorMax = new Vector2(1f, 0f); thoughtPanel.pivot = new Vector2(0.5f, 0f);
+        thoughtPanel.offsetMin = new Vector2(164, 8); thoughtPanel.offsetMax = new Vector2(-36, 72);
+        var thought = Words("Text", thoughtPanel, new Color32(226, 229, 242, 255));
+        Stretch(thought.rectTransform);
+        thought.rectTransform.offsetMax = new Vector2(-8, 0);
+        var thoughtArrow = Arrow("Continue", thoughtPanel, AssetDatabase.LoadAssetAtPath<Sprite>(TalkArt + "Arrow_Light.png"));
+
+        // ---- over the figure of a speaker who has no face
+        var bubble = NewRect("Bubble", all);
+        bubble.anchorMin = bubble.anchorMax = Vector2.zero;
+        bubble.pivot = new Vector2(0.5f, 0f);
+        bubble.sizeDelta = new Vector2(17, 13);
+        var bubbleImage = bubble.gameObject.AddComponent<Image>();
+        bubbleImage.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(TalkArt + "Bubble.png");
+        bubbleImage.raycastTarget = false;
+        bubble.gameObject.SetActive(false);
+
+        // ---- choices: above the box, right side; grows upward. DialogueSystem lifts it over a face on the right.
+        var choices = Framed("Choices", all);
+        choices.anchorMin = choices.anchorMax = choices.pivot = new Vector2(1f, 0f);
+        choices.anchoredPosition = new Vector2(-16, 96);
+        choices.sizeDelta = new Vector2(200, 12 + MaxChoices * 18);
 
         var sys = root.AddComponent<DialogueSystem>();
         sys.DialogueSys = all.gameObject;
-        sys.portraitFrame = frame.gameObject;
-        sys.face = face;
+        sys.talk = talk.GetComponent<CanvasGroup>();
+        sys.think = think.GetComponent<CanvasGroup>();
+        sys.heroFace = heroFace;
+        sys.otherFace = otherFace;
+        sys.thinkFace = thinkFace;
+        sys.thoughtText = thought;
+        sys.thoughtArrow = thoughtArrow;
+        sys.edges = edges;
+        sys.darkness = darkness;
+        sys.bubble = bubble;
         sys.nameTab = nameTab;
         sys.textPanel = textPanel;
         sys.nameText = nameText;
@@ -159,16 +211,88 @@ public static partial class InventoryUIBuilder
                "To give an NPC its own lines: add NpcDialogue to it and create a conversation with Assets > Create > OpenWorld > Dialogue.";
     }
 
+    static RawImage Raw(string name, Transform parent, Color color)
+    {
+        var raw = NewRect(name, parent).gameObject.AddComponent<RawImage>();
+        raw.color = color;
+        raw.raycastTarget = false;
+        return raw;
+    }
+
+    // The frame of the box: one dot of the picture is one canvas unit, like the words and the world.
+    static RectTransform Framed(string name, Transform parent)
+    {
+        var r = NewRect(name, parent);
+        var img = r.gameObject.AddComponent<Image>();
+        img.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(TalkArt + "Box.png");
+        img.type = Image.Type.Sliced;
+        return r;
+    }
+
+    static TMP_Text Words(string name, Transform parent, Color color)
+    {
+        var t = Label(name, parent, "", 0, 0, 10, 10, SmallText, color, TextAlignmentOptions.TopLeft);
+        t.textWrappingMode = TextWrappingModes.Normal;
+        return t;
+    }
+
+    static RectTransform Arrow(string name, Transform parent, Sprite picture)
+    {
+        var arrow = NewRect(name, parent);
+        arrow.anchorMin = arrow.anchorMax = new Vector2(1f, 0f);
+        arrow.pivot = new Vector2(0.5f, 0.5f);
+        arrow.anchoredPosition = new Vector2(-2, 9);
+        arrow.sizeDelta = new Vector2(10, 10);
+        var img = arrow.gameObject.AddComponent<Image>();
+        img.sprite = picture;
+        img.raycastTarget = false;
+        arrow.localEulerAngles = new Vector3(0, 0, 90); // the art points left: turn it to point down
+        return arrow;
+    }
+
+    // A framed face at the box's left (0) or right (1) end, standing above it.
+    static SpeakerFace Face(string name, Transform parent, float side)
+    {
+        var frame = Framed(name, parent);
+        frame.anchorMin = frame.anchorMax = frame.pivot = new Vector2(side, 0f);
+        frame.anchoredPosition = new Vector2(side == 0f ? 16 : -16, 16);
+        frame.sizeDelta = new Vector2(108, 108);
+        Fill("Line", frame, 5, 5, 98, 98, new Color32(20, 20, 34, 255));
+        var window = Fill("Window", frame, 6, 6, 96, 96, new Color32(55, 59, 87, 255));
+        var face = Pictures(window);
+        Object.DestroyImmediate(face);
+        face = frame.gameObject.AddComponent<SpeakerFace>();
+        face.face = window.Find("Face").GetComponent<Image>();
+        face.old = window.Find("Before").GetComponent<Image>();
+        face.shade = Fill("Shade", window, 0, 0, 96, 96, new Color32(30, 31, 48, 0)).GetComponent<Image>();
+        face.shade.raycastTarget = false;
+        return face;
+    }
+
+    // The face and the one before it, cut off at the window's edges.
+    static SpeakerFace Pictures(RectTransform window)
+    {
+        window.gameObject.AddComponent<RectMask2D>();
+        var made = window.gameObject.AddComponent<SpeakerFace>();
+        made.face = NewRect("Face", window).gameObject.AddComponent<Image>();
+        made.old = NewRect("Before", window).gameObject.AddComponent<Image>();
+        made.face.raycastTarget = made.old.raycastTarget = false;
+        return made;
+    }
+
     static NameEntry BuildNameEntry(RectTransform all)
     {
         const float Step = 12; // from one letter to the next; the same number is in NameEntry
         Color line = new Color32(92, 70, 58, 255);
-        var panel = Img("NameEntry", all, "Panel", 424, 150, 200, 92, true);
+        var panel = Framed("NameEntry", all);
+        panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1f, 0f);
+        panel.anchoredPosition = new Vector2(-16, 96);
+        panel.sizeDelta = new Vector2(200, 92);
         var entry = panel.gameObject.AddComponent<NameEntry>();
         Label("Heading", panel, "Enter your name:", 16, 11, 168, 16, SmallText, Ink, TextAlignmentOptions.TopLeft);
 
         Fill("FieldBorder", panel, 16, 28, 168, 22, line);
-        Fill("Field", panel, 17, 29, 166, 20, new Color32(214, 195, 184, 255));
+        Fill("Field", panel, 17, 29, 166, 20, new Color32(236, 226, 214, 255));
         entry.places = new Image[HeroName.MaxLength];
         for (int i = 0; i < entry.places.Length; i++)
             entry.places[i] = Fill("Place" + i, panel, 30 + i * Step, 45, 9, 1, line).GetComponent<Image>();
@@ -189,7 +313,7 @@ public static partial class InventoryUIBuilder
         entry.placeNext = new Color32(200, 120, 40, 255);
         entry.okOn = new Color32(236, 205, 160, 255);
         entry.okHover = new Color32(244, 205, 140, 255);
-        entry.okEmpty = new Color32(190, 170, 148, 255); // the panel's own colour
+        entry.okEmpty = new Color32(214, 198, 184, 255); // the panel's own colour
         entry.textOn = Ink;
         entry.textOff = new Color32(126, 106, 92, 255);
         panel.gameObject.SetActive(false);

@@ -2,12 +2,15 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
 /// Global NPC conversation box. Built by Tools > OpenWorld > Build Dialogue UI.
 /// Start one with StartDialogue(npc) (PlayerInteractor does this on F).
 /// Pauses the game, hides the HUD, types text out, shows choices, asks the hero's name, sets story flags.
+/// The hero's face is on the left, the other one on the right; whoever listens is dark. A thought, a line that begins with "(",
+/// has no box: only his face and the words over a dark fade. Someone without a face gets a small bubble over his figure.
 /// </summary>
 public class DialogueSystem : MonoBehaviour
 {
@@ -15,14 +18,14 @@ public class DialogueSystem : MonoBehaviour
     public static event Action Started, Ended;
 
     [Header("UI (set by the builder)")]
-    public GameObject DialogueSys;          // the whole box: shown while talking
-    public GameObject portraitFrame;        // the bordered box on the left
-    public Image face;                      // whoever is speaking, inside it
-    [Tooltip("Smaller pictures (world sprites) are not shown: only the faces made for the frame and the big paintings.")]
-    public int minPortraitPixels = 256;
+    public GameObject DialogueSys;          // everything: shown while talking
+    public CanvasGroup talk, think;         // the box with its faces, and the thoughts without one
+    public SpeakerFace heroFace, otherFace, thinkFace;
     public RectTransform nameTab, textPanel;
-    public TMP_Text nameText, bodyText;
-    public RectTransform continueArrow;
+    public TMP_Text nameText, bodyText, thoughtText;
+    public RectTransform continueArrow, thoughtArrow;
+    public RawImage edges, darkness;        // darker away from the speakers; under a thought
+    public RectTransform bubble;            // over a speaker without a face
     public RectTransform choicePanel;
     public Image[] choiceRows = new Image[0];
     public TMP_Text[] choiceTexts = new TMP_Text[0];
@@ -51,14 +54,41 @@ public class DialogueSystem : MonoBehaviour
     float voiceVolume;
     int sinceBlip;
     bool typing;
-    Vector2 arrowHome;
+    Vector2 arrowHome, thoughtArrowHome;
 
-    void Awake() => Instance = this;
+    bool thinking;            // this line is a thought
+    float shown, rise, mix;   // how far it has come in, how far up, and from talk (0) to thought (1)
+    Transform figure;         // who speaks when there is no face
+    SpriteRenderer figureLook;
+    Vector2 middle;           // of the light, in canvas units
+    // Faces seen since the zone was loaded: whoever takes part again is there from the first line on.
+    string otherName;
+    Sprite otherPicture, heroPicture;
+    bool otherHere, heroHere;
+    float closedAt = float.NegativeInfinity;
+    Canvas canvas;
+
+    TMP_Text Words => thinking ? thoughtText : bodyText;
+    RectTransform Arrow => thinking ? thoughtArrow : continueArrow;
+
+    void Awake()
+    {
+        Instance = this;
+        canvas = GetComponent<Canvas>();
+        SceneManager.sceneLoaded += ForgetFaces;
+    }
+
+    void OnDestroy() => SceneManager.sceneLoaded -= ForgetFaces;
+
+    void ForgetFaces(Scene scene, LoadSceneMode mode) { otherName = null; otherPicture = heroPicture = null; closedAt = float.NegativeInfinity; }
 
     void Start()
     {
         if (DialogueSys != null) DialogueSys.SetActive(false);
-        if (continueArrow != null) arrowHome = continueArrow.anchoredPosition;
+        arrowHome = continueArrow.anchoredPosition;
+        thoughtArrowHome = thoughtArrow.anchoredPosition;
+        edges.texture = EdgesPicture();
+        darkness.texture = DarknessPicture();
     }
 
     // ------------------------------------------------------------ open / close
@@ -73,14 +103,19 @@ public class DialogueSystem : MonoBehaviour
     }
 
     /// <summary>Nothing happens if this NPC has nothing to say.</summary>
-    public void StartDialogue(NpcDialogue npc) => StartDialogue(npc.Current, npc.DisplayName, npc.Portrait);
+    public void StartDialogue(NpcDialogue npc) => StartDialogue(npc.Current, npc.DisplayName, npc.Portrait, npc.transform);
 
-    public void StartDialogue(DialogueData dialogue, string speakerName, Sprite portrait)
+    /// <param name="who">The figure of someone without a face: it gets the bubble.</param>
+    public void StartDialogue(DialogueData dialogue, string speakerName, Sprite portrait, Transform who = null)
     {
         if (IsOpen || RespawnManager.IsDying || dialogue == null || dialogue.lines.Length == 0) return;
         data = dialogue; npcName = speakerName; npcPortrait = portrait;
         IsOpen = true;
         openedFrame = Time.frameCount;
+        figure = who;
+        figureLook = who != null ? who.GetComponentInChildren<SpriteRenderer>() : null;
+        MeetFaces();
+        if (shown <= 0f) { rise = 0f; heroFace.Hide(); otherFace.Hide(); thinkFace.Hide(); middle = Middle(); }
         if (DialogueSys != null) DialogueSys.SetActive(true);
         foreach (var g in hideWhileTalking) if (g != null) { g.alpha = 0f; g.blocksRaycasts = false; }
         GamePause.Request(this);
@@ -95,12 +130,21 @@ public class DialogueSystem : MonoBehaviour
         if (!IsOpen) return;
         IsOpen = false;
         ClosedFrame = Time.frameCount;
+        closedAt = Time.unscaledTime;
         Sfx.Play(Sound.WindowClose);
         if (nameEntry != null) nameEntry.Close();
-        if (DialogueSys != null) DialogueSys.SetActive(false);
+        SetChoices(false);
         foreach (var g in hideWhileTalking) if (g != null) { g.alpha = 1f; g.blocksRaycasts = true; }
         GamePause.Release(this);
         Ended?.Invoke();
+    }
+
+    /// <summary>Closed and gone in the same frame: for death and travelling. QuitDialogue lets it fade.</summary>
+    public void CloseNow()
+    {
+        QuitDialogue();
+        shown = 0f;
+        if (DialogueSys != null) DialogueSys.SetActive(false);
     }
 
     // ------------------------------------------------------------ flow
@@ -115,59 +159,198 @@ public class DialogueSystem : MonoBehaviour
 
         // Who it is goes by the line ("You"), never by the name shown: the player may be called Elda too.
         bool playerTalks = l.speaker == "You";
-        if (nameText != null) nameText.text = playerTalks ? HeroName.Speaker : string.IsNullOrEmpty(l.speaker) ? npcName : l.speaker;
-        ShowFace(playerTalks || l.portrait != null ? l.portrait : npcPortrait);
-        if (bodyText != null) { bodyText.text = HeroName.Fill(l.text); bodyText.maxVisibleCharacters = 0; bodyText.ForceMeshUpdate(); }
-        string who = string.IsNullOrEmpty(l.speaker) ? npcName : l.speaker;
-        bool elda = who == "???" ? (npcName + data.name).Contains("Elda") : who != null && who.Contains("Elda"); // "???" until she says her name
-        voice = playerTalks ? Sound.VoiceHero : elda ? Sound.VoiceElda : Sound.VoiceOther;
-        bool thought = bodyText != null && bodyText.textInfo.characterCount > 0 && bodyText.textInfo.characterInfo[0].character == '(';
-        voiceVolume = who == "Tip" || who == "Stone" ? 0f : thought ? 0.65f : 1f; // nobody is talking
+        string who = Key(l);
+        string words = HeroName.Fill(l.text);
+        bool wasThinking = thinking;
+        thinking = IsThought(words);
+        if (index == 0 && shown <= 0f) mix = thinking ? 1f : 0f;
+
+        var picture = playerTalks || l.portrait != null ? l.portrait : npcPortrait;
+        bool hasFace = SpeakerFace.Fits(picture);
+        if (hasFace && playerTalks) heroPicture = picture;
+        else if (hasFace) { otherPicture = picture; otherName = who; otherHere = true; }
+        if (thinking) { if (hasFace) thinkFace.Show(picture, true); else thinkFace.Hide(); PlaceChoices(96); }
+        else
+        {
+            nameText.text = playerTalks ? HeroName.Speaker : string.IsNullOrEmpty(l.speaker) ? npcName : l.speaker;
+            // Nobody listens beside a speaker without a face: the name would seem to belong to the wrong one.
+            bool left = hasFace && (playerTalks || heroHere && heroPicture != null), right = hasFace && (!playerTalks || otherHere);
+            if (left) heroFace.Show(heroPicture, playerTalks); else heroFace.Hide();
+            if (right) otherFace.Show(otherPicture, !playerTalks); else otherFace.Hide();
+            Arrange(left, right, hasFace && !playerTalks);
+        }
+        bubble.gameObject.SetActive(!thinking && !hasFace && !playerTalks && figureLook != null);
+
+        FitWords(words);
+        voice = playerTalks ? Sound.VoiceHero : who == Elda ? Sound.VoiceElda : Sound.VoiceOther;
+        voiceVolume = who == "Tip" || who == "Stone" ? 0f : thinking ? 0.65f : 1f; // nobody is talking
         sinceBlip = LettersPerBlip;
-        visible = 0; typeTimer = 0f; typing = true;
+        visible = 0; typing = true;
+        typeTimer = shown < 1f ? -0.25f : thinking != wasThinking ? -0.15f : 0f; // the box first, then the words
         SetChoices(false);
-        if (continueArrow != null) continueArrow.gameObject.SetActive(false);
+        continueArrow.gameObject.SetActive(false);
+        thoughtArrow.gameObject.SetActive(false);
         if (l.askName && HeroName.Known) FinishTyping(); // "No, wait.": straight back to typing
     }
 
-    const float FaceSize = 96f; // the window; pictures cut for it (the hero's and Elda's faces) are scaled down to fill it
-    // The part of a 768x768 painting that shows: head and shoulders.
-    const float CropLeft = 100f, CropTop = 30f, CropSize = 560f, PaintingSize = 768f;
+    const string Elda = "Elda";
 
-    void ShowFace(Sprite picture)
+    static bool IsThought(string words) => words.TrimStart().StartsWith("(") || words.StartsWith("<i>(");
+
+    // Who speaks: "You", a name, or Elda also while she is still "???".
+    string Key(DialogueLine l)
     {
-        if (face == null) return;
-        bool shown = picture != null && (Mathf.Approximately(picture.rect.height, FaceSize) || picture.rect.height >= minPortraitPixels);
-        bool small = shown && picture.rect.height < PaintingSize; // cut for the frame
-        portraitFrame.SetActive(shown);
-        if (shown)
+        string who = string.IsNullOrEmpty(l.speaker) ? npcName : l.speaker;
+        bool elda = who == "???" ? (npcName + data.name).Contains(Elda) : who != null && who.Contains(Elda);
+        return elda ? Elda : who;
+    }
+
+    // Who is there from the first line on: he always, someone else only if he has shown his face here before.
+    // A scene tells one talk in several pieces: right after the last piece both are still there, whoever has the words.
+    const float SameTalk = 10f; // seconds
+
+    void MeetFaces()
+    {
+        heroHere = otherHere = false;
+        Sprite first = null;
+        foreach (var l in data.lines)
         {
-            float scale = FaceSize / CropSize;
-            var r = face.rectTransform;
-            r.anchorMin = r.anchorMax = r.pivot = new Vector2(0f, 1f);
-            r.sizeDelta = Vector2.one * (small ? FaceSize : PaintingSize * scale);
-            r.anchoredPosition = small ? Vector2.zero : new Vector2(-CropLeft, CropTop) * scale;
-            face.sprite = picture;
+            if (l.speaker != "You") { otherHere |= otherPicture != null && Key(l) == otherName; continue; }
+            if (first == null && SpeakerFace.Fits(l.portrait)) first = l.portrait;
         }
-        // Without a face the name and the text take the whole box.
-        nameTab.anchoredPosition = new Vector2(shown ? 118 : 8, shown ? 12 : 16);
-        textPanel.anchoredPosition = new Vector2(shown ? 118 : 12, -10);
-        float width = shown ? 478 : 584;
-        textPanel.sizeDelta = new Vector2(width, textPanel.sizeDelta.y);
-        bodyText.rectTransform.sizeDelta = new Vector2(width - 28, bodyText.rectTransform.sizeDelta.y);
-        arrowHome.x = width - 28;
-        continueArrow.anchoredPosition = arrowHome;
+        if (heroPicture == null) heroPicture = first;
+        heroHere = first != null;
+        if (Time.unscaledTime - closedAt < SameTalk) { heroHere |= heroPicture != null; otherHere |= otherPicture != null; }
+    }
+
+    const float FaceSpace = 105f; // what a face takes from the box's end
+
+    void Arrange(bool left, bool right, bool nameRight)
+    {
+        textPanel.offsetMin = new Vector2(left ? FaceSpace + 16 : 20, textPanel.offsetMin.y);
+        textPanel.offsetMax = new Vector2(right ? -FaceSpace - 16 : -20, textPanel.offsetMax.y);
+        nameText.fontSize = PixelSize(IdealPixels);
+        float width = Mathf.Ceil(nameText.GetPreferredValues(nameText.text).x) + 16;
+        nameTab.sizeDelta = new Vector2(width, nameTab.sizeDelta.y);
+        nameTab.anchorMin = nameTab.anchorMax = nameTab.pivot = new Vector2(nameRight ? 1f : 0f, 1f);
+        nameTab.anchoredPosition = new Vector2(nameRight ? -FaceSpace - 12 : left ? FaceSpace + 12 : 12, nameTab.anchoredPosition.y);
+        PlaceChoices(right ? 126 : 96);
+    }
+
+    // Choices and the name entry stand above the box, or above the face on the right.
+    void PlaceChoices(float above)
+    {
+        choicePanel.anchoredPosition = new Vector2(choicePanel.anchoredPosition.x, above);
+        if (nameEntry != null) ((RectTransform)nameEntry.transform).anchoredPosition = new Vector2(choicePanel.anchoredPosition.x, above);
+    }
+
+    // The font stays sharp at whole screen pixels per dot: about 1.33 canvas units each, 4 pixels at 1920x1080.
+    int IdealPixels => Mathf.Max(1, Mathf.RoundToInt(canvas.scaleFactor * 4f / 3f));
+    float PixelSize(int pixels) => 16f * pixels / canvas.scaleFactor;
+
+    // As big as the font likes to be, smaller only if a long line would not fit.
+    void FitWords(string words)
+    {
+        var text = Words;
+        text.text = words;
+        text.maxVisibleCharacters = 0;
+        var room = text.rectTransform.rect;
+        for (int pixels = IdealPixels; pixels >= 1; pixels--)
+        {
+            text.fontSize = PixelSize(pixels);
+            if (text.GetPreferredValues(words, room.width, 0f).y <= room.height) break;
+        }
+        text.ForceMeshUpdate();
+    }
+
+    // ------------------------------------------------------------ movement and light (unscaled: the game is paused)
+
+    const float ComeIn = 0.35f, GoOut = 0.2f, Change = 0.25f, Rise = 20f;
+    const float HeadAt = 0.7f; // the top of the hair in a picture of a person: above it the cell is empty
+
+    void Animate()
+    {
+        if (!DialogueSys.activeSelf) return;
+        float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+        shown = Mathf.MoveTowards(shown, IsOpen ? 1f : 0f, dt / (IsOpen ? ComeIn : GoOut));
+        if (shown <= 0f && !IsOpen) { DialogueSys.SetActive(false); return; }
+        if (IsOpen) rise = Mathf.MoveTowards(rise, 1f, dt / ComeIn);
+        mix = Mathf.MoveTowards(mix, thinking ? 1f : 0f, dt / Change);
+        Draw();
+        heroFace.Tick(dt); otherFace.Tick(dt); thinkFace.Tick(dt);
+        middle = Vector2.Lerp(middle, Middle(), 1f - Mathf.Exp(-8f * dt));
+    }
+
+    void Draw()
+    {
+        float there = Smooth(shown), thought = Smooth(mix);
+        var all = DialogueSys.GetComponent<CanvasGroup>();
+        all.alpha = there;
+        all.blocksRaycasts = IsOpen;
+        talk.alpha = 1f - thought;
+        think.alpha = thought;
+        ((RectTransform)talk.transform).anchoredPosition = new Vector2(0f, (Smooth(rise) - 1f) * Rise);
+
+        Vector2 size = ((RectTransform)canvas.transform).rect.size, light = new Vector2(748f, 532f); // the whole picture of the light
+        edges.uvRect = new Rect(0.5f - middle.x / light.x, 0.5f - middle.y / light.y, size.x / light.x, size.y / light.y);
+        if (bubble.gameObject.activeSelf && figureLook != null)
+        {
+            var body = figureLook.bounds;
+            Vector2 head = OnCanvas(new Vector3(body.center.x, body.min.y + body.size.y * HeadAt, 0f));
+            head.y = Mathf.Min(head.y, size.y - 20f); // he may stand at the edge of the picture
+            bubble.anchoredPosition = head + Vector2.up * (Mathf.Repeat(Time.unscaledTime, 0.8f) < 0.4f ? 3f : 4f);
+        }
+    }
+
+    static float Smooth(float t) => 1f - (1f - t) * (1f - t) * (1f - t);
+
+    Vector2 OnCanvas(Vector3 place)
+    {
+        var lens = Camera.main;
+        return lens == null ? ((RectTransform)canvas.transform).rect.size / 2f : (Vector2)lens.WorldToScreenPoint(place) / canvas.scaleFactor;
+    }
+
+    // Between him and the figure that speaks.
+    Vector2 Middle()
+    {
+        if (Player.Instance == null) return ((RectTransform)canvas.transform).rect.size / 2f;
+        Vector2 him = OnCanvas(Player.Instance.transform.position);
+        return bubble.gameObject.activeSelf ? (him + OnCanvas(figureLook.bounds.center)) / 2f : him;
+    }
+
+    // Clear in the middle, darker outside. It is stretched, and its rim goes on past the picture.
+    static Texture2D EdgesPicture()
+    {
+        const int N = 128;
+        var t = new Texture2D(N, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
+        for (int y = 0; y < N; y++)
+            for (int x = 0; x < N; x++)
+            {
+                float far = new Vector2(x + 0.5f - N / 2f, y + 0.5f - N / 2f).magnitude / (N / 2f);
+                t.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.27f, 0.75f, far))));
+            }
+        t.Apply();
+        return t;
+    }
+
+    static Texture2D DarknessPicture()
+    {
+        const int N = 64;
+        var t = new Texture2D(1, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
+        for (int y = 0; y < N; y++) t.SetPixel(0, y, new Color(1f, 1f, 1f, Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(0.48f, 1f, (y + 0.5f) / N))));
+        t.Apply();
+        return t;
     }
 
     void FinishTyping()
     {
         typing = false;
-        for (int i = visible; i < bodyText.textInfo.characterCount; i++) if (IsBlocked(i)) { Sfx.Play(Sound.Static); break; } // he skipped to the end
-        if (bodyText != null) bodyText.maxVisibleCharacters = int.MaxValue;
+        for (int i = visible; i < Words.textInfo.characterCount; i++) if (IsBlocked(i)) { Sfx.Play(Sound.Static); break; } // he skipped to the end
+        Words.maxVisibleCharacters = int.MaxValue;
         bool hasChoices = data.lines[line].choices.Length > 0, asks = data.lines[line].askName && nameEntry != null;
         SetChoices(hasChoices);
         if (asks) nameEntry.Open(HeroName.Value);
-        if (continueArrow != null) continueArrow.gameObject.SetActive(!hasChoices && !asks);
+        Arrow.gameObject.SetActive(!hasChoices && !asks);
     }
 
     void Next()
@@ -216,6 +399,7 @@ public class DialogueSystem : MonoBehaviour
 
     void Update()
     {
+        Animate();
         if (!IsOpen || Time.frameCount == openedFrame) return;
 
         if (GameInput.CancelPressed && !data.mustFinish) { QuitDialogue(); return; }
@@ -227,11 +411,11 @@ public class DialogueSystem : MonoBehaviour
             {
                 typeTimer -= Delay();
                 visible++;
-                bodyText.maxVisibleCharacters = visible;
+                Words.maxVisibleCharacters = visible;
                 Speak();
-                if (visible >= bodyText.textInfo.characterCount) FinishTyping();
+                if (visible >= Words.textInfo.characterCount) FinishTyping();
             }
-            if (typing && (GameInput.AdvancePressed || GameInput.ClickPressed)) FinishTyping();
+            if (typing && (GameInput.AdvancePressed || GameInput.ClickPressed)) { shown = rise = 1f; mix = thinking ? 1f : 0f; Draw(); FinishTyping(); }
         }
         else if (nameEntry != null && nameEntry.IsOpen)
         {
@@ -250,20 +434,19 @@ public class DialogueSystem : MonoBehaviour
         }
         else if (GameInput.AdvancePressed || GameInput.ClickPressed) Next();
 
-        if (continueArrow != null && continueArrow.gameObject.activeSelf)
-            continueArrow.anchoredPosition = arrowHome + Vector2.down * (Mathf.Repeat(Time.unscaledTime, 0.6f) < 0.3f ? 0f : 2f);
+        Arrow.anchoredPosition = (thinking ? thoughtArrowHome : arrowHome) + Vector2.down * (Mathf.Repeat(Time.unscaledTime, 0.6f) < 0.3f ? 0f : 2f);
     }
 
     const int LettersPerBlip = 2;
     const char Blocked = '\u25A0'; // the word that won't come out: static instead of his voice
 
-    bool IsBlocked(int letter) => bodyText.textInfo.characterInfo[letter].character == Blocked;
+    bool IsBlocked(int letter) => Words.textInfo.characterInfo[letter].character == Blocked;
 
     // The voice: a blip every second letter, none for spaces and marks.
     void Speak()
     {
         sinceBlip++;
-        var info = bodyText.textInfo;
+        var info = Words.textInfo;
         if (visible <= info.characterCount && IsBlocked(visible - 1))
         {
             if (visible < 2 || !IsBlocked(visible - 2)) Sfx.Play(Sound.Static);
@@ -277,8 +460,8 @@ public class DialogueSystem : MonoBehaviour
     // Short pause after punctuation so sentences breathe.
     float Delay()
     {
-        if (visible == 0 || bodyText == null) return secondsPerChar;
-        var info = bodyText.textInfo;
+        if (visible == 0) return secondsPerChar;
+        var info = Words.textInfo;
         if (visible > info.characterCount) return secondsPerChar;
         char c = info.characterInfo[visible - 1].character;
         return c == '.' || c == '!' || c == '?' ? secondsPerChar * 8 : c == ',' ? secondsPerChar * 4 : secondsPerChar;

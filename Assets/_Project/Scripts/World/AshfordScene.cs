@@ -230,7 +230,7 @@ public class AshfordScene : StoryScene
             if (line != 0) return;
             elda.look = toHim;
             Hero.Movement.Face(guard.transform.position - Hero.transform.position);
-        });
+        }, guard.transform);
         yield return Wait(0.3f);
         Turn(usual);
         yield return Wait(0.35f);
