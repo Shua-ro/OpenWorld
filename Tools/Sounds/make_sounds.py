@@ -342,6 +342,24 @@ SOUNDS = {
     noise(hit(1, .22), low=[(0, 7000), (.22, 1400)], high=500, grain=9000, at=.05),
     tone([(0, 2350), (.3, 2150)], hit(.22, .34), "square", 6000, at=.05, duty=.25),
     tone([(0, 170), (.12, 70)], hit(.7, .14), "triangle", 1200, at=.05)]),
+ "Door": ("Story", "A shop door falls shut (Elda's shop)", -24, 1, lambda r: [
+    noise(swell(.25, .1, .06), low=[(0, 500), (.12, 1400), (.16, 700)], high=200, grain=9000),
+    noise(hit(.9, .07), low=[(0, 2600), (.07, 500)], grain=9000, at=.15),
+    tone([(0, 165), (.12, 72)], hit(1, .18), "triangle", 1100, at=.15),
+    noise(hit(.35, .03), low=5000, high=1500, at=.2), tone(1250, hit(.12, .05), "square", 4500, .2, duty=.3)]),
+ "Lock": ("Story", "Elda turns the key", -26, 1, lambda r: [
+    noise(hit(.5, .025), low=6500, high=1800), tone(1900, hit(.2, .04), "square", 6000, duty=.3),
+    noise(hit(1, .04), low=[(0, 6000), (.04, 1200)], high=500, at=.11),
+    tone([(0, 640), (.05, 300)], hit(.7, .07), "triangle", 3000, .11), tone(2500, hit(.12, .09), "sine", at=.11)]),
+ "Punch": ("Story", "Elda punches him in the stomach", -18, 1, lambda r: [
+    noise(hit(1, .06), low=[(0, 3800), (.06, 700)], grain=9000),
+    tone([(0, 230), (.05, 90), (.2, 48)], hit(1.3, .24), "triangle", 1400),
+    noise(swell(.3, .05, .12), low=900, high=200, at=.05)]),
+ "Slam": ("Story", "Elda slams her hand on the counter: wood, then the things on it rattle", -17.5, 1, lambda r: [
+    noise(hit(1, .05), low=[(0, 7000), (.05, 1200)], grain=11000),
+    tone([(0, 260), (.04, 125), (.25, 78)], hit(1.2, .3), "triangle", 1800),
+    noise(hit(.4, .2), low=[(0, 1500), (.2, 300)], at=.01)]
+    + bell(1900, .1, .3, .05) + bell(2350, .06, .25, .12) + [noise(hit(.18, .03), low=5000, high=1500, at=.08 + i * .06) for i in range(3)]),
 }
 
 # These play round and round: the last seconds are laid over the first ones, so no seam is heard.
