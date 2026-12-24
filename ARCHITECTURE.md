@@ -10,7 +10,7 @@ Two scenes are always loaded. On top of them sits exactly one **zone**, and trav
 |---|---|
 | Bootstrap | Always loaded. The player, the camera, the event system, the title and pause menu (`GameMenu`), and `Zones`, which swaps zones. |
 | UI | Always loaded. Bag, hotbar, HUD, skill tree, dialogue, respawn screen. |
-| WorldMap, Village, DGrade | Zones. Only their own ground, props, enemies, light and spawn point. |
+| WorldMap, Village, EldaShop, DGrade | Zones. Only their own ground, props, enemies, light and spawn point. |
 
 - `Core/Zones.cs` does the travelling: `Zones.Travel("Village", "Waypoint_ToRoad")` fades out, unloads the old zone, loads the new one and puts the player at that waypoint (or at the zone's spawn point).
 - Because the player and the UI never unload, items, level, stats, skills and health carry over by themselves.
@@ -230,10 +230,21 @@ The outside of the town. **Tools > OpenWorld > Ashford > Build Town** (`Editor/T
 **The first story scene** (`World/AshfordScene.cs`, parts 1 to 4 of `Ashford_Script.md`) plays on the first evening: he walks into the square, Elda comes, the blocked word, the guards. **Tools > OpenWorld > Ashford > Build Story** (`Editor/AshfordStoryBuilder.cs`) places everything under "Ashford/Story" and writes the conversations (`Dialogue/Ashford_*`); Build Town calls it too.
 
 - **When:** `Ashford_FirstEvening` is set, `Ashford_Day` and `Ashford_MetElda` are not. The last one is set at the end, so a game closed halfway starts the scene again at the stone. Older saves know Ashford by day and never get it. If something goes wrong inside, it still ends and gives control back.
-- **Part 5 goes into `AshfordScene.AfterTheSquare()`**: the screen is black and Elda is gone. Saves made after this scene have `Ashford_MetElda`, so they need their own way in too.
+- **Then** `AfterTheSquare()` sets the flag and travels to the shop in the same moment, so no save falls between parts 4 and 5.
 - **Moving people:** `PlayerMovement.Lead(way, speed)` walks the hero, `NpcSprite.look` and `.pose` turn Elda or give her another picture.
 - **The blocked word** is written with the letter U+25A0. `DialogueSystem` plays `Sound.Static` for it instead of his voice, in any conversation. The pixel font borrows that letter from `Fonts/Pixel/Blocked Word`.
 - **The crowd** (`World/CrowdNoise.cs`) is always there: silent in the courtyard, full in the square. `Silence` and `Return` are for the story. Its sound loops (`LOOPS` in `make_sounds.py`).
+
+### Elda's shop (`EldaShop`)
+A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashford > Build Elda Shop** (`Editor/EldaShopBuilder.cs`) builds the scene, the door in town and the story in it, from the tables at the top of the file (`Tools/Redesign/Elda_Shop/LAYOUT.md`). Running it again replaces everything in the scene.
+
+- **Doors** (`World/Door.cs`): walk against one and you are in the other zone, at the door named in `arriveAt`. `opensWith` keeps it shut until a story flag is set; it is also shut during story scenes. The shop opens with `Ashford_MetElda`, so older saves that never play parts 1 to 4 can't go in.
+- **Light** (`World/ShopRoom.cs`): four pictures of light (`Light_*.png`, made by `Tools/Redesign/Elda_Shop/light.py` from the approved room) instead of lamps, faded between day and evening by `DayClock.Dark` like the town. Going into the shop does not count as leaving Ashford, so the first evening lasts until he really leaves.
+- **Parts 5 to 7** (`World/EldaShopScene.cs`) play when `Ashford_MetElda` is set and `Ashford_ShopTalk` is not, wherever he came from; the second is set at the end. Closed halfway, they start again at part 5. **Part 8 starts from `Ashford_ShopTalk`.**
+- **Elda's poses:** sheets in `Art/Npc/Elda`, cells and times in `Tools/Redesign/Elda_Actions/PROGRESS.md`. The collar and punch are one picture of both; both people are hidden meanwhile. In the slam her arms are a picture of their own above the counter.
+- **Words:** `Dialogue/Ashford_5` to `Ashford_7`, written by `AshfordStoryBuilder.PlaceInShop`. `StoryScene.Say` can tell a scene which line is on show, for a pose per line.
+- `WorldPlaces.rooms` holds the name and floor of rooms like this one, which are not on the world map.
+- There is no trade window yet: prices are not decided.
 
 ### Map look and draw order
 - **Draw order** is y + z of a thing's root, so what stands lower on the screen is in front. A root that isn't at the feet carries the difference as z: `SortAtFeet` on characters, `Editor/MapSorting.cs` for trees and props. Pebbles lie flat under everybody.
