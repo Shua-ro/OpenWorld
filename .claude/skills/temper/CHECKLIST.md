@@ -271,5 +271,14 @@ Tested by script in the editor on 2026-12-24 (results in `Tools/Redesign/Townspe
 - [ ] Things dropped on a walker's way can still be picked up
 - [ ] Frame rate in a built game
 
+## Night and day
+Tested by script in the editor on 2026-12-24 with a fast clock (results in `Tools/DayNight/PROGRESS.md`).
+- [ ] A whole 20-minute day at normal speed, also with fights and drops at night
+- [ ] By eye: dusk and dawn look nice, nothing flickers when the lamps come on
+- [ ] Fighting at night on the road: enemies and drops are easy enough to see
+- [ ] A whole New Game in one go: night clearing, first evening, then the clock
+- [ ] Dying and coming back at night
+- [ ] Frame rate on High and Low in a built game, by day and at night
+
 ## Built game
 - [ ] A built .exe: a whole New Game to Ashford, with the smoke, water, tips and the blue screen
