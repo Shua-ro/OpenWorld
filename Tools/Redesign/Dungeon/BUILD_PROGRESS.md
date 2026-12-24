@@ -30,3 +30,19 @@ He keeps his usual 1.5; the dungeon has no `ZoneLimits`. In 1920x1080 pictures h
 
 ## Putting in another layout
 Only lists in `DungeonBuilder.cs` change: the rooms and ways, `Altar`, `Spawn`, torches, props, slimes, chest and potions, and one `Corner(...)` line per corner (its slimes, the floor before its bars, its bars). Fog, floor checks, walls and the map follow by themselves. Limits: a gate is 3 tiles when seen from the front (that is the picture's width); wall faces need 2 free rows above the floor; the boss doorway should be an even number of tiles wide.
+
+## Light and blending (2026-12-25)
+The user left the choice to us ("just make it look good"): **strong** was taken, because the torches read as fire and warm stands apart from cold. Code: `Scripts/World/DungeonLook.cs`, `Art/VFX/InTheDark.shader`, `BuildLights` in the builder. Before and after: `Blend_*.png`.
+- Done from the light table in `wild/DESIGN.md`: 1 same light on floor and figures, 2 foot shadows, 3 edge light, 6 slime glow, 7 dust (no mist). Also darker walls, corners and narrow ways.
+- Left out: long shadows, reflections, things in front of the hero, mist. The last two need art.
+- Frame time in the editor, game frozen: 11 to 16 ms before and after, no clear difference.
+- For Temper: a real fight in this light, loot in the dark, the boss's jump and rush warnings, Low graphics in motion.
+- Checked in the game: a potion and slimes in the darkest corner are easy to see; Low turns glow and specks off; the hero's shadow and edge come back after dying and are gone on the road.
+
+## The user's decisions, in their words
+- Size, 8 slimes, blue-grey: "no this fine, just make sure the player doesn't look tiny in it".
+- Fog: "this fog is only for dungeons alright?". Blending: "better blending, improve it. make the map(not the layout) look nicer like props textures or whatever". Strength: "well whatever just make it look good".
+- The layout may be replaced: "im not putting restrictions of what he should design, tell him to go wild".
+
+## Left
+New layout, textures and props come from the Graphics Director. Nothing else is open from the two briefs. What went wrong on the way: a refresh sent while Unity is still reloading (about 90 s) is lost, so send it again afterwards.

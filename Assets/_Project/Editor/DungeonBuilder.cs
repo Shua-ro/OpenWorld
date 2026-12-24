@@ -379,26 +379,84 @@ public static class DungeonBuilder
     {
         // Stone is dim; the hero, enemies and items get more light so they stand out from it.
         string[] stone = { "Default", "Ground", "Ground2" };
-        Global(parent, "Stone light", StoneLight, SortingLayer.layers.Where(l => stone.Contains(l.name)));
-        Global(parent, "Things light", ThingLight, SortingLayer.layers.Where(l => !stone.Contains(l.name)));
-        foreach (var at in Torches) Point(parent, "Torchlight", at + new Vector2(0f, 0.3f), Torchlight, 0.9f, 5f);
-        Point(parent, "Altar light", Altar, AltarLight, 0.55f, 4.5f);
-        Point(parent, "Boss door light", new Vector2(BossDoor.center.x, BossDoor.y + 0.5f), AltarLight, 0.4f, 5f); // faint: something is behind it
+        // How bright they are is set by DungeonLook: figures get the same light as the floor, only a little more.
+        var look = new GameObject("DungeonLook").AddComponent<DungeonLook>();
+        look.transform.SetParent(parent, false);
+        look.stone = Global(parent, "Stone light", StoneLight, SortingLayer.layers.Where(l => stone.Contains(l.name)));
+        look.things = Global(parent, "Things light", ThingLight, SortingLayer.layers.Where(l => !stone.Contains(l.name)));
+        // In front of the wall, so the pool lies on the floor.
+        look.torches = Torches.Select(at => Point(parent, "Torchlight", at + Vector2.down * 0.9f, Torchlight, 1.2f, 5.5f)).ToArray();
+        look.coldLamps = new[]
+        {
+            Point(parent, "Altar light", Altar, AltarLight, 0.55f, 4.5f),
+            Point(parent, "Boss door light", new Vector2(BossDoor.center.x, BossDoor.y + 0.5f), AltarLight, 0.4f, 5f), // faint: something is behind it
+        };
+        look.dust = Torches.Select(at => Dust(parent, at + Vector2.down * 1.2f)).ToArray();
+
+        var scene = parent.gameObject.scene.GetRootGameObjects().Where(g => g.name is "DungeonProps" or "DungeonThings").ToList();
+        look.flames = scene.SelectMany(g => g.GetComponentsInChildren<SpriteRenderer>()).Where(x => x.name == "Torch").ToArray();
+        look.props = scene.SelectMany(g => g.GetComponentsInChildren<SortingGroup>()).Where(g => g.name is "Pillar" or "Barrel" or "Pot" or "Body" or "Post")
+            .Select(g => g.transform.Find("Sprite")).Where(t => t != null).Select(t => t.GetComponent<SpriteRenderer>()).ToArray();
+        look.inTheDark = Mat("InTheDark", "OpenWorld/In The Dark");
+        look.contact = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/VFX/GroundShadow.mat");
+        look.plain = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
     }
 
-    static void Global(Transform parent, string name, Color color, IEnumerable<SortingLayer> layers)
+    static Material Mat(string name, string shader)
+    {
+        string path = "Assets/_Project/Art/VFX/" + name + ".mat";
+        var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (m == null) AssetDatabase.CreateAsset(m = new Material(Shader.Find(shader)), path);
+        return m;
+    }
+
+    // Specks that float in the torchlight.
+    static ParticleSystem Dust(Transform parent, Vector2 at)
+    {
+        var p = new GameObject("Dust").AddComponent<ParticleSystem>();
+        p.transform.SetParent(parent, false);
+        p.transform.position = at;
+        p.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        var main = p.main;
+        main.loop = main.prewarm = true;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(2.5f, 5f);
+        main.startSpeed = 0f;
+        main.startSize = 1.5f / 32f;
+        main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 0.75f, 0.4f, 0.75f), new Color(1f, 0.6f, 0.3f, 0.35f));
+        main.maxParticles = 12;
+        var emission = p.emission;
+        emission.rateOverTime = 2f;
+        var shape = p.shape;
+        shape.shapeType = ParticleSystemShapeType.Box;
+        shape.scale = new Vector3(3.5f, 2.4f, 0f);
+        var move = p.velocityOverLifetime;
+        move.enabled = true;
+        move.space = ParticleSystemSimulationSpace.World;
+        move.x = new ParticleSystem.MinMaxCurve(-0.12f, 0.12f);
+        move.y = new ParticleSystem.MinMaxCurve(0.05f, 0.25f);
+        move.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+        var look = p.GetComponent<ParticleSystemRenderer>();
+        look.sharedMaterial = Mat("Dust", "OpenWorld/Bit");
+        look.sortingLayerName = "Players";
+        look.sortingOrder = 150;
+        return p;
+    }
+
+    static Light2D Global(Transform parent, string name, Color color, IEnumerable<SortingLayer> layers)
     {
         var light = NewLight(parent, name, Vector2.zero, color, 1f, Light2D.LightType.Global);
         SetLayers(light, layers);
+        return light;
     }
 
-    static void Point(Transform parent, string name, Vector2 at, Color color, float intensity, float radius)
+    static Light2D Point(Transform parent, string name, Vector2 at, Color color, float intensity, float radius)
     {
         var light = NewLight(parent, name, at, color, intensity, Light2D.LightType.Point);
         light.pointLightInnerRadius = 0f;
         light.pointLightOuterRadius = radius;
         light.falloffIntensity = 0.6f;
         SetLayers(light, SortingLayer.layers);
+        return light;
     }
 
     internal static Light2D NewLight(Transform parent, string name, Vector2 at, Color color, float intensity, Light2D.LightType type)
