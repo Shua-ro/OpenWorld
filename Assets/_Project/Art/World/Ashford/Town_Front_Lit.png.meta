@@ -1,0 +1,266 @@
+fileFormatVersion: 2
+guid: 36b775bd1343a0d42811e479932cb1cc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5323914966148157459
+    second: Town_Front_Lit_0
+  - first:
+      213: -8008329663790511983
+    second: Town_Front_Lit_1
+  - first:
+      213: -6105659466104306068
+    second: Town_Front_Lit_2
+  - first:
+      213: -6264906774746004062
+    second: Town_Front_Lit_3
+  - first:
+      213: -2499262940136673691
+    second: Town_Front_Lit_4
+  - first:
+      213: 2210517705193649142
+    second: Town_Front_Lit_5
+  - first:
+      213: 3046812160490944413
+    second: Town_Front_Lit_6
+  - first:
+      213: 8495532899311341003
+    second: Town_Front_Lit_7
+  - first:
+      213: 8014857920844492424
+    second: Town_Front_Lit_8
+  - first:
+      213: -1065091757293297113
+    second: Town_Front_Lit_9
+  - first:
+      213: -8798333576818587581
+    second: Town_Front_Lit_10
+  - first:
+      213: -6278794522713114580
+    second: Town_Front_Lit_11
+  - first:
+      213: 3923503886281913250
+    second: Town_Front_Lit_12
+  - first:
+      213: -2282514647164336215
+    second: Town_Front_Lit_13
+  - first:
+      213: -1006846976620148235
+    second: Town_Front_Lit_14
+  - first:
+      213: 3580660056385449522
+    second: Town_Front_Lit_15
+  - first:
+      213: 6038587219541672382
+    second: Town_Front_Lit_16
+  - first:
+      213: 5304654446737856770
+    second: Town_Front_Lit_17
+  - first:
+      213: 4891544259126660016
+    second: Town_Front_Lit_18
+  - first:
+      213: 2555240481649804513
+    second: Town_Front_Lit_19
+  - first:
+      213: -7173988858420168072
+    second: Town_Front_Lit_20
+  - first:
+      213: 3264074040888709357
+    second: Town_Front_Lit_21
+  - first:
+      213: 3944659447891475878
+    second: Town_Front_Lit_22
+  - first:
+      213: -4474882094147043493
+    second: Town_Front_Lit_23
+  - first:
+      213: 8136749450922854914
+    second: Town_Front_Lit_24
+  - first:
+      213: 8238055196341788810
+    second: Town_Front_Lit_25
+  - first:
+      213: 1747722065302238324
+    second: Town_Front_Lit_26
+  - first:
+      213: 3288043681603385176
+    second: Town_Front_Lit_27
+  - first:
+      213: 6165743000707257641
+    second: Town_Front_Lit_28
+  - first:
+      213: -5961185283841123970
+    second: Town_Front_Lit_29
+  - first:
+      213: -4523562214220280500
+    second: Town_Front_Lit_30
+  - first:
+      213: 1330747538272658906
+    second: Town_Front_Lit_31
+  - first:
+      213: -8581808466425879107
+    second: Town_Front_Lit_32
+  - first:
+      213: 2499246987602927879
+    second: Town_Front_Lit_33
+  - first:
+      213: -9212668990909017024
+    second: Town_Front_Lit_34
+  - first:
+      213: 3915205081759917045
+    second: Town_Front_Lit_35
+  - first:
+      213: 4845865761256904115
+    second: Town_Front_Lit_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Town_Front_Lit
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 896
+        height: 704
+      alignment: 1
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea45c98b964c6cd4d96da4997af672cb
+      internalID: -1994793103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f3e68266e05d71345846007887bcd4be
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Town_Front_Lit: -1994793103
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

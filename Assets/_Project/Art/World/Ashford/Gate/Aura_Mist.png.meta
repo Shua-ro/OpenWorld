@@ -1,0 +1,2952 @@
+fileFormatVersion: 2
+guid: 461650f3936c43646b19158b1aa5f1f1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8421327363032495048
+    second: Aura_Mist_0
+  - first:
+      213: 7478918932035644300
+    second: Aura_Mist_1
+  - first:
+      213: 5327164228512699866
+    second: Aura_Mist_2
+  - first:
+      213: 8772707731327924912
+    second: Aura_Mist_3
+  - first:
+      213: -1962957591780208796
+    second: Aura_Mist_4
+  - first:
+      213: -3887332400002155260
+    second: Aura_Mist_5
+  - first:
+      213: -2549632226062386671
+    second: Aura_Mist_6
+  - first:
+      213: -14960204552647491
+    second: Aura_Mist_7
+  - first:
+      213: -7096325814012985184
+    second: Aura_Mist_8
+  - first:
+      213: -309806436595488443
+    second: Aura_Mist_9
+  - first:
+      213: 2592507438595281607
+    second: Aura_Mist_10
+  - first:
+      213: 7922943264110441729
+    second: Aura_Mist_11
+  - first:
+      213: -3879101806539523617
+    second: Aura_Mist_12
+  - first:
+      213: 4365853262629852295
+    second: Aura_Mist_13
+  - first:
+      213: -6944285724583245730
+    second: Aura_Mist_14
+  - first:
+      213: -6820440785063540170
+    second: Aura_Mist_15
+  - first:
+      213: 7947914899062212424
+    second: Aura_Mist_16
+  - first:
+      213: 8813695916706914530
+    second: Aura_Mist_17
+  - first:
+      213: 1064345965991723136
+    second: Aura_Mist_18
+  - first:
+      213: 5124343640689013308
+    second: Aura_Mist_19
+  - first:
+      213: -2288627492889895825
+    second: Aura_Mist_20
+  - first:
+      213: 1898961298500724546
+    second: Aura_Mist_21
+  - first:
+      213: -8311496339827189588
+    second: Aura_Mist_22
+  - first:
+      213: 831070397804708126
+    second: Aura_Mist_23
+  - first:
+      213: 711772875611318344
+    second: Aura_Mist_24
+  - first:
+      213: 6617304145473370412
+    second: Aura_Mist_25
+  - first:
+      213: -1576666704377502807
+    second: Aura_Mist_26
+  - first:
+      213: -4512607951260840429
+    second: Aura_Mist_27
+  - first:
+      213: 4857638392941313383
+    second: Aura_Mist_28
+  - first:
+      213: 1915318936464541354
+    second: Aura_Mist_29
+  - first:
+      213: -7553459577183303120
+    second: Aura_Mist_30
+  - first:
+      213: 8676545404144211053
+    second: Aura_Mist_31
+  - first:
+      213: 8065420498344590716
+    second: Aura_Mist_32
+  - first:
+      213: -7907283449779285733
+    second: Aura_Mist_33
+  - first:
+      213: 6110619777085351449
+    second: Aura_Mist_34
+  - first:
+      213: 863371556178545647
+    second: Aura_Mist_35
+  - first:
+      213: 1066472880164509768
+    second: Aura_Mist_36
+  - first:
+      213: -3787428751995234939
+    second: Aura_Mist_37
+  - first:
+      213: -7770943831571354823
+    second: Aura_Mist_38
+  - first:
+      213: 5602672163924811940
+    second: Aura_Mist_39
+  - first:
+      213: -1676486010259368608
+    second: Aura_Mist_40
+  - first:
+      213: -4294727772681662533
+    second: Aura_Mist_41
+  - first:
+      213: 8582876447187434361
+    second: Aura_Mist_42
+  - first:
+      213: -5345978383725638403
+    second: Aura_Mist_43
+  - first:
+      213: 4432542503244446482
+    second: Aura_Mist_44
+  - first:
+      213: 7255722609402730439
+    second: Aura_Mist_45
+  - first:
+      213: -6353832888511362104
+    second: Aura_Mist_46
+  - first:
+      213: 3328558748618934682
+    second: Aura_Mist_47
+  - first:
+      213: 8535924123662707072
+    second: Aura_Mist_48
+  - first:
+      213: 6031473942980899458
+    second: Aura_Mist_49
+  - first:
+      213: -2053253939512832834
+    second: Aura_Mist_50
+  - first:
+      213: 4582917043298325494
+    second: Aura_Mist_51
+  - first:
+      213: 8535289079951516973
+    second: Aura_Mist_52
+  - first:
+      213: 8927433954073272800
+    second: Aura_Mist_53
+  - first:
+      213: 2692897651171178740
+    second: Aura_Mist_54
+  - first:
+      213: 8541051937430992757
+    second: Aura_Mist_55
+  - first:
+      213: -1183233388435213281
+    second: Aura_Mist_56
+  - first:
+      213: -6738315075012881595
+    second: Aura_Mist_57
+  - first:
+      213: -3399253345273222557
+    second: Aura_Mist_58
+  - first:
+      213: -832536667628139363
+    second: Aura_Mist_59
+  - first:
+      213: -8835613063643379273
+    second: Aura_Mist_60
+  - first:
+      213: -372399886232965099
+    second: Aura_Mist_61
+  - first:
+      213: 1116399714683661432
+    second: Aura_Mist_62
+  - first:
+      213: -8854192146070551549
+    second: Aura_Mist_63
+  - first:
+      213: 1508529946349968354
+    second: Aura_Mist_64
+  - first:
+      213: -1996369922859375416
+    second: Aura_Mist_65
+  - first:
+      213: 5466809716801058971
+    second: Aura_Mist_66
+  - first:
+      213: -2380476903195970076
+    second: Aura_Mist_67
+  - first:
+      213: 4479286323754771642
+    second: Aura_Mist_68
+  - first:
+      213: -3633781069628742837
+    second: Aura_Mist_69
+  - first:
+      213: -8221389514619169885
+    second: Aura_Mist_70
+  - first:
+      213: 3859939272266901214
+    second: Aura_Mist_71
+  - first:
+      213: -4117423543348304238
+    second: Aura_Mist_72
+  - first:
+      213: -2489078333359622468
+    second: Aura_Mist_73
+  - first:
+      213: 4150933477873422621
+    second: Aura_Mist_74
+  - first:
+      213: -1980814433586542995
+    second: Aura_Mist_75
+  - first:
+      213: 5809407573916760393
+    second: Aura_Mist_76
+  - first:
+      213: -7087467985582543236
+    second: Aura_Mist_77
+  - first:
+      213: 519205477737971609
+    second: Aura_Mist_78
+  - first:
+      213: -2062856010774392964
+    second: Aura_Mist_79
+  - first:
+      213: -1547123594943944487
+    second: Aura_Mist_80
+  - first:
+      213: -3240392530088274090
+    second: Aura_Mist_81
+  - first:
+      213: 4079900877196107518
+    second: Aura_Mist_82
+  - first:
+      213: -2794570144356994097
+    second: Aura_Mist_83
+  - first:
+      213: -952403497773000761
+    second: Aura_Mist_84
+  - first:
+      213: 3202928964480395230
+    second: Aura_Mist_85
+  - first:
+      213: -3299761211228659609
+    second: Aura_Mist_86
+  - first:
+      213: -8865627031922709620
+    second: Aura_Mist_87
+  - first:
+      213: -5127983572293402280
+    second: Aura_Mist_88
+  - first:
+      213: 6002162247209356901
+    second: Aura_Mist_89
+  - first:
+      213: 7294820920536132098
+    second: Aura_Mist_90
+  - first:
+      213: 3854275253953245862
+    second: Aura_Mist_91
+  - first:
+      213: -234774380562130378
+    second: Aura_Mist_92
+  - first:
+      213: -3620565010457152129
+    second: Aura_Mist_93
+  - first:
+      213: -7493584025276945322
+    second: Aura_Mist_94
+  - first:
+      213: 6967298766351543475
+    second: Aura_Mist_95
+  - first:
+      213: -1042611508265072701
+    second: Aura_Mist_96
+  - first:
+      213: 4616156131367536111
+    second: Aura_Mist_97
+  - first:
+      213: 2058430088793832043
+    second: Aura_Mist_98
+  - first:
+      213: -6584118055738646240
+    second: Aura_Mist_99
+  - first:
+      213: -7133016369458146141
+    second: Aura_Mist_100
+  - first:
+      213: -5414146250609200259
+    second: Aura_Mist_101
+  - first:
+      213: 4878455624874663454
+    second: Aura_Mist_102
+  - first:
+      213: 8879833913283773694
+    second: Aura_Mist_103
+  - first:
+      213: 2441889823531509666
+    second: Aura_Mist_104
+  - first:
+      213: -4142017437244638232
+    second: Aura_Mist_105
+  - first:
+      213: 4787199848470621023
+    second: Aura_Mist_106
+  - first:
+      213: -1030748031422461007
+    second: Aura_Mist_107
+  - first:
+      213: 3039284113800745117
+    second: Aura_Mist_108
+  - first:
+      213: -4733803624512554307
+    second: Aura_Mist_109
+  - first:
+      213: -4922416817755751613
+    second: Aura_Mist_110
+  - first:
+      213: -1025357965529044178
+    second: Aura_Mist_111
+  - first:
+      213: 5820220273849756350
+    second: Aura_Mist_112
+  - first:
+      213: -4911226680543197562
+    second: Aura_Mist_113
+  - first:
+      213: -3760962348159366647
+    second: Aura_Mist_114
+  - first:
+      213: 1087541721058284245
+    second: Aura_Mist_115
+  - first:
+      213: -3866960189967833794
+    second: Aura_Mist_116
+  - first:
+      213: -9033372182836901996
+    second: Aura_Mist_117
+  - first:
+      213: 4587068593087317039
+    second: Aura_Mist_118
+  - first:
+      213: -2720614409352050860
+    second: Aura_Mist_119
+  - first:
+      213: -6162826081801483227
+    second: Aura_Mist_120
+  - first:
+      213: 565278870293135478
+    second: Aura_Mist_121
+  - first:
+      213: -3754470351776690342
+    second: Aura_Mist_122
+  - first:
+      213: 7122902918833311481
+    second: Aura_Mist_123
+  - first:
+      213: 3328905141705048551
+    second: Aura_Mist_124
+  - first:
+      213: 7482844384706270321
+    second: Aura_Mist_125
+  - first:
+      213: 2038102973402523714
+    second: Aura_Mist_126
+  - first:
+      213: -4042598903166957161
+    second: Aura_Mist_127
+  - first:
+      213: -4613117994159800713
+    second: Aura_Mist_128
+  - first:
+      213: -8313963205776406784
+    second: Aura_Mist_129
+  - first:
+      213: 1594344409562124503
+    second: Aura_Mist_130
+  - first:
+      213: 11770532389564260
+    second: Aura_Mist_131
+  - first:
+      213: 7813541314212088226
+    second: Aura_Mist_132
+  - first:
+      213: 7554916811617447288
+    second: Aura_Mist_133
+  - first:
+      213: -4038382279048710331
+    second: Aura_Mist_134
+  - first:
+      213: -8145477354086312448
+    second: Aura_Mist_135
+  - first:
+      213: 9016442311582274283
+    second: Aura_Mist_136
+  - first:
+      213: -7712455674018164301
+    second: Aura_Mist_137
+  - first:
+      213: 5969623796949062175
+    second: Aura_Mist_138
+  - first:
+      213: 469468033770105283
+    second: Aura_Mist_139
+  - first:
+      213: 9214217775605766062
+    second: Aura_Mist_140
+  - first:
+      213: -4174563391062436312
+    second: Aura_Mist_141
+  - first:
+      213: 5465264836337443641
+    second: Aura_Mist_142
+  - first:
+      213: 7329929666681468226
+    second: Aura_Mist_143
+  - first:
+      213: -2575508638125790380
+    second: Aura_Mist_144
+  - first:
+      213: 5372641849028532578
+    second: Aura_Mist_145
+  - first:
+      213: -7671804426422051935
+    second: Aura_Mist_146
+  - first:
+      213: -7423553374693918483
+    second: Aura_Mist_147
+  - first:
+      213: -1158813525603147180
+    second: Aura_Mist_148
+  - first:
+      213: -1943725474495379770
+    second: Aura_Mist_149
+  - first:
+      213: 99584258782304133
+    second: Aura_Mist_150
+  - first:
+      213: 8244408575740581536
+    second: Aura_Mist_151
+  - first:
+      213: -8481468699480461823
+    second: Aura_Mist_152
+  - first:
+      213: -5938204785253651148
+    second: Aura_Mist_153
+  - first:
+      213: 6795542487311056370
+    second: Aura_Mist_154
+  - first:
+      213: 8932618369787074155
+    second: Aura_Mist_155
+  - first:
+      213: 1973819195470438794
+    second: Aura_Mist_156
+  - first:
+      213: -5417583769504266770
+    second: Aura_Mist_157
+  - first:
+      213: 7194709535845376304
+    second: Aura_Mist_158
+  - first:
+      213: -4938750586745198219
+    second: Aura_Mist_159
+  - first:
+      213: -8788617923081244398
+    second: Aura_Mist_160
+  - first:
+      213: 4255980943721289088
+    second: Aura_Mist_161
+  - first:
+      213: 904940703141993417
+    second: Aura_Mist_162
+  - first:
+      213: 8405179561047094271
+    second: Aura_Mist_163
+  - first:
+      213: -4652425565407069087
+    second: Aura_Mist_164
+  - first:
+      213: 3301330877146156762
+    second: Aura_Mist_165
+  - first:
+      213: -4024617385816423695
+    second: Aura_Mist_166
+  - first:
+      213: -288900523167838018
+    second: Aura_Mist_167
+  - first:
+      213: -2063787926625003918
+    second: Aura_Mist_168
+  - first:
+      213: -1963376644433430797
+    second: Aura_Mist_169
+  - first:
+      213: 5605755393163167986
+    second: Aura_Mist_170
+  - first:
+      213: 5782929382913032631
+    second: Aura_Mist_171
+  - first:
+      213: 7272800060186777895
+    second: Aura_Mist_172
+  - first:
+      213: 1523845109775843330
+    second: Aura_Mist_173
+  - first:
+      213: 5445712570502076141
+    second: Aura_Mist_174
+  - first:
+      213: -150133155032117633
+    second: Aura_Mist_175
+  - first:
+      213: -4973908757646830059
+    second: Aura_Mist_176
+  - first:
+      213: 5211808883070379817
+    second: Aura_Mist_177
+  - first:
+      213: 6664676035610517069
+    second: Aura_Mist_178
+  - first:
+      213: -4501205449220766136
+    second: Aura_Mist_179
+  - first:
+      213: 5063659157065024884
+    second: Aura_Mist_180
+  - first:
+      213: 3188271742698219010
+    second: Aura_Mist_181
+  - first:
+      213: -6251260095243547717
+    second: Aura_Mist_182
+  - first:
+      213: -9170021201665505664
+    second: Aura_Mist_183
+  - first:
+      213: -4400637334688202054
+    second: Aura_Mist_184
+  - first:
+      213: -2518057770687031978
+    second: Aura_Mist_185
+  - first:
+      213: 735980464714381882
+    second: Aura_Mist_186
+  - first:
+      213: -7776465377147796923
+    second: Aura_Mist_187
+  - first:
+      213: 6035325599454166063
+    second: Aura_Mist_188
+  - first:
+      213: 28852329247556671
+    second: Aura_Mist_189
+  - first:
+      213: 236377744128633214
+    second: Aura_Mist_190
+  - first:
+      213: 8567069677263148466
+    second: Aura_Mist_191
+  - first:
+      213: -7338595328210302405
+    second: Aura_Mist_192
+  - first:
+      213: -5547612921021217759
+    second: Aura_Mist_193
+  - first:
+      213: -5852992302060911077
+    second: Aura_Mist_194
+  - first:
+      213: -3059107805159969011
+    second: Aura_Mist_195
+  - first:
+      213: -8672678413404341093
+    second: Aura_Mist_196
+  - first:
+      213: 3747484186850816003
+    second: Aura_Mist_197
+  - first:
+      213: 7305830353022938361
+    second: Aura_Mist_198
+  - first:
+      213: -7268617434719018506
+    second: Aura_Mist_199
+  - first:
+      213: -6742154121733792895
+    second: Aura_Mist_200
+  - first:
+      213: 6558282120938922923
+    second: Aura_Mist_201
+  - first:
+      213: -6208132664481448723
+    second: Aura_Mist_202
+  - first:
+      213: 1549081410656031732
+    second: Aura_Mist_203
+  - first:
+      213: 6334920077552727910
+    second: Aura_Mist_204
+  - first:
+      213: 6188123065401616795
+    second: Aura_Mist_205
+  - first:
+      213: 7584763572720496997
+    second: Aura_Mist_206
+  - first:
+      213: -445354828920012021
+    second: Aura_Mist_207
+  - first:
+      213: 1729595103927949977
+    second: Aura_Mist_208
+  - first:
+      213: 834045628241187087
+    second: Aura_Mist_209
+  - first:
+      213: -6446474874814887769
+    second: Aura_Mist_210
+  - first:
+      213: 8753753821740340517
+    second: Aura_Mist_211
+  - first:
+      213: 8905764460039580423
+    second: Aura_Mist_212
+  - first:
+      213: 8156838961952935834
+    second: Aura_Mist_213
+  - first:
+      213: 6919978095519079072
+    second: Aura_Mist_214
+  - first:
+      213: 9146122762677159455
+    second: Aura_Mist_215
+  - first:
+      213: 5720367650199897701
+    second: Aura_Mist_216
+  - first:
+      213: 531457188335057102
+    second: Aura_Mist_217
+  - first:
+      213: -1252604222462480402
+    second: Aura_Mist_218
+  - first:
+      213: 6996171954874190321
+    second: Aura_Mist_219
+  - first:
+      213: 8620751139029875554
+    second: Aura_Mist_220
+  - first:
+      213: -4976035580206710129
+    second: Aura_Mist_221
+  - first:
+      213: 2591142120894877863
+    second: Aura_Mist_222
+  - first:
+      213: -2247415569114252138
+    second: Aura_Mist_223
+  - first:
+      213: 2778683528238771066
+    second: Aura_Mist_224
+  - first:
+      213: -464196206138951791
+    second: Aura_Mist_225
+  - first:
+      213: -3597528868339612091
+    second: Aura_Mist_226
+  - first:
+      213: 1727769181190901379
+    second: Aura_Mist_227
+  - first:
+      213: 8894892801794793672
+    second: Aura_Mist_228
+  - first:
+      213: -3310122518132345982
+    second: Aura_Mist_229
+  - first:
+      213: -8579204842073236543
+    second: Aura_Mist_230
+  - first:
+      213: 5194940467360023483
+    second: Aura_Mist_231
+  - first:
+      213: 3204236944342153204
+    second: Aura_Mist_232
+  - first:
+      213: 2054827801510181256
+    second: Aura_Mist_233
+  - first:
+      213: 6996914778516195171
+    second: Aura_Mist_234
+  - first:
+      213: -6515165203236993815
+    second: Aura_Mist_235
+  - first:
+      213: -7086779224138535549
+    second: Aura_Mist_236
+  - first:
+      213: -3899693621471844152
+    second: Aura_Mist_237
+  - first:
+      213: -3262661432060865169
+    second: Aura_Mist_238
+  - first:
+      213: 2866660651028449807
+    second: Aura_Mist_239
+  - first:
+      213: 3648327052521018130
+    second: Aura_Mist_240
+  - first:
+      213: -6986742996427894707
+    second: Aura_Mist_241
+  - first:
+      213: -40434111757198961
+    second: Aura_Mist_242
+  - first:
+      213: 6899485416939518867
+    second: Aura_Mist_243
+  - first:
+      213: 2514583045760715573
+    second: Aura_Mist_244
+  - first:
+      213: -4619010173503724405
+    second: Aura_Mist_245
+  - first:
+      213: 7264854581793438922
+    second: Aura_Mist_246
+  - first:
+      213: -3641367232776699628
+    second: Aura_Mist_247
+  - first:
+      213: 1280707351485864885
+    second: Aura_Mist_248
+  - first:
+      213: 987952628503573692
+    second: Aura_Mist_249
+  - first:
+      213: -4819716509850321857
+    second: Aura_Mist_250
+  - first:
+      213: -1011982004381646251
+    second: Aura_Mist_251
+  - first:
+      213: 288949106960727296
+    second: Aura_Mist_252
+  - first:
+      213: -2625553660861530422
+    second: Aura_Mist_253
+  - first:
+      213: 6230772491546600150
+    second: Aura_Mist_254
+  - first:
+      213: -3837457113391993934
+    second: Aura_Mist_255
+  - first:
+      213: 7174884561635418899
+    second: Aura_Mist_256
+  - first:
+      213: 1936156313160939007
+    second: Aura_Mist_257
+  - first:
+      213: 2230636784466827668
+    second: Aura_Mist_258
+  - first:
+      213: 8149752331259978435
+    second: Aura_Mist_259
+  - first:
+      213: -6428266911715159151
+    second: Aura_Mist_260
+  - first:
+      213: -8485894664328480384
+    second: Aura_Mist_261
+  - first:
+      213: 8285205524976516043
+    second: Aura_Mist_262
+  - first:
+      213: -5412227667497503024
+    second: Aura_Mist_263
+  - first:
+      213: -5162561156780474491
+    second: Aura_Mist_264
+  - first:
+      213: 1674397908423524628
+    second: Aura_Mist_265
+  - first:
+      213: 6625930587347861144
+    second: Aura_Mist_266
+  - first:
+      213: -7183063273334696472
+    second: Aura_Mist_267
+  - first:
+      213: -8850423723945208375
+    second: Aura_Mist_268
+  - first:
+      213: 4916659596816460761
+    second: Aura_Mist_269
+  - first:
+      213: -2221877967363084711
+    second: Aura_Mist_270
+  - first:
+      213: -7988338199405979643
+    second: Aura_Mist_271
+  - first:
+      213: 3240035432174985114
+    second: Aura_Mist_272
+  - first:
+      213: 2551723826906761226
+    second: Aura_Mist_273
+  - first:
+      213: 4011778510609201277
+    second: Aura_Mist_274
+  - first:
+      213: -6204567767010050356
+    second: Aura_Mist_275
+  - first:
+      213: -2638704874322550713
+    second: Aura_Mist_276
+  - first:
+      213: 8571381341556554990
+    second: Aura_Mist_277
+  - first:
+      213: -8115071146026267696
+    second: Aura_Mist_278
+  - first:
+      213: 9086869598191228644
+    second: Aura_Mist_279
+  - first:
+      213: 8293813377481954142
+    second: Aura_Mist_280
+  - first:
+      213: -8569128036649330970
+    second: Aura_Mist_281
+  - first:
+      213: 836731206727363262
+    second: Aura_Mist_282
+  - first:
+      213: 4244486690692141722
+    second: Aura_Mist_283
+  - first:
+      213: -3138927311097577726
+    second: Aura_Mist_284
+  - first:
+      213: -4994012769656998797
+    second: Aura_Mist_285
+  - first:
+      213: 5963602825423880390
+    second: Aura_Mist_286
+  - first:
+      213: -3757846656507841450
+    second: Aura_Mist_287
+  - first:
+      213: 478935941707078905
+    second: Aura_Mist_288
+  - first:
+      213: -2470536763983638379
+    second: Aura_Mist_289
+  - first:
+      213: -2192958047361402057
+    second: Aura_Mist_290
+  - first:
+      213: -137828635013226456
+    second: Aura_Mist_291
+  - first:
+      213: 5914939616680260364
+    second: Aura_Mist_292
+  - first:
+      213: 2642126863958994154
+    second: Aura_Mist_293
+  - first:
+      213: 5412339720572073149
+    second: Aura_Mist_294
+  - first:
+      213: -6400193603870815337
+    second: Aura_Mist_295
+  - first:
+      213: 6994471024818066236
+    second: Aura_Mist_296
+  - first:
+      213: -8876201145577675526
+    second: Aura_Mist_297
+  - first:
+      213: -2487945273989728189
+    second: Aura_Mist_298
+  - first:
+      213: 8150260373622560346
+    second: Aura_Mist_299
+  - first:
+      213: 2668834059713681700
+    second: Aura_Mist_300
+  - first:
+      213: -4687128419489774971
+    second: Aura_Mist_301
+  - first:
+      213: -217072356158765046
+    second: Aura_Mist_302
+  - first:
+      213: 1326824371442565848
+    second: Aura_Mist_303
+  - first:
+      213: 8945653162911059063
+    second: Aura_Mist_304
+  - first:
+      213: 1835485333002445486
+    second: Aura_Mist_305
+  - first:
+      213: 4375674200131693707
+    second: Aura_Mist_306
+  - first:
+      213: 2042094760751655870
+    second: Aura_Mist_307
+  - first:
+      213: 2705045549135243167
+    second: Aura_Mist_308
+  - first:
+      213: -3530339476664256396
+    second: Aura_Mist_309
+  - first:
+      213: 2962547211419832259
+    second: Aura_Mist_310
+  - first:
+      213: -5848692710052586541
+    second: Aura_Mist_311
+  - first:
+      213: 8705097778514477838
+    second: Aura_Mist_312
+  - first:
+      213: -7724698583038341654
+    second: Aura_Mist_313
+  - first:
+      213: -5454323120637745282
+    second: Aura_Mist_314
+  - first:
+      213: 6219801732259548827
+    second: Aura_Mist_315
+  - first:
+      213: 6183383882442862851
+    second: Aura_Mist_316
+  - first:
+      213: -2866140768379983780
+    second: Aura_Mist_317
+  - first:
+      213: -6174051908078183416
+    second: Aura_Mist_318
+  - first:
+      213: -7201403342255302312
+    second: Aura_Mist_319
+  - first:
+      213: -2947978377979183084
+    second: Aura_Mist_320
+  - first:
+      213: 2741419402174113161
+    second: Aura_Mist_321
+  - first:
+      213: 3044230764851194426
+    second: Aura_Mist_322
+  - first:
+      213: 5130326184797890596
+    second: Aura_Mist_323
+  - first:
+      213: -5641660885992729149
+    second: Aura_Mist_324
+  - first:
+      213: 367186214879574363
+    second: Aura_Mist_325
+  - first:
+      213: -3363440418755348935
+    second: Aura_Mist_326
+  - first:
+      213: -4507141749820650814
+    second: Aura_Mist_327
+  - first:
+      213: -524192644380277762
+    second: Aura_Mist_328
+  - first:
+      213: 6299850526074273994
+    second: Aura_Mist_329
+  - first:
+      213: -2390324878677908204
+    second: Aura_Mist_330
+  - first:
+      213: -7655347615941456286
+    second: Aura_Mist_331
+  - first:
+      213: 3132949394756962362
+    second: Aura_Mist_332
+  - first:
+      213: -6761249138128038909
+    second: Aura_Mist_333
+  - first:
+      213: 6078507038934173753
+    second: Aura_Mist_334
+  - first:
+      213: 142340765618320761
+    second: Aura_Mist_335
+  - first:
+      213: -2457943917660840938
+    second: Aura_Mist_336
+  - first:
+      213: 8304830975968894383
+    second: Aura_Mist_337
+  - first:
+      213: -3131715117387487400
+    second: Aura_Mist_338
+  - first:
+      213: -269911510045821803
+    second: Aura_Mist_339
+  - first:
+      213: -5397169290533701356
+    second: Aura_Mist_340
+  - first:
+      213: -8414580959259098222
+    second: Aura_Mist_341
+  - first:
+      213: 9097097215273510039
+    second: Aura_Mist_342
+  - first:
+      213: 7398778515500044781
+    second: Aura_Mist_343
+  - first:
+      213: -6075299418223833659
+    second: Aura_Mist_344
+  - first:
+      213: -7990147572750781456
+    second: Aura_Mist_345
+  - first:
+      213: -2376843512145830085
+    second: Aura_Mist_346
+  - first:
+      213: -5225746655635473265
+    second: Aura_Mist_347
+  - first:
+      213: 3938701327131509390
+    second: Aura_Mist_348
+  - first:
+      213: -3211594202121586281
+    second: Aura_Mist_349
+  - first:
+      213: -8397942539871731058
+    second: Aura_Mist_350
+  - first:
+      213: 8661917564628815607
+    second: Aura_Mist_351
+  - first:
+      213: -7947753804168780140
+    second: Aura_Mist_352
+  - first:
+      213: 5222094861398411680
+    second: Aura_Mist_353
+  - first:
+      213: -4478031804293548189
+    second: Aura_Mist_354
+  - first:
+      213: 6331986450007336522
+    second: Aura_Mist_355
+  - first:
+      213: 908349303934621440
+    second: Aura_Mist_356
+  - first:
+      213: 7566458165686887070
+    second: Aura_Mist_357
+  - first:
+      213: -7542359271240015883
+    second: Aura_Mist_358
+  - first:
+      213: 3329328932623168040
+    second: Aura_Mist_359
+  - first:
+      213: -8458897841930638860
+    second: Aura_Mist_360
+  - first:
+      213: -7666197887590781800
+    second: Aura_Mist_361
+  - first:
+      213: 3209283672412883284
+    second: Aura_Mist_362
+  - first:
+      213: -6176970738425778573
+    second: Aura_Mist_363
+  - first:
+      213: -3737703240638747881
+    second: Aura_Mist_364
+  - first:
+      213: 1295633987765176085
+    second: Aura_Mist_365
+  - first:
+      213: 3588121904014075120
+    second: Aura_Mist_366
+  - first:
+      213: -7271195119485947756
+    second: Aura_Mist_367
+  - first:
+      213: 7158236969350606391
+    second: Aura_Mist_368
+  - first:
+      213: -2979025924495587960
+    second: Aura_Mist_369
+  - first:
+      213: 2801385238446644569
+    second: Aura_Mist_370
+  - first:
+      213: 6589079142371612232
+    second: Aura_Mist_371
+  - first:
+      213: 2750113338534171940
+    second: Aura_Mist_372
+  - first:
+      213: 2665202217237848022
+    second: Aura_Mist_373
+  - first:
+      213: 3684220454870681144
+    second: Aura_Mist_374
+  - first:
+      213: 6706523658650993088
+    second: Aura_Mist_375
+  - first:
+      213: -4280214049346831041
+    second: Aura_Mist_376
+  - first:
+      213: -3263286866157698231
+    second: Aura_Mist_377
+  - first:
+      213: -4560862968756913964
+    second: Aura_Mist_378
+  - first:
+      213: 3985457792854170889
+    second: Aura_Mist_379
+  - first:
+      213: -1241290431122966083
+    second: Aura_Mist_380
+  - first:
+      213: 3261488591749192451
+    second: Aura_Mist_381
+  - first:
+      213: -5991417857622074797
+    second: Aura_Mist_382
+  - first:
+      213: -6583359238050336654
+    second: Aura_Mist_383
+  - first:
+      213: -1155562227368314151
+    second: Aura_Mist_384
+  - first:
+      213: 1313873666840298028
+    second: Aura_Mist_385
+  - first:
+      213: 7795150477896596025
+    second: Aura_Mist_386
+  - first:
+      213: -1671971204221366841
+    second: Aura_Mist_387
+  - first:
+      213: 199517497916511904
+    second: Aura_Mist_388
+  - first:
+      213: -8187914341375617652
+    second: Aura_Mist_389
+  - first:
+      213: 3954693830589866545
+    second: Aura_Mist_390
+  - first:
+      213: -220899826854493982
+    second: Aura_Mist_391
+  - first:
+      213: -4213610779015989053
+    second: Aura_Mist_392
+  - first:
+      213: -5699706262723772466
+    second: Aura_Mist_393
+  - first:
+      213: 8019361609567060356
+    second: Aura_Mist_394
+  - first:
+      213: -708562298012106253
+    second: Aura_Mist_395
+  - first:
+      213: -1889721049184995321
+    second: Aura_Mist_396
+  - first:
+      213: 2877538795613644175
+    second: Aura_Mist_397
+  - first:
+      213: 170354851839868127
+    second: Aura_Mist_398
+  - first:
+      213: -2330978140006253228
+    second: Aura_Mist_399
+  - first:
+      213: 8879873376141226257
+    second: Aura_Mist_400
+  - first:
+      213: 2939087170238566327
+    second: Aura_Mist_401
+  - first:
+      213: -8029926971603749812
+    second: Aura_Mist_402
+  - first:
+      213: 5715593804036031262
+    second: Aura_Mist_403
+  - first:
+      213: 8411522794587113626
+    second: Aura_Mist_404
+  - first:
+      213: 7588354324179588125
+    second: Aura_Mist_405
+  - first:
+      213: 786450707684063046
+    second: Aura_Mist_406
+  - first:
+      213: -9216949644980960449
+    second: Aura_Mist_407
+  - first:
+      213: -8488270142684331188
+    second: Aura_Mist_408
+  - first:
+      213: -4943346950237030976
+    second: Aura_Mist_409
+  - first:
+      213: -7071737911758575637
+    second: Aura_Mist_410
+  - first:
+      213: 5058719165004049134
+    second: Aura_Mist_411
+  - first:
+      213: 9020279177378222050
+    second: Aura_Mist_412
+  - first:
+      213: -1984014987218589315
+    second: Aura_Mist_413
+  - first:
+      213: -558698893989653686
+    second: Aura_Mist_414
+  - first:
+      213: -1059302712436977234
+    second: Aura_Mist_415
+  - first:
+      213: 1904090144560334866
+    second: Aura_Mist_416
+  - first:
+      213: -2408461122435751137
+    second: Aura_Mist_417
+  - first:
+      213: -1060814635267811080
+    second: Aura_Mist_418
+  - first:
+      213: -5266743348013455188
+    second: Aura_Mist_419
+  - first:
+      213: 2902015806038855383
+    second: Aura_Mist_420
+  - first:
+      213: -5144077674509180959
+    second: Aura_Mist_421
+  - first:
+      213: 115124183590816091
+    second: Aura_Mist_422
+  - first:
+      213: -4996876180221826713
+    second: Aura_Mist_423
+  - first:
+      213: -4510747979610076083
+    second: Aura_Mist_424
+  - first:
+      213: -885169421858359044
+    second: Aura_Mist_425
+  - first:
+      213: 5979984624712236973
+    second: Aura_Mist_426
+  - first:
+      213: -626836071505452352
+    second: Aura_Mist_427
+  - first:
+      213: 4697715277726088204
+    second: Aura_Mist_428
+  - first:
+      213: 7998251961121283654
+    second: Aura_Mist_429
+  - first:
+      213: 8230196076814226349
+    second: Aura_Mist_430
+  - first:
+      213: 8698030104706715947
+    second: Aura_Mist_431
+  - first:
+      213: 2034329144684766308
+    second: Aura_Mist_432
+  - first:
+      213: -4320556532221888617
+    second: Aura_Mist_433
+  - first:
+      213: 1938855741939082693
+    second: Aura_Mist_434
+  - first:
+      213: -3253815947208960062
+    second: Aura_Mist_435
+  - first:
+      213: 2494954832403965109
+    second: Aura_Mist_436
+  - first:
+      213: -4156870784696472968
+    second: Aura_Mist_437
+  - first:
+      213: -303721329957896673
+    second: Aura_Mist_438
+  - first:
+      213: 6906588327876375519
+    second: Aura_Mist_439
+  - first:
+      213: 7564159333996496956
+    second: Aura_Mist_440
+  - first:
+      213: -7411433463638343960
+    second: Aura_Mist_441
+  - first:
+      213: 6105392538987387247
+    second: Aura_Mist_442
+  - first:
+      213: 6570225181647196445
+    second: Aura_Mist_443
+  - first:
+      213: 8673657154520966669
+    second: Aura_Mist_444
+  - first:
+      213: 6518471511105266258
+    second: Aura_Mist_445
+  - first:
+      213: 3189322055774568615
+    second: Aura_Mist_446
+  - first:
+      213: 8433780027091344151
+    second: Aura_Mist_447
+  - first:
+      213: 3601699494639726056
+    second: Aura_Mist_448
+  - first:
+      213: -673426949155608460
+    second: Aura_Mist_449
+  - first:
+      213: 6333690868545800204
+    second: Aura_Mist_450
+  - first:
+      213: 4560570079281589967
+    second: Aura_Mist_451
+  - first:
+      213: -4974687752396573677
+    second: Aura_Mist_452
+  - first:
+      213: 2312384234434857818
+    second: Aura_Mist_453
+  - first:
+      213: -2967651310278701368
+    second: Aura_Mist_454
+  - first:
+      213: -5756818333107872301
+    second: Aura_Mist_455
+  - first:
+      213: 8267790431678777084
+    second: Aura_Mist_456
+  - first:
+      213: -6061097845943776617
+    second: Aura_Mist_457
+  - first:
+      213: -8194059549576197792
+    second: Aura_Mist_458
+  - first:
+      213: 1339688527791052102
+    second: Aura_Mist_459
+  - first:
+      213: -5866824076470107076
+    second: Aura_Mist_460
+  - first:
+      213: -2204320518013387041
+    second: Aura_Mist_461
+  - first:
+      213: -7050766130910499246
+    second: Aura_Mist_462
+  - first:
+      213: -8703163835624565548
+    second: Aura_Mist_463
+  - first:
+      213: -7483218686338635365
+    second: Aura_Mist_464
+  - first:
+      213: -138815037864226049
+    second: Aura_Mist_465
+  - first:
+      213: 2030049984008095472
+    second: Aura_Mist_466
+  - first:
+      213: 399372677078023402
+    second: Aura_Mist_467
+  - first:
+      213: 3788588971693109827
+    second: Aura_Mist_468
+  - first:
+      213: 1428182542687170543
+    second: Aura_Mist_469
+  - first:
+      213: 1343943701201144936
+    second: Aura_Mist_470
+  - first:
+      213: -8328857324643643753
+    second: Aura_Mist_471
+  - first:
+      213: 4079276315269235704
+    second: Aura_Mist_472
+  - first:
+      213: 5606111805516787139
+    second: Aura_Mist_473
+  - first:
+      213: 2982570088526579284
+    second: Aura_Mist_474
+  - first:
+      213: 1310258101288025776
+    second: Aura_Mist_475
+  - first:
+      213: -508688448313027874
+    second: Aura_Mist_476
+  - first:
+      213: -7591920939623421002
+    second: Aura_Mist_477
+  - first:
+      213: 30337096020852206
+    second: Aura_Mist_478
+  - first:
+      213: -3948360109970545086
+    second: Aura_Mist_479
+  - first:
+      213: -7909286374262202021
+    second: Aura_Mist_480
+  - first:
+      213: 8634300626704364460
+    second: Aura_Mist_481
+  - first:
+      213: 6344347759469652825
+    second: Aura_Mist_482
+  - first:
+      213: -8784066150137448307
+    second: Aura_Mist_483
+  - first:
+      213: 1863670568844447359
+    second: Aura_Mist_484
+  - first:
+      213: -3076687354446808236
+    second: Aura_Mist_485
+  - first:
+      213: 8604891617194736921
+    second: Aura_Mist_486
+  - first:
+      213: 4722090379882909329
+    second: Aura_Mist_487
+  - first:
+      213: -7014089043426693731
+    second: Aura_Mist_488
+  - first:
+      213: -4053197222007498000
+    second: Aura_Mist_489
+  - first:
+      213: -4173387771053826087
+    second: Aura_Mist_490
+  - first:
+      213: -7439202243111824437
+    second: Aura_Mist_491
+  - first:
+      213: 4359412145499208736
+    second: Aura_Mist_492
+  - first:
+      213: 8005878941369512836
+    second: Aura_Mist_493
+  - first:
+      213: -2469769396051322595
+    second: Aura_Mist_494
+  - first:
+      213: 4444167928456809553
+    second: Aura_Mist_495
+  - first:
+      213: -6856104427842559055
+    second: Aura_Mist_496
+  - first:
+      213: -8223621917173717705
+    second: Aura_Mist_497
+  - first:
+      213: 580048809813967992
+    second: Aura_Mist_498
+  - first:
+      213: -6311959006317245383
+    second: Aura_Mist_499
+  - first:
+      213: 8976518396977660177
+    second: Aura_Mist_500
+  - first:
+      213: 8569363697792340736
+    second: Aura_Mist_501
+  - first:
+      213: 7114878647988205621
+    second: Aura_Mist_502
+  - first:
+      213: 8270318706595527356
+    second: Aura_Mist_503
+  - first:
+      213: 4733680658451754560
+    second: Aura_Mist_504
+  - first:
+      213: -1235185682820750558
+    second: Aura_Mist_505
+  - first:
+      213: -6494501763558578114
+    second: Aura_Mist_506
+  - first:
+      213: -5452149211057377270
+    second: Aura_Mist_507
+  - first:
+      213: -5819235962161831996
+    second: Aura_Mist_508
+  - first:
+      213: -1722088772174893824
+    second: Aura_Mist_509
+  - first:
+      213: -7098134593569486296
+    second: Aura_Mist_510
+  - first:
+      213: -4837823498313671140
+    second: Aura_Mist_511
+  - first:
+      213: 5843363201266411423
+    second: Aura_Mist_512
+  - first:
+      213: 3299076462088399312
+    second: Aura_Mist_513
+  - first:
+      213: 6563099928548011871
+    second: Aura_Mist_514
+  - first:
+      213: -3583597241775180833
+    second: Aura_Mist_515
+  - first:
+      213: 7978590727875725259
+    second: Aura_Mist_516
+  - first:
+      213: 1058294783707502228
+    second: Aura_Mist_517
+  - first:
+      213: -156011554549795417
+    second: Aura_Mist_518
+  - first:
+      213: -9036972203600526163
+    second: Aura_Mist_519
+  - first:
+      213: -3709217820410693600
+    second: Aura_Mist_520
+  - first:
+      213: -3235310971241286117
+    second: Aura_Mist_521
+  - first:
+      213: -6108251182197675745
+    second: Aura_Mist_522
+  - first:
+      213: -7140887689539714306
+    second: Aura_Mist_523
+  - first:
+      213: -3812638443236824842
+    second: Aura_Mist_524
+  - first:
+      213: 7451088994219253322
+    second: Aura_Mist_525
+  - first:
+      213: 8557833032031282445
+    second: Aura_Mist_526
+  - first:
+      213: -7631753978241462176
+    second: Aura_Mist_527
+  - first:
+      213: 1362696687477388349
+    second: Aura_Mist_528
+  - first:
+      213: -1034761256631745243
+    second: Aura_Mist_529
+  - first:
+      213: 4732400068907492384
+    second: Aura_Mist_530
+  - first:
+      213: 547921442503694755
+    second: Aura_Mist_531
+  - first:
+      213: -6911932216154640160
+    second: Aura_Mist_532
+  - first:
+      213: 7628683539524509336
+    second: Aura_Mist_533
+  - first:
+      213: 4449787449628001385
+    second: Aura_Mist_534
+  - first:
+      213: 2565205113430545853
+    second: Aura_Mist_535
+  - first:
+      213: 5623357355601879375
+    second: Aura_Mist_536
+  - first:
+      213: 7832198840481028111
+    second: Aura_Mist_537
+  - first:
+      213: 3859609155431580859
+    second: Aura_Mist_538
+  - first:
+      213: 558437579558655707
+    second: Aura_Mist_539
+  - first:
+      213: -2283555629754742397
+    second: Aura_Mist_540
+  - first:
+      213: 2453418189609155114
+    second: Aura_Mist_541
+  - first:
+      213: -8117260937816499991
+    second: Aura_Mist_542
+  - first:
+      213: -3944768997018102600
+    second: Aura_Mist_543
+  - first:
+      213: -5226869322520857622
+    second: Aura_Mist_544
+  - first:
+      213: 4905970361688349375
+    second: Aura_Mist_545
+  - first:
+      213: -7242702446000884059
+    second: Aura_Mist_546
+  - first:
+      213: -4428254449643579730
+    second: Aura_Mist_547
+  - first:
+      213: -795769486809103681
+    second: Aura_Mist_548
+  - first:
+      213: 6705354117160534669
+    second: Aura_Mist_549
+  - first:
+      213: 463629821178405451
+    second: Aura_Mist_550
+  - first:
+      213: -6355966650832932407
+    second: Aura_Mist_551
+  - first:
+      213: 2694319911262937638
+    second: Aura_Mist_552
+  - first:
+      213: -28422233304306026
+    second: Aura_Mist_553
+  - first:
+      213: 5335009502312366740
+    second: Aura_Mist_554
+  - first:
+      213: -179249351419561357
+    second: Aura_Mist_555
+  - first:
+      213: 2395562885951502337
+    second: Aura_Mist_556
+  - first:
+      213: -9123988833400226281
+    second: Aura_Mist_557
+  - first:
+      213: 8244689499097287368
+    second: Aura_Mist_558
+  - first:
+      213: -7279720000051216197
+    second: Aura_Mist_559
+  - first:
+      213: 4154790119968516947
+    second: Aura_Mist_560
+  - first:
+      213: 2514898992447262761
+    second: Aura_Mist_561
+  - first:
+      213: 7472954155222119933
+    second: Aura_Mist_562
+  - first:
+      213: -5337854154105096451
+    second: Aura_Mist_563
+  - first:
+      213: -2347147894995395079
+    second: Aura_Mist_564
+  - first:
+      213: -4796093230635920987
+    second: Aura_Mist_565
+  - first:
+      213: -4623210513397280417
+    second: Aura_Mist_566
+  - first:
+      213: -777921774633377795
+    second: Aura_Mist_567
+  - first:
+      213: -1735916515697121966
+    second: Aura_Mist_568
+  - first:
+      213: 7911924989136274875
+    second: Aura_Mist_569
+  - first:
+      213: 5437464214633377680
+    second: Aura_Mist_570
+  - first:
+      213: -3559702927587466800
+    second: Aura_Mist_571
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 24
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Aura_Mist_10
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 1056
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c2970b97cf6af320800000000000000
+      internalID: 2592507438595281607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_11
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 1056
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10570e0dbe2f3fd60800000000000000
+      internalID: 7922943264110441729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 880
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd9b2a59579aa2ac0800000000000000
+      internalID: -3879101806539523617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_13
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 880
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 784588c3960a69c30800000000000000
+      internalID: 4365853262629852295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_14
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 880
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5846670de0f0af90800000000000000
+      internalID: -6944285724583245730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_15
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 880
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a83b20e3de851a0800000000000000
+      internalID: -6820440785063540170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_16
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 880
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84743a7ad7aac4e60800000000000000
+      internalID: 7947914899062212424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_17
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 880
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e060a14db9805a70800000000000000
+      internalID: 8813695916706914530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 704
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0808e05540155ce00800000000000000
+      internalID: 1064345965991723136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_19
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 704
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c32fc4a24635d1740800000000000000
+      internalID: 5124343640689013308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_20
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 704
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6cda1fbb692d30e0800000000000000
+      internalID: -2288627492889895825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_21
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 704
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 247a9576d377a5a10800000000000000
+      internalID: 1898961298500724546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_22
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 704
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca814a87d12a7ac80800000000000000
+      internalID: -8311496339827189588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_23
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 704
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e110e74af1e888b00800000000000000
+      internalID: 831070397804708126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 528
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8482293c8a9b0e900800000000000000
+      internalID: 711772875611318344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_25
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 528
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c29f8a17f0365db50800000000000000
+      internalID: 6617304145473370412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_26
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 528
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a3a4646cfd8e1ae0800000000000000
+      internalID: -1576666704377502807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_27
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 528
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31e8e762afeff51c0800000000000000
+      internalID: -4512607951260840429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_28
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 528
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76df09aa16cc96340800000000000000
+      internalID: 4857638392941313383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_29
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 528
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa64c87cc64949a10800000000000000
+      internalID: 1915318936464541354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 352
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a87b4d888bc2790800000000000000
+      internalID: -7553459577183303120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_31
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 352
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6450932318496870800000000000000
+      internalID: 8676545404144211053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_32
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 352
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7dbbf7f5312eef60800000000000000
+      internalID: 8065420498344590716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_33
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 352
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b119495d89fa34290800000000000000
+      internalID: -7907283449779285733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_34
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 352
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91626a2df484dc450800000000000000
+      internalID: 6110619777085351449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_35
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 352
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: febc2332bdf4bfb00800000000000000
+      internalID: 863371556178545647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 176
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8481bc02f6fdcce00800000000000000
+      internalID: 1066472880164509768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_37
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 176
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5851931ed99507bc0800000000000000
+      internalID: -3787428751995234939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_38
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 176
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b2da5e1cf082490800000000000000
+      internalID: -7770943831571354823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_39
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 176
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a025bb16a0b0cd40800000000000000
+      internalID: 5602672163924811940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_40
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 176
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06514972bdcebb8e0800000000000000
+      internalID: -1676486010259368608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_41
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 176
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbf0e4e58df0664c0800000000000000
+      internalID: -4294727772681662533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97b7ca997a08c1770800000000000000
+      internalID: 8582876447187434361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_43
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfccd15fbf44fc5b0800000000000000
+      internalID: -5345978383725638403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_44
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 0
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21bb4bd0ced838d30800000000000000
+      internalID: 4432542503244446482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_45
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 0
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c75832554181b460800000000000000
+      internalID: 7255722609402730439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_46
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 0
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cb0616e6a6a2d7a0800000000000000
+      internalID: -6353832888511362104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_47
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 0
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a994371eb8a613e20800000000000000
+      internalID: 3328558748618934682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1232
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 642a0666321f65d468498338a1e2ea0d
+      internalID: -1481841127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_01
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 1232
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2db89722f5d3e8438e8a2bddbc1c09f
+      internalID: 1320244475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_02
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 1232
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 438957dbd1ec81444a05fb369382500b
+      internalID: 1053268212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_03
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1232
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 498d9c4fb8c9e884eb556f862dd0d213
+      internalID: 1380518027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_04
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 1232
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c7849d23a7e4de458f78d1867daf158
+      internalID: 931499083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_05
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 1232
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a92d23f5432b84741b1df638d4e6eb39
+      internalID: -1440320162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1056
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b07fdaabdae12f4ba0be7a2aed32484
+      internalID: 1351052022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_07
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 1056
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 564155281d258e74c9e5ee7c82e67517
+      internalID: 696530708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_08
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 1056
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9c52c0df1729f44499f8a0f480cb7ef
+      internalID: -1272060835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Mist_09
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1056
+        width: 304
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e678b23f2e2fe564487211bb096b7790
+      internalID: -39620752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fcde8e3c454c0d042ad7e45e4439464e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Aura_Mist_00: -1481841127
+      Aura_Mist_01: 1320244475
+      Aura_Mist_02: 1053268212
+      Aura_Mist_03: 1380518027
+      Aura_Mist_04: 931499083
+      Aura_Mist_05: -1440320162
+      Aura_Mist_06: 1351052022
+      Aura_Mist_07: 696530708
+      Aura_Mist_08: -1272060835
+      Aura_Mist_09: -39620752
+      Aura_Mist_10: 2592507438595281607
+      Aura_Mist_11: 7922943264110441729
+      Aura_Mist_12: -3879101806539523617
+      Aura_Mist_13: 4365853262629852295
+      Aura_Mist_14: -6944285724583245730
+      Aura_Mist_15: -6820440785063540170
+      Aura_Mist_16: 7947914899062212424
+      Aura_Mist_17: 8813695916706914530
+      Aura_Mist_18: 1064345965991723136
+      Aura_Mist_19: 5124343640689013308
+      Aura_Mist_20: -2288627492889895825
+      Aura_Mist_21: 1898961298500724546
+      Aura_Mist_22: -8311496339827189588
+      Aura_Mist_23: 831070397804708126
+      Aura_Mist_24: 711772875611318344
+      Aura_Mist_25: 6617304145473370412
+      Aura_Mist_26: -1576666704377502807
+      Aura_Mist_27: -4512607951260840429
+      Aura_Mist_28: 4857638392941313383
+      Aura_Mist_29: 1915318936464541354
+      Aura_Mist_30: -7553459577183303120
+      Aura_Mist_31: 8676545404144211053
+      Aura_Mist_32: 8065420498344590716
+      Aura_Mist_33: -7907283449779285733
+      Aura_Mist_34: 6110619777085351449
+      Aura_Mist_35: 863371556178545647
+      Aura_Mist_36: 1066472880164509768
+      Aura_Mist_37: -3787428751995234939
+      Aura_Mist_38: -7770943831571354823
+      Aura_Mist_39: 5602672163924811940
+      Aura_Mist_40: -1676486010259368608
+      Aura_Mist_41: -4294727772681662533
+      Aura_Mist_42: 8582876447187434361
+      Aura_Mist_43: -5345978383725638403
+      Aura_Mist_44: 4432542503244446482
+      Aura_Mist_45: 7255722609402730439
+      Aura_Mist_46: -6353832888511362104
+      Aura_Mist_47: 3328558748618934682
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
