@@ -50,7 +50,7 @@ public class GateAura : MonoBehaviour
         flights = new Mote[motes.Length];
         for (int i = 0; i < flights.Length; i++)
             flights[i] = new Mote { angle = (float)random.NextDouble() * Mathf.PI * 2f, far = Mathf.Lerp(1.7f, 3.3f, (float)random.NextDouble()), phase = i * 0.618f % 1f };
-        if (lamp != null) lampFull = lamp.intensity;
+        if (lamp != null) lampFull = town.FullOf(lamp);
     }
 
     void LateUpdate()
@@ -59,13 +59,14 @@ public class GateAura : MonoBehaviour
         if (lens == null) return;
         Vector2 away = lens.transform.position - transform.position;
         bool seen = Mathf.Abs(away.x) < lens.orthographicSize * lens.aspect + Reach && Mathf.Abs(away.y) < lens.orthographicSize + Reach;
-        bool high = GameSettings.HighGraphics, night = town.Night;
+        bool high = GameSettings.HighGraphics;
+        float dark = town.Dark;
         if (moving.activeSelf != (seen && high)) moving.SetActive(seen && high);
         if (!seen) return;
 
         float f = Time.time / Frame, b = high ? Breathe(f) : 0.5f;
         portal.sprite = idle[(int)f % idle.Length];
-        dim.color = new Color(1f, 1f, 1f, dimBy * (night ? 0.72f : 1f));
+        dim.color = new Color(1f, 1f, 1f, dimBy * Mathf.Lerp(1f, 0.72f, dark));
         Lamp(b);
 
         // The guards: darker near the gate, with a cold edge on the side that faces it.
@@ -74,7 +75,7 @@ public class GateAura : MonoBehaviour
             Vector2 d = w.body.transform.position - transform.position;
             d.y = (d.y - 0.4375f) / 0.8f; // from foot to foot
             float near = Mathf.Max(0f, 1f - d.magnitude / 4f);
-            float shade = 1f - dimBy * (night ? 0.3f : 0.42f) * Mathf.Min(1f, near * 2f);
+            float shade = 1f - dimBy * Mathf.Lerp(0.42f, 0.3f, dark) * Mathf.Min(1f, near * 2f);
             w.body.color = new Color(shade, shade, shade);
             w.rim.enabled = high;
             w.rim.color = Faded(cold, 0.62f * Mathf.Min(1f, lightBy * (0.5f + 0.5f * b) * near * 3.2f));
@@ -82,13 +83,13 @@ public class GateAura : MonoBehaviour
         if (!high) return;
 
         lightRings.sprite = lightCells[Mathf.RoundToInt(4f * b)];
-        lightRings.color = Faded(cold, lightBy * (0.55f + 0.45f * b) * (night ? 1f : 0.9f));
+        lightRings.color = Faded(cold, lightBy * (0.55f + 0.45f * b) * Mathf.Lerp(0.9f, 1f, dark));
         for (int i = 0; i < joints.Length; i++) joints[i].color = Faded(jointColor, 0.25f + 0.75f * Breathe(f + i * 7));
         mist.sprite = mistCells[(int)(f / 2f) % mistCells.Length];
-        mist.color = Faded(night ? nightMist : dayMist, mistBy);
+        mist.color = Faded(Color.Lerp(dayMist, nightMist, dark), mistBy);
         coldLight.intensity = lightBy * (0.5f + 0.5f * b);
         Motes(f);
-        Stones(f, night);
+        Stones(f, dark);
     }
 
     static Color Faded(Color c, float a) { c.a = a; return c; }
@@ -97,8 +98,8 @@ public class GateAura : MonoBehaviour
     {
         if (lamp == null) return;
         float left = Mathf.Round((1f - (1f - lampLeft) * (1f - 0.55f * b)) * 8f) / 8f;
-        lamp.intensity = lampFull * left;
-        lampGlass.color = Faded(Color.white, left);
+        lamp.intensity = lampFull * left * town.Lit;
+        lampGlass.color = Faded(Color.white, left * town.Lit);
     }
 
     // They hang almost still, then the gate pulls them in fast. On the last part of the way they fly in front of it.
@@ -120,7 +121,7 @@ public class GateAura : MonoBehaviour
         }
     }
 
-    void Stones(float f, bool night)
+    void Stones(float f, float dark)
     {
         Vector3 foot = transform.position;
         float b = Breathe(f - 6f);
@@ -128,7 +129,7 @@ public class GateAura : MonoBehaviour
         {
             float up = s.height * (0.72f + 0.42f * b) + 1.4f * Pixel * Mathf.Sin(2f * Mathf.PI * (f / Breath + s.phase));
             Put(s.body.transform, foot + Whole(s.at + Vector2.up * up), foot.y + (s.at.y < 0f ? s.at.y : 0.01f));
-            s.body.color = night ? new Color(0.62f, 0.68f, 0.9f) : new Color(0.9f, 0.95f, 1f);
+            s.body.color = Color.Lerp(new Color(0.9f, 0.95f, 1f), new Color(0.62f, 0.68f, 0.9f), dark);
         }
     }
 

@@ -238,6 +238,7 @@ The outside of the town. **Tools > OpenWorld > Ashford > Build Town** (`Editor/T
 ### Map look and draw order
 - **Draw order** is y + z of a thing's root, so what stands lower on the screen is in front. A root that isn't at the feet carries the difference as z: `SortAtFeet` on characters, `Editor/MapSorting.cs` for trees and props. Pebbles lie flat under everybody.
 - **Solid stones:** stones from about knee height up have a base about 70% as deep as they look. Pebbles are walkable.
+- **Time of day** (`World/DayClock.cs`): 20 real minutes, 14 day and 6 night, with a minute of dusk and of dawn. Stands still in menus, talks, story scenes and while travelling, and waits in the morning until the hero has left Ashford after his first evening. `DayClock.Dark` goes from 0 (day) to 1 (night); `Town` and `ClearingScene` pass it to the sky, `DayNightLook` (filters, moving things) and `NightFade` (lamps, lit windows, moonlight). Saved as `SaveData.dayClock`. Looks only.
 - **Shadows** fall to the lower right and darken what is under them, so they work by day and at night (`Editor/MapShadows.cs`; rules in `Tools/Redesign/Shading_Guide.md`).
 - **Water** is one moving tile that draws its own banks (`World/EdgeTile`, `Editor/MapWater.cs`).
 - **Rebuilding:** Tools > OpenWorld > Map: 1. Fix Layers, 2. Add Shadows, 3. Fix Water, 4. Dress Ground. After Build Route run 3, 2, 4, then Bake Minimap. Build Clearing does its own sorting and shadows. The pictures come from `Tools/Redesign/Map_Pass/make_map_art.py`.

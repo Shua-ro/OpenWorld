@@ -41,6 +41,7 @@ public class Zones : MonoBehaviour
     {
         Instance = this;
         if (!TryGetComponent(out SaveGame _)) gameObject.AddComponent<SaveGame>();
+        if (!TryGetComponent(out DayClock _)) gameObject.AddComponent<DayClock>();
     }
 
     IEnumerator Start()

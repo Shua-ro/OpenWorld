@@ -117,6 +117,7 @@ public class SaveGame : MonoBehaviour
             skills = PlayerSkills.Instance.TakenIds(),
             unknown = unknown,
             winsWithoutTooth = WinsWithoutTooth,
+            dayClock = DayClock.Seconds,
             flags = StoryFlags.All(),
             drops = Zones.AllDrops(),
         };
@@ -159,6 +160,7 @@ public class SaveGame : MonoBehaviour
         HeroName.Set(data.heroName);
         Zones.LoadDrops(data.drops);
         WinsWithoutTooth = data.winsWithoutTooth;
+        DayClock.Seconds = data.dayClock;
 
         var player = Player.Instance;
         player.Experience.Restore(data.level, data.exp);

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -7,7 +8,7 @@ using UnityEngine.Rendering.Universal;
 /// The first minutes of a new game, right after the prologue video: the hero wakes in the magic circle at night, dark smoke
 /// closes in, words are cut into the ground, then tips teach the controls (sword in the rock, slimes, points) and the warp
 /// stone at the far end of the road takes him to Ashford. The words are in Dialogue/Clearing_*, everything is placed by Tools > OpenWorld > Build Clearing.
-/// Each finished part is a story flag, so a save made halfway goes on from there. Once <see cref="Done"/> is set it is day and
+/// Each finished part is a story flag, so a save made halfway goes on from there. Once <see cref="Done"/> is set <see cref="DayClock"/> decides the time and
 /// the stone is an ordinary altar (its Waypoint takes over: world map, arriving from Ashford).
 /// </summary>
 [DefaultExecutionOrder(-50)] // the flags for older saves must be set before EnemyGroup and ItemPickup look at them
@@ -66,6 +67,9 @@ public class ClearingScene : StoryScene
     readonly List<SpriteRenderer> hidden = new List<SpriteRenderer>();
     MistVfx mist;
     SpriteRenderer cover;
+    NightFade moonlight; // nightLights and moonRims
+    float shownDark = -1f;
+    bool storyNight; // until ShowTime says otherwise: not yet while the screen goes white at the stone
     bool ready, firstAwake, restAwake, wasLit;
     Vector3 lastSpot;
     float walked;
@@ -122,12 +126,19 @@ public class ClearingScene : StoryScene
 
     void ShowTime()
     {
-        bool night = !Has(Done);
-        if (sky != null) sky.color = night ? nightColor : dayColor;
-        if (look != null) look.Show(night);
-        nightLights.SetActive(night);
-        foreach (var rim in moonRims) rim.SetActive(night);
+        storyNight = !Has(Done);
+        ShowSky(storyNight ? 1f : DayClock.Dark);
         SetAltars();
+    }
+
+    void ShowSky(float dark)
+    {
+        if (dark == shownDark) return;
+        shownDark = dark;
+        if (sky != null) sky.color = Color.Lerp(dayColor, nightColor, dark);
+        if (look != null) look.Show(dark);
+        moonlight ??= new NightFade(moonRims.Append(nightLights).ToArray());
+        moonlight.Show(dark);
     }
 
     // He gives his name at the stone before it is an altar like the others.
@@ -238,6 +249,7 @@ public class ClearingScene : StoryScene
 
     void Update()
     {
+        if (!storyNight) ShowSky(DayClock.Dark);
         if (SwordTaken) rock.sprite = rockEmpty;
         LightWords();
 

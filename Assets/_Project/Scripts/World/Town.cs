@@ -3,7 +3,7 @@ using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Ashford by day and in the evening. The hero comes straight from the clearing at night, so his first visit is in the evening;
-/// once he has left, it is day, like on the road. Saves that had been in Ashford before start by day.
+/// once he has left, <see cref="DayClock"/> decides, like on the road. Saves that had been in Ashford before start by day.
 /// Built by Tools > OpenWorld > Ashford (TownBuilder).
 /// </summary>
 [DefaultExecutionOrder(-50)]
@@ -20,29 +20,41 @@ public class Town : MonoBehaviour
     public SpriteRenderer shadows;
     [Range(0f, 1f)] public float nightShadows = 0.55f;
 
-    public bool Night { get; private set; }
+    /// <summary>0 = day, 1 = night.</summary>
+    public float Dark { get; private set; } = -1f;
+    /// <summary>How far the lamps are on.</summary>
+    public float Lit => NightFade.Lit(Dark);
 
+    NightFade lamps;
+    bool firstEvening; // stays until he is gone, so nothing changes while the screen goes black
     bool arrived; // loading the zone counts as travelling too
 
     void Awake()
     {
         if (!StoryFlags.Has(Found)) StoryFlags.Set(Evening); // Zones marks it as found right after loading it
-        Show(StoryFlags.Has(Evening) && !StoryFlags.Has(Day));
+        lamps = new NightFade(nightLights);
+        firstEvening = StoryFlags.Has(Evening) && !StoryFlags.Has(Day);
+        Show(firstEvening ? 1f : DayClock.Dark);
     }
 
-    public void Show(bool night)
+    public void Show(float dark)
     {
-        Night = night;
-        sky.color = night ? nightColor : dayColor;
-        look.Show(night);
-        foreach (var l in nightLights) l.SetActive(night);
-        shadows.color = new Color(1f, 1f, 1f, night ? nightShadows : 1f);
+        if (dark == Dark) return;
+        Dark = dark;
+        sky.color = Color.Lerp(dayColor, nightColor, dark);
+        look.Show(dark);
+        lamps.Show(dark);
+        shadows.color = new Color(1f, 1f, 1f, Mathf.Lerp(1f, nightShadows, dark));
     }
+
+    /// <summary>A lamp's own brightness, however far it is on now.</summary>
+    public float FullOf(Light2D lamp) => lamps.FullOf(lamp);
 
     void Update()
     {
         // On the way to another zone. Going back to the title clears Current first, so that doesn't count.
         arrived |= !Zones.Travelling;
-        if (Night && arrived && Zones.Travelling && Zones.Current == gameObject.scene.name) StoryFlags.Set(Day);
+        if (!firstEvening) Show(DayClock.Dark);
+        else if (arrived && Zones.Travelling && Zones.Current == gameObject.scene.name) StoryFlags.Set(Day);
     }
 }
