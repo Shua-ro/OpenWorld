@@ -43,6 +43,7 @@ public static class TownBuilder
         ("Crates", new(-0.56f, -0.52f, 0.56f, 0), new[] { 15.6f, 13.8f, 14.95f, 8.2f }),
         ("Sacks", new(-0.49f, -0.38f, 0.49f, 0), new[] { 14.8f, 14.15f }),
         ("Handcart", new(-0.56f, -0.38f, 0.56f, 0), new[] { 13.85f, 14.3f }),
+        ("Crate_Small", new(-0.25f, -0.25f, 0.25f, 0), new[] { 20.3f, 13.28f }),
         ("Barrels", new(-0.49f, -0.45f, 0.49f, 0), new[] { 19.65f, 8.3f }),
         ("Signpost", new(-0.11f, -0.15f, 0.11f, 0), new[] { 11.4f, 14.75f, 27.4f, 9.5f }),
         ("Pillar", new(-0.38f, -0.38f, 0.38f, 0), new[] { 7.8f, 16.3f, 11.2f, 16.3f, 7.8f, 18.9f, 11.2f, 18.9f }),
@@ -51,12 +52,36 @@ public static class TownBuilder
 
     static readonly (float x, float y)[] Lamps = { (5.5f, 9.2f), (12.05f, 15.35f), (16.5f, 15.3f), (26.5f, 9.3f) }; // the first is the gate's
 
-    // "-" = mirrored.
+    // Those who only stand. "-" = mirrored.
     static readonly (string name, float x, float y)[] Crowd =
     {
-        ("Lady", 7.2f, 10.8f), ("Old_Woman", 7.85f, 11.1f), ("Worker-", 9.4f, 10.4f), ("Merchant-", 8.9f, 12.4f), ("Market_Woman-", 9.5f, 13.8f),
-        ("Gentleman-", 11.9f, 12.7f), ("Worker-", 16.2f, 8.9f), ("Market_Woman-", 18.9f, 8.75f), ("Lady", 19.5f, 9f), ("Old_Woman-", 16.9f, 14.6f),
+        ("Old_Woman", 7.85f, 11.1f), ("Worker-", 9.4f, 10.4f), ("Worker-", 16.2f, 8.9f), ("Market_Woman-", 18.9f, 8.75f),
         ("Gentleman", 19.6f, 14.5f), ("Worker", 24.6f, 11.3f), ("Old_Woman-", 25.3f, 11f), ("Lady-", 9.9f, 19.3f),
+    };
+
+    // Those who walk: from stop to stop in straight lines, and the same way back. x, y, where they look (v < > ^), about how many
+    // seconds they stay (0 = only a corner). The first stop is where they stand in the layout and during the story.
+    // After a change run Tools/Redesign/Ashford_Town/routes_check.py: it reads this table and says what is in the way.
+    static readonly (string name, (float x, float y, char look, float wait)[] way)[] Routes =
+    {
+        // chatting, the bakery's window, a look at the gate
+        ("Lady", new[] { (7.2f, 10.8f, 'v', 7f), (7.2f, 9.5f, '^', 0f), (9.1f, 9.3f, '^', 5f), (7.2f, 9.6f, '<', 0f), (6.8f, 12.9f, '<', 5f) }),
+        // her goods, the bridge from the side, the well
+        ("Market_Woman", new[] { (9.5f, 13.8f, 'v', 6f), (10.9f, 14f, 'v', 4f), (11f, 12.4f, '^', 0f), (10.95f, 10.8f, '>', 5f) }),
+        // the crooked lamp, a rest, the gate from afar
+        ("Merchant", new[] { (8.9f, 12.4f, 'v', 6f), (9.5f, 11.8f, '^', 4f), (8.1f, 13.5f, '<', 5f) }),
+        // the goods on the cart, the well
+        ("Gentleman", new[] { (11.9f, 12.7f, 'v', 6f), (12.3f, 13.6f, '>', 6f), (12.4f, 11.2f, '>', 5f) }),
+        // from the stall to the well
+        ("Old_Woman", new[] { (16.9f, 14.6f, '^', 6f), (16.7f, 13.4f, '^', 0f), (16.7f, 12.2f, '<', 0f), (15.7f, 11.6f, '<', 7f) }),
+        // the armour shop, Elda's bench
+        ("Lady", new[] { (19.5f, 9f, 'v', 7f), (20.2f, 9.25f, '>', 0f), (22.3f, 9.25f, 'v', 0f), (22.4f, 10.1f, '>', 0f), (24.2f, 10.2f, '>', 6f) }),
+    };
+
+    // How they walk (Tools/Redesign/Townspeople/PROGRESS.md): pixels of ground in one round of six steps, milliseconds a step.
+    static readonly Dictionary<string, (int pixels, int step)> Gait = new()
+    {
+        ["Lady"] = (24, 100), ["Worker"] = (24, 100), ["Gentleman"] = (28, 110), ["Merchant"] = (36, 150), ["Market_Woman"] = (22, 100), ["Old_Woman"] = (22, 170),
     };
 
     static readonly (string name, float x, float y)[] Guards =
@@ -164,10 +189,10 @@ public static class TownBuilder
         Stand(parent, "WarpStone", Picture(StoneArt), At(Stone), new(-0.9f, -0.7f, 0.9f, 0));
 
         // The trader stands between the stall and its counter.
-        var stall = Stand(parent, "Stall", Pic("Stall"), At(Stall), new(-2.25f, -1.5f, 2.25f, 0));
-        Picture(stall, "Trader", Pic("People/Merchant"), stall.position + new Vector3(0f, 0.92f), Standing, 1);
+        var stall = Stand(parent, "Stall", Pic("Stall"), At(Stall), new(-1.3f, -1.5f, 1.3f, 0));
+        Person(Picture(stall, "Trader", Cells("People/Merchant")[0], stall.position + new Vector3(0f, 0.67f), Standing, 1), "Merchant");
         Picture(stall, "Counter", Pic("Stall_Counter"), stall.position, Standing, 2);
-        Lamp(lights, "StallLight", At(Stall.x, Stall.y - 0.1f), 2.8f, 0.75f);
+        Lamp(lights, "StallLight", At(Stall.x, Stall.y - 0.1f), 2.4f, 0.7f);
 
         var crooked = Stand(parent, "Lamp_Crooked", Pic("Lamp_Crooked"), At(Crooked), new(-0.22f, -0.22f, 0.22f, 0));
         Lit(crooked, "Lamp_Crooked");
@@ -189,9 +214,24 @@ public static class TownBuilder
         foreach (var (name, x, y) in Crowd)
         {
             string who = name.TrimEnd('-');
-            var one = Stand(parent, who, Pic("People/" + who), At(x, y), new(-0.3f, -0.3f, 0.3f, 0));
-            one.Find("Sprite").GetComponent<SpriteRenderer>().flipX = name.EndsWith("-");
+            Person(Citizen(who, x, y), who).body.flipX = name.EndsWith("-");
         }
+        foreach (var (name, way) in Routes)
+        {
+            var body = Citizen(name, way[0].x, way[0].y);
+            var one = Person(body, name);
+            one.way = way.Select(s => new Townsperson.Stop { at = At(s.x, s.y), look = "v<>^".IndexOf(s.look), wait = s.wait }).ToArray();
+            var box = body.GetComponentInParent<BoxCollider2D>();
+            one.feet = new Rect(box.offset - box.size / 2f, box.size);
+            one.stride = Gait[name].pixels / 48f;
+            one.speed = one.stride / (Gait[name].step * 0.006f);
+            var moves = box.gameObject.AddComponent<Rigidbody2D>(); // solid and moving, but pushed by nothing
+            moves.bodyType = RigidbodyType2D.Kinematic;
+        }
+
+        SpriteRenderer Citizen(string who, float x, float y) =>
+            Stand(parent, who, Cells("People/" + who)[0], At(x, y), new(-0.3f, -0.3f, 0.3f, 0)).Find("Sprite").GetComponent<SpriteRenderer>();
+
         foreach (var (name, x, y) in Guards)
         {
             // Cut like the hero: the root is at the waist, z makes him count from his feet.
@@ -205,6 +245,14 @@ public static class TownBuilder
             var lantern = Lamp(guard, "Lantern", guard.position + new Vector3(-0.09f, -0.24f), 0.9f, 0.5f);
             atNight.Add(lantern.gameObject);
         }
+    }
+
+    static Townsperson Person(SpriteRenderer body, string who)
+    {
+        var one = body.gameObject.AddComponent<Townsperson>();
+        one.body = body;
+        one.cells = Cells("People/" + who);
+        return one;
     }
 
     // The way in and out: zone Village, waypoint Waypoint_ToRoad. The world map, the clearing and old saves know these names.
@@ -469,7 +517,7 @@ public static class TownBuilder
             bool whole = name.Contains("_Town") || name.StartsWith("Town_");
             One(name, 32, whole ? SpriteAlignment.TopLeft : SpriteAlignment.BottomCenter, whole ? new Vector2(0f, 1f) : foot);
         }
-        foreach (var name in Crowd.Select(c => c.name.TrimEnd('-')).Distinct()) One("People/" + name, 48, SpriteAlignment.Custom, new Vector2(0.5f, 20f / 96f));
+        foreach (var name in Gait.Keys) Grid("People/" + name, 48, 96, 96, 36, new Vector2(0.5f, 20f / 96f)); // rows down, left, right, up
         foreach (var (name, _, _) in Guards)
         {
             Grid("People/" + name, 48, 96, 96, 12, new Vector2(0.5f, 41f / 96f));
