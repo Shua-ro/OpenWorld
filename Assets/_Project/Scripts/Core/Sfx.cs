@@ -13,7 +13,7 @@ public enum Sound
     VoiceElda, VoiceHero, VoiceOther,
     BossWake, BossHit, BossWarn, BossJump, BossLand, BossSpit, Splat, BossRush, BossSplit, BossDie, BossBurst,
     DropRare, DropUnique,
-    Mist, StoneCut,
+    Mist, StoneCut, Static,
 }
 
 /// <summary>

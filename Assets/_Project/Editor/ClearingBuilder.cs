@@ -14,14 +14,13 @@ using UnityEngine.Tilemaps;
 /// The first scene of a new game (ClearingScene.cs plays it): imports the art from Tools/Redesign/Clearing, writes the
 /// conversations (the locked words are in Clearing_Script.md) and places the magic circle, pillars, carved words, sword in
 /// the rock, slimes and warp stone in WorldMap, all under "Clearing". Things you moved by hand stay where you
-/// put them. Also hides Elda in Ashford until her new part is written.
+/// put them.
 /// </summary>
 public static class ClearingBuilder
 {
     const string Source = "Tools/Redesign/Clearing/", Art = "Assets/_Project/Art/World/Clearing/", Talks = "Assets/_Project/Dialogue/";
     const string Faces = "Assets/_Project/Art/Character/Portraits/Swordsman_Faces.png";
     const string ScreenSource = "Tools/Redesign/Level_Screen/", ScreenArt = "Assets/_Project/Art/World/LevelScreen/";
-    const string EldaReturns = "Elda_Returns"; // nothing sets it yet
 
     static Dictionary<string, Vector3> kept;
 
@@ -147,7 +146,6 @@ public static class ClearingBuilder
         MapShadows.Props(scene);
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
-        HideElda();
         AssetDatabase.SaveAssets();
         Debug.Log("[Clearing] Built.");
     }
@@ -307,21 +305,5 @@ public static class ClearingBuilder
             : new DialogueLine { speaker = "You", text = "<i>" + l.text + "</i>", portrait = faces["Swordsman_" + l.face] }).ToArray();
         EditorUtility.SetDirty(d);
         return d;
-    }
-
-    // ------------------------------------------------------------ Elda
-
-    // Her old story is gone and the new one isn't written. She stays in the scene, switched off by StoryPresence.
-    static void HideElda()
-    {
-        Scene village = EditorSceneManager.OpenScene("Assets/_Project/Scenes/Village.unity", OpenSceneMode.Additive);
-        foreach (var here in village.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<StoryPresence>(true)).Where(p => p.name == "Elda"))
-        {
-            here.needs = EldaReturns;
-            here.setWhenHere = "";
-        }
-        EditorSceneManager.MarkSceneDirty(village);
-        EditorSceneManager.SaveScene(village);
-        EditorSceneManager.CloseScene(village, true);
     }
 }

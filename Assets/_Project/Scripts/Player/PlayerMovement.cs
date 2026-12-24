@@ -58,6 +58,8 @@ public class PlayerMovement : MonoBehaviour
     Camera cam;
 
     Vector2 moveInput;
+    Vector2 ledWay;          // by a story scene, not by the keys
+    float ledSpeed;
     Facing facing = Facing.Down;
 
     float knockbackTimer;
@@ -161,6 +163,7 @@ public class PlayerMovement : MonoBehaviour
         float speed = GameInput.Sprint && !IsSwinging ? sprintSpeed : walkSpeed;
         if (IsSwinging) speed *= swingMoveMultiplier;
         if (PlayerStats.Instance != null) speed *= PlayerStats.Instance.MoveSpeed;
+        if (StoryScene.Running) speed = ledSpeed;
 
         Vector2 target = moveInput * speed;
         Vector2 current = rb.linearVelocity;
@@ -194,7 +197,11 @@ public class PlayerMovement : MonoBehaviour
         float x = (GameInput.Right ? 1f : 0f) - (GameInput.Left ? 1f : 0f);
         float y = (GameInput.Up ? 1f : 0f) - (GameInput.Down ? 1f : 0f);
         moveInput = new Vector2(x, y).normalized;
-        if (GamePause.IsPaused || ClearingScene.Running) { moveInput = Vector2.zero; return; } // clicks in the bag/dialogue aren't attacks
+        if (GamePause.IsPaused || StoryScene.Running) // clicks in the bag/dialogue aren't attacks
+        {
+            moveInput = GamePause.IsPaused ? Vector2.zero : ledWay;
+            return;
+        }
 
         if (GameInput.AttackPressed && !Waypoint.TakesClick) attackBufferTimer = inputBufferTime;
         if (GameInput.DashPressed) dashBufferTimer = inputBufferTime;
@@ -215,6 +222,13 @@ public class PlayerMovement : MonoBehaviour
             swingTimer -= dt;
             if (swingTimer <= 0f) EndSwing();
         }
+    }
+
+    /// <summary>A story scene (<see cref="StoryScene"/>) walks him this way. Zero = he stands.</summary>
+    public void Lead(Vector2 way, float speed = 0f)
+    {
+        ledWay = Vector2.ClampMagnitude(way, 1f);
+        ledSpeed = speed;
     }
 
     // ------------------------------------------------------------------ dash

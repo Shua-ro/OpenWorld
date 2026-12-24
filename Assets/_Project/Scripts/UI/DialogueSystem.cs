@@ -128,15 +128,15 @@ public class DialogueSystem : MonoBehaviour
         if (l.askName && HeroName.Known) FinishTyping(); // "No, wait.": straight back to typing
     }
 
-    const float FaceSize = 96f, HeroFaceSize = 400f; // the window; the hero's pictures, scaled down to fill it
+    const float FaceSize = 96f; // the window; pictures cut for it (the hero's and Elda's faces) are scaled down to fill it
     // The part of a 768x768 painting that shows: head and shoulders.
     const float CropLeft = 100f, CropTop = 30f, CropSize = 560f, PaintingSize = 768f;
 
     void ShowFace(Sprite picture)
     {
         if (face == null) return;
-        bool small = picture != null && (Mathf.Approximately(picture.rect.height, FaceSize) || Mathf.Approximately(picture.rect.height, HeroFaceSize)); // drawn for the frame
-        bool shown = small || (picture != null && picture.rect.height >= minPortraitPixels);
+        bool shown = picture != null && (Mathf.Approximately(picture.rect.height, FaceSize) || picture.rect.height >= minPortraitPixels);
+        bool small = shown && picture.rect.height < PaintingSize; // cut for the frame
         portraitFrame.SetActive(shown);
         if (shown)
         {
@@ -160,6 +160,7 @@ public class DialogueSystem : MonoBehaviour
     void FinishTyping()
     {
         typing = false;
+        for (int i = visible; i < bodyText.textInfo.characterCount; i++) if (IsBlocked(i)) { Sfx.Play(Sound.Static); break; } // he skipped to the end
         if (bodyText != null) bodyText.maxVisibleCharacters = int.MaxValue;
         bool hasChoices = data.lines[line].choices.Length > 0, asks = data.lines[line].askName && nameEntry != null;
         SetChoices(hasChoices);
@@ -252,12 +253,20 @@ public class DialogueSystem : MonoBehaviour
     }
 
     const int LettersPerBlip = 2;
+    const char Blocked = '\u25A0'; // the word that won't come out: static instead of his voice
+
+    bool IsBlocked(int letter) => bodyText.textInfo.characterInfo[letter].character == Blocked;
 
     // The voice: a blip every second letter, none for spaces and marks.
     void Speak()
     {
         sinceBlip++;
         var info = bodyText.textInfo;
+        if (visible <= info.characterCount && IsBlocked(visible - 1))
+        {
+            if (visible < 2 || !IsBlocked(visible - 2)) Sfx.Play(Sound.Static);
+            return;
+        }
         if (voiceVolume <= 0f || sinceBlip < LettersPerBlip || visible > info.characterCount || !char.IsLetterOrDigit(info.characterInfo[visible - 1].character)) return;
         sinceBlip = 0;
         Sfx.Play(voice, voiceVolume);

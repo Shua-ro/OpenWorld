@@ -182,7 +182,7 @@ public class GameMenu : MonoBehaviour
             if (bag != null && bag.IsOpen && !CraftScreen.CancelQuestion()) bag.CloseInventory();
             return;
         }
-        if (GamePause.IsPaused || Zones.Current == null || ClearingScene.Running) return;
+        if (GamePause.IsPaused || Zones.Current == null || StoryScene.Running) return;
 
         GamePause.Request(this);
         selected = 0;

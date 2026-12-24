@@ -17,7 +17,7 @@ public static class TownBuilder
 {
     const string ScenePath = "Assets/_Project/Scenes/Village.unity", Art = "Assets/_Project/Art/World/Ashford/", RootName = "Ashford";
     const string StoneArt = "Assets/_Project/Art/World/Clearing/WarpStone.png";
-    const float W = 28f, H = 22f, HeroRoot = 0.4375f; // his root is this far over his feet
+    internal const float W = 28f, H = 22f, HeroRoot = 0.4375f; // his root is this far over his feet
     const string Standing = "Players", Under = "FrontObjects";
 
     // ------------------------------------------------------------ the layout (left, top, right, bottom)
@@ -63,11 +63,11 @@ public static class TownBuilder
         { ("Guard1_Moustache", 1.15f, 13.55f), ("Guard2_Young", 5.45f, 13.55f), ("Guard3_Old", 11.2f, 8.25f), ("Guard4_Woman", 13.95f, 8.25f) };
 
     static readonly Vector2 Gate = new(3.3f, 12.5f), Arch = new(12.6f, 7.65f), Stone = new(12.6f, 4.9f), Stall = new(18.5f, 13.3f), Crooked = new(10.3f, 11.5f);
-    static readonly Vector2 Arrival = new(14f, 5.35f); // beside the warp stone: right in front of it the top of the arch hides him
+    internal static readonly Vector2 Arrival = new(14f, 5.35f); // beside the warp stone: right in front of it the top of the arch hides him
 
     static readonly Color Lamplight = new(1f, 0.69f, 0.18f);
 
-    static Vector3 At(float x, float y) => new(x, H - y);
+    internal static Vector3 At(float x, float y) => new(x, H - y);
     static Vector3 At(Vector2 v) => At(v.x, v.y);
 
     static Material unlit, glow, dim;
@@ -86,15 +86,11 @@ public static class TownBuilder
 
         MapSorting.InScene(ScenePath, scene =>
         {
-            // Elda stays in the scene, switched off until her new story exists (StoryPresence).
-            var elda = MapSorting.All(scene).FirstOrDefault(t => t.name == "Elda");
-            if (elda != null) elda.SetParent(null, true);
             foreach (var old in scene.GetRootGameObjects())
                 if (old.name is RootName or "World" or "WorldProps" or "WorldBuildings" or "SpawnPoint" or "Waypoint_ToRoad") Object.DestroyImmediate(old);
 
             var root = new GameObject(RootName).transform;
             SceneManager.MoveGameObjectToScene(root.gameObject, scene);
-            if (elda != null) { elda.SetParent(root, true); elda.position = At(21.6f, 9.6f) + new Vector3(0f, HeroRoot); }
 
             var town = root.gameObject.AddComponent<Town>();
             var edges = root.gameObject.AddComponent<ZoneLimits>();
@@ -122,6 +118,7 @@ public static class TownBuilder
             atNight.Add(lights.gameObject);
             foreach (var g in atNight) g.SetActive(false);
             town.nightLights = atNight.ToArray();
+            AshfordStoryBuilder.Place(root); // the story scenes, from their own builder
         });
         Minimap();
         AssetDatabase.SaveAssets();
@@ -388,7 +385,7 @@ public static class TownBuilder
 
     // ------------------------------------------------------------ pieces
 
-    static Transform Group(Transform parent, string name)
+    internal static Transform Group(Transform parent, string name)
     {
         var t = new GameObject(name).transform;
         t.SetParent(parent, false);
@@ -408,7 +405,7 @@ public static class TownBuilder
     }
 
     /// <summary>Sorted with the hero by its foot. solid: from the foot, y down; nothing = its walls are elsewhere.</summary>
-    static Transform Stand(Transform parent, string name, Sprite sprite, Vector3 at, Vector4 solid)
+    internal static Transform Stand(Transform parent, string name, Sprite sprite, Vector3 at, Vector4 solid)
     {
         var t = Group(parent, name);
         t.position = at;
@@ -461,7 +458,7 @@ public static class TownBuilder
 
     static Sprite Picture(string path) => AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().First();
     static Sprite Pic(string name) => Picture(Art + name + ".png");
-    static Sprite[] Cells(string name) => AssetDatabase.LoadAllAssetsAtPath(Art + name + ".png").OfType<Sprite>().OrderBy(s => s.name).ToArray();
+    internal static Sprite[] Cells(string name) => AssetDatabase.LoadAllAssetsAtPath(Art + name + ".png").OfType<Sprite>().OrderBy(s => s.name).ToArray();
 
     static void Import()
     {

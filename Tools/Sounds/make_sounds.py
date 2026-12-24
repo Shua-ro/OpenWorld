@@ -149,11 +149,12 @@ def loudness(x, window=.05):
         total += v - (y[i - n] if i >= n else 0); best = max(best, total)
     return 10 * math.log10(max(best / n, 1e-12))
 
-def finish(x, target):
+def finish(x, target, loops=False):
     # No rumble nobody hears, no jump at either end.
     slow, k = 0.0, 1 - math.exp(-2 * math.pi * 30 / RATE)
     for i, v in enumerate(x): slow += k * (v - slow); x[i] = v - slow
     fade_in, fade_out = int(.001 * RATE), int(.01 * RATE)
+    if loops: fade_in = fade_out = 0
     for i in range(min(fade_in, len(x))): x[i] *= i / fade_in
     for i in range(min(fade_out, len(x))): x[-1 - i] *= i / fade_out
     for _ in range(4): # to the target; peaks are rounded off, not cut
@@ -167,6 +168,19 @@ def finish(x, target):
 
 C5, D5, E5, G5, A5, C6, D6, E6, G6, C7 = 523.3, 587.3, 659.3, 784, 880, 1046.5, 1174.7, 1318.5, 1568, 2093
 FS5 = 740
+
+def crowd(r):
+    """People talking a little way off: murmured phrases without words over a soft bed. It loops (LOOPS)."""
+    layers = [noise([(0, .16), (11, .16)], low=700, high=180, grain=9000)]
+    for _ in range(26):
+        at, pitch = r.uniform(0, 9.6), r.choice((105, 120, 135, 190, 215, 240)) * r.uniform(.94, 1.06)
+        near = r.uniform(.12, .4)
+        for i in range(r.randint(3, 7)):
+            long, p = r.uniform(.09, .2), pitch * r.uniform(.88, 1.14)
+            if at + long > 10.9: break
+            layers.append(tone([(0, p), (long, p * r.uniform(.88, 1.03))], swell(near, long * .35, long * .65), "saw", r.uniform(450, 950), at))
+            at += long + r.uniform(.01, .07)
+    return layers
 
 def impact():
     """The deep soft blow the level up opens with."""
@@ -319,12 +333,19 @@ SOUNDS = {
  "Mist": ("Story", "Dark mist closes in around the hero (the clearing)", -26, 1, lambda r: [
     noise([(0, 0), (1.8, .3), (4.2, 1), (5.2, .7), (6.6, 0)], low=[(0, 300), (4.2, 1700), (6.6, 400)], high=80),
     tone([(0, 55), (4.2, 98), (6.6, 52)], [(0, 0), (4, .4), (6.6, 0)], "triangle", 500, 0, (5, .05))]),
+ "Crowd": ("Story", "People in the square of Ashford, round and round", -37, 1, crowd),
+ "Static": ("Story", "The word he can't say", -27, 2, lambda r: [
+    noise([(0, 0), (.004, .9), (.07, .6), (.075, .1), (.1, .1), (.105, 1), (.2, .7), (.205, 0), (.225, 0), (.23, .8), (.3, .4), (.32, 0)], low=5200, high=700, grain=7000),
+    tone(92, [(0, 0), (.004, .3), (.2, .25), (.205, 0), (.23, .2), (.32, 0)], "square", 1800, duty=.15)]),
  "StoneCut": ("Story", "A sword cuts words into stone (the clearing, three times)", -20, 3, lambda r: [
     noise(swell(.7, .02, .08), low=[(0, 2500), (.03, 7000), (.1, 2000)], high=900),
     noise(hit(1, .22), low=[(0, 7000), (.22, 1400)], high=500, grain=9000, at=.05),
     tone([(0, 2350), (.3, 2150)], hit(.22, .34), "square", 6000, at=.05, duty=.25),
     tone([(0, 170), (.12, 70)], hit(.7, .14), "triangle", 1200, at=.05)]),
 }
+
+# These play round and round: the last seconds are laid over the first ones, so no seam is heard.
+LOOPS = {"Crowd": 1.0}
 
 # ---------------------------------------------------------------- output
 
@@ -350,7 +371,11 @@ def take(job):
             sides.append(finish(hall(dry, *HALL[name], other), target + LOUDER))
     else:
         rng = random.Random(f"{name}{v}")
-        sides = [finish(render(recipe(rng), speed, rng), target + LOUDER)]
+        dry = render(recipe(rng), speed, rng)
+        if name in LOOPS:
+            n = int(LOOPS[name] * RATE)
+            dry = [a * math.sqrt(i / n) + b * math.sqrt(1 - i / n) for i, (a, b) in enumerate(zip(dry, dry[-n:]))] + dry[n:-n]
+        sides = [finish(dry, target + LOUDER, name in LOOPS)]
     x = sides[0]
     line = f"{name:14}{v + 1:2}{len(x) / RATE:9.2f}{loudness(x):9.1f}{20 * math.log10(max(map(abs, x))):9.1f}{x[0]:8.4f}{x[-1]:8.4f}"
     return f"{name}_{v + 1}" if variants > 1 else name, wav(sides), line

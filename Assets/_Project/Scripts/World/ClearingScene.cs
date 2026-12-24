@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,14 +11,11 @@ using UnityEngine.Rendering.Universal;
 /// the stone is an ordinary altar (its Waypoint takes over: world map, arriving from Ashford).
 /// </summary>
 [DefaultExecutionOrder(-50)] // the flags for older saves must be set before EnemyGroup and ItemPickup look at them
-public class ClearingScene : MonoBehaviour
+public class ClearingScene : StoryScene
 {
     public const string Awake_ = "Clearing_Awake", FirstSlime = "Clearing_FirstSlime", Slimes = "Clearing_Slimes", Done = "Clearing_Done", ScreenSeen = "Clearing_Screen", SwordId = "ArrivalSword";
     const string ScreenComes = "Clearing_ScreenComes"; // set before the slimes die, so older saves that are past them don't get the blue screen
     const string Moved = "Tip_Move", Dashed = "Tip_Dash", Attacked = "Tip_Attack", Levelled = "Tip_Level", Skilled = "Tip_Skill";
-
-    /// <summary>A part that plays by itself: no bag, no menus, no control.</summary>
-    public static bool Running { get; private set; }
 
     [Header("Night")]
     public Light2D sky;
@@ -68,21 +64,13 @@ public class ClearingScene : MonoBehaviour
     const float StoneReach = 1.9f, StoneBrightness = 0.8f;
 
     readonly List<SpriteRenderer> hidden = new List<SpriteRenderer>();
-    readonly List<CanvasGroup> hud = new List<CanvasGroup>();
     MistVfx mist;
     SpriteRenderer cover;
     bool ready, firstAwake, restAwake, wasLit;
     Vector3 lastSpot;
     float walked;
-    Camera lens; // while it moves in
-    PixelPerfectCamera pixels;
-    float lensSize;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetOnPlay() => Running = false;
 
     static bool Has(string flag) => StoryFlags.Has(flag);
-    static Player Hero => Player.Instance;
     static bool HasSword => PlayerCombatStats.Instance != null && PlayerCombatStats.Instance.HasWeapon;
     static bool SwordTaken => Has("Taken_" + SwordId);
 
@@ -163,8 +151,7 @@ public class ClearingScene : MonoBehaviour
         waker.enabled = false;
         Waypoint.Show(hidden);
         hidden.Clear();
-        foreach (var g in hud) if (g != null) { g.alpha = 1f; g.blocksRaycasts = true; }
-        hud.Clear();
+        ShowHud();
         GamePause.Release(this);
     }
 
@@ -176,18 +163,9 @@ public class ClearingScene : MonoBehaviour
 
     // ------------------------------------------------------------ waking up, mist, message (the game is paused)
 
-    static WaitForSecondsRealtime Wait(float seconds) => new WaitForSecondsRealtime(seconds);
-
     IEnumerator Show(params (int frame, float seconds)[] frames)
     {
         foreach (var (frame, seconds) in frames) { waker.sprite = wakeFrames[frame]; yield return Wait(seconds); }
-    }
-
-    IEnumerator Say(DialogueData talk)
-    {
-        while (DialogueSystem.Instance.IsOpen) yield return null;
-        DialogueSystem.Instance.StartDialogue(talk, "", null);
-        while (DialogueSystem.Instance.IsOpen) yield return null;
     }
 
     IEnumerator WakeUp()
@@ -251,41 +229,11 @@ public class ClearingScene : MonoBehaviour
         }
     }
 
-    // The camera moves in a little on the hero. The pixel-perfect camera only knows whole steps, so it rests meanwhile.
-    IEnumerator PushIn(float seconds)
-    {
-        lens = Camera.main;
-        if (lens == null) yield break;
-        lensSize = lens.orthographicSize;
-        pixels = lens.GetComponent<PixelPerfectCamera>();
-        if (pixels != null) pixels.enabled = false;
-        for (float t = 0f; t < seconds && lens != null; t += Time.unscaledDeltaTime)
-        {
-            lens.orthographicSize = lensSize * Mathf.Lerp(1f, 0.86f, Mathf.SmoothStep(0f, 1f, t / seconds));
-            yield return null;
-        }
-    }
-
-    void LetGoOfCamera()
-    {
-        if (lens == null) return;
-        lens.orthographicSize = lensSize;
-        if (pixels != null) pixels.enabled = true;
-        lens = null;
-    }
-
     // ------------------------------------------------------------ every frame
 
     void LateUpdate()
     {
         if (Running && GamePause.IsPaused) HideHud(); // not yet during the golden burst: the XP bar fills up
-    }
-
-    // The conversation box brings the HUD back whenever it closes.
-    void HideHud()
-    {
-        if (hud.Count == 0 && DialogueSystem.Instance != null) hud.AddRange(DialogueSystem.Instance.hideWhileTalking);
-        foreach (var g in hud) if (g != null) { g.alpha = 0f; g.blocksRaycasts = false; }
     }
 
     void Update()
@@ -371,22 +319,6 @@ public class ClearingScene : MonoBehaviour
         yield return screenBox.Play(screenTitle, screenLines);
         yield return Say(levelTalk);
         yield return levelScreen.Close();
-    }
-
-    // Runs it to the end. An error inside stops only the part itself, so what comes after always happens.
-    static IEnumerator Careful(IEnumerator part)
-    {
-        var inside = new Stack<IEnumerator>();
-        inside.Push(part);
-        while (inside.Count > 0)
-        {
-            bool more;
-            try { more = inside.Peek().MoveNext(); }
-            catch (Exception e) { Debug.LogException(e); yield break; }
-            if (!more) inside.Pop();
-            else if (inside.Peek().Current is IEnumerator deeper) inside.Push(deeper);
-            else yield return inside.Peek().Current;
-        }
     }
 
     // ------------------------------------------------------------ tips

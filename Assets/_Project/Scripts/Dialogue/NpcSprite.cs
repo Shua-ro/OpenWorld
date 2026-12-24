@@ -12,6 +12,11 @@ public class NpcSprite : MonoBehaviour
     public float breatheSeconds = 0.5f;
     public float faceRadius = 4f;
 
+    /// <summary>A story scene turns them this way. Zero = by themselves, to the player when near.</summary>
+    [System.NonSerialized] public Vector2 look;
+    /// <summary>Shown instead of the usual pictures, turned like the side ones.</summary>
+    [System.NonSerialized] public Sprite pose;
+
     const float BlinkSeconds = 0.12f;
     const float TurnBias = 0.25f; // how much the other axis must win by, so diagonals don't flicker
 
@@ -48,7 +53,9 @@ public class NpcSprite : MonoBehaviour
         Sprite[] frames = front;
         bool flip = false;
         Vector2 to = Player.Instance != null ? (Vector2)(Player.Instance.transform.position - transform.position) : Vector2.zero;
-        if (Player.Instance != null && to.sqrMagnitude <= faceRadius * faceRadius)
+        bool told = look != Vector2.zero;
+        if (told) to = look;
+        if (told || (Player.Instance != null && to.sqrMagnitude <= faceRadius * faceRadius))
         {
             float x = Mathf.Abs(to.x), y = Mathf.Abs(to.y);
             sideways = sideways ? y <= x + TurnBias : x > y + TurnBias;
@@ -66,7 +73,7 @@ public class NpcSprite : MonoBehaviour
         if (frames == null || frames.Length == 0) return;
 
         int i = blinkLeft > 0f ? 2 : breathing ? 1 : 0;
-        Sprite sprite = frames[i < frames.Length ? i : 0];
+        Sprite sprite = pose != null ? pose : frames[i < frames.Length ? i : 0];
         if (sprite != null && body.sprite != sprite) body.sprite = sprite;
         if (body.flipX != flip) body.flipX = flip;
     }

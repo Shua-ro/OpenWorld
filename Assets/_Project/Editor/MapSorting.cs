@@ -25,7 +25,6 @@ public static class MapSorting
         // Characters
         Feet("Assets/_Project/Prefabs/Enemy/slime.prefab", SlimeFeet);
         InScene("Assets/_Project/Scenes/Bootstrap.unity", s => Feet(s, "Player"));
-        InScene("Assets/_Project/Scenes/Village.unity", s => Feet(s, "Elda"));
         InScene("Assets/_Project/Scenes/WorldMap.unity", Sort);
         Debug.Log("[Map] Layers done.");
     }

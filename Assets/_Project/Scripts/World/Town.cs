@@ -9,7 +9,8 @@ using UnityEngine.Rendering.Universal;
 [DefaultExecutionOrder(-50)]
 public class Town : MonoBehaviour
 {
-    const string Evening = "Ashford_FirstEvening", Day = "Ashford_Day", Found = "Place_Village";
+    public const string Evening = "Ashford_FirstEvening", Day = "Ashford_Day";
+    const string Found = "Place_Village";
 
     public Light2D sky;
     public Color dayColor = Color.white, nightColor = new Color(0.5f, 0.5f, 0.72f);
