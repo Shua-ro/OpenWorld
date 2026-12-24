@@ -25,6 +25,7 @@ public class ScreenBox : MonoBehaviour
     public Vector2 plateSize = new Vector2(208f, 96f);
 
     const float DividerWidth = 136f, DividerTop = 35f, LinePause = 0.35f;
+    const float Rest = 1f; // seconds without keys after it opens, and again once all lines are there: quick presses must not close it unread
     const float TitleFoot = 27f, FirstFoot = 53f, LineStep = 18f, LastFoot = 25f; // where the letters stand, from the top of the box; the last from its bottom
     const int Short = 3; // lines; behind more of them the plate is twice as dense, or the world shows through the words
     const float Gap = 9f, ColumnGap = 10f;
@@ -39,7 +40,7 @@ public class ScreenBox : MonoBehaviour
 
     public bool IsOpen => canvas != null;
 
-    /// <summary>Done when the player has read it. The dialogue key first shows all lines, then closes it.</summary>
+    /// <summary>Done when the player has read it. The dialogue key first shows all lines. When the hint under the box comes, it closes it.</summary>
     public IEnumerator Play(string title, params string[] lines)
     {
         Hide();
@@ -52,21 +53,31 @@ public class ScreenBox : MonoBehaviour
         foreach (var row in rows) row.SetActive(false);
         Sfx.Play(Sound.WindowOpen);
 
+        var hint = Write(GameInput.InteractKey + "  Continue", 16f, size.y + 16f, LabelInk); // under the box
+        hint.SetActive(false);
+
         int shown = 0;
-        float wait = 0f;
+        float wait = 0f, rest = Rest;
         yield return null; // not with the key that closed the conversation
         while (IsOpen)
         {
-            bool pressed = GameInput.AdvancePressed || GameInput.ClickPressed;
-            if (shown == rows.Count) { if (pressed) break; }
+            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            rest -= dt;
+            bool pressed = rest <= 0f && (GameInput.AdvancePressed || GameInput.ClickPressed);
+            if (shown == rows.Count)
+            {
+                if (pressed) break;
+                if (rest <= 0f) hint.SetActive(true);
+            }
             else
             {
-                wait += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+                wait += dt;
                 while (shown < rows.Count && (pressed || wait >= LinePause))
                 {
                     wait -= LinePause;
                     rows[shown++].SetActive(true);
                 }
+                if (shown == rows.Count) rest = Rest;
             }
             yield return null;
         }
