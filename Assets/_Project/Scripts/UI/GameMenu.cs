@@ -40,8 +40,9 @@ public class GameMenu : MonoBehaviour
     static readonly Color SettingsSolid = new Color32(14, 18, 34, 255), SettingsClear = new Color32(14, 18, 34, 200);
 
     bool open, busyBefore;
-    int selected, deleting = -1, cameFrom; // cameFrom: the row that opened the settings
-    Vector2 lastPointer;
+    int deleting = -1, cameFrom; // cameFrom: the row that opened the settings
+    readonly MenuChooser chooser = new();
+    RectTransform[] titleBoxes, pauseBoxes, settingsBoxes;
     readonly SaveFiles.State[] states = new SaveFiles.State[SaveFiles.Slots];
     readonly SaveData[] saves = new SaveData[SaveFiles.Slots];
 
@@ -58,7 +59,12 @@ public class GameMenu : MonoBehaviour
         pausePanel.SetActive(false);
         settingsPanel.SetActive(false);
         AddGraphicsRow();
+        titleBoxes = Boxes(titleRows);
+        pauseBoxes = Boxes(pauseRows);
+        settingsBoxes = Boxes(settingsRows);
     }
+
+    static RectTransform[] Boxes(Row[] rows) => Array.ConvertAll(rows, r => r.box);
 
     // A copy of the Screen row under it, so the built menu in the Bootstrap scene stays as it is.
     void AddGraphicsRow()
@@ -87,8 +93,7 @@ public class GameMenu : MonoBehaviour
     {
         PickedSlot = -1;
         ReadSlots();
-        selected = Newest();
-        lastPointer = GameInput.PointerPosition;
+        chooser.Begin(Newest());
         Show(titlePanel);
         ScreenFade.Set(0f); // the panel covers everything itself
         while (PickedSlot < 0)
@@ -130,25 +135,25 @@ public class GameMenu : MonoBehaviour
             return;
         }
 
-        bool filled = selected < saves.Length && states[selected] != SaveFiles.State.Empty;
-        bool overDelete = filled && Over(titleRows[selected].delete.rectTransform);
-        if (filled && (GameInput.DeletePressed || (overDelete && GameInput.ClickPressed))) { deleting = selected; Draw(); Sfx.Play(Sound.Click); return; }
+        bool filled = chooser.Selected < saves.Length && states[chooser.Selected] != SaveFiles.State.Empty;
+        bool overDelete = filled && Over(titleRows[chooser.Selected].delete.rectTransform);
+        if (filled && (GameInput.DeletePressed || (overDelete && GameInput.ClickPressed))) { deleting = chooser.Selected; Draw(); Sfx.Play(Sound.Click); return; }
 
-        if (!Choose(titleRows)) return;
-        if (selected == saves.Length) { OpenSettings(); return; }
-        if (selected > saves.Length) { Quit(); return; }
-        if (saves[selected] == null && states[selected] != SaveFiles.State.Empty) { Sfx.Play(Sound.Refused); return; } // only Delete works on it
+        if (!chooser.Choose(titleBoxes, Draw)) return;
+        if (chooser.Selected == saves.Length) { OpenSettings(); return; }
+        if (chooser.Selected > saves.Length) { Quit(); return; }
+        if (saves[chooser.Selected] == null && states[chooser.Selected] != SaveFiles.State.Empty) { Sfx.Play(Sound.Refused); return; } // only Delete works on it
         Sfx.Play(Sound.Click);
-        PickedSave = saves[selected];
-        PickedSlot = selected;
+        PickedSave = saves[chooser.Selected];
+        PickedSlot = chooser.Selected;
     }
 
     void AnimateAltar()
     {
-        bool slot = selected < saves.Length;
+        bool slot = chooser.Selected < saves.Length;
         glow.enabled = air.enabled = slot;
         air.sprite = airFrames[(int)(Time.unscaledTime * 8f) % airFrames.Length];
-        hero.enabled = slot && saves[selected] != null && deleting < 0;
+        hero.enabled = slot && saves[chooser.Selected] != null && deleting < 0;
         ShowHero(heroFrames[(int)(Time.unscaledTime * 8f) % heroFrames.Length]);
     }
 
@@ -167,12 +172,12 @@ public class GameMenu : MonoBehaviour
             Fit();
             if (settingsPanel.activeSelf) { SettingsInput(); return; }
             if (GameInput.CancelPressed) { StartCoroutine(Resume()); return; }
-            if (!pausePanel.activeSelf || !Choose(pauseRows)) return;
-            if (selected == 0) { StartCoroutine(Resume()); return; }
-            if (selected == 1) { OpenSettings(); return; }
+            if (!pausePanel.activeSelf || !chooser.Choose(pauseBoxes, Draw)) return;
+            if (chooser.Selected == 0) { StartCoroutine(Resume()); return; }
+            if (chooser.Selected == 1) { OpenSettings(); return; }
             if (!SaveNow()) { Sfx.Play(Sound.Refused); return; } // stay, or the progress would be gone
             Sfx.Play(Sound.Click);
-            if (selected == 2) Zones.BackToTitle();
+            if (chooser.Selected == 2) Zones.BackToTitle();
             else Quit();
             return;
         }
@@ -187,8 +192,7 @@ public class GameMenu : MonoBehaviour
         if (GamePause.IsPaused || Zones.Current == null || StoryScene.Running) return;
 
         GamePause.Request(this);
-        selected = 0;
-        lastPointer = GameInput.PointerPosition;
+        chooser.Begin(0);
         SaveNow();
         Sfx.Play(Sound.WindowOpen);
         Show(pausePanel);
@@ -226,9 +230,8 @@ public class GameMenu : MonoBehaviour
     void OpenSettings()
     {
         Sfx.Play(Sound.Click);
-        cameFrom = selected;
-        selected = 0;
-        lastPointer = GameInput.PointerPosition;
+        cameFrom = chooser.Selected;
+        chooser.Begin(0);
         // The title stays underneath (it runs this); the pause menu steps aside, the game shows through.
         bool title = titlePanel.activeSelf;
         if (!title) pausePanel.SetActive(false);
@@ -243,8 +246,7 @@ public class GameMenu : MonoBehaviour
         Sfx.Play(Sound.Click);
         settingsPanel.SetActive(false);
         if (!titlePanel.activeSelf) pausePanel.SetActive(true);
-        selected = cameFrom;
-        lastPointer = GameInput.PointerPosition;
+        chooser.Begin(cameFrom);
         Draw();
     }
 
@@ -252,15 +254,15 @@ public class GameMenu : MonoBehaviour
     {
         if (GameInput.CancelPressed) { CloseSettings(); return; }
 
-        bool confirmed = Choose(settingsRows), clicked = GameInput.ClickPressed;
+        bool confirmed = chooser.Choose(settingsBoxes, Draw), clicked = GameInput.ClickPressed;
         int step = GameInput.MenuRightPressed ? 1 : GameInput.MenuLeftPressed ? -1 : 0;
-        if (clicked && selected < 3)
+        if (clicked && chooser.Selected < 3)
         {
-            if (Over(settingsRows[selected].top.rectTransform)) step = -1;
-            else if (Over(settingsRows[selected].bottom.rectTransform)) step = 1;
+            if (Over(settingsRows[chooser.Selected].top.rectTransform)) step = -1;
+            else if (Over(settingsRows[chooser.Selected].bottom.rectTransform)) step = 1;
         }
 
-        if (selected == 0)
+        if (chooser.Selected == 0)
         {
             int before = GameSettings.Volume, volume = before + step;
             for (int i = 0; clicked && i < volumePips.Length; i++)
@@ -268,9 +270,9 @@ public class GameMenu : MonoBehaviour
             volume = Mathf.Clamp(volume, 0, GameSettings.MaxVolume);
             if (volume != before) { GameSettings.Volume = volume; Sfx.Play(Sound.Click); } // hear how loud it is now
         }
-        else if (selected == 1 && (step != 0 || confirmed)) { GameSettings.ToggleFullscreen(); Sfx.Play(Sound.Click); }
-        else if (selected == 2 && (step != 0 || confirmed)) { GameSettings.HighGraphics = !GameSettings.HighGraphics; Sfx.Play(Sound.Click); }
-        else if (selected == 3 && confirmed) { CloseSettings(); return; }
+        else if (chooser.Selected == 1 && (step != 0 || confirmed)) { GameSettings.ToggleFullscreen(); Sfx.Play(Sound.Click); }
+        else if (chooser.Selected == 2 && (step != 0 || confirmed)) { GameSettings.HighGraphics = !GameSettings.HighGraphics; Sfx.Play(Sound.Click); }
+        else if (chooser.Selected == 3 && confirmed) { CloseSettings(); return; }
 
         DrawSettings(); // every frame: the screen changes a frame later, and Alt+Enter does it too
     }
@@ -279,12 +281,12 @@ public class GameMenu : MonoBehaviour
     {
         for (int i = 0; i < 3; i++)
         {
-            bool on = i == selected;
+            bool on = i == chooser.Selected;
             settingsRows[i].top.enabled = settingsRows[i].bottom.enabled = on;
             settingsRows[i].action.color = on ? Hot : Dim;
         }
         int volume = GameSettings.Volume;
-        for (int i = 0; i < volumePips.Length; i++) volumePips[i].color = i >= volume ? Grey : selected == 0 ? Cyan : Dim;
+        for (int i = 0; i < volumePips.Length; i++) volumePips[i].color = i >= volume ? Grey : chooser.Selected == 0 ? Cyan : Dim;
         settingsRows[0].action.text = volume == 0 ? "Off" : volume.ToString();
         settingsRows[1].action.text = GameSettings.Fullscreen ? "Fullscreen" : "Window";
         settingsRows[2].action.text = GameSettings.HighGraphics ? "High" : "Low";
@@ -304,26 +306,7 @@ public class GameMenu : MonoBehaviour
     // Whole screen pixels per art pixel, like the pixel-perfect camera.
     void Fit() => scaler.scaleFactor = Mathf.Max(1, Mathf.Min(Screen.width / 640, Screen.height / 360));
 
-    static bool Over(RectTransform box) => RectTransformUtility.RectangleContainsScreenPoint(box, GameInput.PointerPosition, null);
-
-    /// <summary>Moves the choice with keys or mouse. True = confirmed.</summary>
-    bool Choose(Row[] rows)
-    {
-        int before = selected;
-        if (GameInput.MenuDownPressed) selected = (selected + 1) % rows.Length;
-        if (GameInput.MenuUpPressed) selected = (selected + rows.Length - 1) % rows.Length;
-
-        // The mouse only chooses when it moves or clicks, so it doesn't fight the keys.
-        bool clicked = GameInput.ClickPressed, confirmed = GameInput.AdvancePressed;
-        if (clicked || GameInput.PointerPosition != lastPointer)
-        {
-            lastPointer = GameInput.PointerPosition;
-            for (int i = 0; i < rows.Length; i++)
-                if (Over(rows[i].box)) { selected = i; confirmed |= clicked; }
-        }
-        if (selected != before) { Draw(); if (!confirmed) Sfx.Play(Sound.MenuMove); }
-        return confirmed;
-    }
+    static bool Over(RectTransform box) => MenuChooser.Over(box);
 
     void Draw()
     {
@@ -332,7 +315,7 @@ public class GameMenu : MonoBehaviour
         for (int i = 0; i < rows.Length; i++)
         {
             Row row = rows[i];
-            bool on = i == selected;
+            bool on = i == chooser.Selected;
             if (row.border != null) row.border.color = !on ? Grey : deleting == i ? Red : Cyan;
             row.middle.color = on ? Hot : Dim;
             if (title && i < saves.Length) DrawSlot(row, i, on);
