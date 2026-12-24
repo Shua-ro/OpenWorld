@@ -10,6 +10,7 @@ public class DialogueData : ScriptableObject
 {
     [Tooltip("Esc does not close it: the story needs all of it.")] public bool mustFinish;
     [Tooltip("Spoken in the dark: hers is a dark shape, his is very dark.")] public bool inTheDark;
+    [Tooltip("Above 0: every line goes on by itself after this many seconds, keys do nothing and the game doesn't stop.")] public float goesOnAfter;
     public DialogueLine[] lines = new DialogueLine[0];
 }
 

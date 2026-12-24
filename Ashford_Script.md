@@ -29,7 +29,7 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 
 *(Part 1 rewritten and LOCKED by the user on 2026-12-24, to slow the story down.)*
 
-**1. The square.** The light fades. A dark, overgrown courtyard, silent. He walks through a narrow arch, past the guards, into the busy square. The player has control, but he only WALKS: movement is slower during this scene (user, 2026-12-24), and normal again when it ends. Three spots give him a short thought when he comes close, in any order.
+**1. The square.** The light fades. A dark, overgrown courtyard, silent. He walks through a narrow arch, past the guards, into the busy square. The player has control, but he only WALKS: movement is slower during this scene (user, 2026-12-24), and normal again when it ends. Three spots give him a short thought when he comes close, in any order. A small yellow arrow shows the way to each until he has had the thought (user, 2026-12-24).
 
 *The well:*
 > **[Name]:** (The well. There's a coin at the bottom nobody can reach.)
@@ -43,7 +43,14 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > **[Name]:** (The crooked lamp. Still on.)
 > **[Name]:** (Give it an hour.)
 
-*After the third one he stops. Blank shock (normal portrait, no close-up: user, 2026-12-24). Before his lines a memory flash: for about two seconds the square is a bright day, full of people, as he remembers it; then a hard cut back to the night, silent and empty (user, 2026-12-24). The noise of the crowd fades out, and the people are gone while the two of them talk (user, 2026-12-24); they are back when the scene ends.*
+*After the third one he stops. The noise of the crowd fades out.*
+> **[Name]:** (...Wait.)
+> **[Name]:** (Is this really the game I know?)
+
+*User's playtest 2026-12-24; the two thoughts above are not confirmed yet. As the second one closes, the world changes around him without a cut: the people of the evening fade, the light turns in about 1.6 seconds into a bright day full of people, as he remembers it, and the crowd is heard again. It stays clear for about 4 seconds. His thought in it goes by itself, no key needed (line by the user):*
+> **[Name]:** (This is exactly how I remember it.)
+
+*Then in about 0.9 seconds back to the night, silent and empty: first the sound, then the people, then the light. Changed after the playtest, not confirmed yet: it replaces the hard cut the user had picked earlier, because the transition felt clunky. The people are gone while the two of them talk (user, 2026-12-24); they are back when the scene ends. After a short silence, blank shock (normal portrait, no close-up: user, 2026-12-24).*
 > **[Name]:** (...I've stood here a thousand times.)
 > **[Name]:** (No. I haven't.)
 > **[Name]:** (...Not like this.)

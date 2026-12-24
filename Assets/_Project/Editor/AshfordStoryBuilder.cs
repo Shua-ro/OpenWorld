@@ -57,9 +57,9 @@ public static class AshfordStoryBuilder
         s.start = TownBuilder.At(TownBuilder.Arrival.x, TownBuilder.Arrival.y);
         s.spots = new[]
         {
-            Spot("Ashford_SawWell", 13.41f, 11.04f, 14.99f, 11.9f, 1.1f, "Ashford_1_Well", "(The well. There's a coin at the bottom nobody can reach.)", "(...It's there.)"),
-            Spot("Ashford_SawBakery", 6.4f, 7.6f, 9.2f, 8.4f, 1.25f, "Ashford_1_Bakery", "(The bakery.)", "(...It smells like bread. It never smelled like anything before.)"),
-            Spot("Ashford_SawLamp", 10.1f, 11.3f, 10.5f, 11.5f, 1.1f, "Ashford_1_Lamp", "(The crooked lamp. Still on.)", "(Give it an hour.)"),
+            Marked(new Vector2(14.2f, 12.35f), Spot("Ashford_SawWell", 13.41f, 11.04f, 14.99f, 11.9f, 1.1f, "Ashford_1_Well", "(The well. There's a coin at the bottom nobody can reach.)", "(...It's there.)")),
+            Marked(new Vector2(7.62f, 15.25f), Spot("Ashford_SawBakery", 6.4f, 7.6f, 9.2f, 8.4f, 1.25f, "Ashford_1_Bakery", "(The bakery.)", "(...It smells like bread. It never smelled like anything before.)")),
+            Marked(new Vector2(10.4f, 12.8f), Spot("Ashford_SawLamp", 10.1f, 11.3f, 10.5f, 11.5f, 1.1f, "Ashford_1_Lamp", "(The crooked lamp. Still on.)", "(Give it an hour.)")),
         };
         s.inTheWay = new[] { town.Find("Things"), town.Find("Buildings") };
 
@@ -98,6 +98,9 @@ public static class AshfordStoryBuilder
 
         // No face: the close-up is on the screen.
         // "shocked" is the nearest there is to a blank shock
+        s.leadTalk = Talk("Ashford_1_Wait", ("You", "confused", "(...Wait.)"), ("You", "confused", "(Is this really the game I know?)"));
+        s.memoryTalk = Talk("Ashford_1_Memory", ("You", "serious", "(This is exactly how I remember it.)"));
+        s.memoryTalk.goesOnAfter = 1.7f;
         s.shockTalk = Talk("Ashford_1_Shock", ("You", "shocked", "(...I've stood here a thousand times.)"), ("You", "shocked", "(No. I haven't.)"), ("You", "shocked", "(...Not like this.)"));
         s.voiceTalk = Talk("Ashford_2_Elda", // her name in the file's name: the box gives "???" her voice
             ("???", "shop_smile", "You must be new here."),
@@ -411,6 +414,9 @@ public static class AshfordStoryBuilder
     static Vector2 Feet(float x, float y) => (Vector2)TownBuilder.At(x, y) + Vector2.up * TownBuilder.HeroRoot;
 
     // left, top, right, bottom on the layout; near = how close his feet must come.
+    // The arrow's place is in the world, over the thing's picture.
+    static AshfordScene.Spot Marked(Vector2 at, AshfordScene.Spot spot) { spot.mark = at; return spot; }
+
     static AshfordScene.Spot Spot(string flag, float left, float top, float right, float bottom, float near, string talk, params string[] thoughts) => new AshfordScene.Spot
     {
         flag = flag,

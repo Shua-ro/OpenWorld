@@ -25,6 +25,7 @@ public class AshfordScene : StoryScene
         public string flag;          // he has had this thought
         public Rect at;              // the thing, on the ground
         public float near;           // his feet, so far from it
+        public Vector2 mark;         // the tip of the yellow arrow over it
         public DialogueData thought;
     }
 
@@ -47,8 +48,16 @@ public class AshfordScene : StoryScene
     public CrowdNoise crowd;
     public Town town;
 
+    [Header("The memory: he stands still and the world changes around him (seconds)")]
+    public float crowdGoesQuiet = 1.2f;
+    public float intoTheDay = 1.6f, dayStays = 4f, backToNight = 0.9f, silenceAfter = 0.8f;
+    [Tooltip("The crowd is heard so much before the day is seen, and gone so much before the night.")] public float crowdFirst = 0.25f;
+    [Tooltip("When in the clear day his thought comes.")] public float thoughtAfter = 0.4f;
+    [Tooltip("The light over the picture halfway into the day.")] [Range(0f, 1f)] public float glare = 0.1f;
+
     [Header("Words")]
-    public DialogueData shockTalk;
+    public DialogueData leadTalk;
+    public DialogueData memoryTalk, shockTalk;
     public DialogueData voiceTalk, nameTalk, coldTalk, wordTalk, guardTalk, questionTalk, stoneTalk;
 
     const float Feet = 0.4375f;          // his root is this far over them
@@ -91,6 +100,7 @@ public class AshfordScene : StoryScene
             if (Hero != null && fromTheStone) Waypoint.MovePlayer(start);
             yield return null;
         }
+        markers = SpotMarkers.Open(spots.Length, i => StoryFlags.Has(spots[i].flag) ? null : spots[i].mark);
         yield return Careful(Play());
         yield return Finish();
     }
@@ -102,6 +112,7 @@ public class AshfordScene : StoryScene
     void GiveBack()
     {
         mine = false;
+        if (markers != null) Destroy(markers.gameObject);
         PeopleWalk = false;
         if (Hero != null && Hero.Movement != null) Hero.Movement.Lead(Vector2.zero);
         ShowHud();
@@ -128,11 +139,12 @@ public class AshfordScene : StoryScene
             StoryFlags.Set(here.flag);
             yield return Wait(0.25f);
         }
-        yield return Wait(0.9f);
-        crowd.Silence(1.4f);
-        yield return Wait(1.7f);
-        yield return Memory();
-        yield return Wait(1.6f);
+        yield return MakeRoom();
+        crowd.Silence(crowdGoesQuiet);
+        yield return Wait(crowdGoesQuiet * 0.6f);
+        yield return Say(leadTalk);
+        yield return Memory(); // at once: the last thought is still fading
+        yield return Wait(silenceAfter);
         yield return Say(shockTalk);
         yield return Wait(1.6f);
 
@@ -163,29 +175,77 @@ public class AshfordScene : StoryScene
     }
 
     MemoryLight memory;
+    SpotMarkers markers;
 
-    // The square as he knows it: a bright day, everybody about. Then, from one frame to the next, what is really there.
-    // He stands on the same spot in both, so only the world around him changes.
+    // The square as he knows it: a bright day, everybody about. Then what is really there: night, nobody, and somebody behind him.
+    // Nothing jumps and nothing ever covers the picture (the user, 2026-12-24: the cut and the full light felt clunky).
     IEnumerator Memory()
     {
         memory = MemoryLight.Open(town.look.gameObject.layer);
-        yield return memory.Glare(1f, 0.45f);
-        ShowTownspeople(false); // nobody sees it
-        PlaceThem();
-        Her.gameObject.SetActive(false);
+        crowd.Return(intoTheDay);
+        yield return Wait(crowdFirst);
+
+        // Into the day: the people of the evening go, the light comes, the people he remembers come with it.
+        bool day = false;
+        for (float t = 0f; t < 1f; t = Mathf.Min(t + Step / intoTheDay, 1f))
+        {
+            float there = Mathf.SmoothStep(0f, 1f, t);
+            town.Show(1f - there);
+            memory.Show(there, glare * Mathf.Sin(there * Mathf.PI));
+            if (!day && t >= 0.4f)
+            {
+                day = true; // nobody can be seen now
+                GatherTownspeople();
+                PeopleWalk = true;
+            }
+            Fade(townspeople, day ? Part(t, 0.42f, 1f) : 1f - Part(t, 0f, 0.38f));
+            yield return null;
+        }
         town.Show(0f);
-        memory.Begin();
-        GatherTownspeople();
-        PeopleWalk = true;
-        crowd.Return(0.5f);
-        yield return Wait(0.1f);
-        yield return memory.Glare(0f, 0.8f);
-        yield return Wait(1.7f);
+        memory.Show(1f, 0f);
+        Fade(townspeople, 1f);
+
+        float until = Time.unscaledTime + dayStays;
+        yield return Wait(thoughtAfter);
+        yield return Say(memoryTalk); // goes on by itself
+        while (Time.unscaledTime < until - crowdFirst) yield return null;
+
+        // Back: the sound first, then the people, then the light. She is there when it is night again.
+        crowd.SlipAway(crowdFirst + backToNight * 0.5f);
+        yield return Wait(crowdFirst);
+        Her.gameObject.SetActive(true);
+        for (float t = 0f; t < 1f; t = Mathf.Min(t + Step / backToNight, 1f))
+        {
+            float there = 1f - Part(t, 0.1f, 1f);
+            town.Show(1f - there);
+            memory.Show(there, 0f);
+            Fade(townspeople, 1f - Part(t, 0f, 0.6f));
+            Fade(new[] { Her.gameObject }, Part(t, 0.5f, 1f));
+            yield return null;
+        }
         EndMemory();
         ShowTownspeople(false);
-        Her.gameObject.SetActive(true);
     }
 
+    // A slow frame makes it a little longer, not jump.
+    static float Step => Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+    static float Part(float t, float from, float to) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(from, to, t));
+
+    readonly Dictionary<SpriteRenderer, float> full = new Dictionary<SpriteRenderer, float>(); // how solid each picture and shadow really is
+
+    void Fade(GameObject[] who, float there)
+    {
+        foreach (var one in who)
+            foreach (var picture in one.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                Color c = picture.color;
+                if (!full.TryGetValue(picture, out float solid)) full[picture] = solid = c.a;
+                c.a = solid * there;
+                picture.color = c;
+            }
+    }
+
+    // Everything as it is outside the memory, wherever it stopped.
     void EndMemory()
     {
         if (memory == null) return;
@@ -194,6 +254,8 @@ public class AshfordScene : StoryScene
         PeopleWalk = false;
         crowd.Cut();
         town.Show(1f);
+        Fade(townspeople, 1f);
+        Fade(new[] { Her.gameObject }, 1f);
     }
 
     // Everybody at the stop of their way that is nearest to him, but not on top of him or each other, and going on from there.
@@ -291,9 +353,10 @@ public class AshfordScene : StoryScene
 
     // ------------------------------------------------------------ where the two of them stand
 
-    // She stands beside him, behind his back. He stays where he stopped if there is room for her and nothing in front of them;
-    // otherwise the nearest place that has both. Only while nothing can be seen.
-    void PlaceThem()
+    // She will stand beside him, behind his back. He stays where he stopped if there is room for her and nothing in front of them;
+    // otherwise he walks to the nearest place that has both, before the memory: he is never moved while he can be seen.
+    // She is put there, but is only switched on when the memory ends.
+    IEnumerator MakeRoom()
     {
         Vector2 feet = HisFeet;
         float faces = Hero.Movement.lastDirection.x < 0f ? -1f : 1f;
@@ -306,7 +369,7 @@ public class AshfordScene : StoryScene
             {
                 float turn = i * 2f * Mathf.PI / around;
                 Vector2 at = feet + new Vector2(Mathf.Cos(turn), Mathf.Sin(turn)) * far;
-                if (!IsClear(at)) continue;
+                if (!IsClear(at) || far > 0f && !CanWalk(feet, at)) continue;
                 foreach (float s in new[] { -faces, faces })
                 {
                     if (!IsClear(at + Vector2.right * (s * behindHim))) continue;
@@ -316,18 +379,30 @@ public class AshfordScene : StoryScene
                 if (far > 4f) break;
             }
         }
-        if (his != feet) Waypoint.MovePlayer(his + Vector2.up * Feet);
+        yield return Wait(0.3f);
+        if (his != feet)
+        {
+            yield return WalkHero(his + Vector2.up * Feet, strollSpeed);
+            Hero.Movement.Lead(Vector2.zero);
+        }
         Hero.Movement.Face(Vector2.left * side);
-        Her.gameObject.SetActive(true);
         Her.position = his + Vector2.right * (side * behindHim);
         elda.look = Vector2.left * side;
         Pose(null);
     }
 
+    static bool CanWalk(Vector2 from, Vector2 to)
+    {
+        for (float t = 0.25f; t < 1f; t += 0.25f)
+            foreach (var c in Physics2D.OverlapBoxAll(Vector2.Lerp(from, to, t) + Vector2.up * 0.1f, new Vector2(0.5f, 0.3f), 0f))
+                if (!c.isTrigger && !c.transform.IsChildOf(Hero.transform)) return false;
+        return true;
+    }
+
     bool IsClear(Vector2 feet)
     {
         foreach (var c in Physics2D.OverlapBoxAll(feet + Vector2.up * 0.1f, new Vector2(0.5f, 0.3f), 0f))
-            if (!c.isTrigger && !c.transform.IsChildOf(Hero.transform)) return false;
+            if (!c.isTrigger && !c.transform.IsChildOf(Hero.transform) && !townspeople.Any(p => c.transform.IsChildOf(p.transform))) return false; // they will be gone
         var body = new Bounds(feet + Vector2.up * 0.5f, new Vector3(0.4f, 0.8f, 100f));
         foreach (var group in inTheWay)
             foreach (var picture in group.GetComponentsInChildren<SpriteRenderer>())

@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Ashford_3_Guard
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   mustFinish: 1
+  inTheDark: 0
+  goesOnAfter: 0
   lines:
   - speaker: Guard
     portrait: {fileID: 0}

@@ -56,6 +56,8 @@ public class DialogueSystem : MonoBehaviour
     bool typing;
     Vector2 arrowHome, thoughtArrowHome;
 
+    float read;               // seconds since the line was complete, when it goes on by itself
+    bool ByItself => data != null && data.goesOnAfter > 0f;
     bool thinking;            // this line is a thought
     float shown, rise, mix;   // how far it has come in, how far up, and from talk (0) to thought (1)
     Transform figure;         // who speaks when there is no face
@@ -119,7 +121,8 @@ public class DialogueSystem : MonoBehaviour
         if (shown <= 0f) { rise = 0f; heroFace.Hide(); otherFace.Hide(); thinkFace.Hide(); middle = Middle(); }
         if (DialogueSys != null) DialogueSys.SetActive(true);
         foreach (var g in hideWhileTalking) if (g != null) { g.alpha = 0f; g.blocksRaycasts = false; }
-        GamePause.Request(this);
+        if (!ByItself) GamePause.Request(this);
+        edges.enabled = !ByItself; // the picture goes on: only darker behind the words
         Sfx.Play(Sound.WindowOpen);
         Started?.Invoke();
         ShowLine(0);
@@ -186,7 +189,7 @@ public class DialogueSystem : MonoBehaviour
         voice = playerTalks ? Sound.VoiceHero : who == Elda ? Sound.VoiceElda : Sound.VoiceOther;
         voiceVolume = who == "Tip" || who == "Stone" ? 0f : thinking ? 0.65f : 1f; // nobody is talking
         sinceBlip = LettersPerBlip;
-        visible = 0; typing = true;
+        visible = 0; typing = true; read = 0f;
         typeTimer = shown < 1f ? -0.25f : thinking != wasThinking ? -0.15f : 0f; // the box first, then the words
         SetChoices(false);
         continueArrow.gameObject.SetActive(false);
@@ -270,14 +273,14 @@ public class DialogueSystem : MonoBehaviour
 
     // ------------------------------------------------------------ movement and light (unscaled: the game is paused)
 
-    const float ComeIn = 0.35f, GoOut = 0.2f, Change = 0.25f, Rise = 20f;
+    const float ComeIn = 0.35f, GoOut = 0.2f, Slowly = 0.6f, Change = 0.25f, Rise = 20f;
     const float HeadAt = 0.7f; // the top of the hair in a picture of a person: above it the cell is empty
 
     void Animate()
     {
         if (!DialogueSys.activeSelf) return;
         float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
-        shown = Mathf.MoveTowards(shown, IsOpen ? 1f : 0f, dt / (IsOpen ? ComeIn : GoOut));
+        shown = Mathf.MoveTowards(shown, IsOpen ? 1f : 0f, dt / (ByItself ? Slowly : IsOpen ? ComeIn : GoOut));
         if (shown <= 0f && !IsOpen) { DialogueSys.SetActive(false); return; }
         if (IsOpen) rise = Mathf.MoveTowards(rise, 1f, dt / ComeIn);
         mix = Mathf.MoveTowards(mix, thinking ? 1f : 0f, dt / Change);
@@ -355,7 +358,7 @@ public class DialogueSystem : MonoBehaviour
         bool hasChoices = data.lines[line].choices.Length > 0, asks = data.lines[line].askName && nameEntry != null;
         SetChoices(hasChoices);
         if (asks) nameEntry.Open(HeroName.Value);
-        Arrow.gameObject.SetActive(!hasChoices && !asks);
+        Arrow.gameObject.SetActive(!hasChoices && !asks && !ByItself);
     }
 
     void Next()
@@ -407,7 +410,7 @@ public class DialogueSystem : MonoBehaviour
         Animate();
         if (!IsOpen || Time.frameCount == openedFrame) return;
 
-        if (GameInput.CancelPressed && !data.mustFinish) { QuitDialogue(); return; }
+        if (GameInput.CancelPressed && !data.mustFinish && !ByItself) { QuitDialogue(); return; }
 
         if (typing)
         {
@@ -420,7 +423,12 @@ public class DialogueSystem : MonoBehaviour
                 Speak();
                 if (visible >= Words.textInfo.characterCount) FinishTyping();
             }
-            if (typing && (GameInput.AdvancePressed || GameInput.ClickPressed)) { shown = rise = 1f; mix = thinking ? 1f : 0f; Draw(); FinishTyping(); }
+            if (typing && !ByItself && (GameInput.AdvancePressed || GameInput.ClickPressed)) { shown = rise = 1f; mix = thinking ? 1f : 0f; Draw(); FinishTyping(); }
+        }
+        else if (ByItself)
+        {
+            if ((read += Time.unscaledDeltaTime) >= data.goesOnAfter) Next();
+            return;
         }
         else if (nameEntry != null && nameEntry.IsOpen)
         {

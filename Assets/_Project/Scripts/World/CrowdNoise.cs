@@ -11,6 +11,7 @@ public class CrowdNoise : MonoBehaviour
     public float silentAbove = 16f, fullBelow = 13.6f;
 
     AudioSource source;
+    AudioLowPassFilter wall; // as if heard through one, while it goes dull
     float share = 1f, wanted = 1f, speed = 1f; // what the story leaves of it
 
     void Awake()
@@ -25,7 +26,16 @@ public class CrowdNoise : MonoBehaviour
     public void Silence(float seconds) => Fade(0f, seconds);
     /// <summary>Cut off, not faded.</summary>
     public void Cut() => share = wanted = source.volume = 0f;
-    public void Return(float seconds) => Fade(1f, seconds);
+    public void Return(float seconds) { Dull(false); Fade(1f, seconds); }
+    /// <summary>It gets muffled while it fades, like something slipping away.</summary>
+    public void SlipAway(float seconds) { Dull(true); Fade(0f, seconds); }
+
+    void Dull(bool on)
+    {
+        if (wall == null && on) wall = gameObject.AddComponent<AudioLowPassFilter>();
+        if (wall != null) { wall.enabled = on; wall.cutoffFrequency = 22000f; }
+    }
+
 
     void Fade(float to, float seconds)
     {
@@ -36,6 +46,7 @@ public class CrowdNoise : MonoBehaviour
     void Update()
     {
         share = Mathf.MoveTowards(share, wanted, speed * Time.unscaledDeltaTime);
+        if (wall != null && wall.enabled) wall.cutoffFrequency = Mathf.Lerp(400f, 9000f, share * share);
         if (Player.Instance == null || Zones.Travelling) { source.volume = 0f; return; }
         float near = Mathf.InverseLerp(silentAbove, fullBelow, Player.Instance.transform.position.y);
         source.volume = Mathf.MoveTowards(source.volume, near * share, 2f * Time.unscaledDeltaTime);

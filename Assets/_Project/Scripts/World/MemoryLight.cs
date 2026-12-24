@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -6,7 +5,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Makes the picture look like something remembered: warmer, more colourful, and it fades into light at the edges.
-/// <see cref="Glare"/> is the light it comes out of. Everything is made here and goes with <see cref="Close"/>.
+/// It comes and goes by <see cref="Show"/>. Everything is made here and goes with <see cref="Close"/>.
 /// </summary>
 public class MemoryLight : MonoBehaviour
 {
@@ -17,6 +16,7 @@ public class MemoryLight : MonoBehaviour
     Texture2D haze;
     Image glare;
     RawImage edges;
+    Volume volume;
 
     /// <summary>The layer is the one of the zone's own camera filters.</summary>
     public static MemoryLight Open(int layer)
@@ -24,7 +24,7 @@ public class MemoryLight : MonoBehaviour
         var go = new GameObject("MemoryLight", typeof(Canvas)) { layer = layer };
         var canvas = go.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 29000; // over every menu, under ScreenFade
+        canvas.sortingOrder = 40; // under the thought he has meanwhile
         return go.AddComponent<MemoryLight>();
     }
 
@@ -48,9 +48,11 @@ public class MemoryLight : MonoBehaviour
 
         edges = Whole<RawImage>("Edges");
         edges.texture = haze;
-        edges.enabled = false;
         glare = Whole<Image>("Glare");
-        glare.color = new Color(Light.r, Light.g, Light.b, 0f);
+        volume = gameObject.AddComponent<Volume>();
+        volume.priority = 100f; // over the zone's own
+        volume.sharedProfile = look;
+        Show(0f, 0f);
     }
 
     T Whole<T>(string called) where T : Graphic
@@ -65,28 +67,13 @@ public class MemoryLight : MonoBehaviour
         return part;
     }
 
-    /// <summary>From here on the picture is a memory. Call it when the glare covers everything.</summary>
-    public void Begin()
+    /// <summary>How far the picture is a memory (0 to 1), and how much light lies over all of it.</summary>
+    public void Show(float strength, float light)
     {
-        edges.enabled = true;
-        var v = gameObject.AddComponent<Volume>();
-        v.priority = 100f; // over the zone's own
-        v.sharedProfile = look;
-    }
-
-    /// <summary>1 = nothing but light, 0 = none.</summary>
-    public IEnumerator Glare(float to, float seconds)
-    {
-        Color c = glare.color;
-        float from = c.a;
-        for (float t = 0f; t < seconds; t += Time.unscaledDeltaTime)
-        {
-            c.a = Mathf.SmoothStep(from, to, t / seconds);
-            glare.color = c;
-            yield return null;
-        }
-        c.a = to;
-        glare.color = c;
+        volume.enabled = strength > 0f;
+        volume.weight = strength;
+        edges.color = new Color(1f, 1f, 1f, strength);
+        glare.color = new Color(Light.r, Light.g, Light.b, light);
     }
 
     /// <summary>Gone in this very frame.</summary>

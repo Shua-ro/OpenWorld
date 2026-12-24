@@ -1,3 +1,5 @@
+**FLASHBACK DONE** (commit: "Ashford part 1: the memory comes and goes without a cut"). Video: `Tools/Redesign/Elda_Shop/game/flashback.mp4` (no sound in it), strip: `game/flashback_strip.png`.
+
 # Slower story, ROUND 2 (Ashford parts 5 to 8, before the dungeon)
 Started 2026-12-24 21:21. Words and staging: `Ashford_Script.md` only. How it works: ARCHITECTURE.md, "Elda's shop".
 
@@ -45,3 +47,11 @@ A part starts again from its beginning: 5b goes back to the door being locked (p
 - By ear: no sound was listened to.
 - A real New Game in one go (the full run started in Ashford, before part 1).
 - Controller, a built .exe, other window sizes.
+
+## After the playtest (2026-12-24, late evening)
+- **Flashback:** two thoughts lead into it, the world changes around him in 1.6 s, 4 s clear day, 0.9 s back, 0.8 s of silence. No cut, no full light. His thought in it goes by itself; the user changed it to "(This is exactly how I remember it.)". The lengths are fields of `AshfordScene`, "The memory".
+- The soft light in the middle is 10%, not 35%: with 35% the picture got much brighter than the day itself, which looked like a flash.
+- He is never moved while he can be seen: if Elda has no room behind him, he walks a few steps before the thoughts. She fades in with the night.
+- **Yellow arrows** over the well, the bakery and the crooked lamp (asked by the user): at the edge of the screen when the place is outside, gone after the thought. Picture: `game/arrows.png`.
+- Checked in Play, no console errors: two different last places (lamp, bakery), High and Low, about 14 ms a frame in both; bag, map, F, dash, W, skills, Esc and Shift pressed all through the memory on Low: nothing opened, nothing hung, afterwards night, nobody there, Elda behind him, all pictures solid again. Not checked: the sound by ear; a walk to all three arrows by hand.
+- **Green edge:** taken out of `Swordsman_Faces.png` with `Elda_Actions/degreen.py`; alpha, size and eyes unchanged. The other `Swordsman_*.png` show the old hero, have no rim and were left alone. Before and after: `game/portrait_green_edge.png`.
