@@ -12,7 +12,7 @@ using UnityEngine.Tilemaps;
 /// <summary>
 /// Tools > OpenWorld > World Kit > 10. Build First Dungeon
 /// Builds the DGrade scene from the room list below: floor, walls, collision, torches, slimes, chest, potions and the boss (BossBuilder).
-/// The walls draw themselves around the rooms: to change the layout, edit Rooms / Doors and build again.
+/// The walls draw themselves around the rooms: to change the layout, edit Rooms / Ways and build again.
 /// It replaces World, DungeonProps, DungeonThings and DungeonLights in that scene; anything else you put there stays.
 /// Also makes the Chest, HealthPotion and FloatingText prefabs, and adds the altar and the camp chest to the forest road.
 /// </summary>
@@ -27,21 +27,19 @@ public static class DungeonBuilder
     const string PotionArt = "Assets/_Project/Art/Items/HealthPotion.png";
     const string PotionName = "Health Potion";
 
-    // Floor cells, both corners included. y goes up.
-    static readonly RectInt[] Rooms =
-    {
-        Area(15, 0, 24, 6),    // entrance
-        Area(13, 9, 26, 17),   // hall
-        Area(5, 10, 11, 15),   // store
-        Area(28, 10, 35, 15),  // treasure
-        Area(16, 20, 23, 24),  // safe room
-        Area(11, 27, 28, 36),  // boss room
-    };
-    // Above a doorway in a side wall there must be room for a wall 2 tiles high.
-    static readonly RectInt[] Doors =
-    {
-        Area(19, 7, 20, 8), Area(12, 12, 12, 13), Area(27, 12, 27, 13), Area(22, 18, 23, 19), Area(19, 25, 20, 26),
-    };
+    // Layout "A2, the bends": the drawing and its checks are in Tools/Redesign/Dungeon/layouts.py.
+    // Floor cells, both corners included. y goes up. Every room and every way is one piece of the map.
+    static readonly RectInt Entrance = Area(0, 0, 8, 5), Corner1 = Area(1, 9, 8, 14), Hall = Area(14, 8, 24, 15), SideWest = Area(-7, 18, -2, 21),
+        SideNorth = Area(12, 21, 17, 24), SideEast = Area(32, 8, 36, 11), Corner3 = Area(20, 20, 27, 25), Safe = Area(32, 20, 39, 24), Boss = Area(27, 32, 44, 41);
+    static readonly RectInt[] Rooms = { Entrance, Corner1, Hall, SideWest, SideNorth, SideEast, Corner3, Safe, Boss };
+
+    // The ways between them. Above a way in a side wall there must be room for a wall 2 tiles high.
+    static readonly RectInt ToCorner1 = Area(3, 6, 5, 8), West1 = Area(-4, 10, 0, 12), West2 = Area(-4, 13, -2, 17), ToHall = Area(9, 10, 13, 12),
+        ToNorth = Area(15, 16, 17, 20), ToCorner3 = Area(21, 16, 23, 19), ToEast = Area(25, 9, 31, 11), ToSafe = Area(28, 21, 31, 23),
+        ToBoss = Area(34, 25, 37, 29), BossDoor = Area(34, 30, 37, 31);
+    static readonly RectInt[] Ways = { ToCorner1, West1, West2, ToHall, ToNorth, ToCorner3, ToEast, ToSafe, ToBoss, BossDoor };
+
+    static readonly Vector2 Altar = new(4.5f, 1.8f), Spawn = new(4.5f, 3.6f);
 
     static readonly Color StoneLight = new Color(0.60f, 0.58f, 0.66f), ThingLight = new Color(0.88f, 0.86f, 0.92f);
     static readonly Color Torchlight = new Color(1f, 0.62f, 0.34f), AltarLight = new Color(0.35f, 0.8f, 0.9f);
@@ -74,7 +72,7 @@ public static class DungeonBuilder
 
         var spawn = scene.GetRootGameObjects().FirstOrDefault(g => g.CompareTag("RespawnPoint"));
         if (spawn == null) spawn = new GameObject("SpawnPoint") { tag = "RespawnPoint" };
-        spawn.transform.position = new Vector3(20f, 4.2f);
+        spawn.transform.position = Spawn;
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene); // this also bakes its minimap
@@ -95,7 +93,7 @@ public static class DungeonBuilder
         collision.gameObject.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
 
         var floor = new HashSet<Vector2Int>();
-        foreach (var area in Rooms.Concat(Doors)) foreach (var p in area.allPositionsWithin) floor.Add(p);
+        foreach (var area in Rooms.Concat(Ways)) foreach (var p in area.allPositionsWithin) floor.Add(p);
         var low = new HashSet<Vector2Int>(floor.Select(p => p + Vector2Int.up).Where(p => !floor.Contains(p)));                      // brick, on the floor
         var high = new HashSet<Vector2Int>(low.Select(p => p + Vector2Int.up).Where(p => !floor.Contains(p) && !low.Contains(p)));    // brick with the wall's top edge
         bool Floor(int x, int y) => floor.Contains(new Vector2Int(x, y));
@@ -167,7 +165,7 @@ public static class DungeonBuilder
         if (holes > 0) Debug.LogError($"[Dungeon] The collision has {holes} holes.");
 
         // Black behind everything, not touched by torchlight.
-        Dark(world, new Vector2(20f, 19f), new Vector2(120f, 100f), -200);
+        Dark(world, new Vector2(18f, 20f), new Vector2(120f, 100f), -200);
     }
 
     static void Dark(Transform world, Vector2 at, Vector2 size, int order)
@@ -215,22 +213,22 @@ public static class DungeonBuilder
                skull = SheetSprite(9, 7), bone = SheetSprite(9, 6), pillar = SheetSprite(7, 8);
 
         foreach (var at in Torches) Flat(parent, "Torch", torch, at + new Vector2(0f, 0.4f), -60);
-        foreach (var at in new Vector2[] { new(18.4f, 25.9f), new(21.6f, 25.9f), new(15.2f, 37.9f), new(24.8f, 37.9f) }) Flat(parent, "Banner", banner, at, -60);
-        foreach (var at in new Vector2[] { new(22.6f, 24.2f), new(12f, 28.7f) }) Flat(parent, "Skull", skull, at, -60);
-        foreach (var at in new Vector2[] { new(22f, 20.8f), new(27.5f, 36f) }) Flat(parent, "Bone", bone, at, -60);
+        foreach (var at in new Vector2[] { new(31.2f, 42.9f), new(40.8f, 42.9f) }) Flat(parent, "Banner", banner, at, -60);
+        foreach (var at in new Vector2[] { new(7.6f, 13.6f), new(26.6f, 20.7f), new(28f, 33.7f) }) Flat(parent, "Skull", skull, at, -60);
+        foreach (var at in new Vector2[] { new(15f, 8.8f), new(38.6f, 20.7f), new(43.5f, 41f) }) Flat(parent, "Bone", bone, at, -60);
 
-        foreach (var at in new Vector2[] { new(15, 11), new(25, 11), new(15, 15), new(25, 15) }) // none in the boss room: it rushes from wall to wall
+        foreach (var at in new Vector2[] { new(17f, 9.4f), new(22f, 9.4f) }) // none in the boss room: it rushes from wall to wall
             Solid(parent, "Pillar", pillar, at, new Vector2(0.95f, 0.45f), DimProp);
-        foreach (var at in new Vector2[] { new(5.6f, 15.1f), new(6.5f, 15.2f), new(5.6f, 14.2f) }) Solid(parent, "Barrel", barrel, at, new Vector2(0.45f, 0.3f), DimProp);
-        Solid(parent, "Pot", pot, new Vector2(7.5f, 15.3f), new Vector2(0.4f, 0.25f), DimProp);
+        foreach (var at in new Vector2[] { new(35.5f, 11.1f), new(36.4f, 11.2f), new(36.4f, 10.3f), new(-1.6f, 21.1f) }) Solid(parent, "Barrel", barrel, at, new Vector2(0.45f, 0.3f), DimProp);
+        Solid(parent, "Pot", pot, new Vector2(34.6f, 11.3f), new Vector2(0.4f, 0.25f), DimProp);
     }
 
     // The wall behind each torch starts 2 tiles above the floor's top row.
     static readonly Vector2[] Torches =
     {
-        new(17.5f, 7.8f), new(22.5f, 7.8f), new(15.5f, 18.8f), new(20.5f, 18.8f), new(25.5f, 18.8f), new(8.5f, 16.8f),
-        new(30.5f, 16.8f), new(33.5f, 16.8f), new(17.5f, 25.8f), new(22.5f, 25.8f),
-        new(13.5f, 37.8f), new(17f, 37.8f), new(23f, 37.8f), new(26.5f, 37.8f),
+        new(1.5f, 6.8f), new(7f, 6.8f), new(2.5f, 15.8f), new(6.5f, 15.8f), new(19.5f, 16.8f), new(-4.5f, 22.8f), new(14.5f, 25.8f), new(34.5f, 12.8f),
+        new(22f, 26.8f), new(26f, 26.8f), new(33f, 25.8f), new(39f, 25.8f),
+        new(29.5f, 42.8f), new(33.5f, 42.8f), new(38.5f, 42.8f), new(42.5f, 42.8f),
     };
 
     static void Flat(Transform parent, string name, Sprite sprite, Vector2 at, int order)
@@ -276,14 +274,18 @@ public static class DungeonBuilder
 
     static void BuildThings(Transform parent)
     {
-        WaypointBuilder.Place(parent, "Waypoint_ToRoad", new Vector3(20f, 2.25f), "the forest road", "WorldMap", "Waypoint_ToDungeon");
-        PlaceChest(parent, new Vector2(32f, 14.8f), "Dungeon1", "Assets/_Project/Prefabs/Items/Weapons/sword_lvl2.prefab");
-        foreach (var at in new Vector2[] { new(6.6f, 11.8f), new(17f, 23.8f) }) Put(parent, PotionPath, at);
-        foreach (var at in new Vector2[] { new(17, 13.3f), new(23, 14.3f), new(20, 14.3f), new(8.5f, 13.3f), new(32, 12.8f), new(33.5f, 12.3f) })
-            Put(parent, "Assets/_Project/Prefabs/Enemy/slime.prefab", at);
-        RectInt boss = Rooms[^1];
-        BossBuilder.Place(parent, new Rect(boss.x, boss.y, boss.width, boss.height), new Vector2(20f, boss.y));
+        WaypointBuilder.Place(parent, "Waypoint_ToRoad", Altar, "the forest road", "WorldMap", "Waypoint_ToDungeon");
+        PlaceChest(parent, new Vector2(13.5f, 23.8f), "Dungeon1", "Assets/_Project/Prefabs/Items/Weapons/sword_lvl2.prefab");
+        foreach (var at in new Vector2[] { new(-5.5f, 20.5f), new(38.5f, 22.5f) }) Put(parent, PotionPath, at);
+        Slimes(parent, new(6.5f, 11.5f), new(4.5f, 13.5f));
+        Slimes(parent, new(17.5f, 13.5f), new(21.5f, 12.5f));
+        Slimes(parent, new(22.5f, 23.5f), new(25.5f, 22.5f));
+        Slimes(parent, new(-3.5f, 20.5f), new(15.5f, 22.5f)); // the side rooms
+        BossBuilder.Place(parent, new Rect(Boss.x, Boss.y, Boss.width, Boss.height), new Vector2(BossDoor.center.x, Boss.y), BossDoor.width);
     }
+
+    static Health[] Slimes(Transform parent, params Vector2[] places) =>
+        places.Select(at => Put(parent, "Assets/_Project/Prefabs/Enemy/slime.prefab", at).GetComponentInChildren<Health>()).ToArray();
 
     static GameObject Put(Transform parent, string prefab, Vector2 at)
     {
@@ -310,7 +312,7 @@ public static class DungeonBuilder
         Global(parent, "Stone light", StoneLight, SortingLayer.layers.Where(l => stone.Contains(l.name)));
         Global(parent, "Things light", ThingLight, SortingLayer.layers.Where(l => !stone.Contains(l.name)));
         foreach (var at in Torches) Point(parent, "Torchlight", at + new Vector2(0f, 0.3f), Torchlight, 0.8f, 5f);
-        Point(parent, "Altar light", new Vector2(20f, 2.25f), AltarLight, 0.55f, 4.5f);
+        Point(parent, "Altar light", Altar, AltarLight, 0.55f, 4.5f);
     }
 
     static void Global(Transform parent, string name, Color color, IEnumerable<SortingLayer> layers)
