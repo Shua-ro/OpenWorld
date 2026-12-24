@@ -23,7 +23,8 @@ public class ClearingScene : MonoBehaviour
 
     [Header("Night")]
     public Light2D sky;
-    public Color nightColor = new Color(0.28f, 0.34f, 0.58f);
+    public Color nightColor = new Color(0.28f, 0.34f, 0.58f), dayColor = Color.white;
+    public DayNightLook look;      // camera filters and small moving things
     public GameObject nightLights; // the glow of the circle, moonlight on what matters
     public GameObject[] moonRims;  // a thin lit edge on the rock and the warp stone
 
@@ -35,6 +36,7 @@ public class ClearingScene : MonoBehaviour
     public Light2D circleLight;
     public SpriteRenderer groundText;
     public Light2D wordsLight;     // moonlight on them
+    public SpriteRenderer wordsEdge; // a pale line around them, so they can be read at night
     public Material unlit, smoke;
     public DialogueData wakeTalk, lookTalk, mistTalk, carvedTalk;
 
@@ -95,7 +97,8 @@ public class ClearingScene : MonoBehaviour
         else if (!Has(ScreenComes)) StoryFlags.Set(ScreenSeen);
 
         waker.enabled = false;
-        wordsLight.enabled = groundText.enabled = Has(Awake_);
+        groundText.enabled = Has(Awake_);
+        LightWords();
         GlowCircle(Has(Awake_) ? 0f : 1f);
         SetAsleep(firstGroup, true);
         SetAsleep(restGroup, true);
@@ -132,7 +135,8 @@ public class ClearingScene : MonoBehaviour
     void ShowTime()
     {
         bool night = !Has(Done);
-        if (sky != null) sky.color = night ? nightColor : Color.white;
+        if (sky != null) sky.color = night ? nightColor : dayColor;
+        if (look != null) look.Show(night);
         nightLights.SetActive(night);
         foreach (var rim in moonRims) rim.SetActive(night);
         SetAltars();
@@ -220,6 +224,13 @@ public class ClearingScene : MonoBehaviour
         StoryFlags.Set(Awake_); // only now: a save made before starts from the beginning
     }
 
+    // Only once they are there: it would give them away.
+    void LightWords()
+    {
+        wordsLight.enabled = groundText.enabled;
+        if (wordsEdge != null) wordsEdge.enabled = groundText.enabled;
+    }
+
     void GlowCircle(float glow)
     {
         circle.color = Color.Lerp(CircleTrace, Color.white, glow);
@@ -280,7 +291,7 @@ public class ClearingScene : MonoBehaviour
     void Update()
     {
         if (SwordTaken) rock.sprite = rockEmpty;
-        wordsLight.enabled = groundText.enabled; // it would give them away
+        LightWords();
 
         bool lit = Has(Done) || (Has(Slimes) && Has(Skilled));
         if (lit && !wasLit && ready && !Has(Done)) Sfx.Play(Sound.Arrive);
