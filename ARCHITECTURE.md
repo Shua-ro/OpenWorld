@@ -206,6 +206,7 @@ In a conversation the hero's face is on the left and the other one on the right;
 - **Thoughts:** a line that begins with "(" has no box, only his face and the words over a dark fade. Nothing to set.
 - **Who is there:** the hero from the first line on if he has one in the conversation; someone else from their first line on. Pieces of one talk less than 10 s apart keep both. Forgotten when a zone loads.
 - **"???"** as the speaker makes the face a dark shape. It shows in the next conversation without "???": in Ashford part 2 when he has turned around.
+- **In the dark:** `DialogueData.inTheDark` makes the other face a dark shape and the hero's very dark, for the whole conversation; the names stay.
 - **Someone without a face** gets a small bubble over the figure: `StoryScene.Say(talk, onLine, who)`; an `NpcDialogue` does it by itself.
 - **Movement** runs on unscaled time and never holds up a key. `QuitDialogue` lets the box fade; `CloseNow` is for death and travelling, where it must be gone at once.
 - **Light:** no flat grey any more; the picture gets darker away from the hero (or from the middle between him and a speaker with a bubble).
@@ -232,7 +233,7 @@ The outside of the town. **Tools > OpenWorld > Ashford > Build Town** (`Editor/T
 
 - **Edges:** `World/ZoneLimits` holds the size of the map. The camera stops there, and a save made outside it or inside a wall starts at the arrival spot. Dropped items that now lie in a wall move to `lostThings`. Zones without `ZoneLimits` have no such edges.
 - **Hero size:** elsewhere the hero is shown at 1.5 times his picture. Ashford is drawn for size 1, so `ZoneLimits.heroSize` sets that while he is there.
-- **Day and evening:** `World/Town` switches light, shadows and lamps. The first visit straight from the clearing is in the evening (flag `Ashford_FirstEvening`). Once he leaves (`Ashford_Day`), and in older saves, it is day.
+- **Day and evening:** `World/Town` switches light, shadows and lamps. The first visit straight from the clearing is in the evening (flag `Ashford_FirstEvening`). Once he leaves or has slept in Elda's shop (`Ashford_Day`), and in older saves, it is day.
 - **The gate:** `World/GateAura` moves the light, mist, stones, motes and portal, and dims the ground. It leads nowhere. On Low graphics the glow and its moving parts are off; the dimmed ground, the turning portal and the lamps stay.
 - **Townspeople:** `World/Townsperson` breathes and blinks. Ten, two of each design, are in the table `Routes` (`TownBuilder.cs`) and walk from stop to stop in straight lines and back, without pathfinding. They wait when the hero is in the way and turn back after 4 to 6 seconds, stand still while `StoryScene.Running`, and are switched off while off the screen. Sheets: 4 rows (down, left, right, up) of stand, breath, blink and six steps. After changing a way run `Tools/Redesign/Ashford_Town/routes_check.py`: it checks walls, props, people, doors, the story's lines and that the same person never comes closer than 7 tiles to himself.
 - **Sprite shaders:** `GroundDim` and `PlainGlow` (`Art/VFX`) show how. In Unity 6 a SpriteRenderer's colour comes from `unity_SpriteColor`, not from the vertices.
@@ -243,7 +244,7 @@ The outside of the town. **Tools > OpenWorld > Ashford > Build Town** (`Editor/T
 - **When:** `Ashford_FirstEvening` is set, `Ashford_Day` and `Ashford_MetElda` are not. The last one is set at the end. Older saves know Ashford by day and never get it. If something goes wrong inside, it still ends and gives control back.
 - **Thoughts:** the table `spots` in the builder: a place, how near his feet must come, a flag (`Ashford_SawWell`, `Ashford_SawBakery`, `Ashford_SawLamp`) and the words. Any order, each once. Closed before the first one, the scene starts at the stone again; after it, he goes on where he was with what is missing; with all three it starts at the memory.
 - **After the third thought:** `Memory()`: light covers the picture (`World/MemoryLight`), under it `Town.Show(0)` makes it day, everybody stands at the stop nearest to him and walks on (`StoryScene.PeopleWalk`), about 2 s; then one cut back to night, no sound (`CrowdNoise.Cut`), nobody there. He stands on the same spot in both. Then his lines in the normal box; no close-up and no zoom on faces (the user). Under the light `PlaceThem` puts Elda at his back. If there is no room, or something hides them, it takes the nearest place that is free for both.
-- **Crooked lamp:** `World/CrookedLamp.Working` = false keeps it dark whatever the time of day.
+- **Crooked lamp:** `World/CrookedLamp.Working` = false keeps it dark whatever the time of day. It goes out for good in part 5b (`EldaShopScene.LampIsOut`).
 - **Then** `AfterTheSquare()` sets the flag and travels to the shop in the same moment, so no save falls between parts 4 and 5.
 - **Moving people:** `PlayerMovement.Lead(way, speed)` walks the hero, `NpcSprite.look` and `.pose` turn Elda or give her another picture. In the square she uses only `Elda_Walk.png`, standing and walking.
 - **The blocked word** is written with the letter U+25A0. `DialogueSystem` plays `Sound.Static` for it instead of his voice, in any conversation. The pixel font borrows that letter from `Fonts/Pixel/Blocked Word`.
@@ -253,15 +254,28 @@ The outside of the town. **Tools > OpenWorld > Ashford > Build Town** (`Editor/T
 A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashford > Build Elda Shop** (`Editor/EldaShopBuilder.cs`) builds the scene, the door in town and the story in it, from the tables at the top of the file (`Tools/Redesign/Elda_Shop/LAYOUT.md`). Running it again replaces everything in the scene.
 
 - **Doors** (`World/Door.cs`): walk against one and you are in the other zone, at the door named in `arriveAt`. `opensWith` keeps it shut until a story flag is set; it is also shut during story scenes. The shop opens with `Ashford_MetElda`, so older saves that never play parts 1 to 4 can't go in.
-- **Light** (`World/ShopRoom.cs`): four pictures of light (`Light_*.png`, made by `Tools/Redesign/Elda_Shop/light.py` from the approved room) instead of lamps, faded between day and evening by `DayClock.Dark` like the town. Going into the shop does not count as leaving Ashford, so the first evening lasts until he really leaves.
+- **Light** (`World/ShopRoom.cs`): four pictures of light (`Light_*.png`, made by `Tools/Redesign/Elda_Shop/light.py` from the approved room) instead of lamps, faded between day and evening by `DayClock.Dark` like the town. Going into the shop does not count as leaving Ashford, so the first evening lasts until he really leaves or the night is over. `Light_Night` and `Light_Night_1` to `3` (`night.py`) are the evening taken apart, so the lamps can go out one by one (`ShopRoom.lampsOut`); `Light_Window` is the crooked lamp behind the curtain (`ShopRoom.outside`).
 - **People are 1.5 times as big in here** as in town (user's choice, 2026-12-24), so a pixel of theirs is as big as one of the furniture. One number: `EldaShopBuilder.People`. The hero gets it through `ZoneLimits.heroSize` and has his town size back when he leaves; Elda, every pose sheet, the distances in the poses and the walking speeds in `EldaShopScene` and `DragPair` grow with it. The counter's solid back edge is lower than in `LAYOUT.md`, or he gets stuck between it and the safe.
-- **Parts 5 to 7** (`World/EldaShopScene.cs`) play when `Ashford_MetElda` is set and `Ashford_ShopTalk` is not, wherever he came from; the second is set at the end. Closed halfway, they start again at part 5.
-- **Part 8** starts when he talks to Elda at the counter (F). Now part 7 also runs straight into it: that is the one line `BeginPartEight()` at the end of `EldaShopScene.Start`; without it he is free after part 7 and she waits. In the shop (`EldaShopScene.TakeTheSword`): the sword, his hood, then `Ashford_Dragged` is set and they travel to town. In the square (`World/GateScene.cs`): people stand aside, guards in a row, she drags him to the gate, a sub quest on the blue screen; `Ashford_AtTheGate` is set at the end. Closed halfway, it starts again in the shop or in the square, whichever flag is set. A save that ended after part 7, or was closed in the shop during part 8, has Elda waiting at the counter. Afterwards Elda stands at the gate and her shop is empty.
+- **The story** (`World/EldaShopScene.cs`) goes from flag to flag, each set at the end of its part. A game closed in between goes on from the last one:
+
+| Flag that is set | What comes next |
+|---|---|
+| `Ashford_MetElda` | 5 and 5b: lock, collar, punch, the crooked lamp goes out |
+| `Ashford_LampOut` | 6 and 7: the gate, the slam, the slimes |
+| `Ashford_ShopTalk` | 7b, the night: lamps out, the talk in the dark. Only on the first evening |
+| `Ashford_Slept` (set while it is black) | the morning: the blanket. Sets `Ashford_Day` and the clock to the morning |
+| `Ashford_Morning` | he is free, here and in town, as long as the player likes. F at the counter starts part 8 |
+| `Ashford_Dragged` | the rest of part 8, in the square |
+| `Ashford_AtTheGate` | he stands at the gate, which is still closed |
+
+- **Older saves:** closed after the old part 7, they get the night when he is in the shop and it is still the first evening; if he has left the town since, Elda just waits at the counter for part 8. Closed in or after the old part 8, they go on as before. The lamp is out in all of them.
+- **Silences:** `StoryScene.Silence`. A key can't skip one, at the most it makes it half as long.
+- **Part 8** starts when he talks to Elda at the counter (F), never by itself. In the shop (`TakeTheSword`): the sword, his hood, then `Ashford_Dragged` is set and they travel to town. In the square (`World/GateScene.cs`): people stand aside, guards in a row, she drags him to the gate, a sub quest on the blue screen. Afterwards Elda stands at the gate and her shop is empty.
   - `World/DragPair.cs` is the shared picture of her dragging him. It hides the real hero and moves him along, so the camera follows. Never mirror it; time and speed belong together.
   - Who stands aside where is the table `Aside` in `AshfordStoryBuilder.cs` (a stop of everybody's own way in `TownBuilder.Routes`, same order): `Townsperson.StandAt`.
   - The quest is only shown. No reward, and affinity does not exist.
   - **Stand-in:** `World/ClosedGate.cs` shows "Enter Gate" from then on, and F only says that the gate is not open yet. Part 9 replaces `Use()`.
-- **Elda's poses:** sheets in `Art/Npc/Elda`, cells and times in `Tools/Redesign/Elda_Actions/PROGRESS.md`. The collar and punch are one picture of both; both people are hidden meanwhile. In the slam her arms are a picture of their own above the counter.
+- **Elda's poses:** sheets in `Art/Npc/Elda`, cells and times in `Tools/Redesign/Elda_Actions/PROGRESS.md`. The collar and punch are one picture of both; both people are hidden meanwhile. In the slam her arms are a picture of their own above the counter. Her smile (`Elda_Smile.png`, `Elda_Actions/smile.py`) is a few changed pixels in the same cells. Lying down he is the sheet of the clearing (`Hero_WakeUp.png`), with `Blanket.png` and `Blanket_Heap.png` over it.
 - **Words:** `Dialogue/Ashford_5` to `Ashford_8`, one asset per beat, written by `AshfordStoryBuilder` (`PlaceInShop`, and `PlaceAtGate` for the square). `StoryScene.Say` can tell a scene which line is on show, for a pose per line.
 - `WorldPlaces.rooms` holds the name and floor of rooms like this one, which are not on the world map.
 - There is no trade window yet: prices are not decided.

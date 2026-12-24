@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Ashford_8_Sword
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   mustFinish: 1
+  inTheDark: 0
   lines:
   - speaker: You
     portrait: {fileID: -688363750, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}

@@ -12,6 +12,11 @@ using UnityEngine.Rendering.Universal;
 public class ShopRoom : MonoBehaviour
 {
     public Light2D day, evening, dayLamp, eveningLamp;
+    [Header("The night (night.py): the evening without its lamps, and each lamp in the order she puts them out")]
+    public Light2D night;
+    public Light2D[] lamps;           // after the one on the counter, which has a light of its own: right and left on the panel, chandelier
+    [Tooltip("The crooked lamp in the square, through the curtain.")]
+    public Light2D window;
     [Tooltip("Scale, ledger, lamp: they jump when she slams the counter.")]
     public Transform[] onCounter;
     public GameObject doorOpen, doorClosed;
@@ -29,9 +34,15 @@ public class ShopRoom : MonoBehaviour
     /// <summary>0 = day, 1 = evening.</summary>
     public float Dark { get; private set; }
 
+    /// <summary>How many lamps she has put out, 0 to 4 (all). In between, one is just going out.</summary>
+    [NonSerialized] public float lampsOut;
+    /// <summary>How brightly the crooked lamp shines through the curtain, 0 to 1.</summary>
+    [NonSerialized] public float outside = 1f;
+
     void Awake()
     {
         full = day.intensity;
+        if (EldaShopScene.LampIsOut) outside = 0f;
         Shine();
     }
 
@@ -52,7 +63,19 @@ public class ShopRoom : MonoBehaviour
         day.intensity = full * (1f - Dark);
         evening.intensity = full * Dark;
         dayLamp.intensity = day.intensity * lamp;
-        eveningLamp.intensity = evening.intensity * lamp;
+        eveningLamp.intensity = evening.intensity * lamp * (1f - Mathf.Clamp01(lampsOut));
+        Light(window, evening.intensity * outside);
+        // From the first one on the evening is made of its parts, which add up to the same.
+        bool parts = lampsOut > 0f;
+        Light(night, parts ? evening.intensity : 0f);
+        for (int i = 0; i < lamps.Length; i++) Light(lamps[i], parts ? evening.intensity * (1f - Mathf.Clamp01(lampsOut - i - 1)) : 0f);
+        if (parts) evening.intensity = 0f;
+    }
+
+    static void Light(Light2D light, float strength)
+    {
+        light.intensity = strength;
+        light.enabled = strength > 0f;
     }
 
     /// <summary>The blow on the counter: everything on it jumps and the lamp flickers.</summary>

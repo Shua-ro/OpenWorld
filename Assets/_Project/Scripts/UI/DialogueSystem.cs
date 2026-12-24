@@ -170,14 +170,14 @@ public class DialogueSystem : MonoBehaviour
         bool hasFace = SpeakerFace.Fits(picture);
         if (hasFace && playerTalks) heroPicture = picture;
         else if (hasFace) { otherPicture = picture; otherName = who; otherHere = true; otherHidden = l.speaker == "???"; }
-        if (thinking) { if (hasFace) thinkFace.Show(picture, true); else thinkFace.Hide(); PlaceChoices(96); }
+        if (thinking) { if (hasFace) thinkFace.Show(picture, true, playerTalks ? HisTint : HerTint); else thinkFace.Hide(); PlaceChoices(96); }
         else
         {
             nameText.text = playerTalks ? HeroName.Speaker : string.IsNullOrEmpty(l.speaker) ? npcName : l.speaker;
             // Nobody listens beside a speaker without a face: the name would seem to belong to the wrong one.
             bool left = hasFace && (playerTalks || heroHere && heroPicture != null), right = hasFace && (!playerTalks || otherHere);
-            if (left) heroFace.Show(heroPicture, playerTalks); else heroFace.Hide();
-            if (right) otherFace.Show(otherPicture, !playerTalks, otherHidden); else otherFace.Hide();
+            if (left) heroFace.Show(heroPicture, playerTalks, HisTint); else heroFace.Hide();
+            if (right) otherFace.Show(otherPicture, !playerTalks, HerTint); else otherFace.Hide();
             Arrange(left, right, hasFace && !playerTalks);
         }
         bubble.gameObject.SetActive(!thinking && !hasFace && !playerTalks && figureLook != null);
@@ -193,6 +193,9 @@ public class DialogueSystem : MonoBehaviour
         thoughtArrow.gameObject.SetActive(false);
         if (l.askName && HeroName.Known) FinishTyping(); // "No, wait.": straight back to typing
     }
+
+    Color HisTint => data.inTheDark ? SpeakerFace.VeryDark : Color.white;
+    Color HerTint => otherHidden || data.inTheDark ? SpeakerFace.Shape : Color.white;
 
     const string Elda = "Elda";
 

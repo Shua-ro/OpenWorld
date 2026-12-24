@@ -37,6 +37,18 @@ public abstract class StoryScene : MonoBehaviour
 
     protected static WaitForSecondsRealtime Wait(float seconds) => new WaitForSecondsRealtime(seconds);
 
+    /// <summary>A silence that belongs to the story. A key doesn't skip it, but isn't lost either: at the most it makes it half as long.</summary>
+    protected static IEnumerator Silence(float seconds)
+    {
+        bool pressed = false;
+        yield return null; // the press that closed the box
+        for (float t = 0f; t < (pressed ? seconds / 2f : seconds); t += Time.unscaledDeltaTime)
+        {
+            pressed |= GameInput.AdvancePressed || GameInput.ClickPressed;
+            yield return null;
+        }
+    }
+
     /// <summary>onLine: told the number of each line when it comes, for poses that go with the words. who: a speaker without a face, for the bubble.</summary>
     protected static IEnumerator Say(DialogueData talk, Action<int> onLine = null, Transform who = null)
     {

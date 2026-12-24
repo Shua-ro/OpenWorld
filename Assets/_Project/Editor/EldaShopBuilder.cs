@@ -120,7 +120,10 @@ public static class EldaShopBuilder
         room.dayLamp = Glow(lights, "Light_Day_Lamp");
         room.evening = Glow(lights, "Light_Evening");
         room.eveningLamp = Glow(lights, "Light_Evening_Lamp");
-        room.evening.intensity = room.eveningLamp.intensity = 0f; // the editor shows it by day
+        room.night = Glow(lights, "Light_Night");
+        room.lamps = new[] { Glow(lights, "Light_Night_1"), Glow(lights, "Light_Night_2"), Glow(lights, "Light_Night_3") };
+        room.window = Glow(lights, "Light_Window");
+        foreach (var l in room.lamps.Concat(new[] { room.evening, room.eveningLamp, room.night, room.window })) l.intensity = 0f; // the editor shows it by day
 
         var spawn = TownBuilder.Group(root, "SpawnPoint"); // just inside the door
         spawn.tag = "RespawnPoint";
@@ -169,6 +172,7 @@ public static class EldaShopBuilder
             bool light = name.StartsWith("Light_"), shadow = name.StartsWith("Shadow_"), whole = name is "Room_Back" or "Room_Front" or "Shadows_Room";
             var (align, pivot) = light ? (SpriteAlignment.Center, new Vector2(0.5f, 0.5f)) : whole ? (SpriteAlignment.TopLeft, new Vector2(0f, 1f))
                 : shadow ? (SpriteAlignment.TopCenter, new Vector2(0.5f, 1f)) : (SpriteAlignment.BottomCenter, new Vector2(0.5f, 0f));
+            if (name.StartsWith("Blanket")) continue; // cut like the lying hero, by PlaceInShop
             var size = Size(path);
             EldaArtBuilder.Slice(path, new() { (name, new Rect(0, 0, size.x, size.y)) }, align, pivot, ppu: light ? 8 : shadow ? 48 : 32);
             if (!light) continue;

@@ -9,6 +9,7 @@ using UnityEngine;
 public class DialogueData : ScriptableObject
 {
     [Tooltip("Esc does not close it: the story needs all of it.")] public bool mustFinish;
+    [Tooltip("Spoken in the dark: hers is a dark shape, his is very dark.")] public bool inTheDark;
     public DialogueLine[] lines = new DialogueLine[0];
 }
 

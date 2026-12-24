@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Ashford_6_Slam
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   mustFinish: 1
+  inTheDark: 0
   lines:
   - speaker: Elda
     portrait: {fileID: 1532628430, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
@@ -31,27 +32,6 @@ MonoBehaviour:
   - speaker: Elda
     portrait: {fileID: 1532628430, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
     text: What is INSIDE it?!
-    setFlag: 
-    endHere: 0
-    askName: 0
-    choices: []
-  - speaker: Elda
-    portrait: {fileID: -302665896, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
-    text: Every gate has its own master. No one knows what waits in that one.
-    setFlag: 
-    endHere: 0
-    askName: 0
-    choices: []
-  - speaker: Elda
-    portrait: {fileID: -312694736, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
-    text: A group went in. No one returned.
-    setFlag: 
-    endHere: 0
-    askName: 0
-    choices: []
-  - speaker: Elda
-    portrait: {fileID: -312694736, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
-    text: ...I must assume they are dead.
     setFlag: 
     endHere: 0
     askName: 0

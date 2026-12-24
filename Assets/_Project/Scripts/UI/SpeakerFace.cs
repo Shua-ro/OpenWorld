@@ -25,15 +25,22 @@ public class SpeakerFace : MonoBehaviour
 
     public void Hide() => gameObject.SetActive(false);
 
-    /// <param name="hidden">Only a dark shape: nobody has seen this one yet.</param>
-    public void Show(Sprite picture, bool speaks, bool hidden = false)
+    /// <summary>Only a dark shape: nobody has seen this one yet, or it is dark.</summary>
+    public static readonly Color Shape = Color.black;
+    /// <summary>Hardly to be seen: he himself, when it is dark.</summary>
+    public static readonly Color VeryDark = new Color(0.17f, 0.18f, 0.27f);
+
+    public void Show(Sprite picture, bool speaks) => Show(picture, speaks, Color.white);
+
+    /// <param name="tint">White, or <see cref="Shape"/>, or <see cref="VeryDark"/>.</param>
+    public void Show(Sprite picture, bool speaks, Color tint)
     {
         bool fresh = !gameObject.activeSelf;
         gameObject.SetActive(true);
         if (fresh) Alpha(old, 0f);
-        else if (face.sprite != picture || face.color != Tint(hidden)) { Put(old, face.sprite); old.color = face.color; Alpha(old, 1f); }
+        else if (face.sprite != picture || face.color != tint) { Put(old, face.sprite); old.color = face.color; Alpha(old, 1f); }
         Put(face, picture);
-        face.color = Tint(hidden);
+        face.color = tint;
         shadeGoal = speaks ? 0f : ListenerShade;
         if (fresh && shade != null) Alpha(shade, shadeGoal);
     }
@@ -43,8 +50,6 @@ public class SpeakerFace : MonoBehaviour
         if (old.color.a > 0f) Alpha(old, Mathf.MoveTowards(old.color.a, 0f, dt / FadeTime));
         if (shade != null) Alpha(shade, Mathf.MoveTowards(shade.color.a, shadeGoal, dt / FadeTime * ListenerShade));
     }
-
-    static Color Tint(bool hidden) => hidden ? Color.black : Color.white;
 
     static void Put(Image image, Sprite picture)
     {

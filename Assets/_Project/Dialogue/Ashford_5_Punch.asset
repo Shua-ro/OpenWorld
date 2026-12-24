@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Ashford_5_Punch
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   mustFinish: 1
+  inTheDark: 0
   lines:
   - speaker: You
     portrait: {fileID: -688363750, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
@@ -22,7 +23,7 @@ MonoBehaviour:
     askName: 0
     choices: []
   - speaker: Elda
-    portrait: {fileID: 1532628430, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
+    portrait: {fileID: -302665896, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
     text: I know a liar when I see one. Try again.
     setFlag: 
     endHere: 0
