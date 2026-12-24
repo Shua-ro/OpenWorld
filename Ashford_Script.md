@@ -1,6 +1,6 @@
-# ASHFORD AND MAIN QUEST 1
+# ASHFORD AND THE OLD GULPER SUB QUEST
 
-**Script parts 1 to 7: LOCKED by the user in the night of 2026-12-23 to 24.** **Parts 8 and 9 (the start of Main Quest 1): LOCKED by the user on 2026-12-24.** Part 10 is not locked. The "Suggested" and "Open" lists are not locked.
+**Script parts 1 to 7: LOCKED by the user; parts 1 to 6 were rewritten and made longer on 2026-12-24, and part 7b (the night in the shop) is new.** **Parts 8 and 9 (the start of the Old Gulper sub quest): LOCKED by the user on 2026-12-24.** **Part 10 (the boss room): LOCKED by the user on 2026-12-24.** What happens after the boss is not written yet. The "Suggested" and "Open" lists are not locked.
 
 Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropped Elda story. It follows straight after `Clearing_Script.md`.
 
@@ -13,12 +13,13 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 - **Shops may sell higher tiers, but at a huge price.** Lore reason: the gap between mana stone grades is massive.
 - **Arrival:** the warp stone stands in a forgotten courtyard behind the square. He walks through a narrow arch into the square, which is bustling with people. There are a lot of guards, some of them near the arch.
 - **He becomes certain by the view:** he sees the square, recognises it, can't believe it and looks very shocked. A mysterious woman walks up and says something like "You must be new here."
-- **The woman is Elda.** He says her name by accident; she gets scared and flustered and asks if they have met.
+- **The woman is Elda.** He says her name by accident; her smile stays but her eyes turn cold, and she quietly asks where he heard that name (changed by the user, 2026-12-24).
 - **No major choice here** (the user dropped it): nothing major should hang on a merchant vendor. He tries to tell her the truth and the word comes out blocked.
 - **Why Elda listens:** she saw him step out of the warp stone, which has been dead for years.
 - **Nobody else saw him arrive,** only Elda. Suggested: the guards at the arch face the square, with their backs to the courtyard.
 - **Elda is undercover in Ashford.** What she wants to know is how he knows her real name.
 - **Elda has quite a temper.** In the shop he tries the truth again, it is blocked, and she grabs his collar. He quickly tells a lie: the stone showed him her name. She loosens her grip, then tightens it again and punches him hard in the stomach, because she knows a liar. Then he admits that he knows her and this world, and that he doesn't know how this happened.
+- **How Elda speaks (user, 2026-12-24):** like a noble. Full, polished sentences, orders instead of questions, few contractions, no old words like "thou". When angry she gets colder and more formal; she rarely shouts. All her lines in parts 1 to 9 were rewritten this way and LOCKED. Part 10 keeps "that's them", because it is drawn into the video and shock breaks her polish.
 - **Map:** layout A, The Closed Square.
 - **The dungeon entrance (user's idea):** a warp portal that opens at random, like in Solo Leveling, instead of a fixed gate.
 - **Portals have grades, F to S,** like the mana stones, and each takes its stone's colour (from the orchestrator chat).
@@ -26,50 +27,75 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 
 ## Script, parts 1 to 7 (LOCKED)
 
-**1. The square.** The light fades. A dark, overgrown courtyard, silent. He walks through a narrow arch, past the guards, into a bright and crowded square.
-> **[Name]:** (The well. The bakery. The crooked lamp.)
+*(Part 1 rewritten and LOCKED by the user on 2026-12-24, to slow the story down.)*
+
+**1. The square.** The light fades. A dark, overgrown courtyard, silent. He walks through a narrow arch, past the guards, into the busy square. The player has control, but he only WALKS: movement is slower during this scene (user, 2026-12-24), and normal again when it ends. Three spots give him a short thought when he comes close, in any order.
+
+*The well:*
+> **[Name]:** (The well. There's a coin at the bottom nobody can reach.)
+> **[Name]:** (...It's there.)
+
+*The bakery:*
+> **[Name]:** (The bakery.)
+> **[Name]:** (...It smells like bread. It never smelled like anything before.)
+
+*The crooked lamp:*
+> **[Name]:** (The crooked lamp. Still on.)
+> **[Name]:** (Give it an hour.)
+
+*After the third one he stops. Close-up, blank shock. The noise of the crowd fades out, and the people are gone while the two of them talk (user, 2026-12-24); they are back when the scene ends.*
 > **[Name]:** (...I've stood here a thousand times.)
+> **[Name]:** (No. I haven't.)
+> **[Name]:** (...Not like this.)
 
-*Blank shock. The noise of the crowd fades out.*
-> **[Name]:** (...No way.)
+*(Parts 2 to 4 rewritten and made longer, LOCKED by the user on 2026-12-24. She is undercover, so she stays quiet and dangerous and no longer calls the guards. He stays calm.)*
 
-**2. The woman.** Her voice cuts through, and the noise comes back.
+**2. The woman.** Her voice comes from behind him. He doesn't turn around.
 > **???:** You must be new here.
+> **[Name]:** Something like that.
+> **???:** Most people look at the shop windows. You look as though you have seen a ghost.
+> **[Name]:** It's a nice town.
+> **???:** It was.
+
+*He turns around.*
 > **[Name]:** ....Elda...?
 
-*She flinches, scared and flustered.*
-> **Elda:** H-have we met before...?
+*Her smile stays. Her eyes don't. She steps close and lowers her voice.*
+> **Elda:** ...Where did you hear that name?
+> **[Name]:** (She's not supposed to react like that.)
 
 **3. The blocked word.**
-> **[Name]:** (Should I tell her...?)
-> **[Name]:** (She'll think I'm crazy.)
-> **[Name]:** ...I know you from a ■■■■.
-> **Elda:** From a... what?
-> **[Name]:** A ■■■■.
+> **[Name]:** From a ■■■■.
+> **Elda:** From a what?
 > **[Name]:** (...The word won't come out.)
+> **Elda:** Do you take me for a fool?
+> **[Name]:** No.
+> **Elda:** Then who sent you?
 
-*Her fear turns into anger.*
-> **Elda:** Are you messing with me?
-> **Elda:** You know who I am, and you still dare?
-> **Elda:** Who sent you?
-> **Elda:** You've got some explaining to do. Guards--
-> **[Name]:** Wait. I can explain.
-> **[Name]:** ...Just not here.
+*One of the guards at the arch looks over.*
+> **Guard:** Everything all right, miss?
+> **Elda:** Perfectly. He is lost.
+> **[Name]:** ...Very.
+
+*The guard turns away. Her smile is gone before he has finished turning.*
+> **Elda:** I asked you a question.
+> **[Name]:** Nobody sent me. I just got here.
 
 **4. Why she listens.**
-*She raises her hand, and the guards stop.*
-> **Elda:** ...That stone hasn't worked in years.
-> **Elda:** And you just walked out of it.
+> **Elda:** I know. I saw.
+> **Elda:** That stone has been dead for years. And yet you walked out of it.
 > **[Name]:** (...So that's why she came over.)
-> **Elda:** My shop. Now. You have one minute.
+> **Elda:** My shop. Now. Before you say that name again.
 
-**5. The shop.** She closes the door and locks it.
-> **Elda:** Nobody in this town knows that name.
-> **Elda:** So how do you?
-> **[Name]:** It's from a ■■■■. Ngh...!
+*(Part 5 changed and LOCKED by the user on 2026-12-24. The punch stays. Outside she had to smile and keep quiet; behind a locked door she stops pretending. She does not shout until the counter slam in part 6.)*
+
+**5. The shop.** She closes the door, still smiling. The lock clicks. The smile is gone.
+> **Elda:** No one in this town knows that name.
+> **Elda:** So how is it that you do?
+> **[Name]:** I told you. It's from a ■■■■. Ngh...!
 
 *She grabs him by the collar.*
-> **Elda:** I said, quit messing around!
+> **Elda:** There is no one here to hear you now. Choose your next words with care.
 > **[Name]:** The stone.
 > **[Name]:** ...It showed me a name. Yours.
 
@@ -77,26 +103,48 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > **Elda:** ...The stone did?
 > **[Name]:** (...She bought it?)
 
-*Her grip tightens again. She punches him in the stomach, hard.*
+*She smiles again, the same smile as in the square. Then her grip tightens and she punches him in the stomach, hard.*
 > **[Name]:** Khh...!
 > **Elda:** I know a liar when I see one. Try again.
 
 *He catches his breath.*
-> **[Name]:** ...Fine. I know you. I know this town. I know this whole world.
-> **[Name]:** What I don't know is how I got here. Damn it.
+> **[Name]:** ...Fine. There was no name on the stone.
+> **[Name]:** I know you. You've never met me.
+> **[Name]:** Don't ask me how I got here. I'd like to know too.
 
-**6. That gate.** She lets go of his collar.
-> **Elda:** ...You're not lying.
-> **Elda:** Then tell me what you know about that gate.
+*(Parts 5b and 6 made longer and LOCKED by the user on 2026-12-24.)*
+
+**5b. Prove it.**
+> **Elda:** Anyone can say that. Prove it.
+> **[Name]:** ...The crooked lamp outside.
+> **Elda:** What of it?
+> **[Name]:** It flickers twice. Then it goes out.
+> **Elda:** It has burned every night since I came h--
+
+*Through the window, the light flickers. Once. Twice. Dark. Silence. Her hand slips from his collar. (The lamp in the square stays out for good.)*
+> **Elda:** ...What are you?
+> **[Name]:** Tired. And you hit hard.
+> **Elda:** That name does not leave this room.
+> **[Name]:** Then what do I call you?
+> **Elda:** You do not.
+
+**6. That gate.**
+> **Elda:** Tell me what you know of the gate in the square.
 > **[Name]:** Gates pop up at random. They're graded F to S. The higher the grade, the harder it--
 
 *She slams her hand on the counter.*
-> **Elda:** I'M NOT ASKING THAT! Everyone knows that!
+> **Elda:** I DID NOT ASK FOR A LESSON! Every child knows that!
 > **[Name]:** (...She's insane.)
-> **Elda:** What's INSIDE it?!
-> **Elda:** Every gate has a different boss. Nobody knows what's in that one.
-> **Elda:** A group went in. Nobody came back.
-> **Elda:** ...So they're probably dead.
+> **Elda:** What is INSIDE it?!
+
+*She hears herself. She straightens her sleeve, and her voice drops again.*
+> **Elda:** Every gate has its own master. No one knows what waits in that one.
+> **Elda:** Eight people went in. No one returned.
+> **[Name]:** ...How long ago?
+> **Elda:** Long enough.
+> **Elda:** One of the guards bought a stone from me that morning. He said he would pay when he came back.
+> **[Name]:** ...
+> **Elda:** I must assume they are dead.
 
 **7. Slimes.**
 > **[Name]:** (The first gate in Ashford. I've cleared it a hundred times.)
@@ -104,39 +152,98 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > **Elda:** ...Slimes.
 > **[Name]:** Slimes.
 > **Elda:** Farmers kill slimes. With SHOVELS.
-> **Elda:** It's an E gate. We sent soldiers, and adventurers too. And you want me to believe SLIMES got them?
+> **Elda:** It is an E gate. We sent soldiers, and adventurers besides. And you expect me to believe they fell to SLIMES?
 > **[Name]:** What grade were the adventurers?
-> **Elda:** E. A few F. It's an E gate, that's more than enough.
+> **Elda:** E. A few F. For an E gate, that is more than enough.
 > **[Name]:** ...That's not an E.
 > **[Name]:** The slimes are nothing. The fat one is a D.
 > **Elda:** ...A D? We sent them into a D?
 
+## Script, part 7b: the night (LOCKED by the user 2026-12-24)
+
+The apology is the user's idea: she is embarrassed that she punched him, because she took him for an assassin and had planned to torture him.
+
+Added because the story went far too fast. The walk through the square (part 1) and the longer shop talk (parts 5 to 6) were made for the same reason.
+
+**7b. The night.** Straight after part 7, still in the shop.
+
+*She says nothing for a while. She straightens a stone on the counter that was already straight.*
+> **Elda:** I saw the colour of that gate myself. It was an E.
+> **[Name]:** The colour's wrong.
+> **Elda:** Colours are never wrong.
+> **[Name]:** This one is.
+
+*Silence.*
+> **Elda:** If you are right, eight people walked in there because we told them it was safe.
+> **[Name]:** ...
+> **Elda:** You have nothing to say to that?
+> **[Name]:** Nothing that helps.
+
+*She looks away first.*
+> **Elda:** No. I do not believe you.
+> **Elda:** I shall see it for myself. At first light.
+> **Elda:** Until then, you stay here. Where I can see you.
+> **[Name]:** And if I'd rather leave?
+> **Elda:** In those socks?
+> **[Name]:** (...Fair.)
+
+*She puts out the lamps, one by one. He lies down by the wall (user, 2026-12-24: lying, not sitting). She stays by her chair, awake, only a dark shape.*
+> **Elda:** ...Are you asleep?
+> **[Name]:** Yes.
+> **Elda:** ...I must apologise. For the punch.
+> **Elda:** I took you for an assassin.
+> **[Name]:** In socks?
+> **Elda:** ...I thought it a clever disguise.
+> **[Name]:** And if I hadn't talked?
+
+*A long silence.*
+> **Elda:** ...There are tools in the cellar.
+> **[Name]:** Tools.
+> **Elda:** I had already decided on the order.
+> **[Name]:** (...I'm locked in with her.)
+> **Elda:** I SAID I was sorry!
+
+*Silence again.*
+> **Elda:** Will anyone be looking for you?
+> **[Name]:** ...Why are you asking?
+> **Elda:** Not for THAT reason!
+> **[Name]:** ...I don't think so.
+
+*A long pause.*
+> **Elda:** Sleep. You are of no use to me tired.
+
+*Black. Morning light. A blanket lies over him that wasn't there before. She is already behind the counter.*
+> **[Name]:** ...Did you--
+> **Elda:** You were shivering. It was loud.
+
+*She has things to prepare. The player is free to explore Ashford by day. Part 8 starts when he talks to her again.*
+
 ## Script, part 8 (LOCKED)
+
+(2026-12-24: it now starts in the morning. Its first two lines, "No. I do not believe you." and "I shall see it for myself.", moved to part 7b.)
 
 Decided by the user: she is still doubtful and wants to go in herself. A short cutscene: she grabs a sword, the guards get ready, and she drags him to the gate. The quest screen appears there, and the player enters the gate himself. The wording is suggested.
 
-**8. Dragged to the gate.**
-> **Elda:** No. I don't believe you.
-> **Elda:** I'm going to see it myself.
+**8. Dragged to the gate.** The next morning, in the shop.
 
 *She reaches under the counter and pulls out a sword.*
 > **[Name]:** (...Why does a shopkeeper have that?)
 > **[Name]:** Good luck.
 
 *She grabs him by the hood.*
-> **Elda:** You're coming too.
+> **Elda:** You are coming with me.
 > **[Name]:** ...Of course I am.
 
 *Cut to the square. The crowd moves aside. The guards line up in front of the gate, and she drags him past them by his hood, still in his socks. She lets go.*
-> **Elda:** If it's an E, I'm punching you again.
+> **Elda:** If it is an E, I will strike you again.
 > **[Name]:** And if it's a D?
 > **Elda:** ...
 
-*The blue screen from the clearing pops up (place and content by the user):*
+*The blue screen from the clearing pops up (place and content by the user; changed by the user on 2026-12-24 from main quest to SUB QUEST, reward shown as ???):*
 
-> **MAIN QUEST ISSUED**
+> **SUB QUEST ISSUED**
 > Defeat Old Gulper.
-> Reward: Sword Level 3, Health Potion, bonus XP (suggested: what the first win already gives)
+> Reward: ???
 > Affinity with Elda increases
 
 *Only he can see the screen.* (these three lines are suggested)
@@ -158,27 +265,58 @@ Decided by the user: the stops in the dungeon are dialogue only. The cutscene is
 **The entrance.** Elda is already here and has a few lines.
 > **Elda:** ...It looks like an E.
 > **[Name]:** It always does.
-> **Elda:** Then walk. You're the one who knows this place.
+> **Elda:** Then lead on. You claim to know this place.
 > **[Name]:** (I'm in socks.)
 
 **The hall, once the slimes are dead.** She is already standing there.
-> **Elda:** Slimes. Weak ones.
-> **Elda:** So it IS an E. Come here, I owe you a punch.
+> **Elda:** Slimes. Feeble ones.
+> **Elda:** So it IS an E. Come here. I believe I owe you a punch.
 > **[Name]:** We're not done yet.
-> **Elda:** ...What do you mean?
+> **Elda:** ...Explain.
 
 **The safe room.** She waits by the last door. She isn't shouting any more.
 > **Elda:** Eight people came in here.
-> **Elda:** So where are they? There's nobody. Not even a sword.
+> **Elda:** Then where are they? There is no one. Not even a sword.
 > **[Name]:** Keep your voice down.
 > **Elda:** Why?
 > **[Name]:** It's behind that door.
 > **Elda:** ...
 > **[Name]:** Stay behind me.
 
-*The locked part ends here. Part 10 (the boss room) is still being written.*
+## Script, part 10 (LOCKED 2026-12-24)
+
+A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/video/BossRoom_Draft3.mp4` (31.5 s, with speech bubbles, sound and boss theme). `BossRoom_Clean.mp4` is the same without bubbles.
+
+**10. The boss room.**
+1. The double door creaks open. Old Gulper sleeps in the dark, a dead guard glowing in his belly.
+2. Through Elda's eyes: a bone snaps under her shoe. CRUNCH, then silence.
+3. One yellow eye opens, then the other. The view dives into his belly.
+4. The dead Ashford guard, still in his purple cap.
+> **Elda:** Those caps... that's them.
+
+5. Elda freezes, pale.
+> **[Name]:** (Here it comes.)
+
+6. His arm shoves her out.
+> **Elda:** Wha--!
+
+7. He stands alone before Old Gulper. It screams, and the doors slam shut between them. Black.
+
+*The fight starts: boss bar, OLD GULPER, the player has control. Only now, over the start of the fight, his voice (the user does not want this line in the cutscene):*
+> **[Name]:** Sorry. The reward's mine.
+
+**For the build**
+- **Door:** the user wants a real double door, like in `Tools/Redesign/Boss_Room/Door_Closing.png`. Today rising slime seals the room.
+- **Old Gulper's new look:** `Tools/Redesign/Boss_Room/Gulper_New.png`. His whole game sprite must be redrawn (stand, sleep, jump, squash, spit, rush, dizzy) before the cutscene goes in, or the old cute one appears right after it.
+- **Bubbles:** manhwa style, no long pointed tail. The letters are Comic Sans as a stand-in: choose a comic font that may be used in games, then change `FONT` in `bubbles.py` and render again.
+- **Music:** the theme is written in `sound.py` and only exists inside the video. The fight has no music yet; the theme can become its loop (suggested).
+- **Rendering again** (in the `video` folder): `python sound.py`, `python build.py text`, `python build.py clean`, then `python build.py join`. All times are in `T` in `shots.py`.
+- Suggested: the video plays only the first time; after a death the fight starts at once. The line over the fight is a caption that never pauses it. Bones in the room lie flat, because the boss rushes from wall to wall.
+
+*The locked part ends here. Next: what happens after the boss.*
 
 ## Suggested, waiting for the user
+- Her noble speech could give away that she is undercover. He could think in the shop: "(She's hiding, and she talks like that?)"
 - About 1890s Europe with magic instead of electricity: dark brick and stone, steep slate roofs, iron balconies, shop windows with gold lettering, wet cobblestone. Long coats, waistcoats, gloves, hats. No cars, phones, guns or straw roofs.
 - Mana stones power the street lamps.
 - Kept small: one street around a square with the well, four houses.
@@ -190,17 +328,25 @@ Decided by the user: the stops in the dungeon are dialogue only. The cutscene is
 - Portals: Ashford grew rich because more of them open here than anywhere else. The gate the last group entered is still open in the square, with guards around it, and nobody dares to go in. Each new run is a new portal. Our own name and look, not a copy of Solo Leveling.
 
 ## Open
+**Next, in this order (2026-12-24):**
+1. What happens after the boss, and how the Old Gulper sub quest ends. Idea, not chosen: she had been hitting the door the whole fight and nearly falls in, he says "You're late.", she says "You're a terrible liar."
+2. What affinity does, and what the hidden reward (???) really is. Before the change it was suggested as what the first win already gives: Sword Level 3, Health Potion, bonus XP.
+3. Where later portals can open (suggested: the north-west corner).
+
+4. What the real main quest is, and when it is issued. Not decided.
+
+**Older list:**
 - Map: the north-west corner stays an empty paved spot where a portal can open (told to the orchestrator as a recommendation).
 - Why the gate showed the wrong colour.
-- How he gets from her disbelief into the gate (start of Main Quest 1).
-- Where portals can open. The first one, for Main Quest 1, should have a fixed place.
-- Why Elda needs somebody to go through the gate, and what she asks him to do (Main Quest 1).
+- How he gets from her disbelief into the gate (start of the sub quest).
+- Where portals can open. The first one, for the Old Gulper sub quest, should have a fixed place.
+- Why Elda needs somebody to go through the gate, and what she asks him to do (the sub quest).
 - Rule to confirm: he can say THAT he knows this world, but never HOW (the word game is blocked). The story document says he cannot let anyone know he knows it as a game.
 - Why she is undercover, and what name she uses in town.
 - What a blocked word sounds like to others. Suggested: his lips move, but only a short static noise comes out.
-- Who she is afraid of ("Who sent you?"). When she calls the guards, she does it like any shopkeeper would; they don't know who she really is (suggested).
+- Who she is afraid of ("Who sent you?"). The guards don't know who she really is (suggested).
 - Why there are so many guards, who the other merchants are, what Elda sells.
-- What Main Quest 1 asks for, what he finds inside.
+- What he finds inside the gate.
 - When he gets his world outfit.
 - Prices for gear and armour.
 - Limits: no new mobs for now.
