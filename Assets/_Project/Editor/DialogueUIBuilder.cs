@@ -67,7 +67,7 @@ public static partial class InventoryUIBuilder
         var scaler = root.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(640, 360);
-        scaler.matchWidthOrHeight = 0.5f;
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand; // all of it fits in any window shape
         scaler.referencePixelsPerUnit = 100;
         var rootRect = (RectTransform)root.transform;
 
