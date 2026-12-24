@@ -30,9 +30,9 @@ public static class QuestBuilder
             Step("Talk to Elda", (GateScene.Dragged, "Elda", Town.Shop)));
 
         // No arrow: the gate is still closed.
-        Make("Ashford_OldGulper", "Behind the Gate", QuestData.Kind.Sub, 10, "???",
+        Make("Ashford_OldGulper", "The One That Swallows", QuestData.Kind.Sub, 10, "???",
             new[] { GateScene.Over }, new string[0],
-            Step("Defeat Old Gulper", ("Boss_OldGulper", "", "")));
+            Step("Defeat Old Gulper alone", ("Boss_OldGulper", "", "")));
 
         AssetDatabase.SaveAssets();
         Check();

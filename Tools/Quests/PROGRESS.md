@@ -9,7 +9,7 @@ They are in `Assets/_Project/Resources/Quests` and can be changed in the Inspect
 |---|---|---|---|
 | Back in Ashford | Main | Look at the well, the bakery and the crooked lamp 0/3 | on each one still left |
 | The Next Morning | Main | Talk to Elda | on Elda; in town on her shop door |
-| Behind the Gate | Sub | Defeat Old Gulper. Reward: ??? | none, the gate is closed |
+| The One That Swallows | Sub | Defeat Old Gulper alone. Reward: ??? | none, the gate is closed |
 
 ## Decisions
 - Quest progress is not saved. It is worked out from the story flags, so old saves are right by themselves.

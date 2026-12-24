@@ -25,28 +25,7 @@ MonoBehaviour:
     choices: []
   - speaker: You
     portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
-    text: Tired. And you hit hard.
-    setFlag: 
-    endHere: 0
-    askName: 0
-    choices: []
-  - speaker: Elda
-    portrait: {fileID: -302665896, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
-    text: That name does not leave this room.
-    setFlag: 
-    endHere: 0
-    askName: 0
-    choices: []
-  - speaker: You
-    portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
-    text: Then what do I call you?
-    setFlag: 
-    endHere: 0
-    askName: 0
-    choices: []
-  - speaker: Elda
-    portrait: {fileID: -302665896, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
-    text: You do not.
+    text: You're overthinking it.
     setFlag: 
     endHere: 0
     askName: 0

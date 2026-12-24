@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ashford_OldGulper
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
   id: Ashford_OldGulper
-  title: Behind the Gate
+  title: The One That Swallows
   kind: 1
   order: 10
   startsWith:
@@ -21,7 +21,7 @@ MonoBehaviour:
   endsWith: []
   reward: ???
   steps:
-  - text: Defeat Old Gulper
+  - text: Defeat Old Gulper alone
     goals:
     - flag: Boss_OldGulper
       target: 

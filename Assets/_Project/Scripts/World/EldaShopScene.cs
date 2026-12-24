@@ -75,9 +75,12 @@ public class EldaShopScene : StoryScene
     public Vector2 heStarts;
     public Vector2 hePunched, heTalks;
 
+    [Header("Part 6: the gate in the square, as he sees it through the window")]
+    public Sprite gateView;
+
     [Header("Words")]
     public DialogueData shopTalk;
-    public DialogueData grabTalk, looseTalk, punchTalk, truthTalk, proveTalk, whatTalk, gateTalk, slamTalk, quietTalk, slimesTalk;
+    public DialogueData grabTalk, looseTalk, punchTalk, truthTalk, proveTalk, whatTalk, caseTalk, gateTalk, slamTalk, quietTalk, slimesTalk;
     public DialogueData colourTalk, eightTalk, stayTalk;
     [Tooltip("In the dark, with a silence between them.")]
     public DialogueData[] darkTalks;
@@ -320,6 +323,11 @@ public class EldaShopScene : StoryScene
         elda.look = Vector2.right;
         yield return Wait(0.6f);
         yield return Say(whatTalk);
+        elda.look = Vector2.up; // the dark lamp, a moment too long
+        yield return Silence(2f);
+        elda.look = Vector2.right;
+        yield return Wait(0.5f);
+        yield return Say(caseTalk);
         yield return Wait(0.6f);
     }
 
@@ -356,6 +364,11 @@ public class EldaShopScene : StoryScene
         Hero.Movement.Face(Vector2.up);
         while (!there) yield return null;
         yield return Wait(0.6f);
+        elda.look = Vector2.up; // both of them, to the window
+        yield return Wait(0.5f);
+        yield return Glimpse(gateView, 2f);
+        elda.look = Vector2.down;
+        yield return Wait(0.3f);
         yield return Say(gateTalk);
 
         Slam(1);
@@ -366,7 +379,7 @@ public class EldaShopScene : StoryScene
         Sfx.Play(Sound.Slam);
         StartCoroutine(room.Shake());
         yield return Wait(0.45f);
-        yield return Say(slamTalk, line => Slam(new[] { 3, 5, 4 }[line]));
+        yield return Say(slamTalk, line => Slam(new[] { 3, 5, 4, 4 }[line]));
 
         // She hears herself. One hand comes off the counter, then the other, and her voice drops.
         Slam(5);
@@ -407,7 +420,7 @@ public class EldaShopScene : StoryScene
         yield return Wait(0.3f);
         elda.look = Vector2.right; // she looks away first
         yield return Silence(2f);
-        yield return Say(stayTalk, line => { if (line == 1) elda.look = Vector2.down; });
+        yield return Say(stayTalk, line => { if (line == 3) elda.look = Vector2.down; });
         yield return Wait(0.6f);
 
         // She puts out the lamps, one by one, and he lies down.

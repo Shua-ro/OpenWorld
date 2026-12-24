@@ -50,7 +50,7 @@ public class GateScene : StoryScene
 
     [Header("Words")]
     public DialogueData gateTalk;
-    public DialogueData affinityTalk;
+    public DialogueData aloneTalk;
 
     bool mine; // Running is for all story scenes
     Vector3[] posts;
@@ -120,7 +120,7 @@ public class GateScene : StoryScene
         Hero.Movement.Face(Vector2.right);
         yield return levelScreen.Open(startled: false);
         yield return screenBox.Play(questTitle, questLines);
-        yield return Say(affinityTalk);
+        yield return Say(aloneTalk);
         yield return levelScreen.Close();
     }
 

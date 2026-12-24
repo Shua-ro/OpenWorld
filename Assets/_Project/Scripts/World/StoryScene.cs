@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
 
 /// <summary>
 /// What every scene that plays by itself needs: conversations that can be waited for, the hidden HUD, the camera moving in,
@@ -88,6 +89,31 @@ public abstract class StoryScene : MonoBehaviour
             else if (inside.Peek().Current is IEnumerator deeper) inside.Push(deeper);
             else yield return inside.Peek().Current;
         }
+    }
+
+    // ------------------------------------------------------------ a view of somewhere else
+
+    /// <summary>What he sees for a moment: a picture over the whole screen, softly in and out. seconds = how long it stands still.</summary>
+    protected IEnumerator Glimpse(Sprite view, float seconds, float fade = 0.6f)
+    {
+        if (view == null) yield break;
+        var canvas = new GameObject("Glimpse").AddComponent<Canvas>();
+        canvas.transform.SetParent(transform, false); // gone with the scene, whatever happens
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 300; // over the HUD, under the tips and the black of ScreenFade
+        var picture = new GameObject("View").AddComponent<Image>();
+        picture.transform.SetParent(canvas.transform, false);
+        picture.sprite = view;
+        picture.raycastTarget = false;
+        var fit = picture.gameObject.AddComponent<AspectRatioFitter>();
+        fit.aspectRatio = view.rect.width / view.rect.height;
+        fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+        for (float t = 0f, all = fade * 2f + seconds; t < all; t += Time.unscaledDeltaTime)
+        {
+            picture.color = new Color(1f, 1f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.Min(t, all - t) / fade));
+            yield return null;
+        }
+        Destroy(canvas.gameObject);
     }
 
     // ------------------------------------------------------------ the HUD

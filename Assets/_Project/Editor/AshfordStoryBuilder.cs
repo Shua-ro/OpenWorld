@@ -16,7 +16,7 @@ public static class AshfordStoryBuilder
     const string Talks = "Assets/_Project/Dialogue/", CrowdSound = "Assets/_Project/Resources/Sounds/Crowd.wav", Word = "\u25A0\u25A0\u25A0\u25A0"; // the word that won't come out
     const string PixelFont = "Assets/_Project/Fonts/Pixel/monogram (Pixel).asset", BlockFont = "Assets/_Project/Fonts/Pixel/Blocked Word.asset", Letters = "Assets/TextMesh Pro/Fonts/LiberationSans.ttf";
 
-    const string HerArt = "Assets/_Project/Art/Npc/Elda/", ScreenArt = "Assets/_Project/Art/World/LevelScreen/";
+    const string HerArt = "Assets/_Project/Art/Npc/Elda/", ScreenArt = "Assets/_Project/Art/World/LevelScreen/", GateView = "Assets/_Project/Art/World/EldaShop/Gate_View.png";
 
     // Part 8: where the townspeople stand aside, in the order of TownBuilder's Routes: which stop of their own way, and where they look.
     static readonly (string name, int stop, char look)[] Aside =
@@ -109,7 +109,7 @@ public static class AshfordStoryBuilder
             ("???", "shop_smile", "Most people look at the shop windows. You look as though you have seen a ghost."),
             ("You", "serious", "It's a nice town."),
             ("???", "shop_smile", "It was."));
-        s.nameTalk = Talk("Ashford_2_Name", ("You", "shocked", "....Elda...?"));
+        s.nameTalk = Talk("Ashford_2_Name", ("You", "shocked", "....Elda...?"), ("You", "confused", "(Elda. She welcomes every beginner. Always smiling.)"));
         s.coldTalk = Talk("Ashford_2_Cold", // there is no smile with cold eyes
             ("Elda", "suspicious", "...Where did you hear that name?"),
             ("You", "confused", "(She's not supposed to react like that.)"));
@@ -177,16 +177,26 @@ public static class AshfordStoryBuilder
         s.screenBox.box = AssetDatabase.LoadAssetAtPath<Sprite>(ScreenArt + "Screen_Box.png");
         s.screenBox.divider = AssetDatabase.LoadAssetAtPath<Sprite>(ScreenArt + "Screen_Divider.png");
         s.screenBox.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(PixelFont);
-        s.screenBox.plateSize = new Vector2(320f, 114f);
+        s.screenBox.plateSize = new Vector2(320f, 96f); // it grows with its lines
         s.questTitle = "SUB QUEST ISSUED";
-        s.questLines = new[] { "Defeat Old Gulper.", "Reward: ???", "Affinity with Elda increases" };
+        s.questLines = new[] // the marks are explained in ScreenBox
+        {
+            "#THE ONE THAT SWALLOWS", "Eight entered this gate. None returned.", "",
+            "Objective:\tDefeat Old Gulper *ALONE*", "Location:\tAshford Gate", "True grade:\tD", "Time limit:\t3 hours", "", // the time is story only
+            "Reward:\t???", "\tAffinity with Elda increases", "Failure:\t???",
+        };
 
         s.gateTalk = Talk("Ashford_8_Gate",
-            ("Elda", "suspicious", "If it is an E, I will strike you again."),
+            ("You", "serious", "Are you sure you want us to go in there?"),
+            ("You", "serious", "If I'm right, that boss takes four D ranks. There are two of us."),
+            ("Elda", "suspicious", "I do not need to defeat it. I need to see it."),
+            ("Elda", "suspicious", "And if it is an E, I will strike you again."),
             ("You", "serious", "And if it's a D?"),
             ("Elda", "worried", "..."));
-        s.affinityTalk = Talk("Ashford_8_Affinity",
-            ("You", "confused", "(...Affinity?)"),
+        s.aloneTalk = Talk("Ashford_8_Alone",
+            ("You", "serious", "(True grade, D. ...I was right.)"),
+            ("You", "shocked", "(...Alone?)"),
+            ("You", "confused", "(That takes four people.)"),
             ("Elda", "doubtful", "What are you staring at?"),
             ("You", "frozen_smile", "...Nothing."));
 
@@ -346,24 +356,29 @@ public static class AshfordStoryBuilder
             ("Elda", "suspicious", "It has burned every night since I came h--"));
         s.whatTalk = Talk("Ashford_5b_What",
             ("Elda", "shocked", "...What are you?"),
-            ("You", "serious", "Tired. And you hit hard."),
-            ("Elda", "suspicious", "That name does not leave this room."),
+            ("You", "serious", "You're overthinking it."));
+        s.caseTalk = Talk("Ashford_5b_Case",
+            ("Elda", "suspicious", "...In any case. That name does not leave this room."),
             ("You", "serious", "Then what do I call you?"),
             ("Elda", "suspicious", "You do not."));
         s.gateTalk = Talk("Ashford_6_Gate",
-            ("Elda", "suspicious", "Tell me what you know of the gate in the square."),
-            ("You", "serious", "Gates pop up at random. They're graded F to S. The higher the grade, the harder it--"));
+            ("Elda", "suspicious", "That gate. Tell me what you know of it."),
+            ("You", "serious", "It's a way into a dungeon. Monsters inside, and a master at the end."),
+            ("You", "serious", "The colour is the grade. F is the weakest, then E, then D. All the way up to S."));
+        EldaArtBuilder.Slice(GateView, new() { ("Gate_View", new Rect(0, 0, 960, 540)) }, SpriteAlignment.Center, new Vector2(0.5f, 0.5f), ppu: 48);
+        s.gateView = AssetDatabase.LoadAssetAtPath<Sprite>(GateView); // the real square, a picture from the game
         s.slamTalk = Talk("Ashford_6_Slam", // EldaShopScene has a pose for each line
             ("Elda", "furious", "I DID NOT ASK FOR A LESSON! Every child knows that!"),
             ("You", "shocked", "(...She's insane.)"),
-            ("Elda", "furious", "What is INSIDE it?!"));
+            ("Elda", "furious", "What is INSIDE that one?!"),
+            ("You", "confused", "(...What got her so worked up?)"));
         s.quietTalk = Talk("Ashford_6_Quiet",
             ("Elda", "doubtful", "Every gate has its own master. No one knows what waits in that one."),
             ("Elda", "worried", "Eight people went in. No one returned."),
             ("You", "serious", "...How long ago?"),
             ("Elda", "worried", "Long enough."),
-            ("Elda", "worried", "One of the guards bought a stone from me that morning. He said he would pay when he came back."),
-            ("You", "serious", "..."),
+            ("Elda", "worried", "One of the guards bought a mana stone from me that morning, for his lantern. He said he would pay when he came back."),
+            ("You", "serious", "(...So that's it.)"),
             ("Elda", "worried", "I must assume they are dead."));
         s.slimesTalk = Talk("Ashford_7_Slimes",
             ("You", "serious", "(The first gate in Ashford. I've cleared it a hundred times.)"),
@@ -371,12 +386,15 @@ public static class AshfordStoryBuilder
             ("Elda", "doubtful", "...Slimes."),
             ("You", "serious", "Slimes."),
             ("Elda", "suspicious", "Farmers kill slimes. With SHOVELS."),
-            ("Elda", "furious", "It is an E gate. We sent soldiers, and adventurers besides. And you expect me to believe they fell to SLIMES?"),
-            ("You", "serious", "What grade were the adventurers?"),
-            ("Elda", "suspicious", "E. A few F. For an E gate, that is more than enough."),
+            ("Elda", "furious", "It is an E gate. We sent guards, and adventurers besides. And you expect me to believe they fell to SLIMES?"),
+            ("You", "serious", "Who did you send?"),
+            ("Elda", "suspicious", "Four E ranks, as the rule demands. Two F ranks, to learn. And two guards."),
+            ("Elda", "doubtful", "For an E gate, that is more than enough. It was supposed to be training."),
             ("You", "serious", "...That's not an E."),
             ("You", "resolute", "The slimes are nothing. The fat one is a D."),
-            ("Elda", "shocked", "...A D? We sent them into a D?"));
+            ("Elda", "shocked", "...A D?"),
+            ("Elda", "doubtful", "That takes four D ranks."),
+            ("Elda", "worried", "...And we sent them in."));
         s.colourTalk = Talk("Ashford_7b_Colour",
             ("Elda", "doubtful", "I saw the colour of that gate myself. It was an E."),
             ("You", "serious", "The colour's wrong."),
@@ -387,9 +405,14 @@ public static class AshfordStoryBuilder
             ("You", "serious", "..."),
             ("Elda", "worried", "You have nothing to say to that?"),
             ("You", "serious", "Nothing that helps."));
-        s.stayTalk = Talk("Ashford_7b_Stay", // she looks at him again with the second line
+        s.stayTalk = Talk("Ashford_7b_Stay", // she looks at him again with "I shall go in"
             ("Elda", "doubtful", "No. I do not believe you."),
-            ("Elda", "suspicious", "I shall see it for myself. At first light."),
+            ("You", "serious", "Then forget I said it."),
+            ("Elda", "worried", "...I cannot."),
+            ("Elda", "suspicious", "I shall go in and see it for myself. At first light."),
+            ("You", "shocked", "(She's going in...?)"),
+            ("You", "serious", "(She's a D rank adventurer. But it takes four D ranks to bring down one D rank boss.)"),
+            ("You", "serious", "(...And she'd be alone.)"),
             ("Elda", "suspicious", "Until then, you stay here. Where I can see you."),
             ("You", "serious", "And if I'd rather leave?"),
             ("Elda", "doubtful", "In those socks?"),
@@ -404,10 +427,10 @@ public static class AshfordStoryBuilder
                 ("You", "confused", "In socks?"),
                 ("Elda", "worried", "...I thought it a clever disguise."),
                 ("You", "serious", "And if I hadn't talked?")),
-            Talk("Ashford_7b_Tools",
-                ("Elda", "worried", "...There are tools in the cellar."),
-                ("You", "serious", "Tools."),
-                ("Elda", "worried", "I had already decided on the order."),
+            Talk("Ashford_7b_Cellar",
+                ("Elda", "worried", "...I would have tortured you."),
+                ("You", "shocked", "..."),
+                ("Elda", "worried", "In the cellar. I had already chosen the pliers."),
                 ("You", "afraid", "(...I'm locked in with her.)"),
                 ("Elda", "furious", "I SAID I was sorry!")),
             Talk("Ashford_7b_Looking",
@@ -421,9 +444,9 @@ public static class AshfordStoryBuilder
         s.wokeTalk = Talk("Ashford_7b_Morning",
             ("You", "confused", "...Did you--"),
             ("Elda", "doubtful", "You were shivering. It was loud."));
-        foreach (var old in new[] { "Ashford_6_NotLying", "Ashford_6_Grades", "Ashford_8_Doubt" }) AssetDatabase.DeleteAsset(Talks + old + ".asset");
+        foreach (var old in new[] { "Ashford_6_NotLying", "Ashford_6_Grades", "Ashford_7b_Tools", "Ashford_8_Doubt", "Ashford_8_Affinity" }) AssetDatabase.DeleteAsset(Talks + old + ".asset");
         s.swordTalk = Talk("Ashford_8_Sword",
-            ("You", "shocked", "(...Why does a shopkeeper have that?)"),
+            ("You", "shocked", "(...She's really going.)"),
             ("You", "frozen_smile", "Good luck."));
         s.hoodTalk = Talk("Ashford_8_Hood", // the picture changes with the second line
             ("Elda", "suspicious", "You are coming with me."),
