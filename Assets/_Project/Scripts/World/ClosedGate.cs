@@ -1,19 +1,18 @@
 using UnityEngine;
 
 /// <summary>
-/// The prompt at Ashford's gate, once part 8 of the story is over. STAND-IN: the dungeon is not open yet, so F only says that.
-/// Part 9 replaces <see cref="Use"/>. Placed by Tools > OpenWorld > Ashford > Build Story; this object is where the gate stands.
+/// The prompt at Ashford's gate, once part 8 of the story is over: F leads into the dungeon. Part 9 (Elda inside) is not built yet.
+/// Placed by Tools > OpenWorld > Ashford > Build Story; this object is where the gate stands.
 /// </summary>
 public class ClosedGate : MonoBehaviour
 {
     [Tooltip("His feet must be in this oval, seen from the gate's foot.")]
     public Vector2 middle = new Vector2(0f, -0.6f), reach = new Vector2(1.5f, 0.9f);
-    public string prompt = "Enter Gate", notice = "This gate is not open yet";
+    public string prompt = "Enter Gate", zone = "DGrade";
 
-    const float Feet = 0.4375f, NoticeTime = 2f;
+    const float Feet = 0.4375f;
 
     bool showing;
-    float noticeUntil;
 
     void Update()
     {
@@ -22,19 +21,16 @@ public class ClosedGate : MonoBehaviour
         {
             if (showing) TipBox.Hide();
             showing = false;
-            noticeUntil = 0f;
             return;
         }
         showing = true;
-        if (Time.time < noticeUntil) { TipBox.Show(null, notice); return; }
         TipBox.Show(new[] { GameInput.InteractKey }, prompt);
         if (GameInput.InteractPressed && PlayerInteractor.KeyTarget == null && DialogueSystem.Instance.ClosedFrame != Time.frameCount) Use();
     }
 
     void Use()
     {
-        Sfx.Play(Sound.Refused);
-        noticeUntil = Time.time + NoticeTime;
+        if (Zones.Travel(zone)) Sfx.Play(Sound.Travel);
     }
 
     bool HeroIsHere()

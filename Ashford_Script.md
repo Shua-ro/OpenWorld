@@ -1,6 +1,6 @@
 # ASHFORD AND THE OLD GULPER SUB QUEST
 
-**Script parts 1 to 7: LOCKED by the user; parts 1 to 6 were rewritten and made longer on 2026-12-24, and part 7b (the night in the shop) is new.** **Parts 8 and 9 (the start of the Old Gulper sub quest): LOCKED by the user on 2026-12-24.** **Part 10 (the boss room): LOCKED by the user on 2026-12-24.** What happens after the boss is not written yet. The "Suggested" and "Open" lists are not locked.
+**Parts 1 to 10: LOCKED by the user on 2026-12-25, with the calm Elda and seven player control points.** This replaces the version with the angry Elda, kept in `Ashford_Script_OLD_angry_Elda.md`. What happens after the boss is not written yet. The "Suggested" and "Open" lists are not locked.
 
 Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropped Elda story. It follows straight after `Clearing_Script.md`.
 
@@ -18,255 +18,247 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 - **Why Elda listens:** she saw him step out of the warp stone, which has been dead for years.
 - **Nobody else saw him arrive,** only Elda. Suggested: the guards at the arch face the square, with their backs to the courtyard.
 - **Elda is undercover in Ashford.** What she wants to know is how he knows her real name.
-- **Elda has quite a temper.** In the shop he tries the truth again, it is blocked, and she grabs his collar. He quickly tells a lie: the stone showed him her name. She loosens her grip, then tightens it again and punches him hard in the stomach, because she knows a liar. Then he admits that he knows her and this world, and that he doesn't know how this happened.
-- **How Elda speaks (user, 2026-12-24):** like a noble. Full, polished sentences, orders instead of questions, few contractions, no old words like "thou". When angry she gets colder and more formal; she rarely shouts. All her lines in parts 1 to 9 were rewritten this way and LOCKED. Part 10 keeps "that's them", because it is drawn into the video and shock breaks her polish.
+- **Elda is calm and polite (user, 2026-12-25, replaces her temper):** she never hits, grabs or shouts. In the shop she gives him tea and says it was poison. He tells a lie (the stone showed him her name), she does not believe it, and he admits that he knows her and cannot say how.
+- **How Elda speaks (user):** like a noble. Full, polished sentences, orders instead of questions, few contractions, no old words like "thou". Part 10 keeps "that's them", because it is drawn into the video and shock breaks her polish.
 - **Ranks (user, 2026-12-25):** Elda is a D rank adventurer. The town knows her rank, but not her real name. It takes four adventurers of a rank to bring down one boss of the same rank; normal monsters don't need four.
 - **Why a weak team was sent (user, 2026-12-25):** the gate was supposed to be weak, and weak gates are how adventurers gain experience and level up. The eight were four E ranks, two F ranks and two guards.
-- **Clearer for new players (user, 2026-12-24):** lines in parts 2, 5b, 6, 7 and 7b were changed and LOCKED again, because a new player could not follow gates, grades and her anger.
+- **Written for new players (user):** gates, grades and motives must be clear to somebody who knows nothing.
+- **Fewer pauses (user):** no thoughts that explain a feeling, and "..." only where the silence matters.
 - **Map:** layout A, The Closed Square.
 - **The dungeon entrance (user's idea):** a warp portal that opens at random, like in Solo Leveling, instead of a fixed gate.
 - **Portals have grades, F to S,** like the mana stones, and each takes its stone's colour (from the orchestrator chat).
 - **What happened to the last group:** the gate's colour showed E, but it is really a D. The town sent two guards with four E and two F adventurers.
 
-## Script, parts 1 to 7 (LOCKED)
+## Script, parts 1 to 10 (LOCKED 2026-12-25)
 
-*(Part 1 rewritten and LOCKED by the user on 2026-12-24, to slow the story down.)*
+**1. The square.** The light fades. A dark, overgrown courtyard, silent. He walks through a narrow arch, past the guards, into the busy square. The player has control, but he only WALKS: movement is slower during this scene, and normal again when it ends. Three spots give him a short thought when he comes close, in any order. A small yellow arrow shows the way to each until he has had the thought.
 
-**1. The square.** The light fades. A dark, overgrown courtyard, silent. He walks through a narrow arch, past the guards, into the busy square. The player has control, but he only WALKS: movement is slower during this scene (user, 2026-12-24), and normal again when it ends. Three spots give him a short thought when he comes close, in any order. A small yellow arrow shows the way to each until he has had the thought (user, 2026-12-24).
+**▶ PLAYER CONTROL 1**
+
+| | |
+|---|---|
+| Quest list | **Back in Ashford:** Look at the well, the bakery and the crooked lamp (0/3) |
+| Yellow arrow | One over each place, until he has had the thought |
+| The player | Walks slowly around the square, any order |
+| Goes on when | The third thought is done |
 
 *The well:*
 > **[Name]:** (The well. There's a coin at the bottom nobody can reach.)
 > **[Name]:** (...It's there.)
 
 *The bakery:*
+*Eight loaves sit on a tray by the door. Nobody takes them.*
 > **[Name]:** (The bakery.)
-> **[Name]:** (...It smells like bread. It never smelled like anything before.)
+> **[Name]:** (It smells like bread. It never smelled like anything before.)
 
 *The crooked lamp:*
 > **[Name]:** (The crooked lamp. Still on.)
 > **[Name]:** (Give it an hour.)
 
-*After the third one he stops. The noise of the crowd fades out.*
-> **[Name]:** (...Wait.)
-> **[Name]:** (Is this really the game I know?)
-
-*User's playtest 2026-12-24; the two thoughts above are not confirmed yet. As the second one closes, the world changes around him without a cut: the people of the evening fade, the light turns in about 1.6 seconds into a bright day full of people, as he remembers it, and the crowd is heard again. It stays clear for about 4 seconds. His thought in it goes by itself, no key needed (line by the user):*
+*After the third one he stops. The noise of the crowd fades out. The world changes around him into a bright day full of people, as he remembers it. It stays for about 4 seconds:*
 > **[Name]:** (This is exactly how I remember it.)
 
-*Then in about 0.9 seconds back to the night, silent and empty: first the sound, then the people, then the light. Changed after the playtest, not confirmed yet: it replaces the hard cut the user had picked earlier, because the transition felt clunky. The people are gone while the two of them talk (user, 2026-12-24); they are back when the scene ends. After a short silence, blank shock (normal portrait, no close-up: user, 2026-12-24).*
+*Then back to the night, silent and empty. Blank shock.*
 > **[Name]:** (...I've stood here a thousand times.)
-> **[Name]:** (No. I haven't.)
-> **[Name]:** (...Not like this.)
-
-*(Parts 2 to 4 rewritten and made longer, LOCKED by the user on 2026-12-24. She is undercover, so she stays quiet and dangerous and no longer calls the guards. He stays calm.)*
 
 **2. The woman.** Her voice comes from behind him. He doesn't turn around.
 > **???:** You must be new here.
 > **[Name]:** Something like that.
-> **???:** Most people look at the shop windows. You look as though you have seen a ghost.
-> **[Name]:** It's a nice town.
-> **???:** It was.
+> **???:** Most people look at the shop windows. You were staring at a lamp.
 
 *He turns around.*
-> **[Name]:** ....Elda...?
-> **[Name]:** (Elda. She welcomes every beginner. Always smiling.)
+> **[Name]:** Elda...?
+> **[Name]:** (Elda. She says that to every beginner.)
 
 *Her smile stays. Her eyes don't. She steps close and lowers her voice.*
-> **Elda:** ...Where did you hear that name?
-> **[Name]:** (She's not supposed to react like that.)
+> **Elda:** Where did you hear that name?
+> **[Name]:** (That's not her line.)
 
 **3. The blocked word.**
 > **[Name]:** From a ■■■■.
 > **Elda:** From a what?
-> **[Name]:** (...The word won't come out.)
-> **Elda:** Do you take me for a fool?
-> **[Name]:** No.
-> **Elda:** Then who sent you?
+> **[Name]:** (The word won't come out.)
+> **Elda:** Who sent you?
 
 *One of the guards at the arch looks over.*
 > **Guard:** Everything all right, miss?
 > **Elda:** Perfectly. He is lost.
-> **[Name]:** ...Very.
+> **[Name]:** Very.
 
 *The guard turns away. Her smile is gone before he has finished turning.*
 > **Elda:** I asked you a question.
-> **[Name]:** Nobody sent me. I just got here.
+> **[Name]:** Nobody. I just got here.
 
 **4. Why she listens.**
 > **Elda:** I know. I saw.
-> **Elda:** That stone has been dead for years. And yet you walked out of it.
-> **[Name]:** (...So that's why she came over.)
+> **Elda:** That stone has been dead for years. You walked out of it in your socks.
 > **Elda:** My shop. Now. Before you say that name again.
 
-*(Part 5 changed and LOCKED by the user on 2026-12-24. The punch stays. Outside she had to smile and keep quiet; behind a locked door she stops pretending. She does not shout until the counter slam in part 6.)*
+*She walks ahead to her shop and waits at the door.*
 
-**5. The shop.** She closes the door, still smiling. The lock clicks. The smile is gone.
-> **Elda:** No one in this town knows that name.
-> **Elda:** So how is it that you do?
-> **[Name]:** I told you. It's from a ■■■■. Ngh...!
+**▶ PLAYER CONTROL 2**
 
-*She grabs him by the collar.*
-> **Elda:** There is no one here to hear you now. Choose your next words with care.
-> **[Name]:** The stone.
-> **[Name]:** ...It showed me a name. Yours.
+| | |
+|---|---|
+| Quest list | **The Shopkeeper:** Follow Elda to her shop |
+| Yellow arrow | The shop door |
+| The player | Walks across the square, still slowly. Every other door is shut |
+| Goes on when | He clicks the shop door |
 
-*Her grip loosens.*
-> **Elda:** ...The stone did?
-> **[Name]:** (...She bought it?)
+**5. The shop.** She closes the door, still smiling. The lock clicks. She pours a cup of tea and slides it across the counter.
+> **Elda:** You look cold. Drink.
+> **[Name]:** (In the game, her tea restores your health.)
 
-*She smiles again, the same smile as in the square. Then her grip tightens and she punches him in the stomach, hard.*
-> **[Name]:** Khh...!
-> **Elda:** I know a liar when I see one. Try again.
-
-*He catches his breath.*
-> **[Name]:** ...Fine. There was no name on the stone.
-> **[Name]:** I know you. You've never met me.
-> **[Name]:** Don't ask me how I got here. I'd like to know too.
-
-*(Parts 5b and 6 made longer and LOCKED by the user on 2026-12-24.)*
+*He drinks.*
+> **Elda:** How is it?
+> **[Name]:** Bitter.
+> **Elda:** That would be the poison.
+> **[Name]:** (She's insane.)
+> **Elda:** You have until morning, and I have the antidote. Where did you hear that name?
+> **[Name]:** The stone outside. It showed me.
+> **Elda:** I sell stones. They do not talk.
+> **[Name]:** Fine. I know you. You've never met me. I'd tell you how, but the word won't come out.
+> **Elda:** You are dying, and that is your answer?
+> **[Name]:** It's the true one.
 
 **5b. Prove it.**
-> **Elda:** Anyone can say that. Prove it.
-> **[Name]:** ...The crooked lamp outside.
-> **Elda:** What of it?
-> **[Name]:** It flickers twice. Then it goes out.
-> **Elda:** It has burned every night since I came h--
+> **Elda:** Anyone can learn a name. Prove it. Tell me something a stranger could not know.
+> **[Name]:** The crooked lamp outside. Two flickers, then it dies. Should be about now.
+> **Elda:** That lamp has burned every night since I came h--
 
-*Through the window, the light flickers. Once. Twice. Dark. Silence. Her hand slips from his collar. (The lamp in the square stays out for good.)*
+*Through the window, the light flickers. Once. Twice. Dark. The teapot stops halfway to her own cup. (The lamp in the square stays out for good.)*
 > **Elda:** ...What are you?
 > **[Name]:** You're overthinking it.
+> **[Name]:** (That sounded cooler in my head.)
+> **Elda:** In any case. That name does not leave this room.
+> **[Name]:** What do I call you, then?
+> **Elda:** "Miss". Like everyone else.
 
-*She looks at the dark lamp a moment too long. Then she turns away from the window.*
-> **Elda:** ...In any case. That name does not leave this room.
-> **[Name]:** Then what do I call you?
-> **Elda:** You do not.
+*Narrator line, no speaker:*
+> She looks him over, from the hoodie down to the socks, the way one looks at a beggar who has wandered in.
 
-**6. That gate.**
-*Through the window: the gate, glowing, with guards around it.*
-> **Elda:** That gate. Tell me what you know of it.
+*She walks to the window, to the dark lamp. The door stays locked.*
+> **Elda:** Do not touch anything.
+
+**▶ PLAYER CONTROL 3**
+
+| | |
+|---|---|
+| Quest list | **The Shopkeeper:** Read the notice on the wall |
+| Yellow arrow | The notice |
+| The player | Can move inside the shop |
+| Goes on when | He clicks the notice |
+
+*If he tries the door first:*
+> **Elda:** It is locked.
+> **[Name]:** (Of course it is.)
+
+**6. The notice.**
+
+> **GATE OPEN. GRADE E.**
+> Beginners welcome. Party of eight leaves at dawn.
+
+> **[Name]:** When was this?
+> **Elda:** Nine days ago. Leave it.
+
+*She is still at the window. Past the dark lamp the gate glows, with guards around it.*
+> **Elda:** You knew about the lamp. What do you know about that gate?
 > **[Name]:** It's a way into a dungeon. Monsters inside, and a master at the end.
 > **[Name]:** The colour is the grade. F is the weakest, then E, then D. All the way up to S.
+> **Elda:** I did not ask for a lesson. Every child knows that.
+> **Elda:** I asked what is inside that one.
 
-*She slams her hand on the counter.*
-> **Elda:** I DID NOT ASK FOR A LESSON! Every child knows that!
-> **[Name]:** (...She's insane.)
-> **Elda:** What is INSIDE that one?!
-> **[Name]:** (...What got her so worked up?)
+*She straightens a stone on the counter that was already straight.*
+> **Elda:** The bakery still puts out bread for them. Eight loaves, every morning.
 
-*She hears herself. She straightens her sleeve, and her voice drops again.*
-> **Elda:** Every gate has its own master. No one knows what waits in that one.
-> **Elda:** Eight people went in. No one returned.
-> **[Name]:** ...How long ago?
-> **Elda:** Long enough.
-> **Elda:** One of the guards bought a mana stone from me that morning, for his lantern. He said he would pay when he came back.
-> **[Name]:** (...So that's it.)
-> **Elda:** I must assume they are dead.
+**7. The ledger.**
+> **[Name]:** Slimes. And a fat one that swallows people whole.
+> **Elda:** Farmers kill slimes. With shovels.
+> **[Name]:** Not the fat one. It's a D.
+> **Elda:** The gate is an E. I saw the colour myself. I wrote that notice.
+> **[Name]:** Then where are they?
 
-**7. Slimes.**
-> **[Name]:** (The first gate in Ashford. I've cleared it a hundred times.)
-> **[Name]:** Six slimes. And a fat one that swallows people whole.
-> **Elda:** ...Slimes.
-> **[Name]:** Slimes.
-> **Elda:** Farmers kill slimes. With SHOVELS.
-> **Elda:** It is an E gate. We sent guards, and adventurers besides. And you expect me to believe they fell to SLIMES?
-> **[Name]:** Who did you send?
-> **Elda:** Four E ranks, as the rule demands. Two F ranks, to learn. And two guards.
-> **Elda:** For an E gate, that is more than enough. It was supposed to be training.
-> **[Name]:** ...That's not an E.
-> **[Name]:** The slimes are nothing. The fat one is a D.
-> **Elda:** ...A D?
-> **Elda:** That takes four D ranks.
-> **Elda:** ...And we sent them in.
+*She doesn't answer. She takes out the shop's ledger and opens it on the counter.*
 
-## Script, part 7b: the night (LOCKED by the user 2026-12-24)
+*Narrator line, no speaker:*
+> A page of names, all crossed out but one.
 
-The apology is the user's idea: she is embarrassed that she punched him, because she took him for an assassin and had planned to torture him.
+> **Elda:** One mana stone, for a lantern. Unpaid.
+> **[Name]:** Cross it out.
+> **Elda:** He said he would pay when he came back.
+> **[Name]:** He's not coming back.
 
-Added because the story went far too fast. The walk through the square (part 1) and the longer shop talk (parts 5 to 6) were made for the same reason.
+*He is the one who looks away.*
+
+*She closes the book. The line is still there.*
+> **Elda:** I am going in at first light. He owes me money.
+> **[Name]:** That boss takes four D ranks. You're one.
+> **Elda:** I can count. You will stay here tonight, where I can see you.
+> **[Name]:** And if I'd rather leave?
+> **Elda:** Without the antidote?
 
 **7b. The night.** Straight after part 7, still in the shop.
 
-*She says nothing for a while. She straightens a stone on the counter that was already straight.*
-> **Elda:** I saw the colour of that gate myself. It was an E.
-> **[Name]:** The colour's wrong.
-> **Elda:** Colours are never wrong.
-> **[Name]:** This one is.
+*She puts out the lamps, one by one. He lies down by the wall. She stays in her chair, only a dark shape.*
 
-*Silence.*
-> **Elda:** If you are right, eight people walked in there because we told them it was safe.
-> **[Name]:** ...
-> **Elda:** You have nothing to say to that?
-> **[Name]:** Nothing that helps.
+*Narrator line, no speaker:*
+> An hour passes.
 
-*She looks away first.*
-> **Elda:** No. I do not believe you.
-> **[Name]:** Then forget I said it.
-> **Elda:** ...I cannot.
-> **Elda:** I shall go in and see it for myself. At first light.
-> **[Name]:** (She's going in...?)
-> **[Name]:** (She's a D rank adventurer. But it takes four D ranks to bring down one D rank boss.)
-> **[Name]:** (...And she'd be alone.)
-> **Elda:** Until then, you stay here. Where I can see you.
-> **[Name]:** And if I'd rather leave?
-> **Elda:** In those socks?
-> **[Name]:** (...Fair.)
-
-*She puts out the lamps, one by one. He lies down by the wall (user, 2026-12-24: lying, not sitting). She stays by her chair, awake, only a dark shape.*
-> **Elda:** ...Are you asleep?
-> **[Name]:** Yes.
-> **Elda:** ...I must apologise. For the punch.
-> **Elda:** I took you for an assassin.
-> **[Name]:** In socks?
-> **Elda:** ...I thought it a clever disguise.
-> **[Name]:** And if I hadn't talked?
+> **Elda:** Are you asleep?
+> **[Name]:** I'm waiting to die.
+> **Elda:** ...There was no poison.
+> **[Name]:** It was bitter.
+> **Elda:** I am told I make terrible tea.
 
 *A long silence.*
-> **Elda:** ...I would have tortured you.
-> **[Name]:** ...
-> **Elda:** In the cellar. I had already chosen the pliers.
-> **[Name]:** (...I'm locked in with her.)
-> **Elda:** I SAID I was sorry!
+> **Elda:** I took you for an assassin.
+> **[Name]:** In socks?
+> **Elda:** You are far too weak to fight me. So I thought you would use poison. Or that you were a spy, sent ahead of the others.
+> **[Name]:** So you poisoned me first.
+> **Elda:** I pretended to. It is cheaper.
 
 *Silence again.*
 > **Elda:** Will anyone be looking for you?
-> **[Name]:** ...Why are you asking?
-> **Elda:** Not for THAT reason!
-> **[Name]:** ...I don't think so.
+> **[Name]:** My landlord. On the first.
+> **Elda:** Then he will find you. They always do.
 
 *A long pause.*
 > **Elda:** Sleep. You are of no use to me tired.
+> **[Name]:** (Answers wait at the end.)
+> **[Name]:** (I never did see the end.)
 
-*Black. Morning light. A blanket lies over him that wasn't there before. She is already behind the counter.*
-> **[Name]:** ...Did you--
+*Black. Morning light. A blanket lies over him that wasn't there before. A cup of tea stands next to him. She is already behind the counter.*
+> **[Name]:** Did you--
 > **Elda:** You were shivering. It was loud.
 
-*She has things to prepare. The player is free to explore Ashford by day. Part 8 starts when he talks to her again.*
-
-## Script, part 8 (LOCKED)
-
-(2026-12-24: it now starts in the morning. Its first two lines, "No. I do not believe you." and "I shall see it for myself.", moved to part 7b.)
-
-Decided by the user: she is still doubtful and wants to go in herself. A short cutscene: she grabs a sword, the guards get ready, and she drags him to the gate. The quest screen appears there, and the player enters the gate himself. The wording is suggested.
-
-**8. Dragged to the gate.** The next morning, in the shop.
+**8. To the gate.** Straight after, still in the shop.
 
 *She reaches under the counter and pulls out a sword.*
-> **[Name]:** (...She's really going.)
+> **[Name]:** (She's really going.)
 > **[Name]:** Good luck.
+> **Elda:** You could come along.
+> **[Name]:** To fight?
+> **Elda:** To cheer for me. Or stay. There is more tea.
 
-*She grabs him by the hood.*
-> **Elda:** You are coming with me.
-> **[Name]:** ...Of course I am.
+*He gets up. She walks out with her sword and leaves the door open.*
 
-*Cut to the square. The crowd moves aside. The guards line up in front of the gate, and she drags him past them by his hood, still in his socks. She lets go.*
+**▶ PLAYER CONTROL 4**
+
+| | |
+|---|---|
+| Quest list | **The Shopkeeper:** Follow Elda to the gate |
+| Yellow arrow | The shop door, then Elda at the gate |
+| The player | Walks out into the square by day, at normal speed. She waits at the gate, so he can look around first |
+| Goes on when | He reaches Elda |
+
+*The crowd moves aside. The guards line up in front of the gate. He stops next to her, still in his socks.*
 > **[Name]:** Are you sure you want us to go in there?
-> **[Name]:** If I'm right, that boss takes four D ranks. There are two of us.
 > **Elda:** I do not need to defeat it. I need to see it.
-> **Elda:** And if it is an E, I will strike you again.
+> **Elda:** And if it is an E, I will make you another cup.
 > **[Name]:** And if it's a D?
 > **Elda:** ...
 
-*The blue screen from the clearing pops up (place and content by the user; changed by the user on 2026-12-24 from main quest to SUB QUEST, reward shown as ???):*
+*The blue screen from the clearing pops up:*
 
 > **SUB QUEST ISSUED**
 >
@@ -278,50 +270,51 @@ Decided by the user: she is still doubtful and wants to go in herself. A short c
 > **True grade:** D
 > **Time limit:** 3 hours
 >
-> **Reward:** ???
+> **Reward:** An answer
 > Affinity with Elda increases
 > **Failure:** ???
 
-*Only he can see the screen. (Screen and reaction LOCKED by the user on 2026-12-25. The time limit is story only: no timer, no mechanic, and it does not go into the quest system. ALONE is why he shoves Elda out in part 10; he does not tell her. He can wonder about affinity after the boss.)*
-> **[Name]:** (True grade, D. ...I was right.)
-> **[Name]:** (...Alone?)
-> **[Name]:** (That takes four people.)
+*Only he can see the screen.*
+> **[Name]:** (Alone. It never said that before.)
 > **Elda:** What are you staring at?
-> **[Name]:** ...Nothing.
+> **[Name]:** Nothing.
 
-*The player gets full control, with no more dialogue. He walks up to the gate and clicks Enter Gate himself. White light.*
+**▶ PLAYER CONTROL 5**
 
-Decided by the user: Elda is there for the story only and never fights. She stands at the dungeon's entrance with a few lines, then teleports ahead when the player reaches certain checkpoints, with a few lines at each.
-The guards follow her because the town knows she is a D rank (2026-12-25). Open: where the guards go.
+| | |
+|---|---|
+| Quest list | **The One That Swallows:** Enter the gate |
+| Yellow arrow | The gate |
+| The player | Full control. He can still look around Ashford; the quest waits |
+| Goes on when | He clicks Enter Gate. White light |
 
-## Script, part 9 (LOCKED)
+**9. Inside the gate.** White light. The noise of the square cuts off. Silence, then dripping water. Cold stone, torches.
+> **[Name]:** (...It's cold.)
 
-Decided by the user: the stops in the dungeon are dialogue only. The cutscene is at the boss room (part 10). The wording is suggested.
-
-**9. Inside the gate.** The light fades. Cold stone, torches.
-
-**The entrance.** Elda is already here and has a few lines.
-> **Elda:** ...It looks like an E.
+*Elda is looking around, sword in hand.*
+> **Elda:** It looks like an E.
 > **[Name]:** It always does.
-> **Elda:** Then lead on. You claim to know this place.
-> **[Name]:** (I'm in socks.)
+> **[Name]:** (Every dungeon looks almost the same anyway.)
+> **Elda:** Then lead the way. You claim to know this place.
 
-**The hall, once the slimes are dead.** She is already standing there.
-> **Elda:** Slimes. Feeble ones.
-> **Elda:** So it IS an E. Come here. I believe I owe you a punch.
-> **[Name]:** We're not done yet.
-> **Elda:** ...Explain.
+**▶ PLAYER CONTROL 6**
 
-**The safe room.** She waits by the last door. She isn't shouting any more.
-> **Elda:** Eight people came in here.
-> **Elda:** Then where are they? There is no one. Not even a sword.
-> **[Name]:** Keep your voice down.
-> **Elda:** Why?
-> **[Name]:** It's behind that door.
-> **Elda:** ...
-> **[Name]:** Stay behind me.
+| | |
+|---|---|
+| Quest list | **The One That Swallows:** Find the boss room |
+| Yellow arrow | None. Finding the way is the dungeon |
+| The player | Full control: explores and fights. Nobody talks |
+| Goes on when | He reaches the boss room door |
 
-## Script, part 10 (LOCKED 2026-12-24)
+**The boss room door.** Elda is waiting there.
+> **Elda:** This must be the boss room.
+> **Elda:** Eight people came in here, and we have not found one of them.
+> **[Name]:** One look. Then you leave.
+> **Elda:** And you?
+> **[Name]:** ...
+> **Elda:** ...Are you planning to die?
+
+*He doesn't answer. The double door creaks open and the boss room video starts (part 10).*
 
 A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/video/BossRoom_Draft3.mp4` (31.5 s, with speech bubbles, sound and boss theme). `BossRoom_Clean.mp4` is the same without bubbles.
 
@@ -340,10 +333,54 @@ A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/
 
 7. He stands alone before Old Gulper. It screams, and the doors slam shut between them. Black.
 
-*The fight starts: boss bar, OLD GULPER, the player has control. Only now, over the start of the fight, his voice (the user does not want this line in the cutscene):*
+*The fight starts: boss bar, OLD GULPER. Only now, over the start of the fight, his voice:*
 > **[Name]:** Sorry. The reward's mine.
 
-**For the build**
+**▶ PLAYER CONTROL 7**
+
+| | |
+|---|---|
+| Quest list | **The One That Swallows:** Defeat Old Gulper alone |
+| Yellow arrow | None. He is right there |
+| The player | Fights the boss |
+| Goes on when | Old Gulper is dead |
+
+*The locked part ends here. Next: what happens after the boss.*
+
+## For the builder: the player control points
+
+- They all fit the quest system as it is: steps, goals and arrows, no new code for the list. Each "Goes on when" needs a story flag, each arrow a `QuestTarget`.
+- **Back in Ashford** exists already and stays as it is.
+- **The Shopkeeper** is new (main quest, three steps, title suggested). It begins after part 4 and ends when he reaches Elda at the gate. It replaces **The Next Morning** ("Talk to Elda").
+- **The One That Swallows** exists with one step. It gets two more in front: enter the gate, find the boss room.
+- The list and the arrows hide during dialogue by themselves, so each step appears when he can move again.
+
+## New things the game would need
+
+- A teapot and a cup; pouring, sliding the cup and drinking.
+- Eight loaves on a tray by the bakery door.
+- The quest's reward text "An answer" instead of "???".
+- Elda walking ahead to her shop and to the gate.
+
+## For the builder: part by part
+
+**Part 1**
+- The memory: the evening crowd fades, the light turns into day in about 1.6 seconds and the crowd is heard again. It stays clear for about 4 seconds; his thought goes by itself, no key needed. Back to the night in about 0.9 seconds: first the sound, then the people, then the light. No cut.
+- The people stay gone while the two of them talk and are back when the scene ends.
+- His shock shows in the normal portrait. Never a close-up.
+
+**Parts 5 to 7**
+- The locked door's reaction plays only while the quest for the notice is open.
+- The notice on the wall can be clicked and shows its text. The ledger is opened and closed on the counter.
+- Narrator lines without a speaker name: 5b, 7 and 7b.
+
+**Part 8**
+- The time limit is story only: no timer, no mechanic, not in the quest system. ALONE is why he shoves Elda out in part 10; he does not tell her.
+
+**Part 9**
+- Elda is there for the story only and never fights. She stands at the entrance and then waits at the boss room door.
+
+**Part 10**
 - **Door:** the user wants a real double door, like in `Tools/Redesign/Boss_Room/Door_Closing.png`. Today rising slime seals the room.
 - **Old Gulper's new look:** `Tools/Redesign/Boss_Room/Gulper_New.png`. His whole game sprite must be redrawn (stand, sleep, jump, squash, spit, rush, dizzy) before the cutscene goes in, or the old cute one appears right after it.
 - **Bubbles:** manhwa style, no long pointed tail. The letters are Comic Sans as a stand-in: choose a comic font that may be used in games, then change `FONT` in `bubbles.py` and render again.
@@ -351,7 +388,17 @@ A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/
 - **Rendering again** (in the `video` folder): `python sound.py`, `python build.py text`, `python build.py clean`, then `python build.py join`. All times are in `T` in `shots.py`.
 - Suggested: the video plays only the first time; after a death the fight starts at once. The line over the fight is a caption that never pauses it. Bones in the room lie flat, because the boss rushes from wall to wall.
 
-*The locked part ends here. Next: what happens after the boss.*
+## Cut from the old version (still in `Ashford_Script_OLD_angry_Elda.md`, so any of it can come back)
+
+- Part 1: "(Wait.)" and "(Is this really the game I know?)". The memory of the bright square says it.
+- Part 2: the small talk about the nice town.
+- Part 3: "Do you take me for a fool?" and "No."
+- Part 4: "(So that's why she came over.)"
+- Parts 5 to 8: the collar, the punch, the slam, the shouting, the torture and the hood.
+- Part 5: the second blocked word. Once is a mystery, twice is a gag.
+- Part 6: "(What got her so worked up?)". The notice, the bread and the ledger answer it.
+- Part 8: four D ranks again. Part 7 already says it.
+- Part 9: "It is."
 
 ## Suggested, waiting for the user
 - Her noble speech could give away that she is undercover. He could think in the shop: "(She's hiding, and she talks like that?)"
@@ -367,8 +414,8 @@ A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/
 
 ## Open
 **Next, in this order (2026-12-24):**
-1. What happens after the boss, and how the Old Gulper sub quest ends. Idea, not chosen: she had been hitting the door the whole fight and nearly falls in, he says "You're late.", she says "You're a terrible liar."
-2. What affinity does, and what the hidden reward (???) really is. Before the change it was suggested as what the first win already gives: Sword Level 3, Health Potion, bonus XP.
+1. What happens after the boss, and how the Old Gulper sub quest ends. Ideas, not chosen: `Story_Director_Handoff.md`, Open, 3.
+2. What affinity does, and what the reward "An answer" is. Before the change it was suggested as what the first win already gives: Sword Level 3, Health Potion, bonus XP.
 3. Where later portals can open (suggested: the north-west corner).
 
 4. What the real main quest is, and when it is issued. Not decided.
@@ -376,9 +423,7 @@ A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/
 **Older list:**
 - Map: the north-west corner stays an empty paved spot where a portal can open (told to the orchestrator as a recommendation).
 - Why the gate showed the wrong colour.
-- How he gets from her disbelief into the gate (start of the sub quest).
 - Where portals can open. The first one, for the Old Gulper sub quest, should have a fixed place.
-- Why Elda needs somebody to go through the gate, and what she asks him to do (the sub quest).
 - Rule to confirm: he can say THAT he knows this world, but never HOW (the word game is blocked). The story document says he cannot let anyone know he knows it as a game.
 - Why she is undercover, and what name she uses in town.
 - What a blocked word sounds like to others. Suggested: his lips move, but only a short static noise comes out.

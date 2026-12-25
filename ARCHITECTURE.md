@@ -285,7 +285,7 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
 | `Ashford_Slept` (set while it is black) | the morning: the blanket. Sets `Ashford_Day` and the clock to the morning |
 | `Ashford_Morning` | he is free, here and in town, as long as the player likes. F at the counter starts part 8 |
 | `Ashford_Dragged` | the rest of part 8, in the square |
-| `Ashford_AtTheGate` | he stands at the gate, which is still closed |
+| `Ashford_AtTheGate` | he stands at the gate; from now on F there leads into the dungeon |
 
 - **Older saves:** closed after the old part 7, they get the night when he is in the shop and it is still the first evening; if he has left the town since, Elda just waits at the counter for part 8. Closed in or after the old part 8, they go on as before. The lamp is out in all of them.
 - **The gate through the window** (start of part 6): `StoryScene.Glimpse` shows a picture over the whole screen, softly in and out. The picture is `Art/World/EldaShop/Gate_View.png`, the corner of the real square on the first evening, taken in the game. Take it again if the square changes there.
@@ -294,7 +294,7 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
   - `World/DragPair.cs` is the shared picture of her dragging him. It hides the real hero and moves him along, so the camera follows. Never mirror it; time and speed belong together.
   - Who stands aside where is the table `Aside` in `AshfordStoryBuilder.cs` (a stop of everybody's own way in `TownBuilder.Routes`, same order): `Townsperson.StandAt`.
   - The quest screen is only shown (`GateScene.questLines`). No reward, affinity does not exist, and the time limit is story only: no timer. The quest in the list is the asset `Ashford_OldGulper`; keep its title the same as on the screen.
-  - **Stand-in:** `World/ClosedGate.cs` shows "Enter Gate" from then on, and F only says that the gate is not open yet. Part 9 replaces `Use()`.
+  - `World/ClosedGate.cs` shows "Enter Gate" from then on, and F travels to `DGrade` (opened 2026-12-25 for playtesting). Part 9, Elda inside, is not built.
 - **Elda's poses:** sheets in `Art/Npc/Elda`, cells and times in `Tools/Redesign/Elda_Actions/PROGRESS.md`. The collar and punch are one picture of both; both people are hidden meanwhile. In the slam her arms are a picture of their own above the counter. Her smile (`Elda_Smile.png`, `Elda_Actions/smile.py`) is a few changed pixels in the same cells. Lying down he is the sheet of the clearing (`Hero_WakeUp.png`), with `Blanket.png` and `Blanket_Heap.png` over it.
 - **Words:** `Dialogue/Ashford_5` to `Ashford_8`, one asset per beat, written by `AshfordStoryBuilder` (`PlaceInShop`, and `PlaceAtGate` for the square). `StoryScene.Say` can tell a scene which line is on show, for a pose per line.
 - `WorldPlaces.rooms` holds the name and floor of rooms like this one, which are not on the world map.
@@ -325,7 +325,7 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
 - **Art:** our own, in `Art/World/Dungeon`; the builder cuts the pictures itself (`Picture`, `Pictures`) and makes the tiles in `Tiles/WorldKit/DungeonStone`. Which cell of `dungeon_tiles.png` goes where: `Tools/Redesign/Dungeon/art/INSTALL.md`. Torches and fire bowls move with `SpriteLoop`, each from a random picture. A new solid prop is one `Stand(...)` line in `BuildProps`; it gets the dungeon light by itself, and `FootShadow` makes its shadow from the shape of its own base (`Shadows/`).
 - **Boss door:** one wooden door with an open and a shut picture. `BossRoom` shows it shut during the fight and open otherwise; its blocker stands at the upper end of the doorway, a little behind the picture.
 
-The dungeon has **no entrance for new players** until Ashford's story is built. Its altar is gone from the road; `Waypoint_ToDungeon` is only an invisible spot (`arrivalOnly`) for leaving the dungeon and older saves. A save that had found the dungeon can still pick it on the world map. Scene, code and travel data stay. To test it, open `Scenes/DungeonScene/DGrade`, tick **Play From Open Scene** and press Play.
+The way into the dungeon is **Ashford's gate**, after part 8 of the story (`World/ClosedGate.cs`). Its old altar is gone from the road; `Waypoint_ToDungeon` is only an invisible spot (`arrivalOnly`) for leaving the dungeon and older saves. A save that had found the dungeon can still pick it on the world map. Scene, code and travel data stay. To test it, open `Scenes/DungeonScene/DGrade`, tick **Play From Open Scene** and press Play.
 
 ## 5. Rename/move safety
 
