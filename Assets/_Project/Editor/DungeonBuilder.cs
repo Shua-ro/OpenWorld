@@ -361,7 +361,8 @@ public static class DungeonBuilder
 
     static Rect ToRect(RectInt r) => new Rect(r.x, r.y, r.width, r.height);
 
-    // Wide = seen from the front, 3 tiles in one picture. Tall = seen from the side, a row of single bars.
+    // Wide = seen from the front, 3 tiles in one picture. Tall = seen from the side: a slanted row of single bars, near end left, far end right,
+    // or they would hide each other in one line.
     // The stone posts beside them stay when the iron sinks into the floor.
     static DungeonCorner.Gate Bars(Transform parent, RectInt tiles)
     {
@@ -370,12 +371,15 @@ public static class DungeonBuilder
         var root = new GameObject(front ? "Bars" : "Bars (side)");
         root.transform.SetParent(parent, false);
         root.transform.position = new Vector3(tiles.center.x, tiles.y + (front ? 0.2f : 0f));
+        const float StepX = 6f / 32f, StepY = 14f / 32f, Foot = 3f / 32f; // the bar's foot is left of the picture's middle
+        int count = front ? 1 : (tiles.height * 32 - 12) / 14 + 1;
+        Vector2 first = front ? Vector2.zero : new Vector2(2f / 32f - (count - 1) * StepX / 2f, 3f / 32f);
         var parts = new List<SpriteRenderer>();
-        for (float y = 0f; y < (front ? 0.1f : tiles.height - 0.1f); y += 0.5f)
+        for (int i = 0; i < count; i++)
         {
             var part = new GameObject("Iron");
             part.transform.SetParent(root.transform, false);
-            part.transform.localPosition = new Vector3(0f, y);
+            part.transform.localPosition = first + new Vector2(i * StepX + (front ? 0f : Foot), i * StepY);
             parts.Add(Standing(part, gate.frames[0]));
         }
         gate.parts = parts.ToArray();
@@ -384,21 +388,26 @@ public static class DungeonBuilder
         box.offset = new Vector2(0f, box.size.y / 2f);
         gate.solid = box;
 
-        if (!front) Post(parent, new Vector2(tiles.center.x, tiles.yMax), false);
+        if (front)
+        {
+            Post(parent, "gate_post", new Vector2(tiles.x - 0.1875f, tiles.y + 0.1f), false);
+            Post(parent, "gate_post", new Vector2(tiles.xMax + 0.1875f, tiles.y + 0.1f), true);
+        }
         else
         {
-            Post(parent, new Vector2(tiles.x - 0.1875f, tiles.y + 0.1f), false);
-            Post(parent, new Vector2(tiles.xMax + 0.1875f, tiles.y + 0.1f), true);
+            Vector2 near = (Vector2)root.transform.position + first;
+            Post(parent, "gate_post", near + new Vector2(count * StepX, count * StepY - 1f / 32f), false);
+            Post(parent, "gate_post_low", new Vector2(near.x - 4f / 32f, tiles.y - 0.05f), false); // low: it must not hide the bars
         }
         return gate;
     }
 
-    static void Post(Transform parent, Vector2 at, bool turned)
+    static void Post(Transform parent, string art, Vector2 at, bool turned)
     {
         var post = new GameObject("Post");
         post.transform.SetParent(parent, false);
         post.transform.position = at;
-        Standing(post, Picture("gate_post")).flipX = turned;
+        Standing(post, Picture(art)).flipX = turned;
     }
 
     static GameObject Put(Transform parent, string prefab, Vector2 at)
@@ -447,8 +456,47 @@ public static class DungeonBuilder
             .Where(g => g.transform.parent.name == "DungeonProps" || g.name == "Body")
             .Select(g => g.transform.Find("Sprite")).Where(t => t != null).Select(t => t.GetComponent<SpriteRenderer>()).Except(look.flames).ToArray();
         look.inTheDark = Mat("InTheDark", "OpenWorld/In The Dark");
-        look.contact = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/VFX/GroundShadow.mat");
+        look.contact = Mat("DungeonShadow", "OpenWorld/Ground Shadow");
+        look.contact.SetColor("_Dim", Color.white); // black, not tinted: a dark tint turns purple on this floor
+        foreach (var r in look.props.Concat(look.flames.Where(f => f.GetComponentInParent<SortingGroup>() != null))) FootShadow(parent, r, look.contact);
         look.plain = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
+    }
+
+    /// <summary>The dark spot under a thing that stands, shaped after its own base: it lies under it and looks out a few pixels all round.</summary>
+    static void FootShadow(Transform parent, SpriteRenderer thing, Material material)
+    {
+        const int Base = 15, Pad = 6; // how much of the picture's lower end is the base, how far the shadow may reach out
+        Sprite sprite = thing.sprite;
+        string file = "Shadows/" + sprite.name, path = Art + file + ".png";
+        int w = (int)sprite.rect.width, wide = w + 2 * Pad, tall = Base + Pad;
+        var source = new Texture2D(2, 2);
+        source.LoadImage(System.IO.File.ReadAllBytes(AssetDatabase.GetAssetPath(sprite.texture)));
+        var solid = new List<Vector2Int>();
+        for (int y = 0; y < Base; y++)
+        {
+            var row = Enumerable.Range(0, w).Where(x => source.GetPixel((int)sprite.rect.x + x, (int)sprite.rect.y + y).a > 0.5f).ToList();
+            if (row.Count > 0) for (int x = row[0]; x <= row[^1]; x++) solid.Add(new Vector2Int(x + Pad, y + Pad - 1)); // gaps between its legs are dark too
+        }
+        var shadow = new Texture2D(wide, tall, TextureFormat.RGBA32, false);
+        for (int y = 0; y < tall; y++)
+            for (int x = 0; x < wide; x++)
+            {
+                float far = solid.Min(s => (s - new Vector2Int(x, y)).magnitude) + Mathf.Max(0f, (y - Pad - 4) * 0.35f); // narrower towards the back
+                shadow.SetPixel(x, y, new Color(0f, 0f, 0f, far > 4.5f ? 0f : far > 3f ? 0.3f : far > 1.5f ? 0.55f : 0.8f));
+            }
+        System.IO.Directory.CreateDirectory(Art + "Shadows");
+        System.IO.File.WriteAllBytes(path, shadow.EncodeToPNG());
+        Object.DestroyImmediate(source);
+        Object.DestroyImmediate(shadow);
+
+        var r = new GameObject("Shadow of " + thing.transform.parent.name).AddComponent<SpriteRenderer>();
+        r.transform.SetParent(parent, false);
+        r.sprite = Picture(file);
+        r.sharedMaterial = material;
+        r.sortingLayerName = "FrontObjects"; // over the ground, under everything that stands
+        Vector3 size = thing.transform.lossyScale;
+        r.transform.localScale = size;
+        r.transform.position = new Vector3(thing.bounds.center.x, thing.bounds.min.y - Pad / 32f * size.y);
     }
 
     static Material Mat(string name, string shader)

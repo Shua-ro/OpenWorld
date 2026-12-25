@@ -63,13 +63,8 @@ public class DungeonLook : MonoBehaviour
         block = new MaterialPropertyBlock();
         spot = Spot();
         Shade();
-        foreach (var p in props) if (p != null) { Add(p, 2f, 0f, true); Foot(p.transform.parent, Vector2.zero, p.sprite.bounds.size.x * 0.8f); }
-        foreach (var f in flames)
-        {
-            if (f == null) continue;
-            Add(f, 0.5f, 0f, false);
-            if (f.GetComponentInParent<SortingGroup>() != null) Foot(f.transform.parent, Vector2.zero, f.sprite.bounds.size.x * 0.8f); // it stands on the floor
-        }
+        foreach (var p in props) if (p != null) Add(p, 2f, 0f, true); // their shadows are made by the builder
+        foreach (var f in flames) if (f != null) Add(f, 0.5f, 0f, false);
         high = GameSettings.HighGraphics;
         Apply();
     }

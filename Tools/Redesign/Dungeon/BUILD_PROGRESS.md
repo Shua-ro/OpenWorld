@@ -49,6 +49,11 @@ From `art/INSTALL.md` and `art/kit/`. Done: floor and walls; gates and boss door
 - **To know:** in the fight the life bar and hotbar cover most of the shut door, because the camera stays on the room.
 - For Temper: the boss rushing into the shut door, hits and dashes at gates and new props, slimes stuck at props, sword swings over the fire bowls.
 
+## Two fixes (2026-12-25, user: "Fix them")
+- **Shadows of props:** they were ovals around the picture's lowest pixel, so wide bases floated, and their tint turned purple. Now the builder shapes each one after the prop's base, and they are plain black. All props, chest and bowls. The hero's shadow keeps its shape, only the purple is gone.
+- **Side gates:** leaning lines replaced by 7 upright bars in a slanted row with two rails and a post at both ends (`art/kit.py`, `gate_side`, `gate_post_low`). Blocker and timing unchanged. The low post has no collider.
+- Checked: gates shut, opening, open, hero on both sides. Pictures: `Fix_*.png`.
+
 ## The user's decisions, in their words
 - Size, 8 slimes, blue-grey: "no this fine, just make sure the player doesn't look tiny in it".
 - Fog: "this fog is only for dungeons alright?". Blending: "better blending, improve it. make the map(not the layout) look nicer like props textures or whatever". Strength: "well whatever just make it look good".

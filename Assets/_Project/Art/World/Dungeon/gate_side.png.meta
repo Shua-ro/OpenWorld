@@ -135,8 +135,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 22
-        height: 46
+        width: 16
+        height: 62
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -155,10 +155,10 @@ TextureImporter:
       name: gate_side_01
       rect:
         serializedVersion: 2
-        x: 22
+        x: 16
         y: 0
-        width: 22
-        height: 46
+        width: 16
+        height: 62
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -177,10 +177,10 @@ TextureImporter:
       name: gate_side_02
       rect:
         serializedVersion: 2
-        x: 44
+        x: 32
         y: 0
-        width: 22
-        height: 46
+        width: 16
+        height: 62
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -199,10 +199,10 @@ TextureImporter:
       name: gate_side_03
       rect:
         serializedVersion: 2
-        x: 66
+        x: 48
         y: 0
-        width: 22
-        height: 46
+        width: 16
+        height: 62
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -221,10 +221,10 @@ TextureImporter:
       name: gate_side_04
       rect:
         serializedVersion: 2
-        x: 88
+        x: 64
         y: 0
-        width: 22
-        height: 46
+        width: 16
+        height: 62
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -243,10 +243,10 @@ TextureImporter:
       name: gate_side_05
       rect:
         serializedVersion: 2
-        x: 110
+        x: 80
         y: 0
-        width: 22
-        height: 46
+        width: 16
+        height: 62
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
