@@ -27,7 +27,7 @@ public static class MapGround
         EdgeTile dark = MapWater.Tile("GrassDark", "GrassDark", 4, 0f), light = MapWater.Tile("GrassLight", "GrassLight", 4, 0f);
         var decor = Decor();
         var plants = Prefabs();
-        MapSorting.InScene("Assets/_Project/Scenes/WorldMap.unity", scene => Paint(scene, dark, light, decor, plants));
+        MapSorting.InScene("Assets/_Project/Scenes/WorldMap.unity", scene => { Paint(scene, dark, light, decor, plants); ForestPainter.OpenGaps(scene); });
         AssetDatabase.SaveAssets();
     }
 

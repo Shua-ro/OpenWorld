@@ -114,7 +114,16 @@ public static class ClearingBuilder
         plate.enabled = false;
         PrefabUtility.RecordPrefabInstancePropertyModifications(plate);
         PrefabUtility.RecordPrefabInstancePropertyModifications(s.stoneAltarHere);
-        var stone = Standing(root, "AshfordWarpStone", Picture("WarpStone"), s.stoneAltarHere.transform.position + new Vector3(0f, 0.6f), new Vector2(1.6f, 0.4f));
+        var stone = Standing(root, "AshfordWarpStone", Picture("WarpStone"), new Vector3(20.5f, -99.9f), new Vector2(1.6f, 0.4f));
+        // He arrives beside the stone; it is used, and labelled, at the stone itself.
+        Vector3 foot = stone.transform.parent.position;
+        s.stoneAltarHere.transform.position = foot + new Vector3(1.4f, -0.45f);
+        s.stoneAltarHere.spot = new Vector2(-1.4f, 0.65f);
+        s.stoneAltarHere.reach = new Vector2(2.1f, 1.4f);
+        s.stoneAltarHere.label.transform.localPosition = new Vector3(-1.4f, 3.3f); // just over the top of the stone, where it covers nobody
+        PrefabUtility.RecordPrefabInstancePropertyModifications(s.stoneAltarHere.transform);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(s.stoneAltarHere.label.transform);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(s.stoneAltarHere);
         s.stone = stone.transform.parent;
         s.stoneGlow = Object.Instantiate(stone, stone.transform.parent);
         s.stoneGlow.name = "Glow";
@@ -140,7 +149,7 @@ public static class ClearingBuilder
         s.carvedTalk = Talk("Clearing_Carved", ("confused", "(Something's carved into the ground.)"), ("serious", "(...The end of what?)"));
         s.stoneTalk = Talk("Clearing_Stone", ("confused", "(Something's written on this stone.)"),
             (null, "ASHFORD\nSpeak your name to pass."), ("shocked", "(The letters are glowing...)"));
-        s.ashfordTalk = Talk("Clearing_Ashford", ("serious", "(Ashford... I know that name.)"));
+        s.ashfordTalk = Talk("Clearing_Ashford", ("shocked", "(Ashford... I know that name.)"));
 
         MapSorting.Sort(scene);
         MapShadows.Props(scene);

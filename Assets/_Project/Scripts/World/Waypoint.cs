@@ -26,6 +26,9 @@ public class Waypoint : MonoBehaviour
     [Tooltip("How close to the middle the player must stand (an oval).")]
     public Vector2 reach = new Vector2(1.4f, 1.15f);
 
+    [Tooltip("Where it is used, from the spot the hero arrives on: the warp stone beside it. Zero for an altar.")]
+    public Vector2 spot;
+
     [Tooltip("Something else stands here and shows that it works (the warp stone): no light on the floor.")]
     public bool plain;
 
@@ -130,7 +133,7 @@ public class Waypoint : MonoBehaviour
 
     bool IsInside(Vector2 at)
     {
-        Vector2 d = (at - (Vector2)transform.position) / reach;
+        Vector2 d = (at - (Vector2)transform.position - spot) / reach;
         return d.sqrMagnitude < 1f;
     }
 

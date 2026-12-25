@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -73,6 +74,121 @@ public static class ForestPainter
         EditorSceneManager.MarkSceneDirty(forest.scene);
         Debug.Log($"[Forest] Placed {count} trees, {cells.Count} forest cells.");
         return count;
+    }
+
+    // ------------------------------------------------------------ no walls of nothing
+
+    const float Leaves = 0.5f; // a forest square with less than this under leaves or bushes looks like open ground
+    const int Ppu = 16;
+
+    /// <summary>The forest is solid by whole squares. This opens the ones he can reach that nothing is drawn over,
+    /// and makes every trunk he can then walk up to solid. Run after the trees or bushes changed.</summary>
+    internal static void OpenGaps(UnityEngine.SceneManagement.Scene scene)
+    {
+        var all = MapSorting.All(scene).ToList();
+        var forest = all.First(t => t.name == "ForestCollision").GetComponent<Tilemap>();
+        var other = all.First(t => t.name == "Collision").GetComponent<Tilemap>();
+        var trees = all.Where(t => (t.name == "Tree" || t.name == "Spawn_Tree") && t.GetComponent<SpriteRenderer>() != null).ToList();
+        var nature = all.FirstOrDefault(t => t.name == "Nature");
+
+        // A picture of the leaves and bushes alone, on a colour nothing else has.
+        var drawn = new HashSet<Renderer>(trees.Select(t => (Renderer)t.GetComponent<SpriteRenderer>()));
+        var stones = new List<Bounds>();
+        if (nature != null)
+            foreach (var r in nature.GetComponentsInChildren<SpriteRenderer>())
+            {
+                drawn.Add(r);
+                if (r.sprite.name.StartsWith("TX Props_")) stones.Add(r.bounds); // stones are never walked through
+            }
+        var area = new RectInt(-6, -114, 52, 160);
+        var hidden = Object.FindObjectsByType<Renderer>().Where(r => r.enabled && !drawn.Contains(r)).ToList();
+        foreach (var r in hidden) r.enabled = false;
+        var camera = new GameObject("GapCamera").AddComponent<Camera>();
+        var target = new RenderTexture(area.width * Ppu, area.height * Ppu, 24);
+        var picture = new Texture2D(target.width, target.height, TextureFormat.RGBA32, false);
+        try
+        {
+            camera.orthographic = true;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = Color.magenta;
+            camera.orthographicSize = area.height / 2f;
+            camera.aspect = (float)area.width / area.height;
+            camera.transform.position = new Vector3(area.center.x, area.center.y, -100f);
+            camera.targetTexture = target;
+            camera.Render();
+            RenderTexture.active = target;
+            picture.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+        }
+        finally
+        {
+            RenderTexture.active = null;
+            camera.targetTexture = null;
+            foreach (var r in hidden) r.enabled = true;
+            Object.DestroyImmediate(camera.gameObject);
+            Object.DestroyImmediate(target);
+        }
+        var pixels = picture.GetPixels32();
+        int wide = picture.width;
+        Object.DestroyImmediate(picture);
+
+        bool Covered(Vector3Int c)
+        {
+            int n = 0;
+            for (int x = 0; x < Ppu; x++)
+                for (int y = 0; y < Ppu; y++)
+                {
+                    var p = pixels[(c.y - area.yMin) * Ppu * wide + y * wide + (c.x - area.xMin) * Ppu + x];
+                    if (!(p.r > 250 && p.g < 5 && p.b > 250)) n++;
+                }
+            return n >= Leaves * Ppu * Ppu || stones.Any(s => Mathf.Min(s.max.x, c.x + 1) - Mathf.Max(s.min.x, c.x) > 0.5f && s.min.y > c.y - 0.2f && s.min.y < c.y + 0.8f);
+        }
+
+        var sides = new[] { Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right };
+        var start = all.First(t => t.name == "Waypoint_ToVillage").position;
+        var reached = new HashSet<Vector3Int> { forest.WorldToCell(start) };
+        var queue = new Queue<Vector3Int>(reached);
+        var opened = new List<Vector3Int>();
+        var inside = new RectInt(area.x + 1, area.y + 1, area.width - 2, area.height - 2);
+        while (queue.Count > 0)
+        {
+            var at = queue.Dequeue();
+            foreach (var side in sides)
+            {
+                var c = at + side;
+                if (!inside.Contains((Vector2Int)c) || reached.Contains(c) || other.HasTile(c)) continue;
+                if (forest.HasTile(c))
+                {
+                    if (Covered(c)) continue;
+                    opened.Add(c);
+                }
+                reached.Add(c);
+                queue.Enqueue(c);
+            }
+        }
+        foreach (var c in opened) forest.SetTile(c, null);
+        if (forest.TryGetComponent(out TilemapCollider2D tiles))
+        {
+            tiles.enabled = false; tiles.enabled = true;
+            tiles.ProcessTilemapChanges();
+        }
+        if (forest.TryGetComponent(out CompositeCollider2D shape)) shape.GenerateGeometry();
+
+        // Trees deep in the forest have no trunk collider. Where he can now get to one, it needs it.
+        int trunks = 0;
+        foreach (var t in trees)
+        {
+            var body = t.GetComponent<SpriteRenderer>();
+            if (t.GetComponent<Collider2D>() != null || body.sprite == null || !int.TryParse(body.sprite.name.Substring(body.sprite.name.Length - 1), out int which) || which > 2) continue;
+            var foot = forest.WorldToCell(new Vector3(t.position.x, t.position.y + t.position.z + 0.2f));
+            bool near = false;
+            for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) near |= reached.Contains(foot + new Vector3Int(x, y, 0));
+            if (!near) continue;
+            MapShadows.TrunkOnly(t.gameObject.AddComponent<BoxCollider2D>(), body.sprite, which);
+            trunks++;
+        }
+
+        int minX = reached.Min(c => c.x), maxX = reached.Max(c => c.x), minY = reached.Min(c => c.y), maxY = reached.Max(c => c.y);
+        Debug.Log($"[Forest] Opened {opened.Count} squares, {trunks} more trunks solid. He can reach x {minX}..{maxX}, y {minY}..{maxY}.");
     }
 
     static float R(System.Random r) => (float)r.NextDouble() * 2f - 1f;

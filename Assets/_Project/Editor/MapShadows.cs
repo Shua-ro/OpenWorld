@@ -102,11 +102,10 @@ public static class MapShadows
             {
                 var root = PrefabUtility.LoadPrefabContents(TreePath);
                 var r = root.GetComponent<SpriteRenderer>();
-                float foot = r.sprite.bounds.min.y;
                 r.sprite = RouteBuilder.FindSprite(Shape[i]);
                 root.name = "Tree";
                 var box = root.GetComponent<BoxCollider2D>();
-                if (box != null) box.offset += Vector2.up * (r.sprite.bounds.min.y - foot); // stays at the trunk
+                if (box != null) TrunkOnly(box, r.sprite, i);
                 if (back)
                 {
                     foreach (var c in root.GetComponentsInChildren<Collider2D>()) Object.DestroyImmediate(c);
@@ -118,6 +117,16 @@ public static class MapShadows
                 PrefabUtility.SaveAsPrefabAsset(root, back ? Trees + "Tree_Back_" + i + ".prefab" : i == 0 ? TreePath : Trees + "Tree_" + i + ".prefab");
                 PrefabUtility.UnloadPrefabContents(root);
             }
+    }
+
+    // Only the trunk is solid. Per shape, in pixels of its picture: the trunk's middle from the picture's middle, and its foot above the bottom edge.
+    static readonly Vector2[] Trunks = { new(-1f, 0f), new(-2.5f, 16f), new(1f, 0f) };
+    static readonly Vector2 TrunkSize = new(0.4f, 0.35f);
+
+    internal static void TrunkOnly(BoxCollider2D box, Sprite picture, int which)
+    {
+        box.size = TrunkSize;
+        box.offset = new Vector2(Trunks[which].x / 32f, picture.bounds.min.y + Trunks[which].y / 32f + TrunkSize.y / 2f);
     }
 
     // The same trees, with their trunks where they were.

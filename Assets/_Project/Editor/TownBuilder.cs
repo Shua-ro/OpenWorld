@@ -260,6 +260,8 @@ public static class TownBuilder
         return one;
     }
 
+    const float TownStoneLabel = 2.4f; // from the spot up to just over the top of the stone, where it covers nobody
+
     // The way in and out: zone Village, waypoint Waypoint_ToRoad. The world map, the clearing and old saves know these names.
     static void Traveling(Transform root)
     {
@@ -267,7 +269,9 @@ public static class TownBuilder
         var waypoint = root.Find("Waypoint_ToRoad");
         var w = waypoint.GetComponent<Waypoint>();
         w.plain = true; // the warp stone stands there instead of an altar
-        w.reach = new Vector2(2.3f, 1.15f); // in front of the stone too
+        w.spot = Stone == Arrival ? default : (Vector2)(At(Stone) - At(Arrival)) + Vector2.up * 0.45f;
+        w.reach = new Vector2(2.1f, 1.4f); // all round the stone, and where he arrives
+        w.label.transform.localPosition = (Vector3)w.spot + Vector3.up * TownStoneLabel;
         waypoint.Find("Altar").GetComponent<SpriteRenderer>().enabled = false;
         var spawn = Group(root, "SpawnPoint");
         spawn.tag = "RespawnPoint";

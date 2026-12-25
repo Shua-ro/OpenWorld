@@ -3150,8 +3150,20 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3989970022290568860, guid: 67d7027e32f234244a63c92ef38279ef, type: 3}
+      propertyPath: spot.x
+      value: -1.3999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 3989970022290568860, guid: 67d7027e32f234244a63c92ef38279ef, type: 3}
+      propertyPath: spot.y
+      value: 0.90000075
+      objectReference: {fileID: 0}
+    - target: {fileID: 3989970022290568860, guid: 67d7027e32f234244a63c92ef38279ef, type: 3}
       propertyPath: reach.x
-      value: 2.3
+      value: 2.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3989970022290568860, guid: 67d7027e32f234244a63c92ef38279ef, type: 3}
+      propertyPath: reach.y
+      value: 1.4
       objectReference: {fileID: 0}
     - target: {fileID: 3989970022290568860, guid: 67d7027e32f234244a63c92ef38279ef, type: 3}
       propertyPath: arriveAt
@@ -3164,6 +3176,14 @@ PrefabInstance:
     - target: {fileID: 3989970022290568860, guid: 67d7027e32f234244a63c92ef38279ef, type: 3}
       propertyPath: destinationScene
       value: WorldMap
+      objectReference: {fileID: 0}
+    - target: {fileID: 6877483459195863239, guid: 67d7027e32f234244a63c92ef38279ef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.3999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 6877483459195863239, guid: 67d7027e32f234244a63c92ef38279ef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.300001
       objectReference: {fileID: 0}
     - target: {fileID: 8699253142494758433, guid: 67d7027e32f234244a63c92ef38279ef, type: 3}
       propertyPath: m_Enabled
@@ -4756,8 +4776,7 @@ MonoBehaviour:
   - "True grade:\tD"
   - "Time limit:\t3 hours"
   - 
-  - "Reward:\tAn answer"
-  - "\tAffinity with Elda increases"
+  - "Reward:\t???"
   - "Failure:\t???"
   gateTalk: {fileID: 11400000, guid: f3f4924c5363298459b4c1381fc69553, type: 2}
   aloneTalk: {fileID: 11400000, guid: cc660fdb7d63d084fa0795e177387b4e, type: 2}
