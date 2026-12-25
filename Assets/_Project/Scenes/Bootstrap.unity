@@ -12088,19 +12088,20 @@ MonoBehaviour:
   dashStopsExactly: 1
   dashInvulnerableTime: 0.15
   cuttingDashDamage: 2
-  aimWithMouse: 1
-  swingWindUp: 0.08
-  swingHit: 0.1
-  swingFollowThrough: 0.17
-  swingRecovery: 0.05
-  swingMoveMultiplier: 0.2
-  swingStep: 0.2
-  swingPower: 2.4
-  hitFreeze: 0.05
-  critFreeze: 0.08
-  swordReach: 0.5
-  slashColor: {r: 0.8784314, g: 0.8784314, b: 0.8784314, a: 1}
-  swordHitbox: {fileID: 1896511929}
+  sword:
+    aimWithMouse: 1
+    swingWindUp: 0.08
+    swingHit: 0.1
+    swingFollowThrough: 0.17
+    swingRecovery: 0.05
+    swingMoveMultiplier: 0.2
+    swingStep: 0.2
+    swingPower: 2.4
+    hitFreeze: 0.05
+    critFreeze: 0.08
+    swordReach: 0.5
+    slashColor: {r: 0.8784314, g: 0.8784314, b: 0.8784314, a: 1}
+    swordHitbox: {fileID: 1896511929}
   swordController: {fileID: 9100000, guid: bceb01bf6f4484643a4d28df98e74cb6, type: 2}
   noSwordController: {fileID: 22100000, guid: 2ae2c8389a61ba64b987729bab790fb4, type: 2}
   knockbackDuration: 0.2

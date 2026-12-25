@@ -56,15 +56,15 @@ public static class FeelMenu
         m.dashInvulnerableTime = P(0.12f, 0.13f, 0.15f, 0.16f);
         m.cuttingDashDamage = P(1.5f, 1.75f, 2f, 2.25f); // the text in the skill tree is Medium's
 
-        m.swingWindUp = P(0f, 0.05f, 0.08f, 0.12f);
-        m.swingHit = P(0.1167f, 0.09f, 0.1f, 0.1f);
-        m.swingFollowThrough = P(0.0167f, 0.11f, 0.17f, 0.23f);
-        m.swingRecovery = 0.05f;
-        m.swingMoveMultiplier = P(0f, 0.3f, 0.2f, 0f);
-        m.swingStep = P(0f, 0.1f, 0.2f, 0.3f);
-        m.swingPower = P(1f, 1.8f, 2.4f, 3f);
-        m.hitFreeze = P(0f, 0.03f, 0.05f, 0.06f);
-        m.critFreeze = P(0.04f, 0.05f, 0.08f, 0.1f);
+        m.sword.swingWindUp = P(0f, 0.05f, 0.08f, 0.12f);
+        m.sword.swingHit = P(0.1167f, 0.09f, 0.1f, 0.1f);
+        m.sword.swingFollowThrough = P(0.0167f, 0.11f, 0.17f, 0.23f);
+        m.sword.swingRecovery = 0.05f;
+        m.sword.swingMoveMultiplier = P(0f, 0.3f, 0.2f, 0f);
+        m.sword.swingStep = P(0f, 0.1f, 0.2f, 0.3f);
+        m.sword.swingPower = P(1f, 1.8f, 2.4f, 3f);
+        m.sword.hitFreeze = P(0f, 0.03f, 0.05f, 0.06f);
+        m.sword.critFreeze = P(0.04f, 0.05f, 0.08f, 0.1f);
         m.inputBufferTime = P(0.12f, 0.15f, 0.18f, 0.2f);
     }
 }

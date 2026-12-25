@@ -142,7 +142,7 @@ public class PlayerStats : MonoBehaviour
     }
 
     /// <summary>What every swing of the sword is multiplied by.</summary>
-    public float SwingPower => movement != null ? movement.swingPower : 1f;
+    public float SwingPower => movement != null ? movement.sword.swingPower : 1f;
 
     static float RegenFor(int intel) => BaseRegen + IntRegen * intel + Tree(Mod.Regen);
 
@@ -184,7 +184,7 @@ public class PlayerStats : MonoBehaviour
         full *= SwingPower;
         s.damage = full * normal;
 
-        float swing = movement != null ? movement.SwingSeconds + movement.swingRecovery : 0f;
+        float swing = movement != null ? movement.sword.SwingSeconds + movement.sword.swingRecovery : 0f;
         if (swing > 0f) s.attacksPerSecond = s.attackSpeed / swing;
         s.damagePerSecond = full * s.attacksPerSecond * ((1f - s.crit) * normal + s.crit * s.critDamage);
         return s;
@@ -302,13 +302,13 @@ public class PlayerStats : MonoBehaviour
     public void CritFeedback(Health enemy)
     {
         if (enemy != null && enemy.TryGetComponent(out HitFeedback hit)) hit.Flash(CritGold, solid: true);
-        if (movement != null) movement.TintSlash(CritGold);
+        if (movement != null) movement.sword.TintSlash(CritGold);
     }
 
     /// <summary>The game stands still for a moment because a hit landed. Attack speed shortens it, or fast swings would lose the most.</summary>
     public void HitFreeze(bool crit)
     {
-        Freeze(movement == null ? 0f : (crit ? movement.critFreeze : movement.hitFreeze) / AttackSpeed);
+        Freeze(movement == null ? 0f : (crit ? movement.sword.critFreeze : movement.sword.hitFreeze) / AttackSpeed);
     }
 
     /// <summary>The game stands still for a moment.</summary>
