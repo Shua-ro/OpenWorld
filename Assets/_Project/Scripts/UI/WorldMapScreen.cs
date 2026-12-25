@@ -59,15 +59,15 @@ public class WorldMapScreen : MonoBehaviour
 
         foreach (var place in WorldPlaces.All)
         {
-            if (!Zones.CanTravelTo(place.scene)) continue; // not built yet
+            if (!Zones.CanTravelTo(place.Scene)) continue; // not built yet
             var view = Instantiate(template, placeRoot);
-            view.name = place.scene;
+            view.name = place.Scene;
             view.gameObject.SetActive(true);
             view.Set(place);
             places.Add(view);
-            if (!view.IsFound || place.scene == Zones.Current) continue;
+            if (!view.IsFound || place.Scene == Zones.Current) continue;
             goals.Add(view);
-            if (place.scene == from.destinationScene) chosen = view;
+            if (place.Scene == from.destinationScene) chosen = view;
         }
         if (chosen == null) return false; // this altar's own path must always be there
 
@@ -162,7 +162,7 @@ public class WorldMapScreen : MonoBehaviour
     void Travel()
     {
         Waypoint from = altar;
-        WorldPlaces.Place to = chosen.Place;
+        PlaceData to = chosen.Place;
         Close();
         if (from != null) from.TravelTo(to);
     }
@@ -174,9 +174,9 @@ public class WorldMapScreen : MonoBehaviour
 
     void Draw()
     {
-        foreach (var p in places) p.Draw(p.Place.scene == Zones.Current, p == chosen && overLocked == null);
+        foreach (var p in places) p.Draw(p.Place.Scene == Zones.Current, p == chosen && overLocked == null);
         chooseHint.enabled = goals.Count > 1;
-        action.text = overLocked != null ? "Not found yet" : "F  Travel to " + chosen.Place.name;
+        action.text = overLocked != null ? "Not found yet" : "F  Travel to " + chosen.Place.label;
         action.color = overLocked != null ? Dim : Hot;
     }
 
@@ -185,7 +185,7 @@ public class WorldMapScreen : MonoBehaviour
         foreach (Transform old in trails) Destroy(old.gameObject);
         foreach (var to in places)
         {
-            var from = places.Find(p => p.Place.scene == to.Place.trailFrom);
+            var from = places.Find(p => p.Place.Scene == to.Place.trailFrom);
             if (from == null || (!from.IsFound && !to.IsFound)) continue;
             bool known = from.IsFound && to.IsFound;
             Vector2 a = End(from), b = End(to);

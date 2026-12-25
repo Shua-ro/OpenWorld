@@ -112,10 +112,10 @@ public class Waypoint : MonoBehaviour
     }
 
     /// <summary>Chosen on the map.</summary>
-    public void TravelTo(WorldPlaces.Place place)
+    public void TravelTo(PlaceData place)
     {
         if (busy || !isActiveAndEnabled) return;
-        StartCoroutine(Travel(place.scene, place.scene == destinationScene ? arriveAt : place.altar));
+        StartCoroutine(Travel(place.Scene, place.Scene == destinationScene ? arriveAt : place.altar));
     }
 
     bool PointerIsOn()

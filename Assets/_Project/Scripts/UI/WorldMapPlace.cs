@@ -16,13 +16,13 @@ public class WorldMapPlace : MonoBehaviour
     static readonly Color Cyan = new Color32(108, 207, 227, 255), Hot = new Color32(214, 250, 255, 255), Gold = new Color32(228, 174, 81, 255),
         Grey = new Color32(62, 60, 75, 255), Dark = new Color32(28, 30, 38, 255), Cream = new Color32(245, 236, 226, 255);
 
-    public WorldPlaces.Place Place { get; private set; }
+    public PlaceData Place { get; private set; }
     public bool IsFound { get; private set; }
 
     public bool Has(Vector2 pointer) =>
         RectTransformUtility.RectangleContainsScreenPoint(IsFound ? area : lockedArea, pointer, null);
 
-    public void Set(WorldPlaces.Place place)
+    public void Set(PlaceData place)
     {
         Place = place;
         IsFound = WorldPlaces.IsFound(place);
@@ -31,10 +31,10 @@ public class WorldMapPlace : MonoBehaviour
         locked.SetActive(!IsFound);
         picture.sprite = place.picture;
         picture.enabled = place.picture != null;
-        label.text = place.name;
+        label.text = place.label;
 
         // An even width keeps the plate on whole pixels.
-        float width = Mathf.Ceil((label.GetPreferredValues(place.name).x + 14f) / 2f) * 2f;
+        float width = Mathf.Ceil((label.GetPreferredValues(place.label).x + 14f) / 2f) * 2f;
         border.rectTransform.sizeDelta = new Vector2(width, border.rectTransform.sizeDelta.y);
     }
 

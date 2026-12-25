@@ -1,63 +1,45 @@
 using System;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>
-/// The places on the world map, one row per zone: Resources/WorldPlaces. A new zone needs only a new
-/// row there (and a picture); no code. The map itself is drawn by <see cref="WorldMapScreen"/>.
+/// Every place of the game: the files in Resources/Places (<see cref="PlaceData"/>). A new place needs only its scene and a
+/// file there; no code. The map itself is drawn by <see cref="WorldMapScreen"/>.
 ///
 /// A place is found once the hero has been there or has stood on an altar that leads there.
 /// Saved as the story flag "Place_" + scene name.
 /// </summary>
-[CreateAssetMenu(menuName = "OpenWorld/World Places")]
-public class WorldPlaces : ScriptableObject
+public static class WorldPlaces
 {
-    [Serializable]
-    public class Place
-    {
-        [Tooltip("The zone's scene name. Never change it: saves use it.")]
-        public string scene;
-        [Tooltip("What the player calls it: on the map and on the save slots.")]
-        public string name;
-        [Tooltip("Middle of the picture on the 640x360 screen, from the top left. Stay inside x 70-570, y 85-275, about 105 apart sideways and 85 up and down.")]
-        public Vector2 at;
-        public Sprite picture;
-        [Tooltip("The altar to arrive on when the altar you leave from has no path of its own to here.")]
-        public string altar;
-        [Tooltip("Scene name of the place its trail comes from. Empty = no trail.")]
-        public string trailFrom;
-        [Tooltip("Known from the start of the game.")]
-        public bool startsFound;
-        [Tooltip("Stone floor: the hero's steps sound like it. Off = grass.")]
-        public bool stoneFloor;
-    }
+    static PlaceData[] files, onMap;
 
-    public Place[] places = Array.Empty<Place>();
-    [Tooltip("Zones that are a room inside a place (a shop): only their name and floor count, they are not on the map.")]
-    public Place[] rooms = Array.Empty<Place>();
+    /// <summary>With the rooms.</summary>
+    public static PlaceData[] Files => files ??= Resources.LoadAll<PlaceData>("Places").OrderBy(p => p.order).ThenBy(p => p.name, StringComparer.Ordinal).ToArray();
+    /// <summary>What is on the map.</summary>
+    public static PlaceData[] All => onMap ??= Files.Where(p => !p.isRoom).ToArray();
 
-    static WorldPlaces loaded;
-    public static Place[] All
-    {
-        get
-        {
-            if (loaded == null) loaded = Resources.Load<WorldPlaces>("WorldPlaces");
-            return loaded != null ? loaded.places : Array.Empty<Place>();
-        }
-    }
+    /// <summary>Reads the files again (Play starts, or a file was added in the editor).</summary>
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    public static void Reload() => files = onMap = null;
 
-    public static Place Find(string scene) => Array.Find(All, p => p.scene == scene) ?? (loaded != null ? Array.Find(loaded.rooms, p => p.scene == scene) : null);
+    /// <summary>Null if it has no file.</summary>
+    public static PlaceData Find(string scene) => Array.Find(Files, p => p.Scene == scene);
 
-    public static string NameOf(string scene) => Find(scene)?.name ?? scene;
+    public static string NameOf(string scene) => Find(scene)?.label ?? scene;
+
+    /// <summary>How good the gear of ordinary enemies is there.</summary>
+    public static Grade GradeOf(string scene) => Find(scene)?.lootGrade ?? Grade.F;
 
     static string Flag(string scene) => "Place_" + scene;
 
-    public static bool IsFound(Place place) => place.startsFound || StoryFlags.Has(Flag(place.scene));
+    public static bool IsFound(PlaceData place) => place.startsFound || StoryFlags.Has(Flag(place.Scene));
 
     /// <summary>True only the first time.</summary>
     public static bool MarkFound(string scene)
     {
-        Place place = Find(scene);
-        if (place == null || StoryFlags.Has(Flag(scene))) return false;
+        PlaceData place = Find(scene);
+        if (place == null) { Debug.LogError($"[Places] '{scene}' has no file in Resources/Places: no name, not on the map, F gear."); return false; }
+        if (StoryFlags.Has(Flag(scene))) return false;
         bool news = !IsFound(place);
         StoryFlags.Set(Flag(scene));
         return news;

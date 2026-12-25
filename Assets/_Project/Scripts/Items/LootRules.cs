@@ -22,15 +22,6 @@ public static class LootRules
         (Grade.F, 93f), (Grade.E, 6.5f), (Grade.D, 0.5f),
     };
 
-    // How good the gear of ordinary enemies is, by scene name. A zone that isn't here gives F.
-    static readonly (string zone, Grade grade)[] ZoneGrades = { ("WorldMap", Grade.F), ("DGrade", Grade.E) };
-
-    public static Grade GradeOf(string zone)
-    {
-        foreach (var row in ZoneGrades) if (row.zone == zone) return row.grade;
-        return Grade.F;
-    }
-
     // ------------------------------------------------------------ lines
 
     public class Line

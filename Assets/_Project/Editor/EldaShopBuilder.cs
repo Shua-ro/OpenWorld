@@ -16,7 +16,7 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public static class EldaShopBuilder
 {
-    const string ScenePath = "Assets/_Project/Scenes/EldaShop.unity", Art = "Assets/_Project/Art/World/EldaShop/", Places = "Assets/_Project/Resources/WorldPlaces.asset";
+    const string ScenePath = "Assets/_Project/Scenes/EldaShop.unity", Art = "Assets/_Project/Art/World/EldaShop/";
     const float W = 20f, H = 11.25f;
     /// <summary>How big people are in here: 1.5 makes a pixel of theirs as big as one of the furniture. Everything about them in this room
     /// goes by it: the hero, Elda, her poses, how far they stand from each other in those, and their speed. In town it is 1.</summary>
@@ -60,9 +60,6 @@ public static class EldaShopBuilder
         }
         if (EditorBuildSettings.scenes.All(s => s.path != ScenePath))
             EditorBuildSettings.scenes = EditorBuildSettings.scenes.Append(new EditorBuildSettingsScene(ScenePath, true)).ToArray();
-        var places = AssetDatabase.LoadAssetAtPath<WorldPlaces>(Places);
-        places.rooms = places.rooms.Where(r => r.scene != Town.Shop).Append(new WorldPlaces.Place { scene = Town.Shop, name = "Elda's Shop", stoneFloor = true }).ToArray();
-        EditorUtility.SetDirty(places);
 
         MapSorting.InScene(ScenePath, scene =>
         {

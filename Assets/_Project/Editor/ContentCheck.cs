@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
 /// <summary>
-/// Tools > OpenWorld > Check Content: looks for missing and wrong data in items and enemies. One Console line for each problem;
+/// Tools > OpenWorld > Check Content: looks for missing and wrong data in items, enemies and places. One Console line for each problem;
 /// clicking it selects the file. Run it after adding something. The test ContentTests runs it too.
 /// </summary>
 public static class ContentCheck
@@ -24,8 +26,10 @@ public static class ContentCheck
     {
         var problems = new List<(string, Object)>();
         ItemLookup.Reload();
+        WorldPlaces.Reload();
         Items((words, file) => problems.Add((words, file)));
         Enemies((words, file) => problems.Add((words, file)));
+        Places((words, file) => problems.Add((words, file)));
         return problems;
     }
 
@@ -66,7 +70,6 @@ public static class ContentCheck
             else wrong($"Enemy {prefab.name}: no data file in its Enemy component", prefab);
         }
 
-        var places = EditorBuildSettings.scenes.Select(s => System.IO.Path.GetFileNameWithoutExtension(s.path)).ToList();
         foreach (var data in AssetDatabase.FindAssets("t:EnemyData").Select(g => AssetDatabase.LoadAssetAtPath<EnemyData>(AssetDatabase.GUIDToAssetPath(g))))
         {
             string at = "Enemy data " + data.name + ": ";
@@ -81,7 +84,7 @@ public static class ContentCheck
             {
                 if (ItemLookup.FindItem(drop.item) == null) wrong(at + $"there is no item '{drop.item}'", data);
                 if (drop.chance <= 0f || drop.count <= 0) wrong(at + $"'{drop.item}' never drops: its Chance or Count is 0", data);
-                if (!string.IsNullOrEmpty(drop.onlyIn) && !places.Contains(drop.onlyIn)) wrong(at + $"'{drop.item}' only drops in '{drop.onlyIn}', and there is no such scene", data);
+                if (!string.IsNullOrEmpty(drop.onlyIn) && WorldPlaces.Find(drop.onlyIn) == null) wrong(at + $"'{drop.item}' only drops in '{drop.onlyIn}', and there is no such place", data);
             }
             if (loot.gear > 0f && loot.ownGrade && ItemLookup.GearOf(loot.grade).Count == 0) wrong(at + "there is no gear of grade " + loot.grade, data);
             if (loot.HasUnique && ItemLookup.FindItem(loot.unique) is not { Rarity: Rarity.Unique }) wrong(at + $"there is no Unique '{loot.unique}'", data);
@@ -89,4 +92,27 @@ public static class ContentCheck
         foreach (var (grade, _) in LootRules.Stones)
             if (ItemLookup.FindItem(ManaStones.NameOf(grade)) == null) wrong("LootRules.Stones: there is no item " + ManaStones.NameOf(grade), null);
     }
+
+    static void Places(Action<string, Object> wrong)
+    {
+        // As text: opening every scene would take long.
+        var scenes = EditorBuildSettings.scenes.Where(s => s.enabled && File.Exists(s.path)).ToDictionary(s => Path.GetFileNameWithoutExtension(s.path), s => File.ReadAllText(s.path));
+        foreach (string scene in scenes.Keys)
+            if (WorldPlaces.Find(scene) == null && !NotPlaces.Contains(scene)) wrong($"Place {scene}: the scene has no file in Resources/Places", null);
+
+        foreach (var place in WorldPlaces.Files)
+        {
+            string at = "Place " + place.name + ": ";
+            if (!scenes.TryGetValue(place.Scene, out string text)) { wrong(at + "there is no scene of this name in the build's scene list", place); continue; }
+            if (string.IsNullOrWhiteSpace(place.label)) wrong(at + "no Label (its name for the player)", place);
+            if (!text.Contains("m_TagString: RespawnPoint")) wrong(at + "its scene has no SpawnPoint (tag RespawnPoint)", place);
+            if (ItemLookup.GearOf(place.lootGrade).Count == 0) wrong(at + "there is no gear of its Loot Grade " + place.lootGrade, place);
+            if (place.isRoom) continue;
+            if (place.picture == null) wrong(at + "no Picture for the map", place);
+            if (string.IsNullOrEmpty(place.altar) || !Regex.IsMatch(text, @"(m_Name|value): " + Regex.Escape(place.altar) + @"\r?\n")) wrong(at + $"its scene has no altar '{place.altar}'", place);
+            if (!string.IsNullOrEmpty(place.trailFrom) && WorldPlaces.Find(place.trailFrom) is not { isRoom: false }) wrong(at + $"its trail comes from '{place.trailFrom}', and there is no such place on the map", place);
+        }
+    }
+
+    static readonly string[] NotPlaces = { "Bootstrap", "UI" };
 }

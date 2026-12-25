@@ -36,5 +36,5 @@ public class LootTable
     public int uniqueBy;
 
     public bool HasUnique => !string.IsNullOrEmpty(unique);
-    public Grade GradeIn(string zone) => ownGrade ? grade : LootRules.GradeOf(zone);
+    public Grade GradeIn(string zone) => ownGrade ? grade : WorldPlaces.GradeOf(zone);
 }

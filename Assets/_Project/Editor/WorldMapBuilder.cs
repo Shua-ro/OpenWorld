@@ -9,14 +9,13 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Tools > OpenWorld > Build World Map: rebuilds the map screen (the WorldMapScreen canvas) in the UI
-/// scene, in 640x360 art pixels. Safe to run again. The places are in Resources/WorldPlaces: rows
-/// already there are never changed, so edit them by hand.
+/// scene, in 640x360 art pixels. Safe to run again. The places on it are the files in
+/// Resources/Places.
 /// </summary>
 public static class WorldMapBuilder
 {
     const string ScenePath = "Assets/_Project/Scenes/UI.unity", CanvasName = "WorldMapScreen";
     const string Art = "Assets/_Project/Art/UI/WorldMap/", LiteUI = "Assets/_Project/Art/UI/LiteUI/";
-    const string PlacesPath = "Assets/_Project/Resources/WorldPlaces.asset";
     const string FontPath = "Assets/_Project/Fonts/Pixel/monogram (Pixel).asset";
 
     static readonly Color32 Night = new Color32(24, 23, 32, 255), Ink = new Color32(62, 46, 38, 255), Gold = new Color32(228, 174, 81, 255);
@@ -31,7 +30,6 @@ public static class WorldMapBuilder
 
         font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
         if (font == null) { Debug.LogError("[Map] Missing the pixel font."); return; }
-        AddPlaces();
 
         Scene scene = SceneManager.GetSceneByPath(ScenePath);
         bool openedHere = !scene.isLoaded;
@@ -118,31 +116,6 @@ public static class WorldMapBuilder
         Text("Text", here, "You are here", -42, -55, 85, 16, Ink, TextAlignmentOptions.Center);
         Picture("Pointer", here, Import("here_pointer"), -4, -39, 9, 5);
         return view;
-    }
-
-    // ------------------------------------------------------------ data
-
-    /// <summary>Adds the rows that are missing. Rows that exist are the user's.</summary>
-    static void AddPlaces()
-    {
-        var asset = AssetDatabase.LoadAssetAtPath<WorldPlaces>(PlacesPath);
-        if (asset == null)
-        {
-            asset = ScriptableObject.CreateInstance<WorldPlaces>();
-            AssetDatabase.CreateAsset(asset, PlacesPath);
-        }
-        var rows = new List<WorldPlaces.Place>(asset.places);
-        void Add(string scene, string name, float x, float y, string picture, string altar, string trailFrom, bool startsFound = false, bool stoneFloor = false)
-        {
-            if (rows.Any(r => r.scene == scene)) return;
-            rows.Add(new WorldPlaces.Place { scene = scene, name = name, at = new Vector2(x, y), picture = Import(picture), altar = altar, trailFrom = trailFrom, startsFound = startsFound, stoneFloor = stoneFloor });
-        }
-        Add("WorldMap", "Forest Road", 292, 124, "place_road", "Waypoint_ToVillage", "", true);
-        Add("Village", "Ashford", 260, 240, "place_village", "Waypoint_ToRoad", "WorldMap", false, true);
-        Add("DGrade", "The Dungeon", 448, 178, "place_dungeon", "Waypoint_ToRoad", "WorldMap", false, true);
-        asset.places = rows.ToArray();
-        EditorUtility.SetDirty(asset);
-        AssetDatabase.SaveAssetIfDirty(asset);
     }
 
     static Sprite Import(string name)
