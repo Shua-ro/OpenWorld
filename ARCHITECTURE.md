@@ -2,6 +2,18 @@
 
 This is your map of the project. Keep it open when you add something new.
 
+## How to add
+
+Copy the nearest one that exists, change it, then run **Tools > OpenWorld > Check Content**: it names every missing or wrong thing and the file. The game finds the files by itself; there are no lists to keep. For the rules of loot, saves and points: Window > General > Test Runner, Edit Mode, Run All (half a minute).
+
+- **An item:** copy a prefab in `Resources/Items` (folders inside are free). Fill in `Item`: a new `Item Name` (saves use it: never change it later), icon, type. Gear: its slot, `Grade`; armour also `Less Damage`; a sword also a `Weapon` with damage. A potion: `Heals`. Keep the tag `Item`. Gear with a slot of Weapon drops by itself in places of its grade.
+- **An enemy:** duplicate a prefab in `Prefabs/Enemy` and the `.asset` with its numbers (life, XP, touch, speed, loot). Point the prefab's `Enemy` at the new `.asset`, give it its pictures, put it in a scene. Keep the tag `Enemy` and the layer. A new way to fight is one more small component beside `EnemyWalk` and `EnemyTouch`.
+- **What an enemy drops:** the `Loot` of its `.asset`. What Magic, Rare, lines and stones mean for all: `Items/LootRules.cs`.
+- **A place:** its scene (section 6, "Add a new zone") and a copy of a file in `Resources/Places`, named exactly like the scene: name for the player, loot grade, floor, where it is on the map.
+- **A skill in the tree:** one row in `Player/SkillTreeSwordsman.cs` with the node's id (point at the node in the Editor to see it). More than numbers: a name at the end of `Power` in `SkillTree.cs`, given in the row, and its effect where the code asks `PlayerSkills.Has(Power.X)`.
+- **A skill tome:** a class in `Player/Tomes` (copy the nearest), its name in `Tome.Make`, and an item with the same `Item Name` and `Is Tome` on.
+- **A playable class:** a list like `SkillTreeSwordsman`, joined in `SkillTree.Filled`; its entry in `HeroClasses.asset`; its attack beside `Player/SwordAttack.cs`. The prologue, first zone and first weapon are still the Swordsman's.
+
 ## 1. How the game is put together
 
 Two scenes are always loaded. On top of them sits exactly one **zone**, and travelling swaps it.
@@ -34,7 +46,7 @@ Two scenes are always loaded. On top of them sits exactly one **zone**, and trav
 ### The main menu
 
 - `UI/TitleScreen.cs` has the three pages (main menu, hero cards, saved games) and their rules: a new game takes the first empty slot and never overwrites; F on an empty slot uses that slot. `UI/TitleBackdrop.cs` is only the picture behind them. `UI/MenuChooser.cs` is choosing by keys or mouse, for these pages, the pause menu and the settings. `GameMenu.Title()` runs it all and hands `Zones` the slot, save and class.
-- **Adding a class to the menu:** fill in its entry in `Art/UI/Title/HeroClasses.asset` (title, weapon, sentence, portrait for the card, picture behind its saves, accent colour, `playable`). No menu code and no rebuild. Without a portrait the card shows a question mark, without a save picture the sunset. The game itself needs more for a second class: `SkillTree.Start`, the start zone, the prologue and the weapon are Swordsman only.
+- **Adding a class to the menu:** fill in its entry in `Art/UI/Title/HeroClasses.asset` (title, weapon, sentence, portrait for the card, picture behind its saves, accent colour, `playable`). No menu code and no rebuild. Without a portrait the card shows a question mark, without a save picture the sunset. What the game itself needs for a second class: "How to add", at the top.
 - The menus are built by **Tools > OpenWorld > Build Game Menu**; change `Editor/GameMenuBuilder.cs`, not the objects in Bootstrap. The game's title is one text, `Title/Main/Words/Name`.
 - The big letters use the font `monogram (Hard)`: square pixels, only in sizes 16, 32, 48 and so on. The glows, dark sides and round corners are drawn by `Tools/Redesign/Main_Menu/ui_bits.py`.
 
@@ -54,10 +66,10 @@ Two scenes are always loaded. On top of them sits exactly one **zone**, and trav
 Assets/_Project/Editor     Editor-only tools (ProjectOrganizer: the Organize Project Folders menu item)
 Assets/_Project/Scripts
   Core/       Game-wide plumbing: Zones, GameInput, GamePause, CameraFollow, FrameLimiter, Sfx (sounds), GameSettings
-  Player/     The player: Player, PlayerMovement, Experience, SwordHitbox, PlayerInteractor
+  Player/     The player: Player, PlayerMovement, SwordAttack, Experience, SwordHitbox, PlayerInteractor, SkillTree..., Tomes/ (one class each)
   Combat/     Things that fight: Health, PlayerCombatStats
-  Enemies/    Slimes and what they do: SlimeMovement, SlimeAttack, SlimeData, Aggro, MobDrops
-  Items/      What an item is: Item, Gear (rolls gear), LootRules (its numbers), Crafting (what mana stones do), ItemPickup, ItemLookup, ItemDropper, Weapon, WeaponData
+  Enemies/    Enemy, EnemyData (one file per enemy), EnemyWalk, EnemyTouch, Aggro, and the boss
+  Items/      What an item is: Item, Gear (rolls gear), LootRules (its numbers), LootTable (what one enemy drops), Crafting (what mana stones do), ItemPickup, ItemLookup, ItemDropper, Weapon, WeaponData
   Inventory/  Bag, hotbar, equipment: the slot data, the slot drawing, the managers
   Quests/     Quests as data: QuestData, Quests (who is where), QuestTracker (the list), QuestTarget (for the arrows)
   UI/         Screens and HUD: HealthGlobeUI, ExpBarUI, DialogueSystem, RespawnManager, FloatingText, DungeonEntryScreen
@@ -74,7 +86,7 @@ Art, prefabs, scenes and tiles will move into `Assets/_Project` too. Run the men
 
 ### Rule A: same prefab or object, use the Inspector
 
-Dragging a reference in the Inspector is fine here. Example: `SlimeMovement` has a `SlimeAttack attack` slot, and both sit on the same slime prefab. `EquipmentManager` has slots for `InventoryManager` and `HotbarManager`, which live in the same UI scene.
+Dragging a reference in the Inspector is fine here. Example: `EnemyWalk` has an `EnemyTouch attack` slot, and both sit on the same slime prefab. `EquipmentManager` has slots for `InventoryManager` and `HotbarManager`, which live in the same UI scene.
 
 ### Rule B: across scenes, use a "front door"
 
@@ -84,7 +96,7 @@ You can't drag something from the UI scene onto an object in WorldMap. Unity onl
 |---|---|
 | `Player.Instance` | `.Health`, `.Movement`, `.Experience` |
 | `InventoryManager.Instance` | The bag and the cursor item (`.Hand`) |
-| `HotbarManager.Instance` | Picking up items, the Item Database |
+| `HotbarManager.Instance` | Picking up items |
 | `PlayerCombatStats.Instance` | Current weapon damage |
 | `DialogueSystem.Instance` | Opening an NPC dialogue |
 
@@ -137,7 +149,8 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 | Script | Job |
 |---|---|
 | `Player` | Front door. Finds the other player components. |
-| `PlayerMovement` | Walk, sprint, facing, swing animation, knockback (`ApplyKnockback`). |
+| `PlayerMovement` | Walk, sprint, dash, facing, knockback (`ApplyKnockback`), and when he may swing. |
+| `SwordAttack` | The sword swing itself, with its numbers. `PlayerMovement.sword`, called at fixed places of its frame. |
 | `Experience` | XP and level. Raises `Changed`. |
 | `SwordHitbox` | On hit, damages an "Enemy" using `PlayerCombatStats.TotalDamage`. |
 | `PlayerInteractor` | Picks up "Item" objects and talks to "Npc" objects. Dropped plain gear waits for F (`KeyTarget`), after NPCs, chests and altars. |
@@ -151,18 +164,18 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 ### Enemies (`Enemies/`)
 | Script | Job |
 |---|---|
-| `SlimeMovement` | Walks toward the player while they are in the `Aggro` zone. |
-| `SlimeAttack` | Damages and knocks back the player on touch, every 1.5 seconds. |
+| `Enemy` | On every enemy: points at its `EnemyData`, drops its loot when it dies. |
+| `EnemyData` | The numbers of one kind of enemy, `Prefabs/Enemy/<name>.asset`. `Health` takes life and XP from it when it wakes. |
+| `EnemyWalk` | Walks toward the player while they are in the `Aggro` zone. |
+| `EnemyTouch` | Damages and knocks back the player on touch. |
 | `Aggro` | Trigger zone that says whether the player is near. |
-| `MobDrops` | Drops loot when this object's `Health.Died` fires. `mob` says whose table in `LootRules`. |
-| `SlimeData` | Slime attack stats (plain data). |
 | `BossRoom` | One boss fight: sleeps until the hero comes in, closes the door, shows the life bar, keeps the camera on the room, gives the loot (rolled and saved the moment the boss dies, shown when the body bursts). If the hero is suddenly outside (died, travelled) it throws the whole fight away and puts a fresh boss there. |
-| `GiantSlime` | The first boss, Old Gulper, hard on purpose: three phases (70% and 35% of his life, `BossBar` shows two lines there). Leap with a wave to dash through, acid volley that leaves pools, rush, swallow (drags the hero with `PlayerMovement.Pull`, then bites), geysers from phase 2, spiral from phase 3, and a flood with safe places between phases. All numbers are on the component, those with three values are one per phase. Life: `BossBuilder.Life`. Every pose is drawn facing right; mirrored he faces left. |
+| `GiantSlime` | The first boss, Old Gulper, hard on purpose: three phases (70% and 35% of his life, `BossBar` shows two lines there). Leap with a wave to dash through, acid volley that leaves pools, rush, swallow (drags the hero with `PlayerMovement.Pull`, then bites), geysers from phase 2, spiral from phase 3, and a flood with safe places between phases. All numbers are on the component, those with three values are one per phase. His life and loot: `GiantSlime.asset`; the small slimes he splits into: `slime_gulper.asset`. Every pose is drawn facing right; mirrored he faces left. |
 | `DangerZone` | One shape on the floor, drawn by `Art/VFX/DangerZone.shader` in whole game pixels: oval, pull, lane, room with safe places, wave, pool, crack. Red = it will hurt here, acid green = it hurts while you stand in it, pale blue = safe. It only draws: whoever makes it checks the hit, with the same size. Use it for every later boss. |
 | `BossFx` | Flying drops, sparks, flashes of light, ghosts and one-time pictures for a boss fight. The shake is `CameraFollow.Shake(tiles, seconds)`, the short freeze `PlayerStats.Freeze(seconds)`. |
 | `SlimeSplash` | `SlimeSplash.Show(place, size, count)`: drops of slime that fly out, blue, or in his colours with `SlimeSplash.Gulper`. |
 
-**The boss** comes back each time the dungeon is entered. The flag `Boss_OldGulper` only remembers the first win, which gives Sword Level 3 and more XP. Everything the boss makes goes under the room's "Fight" object, so throwing that away cleans up all of it: put new attacks' objects there too. The prefab and the room are made by `Editor/BossBuilder.cs`, which `DungeonBuilder` calls; numbers changed by hand on the prefab are lost when the dungeon is built again, so change the defaults in `GiantSlime.cs` (life is in `BossBuilder`).
+**The boss** comes back each time the dungeon is entered. The flag `Boss_OldGulper` only remembers the first win, which gives Sword Level 3 and more XP. Everything the boss makes goes under the room's "Fight" object, so throwing that away cleans up all of it: put new attacks' objects there too. The prefab and the room are made by `Editor/BossBuilder.cs`, which `DungeonBuilder` calls; numbers changed by hand on the prefab are lost when the dungeon is built again, so change the defaults in `GiantSlime.cs` (his life and loot are in `GiantSlime.asset`, which stays).
 
 ### Inventory, hotbar, crafting, equipment (`Inventory/`)
 | Script | Job |
@@ -171,27 +184,27 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 | `SlotGridView` | **The drawing.** Updates slot buttons. Each slot needs children named exactly `slot_icon` and `slot_count`. |
 | `HeldItem` | The stack on the mouse cursor. Shared by all panels via `InventoryManager.Hand`. |
 | `InventoryManager` | The bag, opening and closing (B), the cursor icon. |
-| `HotbarManager` | 5 slots, keys 1-5, drop with G, drink a potion with Q, the Item Database. |
+| `HotbarManager` | 5 slots, keys 1-5, drop with G, drink a potion with Q. |
 | `EquipmentManager` | Equipment slots. Tells `PlayerCombatStats` when the weapon changes, and `PlayerStats.SetGear` what all worn lines add up to. `Replace` swaps a worn item for crafting: stats follow at once, it never heals. |
 
 The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` scripts are glue plus input. When data changes, `SlotChanged` fires and the view redraws that slot.
 
 ### Items (`Items/`)
-`Item` (name, icon, equip slot, `heals`: life given back when drunk, 0 = not a potion; the hero can carry 5, `HotbarManager.MaxPotions`, checked by pickups and chests but not when loading a save), `ItemPickup` (an item lying in the world), `ItemLookup` (finds a prefab or weapon stats by item name), `ItemDropper` (drops an item in front of the player), `Weapon` and `WeaponData` (weapon stats), `ItemSpin` (bobbing).
+`Item` (name, icon, equip slot, `heals`: life given back when drunk, 0 = not a potion; the hero can carry 5, `HotbarManager.MaxPotions`, checked by pickups and chests but not when loading a save), `ItemPickup` (an item lying in the world), `ItemLookup` (every item: the prefabs in `Resources/Items`; finds one by its name), `ManaStones` (which stone is which grade), `ItemDropper` (drops an item in front of the player), `Weapon` and `WeaponData` (weapon stats), `ItemSpin` (bobbing).
 
 **Gear, rarity and lines** (the plan is `Loot_Proposal.md`)
 - Every piece of gear is its own `Item` with a `Rarity` and `Lines`, and never stacks. Potions and stones are shared and do. The `grade` (F to S) belongs to the base item and is set on its prefab.
 - **An item is never changed after it is made.** To change one (crafting), make a new one with `item.With(rarity, title, lines)` and put that in the slot. `ItemLookup.FindItem` gives the prefab's own item: never put that in a slot if it is gear.
-- **Making gear:** `Gear.Roll(item, Rarity.Rare)` or `Gear.Roll(item, LootRules.OldGulper.rarity)`. `Gear.AddLines` picks kinds by `weight` in `LootRules.Lines`. Nothing else rolls. **All numbers are in `Items/LootRules.cs`**; items that exist keep what they rolled.
-- **What enemies drop:** one table per enemy in `LootRules` (`Slime`, `OldGulper`), picked with the `Mob` enum. `Loot.Roll(table, zone)` rolls it; `LootRules.GradeOf(zone)` gives the gear's grade. A new zone needs a row in `ZoneGrades`. **After changing a number**, press "Check the chances" in Give Item: `LootSimulation` plays thousands of runs with the real tables.
+- **Making gear:** `Gear.Roll(item, Rarity.Rare)` or `Gear.Roll(item, enemyData.loot.rarity)`. `Gear.AddLines` picks kinds by `weight` in `LootRules.Lines`. Nothing else rolls. **All numbers are in `Items/LootRules.cs`**; items that exist keep what they rolled.
+- **What enemies drop:** the `LootTable` in the enemy's `EnemyData`. `Loot.Roll(table, zone)` rolls it; `WorldPlaces.GradeOf(zone)` gives the gear's grade, unless the table has its own. **After changing a number**, press "Check the chances" in Give Item: `LootSimulation` plays thousands of runs with the real tables.
 - **Into the world:** `ItemDropper.Spawn(item, place, count)`, never `Instantiate` alone, or the lines are lost. `ItemDropper.Scatter` lets a whole roll fly out onto free floor.
 - **On the ground:** every `ItemPickup` makes its own `GroundLook` (name, count, shadow, light rays), drawn in code. Use `pickup.Home` for its place, not `transform.position`, which bobs.
-- **Uniques** are made by hand in `Editor/LootBuilder` (**Tools > OpenWorld > Build Uniques**): `effect` and `flavour` are the tooltip's words, the effect itself is in `WeaponData` (`burstEvery`) and `PlayerSkills.Hit`. `SaveGame.WinsWithoutTooth` counts wins for the guarantee.
-- **Skill tomes:** an active skill is an item (`Item.isTome`), used with its number in the hotbar. The list, cooldowns and tooltip words are in `Items/SkillTomes.cs`, the moves in `Player/SkillCaster.cs` (hits go through `PlayerSkills.SkillHit`, 1 = a normal swing), the pictures in `Resources/SkillFx` (`SkillShow` plays them), the shade on the hotbar in `UI/TomeCooldowns.cs`. New skill: a row, a move, a 32 x 32 picture in `Art/Items/Tomes`, then **Tools > OpenWorld > Build Skill Tomes**. Nothing in the game drops tomes yet.
+- **Uniques** are made by hand like any item, with the rarity Unique: `effect` and `flavour` are the tooltip's words, the effect itself is in `WeaponData` (`burstEvery`) and `PlayerSkills.Hit`. `SaveGame.WinsWithoutTooth` counts wins for the guarantee.
+- **Skill tomes:** an active skill is an item (`Item.isTome`), used with its number in the hotbar. Each is a class in `Player/Tomes` with its words, cooldown and move; `SkillCaster` has the keys, the cooldowns and what the moves share (hits go through `PlayerSkills.SkillHit`, 1 = a normal swing), the pictures in `Resources/SkillFx` (`SkillShow` plays them), the shade on the hotbar in `UI/TomeCooldowns.cs`. After drawing new effect sheets: **Tools > OpenWorld > Cut Skill Effects**. Nothing in the game drops tomes yet.
 - **A new kind of line:** add it at the end of `LineKind`, add a row to `LootRules.Lines`, add it to the pools (`WeaponLines`, `ArmourLines`) and to `GearBonus`, and use it in `PlayerStats` or `PlayerSkills.Hit`.
 - **Elements:** a hit has one damage type, `PlayerStats.HitElement`: the weapon's `Item.Element`, else the hero's, else physical. Lines for another element do nothing (`GearBonus.Matching`) and are grey in the tooltip. Only `Loot.Roll` gives a weapon an element (`Gear.RollElement`); `item.With` and `Gear.Roll` keep it, so crafting must not roll it again.
-- **Armour:** the pieces and how much they protect are in `LootRules.Armour`. `Health.Defence` is where the hero's dodge and less damage taken work; both have a cap in `LootRules`. An attack that was dodged by luck is used up (`Health.Dodged`); one that i-frames ignored may try again.
-- **Armour never drops:** `ItemLookup.GearOf` leaves it out, because merchants will sell it later. The pictures (36 x 36) are in `Art/Items/Armour`; **Tools > OpenWorld > Build Basic Armour** makes the prefabs. Slots show them at 36 instead of 32, so the pixels stay whole.
+- **Armour:** how much a piece protects is `Less Damage` on its item. `Health.Defence` is where the hero's dodge and less damage taken work; both have a cap in `LootRules`. An attack that was dodged by luck is used up (`Health.Dodged`); one that i-frames ignored may try again.
+- **Armour never drops:** `ItemLookup.GearOf` leaves it out, because merchants will sell it later. The pictures (36 x 36) are in `Art/Items/Armour`. Slots show them at 36 instead of 32, so the pixels stay whole.
 - **Element icons** (20 x 20) are in `Art/UI/LiteUI/Elements`, set on `ItemTooltip.elementIcons` in the order of the `Element` enum.
 - **Crafting** (`Crafting.cs`, no UI in it): `PlanFor` says what would happen, the cost, stones owned, the risk, and `why` if it can't. `Craft` takes the stones from the given slots, hands the new item to `put` (which places it where the old one was) and saves at once; its `Result` lists the lines kept, added and lost. `BreakDown` destroys the gear, so ask the player first. Costs and the risk are in `LootRules`.
 - **Craft tab** (`UI/CraftScreen.cs`, the Stone Circle; plan in `Tools/Redesign/Crafting_Tab/BRIEF.md`): only shows and calls `Crafting`. Gear stays in the bag, hotbar or worn slot and is swapped there; stones are counted in bag and hotbar together, so closing the tab has nothing to give back. Layout: `Editor/CraftTabBuilder.cs`, **Tools > OpenWorld > Build Craft Tab** rebuilds only this page. Its art is in `Art/UI/Crafting`, 1 pixel = 1 canvas unit (LiteUI is 2). A stone unlocks by itself once `Crafting.PlanFor` knows an action for it.
@@ -224,7 +237,7 @@ The list on the right, a bit above the middle of the screen (`QuestTracker.FromT
 ### Hero art
 **Tools > OpenWorld > Build Hero Art** (`Editor/HeroArtBuilder.cs`) takes the sheets in `Tools/Redesign/Swordsman_Game` (96x96 cells, 48 pixels per unit, `Body` without a sword and one sheet per sword) into `Art/Character/Hero`, the player's animation clips, the four weapon prefabs, the player and the title and inventory pictures. The sword is its own sprite, `HeldSword`, which shows the cell with the same number as the body's: `WeaponData.handSprites`, empty means the plain sword. A new weapon needs its sheet in the builder's lists. The old `Swordsman_lvl3_*` sheets are not used any more.
 
-**The swing** shows its full length in all four directions. To the left and right the sword points forward and the cut goes downward, and the slash sweeps down with it (`SwordSlashVfx`). Length and hit time are fields of `PlayerMovement`, see "Movement and controls".
+**The swing** shows its full length in all four directions. To the left and right the sword points forward and the cut goes downward, and the slash sweeps down with it (`SwordSlashVfx`). Length and hit time are fields of `SwordAttack`, see "Movement and controls".
 
 ### NPCs (`Dialogue/`)
 `NpcSprite` (breathes, blinks, faces a nearby player). **Tools > OpenWorld > Build Elda Art** slices Elda's and the Swordsman's PNGs and sets up the `Npc` prefab and dialogue portraits. Her sheet and faces come from `Tools/Redesign/Elda_Chibi_Sheet.png` and `Tools/Redesign/Elda_Game`; the conversations `Elda_*` belong to her dropped story and are not used.
@@ -317,7 +330,7 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
 - **A line without a speaker** has no name and no voice: the narrator, or something written.
 - **Trying a part again:** **Tools > OpenWorld > Ashford > Test Game** starts at one of eight points with a save of its own (`Library/AshfordTest`), then Load game in the title. The real saves are not touched.
 - **Words:** `Dialogue/Ashford_5` to `Ashford_8`, one asset per beat, written by `AshfordStoryBuilder` (`PlaceInShop`, and `PlaceAtGate` for the square). `StoryScene.Say` can tell a scene which line is on show, for a pose per line.
-- `WorldPlaces.rooms` holds the name and floor of rooms like this one, which are not on the world map.
+- Rooms like this one have a file in `Resources/Places` with `Is Room` on: only its name and floor count, it is not on the world map.
 - There is no trade window yet: prices are not decided.
 
 ### Map look and draw order
@@ -331,7 +344,7 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
 ### World (`World/`)
 `Waypoint`: an altar; F or a click opens the world map. Its `destinationScene` and `arriveAt` say where its own path leads: that place is chosen first on the map (F, F travels there), and standing on the altar unlocks it. That is how the hero first reaches a new zone.
 
-**The world map** (`UI/WorldMapScreen`, `UI/WorldMapPlace`) draws the rows of `Resources/WorldPlaces.asset`; drag the numbers there to move a place. A place is found once the hero was in the zone or stood on an altar that leads there, saved as the flag `Place_<scene>`; until then it shows as "???". Rows whose scene isn't in the build's scene list are not shown. A trip arrives at the altar's own `arriveAt` if it leads there, otherwise at the row's `altar`. An altar the map can't show a way for travels directly, as before. **Tools > OpenWorld > Build World Map** rebuilds the screen and only adds missing rows; the art is in `Art/UI/WorldMap`.
+**The world map** (`UI/WorldMapScreen`, `UI/WorldMapPlace`) draws the files in `Resources/Places`; change `At` there to move a place. A place is found once the hero was in the zone or stood on an altar that leads there, saved as the flag `Place_<scene>`; until then it shows as "???". Places whose scene isn't in the build's scene list are not shown. A trip arrives at the altar's own `arriveAt` if it leads there, otherwise at the place's `altar`. An altar the map can't show a way for travels directly, as before. **Tools > OpenWorld > Build World Map** rebuilds the screen; the art is in `Art/UI/WorldMap`.
 **Mana stones** (F to S) and **crafting materials** (Slime Gel, Slime Core, Healing Moss, Swallowed Iron) are built by **Tools > OpenWorld > Build Stones and Materials** from `Art/Items/ManaStones` and `Art/Items/Materials`. An `Item` can have `iconFrames` (its icon moves in the slots, `IconFrames`) and a `displayName` (what the player reads; `itemName` is what saves store). `SpriteLoop` plays frames in the world. **Show Stones and Materials (in Play)** puts them all around the hero. F, E and D drop so far.
 
 `Chest`: F opens it, gives its item once and stays open (flag `Chest_<onceId>`). With a full bag it stays closed and says so. To place one, drag in `Prefabs/Chest`, give it a unique `onceId` and an item prefab.
@@ -361,17 +374,7 @@ The way into the dungeon is **Ashford's gate**, after part 8 of the story (`Worl
 
 ## 6. Recipes
 
-### Add a new enemy
-1. Make a prefab with a collider, Rigidbody2D and an Animator.
-2. Add `Health`. Set `maxHealth` and `expWhenKilled`.
-3. Add an attack script (copy `SlimeAttack`) and a movement script with an `Aggro` child.
-4. Optional: add a table to `LootRules` and a name to its `Mob` enum, then add `MobDrops` and pick that name.
-5. Set the tag to `Enemy`, or the sword won't hit it.
-
-### Add a new item
-1. Make a world prefab with `ItemPickup` (fill in `item`) and tag it `Item`.
-2. Open the `HotbarManager` in the UI scene. Add a row to **Item Database**: same `itemName`, plus the prefab. Without the row, the item can't be dropped or equipped as a weapon.
-3. For gear, set its equip slot and `grade`. For a weapon, also add `Weapon` and fill in its stats. For a potion, fill in `heals`.
+An item, an enemy, a skill, a tome: see "How to add" at the top.
 
 ### Add a quest
 1. In `Resources/Quests`: right click > Create > OpenWorld > Quest. Give it an `id` (never change it later), a title, Main or Sub, and an order.
@@ -392,18 +395,16 @@ The way into the dungeon is **Ashford's gate**, after part 8 of the story (`Worl
 1. Make a scene with a `World` grid (copy DGrade and rename it is easiest), a `Global Light 2D` and an object tagged `RespawnPoint`. To stop the camera at the map's edge, add a `ZoneLimits`.
 2. Add it to the build's scene list (File > Build Profiles).
 3. Place a `Waypoint` in each of the two scenes. On each, set `destinationScene` to the other scene and `arriveAt` to the name of the waypoint there.
-4. Add a row to `Resources/WorldPlaces.asset`: scene, name, place on the map, a 76x58 picture, the altar to arrive on, and `stoneFloor` for stone footsteps. The map, the save slots and the step sounds all read it.
+4. Copy a file in `Resources/Places` and name it like the scene. The picture is 76x58; `Altar` is the waypoint to arrive on. The map, the save slots, the step sounds and the loot all read it.
 5. The minimap is baked when you save the scene (or with **Tools > OpenWorld > Bake Minimap**). A zone without a `ForestArea` tilemap counts as indoors: `Ground` tiles are floor, tilemaps whose name starts with `Wall` are stone. Ashford has no tilemaps; Build Town makes its minimap.
 
 ## 7. Phase 2: next steps (need the Unity editor)
 
-- Make items and weapons **ScriptableObjects** (asset files) instead of name lookups through `ItemLookup`. A typo in a name then can't silently break things.
 - Optional: ScriptableObject **event channels** if cross-scene links grow.
 - Review and delete leftovers in the editor:
   - `Assets/_Recovery/` (a crash recovery copy)
   - A second `Assets/Bootstrap.unity` that differs from `Assets/Scenes/Bootstrap.unity`. The build uses the one in `Scenes`.
-  - Unused `Player_Data` and `Enemy` scripts
-  - The slimes' `SlimeData.health` field. It is unused: the real health is on `Health`.
+  - The unused `Player_Data` script
 - 38 slime instances in WorldMap still carry an old `experience` override that matches no field. It is harmless, and Unity ignores it.
 
 ## 8. Behaviour changes to know about
@@ -411,7 +412,7 @@ The way into the dungeon is **Ashford's gate**, after part 8 of the story (`Worl
 - Respawn now restores health to the player's max (200 in the scene) instead of 500.
 - Leftover XP now carries over when you level up.
 - Closing the inventory puts the cursor item back into the bag (or hotbar).
-- Pressing G on an item with no prefab in the Item Database no longer deletes it.
+- Pressing G on an item with no prefab in `Resources/Items` no longer deletes it.
 - G is refused when a wall is in the way: the item could never be picked up again.
 - Closing the bag with everything full puts the cursor item at the hero's feet.
 - Dungeon, dialogue and respawn pauses no longer cancel each other.
@@ -419,17 +420,17 @@ The way into the dungeon is **Ashford's gate**, after part 8 of the story (`Worl
 ## 9. Movement and controls (feature/movement)
 
 - WASD move (8 directions, quick acceleration/deceleration), Shift sprint, Space dash (i-frames at its start), left click swing.
-- **The numbers are the set "Medium"** (user's choice, 2026-12-24; research and reasons: `Tools/GameFeel/PROPOSAL.md`): walk 3.6 and sprint 5 tiles a second, 2.5 swings a second, dash 2.4 tiles every 0.8 s. **Tools > OpenWorld > Feel > Now / Soft / Medium / Strong** (`Editor/FeelMenu.cs`) changes the running hero in Play to compare; "Now" is the game before that day. It lasts until Play stops or the title screen. The game starts with what is on the Player in Bootstrap; to make another set the real one, change it there, in the defaults of `PlayerMovement` and the text of Cutting Dash in `SkillTree`.
-- **A swing has three parts**, fields of `PlayerMovement`: wind-up (`swingWindUp`: nothing can be hit yet), the cut (`swingHit`: hitbox, slash, sound and the step forward `swingStep`), follow-through (`swingFollowThrough`), then `swingRecovery`. Attack speed shortens all of them. The code shows the 8 pictures of the `Sword_Swing_*` clips by these times (`ShowSwing`, which picture belongs to which part: `SidePictures`...); the times and events in the clips are not used any more. A dash cancels a swing at any time, also in the wind-up: then nothing is hit.
+- **The numbers are the set "Medium"** (user's choice, 2026-12-24; research and reasons: `Tools/GameFeel/PROPOSAL.md`): walk 3.6 and sprint 5 tiles a second, 2.5 swings a second, dash 2.4 tiles every 0.8 s. **Tools > OpenWorld > Feel > Now / Soft / Medium / Strong** (`Editor/FeelMenu.cs`) changes the running hero in Play to compare; "Now" is the game before that day. It lasts until Play stops or the title screen. The game starts with what is on the Player in Bootstrap; to make another set the real one, change it there, in the defaults of `PlayerMovement` and `SwordAttack` and the text of Cutting Dash in `SkillTreeSwordsman`.
+- **A swing has three parts**, fields of `SwordAttack` ("Sword" on the PlayerMovement component): wind-up (`swingWindUp`: nothing can be hit yet), the cut (`swingHit`: hitbox, slash, sound and the step forward `swingStep`), follow-through (`swingFollowThrough`), then `swingRecovery`. Attack speed shortens all of them. The code shows the 8 pictures of the `Sword_Swing_*` clips by these times (`Show`, which picture belongs to which part: `SidePictures`...); the times and events in the clips are not used any more. A dash cancels a swing at any time, also in the wind-up: then nothing is hit.
 - The step forward stops 0.3 tiles before an enemy (touching a slime hurts) and at walls.
 - **Slow swings hit harder:** every swing deals `swingPower` (x2.4) times the damage, so damage a second stayed as it was. It is in `PlayerStats.Sheet.damage`, so the stats page and tooltips show it. Cutting Dash (`cuttingDashDamage`, 200%), Riposte and the weapons' own numbers don't have it.
 - **Hit freeze:** the game stands still for `hitFreeze` when a swing lands, `critFreeze` on a crit, once a swing, divided by attack speed (`PlayerStats.HitFreeze`).
 - The legs go by his real speed (`legLoop`, `legsFollowSpeed`), also when a story scene leads him.
 - All speeds and distances are tiles, the same at every hero size (1 in Ashford, 1.5 elsewhere); only the sword's reach, a child of the hero, grows with him.
-- The swing aims at the mouse when `PlayerMovement.aimWithMouse` is on, locks facing for the swing, and slows movement (`swingMoveMultiplier`).
+- The swing aims at the mouse when `SwordAttack.aimWithMouse` is on, locks facing for the swing, and slows movement (`swingMoveMultiplier`).
 - All tuning numbers are on the PlayerMovement component in the Inspector. `Health.MakeInvulnerable(seconds)` provides i-frames; `TakeDamage` returns false for a dodged hit.
 - Tools > OpenWorld > Add Pixel Perfect Camera sets up the main camera for 32 pixels-per-unit art.
-- Slash effect: `SwordSlashVfx` (plain C# helper inside PlayerMovement) draws a pixel-art slash in code each frame: a blade-led crescent that sweeps across the exact aim angle and alternates direction every swing. Its colour comes from the equipped weapon's `WeaponData.slashColor` (sword lvl1 grey, lvl2 green, lvl3 pink-red), falling back to `PlayerMovement.slashColor`. Shape numbers are at the top of SwordSlashVfx.cs.
+- Slash effect: `SwordSlashVfx` (plain C# helper of `SwordAttack`) draws a pixel-art slash in code each frame: a blade-led crescent that sweeps across the exact aim angle and alternates direction every swing. Its colour comes from the equipped weapon's `WeaponData.slashColor` (sword lvl1 grey, lvl2 green, lvl3 pink-red), falling back to `SwordAttack.slashColor`. Shape numbers are at the top of SwordSlashVfx.cs.
 - Hit effect: `HitFeedback` (Combat) listens to `Health.Damaged` and makes anything flash red and hop a little away from the attacker. To give a new enemy hit feedback, add the component and drag that enemy's movement/attack scripts into "Pause While Hit". Attackers pass their position to `Health.TakeDamage(amount, hitFrom)` so the hop goes the right way.
 - Dash effect: `AfterimageTrail` (Combat) leaves fading copies of the sprite behind while playing. PlayerMovement adds it automatically and calls `Play(dashDuration)` on dash. Reusable on any sprite (e.g. an enemy lunge). Colour and spacing are set on the component.
 - Death effect: `DeathEffect` (Combat) listens to `Health.Died` and plays a red pop plus a burst of pixel bits on a temporary object, so it shows even though the enemy is destroyed. Add it to any enemy prefab. The player gets a flash-only `HitFeedback` (added by PlayerMovement) because it already has its own knockback.
