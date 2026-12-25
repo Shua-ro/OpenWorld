@@ -248,9 +248,9 @@ The first minutes of a new game, all in `WorldMap`. The story words are locked i
 
 1. He wakes at night in a magic circle. It glows, goes out in six steps and leaves a faint trace.
 2. Solid dark smoke closes in (`MistVfx`, shader `Art/VFX/SolidSmoke.shader`), three sword cuts clear it, and words are left carved in the ground.
-3. Tips teach Move, Dash, picking up and equipping the sword in the rock, and Attack on one slime, then two more. They take him to level 2.
+3. Tips teach Move, Dash, picking up and equipping the sword in the rock, and Attack on one slime, then two more. They take him to level 2. Until the sword is in the weapon slot an unseen wall (`ClearingScene.BarTheWay`) keeps him from going down the road past the sword; it is only solid while he is above it.
 4. The blue screen, then the attribute points and skill point tips.
-5. The warp stone at the bottom of the map is dark until all that is done. F reads it, he types his name and warps to Ashford. From then on it is day and the stone is an ordinary altar.
+5. The warp stone at the bottom of the map is dark until all that is done. F reads it, he types his name and warps to Ashford. From then on it is day and the stone is an ordinary altar. He arrives beside the stone; `Waypoint.spot` puts the reach of F at the stone itself (the same in Ashford), with the label over its top.
 
 - **Flags:** each finished part is a story flag (`Clearing_Awake`, `Clearing_Slimes`, `Clearing_Done` ...), so a save made halfway goes on from there. Older saves that are past a part count it as done.
 - **`StoryScene.Running`** (`World/StoryScene.cs`, the base of every scene that plays by itself) is true meanwhile. It blocks walking, attacking, pickups, altars and the pause menu. The base also has `Say`, `Careful`, the hidden HUD and the camera moving in.
@@ -326,7 +326,7 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
 - **Time of day** (`World/DayClock.cs`): 20 real minutes, 14 day and 6 night, with a minute of dusk and of dawn. Stands still in menus, talks, story scenes and while travelling, and waits in the morning until the hero has left Ashford after his first evening. `DayClock.Dark` goes from 0 (day) to 1 (night); `Town` and `ClearingScene` pass it to the sky, `DayNightLook` (filters, moving things) and `NightFade` (lamps, lit windows, moonlight). Saved as `SaveData.dayClock`. Looks only.
 - **Shadows** fall to the lower right and darken what is under them, so they work by day and at night (`Editor/MapShadows.cs`; rules in `Tools/Redesign/Shading_Guide.md`).
 - **Water** is one moving tile that draws its own banks (`World/EdgeTile`, `Editor/MapWater.cs`).
-- **Rebuilding:** Tools > OpenWorld > Map: 1. Fix Layers, 2. Add Shadows, 3. Fix Water, 4. Dress Ground. After Build Route run 3, 2, 4, then Bake Minimap. Build Clearing does its own sorting and shadows. The pictures come from `Tools/Redesign/Map_Pass/make_map_art.py`.
+- **Rebuilding:** Tools > OpenWorld > Map: 1. Fix Layers, 2. Add Shadows, 3. Fix Water, 4. Dress Ground. The forest is solid by whole squares and a tree only at its trunk (`MapShadows.TrunkOnly`): Dress Ground ends with `ForestPainter.OpenGaps`, which opens the reachable squares with nothing drawn over them and makes the trunks there solid. After Build Route run 3, 2, 4, then Bake Minimap. Build Clearing does its own sorting and shadows. The pictures come from `Tools/Redesign/Map_Pass/make_map_art.py`.
 
 ### World (`World/`)
 `Waypoint`: an altar; F or a click opens the world map. Its `destinationScene` and `arriveAt` say where its own path leads: that place is chosen first on the map (F, F travels there), and standing on the altar unlocks it. That is how the hero first reaches a new zone.
