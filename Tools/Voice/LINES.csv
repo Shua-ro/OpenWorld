@@ -127,7 +127,7 @@ Ashford_9_Door_3,Hero,spoken,serious,One look. Then you leave.,,yes,
 Ashford_9_Door_4,Elda,spoken,unimpressed,And you?,,yes,
 Ashford_9_Door_5,Hero,spoken,uneasy,...,a silence: nothing to record,yes,
 Ashford_9_Door_6,Elda,spoken,anxious,...Are you planning to die?,,yes,
-Ashford_10_Fight_1,Hero,spoken,,Sorry. The reward's mine.,,yes,
+Ashford_10_Fight_1,Hero,thought,,"Sorry, Elda. I have to beat this one alone.",,yes,recorded
 Ashford_6_Notice_1,(no speaker),spoken,,GATE OPEN. GRADE E. Beginners welcome. Party of eight leaves at dawn.,,no,
 Clearing_Look_1,Hero,thought,serious,...,a silence: nothing to record,no,
 Clearing_Screen_1,Hero,thought,shocked,...!,a silence: nothing to record,no,

@@ -23,7 +23,7 @@ public class DungeonStory : StoryScene
         (true, "(Every dungeon looks almost the same anyway.)"),
         (false, "Then lead the way. You claim to know this place."),
     };
-    const string FightLine = "Sorry. The reward's mine.";
+    const string FightLine = "(Sorry, Elda. I have to beat this one alone.)";
     const string Video = "Videos/BossRoom"; // in Resources
 
     static readonly Color32 HisColor = new(150, 200, 240, 255), HerColor = new(246, 160, 176, 255);
