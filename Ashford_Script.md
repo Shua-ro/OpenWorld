@@ -171,27 +171,21 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 *She straightens a stone on the counter that was already straight.*
 > **Elda:** The bakery still puts out bread for them. Eight loaves, every morning.
 
-**7. The ledger.**
+**7. The notice comes down.**
 > **[Name]:** Slimes. And a fat one that swallows people whole.
 > **Elda:** Farmers kill slimes. With shovels.
 > **[Name]:** Not the fat one. It's a D.
 > **Elda:** The gate is an E. I saw the colour myself. I wrote that notice.
 > **[Name]:** Then where are they?
 
-*She doesn't answer. She takes out the shop's ledger and opens it on the counter.*
+*She doesn't answer. She takes the notice down from the wall.*
+> **Elda:** One of them asked me if it was safe.
+> **Elda:** I said yes.
+> **[Name]:** You went by the colour. Anyone would.
+> **Elda:** They went by me.
 
-*Narrator line, no speaker:*
-> A page of names, all crossed out but one.
-
-> **Elda:** One mana stone, for a lantern. Unpaid.
-> **[Name]:** Cross it out.
-> **Elda:** He said he would pay when he came back.
-> **[Name]:** He's not coming back.
-
-*He is the one who looks away.*
-
-*She closes the book. The line is still there.*
-> **Elda:** I am going in at first light. He owes me money.
+*He is the one who looks away. She folds the notice and puts it in her pocket.*
+> **Elda:** I am going in at first light.
 > **[Name]:** That boss takes four D ranks. You're one.
 > **Elda:** I can count. You will stay here tonight, where I can see you.
 > **[Name]:** And if I'd rather leave?
@@ -213,17 +207,12 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 *A long silence.*
 > **Elda:** I took you for an assassin.
 > **[Name]:** In socks?
-> **Elda:** You are far too weak to fight me. So I thought you would use poison. Or that you were a spy, sent ahead of the others.
+> **Elda:** You are far too weak to fight me. So I thought you would use poison.
 > **[Name]:** So you poisoned me first.
-> **Elda:** I pretended to. It is cheaper.
-
-*Silence again.*
-> **Elda:** Will anyone be looking for you?
-> **[Name]:** My landlord. On the first.
-> **Elda:** Then he will find you. They always do.
+> **Elda:** I pretended to. It is less to clean up.
 
 *A long pause.*
-> **Elda:** Sleep. You are of no use to me tired.
+> **Elda:** Good night, then.
 > **[Name]:** (Answers wait at the end.)
 > **[Name]:** (I never did see the end.)
 
@@ -294,7 +283,6 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 *Elda is looking around, sword in hand.*
 > **Elda:** It looks like an E.
 > **[Name]:** It always does.
-> **[Name]:** (Every dungeon looks almost the same anyway.)
 > **Elda:** Then lead the way. You claim to know this place.
 
 **▶ PLAYER CONTROL 6**
@@ -333,8 +321,8 @@ A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/
 
 7. He stands alone before Old Gulper. It screams, and the doors slam shut between them. Black.
 
-*The fight starts: boss bar, OLD GULPER. Only now, over the start of the fight, his voice:*
-> **[Name]:** Sorry. The reward's mine.
+*The cutscene ends and the fight starts: boss bar, OLD GULPER. His thought plays over it, and the game doesn't stop:*
+> **[Name]:** (Sorry, Elda. I have to beat this one alone.)
 
 **▶ PLAYER CONTROL 7**
 
@@ -371,13 +359,14 @@ A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/
 
 **Parts 5 to 7**
 - The locked door's reaction plays only while the quest for the notice is open.
-- The notice on the wall can be clicked and shows its text. The ledger is opened and closed on the counter.
-- Narrator lines without a speaker name: 5b, 7 and 7b.
+- The notice on the wall can be clicked and shows its text. In part 7 she takes it down: it is gone from the wall from then on and can no longer be clicked.
+- Narrator lines without a speaker name: 5b and 7b.
 
 **Part 8**
-- The time limit is story only: no timer, no mechanic, not in the quest system. ALONE is why he shoves Elda out in part 10; he does not tell her.
+- The time limit is story only: no timer, no mechanic, not in the quest system. ALONE is why he shoves Elda out in part 10; he only thinks it, he does not tell her.
 
 **Part 9**
+- **User, 2026-12-25:** the talk just inside the gate is voiced, with subtitles, while the player can already move. The talk at the boss room door is the normal dialogue box and starts when the player comes near the boss room.
 - Elda is there for the story only and never fights. She stands at the entrance and then waits at the boss room door.
 
 **Part 10**
@@ -386,7 +375,7 @@ A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/
 - **Bubbles:** manhwa style, no long pointed tail. The letters are Comic Sans as a stand-in: choose a comic font that may be used in games, then change `FONT` in `bubbles.py` and render again.
 - **Music:** the theme is written in `sound.py` and only exists inside the video. The fight has no music yet; the theme can become its loop (suggested).
 - **Rendering again** (in the `video` folder): `python sound.py`, `python build.py text`, `python build.py clean`, then `python build.py join`. All times are in `T` in `shots.py`.
-- Suggested: the video plays only the first time; after a death the fight starts at once. The line over the fight is a caption that never pauses it. Bones in the room lie flat, because the boss rushes from wall to wall.
+- Suggested: the video plays only the first time; after a death the fight starts at once. The line over the fight is a thought: a caption that never pauses it. It starts when the cutscene ends. Voice: `Tools/Voice/Ashford_10_Fight_1.mp3`. Bones in the room lie flat, because the boss rushes from wall to wall.
 
 ## Cut from the old version (still in `Ashford_Script_OLD_angry_Elda.md`, so any of it can come back)
 
@@ -396,9 +385,11 @@ A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/
 - Part 4: "(So that's why she came over.)"
 - Parts 5 to 8: the collar, the punch, the slam, the shouting, the torture and the hood.
 - Part 5: the second blocked word. Once is a mystery, twice is a gag.
-- Part 6: "(What got her so worked up?)". The notice, the bread and the ledger answer it.
+- Part 6: "(What got her so worked up?)". The notice, the bread and her "I said yes" answer it.
+- Part 7: the ledger with the unpaid mana stone and "He owes me money" (user, 2026-12-25: it did not fit and made her look money hungry). She goes in because she told the group it was safe.
 - Part 8: four D ranks again. Part 7 already says it.
-- Part 9: "It is."
+- Part 7b: "Or that you were a spy, sent ahead of the others." (user, 2026-12-25: the dark scene was too long; its pauses are shorter too). Also "Will anyone be looking for you?" / "My landlord. On the first." / "Then he will find you. They always do.", and "Sleep. You are of no use to me tired." became "Good night, then."
+- Part 9: "It is." and "(Every dungeon looks almost the same anyway.)" (user, 2026-12-25: it does not fit now that they talk live)
 
 ## Suggested, waiting for the user
 - Her noble speech could give away that she is undercover. He could think in the shop: "(She's hiding, and she talks like that?)"
