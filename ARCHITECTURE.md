@@ -157,8 +157,8 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 | `MobDrops` | Drops loot when this object's `Health.Died` fires. `mob` says whose table in `LootRules`. |
 | `SlimeData` | Slime attack stats (plain data). |
 | `BossRoom` | One boss fight: sleeps until the hero comes in, closes the door, shows the life bar, keeps the camera on the room, gives the loot (rolled and saved the moment the boss dies, shown when the body bursts). If the hero is suddenly outside (died, travelled) it throws the whole fight away and puts a fresh boss there. |
-| `GiantSlime` | The first boss, Old Gulper: jump, spit and rush, each with a warning on the floor. All numbers are on the component. |
-| `SlimeSplash` | `SlimeSplash.Show(place, size, count)`: drops of slime that fly out. |
+| `GiantSlime` | The first boss, Old Gulper: jump, spit and rush, each with a warning on the floor. All numbers are on the component. Every pose is drawn facing right; standing, tired, puffing, spitting and hurt he turns to the hero, else he keeps his side. Its small slimes are `slime_gulper.prefab`, the usual slime in his colours. |
+| `SlimeSplash` | `SlimeSplash.Show(place, size, count)`: drops of slime that fly out, blue, or in his colours with `SlimeSplash.Gulper`. |
 
 **The boss** comes back each time the dungeon is entered. The flag `Boss_OldGulper` only remembers the first win, which gives Sword Level 3 and more XP. Everything the boss makes goes under the room's "Fight" object, so throwing that away cleans up all of it: put new attacks' objects there too. The prefab and the room are made by `Editor/BossBuilder.cs`, which `DungeonBuilder` calls; numbers changed by hand on the prefab are lost when the dungeon is built again, so change the defaults in `GiantSlime.cs` (life is in `BossBuilder`).
 

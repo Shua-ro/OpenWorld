@@ -12,6 +12,7 @@ using UnityEngine;
 public class GiantSlime : MonoBehaviour
 {
     // Same order as the art (Art/Enemy/Boss/OldGulper.png).
+    // Every pose is drawn facing right; mirrored he faces left.
     enum Pose { Idle0, Idle1, Idle2, Idle3, Sleep0, Sleep1, Squash, Rise, Fall, Land, Tired0, Tired1, Puff, Spit, Aim, Rush0, Rush1, Hurt }
 
     static readonly Pose[] Idle = { Pose.Idle0, Pose.Idle1, Pose.Idle2, Pose.Idle3 }, Asleep = { Pose.Sleep0, Pose.Sleep1 },
@@ -38,13 +39,16 @@ public class GiantSlime : MonoBehaviour
     public Sprite[] withSword, withoutSword;
     public Sprite[] jumpRing, spitRing;    // empty to full
     public Sprite lane, laneFull;          // one piece, repeated along the room; points right
-    public Sprite bigShadow, smallShadow, blob;
+    public Sprite bigShadow, smallShadow;
+    public Sprite[] blob, splash;          // drawn flying left; crown to puddle
     public Material unlit;
 
     // Half the size of the drawn shapes, in world units.
     static readonly Vector2 JumpRadius = new Vector2(74f, 49f) / 32f, SpitRadius = new Vector2(30f, 20f) / 32f;
     const float LaneHalf = 28f / 32f, LaneMiddle = 0.45f; // the lane's middle, above the boss's feet
     const float RushReach = 1.7f, HalfWidth = 2f, Sky = 9f;
+
+    static readonly Vector2 Mouth = new Vector2(0.75f, 1.8f); // above his feet, to the front
 
     static readonly Vector2 Feet = new Vector2(0f, -0.4f);
 
@@ -96,7 +100,7 @@ public class GiantSlime : MonoBehaviour
         Sfx.Play(Sound.BossHit);
         Vector2 middle = (Vector2)transform.position + Vector2.up * 0.9f;
         Vector2 at = from.HasValue ? Vector2.MoveTowards(from.Value, middle, 0.8f) : middle;
-        SlimeSplash.Show(at, new Vector2(1.4f, 1f), 5);
+        SlimeSplash.Show(at, new Vector2(1.4f, 1f), 5, SlimeSplash.Gulper);
     }
 
     // ------------------------------------------------------------ the fight
@@ -181,7 +185,7 @@ public class GiantSlime : MonoBehaviour
         shadow.sprite = bigShadow;
         solid.enabled = true;
         Show(Pose.Land);
-        SlimeSplash.Show(target, JumpRadius * 2f, 34);
+        SlimeSplash.Show(target, JumpRadius * 2f, 34, SlimeSplash.Gulper);
         if (InOval(HeroFeet, target, JumpRadius)) Hurt(jumpDamage, HeroFeet - target);
         yield return new WaitForSeconds(0.2f);
     }
@@ -204,7 +208,7 @@ public class GiantSlime : MonoBehaviour
 
         Sfx.Play(Sound.BossSpit);
         Show(Pose.Spit);
-        Vector2 mouth = (Vector2)transform.position + Vector2.up * 1.1f;
+        Vector2 mouth = (Vector2)transform.position + new Vector2(body.flipX ? -Mouth.x : Mouth.x, Mouth.y);
         Vector2[] targets = SpitSpots();
         var rings = new SpriteRenderer[targets.Length];
         var blobs = new SpriteRenderer[targets.Length];
@@ -212,7 +216,8 @@ public class GiantSlime : MonoBehaviour
         {
             rings[i] = OnFloor("SpitRing", spitRing[0], -50);
             rings[i].transform.position = Snap(targets[i]);
-            blobs[i] = OnFloor("Blob", blob, 150);
+            blobs[i] = OnFloor("Blob", blob[0], 150);
+            blobs[i].transform.position = Snap(mouth);
             blobs[i].sortingLayerName = "Players";
         }
 
@@ -224,6 +229,10 @@ public class GiantSlime : MonoBehaviour
             {
                 rings[i].sprite = Frame(spitRing, p);
                 blobs[i].transform.position = Snap(Vector2.Lerp(mouth, targets[i], p) + Vector2.up * (2.5f * 4f * p * (1f - p)));
+                blobs[i].sprite = blob[(int)(t * 14f + i) % blob.Length];
+                // Its tail behind it, in steps of 45 degrees so the pixels stay clean.
+                Vector2 way = targets[i] - mouth + Vector2.up * (2.5f * 4f * (1f - 2f * p));
+                blobs[i].transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Round(Mathf.Atan2(-way.y, -way.x) * Mathf.Rad2Deg / 45f) * 45f);
             }
             yield return null;
         }
@@ -234,7 +243,7 @@ public class GiantSlime : MonoBehaviour
         {
             Destroy(rings[i].gameObject);
             Destroy(blobs[i].gameObject);
-            SlimeSplash.Show(targets[i], SpitRadius * 2f, 12);
+            SlimeSplash.Show(targets[i], SpitRadius * 2f, 12, SlimeSplash.Gulper, splash);
             if (!hit && InOval(HeroFeet, targets[i], SpitRadius)) hit = Hurt(spitDamage, HeroFeet - targets[i], 0.5f);
         }
         Loop(Idle, 6f);
@@ -318,7 +327,7 @@ public class GiantSlime : MonoBehaviour
         Sfx.Play(Sound.BossLand);
         solid.isTrigger = false;
         Show(Pose.Land, !toRight);
-        SlimeSplash.Show(new Vector2(end + (toRight ? 1.6f : -1.6f), middle), new Vector2(2f, 2.4f), 18);
+        SlimeSplash.Show(new Vector2(end + (toRight ? 1.6f : -1.6f), middle), new Vector2(2f, 2.4f), 18, SlimeSplash.Gulper);
         yield return new WaitForSeconds(0.2f);
     }
 
@@ -347,7 +356,7 @@ public class GiantSlime : MonoBehaviour
         Show(Pose.Hurt);
         yield return new WaitForSeconds(0.4f);
         Show(Pose.Land);
-        SlimeSplash.Show(transform.position, new Vector2(7f, 2.5f), 34);
+        SlimeSplash.Show(transform.position, new Vector2(7f, 2.5f), 34, SlimeSplash.Gulper);
         foreach (float side in new[] { -2.8f, 2.8f })
         {
             Vector2 at = (Vector2)transform.position + new Vector2(side, -0.4f);
@@ -402,20 +411,30 @@ public class GiantSlime : MonoBehaviour
 
     static Sprite Frame(Sprite[] set, float share) => set[Mathf.Clamp(Mathf.FloorToInt(share * set.Length), 0, set.Length - 1)];
 
-    void Show(Pose pose, bool mirror = false) => Loop(new[] { pose }, 1f, mirror);
+    // Without a side given, some poses turn to the hero and the rest keep the side he has.
+    void Show(Pose pose, bool? mirror = null) => Loop(new[] { pose }, 1f, mirror);
 
-    void Loop(Pose[] poses, float perSecond, bool mirror = false)
+    void Loop(Pose[] poses, float perSecond, bool? mirror = null)
     {
         if (loop != poses) loopAge = 0f;
         loop = poses;
         loopSpeed = perSecond;
-        body.flipX = mirror;
+        if (mirror.HasValue) body.flipX = mirror.Value;
+        else if (poses == Idle || poses == Tired || poses[0] is Pose.Puff or Pose.Spit or Pose.Hurt) FaceHero();
         body.sprite = frames[(int)poses[(int)(loopAge * perSecond) % poses.Length]];
+    }
+
+    // Not while the hero is right above or below, or he would flicker.
+    void FaceHero()
+    {
+        float dx = HeroFeet.x - transform.position.x;
+        if (Player.Instance != null && Mathf.Abs(dx) > 0.4f) body.flipX = dx < 0f;
     }
 
     void Update()
     {
         if (frames == null) return;
+        if (loop == Idle || loop == Tired) FaceHero();
         loopAge += Time.deltaTime;
         body.sprite = frames[(int)loop[(int)(loopAge * loopSpeed) % loop.Length]];
         shadow.transform.position = Snap(transform.position);

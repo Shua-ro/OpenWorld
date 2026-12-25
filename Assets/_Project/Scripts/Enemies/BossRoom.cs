@@ -185,7 +185,7 @@ public class BossRoom : MonoBehaviour
             yield return null;
         }
         Destroy(body.gameObject);
-        SlimeSplash.Show(at + Vector3.up * 0.4f, new Vector2(8f, 4.5f), 70);
+        SlimeSplash.Show(at + Vector3.up * 0.4f, new Vector2(8f, 4.5f), 70, SlimeSplash.Gulper);
         Sfx.Play(Sound.BossBurst);
 
         ItemDropper.Show(loot, at + Vector3.up * 0.4f);

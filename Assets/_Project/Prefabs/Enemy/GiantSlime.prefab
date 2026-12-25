@@ -86,7 +86,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 4.5, y: 3.75}
+  m_Size: {x: 6, y: 4.5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -267,7 +267,7 @@ MonoBehaviour:
   pause: 0.35
   wakeTime: 1.2
   knockback: 9
-  smallSlime: {fileID: 6774475598489554761, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+  smallSlime: {fileID: 3760175374080175802, guid: d27e2cab40d14bb449438119a73e7c3e, type: 3}
   smallSlimeLife: 40
   body: {fileID: 1218691053995715522}
   solid: {fileID: 8430918779309640668}
@@ -335,5 +335,15 @@ MonoBehaviour:
   laneFull: {fileID: -2097365107, guid: cb6e6c806c9b7514bbb00a909dc45736, type: 3}
   bigShadow: {fileID: 324182561, guid: 4e26847807ce1c3468c1957f933ad018, type: 3}
   smallShadow: {fileID: 2145912091, guid: ae508d16072808a4ca280901a098bce4, type: 3}
-  blob: {fileID: 554559914, guid: 9bf2f044ef811e841a2cddb4c5148f43, type: 3}
+  blob:
+  - {fileID: 554559914, guid: 9bf2f044ef811e841a2cddb4c5148f43, type: 3}
+  - {fileID: -736698598, guid: 9bf2f044ef811e841a2cddb4c5148f43, type: 3}
+  - {fileID: -1737202025, guid: 9bf2f044ef811e841a2cddb4c5148f43, type: 3}
+  - {fileID: -1050368259, guid: 9bf2f044ef811e841a2cddb4c5148f43, type: 3}
+  splash:
+  - {fileID: 784060516, guid: 4a056f8e47b0a7246802de34b5928dc4, type: 3}
+  - {fileID: 124049392, guid: 4a056f8e47b0a7246802de34b5928dc4, type: 3}
+  - {fileID: 1304444795, guid: 4a056f8e47b0a7246802de34b5928dc4, type: 3}
+  - {fileID: 152405458, guid: 4a056f8e47b0a7246802de34b5928dc4, type: 3}
+  - {fileID: 1826764663, guid: 4a056f8e47b0a7246802de34b5928dc4, type: 3}
   unlit: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}

@@ -7,13 +7,14 @@ using UnityEngine.Rendering;
 /// <summary>
 /// The first boss: slices its art, makes the GiantSlime prefab and puts the fight in the dungeon's boss room.
 /// DungeonBuilder calls this; there is no menu item of its own.
-/// The boss's sheet (Art/Enemy/Boss/OldGulper.png) is 6x6 frames of 144x120: the first 18 with the sword inside, then the same without.
+/// The boss's sheet (Art/Enemy/Boss/OldGulper.png) is 6x6 frames of 192x144, all facing right: the first 18 with the sword in the lip, then the same without.
 /// Numbers changed by hand on the prefab are lost when the dungeon is built again: change the defaults in GiantSlime instead.
 /// </summary>
 public static class BossBuilder
 {
     const string Art = "Assets/_Project/Art/Enemy/Boss/";
     const string PrefabPath = "Assets/_Project/Prefabs/Enemy/GiantSlime.prefab";
+    const string SmallSlimePath = "Assets/_Project/Prefabs/Enemy/slime_gulper.prefab";
     const string Items = "Assets/_Project/Prefabs/Items/";
     const int Poses = 18;
     const float Life = 1400f;
@@ -47,9 +48,9 @@ public static class BossBuilder
 
     static GiantSlime BuildPrefab()
     {
-        const int w = 144, h = 120;
+        const int w = 192, h = 144;
         var frames = Enumerable.Range(0, Poses * 2).Select(i => ("OldGulper_" + i.ToString("00"), new Rect(i % 6 * w, (5 - i / 6) * h, w, h))).ToList();
-        Sprite[] body = Slice("OldGulper", frames, new Vector2(0.5f, 8f / h)); // its feet are 8 pixels up
+        Sprite[] body = Slice("OldGulper", frames, new Vector2(0.5f, 10f / h)); // its feet are 10 pixels up
 
         var root = new GameObject("GiantSlime") { tag = "Enemy", layer = LayerMask.NameToLayer("Enemy") };
         root.AddComponent<SortingGroup>().sortingLayerName = "Players";
@@ -84,13 +85,25 @@ public static class BossBuilder
         slime.laneFull = Strip("lane_full", 1, 48, 56, Middle)[0];
         slime.bigShadow = Strip("shadow_big", 1, 116, 30, Middle)[0];
         slime.smallShadow = Strip("shadow_small", 1, 64, 30, Middle)[0];
-        slime.blob = Strip("blob", 1, 17, 17, Middle)[0];
+        slime.blob = Strip("blob", 4, 27, 27, Middle);
+        slime.splash = Strip("splash", 5, 66, 48, new Vector2(0.5f, 15f / 48f)); // the middle of the puddle
         slime.unlit = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
-        slime.smallSlime = Load("Assets/_Project/Prefabs/Enemy/slime.prefab");
+        slime.smallSlime = SmallSlime();
 
         var saved = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
         Object.DestroyImmediate(root);
         return saved.GetComponent<GiantSlime>();
+    }
+
+    // The usual slime in his colours. A prefab of its own, because HitFeedback remembers the colour it is made with.
+    static GameObject SmallSlime()
+    {
+        var small = (GameObject)PrefabUtility.InstantiatePrefab(Load("Assets/_Project/Prefabs/Enemy/slime.prefab"));
+        foreach (var r in small.GetComponentsInChildren<SpriteRenderer>(true))
+            if (r.name != "Shadow") r.color = new Color(0.75f, 0.78f, 0.52f); // bright blue turns to dark teal
+        var saved = PrefabUtility.SaveAsPrefabAsset(small, SmallSlimePath);
+        Object.DestroyImmediate(small);
+        return saved;
     }
 
     // Frames side by side.
