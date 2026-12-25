@@ -321,17 +321,23 @@ public class ClearingScene : StoryScene
         yield return ThinksAloud();
     }
 
-    const float BeforeHeSpeaks = 3f;
+    const float BeforeHeSpeaks = 3f, BeforeThePinch = 2f;
 
     // Only his voice, no words on the screen, and the game goes on. A talk that opens meanwhile stops it.
     IEnumerator ThinksAloud()
     {
-        for (float t = 0f; t < BeforeHeSpeaks; t += Time.unscaledDeltaTime)
+        for (int line = 0; line < 2; line++)
         {
-            if (Running || RespawnManager.IsDying || Zones.Travelling || DialogueSystem.Instance.IsOpen) yield break;
-            yield return null;
+            // The second wait starts when the first recording has ended.
+            for (float t = 0f; t < (line == 0 ? BeforeHeSpeaks : BeforeThePinch); t = Sfx.Speaking ? 0f : t + Time.unscaledDeltaTime)
+            {
+                if (Running || RespawnManager.IsDying || Zones.Travelling || DialogueSystem.Instance.IsOpen) yield break;
+                yield return null;
+            }
+            var voice = Sfx.Recording("Clearing_AfterScreen", line);
+            if (voice == null) yield break; // not recorded yet
+            Sfx.Say(voice);
         }
-        Sfx.Say(Sfx.Recording("Clearing_AfterScreen", 0));
     }
 
     IEnumerator ShowBlueScreen()

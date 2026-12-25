@@ -20,6 +20,10 @@ Words and staging: `Ashford_Script.md` only. State below is kept current; if thi
 - She takes the notice off the wall (`TakeTheNotice` in `EldaShopScene`, pose `Elda_Reach.png`), holds it while they talk (`Ashford_7_Safe`), folds it and puts it away. It hangs only until `Ashford_ShopTalk` is set.
 - `Ashford_7_Page` is deleted. The ledger pictures (`Ledger.png`, `Ledger_Closed.png`, `Ledger_Names.png`) stay as finished art; no scene uses them.
 
+## The pinch line in the clearing (2026-12-25)
+- Its place is built (`ClearingScene.ThinksAloud`), silent until `Resources/Voice/Clearing_AfterScreen_2.mp3` exists.
+- NOT tested: that it plays, its timing, the skip and stop rules of both lines. Part 7: saving and loading not repeated after the last small fix, part 5 and the walk to the gate not replayed.
+
 ## Failed on the way
 - Unity's command line stops waiting after 30 s: long builders need `--timeout 280` and to run in the background. Build Town takes minutes.
 - The bread table at x 8.7 cut the bakery off in `routes_check.py`; at 8.95, 8.6 it is clean.
