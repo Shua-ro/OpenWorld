@@ -342,7 +342,7 @@ public class ClearingScene : StoryScene
             }
             var voice = Sfx.Recording("Clearing_AfterScreen", line);
             if (voice == null) yield break; // not recorded yet
-            Subtitle.Say(voice, ThoughtAloud[line]);
+            Subtitle.Say(voice, ThoughtAloud[line], thought: true);
         }
     }
 

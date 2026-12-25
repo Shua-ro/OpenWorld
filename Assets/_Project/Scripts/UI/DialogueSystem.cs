@@ -484,7 +484,7 @@ public class DialogueSystem : MonoBehaviour
         recorded = clip != null;
         pace = 1f;
         if (!recorded) return;
-        Sfx.Say(clip);
+        Sfx.Say(clip, thinking);
         float normal = 0f;
         for (visible = 0; visible < Words.textInfo.characterCount; visible++) normal += Delay();
         visible = 0;

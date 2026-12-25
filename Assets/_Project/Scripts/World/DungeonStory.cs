@@ -123,7 +123,7 @@ public class DungeonStory : StoryScene
     }
 
     static void Speak(string talk, int line, bool his, string words) =>
-        Subtitle.Say(Sfx.Recording(talk, line), words, his ? HeroName.Speaker : "Elda", his ? HisColor : HerColor);
+        Subtitle.Say(Sfx.Recording(talk, line), words, his ? HeroName.Speaker : "Elda", his ? HisColor : HerColor, thought: words.StartsWith("("));
 
     IEnumerator AtTheDoor()
     {

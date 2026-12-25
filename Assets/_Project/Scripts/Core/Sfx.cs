@@ -51,6 +51,7 @@ public class Sfx : MonoBehaviour
     int[] lastTake;
     float[] lastAt;
     readonly Voice[] voices = new Voice[Voices];
+    float words; // seconds of the line itself
     readonly Voice spoken = new Voice(); // a recorded line has a place of its own: no hit or step may cut it off
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -116,15 +117,21 @@ public class Sfx : MonoBehaviour
     /// <summary>The recording of one line of a conversation (line from 0), or null: Resources/Voice/Ashford_5_Tea_1 is line 0 of Ashford_5_Tea.</summary>
     public static AudioClip Recording(string dialogue, int line) => Resources.Load<AudioClip>($"Voice/{dialogue}_{line + 1}");
 
-    /// <summary>Says a recorded line. The one before stops.</summary>
-    public static void Say(AudioClip clip)
+    // A line that stands out beside the others: its file name and how loud, 1 = as recorded.
+    static readonly Dictionary<string, float> Louder = new Dictionary<string, float>();
+
+    /// <summary>Says a recorded line. The one before stops. thought = he only thinks it, see ThoughtSound.</summary>
+    public static void Say(AudioClip clip, bool thought = false)
     {
         if (instance == null || clip == null) return;
+        float loud = Louder.TryGetValue(clip.name, out float own) ? own : 1f;
+        instance.words = clip.length;
+        if (thought) clip = ThoughtSound.Of(clip);
         var v = instance.spoken;
-        v.volume = 1f;
+        v.volume = loud;
         v.fade = 0f;
         v.source.clip = clip;
-        v.source.volume = 1f;
+        v.source.volume = loud;
         v.source.Play();
     }
 
@@ -134,7 +141,8 @@ public class Sfx : MonoBehaviour
         if (instance != null && instance.spoken.source.isPlaying && instance.spoken.fade <= 0f) instance.spoken.fade = FadeTime;
     }
 
-    public static bool Speaking => instance != null && instance.spoken.source.isPlaying;
+    /// <summary>Somebody is speaking. The echo after a thought no longer counts.</summary>
+    public static bool Speaking => instance != null && instance.spoken.source.isPlaying && instance.spoken.source.time < instance.words;
 
     void PlayNow(Sound sound, float volume)
     {

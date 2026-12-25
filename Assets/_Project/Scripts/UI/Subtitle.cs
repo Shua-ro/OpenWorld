@@ -36,12 +36,13 @@ public class Subtitle : MonoBehaviour
         if (instance != null) instance.left = 0f;
     }
 
-    public static void Say(AudioClip voice, string text, string speaker, Color32 color) =>
-        Say(voice, $"<color=#{ColorUtility.ToHtmlStringRGB(color)}>{speaker}</color>  {text}", text.Length);
+    public static void Say(AudioClip voice, string text, string speaker, Color32 color, bool thought = false) =>
+        Say(voice, $"<color=#{ColorUtility.ToHtmlStringRGB(color)}>{speaker}</color>  {text}", text.Length, thought);
 
-    public static void Say(AudioClip voice, string text) => Say(voice, text, text.Length);
+    /// <summary>thought = he only thinks it: the voice sounds like it.</summary>
+    public static void Say(AudioClip voice, string text, bool thought = false) => Say(voice, text, text.Length, thought);
 
-    static void Say(AudioClip voice, string text, int letters)
+    static void Say(AudioClip voice, string text, int letters, bool thought)
     {
         if (instance == null)
         {
@@ -50,7 +51,7 @@ public class Subtitle : MonoBehaviour
             instance.Build();
         }
         if (voice == null) Sfx.Hush();
-        Sfx.Say(voice);
+        Sfx.Say(voice, thought);
         instance.left = voice == null ? ShortestTime + TimePerLetter * letters : 0f;
         instance.words.text = text;
         var size = instance.words.GetPreferredValues(text);
