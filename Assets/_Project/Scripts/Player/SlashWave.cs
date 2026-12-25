@@ -15,6 +15,7 @@ public class SlashWave : MonoBehaviour
     SpriteRenderer picture;
     Vector2 way, feet; // feet: from the middle of the hero to where he stands. Walls are met there, or it breaks on the wall above his head
     float gone, age;
+    bool blocked; // he stands at a wall: it breaks there at once
     BossFx fx;
     Action<Health> onHit;
 
@@ -27,6 +28,14 @@ public class SlashWave : MonoBehaviour
         wave.feet = feet;
         wave.fx = fx;
         wave.onHit = onHit;
+        // It starts a little before him: never inside or behind a wall.
+        Vector2 hero = Player.Instance != null ? (Vector2)Player.Instance.transform.position : from;
+        float ahead = Vector2.Distance(hero, from), room = RoomAhead(hero + feet, wave.way, ahead);
+        if (room < ahead)
+        {
+            wave.blocked = true;
+            wave.transform.position = hero + wave.way * room;
+        }
         wave.picture = wave.gameObject.AddComponent<SpriteRenderer>();
         wave.picture.sharedMaterial = SkillShow.Look;
         wave.picture.sortingLayerName = "Players";
@@ -34,8 +43,21 @@ public class SlashWave : MonoBehaviour
         wave.picture.sprite = SkillShow.Frames("Wave")[0];
     }
 
+    // How far it can fly from there before a wall, at most that far.
+    static float RoomAhead(Vector2 from, Vector2 way, float far)
+    {
+        foreach (var found in Physics2D.CircleCastAll(from, 0.1f, way, far))
+        {
+            Collider2D c = found.collider;
+            if (c.isTrigger || c.CompareTag("Enemy") || c.GetComponentInParent<Health>() != null) continue;
+            far = Mathf.Min(far, found.distance);
+        }
+        return far;
+    }
+
     void Update()
     {
+        if (RespawnManager.IsDying) { Destroy(gameObject); return; } // or it flies on after he is back, into a new boss
         if (Time.deltaTime <= 0f) return;
         age += Time.deltaTime;
         picture.sprite = SkillShow.Frames("Wave")[(int)(age / 0.05f) % Flying];
@@ -44,15 +66,9 @@ public class SlashWave : MonoBehaviour
         transform.localScale = new Vector3(size, size, 1f);
 
         Vector2 at = transform.position;
-        float step = Mathf.Min(Speed * Time.deltaTime, Reach - gone);
-        bool wall = false;
-        foreach (var found in Physics2D.CircleCastAll(at + feet, 0.1f, way, step))
-        {
-            Collider2D c = found.collider;
-            if (c.isTrigger || c.CompareTag("Enemy") || c.GetComponentInParent<Health>() != null) continue;
-            wall = true;
-            step = Mathf.Min(step, found.distance);
-        }
+        float wanted = blocked ? 0f : Mathf.Min(Speed * Time.deltaTime, Reach - gone);
+        float step = blocked ? 0f : RoomAhead(at + feet, way, wanted);
+        bool wall = blocked || step < wanted;
         foreach (var found in Physics2D.CircleCastAll(at, Wide, way, step))
         {
             Health enemy = PlayerSkills.EnemyBody(found.collider);

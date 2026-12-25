@@ -21,6 +21,8 @@ public class BossRoom : MonoBehaviour
     // Never lost here before. The flag he gets for it also gives the title (Titles) and affinity with Elda (Resources/Affinity).
     string LostFlag => beatenFlag + "_Lost";
     string FirstTryFlag => beatenFlag + "_FirstTry";
+    // Beaten and he hasn't left the dungeon since: also after closing the game in here the boss stays dead. Leaving brings a new one.
+    string StillBeatenFlag => beatenFlag + "_StillBeaten";
     bool IsFirstTry => !StoryFlags.Has(beatenFlag) && !StoryFlags.Has(LostFlag) && !RespawnManager.IsDying;
 
     /// <summary>He has stood at its door once (the quest step "Find the boss room").</summary>
@@ -67,11 +69,16 @@ public class BossRoom : MonoBehaviour
         cameraSpot = new GameObject("CameraSpot").transform;
         cameraSpot.SetParent(transform, false);
         ShowDoor(false);
-        NewBoss();
+        if (StoryFlags.Has(StillBeatenFlag)) state = State.Won;
+        else NewBoss();
     }
 
-    // The zone is being left, or the game goes back to the title.
-    void OnDisable() => EndFight();
+    // The zone is being left, or the game goes back to the title (saved already, so there the flag stays).
+    void OnDisable()
+    {
+        EndFight();
+        StoryFlags.Clear(StillBeatenFlag);
+    }
 
     void NewBoss()
     {
@@ -83,8 +90,12 @@ public class BossRoom : MonoBehaviour
         boss.Setup(this, run.transform, !StoryFlags.Has(beatenFlag));
         bossHealth = boss.GetComponent<Health>();
         bossHealth.Died += OnBossDied;
+        bossHealth.Defence = amount => state == State.Sleeping && !IsDeepInside ? 0f : amount; // no killing him asleep from the door
         state = State.Sleeping;
     }
+
+    // Past the door, so it can shut behind him.
+    bool IsDeepInside => Hero is Vector2 hero && floor.Contains(hero) && hero.y > floor.yMin + StartDepth;
 
     void Update()
     {
@@ -101,10 +112,9 @@ public class BossRoom : MonoBehaviour
             }
             if (StoryScene.Running) return; // DungeonStory brings him in; the fight waits for it
             StoryFlags.Set(Found);
-            bool deep = hero.y > floor.yMin + StartDepth;
             bool near = Vector2.Distance(hero, bossSpot) < WakeRange;
             bool hurt = bossHealth.CurrentHealth < bossHealth.maxHealth;
-            if ((deep && cameInside) || near || hurt) StartFight();
+            if ((IsDeepInside && cameInside) || near || hurt) StartFight();
         }
         else if (state == State.Fighting)
         {
@@ -179,6 +189,7 @@ public class BossRoom : MonoBehaviour
                     loot.Add(new Loot.Found { item = first.item.IsGear ? first.item.Copy() : first.item, count = 1 });
         if (firstTry) StoryFlags.Set(FirstTryFlag);
         StoryFlags.Set(beatenFlag);
+        StoryFlags.Set(StillBeatenFlag);
         save.Soon(); // the flag only saves the first time
 
         var inside = new Rect(floor.x + 1f, floor.y + 1f, floor.width - 2f, floor.height - 2f);
