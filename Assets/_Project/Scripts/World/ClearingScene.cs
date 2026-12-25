@@ -321,7 +321,7 @@ public class ClearingScene : StoryScene
         yield return ThinksAloud();
     }
 
-    const float BeforeHeSpeaks = 3f, BeforeThePinch = 2f;
+    const float BeforeHeSpeaks = 7f, BeforeThePinch = 5f;
 
     static readonly string[] ThoughtAloud =
     {
