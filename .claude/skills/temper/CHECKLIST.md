@@ -76,6 +76,13 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] A save made before this version loads, and both chests are still closed
 - [ ] Torchlight and minimap on a window smaller than 1080p, and in a real build (.exe)
 
+## Skipping story talks (Esc)
+Seen working 2026-12-25: all five parts skipped once near their beginning; Keep watching with F.
+- [ ] Skip in the middle: while she pours, he drinks, the window view, she walks, she takes the notice down, he lies down
+- [ ] A recorded voice stops during the question and goes on after Keep watching; it is silent after a skip
+- [ ] By mouse: both buttons, and a click beside the box does nothing
+- [ ] Esc twice quickly; Esc closes the question; quit with Alt+F4 while it is open, then load
+
 ## First boss (Old Gulper) and potion limit
 Rebuilt 2026-12-25: three phases, 15000 life (twice raised the same day, story: a D boss takes four D ranks), new attacks and warnings. Older lines below about its length and the double jump mean the old fight.
 - [ ] By hand from New game: hard but fair, winnable with the Steel Sword and with the starting sword, not too long

@@ -48,6 +48,8 @@ public class GateScene : StoryScene
     public DialogueData gateTalk;
     public DialogueData aloneTalk;
 
+    const string GateSummary = "Elda only wants to see what is inside, not fight it. You ask what she will do if the gate really is a D. She has no answer.";
+
     Vector3[] posts;
 
     GameObject Her => elda.transform.parent.gameObject; // elda is only the picture
@@ -116,7 +118,7 @@ public class GateScene : StoryScene
         yield return Wait(0.3f);
         yield return ScreenFade.To(0f, 0.5f);
         yield return Wait(0.8f);
-        yield return Say(gateTalk);
+        yield return Skippable(Say(gateTalk), GateSummary, black: false);
         yield return Wait(0.4f);
 
         // Only he can see it. It stays open until he says it is nothing.

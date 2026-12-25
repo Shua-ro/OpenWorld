@@ -142,6 +142,13 @@ public class Sfx : MonoBehaviour
         if (instance != null && instance.spoken.source.isPlaying && instance.spoken.fade <= 0f) instance.spoken.fade = FadeTime;
     }
 
+    /// <summary>The recording stops in the middle of the word, and goes on from there.</summary>
+    public static void HoldVoice(bool on)
+    {
+        if (instance == null) return;
+        if (on) instance.spoken.source.Pause(); else instance.spoken.source.UnPause();
+    }
+
     /// <summary>Somebody is speaking. The echo after a thought no longer counts.</summary>
     public static bool Speaking => instance != null && instance.spoken.source.isPlaying && instance.spoken.source.time < instance.words;
 

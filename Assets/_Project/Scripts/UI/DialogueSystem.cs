@@ -414,7 +414,7 @@ public class DialogueSystem : MonoBehaviour
     void Update()
     {
         Animate();
-        if (!IsOpen || Time.frameCount == openedFrame) return;
+        if (!IsOpen || Time.frameCount == openedFrame || SkipBox.HasKeys) return;
 
         if (GameInput.CancelPressed && !data.mustFinish && !ByItself) { QuitDialogue(); return; }
 

@@ -99,6 +99,12 @@ public class EldaShopScene : StoryScene
     public DialogueData[] darkTalks;
     public DialogueData wokeTalk, swordTalk;
 
+    // What a player who skips has to know. Shown when he is asked.
+    const string TeaSummary = "Elda locks the door and gives you tea. Then she says it was poisoned. You get the antidote if you tell her where you heard her name. You can't explain it.";
+    const string ProofSummary = "To prove you know this place, you tell her the crooked lamp outside is about to go out. It does. Now she takes you seriously. Nobody else may hear her name.";
+    const string NoticeSummary = "Eight people went into the gate nine days ago. None came back. Its colour says grade E, but you know the boss is a D. One of them had asked Elda if it was safe, and she said yes. So she is going in at first light.";
+    const string NightSummary = "You spend the night in the shop. In the dark, Elda admits there was no poison. She took you for an assassin and wanted to scare you.";
+
     const float Pixel = 1f / 48f;
     const float Calm = 0.13f, Brisk = 0.09f;      // seconds a step picture
     const float Stride = 28f / 48f;               // ground in one round of six
@@ -107,6 +113,7 @@ public class EldaShopScene : StoryScene
     bool tipOn, wasAtDoor;
     SpriteRenderer her;
     Sprite tableSet, potStands;
+    Vector3 stoneHome, sleeperHome;
 
     float HisPace => 1.6f * people;
 
@@ -123,6 +130,8 @@ public class EldaShopScene : StoryScene
         her = elda.GetComponent<SpriteRenderer>();
         tableSet = table.sprite;
         potStands = pot.sprite;
+        stoneHome = stone.localPosition;
+        sleeperHome = sleeper.transform.localPosition;
         if (StoryFlags.Has(AshfordScene.Met)) StoryFlags.Set(InShop);
         Rest();
         Running = (TalkDue || SwordDue) && !NoticeDue; // before the screen fades in
@@ -153,19 +162,37 @@ public class EldaShopScene : StoryScene
         {
             if (!LampIsOut)
             {
-                yield return Careful(PartFive());
+                yield return Skippable(PartFive(), TeaSummary);
+                if (Skipped)
+                {
+                    TeaIsServed();
+                    yield return ScreenFade.To(0f, 0.5f);
+                }
+                yield return Skippable(ProveIt(), ProofSummary);
                 room.outside = 0f;
                 StoryFlags.Set(LampOut); // every flag only now: a save made before starts the part again
+                if (Skipped)
+                {
+                    Rest();
+                    AtTheWindow();
+                    HeStandsAtTheCounter();
+                    yield return ScreenFade.To(0f, 0.5f);
+                }
             }
             if (NoticeDue) yield return HeLooksAround();
-            yield return Careful(PartsSixAndSeven());
+            yield return Skippable(PartsSixAndSeven(), NoticeSummary);
             StoryFlags.Set(Over); // before Rest(): the notice stays off the wall
             Rest();
             ShowHero();
+            if (Skipped)
+            {
+                HeStandsAtTheCounter();
+                yield return ScreenFade.To(0f, 0.5f);
+            }
         }
         if (NightDue)
         {
-            yield return Careful(Night());
+            yield return Skippable(Night(), NightSummary);
             yield return ScreenFade.To(1f, 1f);
             LieDown(true); // the save keeps this place
             StoryFlags.Set(Slept);
@@ -219,6 +246,8 @@ public class EldaShopScene : StoryScene
         floorCup.enabled = slept;
         notice.enabled = !StoryFlags.Has(Over);
         inHerHands.enabled = false;
+        stone.localPosition = stoneHome;
+        sleeper.transform.localPosition = sleeperHome;
         heap.enabled = slept; // it stays where he left it
         HeapOnFloor();
     }
@@ -235,12 +264,30 @@ public class EldaShopScene : StoryScene
         if (picture != null) thing.sprite = picture;
     }
 
+    // ------------------------------------------------------------ after a skipped part
+
+    // As part 5 ends: the door is locked, his tea stands before him and she is behind the counter.
+    void TeaIsServed()
+    {
+        Rest();
+        table.sprite = tableEmpty;
+        pot.enabled = hisCup.enabled = true;
+        HeStandsAtTheCounter();
+    }
+
+    void HeStandsAtTheCounter()
+    {
+        Hero.Movement.Lead(Vector2.zero);
+        Waypoint.MovePlayer(heTalks);
+        Hero.Movement.Face(Vector2.up);
+    }
+
     // ------------------------------------------------------------ part 5
 
     IEnumerator PartFive()
     {
         // She shuts the door and locks it, and never stops smiling; he looks round.
-        StartCoroutine(HeComesIn());
+        Beside(HeComesIn());
         yield return Wait(0.7f);
         room.DoorIsOpen = false;
         Sfx.Play(Sound.Door);
@@ -261,7 +308,7 @@ public class EldaShopScene : StoryScene
         yield return AtTheDoor(0f, 0.7f);
 
         // The tea stands on the small table. She brings it to the counter.
-        StartCoroutine(HeGoesToTheCounter());
+        Beside(HeGoesToTheCounter());
         foreach (var to in toTable) yield return Walk(to, Brisk);
         elda.look = Vector2.left;
         Pose(null);
@@ -298,15 +345,18 @@ public class EldaShopScene : StoryScene
         yield return Say(teaTalk);
         yield return HeDrinks();
         yield return Say(poisonTalk);
+    }
 
-        // 5b. The lamp outside. She pours her own cup while she talks, and stops halfway.
+    // 5b. The lamp outside. She pours her own cup while she talks, and stops halfway.
+    IEnumerator ProveIt()
+    {
         yield return Wait(0.3f);
         yield return Say(proveTalk);
         herCup.enabled = true;
         Put(herCup, cupPlace, cupEmpty);
         Sfx.Play(Sound.Cup, 0.7f);
         yield return Wait(0.3f);
-        StartCoroutine(LiftPot(0.6f, 1.1f));
+        Beside(LiftPot(0.6f, 1.1f));
         yield return Say(burnsTalk);
         yield return Wait(0.3f);
         yield return Outside(0.05f, 0.05f);
@@ -503,7 +553,7 @@ public class EldaShopScene : StoryScene
         yield return Say(noticeText);
         yield return Say(whenTalk);
         yield return Wait(0.4f);
-        StartCoroutine(Glimpse(gateView, 2.2f)); // past the dark lamp
+        Beside(Glimpse(gateView, 2.2f)); // past the dark lamp
         yield return Wait(1.2f);
         Hero.Movement.Lead(Vector2.zero); // the picture covers everything: he may have stood behind the counter
         Waypoint.MovePlayer(heTalks);
@@ -584,7 +634,7 @@ public class EldaShopScene : StoryScene
 
         // She puts out the lamps, one by one, and he lies down.
         bool lies = false;
-        StartCoroutine(HeLiesDown(() => lies = true));
+        Beside(HeLiesDown(() => lies = true));
         for (int i = 0; i < atLamps.Length; i++)
         {
             if ((Vector2)Her.position != atLamps[i]) yield return Walk(atLamps[i], Calm);

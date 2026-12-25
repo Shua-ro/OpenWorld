@@ -91,13 +91,60 @@ public abstract class StoryScene : MonoBehaviour
         }
     }
 
+    // ------------------------------------------------------------ skipping
+
+    /// <summary>The player left out the last Skippable part. The screen is black then: put everything where that part would have
+    /// left it, and fade in again.</summary>
+    protected bool Skipped { get; private set; }
+
+    readonly List<Coroutine> beside = new List<Coroutine>();
+
+    /// <summary>Like Careful, but Esc asks whether to skip it (<see cref="SkipBox"/>). summary: what he misses, in two or three sentences.
+    /// black: false = only the words are cut, the picture stays as it is.</summary>
+    protected IEnumerator Skippable(IEnumerator part, string summary, bool black = true)
+    {
+        Skipped = false;
+        beside.Clear();
+        SkipBox.Offer(this, summary);
+        var run = Held(part);
+        while (!SkipBox.Accepted && run.MoveNext()) yield return run.Current;
+        Skipped = SkipBox.Accepted;
+        SkipBox.Withdraw();
+        if (!Skipped) yield break;
+        foreach (var one in beside) if (one != null) StopCoroutine(one);
+        if (DialogueSystem.Instance.IsOpen) DialogueSystem.Instance.QuitDialogue();
+        if (Hero != null) Hero.Movement.Lead(Vector2.zero);
+        if (!black) yield break;
+        yield return ScreenFade.To(1f, 0.35f);
+        DialogueSystem.Instance.CloseNow();
+        if (glimpse != null) Destroy(glimpse);
+    }
+
+    /// <summary>Something that happens at the same time in a Skippable part. Instead of StartCoroutine, or skipping would not stop it.</summary>
+    protected void Beside(IEnumerator part) => beside.Add(StartCoroutine(Held(part)));
+
+    // Stands still while the player is asked.
+    static IEnumerator Held(IEnumerator part)
+    {
+        var run = Careful(part);
+        while (true)
+        {
+            while (SkipBox.IsOpen) yield return null;
+            if (SkipBox.Accepted || !run.MoveNext()) yield break;
+            yield return run.Current;
+        }
+    }
+
     // ------------------------------------------------------------ a view of somewhere else
+
+    GameObject glimpse;
 
     /// <summary>What he sees for a moment: a picture over the whole screen, softly in and out. seconds = how long it stands still.</summary>
     protected IEnumerator Glimpse(Sprite view, float seconds, float fade = 0.6f)
     {
         if (view == null) yield break;
         var canvas = new GameObject("Glimpse").AddComponent<Canvas>();
+        glimpse = canvas.gameObject;
         canvas.transform.SetParent(transform, false); // gone with the scene, whatever happens
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 300; // over the HUD, under the tips and the black of ScreenFade
