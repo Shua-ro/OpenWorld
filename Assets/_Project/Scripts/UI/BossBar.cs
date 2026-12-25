@@ -18,6 +18,7 @@ public class BossBar : MonoBehaviour
     const float LagWait = 0.4f, LagSpeed = 0.6f;
 
     Health boss;
+    readonly System.Collections.Generic.List<GameObject> lines = new();
     float lagFrom; // the strip starts draining then
 
     void Awake()
@@ -34,7 +35,8 @@ public class BossBar : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
-    public void Show(string bossName, Health boss)
+    /// <summary>marks = the shares of life where he changes: a thin line each.</summary>
+    public void Show(string bossName, Health boss, params float[] marks)
     {
         Hide();
         if (boss == null) return;
@@ -43,7 +45,27 @@ public class BossBar : MonoBehaviour
         boss.HealthChanged += OnHealthChanged;
         nameText.text = bossName;
         fill.fillAmount = lag.fillAmount = Share(boss.CurrentHealth, boss.maxHealth);
+        Mark(marks);
         box.SetActive(true);
+    }
+
+    void Mark(float[] marks)
+    {
+        foreach (var old in lines) Destroy(old);
+        lines.Clear();
+        foreach (float share in marks)
+        {
+            var line = new GameObject("Mark", typeof(RectTransform)).AddComponent<Image>();
+            line.raycastTarget = false;
+            line.color = new Color32(38, 24, 30, 255);
+            var rect = line.rectTransform;
+            rect.SetParent(fill.transform, false);
+            rect.anchorMin = new Vector2(share, 0f);
+            rect.anchorMax = new Vector2(share, 1f);
+            rect.sizeDelta = new Vector2(2f, 0f);
+            rect.anchoredPosition = Vector2.zero;
+            lines.Add(line.gameObject);
+        }
     }
 
     public void Hide()

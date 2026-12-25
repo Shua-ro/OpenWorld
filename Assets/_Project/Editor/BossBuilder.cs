@@ -17,7 +17,7 @@ public static class BossBuilder
     const string SmallSlimePath = "Assets/_Project/Prefabs/Enemy/slime_gulper.prefab";
     const string Items = "Assets/_Project/Prefabs/Items/";
     const int Poses = 18;
-    const float Life = 1400f;
+    const float Life = 7500f; // a Steel Sword deals about 120 a second, and he can be hit about a third of the time
 
     static readonly Vector2 Middle = new Vector2(0.5f, 0.5f), Bottom = new Vector2(0.5f, 0f);
 
@@ -79,20 +79,29 @@ public static class BossBuilder
         slime.solid = solid;
         slime.withSword = body.Take(Poses).ToArray();
         slime.withoutSword = body.Skip(Poses).ToArray();
-        slime.jumpRing = Strip("ring_jump", 12, 148, 98, Middle);
-        slime.spitRing = Strip("ring_spit", 8, 60, 40, Middle);
-        slime.lane = Strip("lane", 1, 48, 56, Middle)[0];
-        slime.laneFull = Strip("lane_full", 1, 48, 56, Middle)[0];
         slime.bigShadow = Strip("shadow_big", 1, 116, 30, Middle)[0];
-        slime.smallShadow = Strip("shadow_small", 1, 64, 30, Middle)[0];
         slime.blob = Strip("blob", 4, 27, 27, Middle);
-        slime.splash = Strip("splash", 5, 66, 48, new Vector2(0.5f, 15f / 48f)); // the middle of the puddle
+        slime.geyser = Strip("geyser", 6, 76, 133, new Vector2(0.5f, 12f / 133f)); // the middle of the puddle, both
+        slime.acidSplash = Strip("acid_splash", 6, 76, 43, new Vector2(0.5f, 14f / 43f));
         slime.unlit = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
+        slime.glow = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/VFX/SpriteGlow.mat");
+        slime.danger = Danger();
         slime.smallSlime = SmallSlime();
 
         var saved = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
         Object.DestroyImmediate(root);
         return saved.GetComponent<GiantSlime>();
+    }
+
+    // Colours changed by hand on the material stay.
+    static Material Danger()
+    {
+        const string path = "Assets/_Project/Art/VFX/DangerZone.mat";
+        var look = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (look != null) return look;
+        look = new Material(Shader.Find("OpenWorld/DangerZone"));
+        AssetDatabase.CreateAsset(look, path);
+        return look;
     }
 
     // The usual slime in his colours. A prefab of its own, because HitFeedback remembers the colour it is made with.

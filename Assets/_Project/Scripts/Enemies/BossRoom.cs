@@ -110,7 +110,7 @@ public class BossRoom : MonoBehaviour
             }
             // Keep the room in view; a little lower at the bottom, where the life bar would cover the hero.
             Vector2 middle = floor.center;
-            cameraSpot.position = new Vector3(Mathf.Clamp(hero.x, middle.x - 1f, middle.x + 1f), Mathf.Clamp(hero.y, middle.y - 1.5f, middle.y + 1f));
+            cameraSpot.position = new Vector3(Mathf.Clamp(hero.x, middle.x - 1f, middle.x + 1f), Mathf.Clamp(hero.y, middle.y - 2.4f, middle.y + 1f));
         }
     }
 
@@ -120,7 +120,7 @@ public class BossRoom : MonoBehaviour
         cameraSpot.position = floor.center + Vector2.down * 1.5f;
         Follow(cameraSpot);
         ShowDoor(true);
-        if (BossBar.Instance != null) BossBar.Instance.Show(bossName, bossHealth);
+        if (BossBar.Instance != null) BossBar.Instance.Show(bossName, bossHealth, boss.secondPhase, boss.lastPhase);
         bossHealth.expWhenKilled = StoryFlags.Has(beatenFlag) ? laterExp : firstExp;
         boss.Wake();
         Sfx.Play(Sound.BossWake); // boss music would start here

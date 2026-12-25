@@ -11,6 +11,22 @@ public class CameraFollow : MonoBehaviour
     public float smoothSpeed;
     public Vector3 offset;
 
+    static float shakeSize, shakeTime, shakeLeft; // tiles, seconds
+    Vector3 shaken; // how far the shake has moved it right now
+
+    /// <summary>The main camera trembles and calms down. A weaker one never cuts a stronger one short.</summary>
+    public static void Shake(float tiles, float seconds)
+    {
+        if (shakeLeft > 0f && tiles < shakeSize * Now * Now) return;
+        shakeSize = tiles;
+        shakeTime = shakeLeft = seconds;
+    }
+
+    static float Now => shakeTime > 0f ? Mathf.Clamp01(shakeLeft / shakeTime) : 0f;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay() => shakeSize = shakeTime = shakeLeft = 0f;
+
     Camera lens; // only the main camera stops at the edges of a zone, the minimap's doesn't
 
     void Awake() { if (CompareTag("MainCamera")) lens = GetComponent<Camera>(); }
@@ -34,13 +50,21 @@ public class CameraFollow : MonoBehaviour
     public static void SnapAll()
     {
         foreach (var c in FindObjectsByType<CameraFollow>(FindObjectsSortMode.None))
-            if (c.target != null) c.transform.position = c.Goal;
+            if (c.target != null) { c.transform.position = c.Goal; c.shaken = Vector3.zero; }
     }
 
     void LateUpdate()
     {
         if (target == null) return;
 
-        transform.position = Vector3.Lerp(transform.position, Goal, smoothSpeed * Time.deltaTime);
+        if (Time.deltaTime <= 0f) return; // paused: it stays as it is
+        Vector3 at = Vector3.Lerp(transform.position - shaken, Goal, smoothSpeed * Time.deltaTime);
+        shaken = Vector3.zero;
+        if (lens != null && shakeLeft > 0f)
+        {
+            shaken = Random.insideUnitCircle.normalized * (shakeSize * Now * Now);
+            shakeLeft -= Time.deltaTime;
+        }
+        transform.position = at + shaken;
     }
 }

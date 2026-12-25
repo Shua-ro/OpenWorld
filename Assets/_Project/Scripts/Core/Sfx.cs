@@ -16,6 +16,7 @@ public enum Sound
     Mist, StoneCut, Static,
     Door, Lock, Punch, Slam, Rummage, Steel, Pour, Sip, Cup, Page,
     BossDoor,
+    BossRoar, BossInhale, BossChomp, BossGeyser,
 }
 
 /// <summary>
@@ -34,7 +35,7 @@ public class Sfx : MonoBehaviour
     static readonly HashSet<Sound> Varied = new HashSet<Sound>
     {
         Sound.Swing, Sound.HeavySwing, Sound.Hit, Sound.Crit, Sound.EnemyDeath, Sound.Hurt, Sound.Dash,
-        Sound.StepGrass, Sound.StepStone, Sound.BossHit, Sound.BossWarn, Sound.BossLand, Sound.Splat,
+        Sound.StepGrass, Sound.StepStone, Sound.BossHit, Sound.BossWarn, Sound.BossLand, Sound.Splat, Sound.BossGeyser,
         Sound.VoiceElda, Sound.VoiceHero, Sound.VoiceOther,
     };
 

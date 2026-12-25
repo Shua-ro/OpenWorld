@@ -159,9 +159,14 @@ public class PlayerMovement : MonoBehaviour
         slashVfx?.Tick(Time.deltaTime);
     }
 
+    /// <summary>Something drags him, in tiles a second (a boss breathing in). A dash ignores it. Whoever sets it takes it back.</summary>
+    public Vector2 Pull { get; set; }
+    Vector2 pulled; // the part of his speed that comes from it
+
     void FixedUpdate()
     {
         float dt = Time.fixedDeltaTime;
+        if (IsKnockedBack || IsDashing) pulled = Vector2.zero;
         Footsteps();
 
         if (cutting)
@@ -194,20 +199,21 @@ public class PlayerMovement : MonoBehaviour
         else if (StoryScene.Stroll > 0f) speed = StoryScene.Stroll;
 
         Vector2 target = moveInput * speed;
-        Vector2 current = rb.linearVelocity;
+        Vector2 current = rb.linearVelocity - pulled;
+        pulled = Pull;
 
         // Speed up quickly, stop even quicker (also brakes out of a dash or sprint).
         bool stopping = target.sqrMagnitude < current.sqrMagnitude;
         float time = Mathf.Max(stopping ? decelerationTime : accelerationTime, 0.0001f);
         float rate = Mathf.Max(walkSpeed, current.magnitude, target.magnitude) / time;
 
-        rb.linearVelocity = Vector2.MoveTowards(current, target, rate * dt);
+        rb.linearVelocity = Vector2.MoveTowards(current, target, rate * dt) + pulled;
 
         // The step forward, spread over the cut. It ends exactly there: no sliding on.
         if (stepLeft <= 0f || !struck) return;
         float step = Mathf.Min(stepLeft, swingStep / Mathf.Max(swingHit / swingSpeed, dt) * dt);
         stepLeft -= step;
-        rb.linearVelocity = target + swingAim * (step / dt);
+        rb.linearVelocity = target + pulled + swingAim * (step / dt);
     }
 
     // By the distance really covered, so walking against a wall is silent and sprinting is quicker.

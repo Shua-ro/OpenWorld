@@ -1,10 +1,100 @@
 fileFormatVersion: 2
-guid: 10e88f8912c80de468df16449df1f3cd
+guid: a2dfb2329b1051645806a4fca10a8118
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -455924624477796786
-    second: ring_jump_0
+      213: -7766822180225196991
+    second: geyser_0
+  - first:
+      213: 3907809102265674586
+    second: geyser_1
+  - first:
+      213: -4955072980518455910
+    second: geyser_2
+  - first:
+      213: 2524434941995717630
+    second: geyser_3
+  - first:
+      213: -2087262820991119178
+    second: geyser_4
+  - first:
+      213: -5716821749234363985
+    second: geyser_5
+  - first:
+      213: 6017469246127012659
+    second: geyser_6
+  - first:
+      213: 7426282301056329620
+    second: geyser_7
+  - first:
+      213: -6988018511034023484
+    second: geyser_8
+  - first:
+      213: -9089812766418447233
+    second: geyser_9
+  - first:
+      213: -4740957483031687879
+    second: geyser_10
+  - first:
+      213: 2115243077550430508
+    second: geyser_11
+  - first:
+      213: -8830708580659311662
+    second: geyser_12
+  - first:
+      213: 779560746111923593
+    second: geyser_13
+  - first:
+      213: 3532883055705418427
+    second: geyser_14
+  - first:
+      213: -5729703121249365311
+    second: geyser_15
+  - first:
+      213: -5267361049251367816
+    second: geyser_16
+  - first:
+      213: -5918434652055966760
+    second: geyser_17
+  - first:
+      213: -1867998813013956156
+    second: geyser_18
+  - first:
+      213: 611457525721733707
+    second: geyser_19
+  - first:
+      213: 5243277282347942291
+    second: geyser_20
+  - first:
+      213: 6579389045304926350
+    second: geyser_21
+  - first:
+      213: 1182729451614432552
+    second: geyser_22
+  - first:
+      213: 7735049103063239001
+    second: geyser_23
+  - first:
+      213: 1062390934549480949
+    second: geyser_24
+  - first:
+      213: -2618920373879896828
+    second: geyser_25
+  - first:
+      213: -8130950221510668804
+    second: geyser_26
+  - first:
+      213: -6972427448501095005
+    second: geyser_27
+  - first:
+      213: -3737111471124544081
+    second: geyser_28
+  - first:
+      213: 482378357621480681
+    second: geyser_29
+  - first:
+      213: 5787265750809988941
+    second: geyser_30
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,265 +205,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ring_jump_00
+      name: geyser_00
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 148
-        height: 98
+        width: 76
+        height: 133
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.09022556}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a19e74f9067ad5b4196559d6b73d52ef
-      internalID: 726519204
+      spriteID: 6604e32960d0636489d9efb7a25472e3
+      internalID: -902045062
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ring_jump_01
+      name: geyser_01
       rect:
         serializedVersion: 2
-        x: 148
+        x: 76
         y: 0
-        width: 148
-        height: 98
+        width: 76
+        height: 133
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.09022556}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aaa96d91d45acc045acd9bda7e435371
-      internalID: 513161129
+      spriteID: 7b63059dedbf2f04ca1d1feae9922af8
+      internalID: -1694874617
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ring_jump_02
+      name: geyser_02
       rect:
         serializedVersion: 2
-        x: 296
+        x: 152
         y: 0
-        width: 148
-        height: 98
+        width: 76
+        height: 133
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.09022556}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5f8eae43463b6845b57bf7370edaed4
-      internalID: 701695426
+      spriteID: 26c56781918eb7c45afd120d352bf061
+      internalID: 27113833
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ring_jump_03
+      name: geyser_03
       rect:
         serializedVersion: 2
-        x: 444
+        x: 228
         y: 0
-        width: 148
-        height: 98
+        width: 76
+        height: 133
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.09022556}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a87e12c090290df4596088a1aa558742
-      internalID: 1934901624
+      spriteID: e3d0a4f15a2577c4d9d52dade8ea99e7
+      internalID: -686504452
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ring_jump_04
+      name: geyser_04
       rect:
         serializedVersion: 2
-        x: 592
+        x: 304
         y: 0
-        width: 148
-        height: 98
+        width: 76
+        height: 133
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.09022556}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 639eb657536dfbf42bfe3d4b2ecbc9aa
-      internalID: -870402949
+      spriteID: c61e1e204646c7d4a8881b65288057d9
+      internalID: -1056193144
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ring_jump_05
+      name: geyser_05
       rect:
         serializedVersion: 2
-        x: 740
+        x: 380
         y: 0
-        width: 148
-        height: 98
+        width: 76
+        height: 133
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.09022556}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 824bd6760d4e8ac44b893ce3f9f75d08
-      internalID: -1691724221
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ring_jump_06
-      rect:
-        serializedVersion: 2
-        x: 888
-        y: 0
-        width: 148
-        height: 98
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3616062429348d8448fc5f71cc2f1393
-      internalID: 1824638045
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ring_jump_07
-      rect:
-        serializedVersion: 2
-        x: 1036
-        y: 0
-        width: 148
-        height: 98
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 63e25e785f97d6b418ffce8cf345eee3
-      internalID: -845141431
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ring_jump_08
-      rect:
-        serializedVersion: 2
-        x: 1184
-        y: 0
-        width: 148
-        height: 98
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a06275cecc0163941ac3b49c7d56d926
-      internalID: 1116109372
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ring_jump_09
-      rect:
-        serializedVersion: 2
-        x: 1332
-        y: 0
-        width: 148
-        height: 98
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5f57aa480ec42c24ab9d4f9ae6ecd475
-      internalID: -87383211
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ring_jump_10
-      rect:
-        serializedVersion: 2
-        x: 1480
-        y: 0
-        width: 148
-        height: 98
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ef7fb24ef85c63e41b024666b8b7a1d2
-      internalID: 783406495
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ring_jump_11
-      rect:
-        serializedVersion: 2
-        x: 1628
-        y: 0
-        width: 148
-        height: 98
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f08b17c46fc41e248a8b516996e1f07b
-      internalID: 1520598956
+      spriteID: 4922b794377c6184d9d781a45c90247f
+      internalID: -638065829
       vertices: []
       indices: 
       edges: []
@@ -382,7 +340,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: acb79340521016f438c760df566ef372
+    spriteID: b8a465961d166944987b3120ae5f9660
     internalID: 0
     vertices: []
     indices: 
@@ -392,18 +350,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ring_jump_00: 726519204
-      ring_jump_01: 513161129
-      ring_jump_02: 701695426
-      ring_jump_03: 1934901624
-      ring_jump_04: -870402949
-      ring_jump_05: -1691724221
-      ring_jump_06: 1824638045
-      ring_jump_07: -845141431
-      ring_jump_08: 1116109372
-      ring_jump_09: -87383211
-      ring_jump_10: 783406495
-      ring_jump_11: 1520598956
+      geyser_00: -902045062
+      geyser_01: -1694874617
+      geyser_02: 27113833
+      geyser_03: -686504452
+      geyser_04: -1056193144
+      geyser_05: -638065829
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

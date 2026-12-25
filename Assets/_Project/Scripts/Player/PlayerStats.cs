@@ -306,7 +306,12 @@ public class PlayerStats : MonoBehaviour
     /// <summary>The game stands still for a moment because a hit landed. Attack speed shortens it, or fast swings would lose the most.</summary>
     public void HitFreeze(bool crit)
     {
-        float seconds = movement == null ? 0f : (crit ? movement.critFreeze : movement.hitFreeze) / AttackSpeed;
+        Freeze(movement == null ? 0f : (crit ? movement.critFreeze : movement.hitFreeze) / AttackSpeed);
+    }
+
+    /// <summary>The game stands still for a moment.</summary>
+    public void Freeze(float seconds)
+    {
         if (seconds <= 0f || GamePause.IsPaused || !isActiveAndEnabled) return;
         hitStopUntil = Mathf.Max(hitStopUntil, Time.unscaledTime + seconds); // two at once: the longer one
         if (!hitStopping) StartCoroutine(HitStop());

@@ -77,6 +77,13 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] Torchlight and minimap on a window smaller than 1080p, and in a real build (.exe)
 
 ## First boss (Old Gulper) and potion limit
+Rebuilt 2026-12-25: three phases, 7500 life, new attacks and warnings. Older lines below about its length and the double jump mean the old fight.
+- [ ] By hand from New game: hard but fair, winnable with the Steel Sword and with the starting sword, not too long
+- [ ] Each attack by hand: leap and its wave (dash through), acid and pools, rushes in a row, swallow (run out of it), geysers, spiral, flood (reach a pale blue place)
+- [ ] By ear: BossRoar, BossInhale, BossChomp, BossGeyser; not too loud when many geysers go off
+- [ ] Die, travel or quit while he breathes in: nothing drags the hero afterwards
+- [ ] Pause menu and bag during a shaking screen, the flood and the inhale
+- [ ] Frame rate with the spiral, pools and geysers together, on Low graphics too, and in a real build (.exe: does the floor shader show?)
 - [ ] A whole fight by hand, with the starting sword and with Sword Level 2: fair, fun, and winnable with each?
 - [ ] Feel: is the fight too short with Sword Level 2 (about 30 s by calculation)?
 - [ ] Feel: does the life bar cover the hero or the warnings near the bottom of the room?

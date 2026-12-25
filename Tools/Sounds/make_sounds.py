@@ -330,6 +330,20 @@ SOUNDS = {
     noise(hit(1.2, .5), low=[(0, 7000), (.12, 2500), (.5, 250)], grain=9000),
     tone([(0, 220), (.1, 70), (.6, 34)], hit(1.4, .65), "triangle", 900)]
     + [bubble(.18 + i * .07 + r.uniform(0, .03), r.uniform(200, 420), r.uniform(600, 1300), .06, .45 - i * .04) for i in range(9)]),
+ "BossRoar": ("Old Gulper", "He roars: the fight begins, or he gets angrier", -14, 1, lambda r: [
+    tone([(0, 70), (.25, 150), (.9, 120), (1.6, 45)], [(0, 0), (.08, 1), (1, .9), (1.6, 0)], "saw", [(0, 500), (.3, 2600), (1.6, 300)], 0, (27, .22)),
+    tone([(0, 47), (.25, 101), (.9, 80), (1.6, 30)], [(0, 0), (.08, .8), (1, .7), (1.6, 0)], "square", [(0, 400), (.3, 1500), (1.6, 200)], 0, (21, .2)),
+    noise([(0, 0), (.1, .9), (.9, .7), (1.6, 0)], low=[(0, 900), (.3, 3200), (1.6, 300)], high=150, grain=4000)]
+    + [bubble(r.uniform(.2, 1.4), r.uniform(100, 200), r.uniform(260, 500), .1, .4) for _ in range(9)]),
+ "BossInhale": ("Old Gulper", "He breathes in and drags the hero to his mouth (cut short by the bite)", -19, 1, lambda r: [
+    noise([(0, 0), (.4, .5), (2.4, 1), (2.7, 0)], low=[(0, 400), (2.4, 4200), (2.7, 900)], high=100, grain=14000),
+    tone([(0, 60), (2.5, 210)], [(0, 0), (.4, .3), (2.4, .7), (2.7, 0)], "saw", [(0, 300), (2.4, 1300)], 0, (13, .12))]),
+ "BossChomp": ("Old Gulper", "His jaws snap shut", -15, 1, lambda r: [
+    noise(hit(1.2, .1), low=[(0, 7000), (.1, 900)], high=300, grain=9000),
+    tone([(0, 520), (.05, 120), (.3, 45)], hit(1.4, .34), "triangle", 2200), bubble(.12, 160, 420, .12, .6), bubble(.24, 130, 330, .14, .5)]),
+ "BossGeyser": ("Old Gulper", "Acid shoots out of the floor", -22, 2, lambda r: [
+    noise(swell(1, .05, .28), low=[(0, 900), (.06, 5200), (.33, 700)], high=250, grain=10000),
+    tone([(0, 90), (.12, 340), (.3, 140)], hit(.8, .3), "triangle", 1500), bubble(.1, 260, 760, .07, .4)]),
  "Mist": ("Story", "Dark mist closes in around the hero (the clearing)", -26, 1, lambda r: [
     noise([(0, 0), (1.8, .3), (4.2, 1), (5.2, .7), (6.6, 0)], low=[(0, 300), (4.2, 1700), (6.6, 400)], high=80),
     tone([(0, 55), (4.2, 98), (6.6, 52)], [(0, 0), (4, .4), (6.6, 0)], "triangle", 500, 0, (5, .05))]),

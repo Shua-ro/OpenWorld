@@ -1,10 +1,133 @@
 fileFormatVersion: 2
-guid: 2489c7cfb40af6243adeea975d4ec481
+guid: da381d416797cb642922067fe6874ed5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6395713330375981826
-    second: ring_spit_0
+      213: 3397814434065828047
+    second: acid_splash_0
+  - first:
+      213: -7498749415713118892
+    second: acid_splash_1
+  - first:
+      213: 4159143334045331226
+    second: acid_splash_2
+  - first:
+      213: 3476727657874151090
+    second: acid_splash_3
+  - first:
+      213: -5878956349290731890
+    second: acid_splash_4
+  - first:
+      213: 5609254264553059081
+    second: acid_splash_5
+  - first:
+      213: -1202164104449616352
+    second: acid_splash_6
+  - first:
+      213: 8310236662837138577
+    second: acid_splash_7
+  - first:
+      213: 8260584436454894218
+    second: acid_splash_8
+  - first:
+      213: 7446574286537654628
+    second: acid_splash_9
+  - first:
+      213: -2117018898308034625
+    second: acid_splash_10
+  - first:
+      213: 8052106278865200770
+    second: acid_splash_11
+  - first:
+      213: 8089866892084064696
+    second: acid_splash_12
+  - first:
+      213: 7954139391077411871
+    second: acid_splash_13
+  - first:
+      213: 3894473628389056429
+    second: acid_splash_14
+  - first:
+      213: 3526064386024559492
+    second: acid_splash_15
+  - first:
+      213: 1064054190362185440
+    second: acid_splash_16
+  - first:
+      213: 4955953202049168698
+    second: acid_splash_17
+  - first:
+      213: -2049002465488803084
+    second: acid_splash_18
+  - first:
+      213: 1909599354161937624
+    second: acid_splash_19
+  - first:
+      213: -6274854188401713760
+    second: acid_splash_20
+  - first:
+      213: 8447663507255601996
+    second: acid_splash_21
+  - first:
+      213: -3936544540622020963
+    second: acid_splash_22
+  - first:
+      213: 2865793458582331812
+    second: acid_splash_23
+  - first:
+      213: 4098879077894671578
+    second: acid_splash_24
+  - first:
+      213: 8044142512367489667
+    second: acid_splash_25
+  - first:
+      213: 8360168550571982525
+    second: acid_splash_26
+  - first:
+      213: 904320957845449364
+    second: acid_splash_27
+  - first:
+      213: 3647726126565423321
+    second: acid_splash_28
+  - first:
+      213: 911159549528485526
+    second: acid_splash_29
+  - first:
+      213: -3655651385996755002
+    second: acid_splash_30
+  - first:
+      213: 2960495019353428152
+    second: acid_splash_31
+  - first:
+      213: 4561280691095525963
+    second: acid_splash_32
+  - first:
+      213: -4571902224438727743
+    second: acid_splash_33
+  - first:
+      213: -9144273214001843393
+    second: acid_splash_34
+  - first:
+      213: 4912190558620964410
+    second: acid_splash_35
+  - first:
+      213: -5454480815766324747
+    second: acid_splash_36
+  - first:
+      213: -7206057455136411027
+    second: acid_splash_37
+  - first:
+      213: -7917037139408016587
+    second: acid_splash_38
+  - first:
+      213: -8618485976495486080
+    second: acid_splash_39
+  - first:
+      213: -4167451032455383648
+    second: acid_splash_40
+  - first:
+      213: 2135373947711392622
+    second: acid_splash_41
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,177 +238,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ring_spit_00
+      name: acid_splash_00
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 60
-        height: 40
+        width: 76
+        height: 43
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.3255814}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4b31062531ba516459b80841af7de6a9
-      internalID: -1811339588
+      spriteID: 936b2de8219fe6a4ca30f932520ace14
+      internalID: 662738014
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ring_spit_01
+      name: acid_splash_01
       rect:
         serializedVersion: 2
-        x: 60
+        x: 76
         y: 0
-        width: 60
-        height: 40
+        width: 76
+        height: 43
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.3255814}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b7729bdf63cc19d499e8db96c0eae945
-      internalID: 1876234992
+      spriteID: 47724f6db69a9cd4585bc805009d8c01
+      internalID: 1622264974
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ring_spit_02
+      name: acid_splash_02
       rect:
         serializedVersion: 2
-        x: 120
+        x: 152
         y: 0
-        width: 60
-        height: 40
+        width: 76
+        height: 43
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.3255814}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 95dd5929613945d48b85d46d3e980b8f
-      internalID: -107693088
+      spriteID: 8914ac25ec00c8c4c9e2f8be999d48eb
+      internalID: -251072925
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ring_spit_03
+      name: acid_splash_03
       rect:
         serializedVersion: 2
-        x: 180
+        x: 228
         y: 0
-        width: 60
-        height: 40
+        width: 76
+        height: 43
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.3255814}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b86c45a349bb37643a3c478e9de72bdd
-      internalID: -562855275
+      spriteID: 2c8d6eafcdd4bec47b51b633b6b607e4
+      internalID: -1362871730
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ring_spit_04
+      name: acid_splash_04
       rect:
         serializedVersion: 2
-        x: 240
+        x: 304
         y: 0
-        width: 60
-        height: 40
+        width: 76
+        height: 43
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.3255814}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1832f64103f535c468202e52cb588be9
-      internalID: -920245841
+      spriteID: 4d7606a60df87a8458be8ec696740ff0
+      internalID: 1809194852
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ring_spit_05
+      name: acid_splash_05
       rect:
         serializedVersion: 2
-        x: 300
+        x: 380
         y: 0
-        width: 60
-        height: 40
+        width: 76
+        height: 43
       alignment: 9
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0.5, y: 0.3255814}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7861ee9a8be73104d97fb8fd513d2edb
-      internalID: -496049209
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ring_spit_06
-      rect:
-        serializedVersion: 2
-        x: 360
-        y: 0
-        width: 60
-        height: 40
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 30ab8a71869830c46a97fc6335f58a67
-      internalID: 1670035378
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ring_spit_07
-      rect:
-        serializedVersion: 2
-        x: 420
-        y: 0
-        width: 60
-        height: 40
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 2acb8e7190128974eb92bf6413ebfceb
-      internalID: 1805857828
+      spriteID: ae1e84ad3f683aa45b91d52d4027f9d1
+      internalID: -738209844
       vertices: []
       indices: 
       edges: []
@@ -294,7 +373,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: ae8a00ccdcce0854bbe2383f62a3e629
+    spriteID: ea26da7db4a6cb04db917de2c3bdb5c6
     internalID: 0
     vertices: []
     indices: 
@@ -304,14 +383,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ring_spit_00: -1811339588
-      ring_spit_01: 1876234992
-      ring_spit_02: -107693088
-      ring_spit_03: -562855275
-      ring_spit_04: -920245841
-      ring_spit_05: -496049209
-      ring_spit_06: 1670035378
-      ring_spit_07: 1805857828
+      acid_splash_00: 662738014
+      acid_splash_01: 1622264974
+      acid_splash_02: -251072925
+      acid_splash_03: -1362871730
+      acid_splash_04: 1809194852
+      acid_splash_05: -738209844
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
