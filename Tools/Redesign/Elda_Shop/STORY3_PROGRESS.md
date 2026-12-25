@@ -1,0 +1,44 @@
+# Calm Elda, Ashford parts 1 to 8 (started 2026-12-25)
+Words and staging: `Ashford_Script.md` only. State below is kept current; if this chat ends, go on from "Left".
+
+## The user's rules for this job
+- "build the story": parts 1 to 8 with PLAYER CONTROL 1 to 5. NOT parts 9 and 10, no change to the scene `DGrade`.
+- No portrait close-ups. Elda never shakes, hits or shouts. Never retouch a face by hand. Finished art stays in the project.
+- Commits: one short plain line, no Co-Authored-By, no push. Never commit `Packages/` or `ProjectSettings/`.
+- New rule (user, 2026-12-25): old saves are removed after an update; no code and no tests for them.
+- His neutral face is the old "serious" (`Swordsman_Faces.png`), not the new "tired": the user likes those eyes better.
+
+## Done (code compiles, builders ran)
+- Faces: `Tools/Redesign/rig/faces_12.py` -> `Elda_Expressions.png`, `Swordsman_Expressions.png`; menu Build Story Faces. Do NOT run Build Hero Faces: it copies the old sheet with the green edge over the cleaned one.
+- Props: `Tools/Redesign/Elda_Shop/story3/props.py` (pot, cup, saucer, ledger, notice, empty table, bread table, Elda walking with her sword).
+- Sounds Pour, Sip, Cup, Page in `Tools/Sounds/make_sounds.py`.
+- `AshfordScene`, `EldaShopScene`, `GateScene` rewritten, `ShopRoom`, `Door`, `ClosedGate`, `DialogueSystem` (lines without a name), `BossRoom` (flag at the door, script only) changed, `DragPair` removed.
+- Builders: Ashford/Build Elda Shop, Ashford/Build Town, Quests/Build Quests. New flags: `Ashford_InShop`, `Ashford_ReadNotice`, `Ashford_FollowedElda`, `Ashford_EnteredGate`, `Ashford_BossRoomDoor`.
+- Test games with their own save: Tools > OpenWorld > Ashford > Test Game (1 to 8), then Load game in the title.
+
+## Failed on the way
+- Unity's command line stops waiting after 30 s: long builders need `--timeout 280` and to run in the background. Build Town takes minutes.
+- The bread table at x 8.7 cut the bakery off in `routes_check.py`; at 8.95, 8.6 it is clean.
+
+## What differs from the script, and why
+- **The gate, part 8:** the crowd moves aside and the guards line up during a short moment of black, not by walking. He can arrive from any side, so walking them could take them through him.
+- **The guards** stand in a row beside the gate, not across it: across it they would hide it and him.
+- **Doors** open by walking against them, as everywhere in the game. Only the notice and the gate use F.
+- **On the way to her shop** the life bar and hotbar are hidden, because he strolls as in the first part.
+- **Closest face used** where the handoff tables name none. In the dark Elda has only a dark shape for a face.
+- **"Find the boss room"** is done when he comes within 3 tiles of the boss door. That is in `BossRoom.cs`; the scene `DGrade` is untouched. Elda is not there yet (part 9).
+
+## How to reach the scenes
+Tools > OpenWorld > Ashford > Test Game, 1 to 8, then "Load game" in the title. It has its own save, gone when Play stops.
+1 arrival, 2 walk to her shop, 3 the tea, 4 the notice, 5 the night, 6 the morning and the sword, 7 walk to the gate, 8 the open gate.
+
+## For Temper
+- Mashing F and Esc through every talk, and holding a direction while a scene starts.
+- Closing the game halfway in each part and loading again (new saves only).
+- All sounds by ear: pouring, sip, cup, page, the door, and no voice on narrator lines.
+- The silences at real reading speed: the lamp dying, the night, the morning.
+- Frame rate in the square and in the shop; Low graphics.
+- Controller, and other window sizes for the narrator box and the quest screen.
+- "It is locked.": the box covers him, because the door is at the bottom of the room.
+- Reaching Elda at the gate from the left, from below and between the guards.
+- Leaving town in the middle of "Follow Elda to her shop" and coming back.
