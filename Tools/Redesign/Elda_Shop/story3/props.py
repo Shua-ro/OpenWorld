@@ -125,3 +125,47 @@ for y in range(63,74):
 for x in list(range(41,46))+list(range(48,53)):
     for y in(74,75): sit.putpixel((x,y),(60,60,70,255))
 sit.save(N+"Elda_Sit.png")
+# She takes the notice down: from behind with one arm up, then the sheet in her hands (its back to us), then folded.
+up=wk.crop((0,3*C,C,4*C)); D=rgb("17323a"); Q=rgb("1f5a60"); q2=rgb("2b757a"); h1=rgb("f6c9a4"); h2=rgb("d99a78")
+for y in range(60,67):                                                   # that hand no longer hangs down
+    for x in range(55,60):
+        if up.getpixel((x,y))[3] and (x>56 or sum(up.getpixel((x,y))[:3])>330): up.putpixel((x,y),(0,0,0,0) if x>56 else Q)
+back=up.copy(); arm=Image.new("RGBA",(C,C))
+for i,row in enumerate((
+"......DDD.",
+".....DhhhD",
+".....DhkhD",
+"....DDkkD.",
+"....DQqD..",
+"...DQqqD..",
+"...DQqD...",
+"..DQqqD...",
+".DQQqD....",
+"DQQqqD....",
+"QQQqD.....",
+"QQQqD.....",
+"DQQD......")):
+    for j,ch in enumerate(row):
+        if ch!=".": arm.putpixel((55+j,38+i),{"D":D if i>3 else rgb("5a3428"),"h":h1,"k":h2,"Q":Q,"q":q2}[ch])
+up=Image.new("RGBA",(C,C)); up.alpha_composite(arm); up.alpha_composite(back)
+up.save(N+"Elda_Reach.png")
+P.update(H=h1,J=h2)
+art("Notice_Held",[
+".OOOOOOOOOOOOO.",
+".OPPPPPPPPPPPO.",
+".OPPPPPPPPPPPO.",
+".OPPPPPPPPPPPO.",
+".OPPPPPPPPPPpO.",
+".OPPPPPPPPPPpO.",
+"KHPPPPPPPPPPPHK",
+"KHJPPPPPPPPPJHK",
+".KOPPPPPPPPpOK.",
+".OpppppppppppO.",
+".OOOOOOOOOOOOO."])
+art("Notice_Folded",[
+"..OOOOOOO..",
+".KOPPPpPOK.",
+"KHOPPPpPOHK",
+"KHJPPPpPJHK",
+".KOPpppPOK.",
+"..OOOOOOO.."])

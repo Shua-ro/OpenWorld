@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>
 /// Parts 5 to 8 of Ashford_Script.md in Elda's shop. The evening: she locks the door, gives him tea and says it was poison; the crooked
 /// lamp outside goes out as he said (<see cref="LampOut"/>). She stands at the window and the player is free in the room until he reads
-/// the notice on the wall (<see cref="ReadNotice"/>); the gate, the bread, the ledger (<see cref="Over"/>). The night: she puts out the
+/// the notice on the wall (<see cref="ReadNotice"/>); the gate, the bread, and she takes the notice down for good (<see cref="Over"/>). The night: she puts out the
 /// lamps, he lies by the wall, they talk in the dark (<see cref="Slept"/>). The morning: a blanket and a cup of tea, she takes her sword
 /// and walks out (<see cref="LeftForGate"/>). The door stays open, the player follows her, and <see cref="GateScene"/> goes on in the square.
 /// Closed halfway, it goes on from the last of these flags.
@@ -62,12 +62,15 @@ public class EldaShopScene : StoryScene
     public Sprite potPours, cupFull, cupEmpty, saucer;
     public Vector2 potPlace, cupPlace, cupForHim;      // places on the counter
 
-    [Header("The notice and the ledger")]
+    [Header("The notice")]
     [Tooltip("His feet in here and he can read it: in front of the counter, beside it and behind it.")]
     public Rect noticeReach;
     public string noticePrompt = "Read";
-    public SpriteRenderer ledger;
-    public Sprite ledgerOpen, ledgerClosed;
+    [Tooltip("On the wall until she takes it down in part 7.")]
+    public SpriteRenderer notice;
+    public SpriteRenderer inHerHands;
+    public Sprite reach, noticeHeld, noticeFolded;
+    public Vector2 underNotice;
 
     [Header("The night and the morning")]
     public Transform stone;           // on the counter: she straightens it
@@ -90,7 +93,7 @@ public class EldaShopScene : StoryScene
     [Header("Words")]
     public DialogueData teaTalk;
     public DialogueData poisonTalk, proveTalk, burnsTalk, whatTalk, caseTalk, touchTalk;
-    public DialogueData lockedTalk, noticeText, whenTalk, gateTalk, breadTalk, slimesTalk, pageTalk, leaveTalk;
+    public DialogueData lockedTalk, noticeText, whenTalk, gateTalk, breadTalk, slimesTalk, safeTalk, leaveTalk;
     public DialogueData hourTalk;
     [Tooltip("In the dark, with a silence between them.")]
     public DialogueData[] darkTalks;
@@ -156,9 +159,9 @@ public class EldaShopScene : StoryScene
             }
             if (NoticeDue) yield return HeLooksAround();
             yield return Careful(PartsSixAndSeven());
+            StoryFlags.Set(Over); // before Rest(): the notice stays off the wall
             Rest();
             ShowHero();
-            StoryFlags.Set(Over);
         }
         if (NightDue)
         {
@@ -214,8 +217,8 @@ public class EldaShopScene : StoryScene
         hisCup.enabled = tea && !slept;
         Put(hisCup, cupForHim, cupFull);
         floorCup.enabled = slept;
-        ledger.enabled = StoryFlags.Has(Over);
-        ledger.sprite = ledgerClosed;
+        notice.enabled = !StoryFlags.Has(Over);
+        inHerHands.enabled = false;
         heap.enabled = slept; // it stays where he left it
         HeapOnFloor();
     }
@@ -531,29 +534,42 @@ public class EldaShopScene : StoryScene
         yield return Say(breadTalk);
         yield return Silence(1f);
 
-        // 7. The ledger
+        // 7. The notice comes down
         yield return Say(slimesTalk);
         yield return Silence(1.2f);
-        yield return AtCounter(1, 0.16f);
-        Sfx.Play(Sound.Rummage, 0.6f);
-        yield return AtCounter(2, 0.6f);
-        yield return AtCounter(1, 0.14f);
-        Pose(null);
-        ledger.enabled = true;
-        ledger.sprite = ledgerClosed;
-        Sfx.Play(Sound.Page);
-        yield return Wait(0.6f);
-        ledger.sprite = ledgerOpen;
-        Sfx.Play(Sound.Page, 0.8f);
-        yield return Wait(0.8f);
-        yield return Say(pageTalk);
+        yield return TakeTheNotice();
+        yield return Say(safeTalk);
         Hero.Movement.Face(Vector2.left); // he is the one who looks away
-        yield return Silence(2f);
-        ledger.sprite = ledgerClosed;
-        Sfx.Play(Sound.Page);
+        yield return Silence(1.6f);
+        inHerHands.sprite = noticeFolded;
+        Sfx.Play(Sound.Page, 0.8f);
+        yield return Wait(1.1f);
+        inHerHands.enabled = false; // into her pocket
+        Sfx.Play(Sound.Page, 0.4f);
         yield return Silence(1.2f);
         yield return Say(leaveTalk, line => { if (line == 1) Hero.Movement.Face(Vector2.up); });
         yield return Wait(0.6f);
+    }
+
+    IEnumerator TakeTheNotice()
+    {
+        yield return Walk(underNotice, Calm);
+        elda.look = Vector2.up;
+        Pose(null);
+        yield return Wait(1f); // she looks at it
+        Pose(reach);
+        yield return Wait(0.5f);
+        notice.enabled = false;
+        Sfx.Play(Sound.Page);
+        yield return Wait(0.25f);
+        Pose(null);
+        yield return Wait(0.5f);
+        yield return Walk(counterSpot, Calm);
+        elda.look = Vector2.down;
+        Pose(null);
+        inHerHands.sprite = noticeHeld;
+        inHerHands.enabled = true;
+        yield return Silence(1f);
     }
 
     // ------------------------------------------------------------ 7b. the night

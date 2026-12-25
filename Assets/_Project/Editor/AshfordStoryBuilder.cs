@@ -300,12 +300,16 @@ public static class AshfordStoryBuilder
         s.floorCup = On(s.transform, "Cup_Floor", "Cup", At(8.05f, 4.5f), 0);
 
         // The notice hangs between the two lamps, over the counter: he reads it over the counter, from its end or from behind it.
-        var notice = TownBuilder.Picture(s.transform, "Notice", Thing("Notice"), At(13.188f, 2.55f), "FrontObjects", 1);
-        QuestTargetOn(notice.gameObject, "Notice", 0.75f);
+        s.notice = TownBuilder.Picture(s.transform, "Notice", Thing("Notice"), At(13.188f, 2.55f), "FrontObjects", 1);
+        QuestTargetOn(s.notice.gameObject, "Notice", 0.75f);
         s.noticeReach = Rect.MinMaxRect(9.9f, At(0f, 7.1f).y, 16.9f, At(0f, 3.2f).y);
-        s.ledger = On(counter, "Ledger", "Ledger_Closed", At(14.13f, 4.46f), 3);
-        s.ledgerClosed = Thing("Ledger_Closed");
-        s.ledgerOpen = Thing("Ledger_Names");
+        s.underNotice = At(12.8f, 3.62f); // her raised hand is at the paper
+        s.reach = EldaShopBuilder.Grid(HerArt + "Elda_Reach.png", 1, 1, feet)[0];
+        s.noticeHeld = Thing("Notice_Held");
+        s.noticeFolded = Thing("Notice_Folded");
+        s.inHerHands = On(elda, "Notice_InHand", "Notice_Held", elda.position, 1);
+        s.inHerHands.transform.localPosition = new Vector3(0f, 0.16f, 0f);
+        s.inHerHands.transform.localScale = new Vector3(1f / Size, 1f / Size, 1f);
 
         // 7b. The night
         s.stone = TownBuilder.Picture(counter, "Stone", Thing("Stone"), At(12.55f, 4.35f), "Players", 4).transform; // beside her hand
@@ -377,14 +381,13 @@ public static class AshfordStoryBuilder
             ("You", "focus", "Not the fat one. It's a D."),
             ("Elda", "commanding", "The gate is an E. I saw the colour myself. I wrote that notice."),
             ("You", "uneasy", "Then where are they?"));
-        s.pageTalk = Talk("Ashford_7_Page",
-            ("", "", "A page of names, all crossed out but one."),
-            ("Elda", "sad", "One mana stone, for a lantern. Unpaid."),
-            ("You", "serious", "Cross it out."),
-            ("Elda", "sad", "He said he would pay when he came back."),
-            ("You", "sorrow", "He's not coming back."));
+        s.safeTalk = Talk("Ashford_7_Safe",
+            ("Elda", "sad", "One of them asked me if it was safe."),
+            ("Elda", "sad", "I said yes."),
+            ("You", "serious", "You went by the colour. Anyone would."),
+            ("Elda", "sad", "They went by me."));
         s.leaveTalk = Talk("Ashford_7_Leave", // he looks at her again with the second line
-            ("Elda", "determined", "I am going in at first light. He owes me money."),
+            ("Elda", "determined", "I am going in at first light."),
             ("You", "uneasy", "That boss takes four D ranks. You're one."),
             ("Elda", "commanding", "I can count. You will stay here tonight, where I can see you."),
             ("You", "deadpan", "And if I'd rather leave?"),
@@ -403,7 +406,7 @@ public static class AshfordStoryBuilder
                 ("You", "deadpan", "In socks?"),
                 ("Elda", "unimpressed", "You are far too weak to fight me. So I thought you would use poison. Or that you were a spy, sent ahead of the others."),
                 ("You", "deadpan", "So you poisoned me first."),
-                ("Elda", "teasing", "I pretended to. It is cheaper.")),
+                ("Elda", "teasing", "I pretended to. It is less to clean up.")),
             Talk("Ashford_7b_Looking",
                 ("Elda", "anxious", "Will anyone be looking for you?"),
                 ("You", "serious", "My landlord. On the first."),
@@ -423,7 +426,7 @@ public static class AshfordStoryBuilder
             ("Elda", "teasing", "You could come along."),
             ("You", "puzzled", "To fight?"),
             ("Elda", "teasing", "To cheer for me. Or stay. There is more tea."));
-        foreach (var old in new[] { "5_Shop", "5_Grab", "5_Loose", "5_Punch", "5_Truth", "6_Slam", "6_Quiet", "7b_Colour", "7b_Eight", "7b_Stay", "7b_Cellar", "8_Hood" })
+        foreach (var old in new[] { "5_Shop", "5_Grab", "5_Loose", "5_Punch", "5_Truth", "6_Slam", "6_Quiet", "7_Page", "7b_Colour", "7b_Eight", "7b_Stay", "7b_Cellar", "8_Hood" })
             AssetDatabase.DeleteAsset(Talks + "Ashford_" + old + ".asset");
     }
 

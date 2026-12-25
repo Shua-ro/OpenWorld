@@ -283,14 +283,14 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
 |---|---|
 | `Ashford_MetElda` | 5 and 5b: lock, tea, "poison", the crooked lamp goes out. `Ashford_InShop` is set on the way in |
 | `Ashford_LampOut` | the player is free in the room, Elda stands at the window. F at the notice (`noticeReach`: before, beside and behind the counter) |
-| `Ashford_ReadNotice` | 6 and 7: the notice, the gate, the bread, the ledger |
+| `Ashford_ReadNotice` | 6 and 7: the notice, the gate, the bread, she takes the notice down |
 | `Ashford_ShopTalk` | 7b, the night: lamps out, the talk in the dark. Only on the first evening |
 | `Ashford_Slept` (set while it is black) | the morning and the sword: blanket, tea, she walks out. Sets `Ashford_Day` and the clock to the morning |
 | `Ashford_Dragged` (old name; `EldaShopScene.LeftForGate`) | she waits at the gate, the shop's door stands open, the player is free |
 | `Ashford_FollowedElda` | he has reached her: the talk and the quest screen |
 | `Ashford_AtTheGate` | he stands at the gate; from now on F there leads into the dungeon |
 
-- **The tea:** pot, cups, saucer, ledger, notice and the empty table are pictures of their own, switched by the scene; `Rest()` puts all of them where the flags say. Drawn by `Tools/Redesign/Elda_Shop/story3/props.py`.
+- **The tea:** pot, cups, saucer, notice and the empty table are pictures of their own, switched by the scene; `Rest()` puts all of them where the flags say. The notice hangs until `Ashford_ShopTalk`: in part 7 she takes it down, folds it and keeps it. Drawn by `Tools/Redesign/Elda_Shop/story3/props.py`.
 - **The gate through the window** (part 6): `StoryScene.Glimpse` shows a picture over the whole screen, softly in and out. The picture is `Art/World/EldaShop/Gate_View.png`, the corner of the real square on the first evening, taken in the game. Take it again if the square changes there.
 - **Silences:** `StoryScene.Silence`. A key can't skip one, at the most it makes it half as long.
 - **Part 8** follows straight after the morning. In the shop (`TakeTheSword`): the sword, she walks out, `Ashford_Dragged` is set and the door stays open. In the square (`World/GateScene.cs`) she waits at the gate; when his feet come within `near` of hers, from any side, a moment of black puts the people aside and the guards in a row, they talk, and the blue screen gives him a sub quest. Afterwards Elda stands at the gate and her shop is empty.

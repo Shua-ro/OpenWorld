@@ -46,7 +46,7 @@ MonoBehaviour:
     choices: []
   - speaker: Elda
     portrait: {fileID: -2031566282, guid: b5900711e0dcb6e47b26b914fb53390c, type: 3}
-    text: I pretended to. It is cheaper.
+    text: I pretended to. It is less to clean up.
     setFlag: 
     endHere: 0
     askName: 0

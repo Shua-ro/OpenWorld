@@ -10,11 +10,15 @@ Words and staging: `Ashford_Script.md` only. State below is kept current; if thi
 
 ## Done (code compiles, builders ran)
 - Faces: `Tools/Redesign/rig/faces_12.py` -> `Elda_Expressions.png`, `Swordsman_Expressions.png`; menu Build Story Faces. Do NOT run Build Hero Faces: it copies the old sheet with the green edge over the cleaned one.
-- Props: `Tools/Redesign/Elda_Shop/story3/props.py` (pot, cup, saucer, ledger, notice, empty table, bread table, Elda walking with her sword).
+- Props: `Tools/Redesign/Elda_Shop/story3/props.py` (pot, cup, saucer, notice (on the wall, held, folded), empty table, bread table, Elda walking with her sword).
 - Sounds Pour, Sip, Cup, Page in `Tools/Sounds/make_sounds.py`.
 - `AshfordScene`, `EldaShopScene`, `GateScene` rewritten, `ShopRoom`, `Door`, `ClosedGate`, `DialogueSystem` (lines without a name), `BossRoom` (flag at the door, script only) changed, `DragPair` removed.
 - Builders: Ashford/Build Elda Shop, Ashford/Build Town, Quests/Build Quests. New flags: `Ashford_InShop`, `Ashford_ReadNotice`, `Ashford_FollowedElda`, `Ashford_EnteredGate`, `Ashford_BossRoomDoor`.
 - Test games with their own save: Tools > OpenWorld > Ashford > Test Game (1 to 8), then Load game in the title.
+
+## New part 7 (2026-12-25, locked text): the ledger is out
+- She takes the notice off the wall (`TakeTheNotice` in `EldaShopScene`, pose `Elda_Reach.png`), holds it while they talk (`Ashford_7_Safe`), folds it and puts it away. It hangs only until `Ashford_ShopTalk` is set.
+- `Ashford_7_Page` is deleted. The ledger pictures (`Ledger.png`, `Ledger_Closed.png`, `Ledger_Names.png`) stay as finished art; no scene uses them.
 
 ## Failed on the way
 - Unity's command line stops waiting after 30 s: long builders need `--timeout 280` and to run in the background. Build Town takes minutes.
