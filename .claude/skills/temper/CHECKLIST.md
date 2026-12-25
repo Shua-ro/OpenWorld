@@ -33,12 +33,12 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] Feel: is a real fight against them fair and fun?
 
 ## Skill tree
-- [ ] Full-screen tree: combat skills once more in a fight (their ids were renamed), "In combat" on Reset, one keystone limit
-- [ ] Full-screen tree: hidden and closed by dying and by dialogue; K with an item on the cursor; F, G and number keys do nothing behind it
-- [ ] Full-screen tree: feel of drag and scroll with a real mouse; a window smaller than 1080p
+- [ ] Full-screen tree: combat skills once more in a fight (their ids were renamed), "In combat" on Reset, one keystone limit (partly passed 2026-12-25; left: "In combat" on Reset, the keystone limit)
+- [ ] Full-screen tree: hidden and closed by dying and by dialogue; K with an item on the cursor; F, G and number keys do nothing behind it (partly passed 2026-12-25; left: hidden and closed by dialogue)
+- [ ] Full-screen tree: feel of drag and scroll with a real mouse; a window smaller than 1080p (partly passed 2026-12-25; left: feel of drag and scroll)
 - [ ] Leveling curve: how long levels 2 to 10 take
 - [x] All notables and keystones, and the damage, crit and life skills, do what they say; Reset, keystone limit, K / mouse / X; kept through death (2026-12-22)
-- [ ] Move speed, attack speed, dash recovery and regen skills measured in play (only the code was read)
+- [ ] Move speed, attack speed, dash recovery and regen skills measured in play (only the code was read) (partly passed 2026-12-25; left: attack speed skill, dash recovery)
 - [x] A swing hits each enemy only once (2026-12-22)
 - [ ] Feel: is each arm (Wind, Blade, Stone) fun and about equally strong in real fights? Balance is from a simulation
 - [ ] Feel: is Twin Dash easy to control, and does Cutting Dash read as an attack?
@@ -68,26 +68,26 @@ Forge adds what it did not test. Temper ticks what it saw working.
 
 ## Travelling between scenes
 - [ ] In a real build (.exe), not only the editor
-- [ ] F on the altar mid-swing, mid-dash, and while slimes are chasing
+- [ ] F on the altar mid-swing, mid-dash, and while slimes are chasing (partly passed 2026-12-25; left: while slimes are chasing)
 - [ ] Travel with an item on the cursor or the skill tree open
 - [ ] Feel: is the trip (about 1.5 seconds) too slow or too fast?
-- [ ] Dying on the way: right before the altar takes you
+- [x] Dying on the way: right before the altar takes you (2026-12-25)
 
 ## Save and load
 - [ ] In a real build (.exe): save, quit with Alt+F4, load
-- [ ] Quit in the middle of a talk: it plays again after loading
-- [ ] Quit in the middle of a fight and on an altar trip
-- [ ] A full bag with an item on the cursor: nothing lost after loading
-- [ ] Menus on a window smaller than 1080p
+- [ ] Quit in the middle of a talk: it plays again after loading (partly passed 2026-12-25; left: a talk with a townsperson)
+- [ ] Quit in the middle of a fight and on an altar trip (partly passed 2026-12-25; left: in the middle of a fight)
+- [x] A full bag with an item on the cursor: nothing lost after loading (2026-12-25)
+- [ ] Menus on a window smaller than 1080p (partly passed 2026-12-25; left: settings and world map)
 - [ ] Feel: is loading in exactly where you left, among respawned slimes, fair?
 
 ## First dungeon, potion and chest
 - [ ] Walk the whole dungeon by hand, fighting: into the store and the treasure room, along every wall, behind pillars and barrels
 - [ ] Feel: are three slimes in the hall and two at the chest fair at level 1? Is one potion on the way enough?
 - [ ] Feel: is Q a good key, and are +60 life and a 1 second wait right?
-- [ ] Drink mid-swing, mid-dash and while being hit; Q does nothing in menus, during a talk and when dead
-- [ ] Potions: drink from the bag, more than one stack, drop with G, the tooltip, the Q moving to another slot
-- [ ] Chests: F while slimes attack; open one, quit with Alt+F4 right after, load
+- [ ] Drink mid-swing, mid-dash and while being hit; Q does nothing in menus, during a talk and when dead (partly passed 2026-12-25; left: Q in the bag and pause menu, that Q drinks nothing during a talk)
+- [ ] Potions: drink from the bag, more than one stack, drop with G, the tooltip, the Q moving to another slot (partly passed 2026-12-25; left: more than one stack, drop with G, the tooltip, the Q moving to another slot)
+- [ ] Chests: F while slimes attack; open one, quit with Alt+F4 right after, load (partly passed 2026-12-25; left: F while slimes attack, real Alt+F4)
 - [ ] A save made before this version loads, and both chests are still closed
 - [ ] Torchlight and minimap on a window smaller than 1080p, and in a real build (.exe)
 
@@ -104,21 +104,21 @@ Rebuilt 2026-12-25: three phases, 15000 life (twice raised the same day, story: 
 - [ ] Each attack by hand: leap and its wave (dash through), acid and pools, rushes in a row, swallow (run out of it), geysers, spiral, flood (reach a pale blue place)
 - [ ] By ear: BossRoar, BossInhale, BossChomp, BossGeyser; not too loud when many geysers go off
 - [ ] Die, travel or quit while he breathes in: nothing drags the hero afterwards
-- [ ] Pause menu and bag during a shaking screen, the flood and the inhale
+- [ ] Pause menu and bag during a shaking screen, the flood and the inhale (partly passed 2026-12-25; left: during the shake, the flood and the inhale)
 - [ ] Frame rate with the spiral, pools and geysers together, on Low graphics too, and in a real build (.exe: does the floor shader show?)
 - [ ] A whole fight by hand, with the starting sword and with Sword Level 2: fair, fun, and winnable with each?
-- [ ] Feel: is the fight too short with Sword Level 2 (about 30 s by calculation)?
+- [ ] Feel: is the fight too short with Sword Level 2 (about 30 s by calculation)? (old fight, outdated)
 - [ ] Feel: does the life bar cover the hero or the warnings near the bottom of the room?
 - [ ] Feel: can each warning be dodged by walking, and by dashing? Is the double jump after half life fair?
 - [ ] Hit it from all sides, also standing behind it; dash through it; Cutting Dash, Riposte and Third Strike on it
 - [ ] Fight in the corners and along the walls: nobody gets stuck between the boss and a wall, or inside the slime door
 - [ ] Stand level with the boss when it rushes (right above or below it)
-- [ ] Bag, skill tree, pause menu and a level up in the middle of each attack
-- [ ] Die in the same moment the boss dies; die to a small slime
-- [ ] Quit with Alt+F4 in the fight, and right after winning with the loot still on the floor
-- [ ] Win with a full bag: the sword stays on the floor and is still there after leaving and loading
-- [ ] Potion limit: a chest with a potion when carrying 5 (stays closed, says why), potions on the cursor count too
-- [ ] After a refused potion: drink one and step on it again
+- [ ] Bag, skill tree, pause menu and a level up in the middle of each attack (partly passed 2026-12-25; left: skill tree, level up, each attack)
+- [ ] Die in the same moment the boss dies; die to a small slime (partly passed 2026-12-25; left: die to a small slime)
+- [ ] Quit with Alt+F4 in the fight, and right after winning with the loot still on the floor (partly passed 2026-12-25; left: quit in the fight, and with the loot on the floor, where the boss wakes again on loading)
+- [ ] Win with a full bag: the sword stays on the floor and is still there after leaving and loading (partly passed 2026-12-25; left: still there after loading)
+- [x] Potion limit: a chest with a potion when carrying 5 (stays closed, says why), potions on the cursor count too (2026-12-25)
+- [x] After a refused potion: drink one and step on it again (2026-12-25)
 - [ ] On a window smaller than 1080p, and in a real build (.exe)
 
 ## Sounds and settings
@@ -134,17 +134,17 @@ Rebuilt 2026-12-25: three phases, 15000 life (twice raised the same day, story: 
 - [ ] The skills Third Strike, Unbroken and Riposte sound right
 - [ ] Settings: the volume stays after closing the game, and is the same in every save slot
 - [ ] In a real build (.exe): fullscreen and window, both ways, also with Alt+Enter, on the second screen, and after a restart
-- [ ] The window size: every menu, the bag and the skill tree still fit
+- [ ] The window size: every menu, the bag and the skill tree still fit (partly passed 2026-12-25; left: other menus, changing size with the Screen row)
 - [ ] Silent when the game is not the active window
 
 ## World map (altars)
 - [ ] Feel: is F, F as quick as the old single F? Is the choice easy to see?
 - [ ] Click the altar mid-swing, mid-dash and in a fight (a fight click must swing, not open the map)
-- [ ] Click next to the altar and on its label; open and close the map quickly many times
+- [ ] Click next to the altar and on its label; open and close the map quickly many times (partly passed 2026-12-25; left: click next to the altar and on its label)
 - [ ] A real save from before the map: loads, unlocks places again on the altars
-- [ ] Two save slots with different places found
-- [ ] Bag open or an item on the cursor when stepping on the altar; G, Q and 1-5 do nothing behind the map
-- [ ] Dying right after choosing a place
+- [x] Two save slots with different places found (2026-12-25)
+- [ ] Bag open or an item on the cursor when stepping on the altar; G, Q and 1-5 do nothing behind the map (partly passed 2026-12-25; left: an item on the cursor, keys 2, 4, 5)
+- [x] Dying right after choosing a place (2026-12-25)
 - [ ] By ear: opening, moving the choice, a locked place, and that travelling has no closing sound on top
 - [ ] On a window smaller than 1080p, and in a real build (.exe)
 
@@ -152,7 +152,7 @@ Rebuilt 2026-12-25: three phases, 15000 life (twice raised the same day, story: 
 Use Tools > OpenWorld > Give Item (in Play).
 - [ ] The dungeon chest still gives a Common Steel Sword and Old Gulper's first win a Common Iron Sword; both stay the same after saving
 - [ ] A real version 1 save (a copy was seen working): nothing missing, and `slot1.json.v1` is there
-- [ ] Ctrl + click gear between bag and hotbar, also when the other side is full
+- [ ] Ctrl + click gear between bag and hotbar, also when the other side is full (partly passed 2026-12-25; left: check it with gear)
 - [ ] Rare and Unique frames on the selected hotbar slot: is it still clear which slot is selected?
 - [ ] Tooltip near the screen edges, over the Craft tab, and with a sword that is worse (red numbers) or changes nothing
 - [ ] Stats page: Damage, Life and Crit with gear, Strength and skills together (7 or 8 rows still fit)
@@ -169,11 +169,11 @@ Use Tools > OpenWorld > Give Item (in Play): the buttons at the bottom let loot 
 - [ ] By ear: DropRare and DropUnique, also right after the boss burst (nobody has listened to them yet)
 - [ ] Feel: the hop, the light shooting up, names over a busy floor after 3 or 4 wins without picking up
 - [ ] Slimes that die beside trees, walls, water, doors, altars and chests: everything can be reached
-- [ ] F with a plain sword beside an NPC, a chest and an altar: only one thing happens
-- [ ] Bag full, or 5 potions, on a stack: takes what fits, the rest stays with the right count
-- [ ] Quit with Alt+F4 between the boss's death and the burst: the loot is there after loading
-- [ ] Die in the same moment the boss dies: the loot is still there
-- [ ] A held stack when the bag closes full falls as one stack
+- [ ] F with a plain sword beside an NPC, a chest and an altar: only one thing happens (partly passed 2026-12-25; left: beside an NPC and a chest)
+- [ ] Bag full, or 5 potions, on a stack: takes what fits, the rest stays with the right count (partly passed 2026-12-25; left: taking part of a stack with the right count, a full bag)
+- [ ] Quit with Alt+F4 between the boss's death and the burst: the loot is there after loading (partly passed 2026-12-25; left: real Alt+F4)
+- [x] Die in the same moment the boss dies: the loot is still there (2026-12-25)
+- [x] A held stack when the bag closes full falls as one stack (2026-12-25)
 - [ ] Gulper's Tooth: the burst with Cutting Dash, Riposte and Third Strike, on a dying enemy, and after swapping swords
 - [ ] Balance: is plain gear on the floor too much after a long hunt?
 - [ ] Names and rays in a real build (.exe), and on a window smaller than 1080p
@@ -182,9 +182,9 @@ Use Tools > OpenWorld > Give Item (in Play): the buttons at the bottom let loot 
 Checked once by script on 2026-12-23: an old save, fire, wind and physical swords with matching and other lines, boss damage, crit damage, life steal, life on kill, armour, dodge, caps, stone find, save and load.
 - [ ] By hand: a whole fight with an elemental sword that really dropped, picked up and equipped with the mouse
 - [ ] Old Gulper by hand with dodge: a dodged jump, spit and rush is over (only the small slime's touch was tested)
-- [ ] Move speed measured while walking and sprinting (only the number was checked)
+- [ ] Move speed measured while walking and sprinting (only the number was checked) (partly passed 2026-12-25; left: sprinting, move speed from gear)
 - [ ] The word "Dodged" over the hero: readable, not annoying
-- [ ] Tooltip with many rows (a Rare against a Rare) near the screen edges, and at 720p
+- [ ] Tooltip with many rows (a Rare against a Rare) near the screen edges, and at 720p (partly passed 2026-12-25; left: the normal tooltip, near the screen edges)
 - [ ] Stats page: Damage and Armour boxes with every row filled still fit
 - [ ] Life steal and life on kill with Cutting Dash, Third Strike, Riposte and on several enemies at once
 - [ ] Basic armour (Give Item; it never drops): on the ground, in the bag, on the cursor and worn
@@ -194,16 +194,16 @@ Checked once by script on 2026-12-23: an old save, fire, wind and physical sword
 
 ## Crafting rules
 Checked once by script on 2026-12-23, without a screen: every craft and refusal, breaking down, a full bag, stones spread over bag and hotbar, armour, save and load.
-- [ ] Alt+F4 right after a craft: new item, stones gone (only the save file was checked)
+- [ ] Alt+F4 right after a craft: new item, stones gone (only the save file was checked) (partly passed 2026-12-25; left: real Alt+F4)
 
 ## Craft tab (Stone Circle)
 Checked by script with simulated clicks on 2026-12-24 at 1920x1080: the states of the picture except four lines, worn and hotbar gear, 20 fast rerolls, the pause after a PERFECT line, stones in several stacks, breaking down with a full bag, 9 or more pieces, Esc, G, save and load, an old save with items in the grid.
 - [ ] By ear: Learn, DropRare (Ascend and PERFECT), Refused, StoneCut
 - [ ] By hand: is 0.8 s after a PERFECT line right, does fast rerolling feel good, is the white flash too much
 - [ ] Tooltip over the gear row and the centre slot: does it cover the card in a bad way
-- [ ] Hold something on the cursor or Ctrl + click the hotbar while the tab is open
-- [ ] No gear at all: "No gear yet. Enemies drop it."
-- [ ] Other window sizes: sharp art, arrows and link in place
+- [x] Hold something on the cursor or Ctrl + click the hotbar while the tab is open (2026-12-25)
+- [x] No gear at all: "No gear yet. Enemies drop it." (2026-12-25)
+- [ ] Other window sizes: sharp art, arrows and link in place (partly passed 2026-12-25; left: sharp art, arrows and link in place)
 - [ ] Build Inventory UI (the whole window) still builds the Craft tab: only Build Craft Tab was run
 - [ ] An old save with items in the 3x3 grid, once that grid is gone
 - [ ] Balance: Rare sword with damage and life by run 9 (half) and 28 (90%); by drops alone 42 and 141
@@ -211,8 +211,8 @@ Checked by script with simulated clicks on 2026-12-24 at 1920x1080: the states o
 ## Hold Alt for item details
 Checked by script on 2026-12-24 at 1920x1080, with a separate save folder: gear in the bag, hotbar, worn, crafting row and centre, F, E, D and locked stones, a core, a potion, a Unique, all corners, Alt with the mouse still, Alt + left click. Alt+Tab with real keys.
 - [ ] By hand: is the text easy to read, and does the long box cover too much of the Craft tab
-- [ ] 720p and other window sizes: sharp text, the whole box on screen
-- [ ] The longest box: a Rare against a Rare with six different lines, also worn armour with three lines
+- [ ] 720p and other window sizes: sharp text, the whole box on screen (partly passed 2026-12-25; left: sharp text)
+- [ ] The longest box: a Rare against a Rare with six different lines, also worn armour with three lines (partly passed 2026-12-25; left: six different lines, worn armour with three lines)
 - [ ] In a real build (.exe), windowed and full screen: Alt alone, Alt+Tab, Alt+Enter
 - [ ] Alt while walking, fighting and with something on the cursor
 
@@ -231,19 +231,19 @@ Checked once on 2026-12-23: walk, idle and swing four ways, all four swords, emp
 - [ ] Title and inventory pictures at 720p (uneven pixels?); both show him without a sword
 
 ## Prologue video
-- [ ] Only played by hand on New Game: not tried with Esc skip, a missing or broken video, other screen shapes, or in a built .exe
+- [ ] Only played by hand on New Game: not tried with Esc skip, a missing or broken video, other screen shapes, or in a built .exe (partly passed 2026-12-25; left: missing or broken video, other screen shapes, built .exe)
 
 ## The clearing (tutorial)
 Seen working on 2026-12-23: a whole run by script and keys, two older saves, faces in the waking-up lines. The user playtested up to the sword fix (smoke and its sound, water, circle, stones, shadows, removed altar, sword pose).
 - [ ] A whole run by hand on New Game, from the video to Ashford, and back to the stone by day
-- [ ] Die during the opening (slimes), and quit at each part (waking up, smoke, sword in the rock, slimes, points): loading goes on from there
+- [ ] Die during the opening (slimes), and quit at each part (waking up, smoke, sword in the rock, slimes, points): loading goes on from there (partly passed 2026-12-25; left: die during the opening, quit at smoke, sword in the rock, slimes, in the middle of points)
 - [ ] Smoke, water and magic circle in motion
 - [ ] By ear: every sound in the clearing (smoke, sword cuts, stone lighting up, warp)
 - [ ] Draw order: in front of and behind trees, stones, props and slimes, all along the road
 - [ ] Solid stones: walk at them from all sides; nothing closes a path for the hero or the slimes
 - [ ] Shadows: under trees, stones, camp things and slimes, by day and at night
 - [ ] All four swords by hand: the pose and the full swing in all four directions
-- [ ] Warp stone: dark and does nothing until the clearing is finished, then lights and works
+- [ ] Warp stone: dark and does nothing until the clearing is finished, then lights and works (partly passed 2026-12-25; left: pressing it while dark, seeing it light)
 - [ ] Dungeon and boss with the new layers (open `DGrade` with Play From Open Scene)
 - [ ] Older saves (copies): from before the clearing, stopped halfway, and finished
 
@@ -253,7 +253,7 @@ Seen on 2026-12-23 in the editor at 1920x1080, with copies of saves. The user ha
 - [ ] Against a wall or rock: he doesn't jump into it
 - [ ] Without the Rusty Sword: empty hands, another sword
 - [ ] Closed in the middle: it plays again on loading
-- [ ] Older saves past the slimes don't get it
+- [x] Older saves past the slimes don't get it (2026-12-25)
 - [ ] A dash at the last moment
 - [ ] Other window sizes
 
@@ -275,7 +275,7 @@ Seen on 2026-12-24 in the editor at 1920x1080 by script: walls, reach, arrival, 
 - [ ] The gate on High graphics in motion: light, mist, stones, motes, the lamp going down
 - [ ] Walk everywhere by hand: canal, bridge, courtyard, both exits, behind the arch, stall and trees
 - [ ] Hero's smaller size in town: attack, dash, loot, level-up burst; usual size again on the road
-- [ ] Drop items in town, leave and come back: still there and can be picked up
+- [ ] Drop items in town, leave and come back: still there and can be picked up (partly passed 2026-12-25; left: leave town and come back)
 - [ ] Older saves (copies) that stood in the old Village
 - [ ] Other window sizes: the camera never shows outside the map
 - [ ] By ear: stone steps
@@ -286,18 +286,18 @@ Seen on 2026-12-24 in the editor at 1920x1080 by script: from the clearing's war
 - [ ] By hand, reading at a normal speed: the walk, the shock, her coming closer, the flinch, the guards, the raised hand
 - [ ] By ear: the crowd (loudness, no seam when it loops), its fading out and coming back, the static on the blocked word
 - [ ] The static when the text is skipped to its end
-- [ ] A whole New Game in one go, from the video to the end of the scene
-- [ ] Closed with Alt+F4 or the window's X in the middle of the scene
-- [ ] A name of 12 letters above the box
+- [ ] A whole New Game in one go, from the video to the end of the scene (partly passed 2026-12-25; left: with the video playing)
+- [ ] Closed with Alt+F4 or the window's X in the middle of the scene (partly passed 2026-12-25; left: real Alt+F4 or the window X)
+- [ ] A name of 12 letters above the box (partly passed 2026-12-25; left: see that it fits above the box)
 - [ ] Other window sizes: the camera moving in and jumping back
-- [ ] With another sword, or none, in his hand
+- [ ] With another sword, or none, in his hand (partly passed 2026-12-25; left: another sword, parts 1 to 4)
 
 ## Ashford, walking townspeople and the small stall
 Tested by script in the editor on 2026-12-24 (results in `Tools/Redesign/Townspeople/PROGRESS.md`).
 - [ ] By eye: the walks look natural, no sliding feet, nobody seems to walk on the spot
-- [ ] By hand: running, dashing and swinging the sword into a walker
+- [ ] By hand: running, dashing and swinging the sword into a walker (partly passed 2026-12-25; left: running into one, by hand)
 - [ ] Saving and loading while standing on a walker's way or first stop
-- [ ] Things dropped on a walker's way can still be picked up
+- [x] Things dropped on a walker's way can still be picked up (2026-12-25)
 - [ ] Frame rate in a built game
 
 ## Night and day
@@ -305,7 +305,7 @@ Tested by script in the editor on 2026-12-24 with a fast clock (results in `Tool
 - [ ] A whole 20-minute day at normal speed, also with fights and drops at night
 - [ ] By eye: dusk and dawn look nice, nothing flickers when the lamps come on
 - [ ] Fighting at night on the road: enemies and drops are easy enough to see
-- [ ] A whole New Game in one go: night clearing, first evening, then the clock
+- [ ] A whole New Game in one go: night clearing, first evening, then the clock (partly passed 2026-12-25; left: then the clock)
 - [ ] Dying and coming back at night
 - [ ] Frame rate on High and Low in a built game, by day and at night
 
