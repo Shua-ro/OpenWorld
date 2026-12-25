@@ -64,13 +64,15 @@ public class Zones : MonoBehaviour
 
         yield return GameMenu.Instance.Title();
         SaveData save = GameMenu.Instance.PickedSave;
+        Hero hero = save != null ? (Hero)save.hero : GameMenu.Instance.PickedHero;
+        PlayerSkills.Instance.SetHero(hero); // before Restore: the saved skills hang on his start
         if (save != null)
         {
             try { SaveGame.Instance.Restore(save); }
             catch (Exception e) { Debug.LogException(e); Restart(); yield break; } // half a hero must never be saved
         }
         else yield return Prologue.Play(); // before Begin: quitting halfway leaves the slot empty, and it plays again
-        SaveGame.Instance.Begin(GameMenu.Instance.PickedSlot, save != null ? save.seconds : 0f, save != null ? (Hero)save.hero : GameMenu.Instance.PickedHero);
+        SaveGame.Instance.Begin(GameMenu.Instance.PickedSlot, save != null ? save.seconds : 0f, hero);
 
         bool known = save != null && CanTravelTo(save.zone);
         yield return Enter(known ? save.zone : startZone, null, null, known ? save.position : (Vector2?)null);

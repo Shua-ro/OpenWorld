@@ -8,7 +8,7 @@ using UnityEngine;
 using Object = UnityEngine.Object;
 
 /// <summary>
-/// Tools > OpenWorld > Check Content: looks for missing and wrong data in items, enemies and places. One Console line for each problem;
+/// Tools > OpenWorld > Check Content: looks for missing and wrong data in items, enemies, places and the skill tree. One Console line for each problem;
 /// clicking it selects the file. Run it after adding something. The test ContentTests runs it too.
 /// </summary>
 public static class ContentCheck
@@ -30,6 +30,7 @@ public static class ContentCheck
         Items((words, file) => problems.Add((words, file)));
         Enemies((words, file) => problems.Add((words, file)));
         Places((words, file) => problems.Add((words, file)));
+        Tree((words, file) => problems.Add((words, file)));
         return problems;
     }
 
@@ -115,4 +116,21 @@ public static class ContentCheck
     }
 
     static readonly string[] NotPlaces = { "Bootstrap", "UI" };
+
+    static void Tree(Action<string, Object> wrong)
+    {
+        var ids = new HashSet<string>();
+        foreach (var node in SkillTreeMap.Nodes) if (!ids.Add(node.id)) wrong($"Skill tree: the id {node.id} is there twice in SkillTreeMap", null);
+        foreach (var link in SkillTreeMap.Links)
+            foreach (string end in new[] { link.a, link.b }) if (!ids.Contains(end)) wrong($"Skill tree: the link {link.a} - {link.b} goes to {end}, and there is no such node", null);
+        foreach (var (id, gift) in SkillTree.Filled)
+        {
+            if (!ids.Contains(id)) wrong($"Skill {gift.name}: there is no node {id} in SkillTreeMap", null);
+            if (string.IsNullOrEmpty(gift.name) || gift.lines.Length == 0) wrong($"Skill {id}: no name or no words", null);
+        }
+        foreach (Power power in Enum.GetValues(typeof(Power)))
+            if (power != Power.None && SkillTree.Filled.Values.All(g => g.power != power)) wrong($"Power {power}: no skill gives it", null);
+        foreach (Hero hero in Enum.GetValues(typeof(Hero)))
+            if (hero != Hero.Between && SkillTree.StartOf(hero) < 0) wrong($"Skill tree: {hero} has no start node", null);
+    }
 }

@@ -137,7 +137,7 @@ public class PlayerStats : MonoBehaviour
     float MaxLifeFor(int str, GearBonus gear)
     {
         float life = baseLife + LifePerLevel * (level - 1) + StrLife * str + Tree(Mod.Life) + gear.life;
-        bool twin = PlayerSkills.Instance != null && PlayerSkills.Instance.Has("KWK");
+        bool twin = PlayerSkills.Instance != null && PlayerSkills.Instance.Has(Power.TwinDash);
         return Mathf.Round(twin ? life * PlayerSkills.TwinDashLife : life);
     }
 

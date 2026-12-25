@@ -8,11 +8,13 @@ public enum Hero { Swordsman, Archer, Mage, Saint, Between }
 
 public enum Mod { Damage, AttackSpeed, Crit, MoveSpeed, DashRecovery, Life, Regen }
 
+/// <summary>What a skill does when it isn't just numbers.</summary>
+public enum Power { None, CuttingDash, Slipstream, TwinDash, ThirdStrike, Executioner, AllIn, Riposte, SecondBreath, Unbroken }
+
 /// <summary>
 /// The skill tree all heroes share. SkillTreeMap says where the nodes are and how they connect,
-/// Filled says what they do, PlayerSkills holds what is taken, SkillTreeScreen draws it.
-///
-/// To fill in a node: point at it in the Editor to see its id, then add a line to Filled.
+/// a list for each class (SkillTreeSwordsman) says what they do, PlayerSkills holds what is taken, SkillTreeScreen draws it.
+/// How to add a skill: ARCHITECTURE.md, "How to add".
 /// </summary>
 public static class SkillTree
 {
@@ -24,53 +26,30 @@ public static class SkillTree
         public int x, y;       // centre, from the middle of the tree
         public string[] lines; // description
         public (Mod mod, float amount)[] mods;
+        public Power power;
         public bool empty;     // no effect yet
         public int art;        // column in Art
     }
 
     public const int Width = SkillTreeMap.Width, Height = SkillTreeMap.Height;
 
-    static (string name, string[] lines, (Mod, float)[] mods) S(string name, string[] lines, params (Mod, float)[] mods) => (name, lines, mods);
-
-    static string[] T(params string[] lines) => lines;
-
-    /// <summary>What each node does, by id. Nodes that aren't here are empty: small and notable
-    /// ones can be taken to travel through, keystones can't be taken.</summary>
-    static readonly Dictionary<string, (string name, string[] lines, (Mod, float)[] mods)> Filled = new()
+    /// <summary>What a node does: plain numbers, or a power (its effect is in code, which asks PlayerSkills.Has).</summary>
+    public class Gift
     {
-        ["KH"] = S("Swordsman", T("Your path starts here")),
+        public string name;
+        public string[] lines;
+        public (Mod mod, float amount)[] mods = new (Mod, float)[0];
+        public Power power;
+    }
 
-        // Wind
-        ["KW0"] = S("Light Feet", T("+8% move speed"), (Mod.MoveSpeed, 0.08f)),
-        ["KWN1"] = S("Cutting Dash", T("Dashing cuts enemies", "for 200% damage")),
-        ["KWN2"] = S("Slipstream", T("After a dash, deal", "25% more damage", "for 2 seconds")),
-        ["KW1"] = S("Quick Recovery", T("Dash ready 10% faster"), (Mod.DashRecovery, 0.10f)),
-        ["KW2"] = S("Fast Hands", T("+5% attack speed"), (Mod.AttackSpeed, 0.05f)),
-        ["KW3"] = S("Fast Hands", T("+5% attack speed"), (Mod.AttackSpeed, 0.05f)),
-        ["KWK"] = S("Twin Dash", T("Two dashes in a row", "10% less life")),
+    // Short, for the lists of the classes.
+    public static Gift S(string name, string[] lines, params (Mod, float)[] mods) => new Gift { name = name, lines = lines, mods = mods };
+    public static Gift S(string name, string[] lines, Power power) => new Gift { name = name, lines = lines, power = power };
+    public static string[] T(params string[] lines) => lines;
 
-        // Blade
-        ["KB0"] = S("Sharp Edge", T("+8% damage"), (Mod.Damage, 0.08f)),
-        ["KBN1"] = S("Third Strike", T("Every third swing", "deals 60% more")),
-        ["KBN2"] = S("Executioner", T("50% more damage to", "enemies at half life", "or less")),
-        ["KB1"] = S("Sharp Edge", T("+8% damage"), (Mod.Damage, 0.08f)),
-        ["KB2"] = S("Keen Eye", T("+3% crit chance"), (Mod.Crit, 0.03f)),
-        ["KB3"] = S("Keen Eye", T("+5% crit chance"), (Mod.Crit, 0.05f)),
-        ["KBK"] = S("All In", T("Crits deal 250%", "Other hits 10% less")),
-
-        // Stone
-        ["KS0"] = S("Tough", T("+15 life"), (Mod.Life, 15f)),
-        ["KSN1"] = S("Riposte", T("When hit, hit back", "for 10% of max life")),
-        ["KSN2"] = S("Second Breath", T("Each kill heals 3%", "of max life")),
-        ["KS1"] = S("Tough", T("+15 life"), (Mod.Life, 15f)),
-        ["KS2"] = S("Recovery", T("+1 life per second"), (Mod.Regen, 1f)),
-        ["KS3"] = S("Tough", T("+20 life"), (Mod.Life, 20f)),
-        ["KSK"] = S("Unbroken", T("Once a minute, a", "killing blow leaves", "you at 30% life", "10% less damage")),
-
-        // Between the arms
-        ["KX1"] = S("Flow", T("+3% attack speed", "+4% move speed"), (Mod.AttackSpeed, 0.03f), (Mod.MoveSpeed, 0.04f)),
-        ["KX2"] = S("Bloodied Steel", T("+5% damage", "+5 life"), (Mod.Damage, 0.05f), (Mod.Life, 5f)),
-    };
+    /// <summary>What each node does, by id: the lists of all classes together. Nodes that aren't here are empty: small and
+    /// notable ones can be taken to travel through, keystones can't be taken.</summary>
+    public static readonly Dictionary<string, Gift> Filled = new[] { SkillTreeSwordsman.Filled }.SelectMany(list => list).ToDictionary(row => row.Key, row => row.Value);
 
     /// <summary>The columns of skill_nodes.png, left to right. A filled node without its own
     /// picture uses the empty one of its hero.</summary>
@@ -98,8 +77,8 @@ public static class SkillTree
     /// <summary>For each node, the nodes linked to it.</summary>
     public static readonly int[][] Neighbours = BuildNeighbours();
 
-    /// <summary>Where the Swordsman, the only playable hero so far, starts.</summary>
-    public static readonly int Start = IndexOf("KH");
+    /// <summary>Where this hero starts.</summary>
+    public static int StartOf(Hero hero) => System.Array.FindIndex(Nodes, n => n.kind == SkillKind.Start && n.hero == hero);
 
     /// <summary>-1 if there is no such node (an old save may name one).</summary>
     public static int IndexOf(string id) => indexes.TryGetValue(id, out int i) ? i : -1;
@@ -112,7 +91,7 @@ public static class SkillTree
         if (art < 0) art = System.Array.IndexOf(Art, $"empty_{letter}_{m.kind.ToString().ToLowerInvariant()}");
 
         var node = new Node { id = m.id, hero = m.hero, kind = m.kind, x = m.x, y = m.y, art = art, empty = !filled };
-        if (filled) { node.name = f.name; node.lines = f.lines; node.mods = f.mods; return node; }
+        if (filled) { node.name = f.name; node.lines = f.lines; node.mods = f.mods; node.power = f.power; return node; }
 
         node.mods = new (Mod, float)[0];
         if (m.kind == SkillKind.Start) { node.name = m.hero.ToString(); node.lines = T("Another hero's start"); }

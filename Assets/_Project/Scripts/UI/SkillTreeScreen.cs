@@ -89,7 +89,7 @@ public class SkillTreeScreen : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         {
             MakeNodes();
             zoom = MinZoom * 2;
-            var start = SkillTree.Nodes[SkillTree.Start];
+            var start = SkillTree.Nodes[skills.StartNode];
             view = new Vector2(start.x * 2.4f, start.y * 1.9f); // the middle of the hero's own area
         }
         hovered = -1;
@@ -347,7 +347,7 @@ public class SkillTreeScreen : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         if (node.kind == SkillKind.Keystone && !node.empty) Row("Keystone: only one", Soft);
         foreach (string line in node.lines) Row(line, Soft);
 
-        if (skills.IsTaken(hovered)) { if (hovered != SkillTree.Start) Row("Taken", Strong, 4f); }
+        if (skills.IsTaken(hovered)) { if (hovered != skills.StartNode) Row("Taken", Strong, 4f); }
         else if (node.kind == SkillKind.Start || (node.empty && node.kind == SkillKind.Keystone)) { }
         else if (skills.Blocked(hovered)) Row("You have a keystone", Soft, 4f);
         else if (!skills.Reachable(hovered))
@@ -358,7 +358,7 @@ public class SkillTreeScreen : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         else if (skills.Points > 0) Row("Click: spend 1 point", Good, 4f);
         else Row("No points left", Soft, 4f);
 #if UNITY_EDITOR
-        if (node.empty) Row("id " + node.id, Soft); // for filling it in: SkillTree.Filled
+        if (node.empty) Row("id " + node.id, Soft); // for filling it in: SkillTreeSwordsman
 #endif
 
         for (int i = 0; i < rows.Length; i++) rows[i].gameObject.SetActive(i < count);

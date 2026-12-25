@@ -186,7 +186,7 @@ public class CharacterStatsView : MonoBehaviour
             if (str > 0) lines.Add(($"Strength {str}", $"+{PlayerStats.StrLife * str:0}"));
             if (stats.Gear.life > 0f) lines.Add(("Gear", $"+{Mathf.RoundToInt(stats.Gear.life)}"));
             if (Tree(Mod.Life) > 0f) lines.Add(("Skills", $"+{Mathf.RoundToInt(Tree(Mod.Life))}"));
-            if (skills != null && skills.Has("KWK")) lines.Add(("Twin Dash", "-10%"));
+            if (skills != null && skills.Has(Power.TwinDash)) lines.Add(("Twin Dash", "-10%"));
         }
         else if (explained == Value.Armour)
         {

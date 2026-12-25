@@ -34,12 +34,13 @@ public class PlayerSkills : MonoBehaviour
     public bool CanReset => Time.time - lastHitAt >= ResetDelay;
 
     /// <summary>Before gear: see PlayerStats.CritMultiplier.</summary>
-    public float CritMultiplier => Has("KBK") ? AllInCrit : PlayerStats.CritDamage;
-    public float NormalHitFactor => Has("KBK") ? AllInNormal : 1f;
-    public float DamageFactor => Has("KSK") ? UnbrokenDamage : 1f;
+    public float CritMultiplier => Has(Power.AllIn) ? AllInCrit : PlayerStats.CritDamage;
+    public float NormalHitFactor => Has(Power.AllIn) ? AllInNormal : 1f;
+    public float DamageFactor => Has(Power.Unbroken) ? UnbrokenDamage : 1f;
 
     readonly bool[] taken = new bool[SkillTree.Nodes.Length];
     readonly float[] sums = new float[System.Enum.GetValues(typeof(Mod)).Length]; // per Mod, of everything taken
+    readonly bool[] powers = new bool[System.Enum.GetValues(typeof(Power)).Length]; // the same
     Health health;
     Experience experience;
     SkillRingVfx riposteRing, unbrokenRing;
@@ -55,7 +56,7 @@ public class PlayerSkills : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        taken[SkillTree.Start] = true;
+        taken[StartNode] = true;
         health = GetComponent<Health>();
         experience = GetComponent<Experience>();
     }
@@ -89,10 +90,18 @@ public class PlayerSkills : MonoBehaviour
 
     public bool IsTaken(int i) => taken[i];
 
-    public bool Has(string id)
+    public bool Has(Power power) => powers[(int)power];
+
+    /// <summary>Where this hero's path starts.</summary>
+    public int StartNode { get; private set; } = SkillTree.StartOf(Hero.Swordsman);
+
+    /// <summary>The hero this game is played with. Comes before Restore.</summary>
+    public void SetHero(Hero hero)
     {
-        int i = SkillTree.IndexOf(id);
-        return i >= 0 && taken[i];
+        int start = SkillTree.StartOf(hero);
+        if (start < 0 || start == StartNode) return;
+        taken[StartNode] = false;
+        taken[StartNode = start] = true;
     }
 
     public bool AnyTaken
@@ -100,7 +109,7 @@ public class PlayerSkills : MonoBehaviour
         get
         {
             for (int i = 0; i < taken.Length; i++)
-                if (taken[i] && i != SkillTree.Start) return true;
+                if (taken[i] && i != StartNode) return true;
             return false;
         }
     }
@@ -165,7 +174,7 @@ public class PlayerSkills : MonoBehaviour
         if (!CanReset || !AnyTaken) return;
         for (int i = 0; i < taken.Length; i++)
         {
-            if (!taken[i] || i == SkillTree.Start) continue;
+            if (!taken[i] || i == StartNode) continue;
             taken[i] = false;
             points++;
         }
@@ -177,7 +186,7 @@ public class PlayerSkills : MonoBehaviour
     {
         var ids = new List<string>();
         for (int i = 0; i < taken.Length; i++)
-            if (taken[i] && i != SkillTree.Start) ids.Add(SkillTree.Nodes[i].id);
+            if (taken[i] && i != StartNode) ids.Add(SkillTree.Nodes[i].id);
         return ids;
     }
 
@@ -187,7 +196,7 @@ public class PlayerSkills : MonoBehaviour
     {
         level = newLevel;
         points = Mathf.Max(0, level - 1);
-        for (int i = 0; i < taken.Length; i++) taken[i] = i == SkillTree.Start;
+        for (int i = 0; i < taken.Length; i++) taken[i] = i == StartNode;
 
         var left = new HashSet<string>(ids);
         for (bool found = true; found;) // outwards from the start, however they were listed
@@ -216,9 +225,13 @@ public class PlayerSkills : MonoBehaviour
     void Apply()
     {
         System.Array.Clear(sums, 0, sums.Length);
+        System.Array.Clear(powers, 0, powers.Length);
         for (int i = 0; i < taken.Length; i++)
-            if (taken[i])
-                foreach (var m in SkillTree.Nodes[i].mods) sums[(int)m.mod] += m.amount;
+        {
+            if (!taken[i]) continue;
+            foreach (var m in SkillTree.Nodes[i].mods) sums[(int)m.mod] += m.amount;
+            if (SkillTree.Nodes[i].power != Power.None) powers[(int)SkillTree.Nodes[i].power] = true;
+        }
 
         if (PlayerStats.Instance != null) PlayerStats.Instance.ApplySkills();
         Changed?.Invoke();
@@ -268,8 +281,8 @@ public class PlayerSkills : MonoBehaviour
                 crit = UnityEngine.Random.value < stats.CritChance;
                 damage *= (IsBoss(enemy) ? stats.DamageToBoss : stats.Damage) * (crit ? stats.CritMultiplier : NormalHitFactor);
             }
-            if (Has("KBN2") && enemy.CurrentHealth <= enemy.maxHealth * 0.5f) damage *= ExecuteBonus;
-            if (Has("KWN2") && Time.time < slipstreamUntil) damage *= SlipstreamBonus;
+            if (Has(Power.Executioner) && enemy.CurrentHealth <= enemy.maxHealth * 0.5f) damage *= ExecuteBonus;
+            if (Has(Power.Slipstream) && Time.time < slipstreamUntil) damage *= SlipstreamBonus;
         }
 
         float before = enemy.CurrentHealth;
@@ -285,7 +298,7 @@ public class PlayerSkills : MonoBehaviour
         // Once a swing, however many it hits (those hit in the same moment share it).
         if (stats != null && (swing ? !swingFroze || stats.IsFrozen : crit)) stats.HitFreeze(crit);
         if (swing) swingFroze = true;
-        if (enemy.IsDead && health != null && Has("KSN2")) health.Heal(health.maxHealth * BreathShare);
+        if (enemy.IsDead && health != null && Has(Power.SecondBreath)) health.Heal(health.maxHealth * BreathShare);
         if (health == null || stats == null) return;
         // Life from gear: a share of the life the enemy really lost, and some for each kill. Heal does nothing for a dead hero and stops at full life.
         if (!plain) health.Heal((before - enemy.CurrentHealth) * stats.Gear.lifeSteal);
@@ -301,7 +314,7 @@ public class PlayerSkills : MonoBehaviour
         lastSwingAt = Time.time;
         swings++;
 
-        bool third = swings % 3 == 0 && Has("KBN1");
+        bool third = swings % 3 == 0 && Has(Power.ThirdStrike);
         swingBonus = third ? ThirdStrikeBonus : 1f;
         swingHit.Clear();
         swingFroze = false;
@@ -358,7 +371,7 @@ public class PlayerSkills : MonoBehaviour
         if (health.CurrentHealth > 0f) Sfx.Play(Sound.Hurt); // the last hit has its own sound, in RespawnManager
 
         // Only queued: hitting back here would run in the middle of TakeDamage.
-        if (health.CurrentHealth <= 0f || !Has("KSN1") || Time.time < riposteReadyAt) return;
+        if (health.CurrentHealth <= 0f || !Has(Power.Riposte) || Time.time < riposteReadyAt) return;
         riposteReadyAt = Time.time + RiposteCooldown;
         riposteQueued = true;
     }
@@ -366,7 +379,7 @@ public class PlayerSkills : MonoBehaviour
     // Health asks this before a killing blow. Returns the life to keep, or 0 to die.
     float Unbroken()
     {
-        if (!Has("KSK") || Time.time < unbrokenReadyAt) return 0f;
+        if (!Has(Power.Unbroken) || Time.time < unbrokenReadyAt) return 0f;
         unbrokenReadyAt = Time.time + UnbrokenCooldown;
         health.MakeInvulnerable(UnbrokenSafe);
         unbrokenRing ??= NewRing();

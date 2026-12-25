@@ -2,7 +2,7 @@
 /// Where every skill tree node is and what it connects to: positions in art pixels from the
 /// middle of the tree, x right, y down. Generated together with the picture behind it
 /// (Art/UI/SkillTree/skill_back.png), so moving a node here means redrawing its branch there.
-/// What the nodes DO is in SkillTree.Filled. Never rename an id: saves will store them.
+/// What the nodes DO is in the lists of the classes (SkillTreeSwordsman). Never rename an id: saves will store them.
 /// </summary>
 public static class SkillTreeMap
 {
