@@ -44,6 +44,14 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - [ ] Feel: is Twin Dash easy to control, and does Cutting Dash read as an attack?
 - [ ] Feel: each level needs 40% more XP than the last (level 2 = 3 slimes, level 5 = 21 in total). Right pace once there are more enemies?
 
+## Skill tomes
+- Aim each skill with the mouse in all directions, also standing right at a wall and in Ashford (hero size 1).
+- Charged Slash: tap, half and full charge; dash, get hit, open the bag, talk or travel while charging; let go of the key while the bag is open.
+- Whirlwind: open the bag, dash, get hit, travel or die in the middle; swing right after it.
+- Skills on Old Gulper: damage, no push, the crit and life steal lines count.
+- Tomes in the bag, dropped, picked up, saved and loaded; two of the same tome share the cooldown; tooltip fits.
+- Sounds: not too loud together. Heavy push never puts a slime inside a wall.
+
 ## Mana stones and materials
 - [x] All eleven: on the ground, stacking, bag, hotbar, saving, one dropped on the ground (2026-12-23)
 - [ ] S stone: its light sorts correctly with the hero in front of and behind it; seen in the dungeon

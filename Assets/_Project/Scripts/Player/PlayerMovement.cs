@@ -86,7 +86,7 @@ public class PlayerMovement : MonoBehaviour
     int swingState, swingPicture;
     bool struck, hitboxOn;   // the cut has begun / the hitbox is on
     int hitSteps;            // physics steps the hitbox was on
-    float stepLeft;          // of the step forward
+    float stepLeft, stepWanted; // of the step forward
     float normalAnimSpeed = 1f;
     string currentState;
     SwordSlashVfx slashVfx;
@@ -194,6 +194,7 @@ public class PlayerMovement : MonoBehaviour
 
         float speed = GameInput.Sprint && !IsSwinging ? sprintSpeed : walkSpeed;
         if (IsSwinging) speed *= swingMoveMultiplier;
+        speed *= SkillSpeed;
         if (PlayerStats.Instance != null) speed *= PlayerStats.Instance.MoveSpeed;
         if (StoryScene.Running) speed = ledSpeed;
         else if (StoryScene.Stroll > 0f) speed = StoryScene.Stroll;
@@ -211,7 +212,7 @@ public class PlayerMovement : MonoBehaviour
 
         // The step forward, spread over the cut. It ends exactly there: no sliding on.
         if (stepLeft <= 0f || !struck) return;
-        float step = Mathf.Min(stepLeft, swingStep / Mathf.Max(swingHit / swingSpeed, dt) * dt);
+        float step = Mathf.Min(stepLeft, Mathf.Max(swingStep, stepWanted) / Mathf.Max(swingHit / swingSpeed, dt) * dt);
         stepLeft -= step;
         rb.linearVelocity = target + pulled + swingAim * (step / dt);
     }
@@ -334,9 +335,27 @@ public class PlayerMovement : MonoBehaviour
 
     // ----------------------------------------------------------------- swing
 
-    bool HasWeapon => PlayerCombatStats.Instance != null && PlayerCombatStats.Instance.HasWeapon;
+    /// <summary>For SkillCaster: walking speed while a skill charges (1 = normal), and turning round and round.</summary>
+    public float SkillSpeed { get; set; } = 1f;
+    public bool Spinning { get; set; }
+    public bool IsPushed => IsKnockedBack;
+    public bool CanUseSkill => HasWeapon && !IsSwinging && !IsDashing && !IsKnockedBack;
+    float skillLunge;
+    System.Action<Vector2> skillStrike; // this swing is a skill: called instead of the sword's own hit
 
-    bool CanSwing() => HasWeapon && !IsSwinging && !IsDashing && !IsKnockedBack && swingRecoveryTimer <= 0f;
+    /// <summary>A swing toward the mouse whose cut is <paramref name="strike"/>. A dash before the cut cancels it. Lunge: tiles he jumps forward with it.</summary>
+    public bool SwingSkill(System.Action<Vector2> strike, float lunge = 0f)
+    {
+        if (!CanUseSkill) return false;
+        skillStrike = strike;
+        skillLunge = lunge;
+        StartSwing();
+        return true;
+    }
+
+    public bool HasWeapon => PlayerCombatStats.Instance != null && PlayerCombatStats.Instance.HasWeapon;
+
+    bool CanSwing() => HasWeapon && !IsSwinging && !IsDashing && !IsKnockedBack && swingRecoveryTimer <= 0f && SkillSpeed == 1f && !Spinning;
 
     void StartSwing()
     {
@@ -366,7 +385,14 @@ public class PlayerMovement : MonoBehaviour
     {
         struck = true;
         hitSteps = 0;
-        stepLeft = RoomAhead(swingStep);
+        stepLeft = stepWanted = RoomAhead(skillStrike != null ? Mathf.Max(swingStep, skillLunge) : swingStep);
+        if (skillStrike != null)
+        {
+            hitSteps = 1; // nothing to wait for
+            Sfx.Play(Sound.HeavySwing);
+            skillStrike(swingAim);
+            return;
+        }
         SetHitboxEnabled(true);
 
         // The slash effect and hitbox point at the exact aim angle.
@@ -427,6 +453,7 @@ public class PlayerMovement : MonoBehaviour
     void EndSwing()
     {
         swingAge = -1f;
+        skillStrike = null;
         struck = false;
         stepLeft = 0f;
         swingRecoveryTimer = swingRecovery / swingSpeed;
@@ -457,6 +484,7 @@ public class PlayerMovement : MonoBehaviour
 
     void UpdateFacingFromMovement()
     {
+        if (Spinning && !IsSwinging) { SetFacing(Round[(int)(Time.time / 0.055f) % 4]); return; }
         if (IsSwinging || moveInput == Vector2.zero) return;
 
         // Led by a story scene he goes straight to a point, so there is nearly always a little up or down in it: the longer way counts.
@@ -474,6 +502,8 @@ public class PlayerMovement : MonoBehaviour
             ? (moveInput.y > 0f ? Facing.Up : Facing.Down)
             : (moveInput.x > 0f ? Facing.Right : Facing.Left));
     }
+
+    static readonly Facing[] Round = { Facing.Down, Facing.Left, Facing.Up, Facing.Right };
 
     static Facing ToFacing(Vector2 v)
     {

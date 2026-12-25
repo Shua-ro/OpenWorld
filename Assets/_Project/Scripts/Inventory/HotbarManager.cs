@@ -54,6 +54,7 @@ public class HotbarManager : MonoBehaviour
     {
         view = new SlotGridView(SlotGridView.ChildrenOf(slotRow), OnSlotClicked, slotIcons);
         MakePotionHint();
+        gameObject.AddComponent<TomeCooldowns>().Begin(this);
         Slots.SlotChanged += index => { view.Refresh(Slots, index); ShowPotionHint(); };
         view.RefreshAll(Slots);
         ShowPotionHint();

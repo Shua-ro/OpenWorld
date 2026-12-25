@@ -32,6 +32,7 @@ public class Player : MonoBehaviour
         if (!TryGetComponent(out PlayerStats stats)) stats = gameObject.AddComponent<PlayerStats>();
         Stats = stats;
         if (!TryGetComponent(out PlayerSkills _)) gameObject.AddComponent<PlayerSkills>();
+        if (!TryGetComponent(out SkillCaster _)) gameObject.AddComponent<SkillCaster>();
     }
 
     [ContextMenu("Test: Die")]

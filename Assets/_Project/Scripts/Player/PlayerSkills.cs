@@ -315,6 +315,13 @@ public class PlayerSkills : MonoBehaviour
         Hit(enemy, swingBonus * (PlayerStats.Instance != null ? PlayerStats.Instance.SwingPower : 1f), swing: true);
     }
 
+    /// <summary>A skill from a tome begins to hit: it may stop the game for a moment again.</summary>
+    public void StartSkillHit() => swingFroze = false;
+
+    /// <summary>A hit of a skill. <paramref name="times"/>: how many normal swings it is worth.</summary>
+    public void SkillHit(Health enemy, float times) =>
+        Hit(enemy, times * (PlayerStats.Instance != null ? PlayerStats.Instance.SwingPower : 1f), swing: true);
+
     public void StartDash() => slipstreamUntil = Time.time + SlipstreamTime;
 
     /// <summary>Cutting Dash: hits every enemy along the way that isn't in <paramref name="alreadyHit"/> yet.</summary>
@@ -330,12 +337,13 @@ public class PlayerSkills : MonoBehaviour
     }
 
     // The body only: the big aggro and attack triggers don't count.
-    static Health EnemyBody(Collider2D c) =>
+    public static Health EnemyBody(Collider2D c) =>
         c != null && !c.isTrigger && c.CompareTag("Enemy") ? c.GetComponentInParent<Health>() : null;
 
     /// <summary>Death or respawn: drop whatever was running (not the cooldowns).</summary>
     public void StopEffects()
     {
+        if (SkillCaster.Instance != null) SkillCaster.Instance.Stop();
         riposteQueued = false;
         slipstreamUntil = 0f;
         swings = 0;

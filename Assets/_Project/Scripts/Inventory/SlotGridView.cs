@@ -124,7 +124,7 @@ public class SlotGridView
 
         TMP_Text text = countTexts[index];
         if (text != null)
-            text.text = hasItem && !item.IsGear && count >= 1 ? count.ToString() : "";
+            text.text = hasItem && !item.IsGear && !item.isTome && count >= 1 ? count.ToString() : "";
     }
 
     public void Refresh(ItemSlots model, int index) => Refresh(index, model.GetItem(index), model.GetCount(index));

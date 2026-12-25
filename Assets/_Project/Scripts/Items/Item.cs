@@ -23,6 +23,8 @@ public class Item
     public Grade grade;
     [Tooltip("Life given back when drunk (Q). 0 = not a potion.")]
     public float heals;
+    [Tooltip("A skill tome: its number in the hotbar uses the skill of the same name in SkillTomes.")]
+    public bool isTome;
     [TextArea, Tooltip("Uniques: what is special about it, for the tooltip. The effect itself is on the Weapon.")]
     public string effect;
     [Tooltip("Uniques: the quote at the bottom of the tooltip.")]

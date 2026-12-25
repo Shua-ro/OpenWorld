@@ -56,6 +56,12 @@ public static class GameInput
     public static bool DetailsHeld => Keys != null && Keys.leftAltKey.isPressed;
 
     /// <summary>Hotbar slot chosen with the number keys 1-5 this frame, or -1.</summary>
+    static UnityEngine.InputSystem.Controls.KeyControl SlotKey(int slot) =>
+        Keys != null && slot >= 0 && slot < 5 ? Keys[Key.Digit1 + slot] : null;
+    /// <summary>For the skill tomes: the slot's number goes down, or is still down.</summary>
+    public static bool HotbarSlotDown(int slot) => SlotKey(slot) is { wasPressedThisFrame: true };
+    public static bool HotbarSlotHeld(int slot) => SlotKey(slot) is { isPressed: true };
+
     public static int HotbarSlotPressed
     {
         get

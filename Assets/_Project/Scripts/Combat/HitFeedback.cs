@@ -111,8 +111,26 @@ public class HitFeedback : MonoBehaviour
         flashRoutine = null;
     }
 
+    float push = 1f; // times the usual distance, for one hit
+    static readonly RaycastHit2D[] inTheWay = new RaycastHit2D[8];
+    static readonly ContactFilter2D solids = new ContactFilter2D { useTriggers = false };
+
+    /// <summary>The next hit pushes it this many times as far (a heavy skill), but not into a wall.</summary>
+    public void PushNext(float times) => push = times;
+
+    float PushRoom(Vector2 away)
+    {
+        float far = pushDistance * push;
+        if (push > 1f && rb != null)
+            for (int i = rb.Cast(away, solids, inTheWay, far) - 1; i >= 0; i--)
+                if (!inTheWay[i].collider.CompareTag("Enemy")) far = Mathf.Min(far, Mathf.Max(0f, inTheWay[i].distance - 0.05f));
+        push = 1f;
+        return far;
+    }
+
     IEnumerator Hop(Vector2 away)
     {
+        float far = PushRoom(away);
         SetPaused(true);
         if (rb != null) rb.linearVelocity = Vector2.zero;
 
@@ -125,7 +143,7 @@ public class HitFeedback : MonoBehaviour
             float p = Mathf.Clamp01(t / hopTime);
 
             // Push eases out; the hop is an arc up and back down.
-            Vector2 push = away * pushDistance * (1f - (1f - p) * (1f - p));
+            Vector2 push = away * far * (1f - (1f - p) * (1f - p));
             Vector2 lift = Vector2.up * hopHeight * Mathf.Sin(p * Mathf.PI);
             Vector2 target = start + push + lift;
 

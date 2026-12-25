@@ -6868,6 +6868,15 @@ MonoBehaviour:
   - itemName: WornLeatherTrousers
     itemType: Armour
     prefab: {fileID: 1878783214789880419, guid: 2254873a9d4fd3e4fbaca0626ea91853, type: 3}
+  - itemName: TomeChargedSlash
+    itemType: Tome
+    prefab: {fileID: 7015502345128410882, guid: caff755fd6de1574ca287b16d15dd5fc, type: 3}
+  - itemName: TomeCrescentWave
+    itemType: Tome
+    prefab: {fileID: 221181376137462208, guid: bb6b0315b07ad054e81ca18acefd8eb8, type: 3}
+  - itemName: TomeWhirlwind
+    itemType: Tome
+    prefab: {fileID: 854991543839523963, guid: 8de99fcbd9761aa44a8d05fbaa800428, type: 3}
 --- !u!1 &193983867
 GameObject:
   m_ObjectHideFlags: 0

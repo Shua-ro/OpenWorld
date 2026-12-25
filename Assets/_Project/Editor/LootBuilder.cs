@@ -94,6 +94,45 @@ public static class LootBuilder
         }
     }
 
+    const string TomeArt = "Assets/_Project/Art/Items/Tomes/", TomePrefabs = "Assets/_Project/Prefabs/Items/Tomes/";
+
+    /// <summary>The skills in SkillTomes. Their pictures are 32 x 32 and named like the item.</summary>
+    [MenuItem("Tools/OpenWorld/Build Skill Tomes")]
+    static void BuildTomes()
+    {
+        if (Application.isPlaying) { Debug.LogWarning("[Loot] Stop Play first."); return; }
+        if (!AssetDatabase.IsValidFolder(TomePrefabs.TrimEnd('/'))) AssetDatabase.CreateFolder("Assets/_Project/Prefabs/Items", "Tomes");
+
+        // Their effects: width and height of one picture as in Tools/Redesign/Tomes/cut.py.
+        foreach (var (name, w, h) in new[] { ("Slash", 64, 62), ("Wave", 46, 90), ("Whirl", 56, 58), ("Spark", 52, 68) })
+            {
+                string sheet = "Assets/_Project/Resources/SkillFx/" + name + ".png";
+                AssetDatabase.ImportAsset(sheet);
+                int count = AssetDatabase.LoadAssetAtPath<Texture2D>(sheet).width / w;
+                EldaArtBuilder.Slice(sheet, Enumerable.Range(0, count).Select(i => (name + "_" + i.ToString("00"), new Rect(i * w, 0, w, h))).ToList(), SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+            }
+
+        foreach (var skill in SkillTomes.All)
+        {
+            string path = TomePrefabs + skill.item + ".prefab";
+            Sprite picture = ManaStoneBuilder.Slice(TomeArt, skill.item, 32, 32, new Vector2(0.5f, 0.5f))[0];
+            var go = PrefabUtility.LoadPrefabContents(Weapons + "sword_lvl3.prefab"); // same parts as the swords, except Weapon
+            go.name = skill.item;
+            Object.DestroyImmediate(go.GetComponent<Weapon>());
+            go.GetComponent<SpriteRenderer>().sprite = picture;
+            go.GetComponent<ItemPickup>().item = new Item { itemName = skill.item, displayName = skill.label, icon = picture, itemType = "Skill Tome", isTome = true };
+            PrefabUtility.SaveAsPrefabAsset(go, path);
+            PrefabUtility.UnloadPrefabContents(go);
+
+            var saved = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            saved.GetComponent<ItemPickup>().item.worldPrefab = saved;
+            EditorUtility.SetDirty(saved);
+            AssetDatabase.SaveAssets();
+            AddToItemDatabase(skill.item, "Tome", saved);
+        }
+        Debug.Log("[Loot] Built the skill tomes.");
+    }
+
     static void AddToItemDatabase(string itemName, string type, GameObject prefab)
     {
         var ui = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(UI);

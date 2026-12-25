@@ -27,11 +27,11 @@ public class ItemSlots
     public int GetCount(int index) => counts[index];
     public bool IsEmpty(int index) => items[index] == null;
 
-    /// <summary>True if they can share a stack. Gear never can: every piece is its own.</summary>
-    public static bool SameItem(Item a, Item b) => a != null && b != null && !a.IsGear && !b.IsGear && a.itemName == b.itemName;
+    /// <summary>True if they can share a stack. Gear never can: every piece is its own. Nor can tomes.</summary>
+    public static bool SameItem(Item a, Item b) => a != null && b != null && !a.IsGear && !b.IsGear && !a.isTome && a.itemName == b.itemName;
 
     /// <summary>How many of this item go in one slot.</summary>
-    public int StackLimit(Item item) => item.IsGear ? 1 : MaxStack;
+    public int StackLimit(Item item) => item.IsGear || item.isTome ? 1 : MaxStack;
 
     public bool HasEmptySlot()
     {
