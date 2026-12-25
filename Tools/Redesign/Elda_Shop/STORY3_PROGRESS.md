@@ -2,7 +2,7 @@
 Words and staging: `Ashford_Script.md` only. State below is kept current; if this chat ends, go on from "Left".
 
 ## The user's rules for this job
-- "build the story": parts 1 to 8 with PLAYER CONTROL 1 to 5. NOT parts 9 and 10, no change to the scene `DGrade`.
+- "build the story": parts 1 to 8 with PLAYER CONTROL 1 to 5. Parts 9 and 10 came later, see below.
 - No portrait close-ups. Elda never shakes, hits or shouts. Never retouch a face by hand. Finished art stays in the project.
 - Commits: one short plain line, no Co-Authored-By, no push. Never commit `Packages/` or `ProjectSettings/`.
 - New rule (user, 2026-12-25): old saves are removed after an update; no code and no tests for them.
@@ -24,6 +24,11 @@ Words and staging: `Ashford_Script.md` only. State below is kept current; if thi
 - Its place is built (`ClearingScene.ThinksAloud`), silent until `Resources/Voice/Clearing_AfterScreen_2.mp3` exists.
 - NOT tested: that it plays, its timing, the skip and stop rules of both lines. Part 7: saving and loading not repeated after the last small fix, part 5 and the walk to the gate not replayed.
 
+## Parts 9 and 10 (2026-12-25)
+- `DungeonStory` in `DGrade` (menu Build Dungeon Story): subtitles inside the gate, door talk, `Resources/Videos/BossRoom.mp4` (Draft3), the fight and its line. Test Game 9 starts inside the gate.
+- Left as they were, waiting for the user: how the room is sealed, and Old Gulper's sprites. None of the 6 subtitle lines is recorded yet.
+- Tested in one run: all of it in order, the video to its end. NOT tested: skipping the video, dying and coming back, saving and loading in between, walking the whole dungeon to the door, recordings with these subtitles, the new-game prologue after the change in `Prologue.cs`, the two clearing subtitles.
+
 ## Failed on the way
 - Unity's command line stops waiting after 30 s: long builders need `--timeout 280` and to run in the background. Build Town takes minutes.
 - The bread table at x 8.7 cut the bakery off in `routes_check.py`; at 8.95, 8.6 it is clean.
@@ -34,7 +39,7 @@ Words and staging: `Ashford_Script.md` only. State below is kept current; if thi
 - **Doors** open by walking against them, as everywhere in the game. Only the notice and the gate use F.
 - **On the way to her shop** the life bar and hotbar are hidden, because he strolls as in the first part.
 - **Closest face used** where the handoff tables name none. In the dark Elda has only a dark shape for a face.
-- **"Find the boss room"** is done when he comes within 3 tiles of the boss door. That is in `BossRoom.cs`; the scene `DGrade` is untouched. Elda is not there yet (part 9).
+- **"Find the boss room"** is done when he comes within 3 tiles of the boss door. That is in `BossRoom.cs`; see also "Parts 9 and 10".
 
 ## How to reach the scenes
 Tools > OpenWorld > Ashford > Test Game, 0 to 8, then "Load game" in the title. It has its own save, gone when Play stops.

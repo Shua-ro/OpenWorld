@@ -7,14 +7,15 @@ using UnityEngine.UI;
 using UnityEngine.Video;
 
 /// <summary>
-/// The video of a new game: Zones plays it after an empty slot is picked and before the first zone loads.
-/// The video is Resources/Prologue/Prologue_Clean.mp4 and has no words in it; they are drawn here (see Lines).
+/// The video of a new game: Zones plays it after an empty slot is picked and before the first zone loads. Play(path) shows any other one
+/// the same way, without words of its own (the boss room, in DungeonStory).
+/// The video is Resources/Prologue/Prologue_Clean.mp4 and has no words in it; they are drawn here (see PrologueLines).
 /// Holding Esc skips it. If it is missing, broken or stuck, this is logged and the game goes on.
 /// </summary>
 public class Prologue : MonoBehaviour
 {
     // What is said, and when (seconds of the video).
-    static readonly (float from, float to, string text)[] Lines =
+    static readonly (float from, float to, string text)[] PrologueLines =
     {
         (4.8f, 8.7f, "(Can't believe this game is shutting down.)"),
         (9.7f, 12.8f, "(One last run before goodbye.)"),
@@ -37,6 +38,7 @@ public class Prologue : MonoBehaviour
     readonly List<TMP_Text> words = new List<TMP_Text>(); // the outline copies, then the line itself
     VideoPlayer player;
     RenderTexture texture;
+    (float from, float to, string text)[] lines;
     bool seen, ended;
     string problem;
     long lastFrame = -1;
@@ -46,18 +48,24 @@ public class Prologue : MonoBehaviour
     static void ResetOnPlay() => Playing = false;
 
     /// <summary>Plays to the end, or until the player skips. The screen under it must be black.</summary>
-    public static IEnumerator Play()
+    public static IEnumerator Play() => Play(VideoPath, PrologueLines);
+
+    /// <summary>Another video from Resources. The game may be paused meanwhile.</summary>
+    public static IEnumerator Play(string path) => Play(path, new (float, float, string)[0]);
+
+    static IEnumerator Play(string path, (float from, float to, string text)[] lines)
     {
         Prologue show = null;
         Playing = true;
         // Caught: an error must never leave the player on a black screen.
         try
         {
-            var film = Resources.Load<VideoClip>(VideoPath);
-            if (film == null) Debug.LogWarning($"[Prologue] No video at Resources/{VideoPath}: skipped.");
+            var film = Resources.Load<VideoClip>(path);
+            if (film == null) Debug.LogWarning($"[Prologue] No video at Resources/{path}: skipped.");
             else
             {
                 show = new GameObject("Prologue").AddComponent<Prologue>();
+                show.lines = lines;
                 show.Build(film);
             }
         }
@@ -130,6 +138,7 @@ public class Prologue : MonoBehaviour
         player.EnableAudioTrack(0, true);
         player.SetTargetAudioSource(0, sound);
         player.isLooping = false;
+        if (GamePause.IsPaused) player.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime; // or it would stand still
         player.sendFrameReadyEvents = true;
         player.frameReady += (_, _) => seen = true;
         player.loopPointReached += _ => ended = true;
@@ -174,7 +183,7 @@ public class Prologue : MonoBehaviour
 
     void DrawLine(float time)
     {
-        var line = Array.Find(Lines, l => time >= l.from && time < l.to);
+        var line = Array.Find(lines, l => time >= l.from && time < l.to);
         string text = line.text ?? "";
         int letters = Mathf.FloorToInt((time - line.from) * LettersPerSecond);
         foreach (var t in words)

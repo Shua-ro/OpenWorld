@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// The words of a recorded line that is spoken while the game goes on: small, at the bottom of the screen, there exactly as long as the voice.
+/// Without a recording it stays as long as it takes to read. Where two people talk, a name in its own colour stands in front.
 /// Subtitle.Say plays the recording too. A conversation has its own box, so the subtitle goes when one opens. Makes itself the first time.
 /// </summary>
 public class Subtitle : MonoBehaviour
@@ -12,17 +13,35 @@ public class Subtitle : MonoBehaviour
     const float Bottom = 74f, SideRoom = 8f, HeightRoom = 4f, FadeTime = 0.2f; // clear of the bars and the hotbar
     static readonly Color32 Plate = new(14, 16, 24, 170), Ink = new(245, 236, 226, 255);
 
+    const float ShortestTime = 1.5f, TimePerLetter = 0.05f; // without a recording
+
     static Subtitle instance;
 
     CanvasScaler scaler;
     CanvasGroup group;
     RectTransform plate;
     TMP_Text words;
+    float left; // seconds, without a recording
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => instance = null;
 
-    public static void Say(AudioClip voice, string text)
+    /// <summary>A line is being said, or still to be read.</summary>
+    public static bool Showing => Sfx.Speaking || (instance != null && instance.left > 0f);
+
+    /// <summary>The line ends now.</summary>
+    public static void Clear()
+    {
+        Sfx.Hush();
+        if (instance != null) instance.left = 0f;
+    }
+
+    public static void Say(AudioClip voice, string text, string speaker, Color32 color) =>
+        Say(voice, $"<color=#{ColorUtility.ToHtmlStringRGB(color)}>{speaker}</color>  {text}", text.Length);
+
+    public static void Say(AudioClip voice, string text) => Say(voice, text, text.Length);
+
+    static void Say(AudioClip voice, string text, int letters)
     {
         if (instance == null)
         {
@@ -30,7 +49,9 @@ public class Subtitle : MonoBehaviour
             DontDestroyOnLoad(instance.gameObject);
             instance.Build();
         }
+        if (voice == null) Sfx.Hush();
         Sfx.Say(voice);
+        instance.left = voice == null ? ShortestTime + TimePerLetter * letters : 0f;
         instance.words.text = text;
         var size = instance.words.GetPreferredValues(text);
         // Even numbers, so the middle falls on a whole pixel.
@@ -74,6 +95,8 @@ public class Subtitle : MonoBehaviour
     {
         scaler.scaleFactor = Mathf.Max(1, Mathf.Min(Screen.width / 640, Screen.height / 360));
         bool talk = DialogueSystem.Instance != null && DialogueSystem.Instance.IsOpen;
-        group.alpha = talk ? 0f : Mathf.MoveTowards(group.alpha, Sfx.Speaking ? 1f : 0f, Time.unscaledDeltaTime / FadeTime);
+        if (talk || Zones.Travelling) left = 0f;
+        else if (!GamePause.IsPaused) left -= Time.unscaledDeltaTime;
+        group.alpha = talk ? 0f : Mathf.MoveTowards(group.alpha, Showing ? 1f : 0f, Time.unscaledDeltaTime / FadeTime);
     }
 }

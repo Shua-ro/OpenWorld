@@ -39,6 +39,10 @@ public class BossRoom : MonoBehaviour
 
     enum State { Sleeping, Fighting, Won }
     State state;
+
+    /// <summary>The boss is awake and he is in the room.</summary>
+    public bool Fighting => state == State.Fighting;
+
     GameObject run;        // the boss and everything it makes; a new one for every try
     GiantSlime boss;
     Health bossHealth;
@@ -85,6 +89,7 @@ public class BossRoom : MonoBehaviour
                 if (!StoryFlags.Has(Found) && door != null && Vector2.Distance(hero, door.transform.position) < DoorNear) StoryFlags.Set(Found);
                 return;
             }
+            if (StoryScene.Running) return; // DungeonStory brings him in; the fight waits for it
             StoryFlags.Set(Found);
             bool deep = hero.y > floor.yMin + StartDepth;
             bool near = Vector2.Distance(hero, bossSpot) < WakeRange;

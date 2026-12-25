@@ -37,6 +37,7 @@ public static class AshfordTestGame
     [MenuItem(Menu + "6. The morning and the sword", priority = 6)] static void Six() => Play(Town.Shop, EldaShopBuilder.At(12f, 7f), Before, Square, Shop, Night, Morning);
     [MenuItem(Menu + "7. Walk to the gate", priority = 7)] static void Seven() => Play("Village", TownBuilder.At(22f, 10.3f), Before, Square, Shop, Night, Morning, new[] { EldaShopScene.LeftForGate });
     [MenuItem(Menu + "8. The open gate", priority = 8)] static void Eight() => Play("Village", TownBuilder.At(5f, 12f), Before, Square, Shop, Night, Morning, new[] { EldaShopScene.LeftForGate, GateScene.Reached, GateScene.Over });
+    [MenuItem(Menu + "9. Inside the gate", priority = 9)] static void Nine() => Play("DGrade", new Vector2(4.5f, 3.6f), Before, Square, Shop, Night, Morning, new[] { EldaShopScene.LeftForGate, GateScene.Reached, GateScene.Over, ClosedGate.Entered, "Place_DGrade" });
 
     static void Play(string zone, Vector2 at, params string[][] flags)
     {

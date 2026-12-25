@@ -44,6 +44,37 @@ public static class AshfordStoryBuilder
         Debug.Log("[Ashford] Story built.");
     }
 
+    /// <summary>Parts 9 and 10. Of its own in the scene, so building the dungeon again keeps it; if the rooms move, change the places here.</summary>
+    [MenuItem("Tools/OpenWorld/Ashford/Build Dungeon Story")]
+    static void BuildInDungeon()
+    {
+        faces = EldaArtBuilder.AllFaces();
+        MapSorting.InScene("Assets/_Project/Scenes/DungeonScene/DGrade.unity", scene =>
+        {
+            foreach (var old in scene.GetRootGameObjects().Where(g => g.name == "AshfordStory")) Object.DestroyImmediate(old);
+            var root = new GameObject("AshfordStory").transform;
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root.gameObject, scene); // not the open one
+            var s = root.gameObject.AddComponent<DungeonStory>();
+            s.room = Object.FindAnyObjectByType<BossRoom>();
+            s.atEntrance = new Vector2(2.7f, 3.3f);
+            s.atDoor = new Vector2(34.9f, 28.2f);
+            s.insideRoom = new Vector2(s.room.floor.center.x, s.room.floor.yMin + 2.2f);
+            s.withSword = Sword()[4];
+            var elda = TownBuilder.Stand(root, "Elda", s.withSword, s.atEntrance, new Vector4(-0.25f, -0.25f, 0.25f, 0f));
+            EldaShopBuilder.Shadow(elda, "Shadow_Elda", Vector2.zero, 2);
+            s.elda = elda.Find("Sprite").gameObject.AddComponent<NpcSprite>();
+            s.doorTalk = Talk("Ashford_9_Door",
+                ("Elda", "determined", "This must be the boss room."),
+                ("Elda", "sad", "Eight people came in here, and we have not found one of them."),
+                ("You", "serious", "One look. Then you leave."),
+                ("Elda", "unimpressed", "And you?"),
+                ("You", "uneasy", "..."),
+                ("Elda", "anxious", "...Are you planning to die?"));
+        });
+        AssetDatabase.SaveAssets();
+        Debug.Log("[Ashford] Dungeon story built.");
+    }
+
     /// <summary>Replaces "Story" under the town. The town's people must stand already.</summary>
     internal static void Place(Transform town)
     {

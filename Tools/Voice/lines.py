@@ -26,6 +26,8 @@ for f in glob.glob(D+"**/*.asset",recursive=True):
     talks.append((at,name,rows))
 # Voice only, no words on the screen: started by a scene itself.
 talks.append((min(a for a,n,_ in talks if n=="Clearing_Level")+1,"Clearing_AfterScreen",[("You","","(Slimes, XP, a window floating in my face... either I'm in a game, or I really need to sleep more.)"),("You","","(Ow. ...Okay, pinching myself hurts. So it's not the sleep.)")]))
+for name,rows in (("Ashford_9_Entrance",[("You","","(...It's cold.)"),("Elda","","It looks like an E."),("You","","It always does."),("You","","(Every dungeon looks almost the same anyway.)"),("Elda","","Then lead the way. You claim to know this place.")]),("Ashford_10_Fight",[("You","","Sorry. The reward's mine.")])):
+    talks.append((script.find(rows[0][2]),name,rows)) # subtitles, from DungeonStory.cs
 out=[]; have=set(os.path.splitext(x)[0] for x in os.listdir(V) if x.endswith((".mp3",".wav",".ogg"))) if os.path.isdir(V) else set()
 for at,name,rows in sorted(talks):
     for i,(who,face,w) in enumerate(rows):
