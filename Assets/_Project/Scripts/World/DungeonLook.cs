@@ -22,9 +22,9 @@ public class DungeonLook : MonoBehaviour
     public Light2D[] torches = new Light2D[0];
     [Tooltip("Other lamps that light an edge: the altar, the boss door.")]
     public Light2D[] coldLamps = new Light2D[0];
-    [Tooltip("Pillars, barrels, chests, bars: their pictures.")]
+    [Tooltip("Pillars, statues, chests: their pictures.")]
     public SpriteRenderer[] props = new SpriteRenderer[0];
-    [Tooltip("Pictures that are light themselves: the torches.")]
+    [Tooltip("Pictures that are light themselves: torches and fire bowls.")]
     public SpriteRenderer[] flames = new SpriteRenderer[0];
     public ParticleSystem[] dust = new ParticleSystem[0];
     public Material inTheDark, contact, plain;
@@ -43,7 +43,6 @@ public class DungeonLook : MonoBehaviour
     {
         public SpriteRenderer body, over;
         public Transform foot;
-        public SortingGroup group;
         public Light2D glow;
         public float shine, fill;
         public bool edge;
@@ -65,7 +64,12 @@ public class DungeonLook : MonoBehaviour
         spot = Spot();
         Shade();
         foreach (var p in props) if (p != null) { Add(p, 2f, 0f, true); Foot(p.transform.parent, Vector2.zero, p.sprite.bounds.size.x * 0.8f); }
-        foreach (var f in flames) if (f != null) Add(f, 0.5f, 0f, false);
+        foreach (var f in flames)
+        {
+            if (f == null) continue;
+            Add(f, 0.5f, 0f, false);
+            if (f.GetComponentInParent<SortingGroup>() != null) Foot(f.transform.parent, Vector2.zero, f.sprite.bounds.size.x * 0.8f); // it stands on the floor
+        }
         high = GameSettings.HighGraphics;
         Apply();
     }
@@ -151,7 +155,7 @@ public class DungeonLook : MonoBehaviour
         r.sortingLayerName = "FrontObjects"; // over the ground, under everything that stands
         r.transform.localScale = new Vector3(width, Mathf.Min(0.4f, width * 0.38f), 1f);
         r.transform.position = (Vector2)parent.position + at;
-        figures.Add(new Figure { body = parent.GetComponentInChildren<SpriteRenderer>(), foot = r.transform, group = parent.GetComponent<SortingGroup>() });
+        figures.Add(new Figure { body = parent.GetComponentInChildren<SpriteRenderer>(), foot = r.transform });
         footOf[r.transform] = (parent, at);
     }
 
@@ -179,7 +183,7 @@ public class DungeonLook : MonoBehaviour
         {
             var (of, at) = footOf[f.foot];
             f.foot.position = (Vector2)of.position + at;
-            bool show = f.body.enabled && f.body.gameObject.activeInHierarchy && (f.group == null || f.group.sortingOrder >= 0); // below 0: it lies on the floor now
+            bool show = f.body.enabled && f.body.gameObject.activeInHierarchy;
             if (f.foot.gameObject.activeSelf != show) f.foot.gameObject.SetActive(show);
             return;
         }

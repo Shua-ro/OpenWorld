@@ -19,7 +19,6 @@ using UnityEngine.Tilemaps;
 public static class DungeonBuilder
 {
     const string ScenePath = "Assets/_Project/Scenes/DungeonScene/DGrade.unity";
-    const string Stone = "Assets/_Project/Art/Tiles/Dungeon/free D blue.png"; // the old props
     // Our own art. What each cell of dungeon_tiles.png is for: Tools/Redesign/Dungeon/art/INSTALL.md.
     const string Art = "Assets/_Project/Art/World/Dungeon/", Tiles = "Assets/_Project/Tiles/WorldKit/DungeonStone/";
     const string Kit = "Assets/_Project/Tiles/WorldKit";
@@ -45,7 +44,6 @@ public static class DungeonBuilder
 
     static readonly Color StoneLight = new Color(0.34f, 0.41f, 0.51f), ThingLight = new Color(0.80f, 0.85f, 0.93f);
     static readonly Color Torchlight = new Color(1f, 0.62f, 0.34f), AltarLight = new Color(0.35f, 0.8f, 0.9f);
-    static readonly Color DimProp = new Color(0.60f, 0.66f, 0.74f); // stone props share the hero's brighter light
 
     static RectInt Area(int x0, int y0, int x1, int y1) => new RectInt(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
 
@@ -249,25 +247,37 @@ public static class DungeonBuilder
         return pictures[file] = Enumerable.Range(0, columns * rows).Select(i => all[Name(i)]).ToArray();
     }
 
-    static Sprite SheetSprite(int col, int row) => AssetDatabase.LoadAllAssetsAtPath(Stone).OfType<Sprite>()
-        .FirstOrDefault(s => (int)s.rect.x == col * 32 && (int)s.rect.y == 448 - 32 - row * 32);
-
     // ------------------------------------------------------------ what stands in the rooms
 
+    // Things stand along the walls: the middle is for fighting, a way 3 tiles wide stays free, and the boss rushes from wall to wall.
     static void BuildProps(Transform parent)
     {
-        Sprite torch = SheetSprite(10, 8), banner = SheetSprite(10, 7), barrel = SheetSprite(10, 6), pot = SheetSprite(8, 7),
-               skull = SheetSprite(9, 7), bone = SheetSprite(9, 6), pillar = SheetSprite(7, 8);
+        foreach (var at in Torches) Burning(Flat(parent, "Torch", Picture("wall_torch", 8), at + Vector2.down * 0.6f, -60), "wall_torch");
+        foreach (var at in Bowls) Burning(Solid(parent, "FireBowl", Picture("fire_bowl", 8), at, new Vector2(1f, 0.45f)), "fire_bowl");
+        foreach (var at in new Vector2[] { new(31.5f, 42.15f), new(40.5f, 42.15f) }) Flat(parent, "Banner", Picture("banner_wall"), at, -60);
 
-        foreach (var at in Torches) Flat(parent, "Torch", torch, at + new Vector2(0f, 0.4f), -60);
-        foreach (var at in new Vector2[] { new(31.2f, 42.9f), new(40.8f, 42.9f) }) Flat(parent, "Banner", banner, at, -60);
-        foreach (var at in new Vector2[] { new(7.6f, 13.6f), new(26.6f, 20.7f), new(28f, 33.7f) }) Flat(parent, "Skull", skull, at, -60);
-        foreach (var at in new Vector2[] { new(15f, 8.8f), new(38.6f, 20.7f), new(43.5f, 41f) }) Flat(parent, "Bone", bone, at, -60);
+        void Stand(string art, float x, float y, float width, float deep) => Solid(parent, art, Picture(art), new Vector2(x, y), new Vector2(width, deep));
+        Stand("statue", 4.5f, 14.2f, 1.1f, 0.5f);          // the first corner: between its two torches
+        Stand("pillar", 17f, 9.4f, 0.8f, 0.4f);            // the hall
+        Stand("pillar_broken", 22f, 9.4f, 1f, 0.45f);
+        Stand("rubble", 14.95f, 8.2f, 1.5f, 0.5f);
+        Stand("crystals", Crystals.x, Crystals.y, 0.7f, 0.35f);
+        Stand("bowl_unlit", -1.8f, 20.9f, 1f, 0.45f);      // west side room
+        Stand("bars_broken", 34.5f, 11.3f, 3.6f, 0.4f);    // east side room: once a cell
+        Flat(parent, "Chain", Picture("chain"), new Vector2(33.6f, 9.2f), -60);
+        Stand("banner_stand", 20.9f, 24.8f, 0.6f, 0.3f);   // the third corner
+    }
 
-        foreach (var at in new Vector2[] { new(17f, 9.4f), new(22f, 9.4f) }) // none in the boss room: it rushes from wall to wall
-            Solid(parent, "Pillar", pillar, at, new Vector2(0.95f, 0.45f), DimProp);
-        foreach (var at in new Vector2[] { new(35.5f, 11.1f), new(36.4f, 11.2f), new(36.4f, 10.3f), new(-1.6f, 21.1f) }) Solid(parent, "Barrel", barrel, at, new Vector2(0.45f, 0.3f), DimProp);
-        Solid(parent, "Pot", pot, new Vector2(34.6f, 11.3f), new Vector2(0.4f, 0.25f), DimProp);
+    static readonly Vector2[] Bowls = { new(33f, 20.4f), new(39f, 20.4f) }; // the safe room
+    static readonly Vector2 Crystals = new(24.4f, 14.9f);
+
+    // Each fire starts at its own picture, or they would all move alike.
+    static void Burning(SpriteRenderer fire, string art)
+    {
+        var loop = fire.gameObject.AddComponent<SpriteLoop>();
+        loop.frames = Pictures(art, 8);
+        loop.pace = 1.25f;
+        loop.anyStart = true;
     }
 
     // The wall behind each torch starts 2 tiles above the floor's top row.
@@ -278,25 +288,26 @@ public static class DungeonBuilder
         new(29.5f, 42.8f), new(33.5f, 42.8f), new(38.5f, 42.8f), new(42.5f, 42.8f),
     };
 
-    static void Flat(Transform parent, string name, Sprite sprite, Vector2 at, int order)
+    static SpriteRenderer Flat(Transform parent, string name, Sprite sprite, Vector2 at, int order)
     {
         var r = new GameObject(name).AddComponent<SpriteRenderer>();
         r.transform.SetParent(parent, false);
         r.transform.position = at;
         r.sprite = sprite;
         r.sortingOrder = order;
+        return r;
     }
 
     // The root sits at the prop's feet, so the hero walks behind and in front of it.
-    static void Solid(Transform parent, string name, Sprite sprite, Vector2 feet, Vector2 collider, Color tint)
+    static SpriteRenderer Solid(Transform parent, string name, Sprite sprite, Vector2 feet, Vector2 collider)
     {
         var root = new GameObject(name);
         root.transform.SetParent(parent, false);
         root.transform.position = feet;
-        Standing(root, sprite).color = tint;
         var box = root.AddComponent<BoxCollider2D>();
         box.size = collider;
         box.offset = new Vector2(0f, collider.y / 2f);
+        return Standing(root, sprite);
     }
 
     /// <summary>A sprite standing on this object's position, sorted by it.</summary>
@@ -306,17 +317,10 @@ public static class DungeonBuilder
         group.sortingLayerName = "Players";
         var r = new GameObject("Sprite").AddComponent<SpriteRenderer>();
         r.transform.SetParent(root.transform, false);
-        r.transform.localPosition = new Vector3(-sprite.bounds.center.x, -Bottom(sprite), 0f);
+        r.transform.localPosition = new Vector3(-sprite.bounds.center.x, -sprite.bounds.min.y, 0f);
         r.sprite = sprite;
         r.sortingLayerName = "Players";
         return r;
-    }
-
-    // Barrel (57) and pot (62) have empty space under the picture: stand on the picture itself.
-    static float Bottom(Sprite sprite)
-    {
-        float gap = sprite.name switch { "free D_57" => 3f / 32f, "free D_62" => 7f / 32f, _ => 0f };
-        return sprite.bounds.min.y + gap;
     }
 
     static void BuildThings(Transform parent)
@@ -425,18 +429,23 @@ public static class DungeonBuilder
         look.stone = Global(parent, "Stone light", StoneLight, SortingLayer.layers.Where(l => stone.Contains(l.name)));
         look.things = Global(parent, "Things light", ThingLight, SortingLayer.layers.Where(l => !stone.Contains(l.name)));
         // In front of the wall, so the pool lies on the floor.
-        look.torches = Torches.Select(at => Point(parent, "Torchlight", at + Vector2.down * 0.9f, Torchlight, 1.2f, 5.5f)).ToArray();
+        look.torches = Torches.Select(at => at + Vector2.down * 0.9f).Concat(Bowls.Select(at => at + Vector2.up * 0.6f))
+            .Select(at => Point(parent, "Torchlight", at, Torchlight, 1.2f, 5.5f)).ToArray();
         look.coldLamps = new[]
         {
             Point(parent, "Altar light", Altar, AltarLight, 0.55f, 4.5f),
             Point(parent, "Boss door light", new Vector2(BossDoor.center.x, BossDoor.y + 0.5f), AltarLight, 0.4f, 5f), // faint: something is behind it
+            Point(parent, "Crystal light", Crystals + Vector2.up * 0.4f, AltarLight, 0.8f, 1.8f),
         };
         look.dust = Torches.Select(at => Dust(parent, at + Vector2.down * 1.2f)).ToArray();
 
         var scene = parent.gameObject.scene.GetRootGameObjects().Where(g => g.name is "DungeonProps" or "DungeonThings").ToList();
-        look.flames = scene.SelectMany(g => g.GetComponentsInChildren<SpriteRenderer>()).Where(x => x.name == "Torch").ToArray();
-        look.props = scene.SelectMany(g => g.GetComponentsInChildren<SortingGroup>()).Where(g => g.name is "Pillar" or "Barrel" or "Pot" or "Body" or "Post" or "Iron" or "BossDoor")
-            .Select(g => g.transform.Find("Sprite")).Where(t => t != null).Select(t => t.GetComponent<SpriteRenderer>()).ToArray();
+        bool Burns(SpriteRenderer r) => r.GetComponent<SpriteLoop>() != null && r.GetComponentInParent<ItemPickup>() == null;
+        look.flames = scene.SelectMany(g => g.GetComponentsInChildren<SpriteRenderer>()).Where(Burns).ToArray();
+        // Everything that stands: all of DungeonProps and the chests. Not the gates and the great door: thin iron would be all edge and glow.
+        look.props = scene.SelectMany(g => g.GetComponentsInChildren<SortingGroup>())
+            .Where(g => g.transform.parent.name == "DungeonProps" || g.name == "Body")
+            .Select(g => g.transform.Find("Sprite")).Where(t => t != null).Select(t => t.GetComponent<SpriteRenderer>()).Except(look.flames).ToArray();
         look.inTheDark = Mat("InTheDark", "OpenWorld/In The Dark");
         look.contact = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/VFX/GroundShadow.mat");
         look.plain = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
@@ -468,7 +477,7 @@ public static class DungeonBuilder
         emission.rateOverTime = 2f;
         var shape = p.shape;
         shape.shapeType = ParticleSystemShapeType.Box;
-        shape.scale = new Vector3(3.5f, 2.4f, 0f);
+        shape.scale = new Vector3(1.8f, 2.4f, 0f);
         var move = p.velocityOverLifetime;
         move.enabled = true;
         move.space = ParticleSystemSimulationSpace.World;

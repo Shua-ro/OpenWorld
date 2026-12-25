@@ -10,7 +10,13 @@ public class SpriteLoop : MonoBehaviour
     [Tooltip("Stays put while its parent bobs up and down.")]
     public bool holdStill;
 
+    [Tooltip("1 = 8 pictures per second.")]
+    public float pace = 1f;
+    [Tooltip("Starts at a random picture, so that many of them don't move alike.")]
+    public bool anyStart;
+
     SpriteRenderer body;
+    float ahead;
     Vector3 place;
 
     public static Sprite At(Sprite[] frames, float time) => frames[(int)(time * Speed) % frames.Length];
@@ -18,13 +24,14 @@ public class SpriteLoop : MonoBehaviour
     void Start()
     {
         body = GetComponent<SpriteRenderer>();
+        if (anyStart) ahead = Random.value * 60f;
         // A dropped item may still be flying to its place.
         place = transform.parent != null && transform.parent.TryGetComponent(out ItemPickup item) ? item.Home + transform.localPosition : transform.position;
     }
 
     void LateUpdate()
     {
-        body.sprite = At(frames, Time.time);
+        body.sprite = At(frames, Time.time * pace + ahead);
         if (holdStill) transform.position = place;
     }
 }
