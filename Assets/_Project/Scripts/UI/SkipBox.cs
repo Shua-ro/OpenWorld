@@ -6,6 +6,7 @@ using UnityEngine.UI;
 /// <summary>
 /// Skipping a part of the story. While a part can be skipped, a small [Esc] Skip stands in the corner. Esc stops everything and asks:
 /// what happens in this part, in two or three sentences, then Keep watching or Skip.
+/// A part that counts for somebody's affinity has a heart beside the Esc; the first time in a game the question also says what skipping costs.
 /// StoryScene.Skippable does the rest; scenes only write the summary. Makes itself the first time.
 /// </summary>
 public class SkipBox : MonoBehaviour
@@ -19,12 +20,15 @@ public class SkipBox : MonoBehaviour
 
     UnityEngine.Object owner; // the scene that offers it. Gone = nothing to skip any more
     string summary;
+    AffinityData costs;       // who likes him less for skipping it: null = nobody
+    const string Warned = "Affinity_Warned";
     bool accepted;
 
     CanvasScaler scaler;
     CanvasGroup hint;
-    GameObject window;
-    RectTransform box;
+    GameObject window, heart, warning;
+    RectTransform box, corner, key;
+    TMP_Text lose, need;
     TMP_Text words;
     TMP_FontAsset font;
     readonly RectTransform[] buttons = new RectTransform[2]; // 0 keep watching, 1 skip
@@ -41,7 +45,7 @@ public class SkipBox : MonoBehaviour
     /// <summary>The player said yes.</summary>
     public static bool Accepted => instance != null && instance.accepted;
 
-    public static void Offer(UnityEngine.Object owner, string summary)
+    public static void Offer(UnityEngine.Object owner, string summary, AffinityData costs = null)
     {
         if (instance == null)
         {
@@ -51,6 +55,10 @@ public class SkipBox : MonoBehaviour
         }
         instance.owner = owner;
         instance.summary = summary;
+        instance.costs = costs;
+        instance.heart.SetActive(costs != null);
+        instance.corner.sizeDelta = new Vector2(costs != null ? 80f : 66f, 20f);
+        instance.key.anchoredPosition = new Vector2(costs != null ? 17f : 3f, 0f);
         instance.accepted = false;
     }
 
@@ -84,10 +92,18 @@ public class SkipBox : MonoBehaviour
 
     void Open()
     {
+        bool warn = costs != null && !StoryFlags.Has(Warned);
+        warning.SetActive(warn);
+        if (warn)
+        {
+            StoryFlags.Set(Warned);
+            lose.text = $"If you skip, you lose affinity with {costs.displayName}.";
+            need.text = $"You need it to get quests about {costs.displayName}.";
+        }
         words.text = summary;
         float high = Mathf.Ceil(words.GetPreferredValues(summary, Wide - Side * 2f, 0f).y);
         words.rectTransform.sizeDelta = new Vector2(Wide - Side * 2f, high);
-        box.sizeDelta = new Vector2(Wide, Mathf.Ceil((high + 116f) / 2f) * 2f);
+        box.sizeDelta = new Vector2(Wide, Mathf.Ceil((high + (warn ? 156f : 116f)) / 2f) * 2f);
         hint.alpha = 0f;
         window.SetActive(true);
         GamePause.Request(this);
@@ -129,11 +145,13 @@ public class SkipBox : MonoBehaviour
         gameObject.AddComponent<GraphicRaycaster>(); // the dark back catches clicks meant for what is under it
         font = Array.Find(Resources.FindObjectsOfTypeAll<TMP_FontAsset>(), f => f.name.StartsWith("monogram"));
 
-        var corner = Box("Hint", transform, Vector2.one, new Vector2(-10f, -10f), new Vector2(66f, 20f), new Color32(28, 30, 38, 170));
+        corner = Box("Hint", transform, Vector2.one, new Vector2(-10f, -10f), new Vector2(66f, 20f), new Color32(28, 30, 38, 170));
         hint = corner.gameObject.AddComponent<CanvasGroup>();
         hint.alpha = 0f;
         hint.blocksRaycasts = false;
-        var key = Box("Key", corner, new Vector2(0f, 0.5f), new Vector2(3f, 0f), new Vector2(26f, 14f), Cream);
+        heart = Box("Heart", corner, new Vector2(0f, 0.5f), new Vector2(4f, 0f), new Vector2(9f, 8f), Color.white).gameObject;
+        heart.GetComponent<Image>().sprite = PixelUI.Heart(true);
+        key = Box("Key", corner, new Vector2(0f, 0.5f), new Vector2(3f, 0f), new Vector2(26f, 14f), Cream);
         Text(key, "Esc", Middle, Vector2.zero, new Vector2(26f, 14f), Ink);
         Text(corner, "Skip", new Vector2(1f, 0.5f), new Vector2(-3f, 0f), new Vector2(32f, 14f), Cream);
 
@@ -155,6 +173,14 @@ public class SkipBox : MonoBehaviour
         words = Text(box, "", Top, new Vector2(0f, -52f), new Vector2(Wide - Side * 2f, 48f), Cream);
         words.alignment = TextAlignmentOptions.TopLeft;
         words.textWrappingMode = TextWrappingModes.Normal;
+
+        var row = Box("Warning", box, Bottom, new Vector2(0f, 44f), new Vector2(Wide - 28f, 32f), new Color32(52, 32, 46, 255));
+        warning = row.gameObject;
+        var small = Box("Heart", row, new Vector2(0f, 0.5f), new Vector2(8f, 0f), new Vector2(9f, 8f), Color.white);
+        small.GetComponent<Image>().sprite = PixelUI.Heart(true);
+        lose = Text(row, "", new Vector2(0f, 1f), new Vector2(24f, -2f), new Vector2(280f, 14f), GainBox.Rose);
+        need = Text(row, "", new Vector2(0f, 0f), new Vector2(24f, 2f), new Vector2(280f, 14f), new Color32(250, 214, 222, 255));
+        lose.alignment = need.alignment = TextAlignmentOptions.Left;
 
         for (int i = 0; i < 2; i++)
         {

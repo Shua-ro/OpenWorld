@@ -46,8 +46,8 @@ public class PlayerStats : MonoBehaviour
     /// <summary>The same against a boss, where boss damage counts too.</summary>
     public float DamageToBoss => Damage + gear.bossDamage;
     public float CritMultiplier => CritMultiplierFor(gear);
-    /// <summary>Walking speed multiplier from skills and gear.</summary>
-    public float MoveSpeed => 1f + Tree(Mod.MoveSpeed) + gear.moveSpeed;
+    /// <summary>Walking speed multiplier from skills, gear and titles.</summary>
+    public float MoveSpeed => 1f + Tree(Mod.MoveSpeed) + gear.moveSpeed + Titles.MoveSpeed;
     /// <summary>How much likelier mana stones are: 0.1 = a tenth.</summary>
     public static float StoneFind => Instance != null ? Instance.gear.stoneFind : 0f;
     /// <summary>What the lines on everything worn add up to.</summary>

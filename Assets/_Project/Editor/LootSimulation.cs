@@ -14,7 +14,7 @@ public static class LootSimulation
         var text = new StringBuilder();
         Kills(text, "Forest slime", LootRules.Slime, "WorldMap", kills);
         Kills(text, "Dungeon slime", LootRules.Slime, "DGrade", kills);
-        Kills(text, "Old Gulper (the 40-win rule left out)", LootRules.OldGulper, "DGrade", kills);
+        Kills(text, "Old Gulper (the rule that makes the Tooth certain left out)", LootRules.OldGulper, "DGrade", kills);
 
         var lines = new List<ItemLine>();
         Item sword = ItemLookup.GearOf(Grade.D)[0];

@@ -18,12 +18,19 @@ public class BossRoom : MonoBehaviour
     [Tooltip("Remembered once beaten: the first win gives more.")]
     public string beatenFlag = "Boss_OldGulper";
 
+    // Never lost here before. The flag he gets for it also gives the title (Titles) and affinity with Elda (Resources/Affinity).
+    string LostFlag => beatenFlag + "_Lost";
+    string FirstTryFlag => beatenFlag + "_FirstTry";
+    bool IsFirstTry => !StoryFlags.Has(beatenFlag) && !StoryFlags.Has(LostFlag);
+
     /// <summary>He has stood at its door once (the quest step "Find the boss room").</summary>
     public const string Found = "Ashford_BossRoomDoor";
     const float DoorNear = 3f; // tiles from the middle of the doorway, seen from outside
 
     [Header("Reward")]
     public int firstExp = 300, laterExp = 150;
+    [Tooltip("Instead, if he wins without ever having lost here: from level 1 to 8. The Unique is certain then, too.")]
+    public int firstTryExp = 3600;
     [Tooltip("Dropped every time: see LootRules.")]
     public Mob mob = Mob.OldGulper;
     [Tooltip("On top of that, only the first time.")]
@@ -101,6 +108,7 @@ public class BossRoom : MonoBehaviour
         }
         else if (state == State.Fighting)
         {
+            if (RespawnManager.IsDying) StoryFlags.Set(LostFlag); // at once: quitting on the death screen changes nothing
             if (!inside && hero.y < floor.yMin - 0.3f)
             {
                 EndFight();
@@ -121,7 +129,7 @@ public class BossRoom : MonoBehaviour
         Follow(cameraSpot);
         ShowDoor(true);
         if (BossBar.Instance != null) BossBar.Instance.Show(bossName, bossHealth, boss.secondPhase, boss.lastPhase);
-        bossHealth.expWhenKilled = StoryFlags.Has(beatenFlag) ? laterExp : firstExp;
+        bossHealth.expWhenKilled = IsFirstTry ? firstTryExp : StoryFlags.Has(beatenFlag) ? laterExp : firstExp;
         boss.Wake();
         Sfx.Play(Sound.BossWake); // boss music would start here
     }
@@ -161,13 +169,15 @@ public class BossRoom : MonoBehaviour
     {
         LootRules.Table table = LootRules.Of(mob);
         var save = SaveGame.Instance;
-        var loot = Loot.Roll(table, Zones.Current, uniqueNow: save.WinsWithoutTooth + 1 >= table.uniqueBy, stoneFind: PlayerStats.StoneFind);
+        bool firstTry = IsFirstTry;
+        var loot = Loot.Roll(table, Zones.Current, uniqueNow: firstTry || save.WinsWithoutTooth + 1 >= table.uniqueBy, stoneFind: PlayerStats.StoneFind);
         save.WinsWithoutTooth = loot.Exists(l => l.item.itemName == table.unique) ? 0 : save.WinsWithoutTooth + 1;
 
         if (!StoryFlags.Has(beatenFlag))
             foreach (var prefab in firstLoot)
                 if (prefab != null && prefab.TryGetComponent(out ItemPickup first))
                     loot.Add(new Loot.Found { item = first.item.IsGear ? first.item.Copy() : first.item, count = 1 });
+        if (firstTry) StoryFlags.Set(FirstTryFlag);
         StoryFlags.Set(beatenFlag);
         save.Soon(); // the flag only saves the first time
 

@@ -3,16 +3,16 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Tab buttons for the inventory window (Bag / Stats / Craft): shows one page at a time.
+/// Tab buttons for the inventory window (Bag / Stats / Craft / Bonds): shows one page at a time.
 /// Built by Tools > OpenWorld > Build Inventory UI; tabs[i] opens pages[i].
 /// </summary>
 public class InventoryTabs : MonoBehaviour
 {
-    public const int Bag = 0, Stats = 1, Craft = 2;
+    public const int Bag = 0, Stats = 1, Craft = 2, Bonds = 3;
 
     public Button[] tabs;
     public GameObject[] pages;
-    [Tooltip("Shown on every tab but Craft.")]
+    [Tooltip("Only on Bag and Stats.")]
     public GameObject equipmentPanel;
     public TMP_Text title;
     [Tooltip("Unspent points on the Stats tab: hidden while that tab is open.")]
@@ -42,7 +42,7 @@ public class InventoryTabs : MonoBehaviour
         Current = index;
         if (equipmentPanel != null) equipmentPanel.SetActive(index == Bag || index == Stats);
         if (statsBadge != null) statsBadge.SetActive(index != Stats);
-        if (title != null) title.text = index == Stats ? "CHARACTER" : "INVENTORY";
+        if (title != null) title.text = index == Stats ? "CHARACTER" : index == Bonds ? "BONDS" : "INVENTORY";
         // Looked at: the HUD stops asking until the next level.
         if (index == Stats && PlayerStats.Instance != null) PlayerStats.Instance.MarkHintSeen();
 

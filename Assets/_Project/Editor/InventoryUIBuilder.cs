@@ -141,7 +141,7 @@ public static partial class InventoryUIBuilder
 
         // ---- equipment (shared by Bag and Stats)
         var equipPanel = Img("EquipmentPanel", window, "Panel_2", 14, 58, 176, 206, true);
-        Label("Label", equipPanel, "EQUIPMENT", 0, 7, 176, 12, 9, Ink, TextAlignmentOptions.Center);
+        var heading = Label("Label", equipPanel, "EQUIPMENT", 0, 7, 176, 12, 9, Ink, TextAlignmentOptions.Center);
         var portrait = NewRect("Portrait", equipPanel);
         var portraitImage = portrait.gameObject.AddComponent<Image>();
         HeroArtBuilder.FitPicture(portraitImage);
@@ -160,7 +160,9 @@ public static partial class InventoryUIBuilder
         Slot("Amulet", equipSlots, 108, 146, "amulet");
 
         var levelLine = Label("Level", equipPanel, "LEVEL 1", 0, 186, 176, 16, 9, Ink, TextAlignmentOptions.Center);
-        root.AddComponent<InventoryStatsView>().text = levelLine;
+        var statsView = root.AddComponent<InventoryStatsView>();
+        statsView.text = levelLine;
+        statsView.heading = heading;
 
         // ---- bag page
         var bagPage = NewRect("BagPage", window);
@@ -176,9 +178,13 @@ public static partial class InventoryUIBuilder
         // ---- craft page
         var craftPage = BuildCraftPage(window, equipment);
 
+        // ---- bonds page
+        var bondsTab = Tab("TabBonds", window, "Bonds", InventoryTabs.Bonds, false);
+        var bondsPage = BuildBondsPage(window);
+
         var tabs = window.gameObject.AddComponent<InventoryTabs>();
-        tabs.tabs = new[] { bagTab.gameObject.AddComponent<Button>(), statsTab.gameObject.AddComponent<Button>(), craftTab.gameObject.AddComponent<Button>() };
-        tabs.pages = new[] { bagPage.gameObject, statsPage, craftPage };
+        tabs.tabs = new[] { bagTab.gameObject.AddComponent<Button>(), statsTab.gameObject.AddComponent<Button>(), craftTab.gameObject.AddComponent<Button>(), bondsTab.gameObject.AddComponent<Button>() };
+        tabs.pages = new[] { bagPage.gameObject, statsPage, craftPage, bondsPage };
         tabs.equipmentPanel = equipPanel.gameObject;
         tabs.title = titleText;
         // At the top right corner of the tab.
@@ -187,6 +193,7 @@ public static partial class InventoryUIBuilder
         tabs.inactiveSprite = Load("Tab_Btn_2");
         statsPage.SetActive(false);
         craftPage.SetActive(false);
+        bondsPage.SetActive(false);
 
         // ---- hotbar (bottom centre, always visible)
         var bar = NewRect("Hotbar", rootRect);

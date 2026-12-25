@@ -52,6 +52,13 @@ Forge adds what it did not test. Temper ticks what it saw working.
 - Tomes in the bag, dropped, picked up, saved and loaded; two of the same tome share the cooldown; tooltip fits.
 - Sounds: not too loud together. Heavy push never puts a slime inside a wall.
 
+## First-try rewards, affinity, titles
+- Real playthrough: watch all talks in the shop, sleep: +50 box in the morning. Skip one: no box, no heart in the talks after it, Bonds shows 0.
+- Warning only once per saved game, also after loading; heart on the four shop talks, none at the gate.
+- Beat Old Gulper for real on the first try; also die in phase 3, die together with him, quit in the middle.
+- Save and load after winning: title, speed, points stay and no box comes again.
+- Bonds page before meeting Elda; box over a talk, over the bag and in a small window.
+
 ## Mana stones and materials
 - [x] All eleven: on the ground, stacking, bag, hotbar, saving, one dropped on the ground (2026-12-23)
 - [ ] S stone: its light sorts correctly with the hero in front of and behind it; seen in the dungeon

@@ -213,6 +213,14 @@ The list on the right, a bit above the middle of the screen (`QuestTracker.FromT
 - `UI/SpotMarkers` is the only thing that draws arrows. It takes them from the active steps: one for each goal that is still open and has a target. If the target is in another zone, the arrow points at an open `Door` that leads straight there; if there is none, no arrow.
 - `QuestTarget` (an id and an offset) goes on the thing or person the arrow points at. It counts only while it is switched on. In Ashford and the shop `AshfordStoryBuilder` places them, because building the town again replaces everything under it.
 
+### Affinity and titles (`Affinity/`, `Player/Titles.cs`)
+- **Affinity** works like the quests: one `AffinityData` asset per person in `Resources/Affinity`, and `Affinity.Of("Elda")` adds up the rewards whose story flag is set. Nothing else is saved, points never go down. New person or reward: only the asset.
+- Reaching a step sets `Affinity_(id)_(step)`, for example `Affinity_Elda_Trusted` (400): a quest starts with it through `startsWith`.
+- `StoryScene.Skippable(..., costs: Affinity.Elda)` marks a talk that counts: a heart beside "Esc Skip" and, once per saved game, a warning in `SkipBox`. Skipping one sets `Affinity_Elda_Skipped`; without it `EldaShopScene` sets `Affinity_Elda_Listened` after the night (+50).
+- **Titles** are rows in `Titles.All`: a story flag, a name, a bonus that always works. The last one owned stands over the equipment in the bag window.
+- `UI/GainBox.cs` shows both at the top of the screen, one after the other. The page in the bag window is `UI/BondsScreen.cs`; **Tools > OpenWorld > Build Bonds Tab** builds the tab.
+- **First try on Old Gulper** (`BossRoom.IsFirstTry`): never died in the fight before. Then the Unique is certain, `firstTryExp` counts, and `Boss_OldGulper_FirstTry` is set, which gives the title and +30 with Elda. Dying sets `Boss_OldGulper_Lost` at once. Quitting the game in the middle is not a loss.
+
 ### Hero art
 **Tools > OpenWorld > Build Hero Art** (`Editor/HeroArtBuilder.cs`) takes the sheets in `Tools/Redesign/Swordsman_Game` (96x96 cells, 48 pixels per unit, `Body` without a sword and one sheet per sword) into `Art/Character/Hero`, the player's animation clips, the four weapon prefabs, the player and the title and inventory pictures. The sword is its own sprite, `HeldSword`, which shows the cell with the same number as the body's: `WeaponData.handSprites`, empty means the plain sword. A new weapon needs its sheet in the builder's lists. The old `Swordsman_lvl3_*` sheets are not used any more.
 

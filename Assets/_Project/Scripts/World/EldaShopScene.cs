@@ -162,13 +162,13 @@ public class EldaShopScene : StoryScene
         {
             if (!LampIsOut)
             {
-                yield return Skippable(PartFive(), TeaSummary);
+                yield return Skippable(PartFive(), TeaSummary, costs: Affinity.Elda);
                 if (Skipped)
                 {
                     TeaIsServed();
                     yield return ScreenFade.To(0f, 0.5f);
                 }
-                yield return Skippable(ProveIt(), ProofSummary);
+                yield return Skippable(ProveIt(), ProofSummary, costs: Affinity.Elda);
                 room.outside = 0f;
                 StoryFlags.Set(LampOut); // every flag only now: a save made before starts the part again
                 if (Skipped)
@@ -180,7 +180,7 @@ public class EldaShopScene : StoryScene
                 }
             }
             if (NoticeDue) yield return HeLooksAround();
-            yield return Skippable(PartsSixAndSeven(), NoticeSummary);
+            yield return Skippable(PartsSixAndSeven(), NoticeSummary, costs: Affinity.Elda);
             StoryFlags.Set(Over); // before Rest(): the notice stays off the wall
             Rest();
             ShowHero();
@@ -192,10 +192,11 @@ public class EldaShopScene : StoryScene
         }
         if (NightDue)
         {
-            yield return Skippable(Night(), NightSummary);
+            yield return Skippable(Night(), NightSummary, costs: Affinity.Elda);
             yield return ScreenFade.To(1f, 1f);
             LieDown(true); // the save keeps this place
             StoryFlags.Set(Slept);
+            if (!StoryFlags.Has(Affinity.SkippedFlag(Affinity.Elda))) StoryFlags.Set(Affinity.ListenedFlag(Affinity.Elda)); // shown as soon as it is light
             yield return Wait(0.7f);
         }
         yield return Careful(Morning());

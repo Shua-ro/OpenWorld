@@ -100,17 +100,20 @@ public abstract class StoryScene : MonoBehaviour
     readonly List<Coroutine> beside = new List<Coroutine>();
 
     /// <summary>Like Careful, but Esc asks whether to skip it (<see cref="SkipBox"/>). summary: what he misses, in two or three sentences.
-    /// black: false = only the words are cut, the picture stays as it is.</summary>
-    protected IEnumerator Skippable(IEnumerator part, string summary, bool black = true)
+    /// black: false = only the words are cut, the picture stays as it is. costs: whose affinity is lost by skipping (an <see cref="AffinityData"/> id).</summary>
+    protected IEnumerator Skippable(IEnumerator part, string summary, bool black = true, string costs = null)
     {
+        // Lost already: the heart would promise something.
+        var person = costs == null || StoryFlags.Has(Affinity.SkippedFlag(costs)) ? null : Affinity.Find(costs);
         Skipped = false;
         beside.Clear();
-        SkipBox.Offer(this, summary);
+        SkipBox.Offer(this, summary, person);
         var run = Held(part);
         while (!SkipBox.Accepted && run.MoveNext()) yield return run.Current;
         Skipped = SkipBox.Accepted;
         SkipBox.Withdraw();
         if (!Skipped) yield break;
+        if (person != null) StoryFlags.Set(Affinity.SkippedFlag(person.id));
         foreach (var one in beside) if (one != null) StopCoroutine(one);
         if (DialogueSystem.Instance.IsOpen) DialogueSystem.Instance.QuitDialogue();
         if (Hero != null) Hero.Movement.Lead(Vector2.zero);

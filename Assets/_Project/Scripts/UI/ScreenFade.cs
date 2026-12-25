@@ -27,6 +27,9 @@ public class ScreenFade : MonoBehaviour
         return instance;
     }
 
+    /// <summary>Mostly black: nothing can be read now.</summary>
+    public static bool IsDark => instance != null && instance.black.color.a > 0.5f;
+
     public static void Set(float alpha)
     {
         var f = Get();

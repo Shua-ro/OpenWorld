@@ -63,8 +63,8 @@ public static class LootRules
         rarity = new Odds { magic = 55f, rare = 8f },
         grade = Grade.D,
         unique = "GulpersTooth",
-        uniqueChance = 2f,
-        uniqueBy = 40,
+        uniqueChance = 0.5f, // very hard to farm: it is the prize for beating him on the first try, see BossRoom
+        uniqueBy = 200,
     };
 
     public static Table Of(Mob mob) => mob == Mob.OldGulper ? OldGulper : Slime;
