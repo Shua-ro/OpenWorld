@@ -166,10 +166,10 @@ public class EldaShopScene : StoryScene
         if (NightDue)
         {
             yield return Careful(Night());
-            yield return ScreenFade.To(1f, 1.8f);
+            yield return ScreenFade.To(1f, 1f);
             LieDown(true); // the save keeps this place
             StoryFlags.Set(Slept);
-            yield return Wait(1.6f);
+            yield return Wait(0.7f);
         }
         yield return Careful(Morning());
         ScreenFade.Set(0f);
@@ -590,7 +590,7 @@ public class EldaShopScene : StoryScene
             if ((Vector2)Her.position != atLamps[i]) yield return Walk(atLamps[i], Calm);
             elda.look = i == 0 ? Vector2.down : Vector2.up;
             Pose(null);
-            yield return Wait(0.6f);
+            yield return Wait(0.3f);
             bool last = i == atLamps.Length - 1;
             for (float t = 0f; t < 0.25f; t += Time.unscaledDeltaTime)
             {
@@ -600,14 +600,14 @@ public class EldaShopScene : StoryScene
             }
             room.lampsOut = i + 1;
             if (last) her.color = InTheDark;
-            yield return Wait(0.7f);
+            yield return Wait(0.35f);
         }
         foreach (var to in toChair) yield return Walk(to, Calm);
         elda.look = Vector2.down;
         Pose(sitting);
         while (!lies) yield return null;
 
-        yield return Silence(1.5f);
+        yield return Silence(0.8f);
         yield return Say(hourTalk);
         // Awake, both of them.
         for (int i = 0; i < darkTalks.Length; i++)
@@ -615,24 +615,24 @@ public class EldaShopScene : StoryScene
             yield return Silence(DarkSilences[i]);
             yield return Say(darkTalks[i]);
         }
-        yield return Silence(1.8f);
+        yield return Silence(0.6f);
         sleeper.sprite = sleeperFrames[0];
-        yield return Silence(1.8f);
+        yield return Silence(0.6f);
         Vector3 lying = sleeper.transform.localPosition;
-        for (int i = 0; i < 3; i++) // he shivers
+        for (int i = 0; i < 2; i++) // he shivers
         {
             foreach (int x in new[] { 1, 0, 1, 0 })
             {
                 sleeper.transform.localPosition = lying + Vector3.right * (x * Pixel * people);
                 yield return Wait(0.07f);
             }
-            yield return Wait(0.75f);
+            yield return Wait(0.6f);
         }
-        yield return Silence(1f);
+        yield return Silence(0.4f);
     }
 
     static readonly Color InTheDark = new Color(0.07f, 0.07f, 0.12f); // only a shape
-    static readonly float[] DarkSilences = { 1.5f, 3.6f, 3f, 3.8f };
+    static readonly float[] DarkSilences = { 0.8f, 1.3f, 1f, 1.4f };
 
     IEnumerator HeLiesDown(System.Action done)
     {
@@ -678,8 +678,8 @@ public class EldaShopScene : StoryScene
         LieDown(true);
         elda.look = Vector2.down;
         yield return Wait(0.3f);
-        yield return ScreenFade.To(0f, 2.2f); // a loaded game is there already
-        yield return Silence(2f);
+        yield return ScreenFade.To(0f, 1.4f); // a loaded game is there already
+        yield return Silence(0.8f);
         yield return Frames((1, 1f), (0, 0.15f), (1, 1.2f));
         blanket.enabled = false;
         heap.enabled = true;
