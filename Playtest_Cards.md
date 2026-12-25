@@ -20,3 +20,4 @@ Status: To do, Doing, Check (fixed, the user has not seen it yet), Done (the use
 ## Backlog
 
 - Old Gulper: does closing the game in the middle of the fight count as a loss? Today it does not.
+- Dropping with G beside a warp stone lands the item on the stone; it can then only be taken from below.
