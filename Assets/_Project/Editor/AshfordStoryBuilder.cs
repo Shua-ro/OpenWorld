@@ -61,6 +61,7 @@ public static class AshfordStoryBuilder
             s.insideRoom = new Vector2(s.room.floor.center.x, s.room.floor.yMin + 2.2f);
             s.withSword = Sword()[4];
             var elda = TownBuilder.Stand(root, "Elda", s.withSword, s.atEntrance, new Vector4(-0.25f, -0.25f, 0.25f, 0f));
+            elda.Find("Sprite").tag = "Item"; // only the picture: MinimapBaker leaves items out, or she is baked in as a wall. "Npc" would give her a dot that shows the way
             EldaShopBuilder.Shadow(elda, "Shadow_Elda", Vector2.zero, 2);
             s.elda = elda.Find("Sprite").gameObject.AddComponent<NpcSprite>();
             s.doorTalk = Talk("Ashford_9_Door",
