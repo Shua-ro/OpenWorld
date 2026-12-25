@@ -323,10 +323,16 @@ public class ClearingScene : StoryScene
 
     const float BeforeHeSpeaks = 3f, BeforeThePinch = 2f;
 
-    // Only his voice, no words on the screen, and the game goes on. A talk that opens meanwhile stops it.
+    static readonly string[] ThoughtAloud =
+    {
+        "Slimes, XP, a window floating in my face...\neither I'm in a game, or I really need to sleep more.",
+        "Ow. ...Okay, pinching myself hurts.\nSo it's not the sleep.",
+    };
+
+    // His voice with a subtitle, and the game goes on. A talk that opens meanwhile stops it.
     IEnumerator ThinksAloud()
     {
-        for (int line = 0; line < 2; line++)
+        for (int line = 0; line < ThoughtAloud.Length; line++)
         {
             // The second wait starts when the first recording has ended.
             for (float t = 0f; t < (line == 0 ? BeforeHeSpeaks : BeforeThePinch); t = Sfx.Speaking ? 0f : t + Time.unscaledDeltaTime)
@@ -336,7 +342,7 @@ public class ClearingScene : StoryScene
             }
             var voice = Sfx.Recording("Clearing_AfterScreen", line);
             if (voice == null) yield break; // not recorded yet
-            Sfx.Say(voice);
+            Subtitle.Say(voice, ThoughtAloud[line]);
         }
     }
 

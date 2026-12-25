@@ -4,8 +4,8 @@ Clearing_Mist_1,Hero,thought,shocked,Ngh...! I can't see.,,yes,
 Clearing_Carved_1,Hero,thought,confused,Something's carved into the ground.,,yes,
 Clearing_Carved_2,Hero,thought,serious,...The end of what?,,yes,
 Clearing_Level_1,Hero,thought,shocked,A level...? Wait. Don't tell me...,,yes,
-Clearing_AfterScreen_1,Hero,thought,,"Slimes, XP, a window floating in my face... either I'm in a game, or I really need to sleep more.","voice only, 3 seconds after the blue screen",no,recorded
-Clearing_AfterScreen_2,Hero,thought,,"Ow. ...Okay, pinching myself hurts. So it's not the sleep.","voice only, 2 seconds after the first one ends",no,
+Clearing_AfterScreen_1,Hero,thought,,"Slimes, XP, a window floating in my face... either I'm in a game, or I really need to sleep more.","with a subtitle, 3 seconds after the blue screen",no,recorded
+Clearing_AfterScreen_2,Hero,thought,,"Ow. ...Okay, pinching myself hurts. So it's not the sleep.","with a subtitle, 2 seconds after the first one ends",no,recorded
 Clearing_Stone_1,Hero,thought,confused,Something's written on this stone.,,yes,
 Clearing_Stone_2,Stone,spoken,,ASHFORD Speak your name to pass.,,yes,
 Clearing_Stone_3,Hero,thought,shocked,The letters are glowing...,,yes,

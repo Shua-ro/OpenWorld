@@ -30,7 +30,7 @@ out=[]; have=set(os.path.splitext(x)[0] for x in os.listdir(V) if x.endswith((".
 for at,name,rows in sorted(talks):
     for i,(who,face,w) in enumerate(rows):
         thought=w.startswith("(") and w.endswith(")"); f=f"{name}_{i+1}"
-        note=("voice only, 3 seconds after the blue screen","voice only, 2 seconds after the first one ends")[i] if name=="Clearing_AfterScreen" else "contains the player's name: do not record" if "{name}" in w else "stop at the blocked word, the game plays the static" if "\u25a0" in w else "a silence: nothing to record" if not re.search(r"\w",w) else "cut off suddenly" if w.rstrip(")").endswith("--") else ""
+        note=("with a subtitle, 3 seconds after the blue screen","with a subtitle, 2 seconds after the first one ends")[i] if name=="Clearing_AfterScreen" else "contains the player's name: do not record" if "{name}" in w else "stop at the blocked word, the game plays the static" if "\u25a0" in w else "a silence: nothing to record" if not re.search(r"\w",w) else "cut off suddenly" if w.rstrip(")").endswith("--") else ""
         out.append((f,"Hero" if who=="You" else "Elda" if "Elda" in face else who or "(no speaker)","thought" if thought else "spoken",face.split("_",1)[-1],w.strip("()") if thought else w,note,"no" if at==10**9 or name=="Clearing_AfterScreen" else "yes","recorded" if f in have else ""))
 with open("Tools/Voice/LINES.csv","w",newline="",encoding="utf-8-sig") as o:
     c=csv.writer(o); c.writerow(("File name","Speaker","Kind","Face","Words","Watch out","In a locked script","Status")); c.writerows(out)
