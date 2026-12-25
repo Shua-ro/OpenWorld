@@ -10,7 +10,7 @@ using UnityEngine.UI;
 /// </summary>
 public class Subtitle : MonoBehaviour
 {
-    const float Bottom = 74f, SideRoom = 8f, HeightRoom = 4f, FadeTime = 0.2f; // clear of the bars and the hotbar
+    const float Bottom = 74f, OverBoss = 86f, SideRoom = 8f, HeightRoom = 4f, FadeTime = 0.2f; // clear of the bars and the hotbar
     static readonly Color32 Plate = new(14, 16, 24, 170), Ink = new(245, 236, 226, 255);
 
     const float ShortestTime = 1.5f, TimePerLetter = 0.05f; // without a recording
@@ -95,6 +95,8 @@ public class Subtitle : MonoBehaviour
     void Update()
     {
         scaler.scaleFactor = Mathf.Max(1, Mathf.Min(Screen.width / 640, Screen.height / 360));
+        bool boss = BossBar.Instance != null && BossBar.Instance.box.activeSelf;
+        plate.anchoredPosition = new Vector2(0f, boss ? OverBoss : Bottom); // clear of his name too
         bool talk = DialogueSystem.Instance != null && DialogueSystem.Instance.IsOpen;
         if (talk || Zones.Travelling) left = 0f;
         else if (!GamePause.IsPaused) left -= Time.unscaledDeltaTime;
