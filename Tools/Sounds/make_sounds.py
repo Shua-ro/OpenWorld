@@ -368,6 +368,18 @@ SOUNDS = {
     noise(swell(.7, .16, .1), low=[(0, 3500), (.2, 9000), (.26, 6000)], high=1800),
     tone([(0, 1500), (.2, 2900)], swell(.14, .17, .06), "square", 7000, duty=.25)]
     + bell(2100, .3, .7, .19) + bell(3150, .14, .5, .19)),
+ "Pour": ("Story", "Tea runs into a cup, higher as it fills", -28, 1, lambda r: [
+    noise(swell(.45, .5, .7), low=[(0, 1500), (1.2, 2600)], high=500, grain=5000)]
+    + [tone([(0, 520 + i * 22 + r.random() * 160), (.05, 700 + i * 24)], hit(.16, .06), "sine", at=.08 + i * .075) for i in range(13)]),
+ "Sip": ("Story", "He drinks", -30, 1, lambda r: [
+    noise(swell(.5, .16, .08), low=[(0, 2200), (.24, 4200)], high=900, grain=7000),
+    tone([(0, 190), (.07, 120)], hit(.8, .09), "triangle", 900, .42)]),
+ "Cup": ("Story", "China set down on wood, or pushed over it", -28, 1, lambda r: [
+    noise(hit(.6, .03), low=3000, high=500), tone([(0, 300), (.04, 170)], hit(.6, .06), "triangle", 1500)]
+    + bell(2700, .16, .22, .005) + bell(3900, .07, .15, .02)),
+ "Page": ("Story", "The ledger: a cover and paper", -28, 1, lambda r: [
+    noise(swell(.5, .08, .12), low=[(0, 2500), (.2, 6000)], high=900, grain=9000),
+    noise(hit(.7, .06), low=[(0, 1800), (.06, 500)], at=.2), tone([(0, 170), (.06, 100)], hit(.6, .08), "triangle", 900, .2)]),
 }
 
 # These play round and round: the last seconds are laid over the first ones, so no seam is heard.
