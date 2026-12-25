@@ -75,13 +75,6 @@ public class DungeonStory : StoryScene
         Running = playing = true;
         yield return Careful(AtTheDoor());
         yield return Alone();
-        while (!room.Fighting)
-        {
-            if (Busy && !GamePause.IsPaused) yield break; // gone or dead already
-            yield return null;
-        }
-        yield return new WaitForSeconds(0.8f);
-        Speak("Ashford_10_Fight", 0, true, FightLine);
     }
 
     void Update()
@@ -150,6 +143,7 @@ public class DungeonStory : StoryScene
         CameraFollow.SnapAll();
         StoryFlags.Set(Over);
         GiveBack();
+        Speak("Ashford_10_Fight", 0, true, FightLine); // as soon as the video ends, over the start of the fight
         yield return ScreenFade.To(0f, 0.4f);
     }
 
