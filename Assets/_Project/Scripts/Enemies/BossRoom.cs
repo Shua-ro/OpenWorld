@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Runs a boss fight in one room. The boss sleeps until the hero comes in; then slime closes the door, the life
+/// Runs a boss fight in one room. The boss sleeps until the hero comes in; then the door shuts behind him, the life
 /// bar shows and the camera stays on the room. If the hero is suddenly outside (died, travelled), everything
 /// made for the fight is thrown away and a fresh boss sleeps there again. The boss's moves are in GiantSlime.
 /// </summary>
@@ -25,10 +25,10 @@ public class BossRoom : MonoBehaviour
     [Tooltip("On top of that, only the first time.")]
     public GameObject[] firstLoot = new GameObject[0];
 
-    [Header("The slime that closes the door")]
+    [Header("The door that shuts behind him")]
     public SpriteRenderer door;
     public Collider2D doorBlock;
-    public Sprite[] doorFrames = new Sprite[0]; // flat to fully up
+    public Sprite doorOpen, doorShut;
 
     // How far past the doorway the fight starts, and how near a loaded game may be to a sleeping boss.
     const float StartDepth = 1.3f, WakeRange = 4.5f;
@@ -48,7 +48,7 @@ public class BossRoom : MonoBehaviour
     {
         cameraSpot = new GameObject("CameraSpot").transform;
         cameraSpot.SetParent(transform, false);
-        ShowDoor(-1);
+        ShowDoor(false);
         NewBoss();
     }
 
@@ -101,7 +101,7 @@ public class BossRoom : MonoBehaviour
         state = State.Fighting;
         cameraSpot.position = floor.center + Vector2.down * 1.5f;
         Follow(cameraSpot);
-        MoveDoor(true);
+        ShowDoor(true);
         if (BossBar.Instance != null) BossBar.Instance.Show(bossName, bossHealth);
         bossHealth.expWhenKilled = StoryFlags.Has(beatenFlag) ? laterExp : firstExp;
         boss.Wake();
@@ -115,7 +115,7 @@ public class BossRoom : MonoBehaviour
         if (BossBar.Instance != null) BossBar.Instance.Hide();
         if (doorMove != null) StopCoroutine(doorMove);
         doorMove = null;
-        ShowDoor(-1);
+        ShowDoor(false);
         cameInside = false;
         if (Player.Instance != null) Follow(Player.Instance.transform);
     }
@@ -172,37 +172,24 @@ public class BossRoom : MonoBehaviour
 
         ItemDropper.Show(loot, at + Vector3.up * 0.4f);
 
-        MoveDoor(false);
+        doorMove = StartCoroutine(OpenSoon());
         if (BossBar.Instance != null) BossBar.Instance.Hide();
         if (Player.Instance != null) Follow(Player.Instance.transform);
     }
 
     // ------------------------------------------------------------ the door
 
-    void MoveDoor(bool up)
+    IEnumerator OpenSoon()
     {
-        if (doorMove != null) StopCoroutine(doorMove);
-        doorMove = StartCoroutine(DoorRoutine(up));
-    }
-
-    IEnumerator DoorRoutine(bool up)
-    {
-        if (up) doorBlock.enabled = true;
-        for (int i = 0; i < doorFrames.Length; i++)
-        {
-            door.enabled = true;
-            door.sprite = doorFrames[up ? i : doorFrames.Length - 1 - i];
-            yield return new WaitForSeconds(0.07f);
-        }
-        ShowDoor(up ? doorFrames.Length - 1 : -1);
+        yield return new WaitForSeconds(0.35f);
+        ShowDoor(false);
         doorMove = null;
     }
 
-    // -1 = open.
-    void ShowDoor(int frame)
+    void ShowDoor(bool shut)
     {
         if (door == null || doorBlock == null) return;
-        door.enabled = doorBlock.enabled = frame >= 0;
-        if (frame >= 0) door.sprite = doorFrames[frame];
+        door.sprite = shut ? doorShut : doorOpen;
+        doorBlock.enabled = shut;
     }
 }

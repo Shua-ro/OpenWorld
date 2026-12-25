@@ -1,24 +1,31 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 /// <summary>
-/// One corner of a dungeon that must be cleared: iron bars shut every way ahead until its slimes are dead. Then they lift and
-/// stay open for the rest of the visit. The way back never has bars.
-/// So that nobody can get stuck, the bars also lift when the hero is already past them (a loaded game), and a slime
+/// One corner of a dungeon that must be cleared: iron bars shut every way ahead until its slimes are dead. Then they sink into
+/// the floor and stay open for the rest of the visit. The way back never has bars.
+/// So that nobody can get stuck, the bars also open when the hero is already past them (a loaded game), and a slime
 /// that ended up somewhere he can't reach no longer counts.
 /// </summary>
 public class DungeonCorner : MonoBehaviour
 {
     [Tooltip("These must be dead.")]
     public Health[] guards = new Health[0];
-    [Tooltip("The bars, each with its collider. Their first child is the picture.")]
-    public Collider2D[] bars = new Collider2D[0];
+    public Gate[] gates = new Gate[0];
     [Tooltip("The floor he can reach while the bars are shut, the bars' own tiles included.")]
     public Rect[] before = new Rect[0];
-    [Tooltip("How far the picture lifts, in world units.")]
-    public float height = 1.875f;
 
-    const float LiftTime = 0.45f, Feet = 0.4375f, Edge = 0.3f;
+    /// <summary>One set of bars across a way.</summary>
+    [System.Serializable]
+    public class Gate
+    {
+        public Collider2D solid;
+        public SpriteRenderer[] parts;
+        public Sprite[] frames; // shut to open. The last one is what is left in the floor
+    }
+
+    const float FrameTime = 0.08f, Feet = 0.4375f, Edge = 0.3f;
 
     public bool IsOpen { get; private set; }
 
@@ -39,26 +46,36 @@ public class DungeonCorner : MonoBehaviour
     void Open(bool seen)
     {
         IsOpen = true;
-        foreach (var b in bars) b.enabled = false;
-        if (!seen) { foreach (var b in bars) b.gameObject.SetActive(false); return; }
+        foreach (var g in gates) g.solid.enabled = false;
+        if (!seen) { Show(int.MaxValue); return; }
         Sfx.Play(Sound.Steel);
-        StartCoroutine(Lift());
+        StartCoroutine(Sink());
     }
 
-    // Up into the wall: the picture gets shorter from below.
-    IEnumerator Lift()
+    IEnumerator Sink()
     {
-        for (float t = 0f; t < LiftTime; t += Time.deltaTime)
+        int frames = 0;
+        foreach (var g in gates) frames = Mathf.Max(frames, g.frames.Length);
+        for (int i = 1; i < frames; i++)
         {
-            float gone = t / LiftTime;
-            foreach (var b in bars)
-            {
-                Transform picture = b.transform.GetChild(0);
-                picture.localScale = new Vector3(1f, 1f - gone, 1f);
-                picture.localPosition = new Vector3(0f, height * gone, 0f);
-            }
-            yield return null;
+            Show(i);
+            yield return new WaitForSeconds(FrameTime);
         }
-        foreach (var b in bars) b.gameObject.SetActive(false);
+    }
+
+    void Show(int frame)
+    {
+        foreach (var g in gates)
+        {
+            int last = g.frames.Length - 1;
+            foreach (var part in g.parts)
+            {
+                part.sprite = g.frames[Mathf.Min(frame, last)];
+                if (frame < last) continue;
+                var group = part.GetComponentInParent<SortingGroup>(); // flat on the floor now: under his feet
+                group.sortingLayerName = "Default";
+                group.sortingOrder = -60;
+            }
+        }
     }
 }

@@ -43,6 +43,7 @@ public class DungeonLook : MonoBehaviour
     {
         public SpriteRenderer body, over;
         public Transform foot;
+        public SortingGroup group;
         public Light2D glow;
         public float shine, fill;
         public bool edge;
@@ -150,7 +151,7 @@ public class DungeonLook : MonoBehaviour
         r.sortingLayerName = "FrontObjects"; // over the ground, under everything that stands
         r.transform.localScale = new Vector3(width, Mathf.Min(0.4f, width * 0.38f), 1f);
         r.transform.position = (Vector2)parent.position + at;
-        figures.Add(new Figure { body = parent.GetComponentInChildren<SpriteRenderer>(), foot = r.transform });
+        figures.Add(new Figure { body = parent.GetComponentInChildren<SpriteRenderer>(), foot = r.transform, group = parent.GetComponent<SortingGroup>() });
         footOf[r.transform] = (parent, at);
     }
 
@@ -178,7 +179,7 @@ public class DungeonLook : MonoBehaviour
         {
             var (of, at) = footOf[f.foot];
             f.foot.position = (Vector2)of.position + at;
-            bool show = f.body.enabled && f.body.gameObject.activeInHierarchy;
+            bool show = f.body.enabled && f.body.gameObject.activeInHierarchy && (f.group == null || f.group.sortingOrder >= 0); // below 0: it lies on the floor now
             if (f.foot.gameObject.activeSelf != show) f.foot.gameObject.SetActive(show);
             return;
         }

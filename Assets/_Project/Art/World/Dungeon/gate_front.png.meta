@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2feae2ec9b61e914b837afc3e21ecc94
+guid: 237895fd4b97ae14dbb2f44c2fa6ab76
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1759873171258805917
-    second: bars_side_0
+      213: -8102258460573409362
+    second: gate_front_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: bars_side
+      name: gate_front_00
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 12
-        height: 52
+        width: 96
+        height: 59
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,118 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50418fa033b9cd848915edb2e7111bd6
-      internalID: 1878520532
+      spriteID: 5eea65205e9923640939d613aa7bb73a
+      internalID: 687435966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gate_front_01
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 59
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 929773061eab5a242a3ce2b74d9af4c0
+      internalID: -2015070374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gate_front_02
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 59
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1614e457b1699474cade5883499ac3e5
+      internalID: 2017913022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gate_front_03
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 59
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12eb0fde5ca500e48be19af6914384a0
+      internalID: -1689335383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gate_front_04
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 96
+        height: 59
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb3bd8203cd7e5a4780f7a4b07539560
+      internalID: -2081753925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gate_front_05
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 96
+        height: 59
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6eadeeb3c20a4545b69fef3628f719a
+      internalID: 1950122216
       vertices: []
       indices: 
       edges: []
@@ -140,7 +250,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 873e347438e292747890928b08b8292c
+    spriteID: 2a41c4e817ad967408ff838c9edc6e3a
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +260,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      bars_side: 1878520532
+      gate_front_00: 687435966
+      gate_front_01: -2015070374
+      gate_front_02: 2017913022
+      gate_front_03: -1689335383
+      gate_front_04: -2081753925
+      gate_front_05: 1950122216
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

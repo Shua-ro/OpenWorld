@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e9a2134a8f004544b9345285271217cf
+guid: a399fa85f997f6447a1226beb7b7f4a0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5207676682262758128
-    second: bars_front_0
+      213: 4314442639260851298
+    second: boss_door_open_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: bars_front
+      name: boss_door_open
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 96
-        height: 60
+        width: 199
+        height: 99
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8499991bffaef0d41837b1dcb86b7a39
-      internalID: 1500897769
+      spriteID: b6b0f163a644cb044ab5ab2274593963
+      internalID: -536030874
       vertices: []
       indices: 
       edges: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 7f8f89042dd899f4ea76df2fe97497ed
+    spriteID: 23e6c3be934d15e479abb575c433e3c8
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      bars_front: 1500897769
+      boss_door_open: -536030874
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

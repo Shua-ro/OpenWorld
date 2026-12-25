@@ -20,8 +20,9 @@ public static class BossBuilder
 
     static readonly Vector2 Middle = new Vector2(0.5f, 0.5f), Bottom = new Vector2(0.5f, 0f);
 
-    /// <summary>floor = the room, in world units; door = the middle of the doorway's upper edge, width = its tiles.</summary>
-    internal static void Place(Transform parent, Rect floor, Vector2 door, float width)
+    /// <summary>floor = the room, in world units; door = the middle of the doorway's upper edge, width = its tiles.
+    /// The caller gives the room the pictures of its door.</summary>
+    internal static BossRoom Place(Transform parent, Rect floor, Vector2 door, float width)
     {
         GiantSlime prefab = BuildPrefab();
 
@@ -33,22 +34,15 @@ public static class BossBuilder
         room.bossSpot = new Vector2(floor.center.x, floor.yMin + 5.4f);
         room.firstLoot = new[] { Load(Items + "Weapons/sword_lvl3.prefab"), Load(Items + "HealthPotion.prefab") };
 
-        var slime = new GameObject("Slime door");
-        slime.transform.SetParent(go.transform, false);
-        slime.transform.position = door + Vector2.down * 0.7f;
-        room.doorFrames = Strip("door", 5, 72, 44, Bottom);
-        room.door = slime.AddComponent<SpriteRenderer>();
-        room.door.sprite = room.doorFrames.Last();
-        room.door.sortingLayerName = "Players";
-        // The picture is made for 2 tiles: a wider doorway gets it side by side.
-        room.door.drawMode = SpriteDrawMode.Tiled;
-        room.door.size = new Vector2(room.door.sprite.bounds.size.x * Mathf.Round(width / 2f), room.door.sprite.bounds.size.y);
-        room.door.enabled = false;
-        var block = slime.AddComponent<BoxCollider2D>();
+        var shut = new GameObject("Door block");
+        shut.transform.SetParent(go.transform, false);
+        shut.transform.position = door + Vector2.down * 0.7f;
+        var block = shut.AddComponent<BoxCollider2D>();
         block.size = new Vector2(width, 0.9f);
         block.offset = new Vector2(0f, 0.25f);
         block.enabled = false;
         room.doorBlock = block;
+        return room;
     }
 
     static GiantSlime BuildPrefab()
