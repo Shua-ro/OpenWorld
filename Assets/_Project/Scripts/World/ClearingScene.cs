@@ -152,6 +152,7 @@ public class ClearingScene : StoryScene
     void OnDestroy()
     {
         TipBox.Hide();
+        Sfx.Hush();
         LetGoOfCamera();
         if (Running) StopRunning();
     }
@@ -317,6 +318,20 @@ public class ClearingScene : StoryScene
         screenBox.Hide();
         if (!RespawnManager.IsDying) StoryFlags.Set(ScreenSeen); // also if something went wrong: never twice, never stuck
         StopRunning();
+        yield return ThinksAloud();
+    }
+
+    const float BeforeHeSpeaks = 3f;
+
+    // Only his voice, no words on the screen, and the game goes on. A talk that opens meanwhile stops it.
+    IEnumerator ThinksAloud()
+    {
+        for (float t = 0f; t < BeforeHeSpeaks; t += Time.unscaledDeltaTime)
+        {
+            if (Running || RespawnManager.IsDying || Zones.Travelling || DialogueSystem.Instance.IsOpen) yield break;
+            yield return null;
+        }
+        Sfx.Say(Sfx.Recording("Clearing_AfterScreen", 0));
     }
 
     IEnumerator ShowBlueScreen()

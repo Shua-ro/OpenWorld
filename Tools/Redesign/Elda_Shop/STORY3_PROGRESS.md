@@ -29,8 +29,8 @@ Words and staging: `Ashford_Script.md` only. State below is kept current; if thi
 - **"Find the boss room"** is done when he comes within 3 tiles of the boss door. That is in `BossRoom.cs`; the scene `DGrade` is untouched. Elda is not there yet (part 9).
 
 ## How to reach the scenes
-Tools > OpenWorld > Ashford > Test Game, 1 to 8, then "Load game" in the title. It has its own save, gone when Play stops.
-1 arrival, 2 walk to her shop, 3 the tea, 4 the notice, 5 the night, 6 the morning and the sword, 7 walk to the gate, 8 the open gate.
+Tools > OpenWorld > Ashford > Test Game, 0 to 8, then "Load game" in the title. It has its own save, gone when Play stops.
+0 the blue screen in the clearing (then his voice), 1 arrival, 2 walk to her shop, 3 the tea, 4 the notice, 5 the night, 6 the morning and the sword, 7 walk to the gate, 8 the open gate.
 
 ## For Temper
 - Mashing F and Esc through every talk, and holding a direction while a scene starts.

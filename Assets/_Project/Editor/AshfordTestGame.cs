@@ -27,6 +27,8 @@ public static class AshfordTestGame
     static readonly string[] Night = { EldaShopScene.ReadNotice, EldaShopScene.Over };
     static readonly string[] Morning = { EldaShopScene.Slept, Town.Day };
 
+    static readonly string[] SlimesDead = Before.TakeWhile(f => f != "Clearing_Screen").ToArray();
+    [MenuItem(Menu + "0. The clearing, the blue screen", priority = 0)] static void Zero() => Play("WorldMap", new Vector2(20.5f, 30.5f), SlimesDead);
     [MenuItem(Menu + "1. Arrival in Ashford", priority = 1)] static void One() => Play("Village", TownBuilder.At(TownBuilder.Arrival.x, TownBuilder.Arrival.y), Before);
     [MenuItem(Menu + "2. Walk to her shop", priority = 2)] static void Two() => Play("Village", TownBuilder.At(14f, 10f), Before, Square);
     [MenuItem(Menu + "3. Her shop, the tea", priority = 3)] static void Three() => Play(Town.Shop, EldaShopBuilder.At(10.9f, 7f), Before, Square);

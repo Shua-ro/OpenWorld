@@ -24,12 +24,14 @@ for f in glob.glob(D+"**/*.asset",recursive=True):
         rows.append((who,faces.get((p[2],p[1]),"") if p else "",w))
     at=min([script.find(w) for _,_,w in rows if len(w)>7 and script.find(w)>=0] or [10**9])
     talks.append((at,name,rows))
+# Voice only, no words on the screen: started by a scene itself.
+talks.append((min(a for a,n,_ in talks if n=="Clearing_Level")+1,"Clearing_AfterScreen",[("You","","(Slimes, XP, a window floating in my face... either I'm in a game, or I really need to sleep more.)")]))
 out=[]; have=set(os.path.splitext(x)[0] for x in os.listdir(V) if x.endswith((".mp3",".wav",".ogg"))) if os.path.isdir(V) else set()
 for at,name,rows in sorted(talks):
     for i,(who,face,w) in enumerate(rows):
         thought=w.startswith("(") and w.endswith(")"); f=f"{name}_{i+1}"
-        note="contains the player's name: do not record" if "{name}" in w else "stop at the blocked word, the game plays the static" if "\u25a0" in w else "a silence: nothing to record" if not re.search(r"\w",w) else "cut off suddenly" if w.rstrip(")").endswith("--") else ""
-        out.append((f,"Hero" if who=="You" else "Elda" if "Elda" in face else who or "(no speaker)","thought" if thought else "spoken",face.split("_",1)[-1],w.strip("()") if thought else w,note,"yes" if at<10**9 else "no","recorded" if f in have else ""))
+        note="voice only, 3 seconds after the blue screen" if name=="Clearing_AfterScreen" else "contains the player's name: do not record" if "{name}" in w else "stop at the blocked word, the game plays the static" if "\u25a0" in w else "a silence: nothing to record" if not re.search(r"\w",w) else "cut off suddenly" if w.rstrip(")").endswith("--") else ""
+        out.append((f,"Hero" if who=="You" else "Elda" if "Elda" in face else who or "(no speaker)","thought" if thought else "spoken",face.split("_",1)[-1],w.strip("()") if thought else w,note,"no" if at==10**9 or name=="Clearing_AfterScreen" else "yes","recorded" if f in have else ""))
 with open("Tools/Voice/LINES.csv","w",newline="",encoding="utf-8-sig") as o:
     c=csv.writer(o); c.writerow(("File name","Speaker","Kind","Face","Words","Watch out","In a locked script","Status")); c.writerows(out)
 print(len(out),"lines,",sum(r[7]!="" for r in out),"recorded"); lost=have-{r[0] for r in out}
