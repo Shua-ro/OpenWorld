@@ -51,7 +51,7 @@ public static class AshfordTestGame
         sword.slot = 4;
         bool ok = SaveFiles.Write(0, new SaveData
         {
-            savedAt = System.DateTime.Now.ToString("s"), seconds = 60f, heroName = "Tester", zone = zone, position = at, level = 2, exp = 100f, life = 219f, strength = 3,
+            savedAt = System.DateTime.Now.ToString("s"), seconds = 60f, heroName = "Tester", zone = zone, position = at, level = 2, exp = 100f, life = 219f, strength = 1,
             skills = new List<string> { "KB0" }, worn = new List<SaveData.Stack> { sword }, hotbar = new List<SaveData.Stack> { potion }, flags = flags.SelectMany(f => f).ToList(),
         });
         if (!ok) { SessionState.EraseString(Key); return; }

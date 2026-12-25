@@ -43540,7 +43540,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: +4% damage +3 life
+  m_text: +12% damage +9 life
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c4b9d06125ad3fd42880608b836ca83a, type: 2}
   m_sharedMaterial: {fileID: -8053531520807826354, guid: c4b9d06125ad3fd42880608b836ca83a, type: 2}
@@ -44620,7 +44620,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: +0.5 regen +3% dash
+  m_text: +1.5 regen +9% dash
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c4b9d06125ad3fd42880608b836ca83a, type: 2}
   m_sharedMaterial: {fileID: -8053531520807826354, guid: c4b9d06125ad3fd42880608b836ca83a, type: 2}
@@ -60063,7 +60063,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: +4% speed +1% crit
+  m_text: +12% speed +3% crit
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c4b9d06125ad3fd42880608b836ca83a, type: 2}
   m_sharedMaterial: {fileID: -8053531520807826354, guid: c4b9d06125ad3fd42880608b836ca83a, type: 2}

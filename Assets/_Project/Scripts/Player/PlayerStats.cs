@@ -13,7 +13,9 @@ public class PlayerStats : MonoBehaviour
 {
     public static PlayerStats Instance { get; private set; }
 
-    public const int PointsPerLevel = 3;
+    public const int PointsPerLevel = 1;
+    // What one point gives.
+    public const float StrDamage = 0.12f, StrLife = 9f, DexSpeed = 0.12f, DexCrit = 0.03f, IntRegen = 1.5f, IntDash = 0.09f;
     public const float LifePerLevel = 10f, BaseRegen = 2f, RegenDelay = 3f;
     public const float BaseCrit = 0.05f, MaxCrit = 0.5f, CritDamage = 1.5f;
     public const float MaxAttackSpeedBonus = 0.5f, MinDashCooldown = 0.4f;
@@ -117,24 +119,24 @@ public class PlayerStats : MonoBehaviour
 
     // Lines for another element than the hit's do nothing.
     float DamageMultiplier(int str, GearBonus gear) =>
-        1f + 0.04f * str + Tree(Mod.Damage) + gear.damage + gear.Matching(HitElement(gear));
+        1f + StrDamage * str + Tree(Mod.Damage) + gear.damage + gear.Matching(HitElement(gear));
     static float CritMultiplierFor(GearBonus gear) =>
         (PlayerSkills.Instance != null ? PlayerSkills.Instance.CritMultiplier : CritDamage) + gear.critDamage;
     public static float LessDamageFor(GearBonus gear) => Mathf.Min(gear.armour + gear.lessDamage, LootRules.MaxLessDamage / 100f);
     public static float DodgeFor(GearBonus gear) => Mathf.Min(gear.dodge, LootRules.MaxDodge / 100f);
     /// <summary>The Dexterity part only: it is capped, the skill tree's and gear's come on top.</summary>
-    public static float AttackSpeedFor(int dex) => 1f + Mathf.Min(0.04f * dex, MaxAttackSpeedBonus);
-    public static float CritFor(int dex, GearBonus gear) => Mathf.Min(BaseCrit + 0.01f * dex + Tree(Mod.Crit) + gear.crit, MaxCrit);
+    public static float AttackSpeedFor(int dex) => 1f + Mathf.Min(DexSpeed * dex, MaxAttackSpeedBonus);
+    public static float CritFor(int dex, GearBonus gear) => Mathf.Min(BaseCrit + DexCrit * dex + Tree(Mod.Crit) + gear.crit, MaxCrit);
 
     float DashFor(int intel)
     {
         float cooldown = movement != null ? movement.dashCooldown : 0.6f;
-        return Mathf.Max(MinDashCooldown, cooldown / (1f + 0.03f * intel + Tree(Mod.DashRecovery)));
+        return Mathf.Max(MinDashCooldown, cooldown / (1f + IntDash * intel + Tree(Mod.DashRecovery)));
     }
 
     float MaxLifeFor(int str, GearBonus gear)
     {
-        float life = baseLife + LifePerLevel * (level - 1) + 3f * str + Tree(Mod.Life) + gear.life;
+        float life = baseLife + LifePerLevel * (level - 1) + StrLife * str + Tree(Mod.Life) + gear.life;
         bool twin = PlayerSkills.Instance != null && PlayerSkills.Instance.Has("KWK");
         return Mathf.Round(twin ? life * PlayerSkills.TwinDashLife : life);
     }
@@ -142,7 +144,7 @@ public class PlayerStats : MonoBehaviour
     /// <summary>What every swing of the sword is multiplied by.</summary>
     public float SwingPower => movement != null ? movement.swingPower : 1f;
 
-    static float RegenFor(int intel) => BaseRegen + 0.5f * intel + Tree(Mod.Regen);
+    static float RegenFor(int intel) => BaseRegen + IntRegen * intel + Tree(Mod.Regen);
 
     public int Get(Stat stat) => stat == Stat.Strength ? strength : stat == Stat.Dexterity ? dexterity : intellect;
 
@@ -274,7 +276,7 @@ public class PlayerStats : MonoBehaviour
         Changed?.Invoke();
     }
 
-    [ContextMenu("Test: Add 3 Points")]
+    [ContextMenu("Test: Add Stat Point")]
     void TestAddPoints()
     {
         if (!Application.isPlaying) return;

@@ -367,7 +367,7 @@ public static partial class InventoryUIBuilder
         view.header = Label("Header", page, "ATTRIBUTES", 202, 58, 220, 16, 9, Ink, TextAlignmentOptions.Left);
 
         string[] names = { "Strength", "Dexterity", "Intellect" };
-        string[] effects = { "+4% damage +3 life", "+4% speed +1% crit", "+0.5 regen +3% dash" };
+        string[] effects = { "+12% damage +9 life", "+12% speed +3% crit", "+1.5 regen +9% dash" };
         view.rowHighlights = new Image[3];
         view.attributeValues = new TMP_Text[3];
         view.plusButtons = new Button[3];

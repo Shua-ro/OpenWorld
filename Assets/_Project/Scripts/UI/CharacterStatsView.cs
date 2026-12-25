@@ -168,7 +168,7 @@ public class CharacterStatsView : MonoBehaviour
                 Item weapon = equipment != null ? equipment.GetEquipped(EquipSlot.Weapon) : null;
                 lines.Add((weapon != null ? weapon.Label : "Weapon", combat.TotalDamage.ToString()));
                 if (stats.SwingPower != 1f) lines.Add(("Sword swing", $"x{stats.SwingPower:0.#}"));
-                if (str > 0) lines.Add(($"Strength {str}", $"+{str * 4}%"));
+                if (str > 0) lines.Add(($"Strength {str}", "+" + Percent(PlayerStats.StrDamage * str)));
                 if (stats.Gear.damage > 0f) lines.Add(("Gear", $"+{Mathf.RoundToInt(stats.Gear.damage * 100f)}%"));
                 Element hit = stats.HitElement(stats.Gear);
                 if (hit != Element.Physical) lines.Add(($"{hit} gear", "+" + Percent(stats.Gear.Matching(hit))));
@@ -183,7 +183,7 @@ public class CharacterStatsView : MonoBehaviour
             lines.Add(("Life", Format(Value.Life, now)));
             lines.Add(("Base", Mathf.RoundToInt(stats.BaseLife).ToString()));
             if (stats.Level > 1) lines.Add(($"Level {stats.Level}", $"+{Mathf.RoundToInt(PlayerStats.LifePerLevel * (stats.Level - 1))}"));
-            if (str > 0) lines.Add(($"Strength {str}", $"+{str * 3}"));
+            if (str > 0) lines.Add(($"Strength {str}", $"+{PlayerStats.StrLife * str:0}"));
             if (stats.Gear.life > 0f) lines.Add(("Gear", $"+{Mathf.RoundToInt(stats.Gear.life)}"));
             if (Tree(Mod.Life) > 0f) lines.Add(("Skills", $"+{Mathf.RoundToInt(Tree(Mod.Life))}"));
             if (skills != null && skills.Has("KWK")) lines.Add(("Twin Dash", "-10%"));
@@ -205,10 +205,10 @@ public class CharacterStatsView : MonoBehaviour
         {
             lines.Add(("Crit chance", Format(Value.Crit, now)));
             lines.Add(("Base", $"{Mathf.RoundToInt(PlayerStats.BaseCrit * 100f)}%"));
-            if (dex > 0) lines.Add(($"Dexterity {dex}", $"+{dex}%"));
+            if (dex > 0) lines.Add(($"Dexterity {dex}", "+" + Percent(PlayerStats.DexCrit * dex)));
             if (stats.Gear.crit > 0f) lines.Add(("Gear", $"+{Mathf.RoundToInt(stats.Gear.crit * 100f)}%"));
             if (Tree(Mod.Crit) > 0f) lines.Add(("Skills", $"+{Mathf.RoundToInt(Tree(Mod.Crit) * 100f)}%"));
-            int over = Mathf.RoundToInt((PlayerStats.BaseCrit + 0.01f * dex + Tree(Mod.Crit) + stats.Gear.crit - PlayerStats.MaxCrit) * 100f);
+            int over = Mathf.RoundToInt((PlayerStats.BaseCrit + PlayerStats.DexCrit * dex + Tree(Mod.Crit) + stats.Gear.crit - PlayerStats.MaxCrit) * 100f);
             if (over > 0) lines.Add(($"Cap {Mathf.RoundToInt(PlayerStats.MaxCrit * 100f)}%", $"-{over}%"));
             lines.Add(("Crit damage", $"{Mathf.RoundToInt(now.critDamage * 100f)}%"));
         }

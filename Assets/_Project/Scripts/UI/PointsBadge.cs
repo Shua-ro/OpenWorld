@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// A box that shows unspent points: the number on the Stats tab, or one
-/// message under the health panel ("C: spend 3 points", else "K: spend 1 skill point").
+/// message under the health panel ("C: spend 1 point", else "K: spend 1 skill point").
 /// Hidden with none.
 /// </summary>
 public class PointsBadge : MonoBehaviour
