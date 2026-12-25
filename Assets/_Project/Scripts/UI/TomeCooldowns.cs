@@ -45,8 +45,8 @@ public class TomeCooldowns : MonoBehaviour
         if (hotbar == null || hotbar.Slots == null) return;
         for (int i = 0; i < shades.Length; i++)
         {
-            var skill = caster != null ? SkillTomes.Of(hotbar.Slots.GetItem(i)) : null;
-            float share = skill != null ? caster.CooldownShare(skill) : 0f;
+            var tome = caster != null ? Tome.Of(hotbar.Slots.GetItem(i)) : null;
+            float share = tome != null ? caster.CooldownShare(tome) : 0f;
             bool on = share > 0f;
             shades[i].enabled = on;
             if (seconds[i] != null) seconds[i].enabled = on;
@@ -55,7 +55,7 @@ public class TomeCooldowns : MonoBehaviour
             r.anchorMin = Vector2.zero;
             r.anchorMax = new Vector2(1f, share);
             r.offsetMin = r.offsetMax = Vector2.zero;
-            if (seconds[i] != null) seconds[i].text = Mathf.CeilToInt(caster.SecondsLeft(skill)).ToString();
+            if (seconds[i] != null) seconds[i].text = Mathf.CeilToInt(caster.SecondsLeft(tome)).ToString();
         }
     }
 }

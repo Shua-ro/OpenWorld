@@ -24,7 +24,7 @@ public class Item
     public float lessDamage;
     [Tooltip("Life given back when drunk (Q). 0 = not a potion.")]
     public float heals;
-    [Tooltip("A skill tome: its number in the hotbar uses the skill of the same name in SkillTomes.")]
+    [Tooltip("A skill tome: its number in the hotbar uses the class of the same name in Player/Tomes.")]
     public bool isTome;
     [TextArea, Tooltip("Uniques: what is special about it, for the tooltip. The effect itself is on the Weapon.")]
     public string effect;

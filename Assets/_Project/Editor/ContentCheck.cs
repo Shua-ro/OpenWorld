@@ -55,10 +55,10 @@ public static class ContentCheck
             if (item.IsArmour && item.lessDamage <= 0f) wrong(at + "armour without Less Damage", prefab);
             if (!item.IsArmour && item.lessDamage != 0f) wrong(at + "has Less Damage, but isn't armour", prefab);
 
-            if (item.isTome != (SkillTomes.Of(item) != null)) wrong(at + "is a tome without a skill of the same name in SkillTomes", prefab);
+            if (item.isTome != (Tome.Of(item) != null)) wrong(at + "is a tome, but no class in Player/Tomes has its name (or it isn't in Tome.Make)", prefab);
         }
-        foreach (var skill in SkillTomes.All)
-            if (ItemLookup.FindItem(skill.item) is not { isTome: true }) wrong($"Skill {skill.item}: no item of this name with Is Tome on", null);
+        foreach (var tome in Tome.All)
+            if (ItemLookup.FindItem(tome.item) is not { isTome: true }) wrong($"Tome {tome.label}: no item '{tome.item}' with Is Tome on", null);
     }
 
     static void Enemies(Action<string, Object> wrong)

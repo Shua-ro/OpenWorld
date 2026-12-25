@@ -130,10 +130,10 @@ public class ItemTooltip : MonoBehaviour
 
         bool more = true; // is there anything to add with Alt
         if (item.IsGear) FillGear(item);
-        else if (SkillTomes.Of(item) is { } skill)
+        else if (Tome.Of(item) is { } tome)
         {
-            foreach (string part in skill.words.Split('\n')) Row(part, Ink);
-            Row("Ready again after", Soft, $"{skill.cooldown:0.#} s", Ink);
+            foreach (string part in tome.words.Split('\n')) Row(part, Ink);
+            Row("Ready again after", Soft, $"{tome.cooldown:0.#} s", Ink);
             Row("Put it in the hotbar, press its number", Soft);
             more = false;
         }
