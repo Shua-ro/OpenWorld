@@ -19,14 +19,13 @@ public class GiveItemWindow : EditorWindow
 
     void OnGUI()
     {
-        var hotbar = HotbarManager.Instance;
-        if (!Application.isPlaying || hotbar == null || Zones.Current == null || Zones.Travelling)
+        if (!Application.isPlaying || HotbarManager.Instance == null || Zones.Current == null || Zones.Travelling)
         {
             EditorGUILayout.HelpBox("Press Play and start or load a game first.", MessageType.Info);
             return;
         }
 
-        string[] names = hotbar.itemDatabase.Select(e => e.itemName).ToArray();
+        string[] names = ItemLookup.All.Select(p => p.item.itemName).ToArray();
         picked = EditorGUILayout.Popup("Item", Mathf.Min(picked, names.Length - 1), names);
         Item from = ItemLookup.FindItem(names[picked]);
         if (from != null && from.IsGear)

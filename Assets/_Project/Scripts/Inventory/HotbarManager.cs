@@ -5,7 +5,6 @@ using UnityEngine.UI;
 /// <summary>
 /// The 5-slot hotbar: picking items up, choosing a slot (1-5), dropping (G),
 /// drinking a potion (Q), and moving items between the hotbar and the bag.
-/// Also holds the Item Database list (item name -> world prefab).
 /// </summary>
 public class HotbarManager : MonoBehaviour
 {
@@ -21,17 +20,6 @@ public class HotbarManager : MonoBehaviour
 
     [Header("Other slot panels")]
     public InventoryManager inventoryManager;
-
-    [System.Serializable]
-    public class ItemPrefabEntry
-    {
-        public string itemName;
-        public string itemType;
-        public GameObject prefab;
-    }
-
-    [Header("Item Database (name -> prefab dropped in the world)")]
-    public ItemPrefabEntry[] itemDatabase;
 
     public ItemSlots Slots { get; private set; }
 

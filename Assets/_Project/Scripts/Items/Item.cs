@@ -17,10 +17,11 @@ public class Item
     [Tooltip("Optional: the icon moves through these in the slots.")]
     public Sprite[] iconFrames;
     public string itemType;
-    public GameObject worldPrefab;
     public EquipSlot equipSlot;
     [Tooltip("Gear only: how strong the base is.")]
     public Grade grade;
+    [Tooltip("Armour: how much less damage the hero takes, in percent, without its lines.")]
+    public float lessDamage;
     [Tooltip("Life given back when drunk (Q). 0 = not a potion.")]
     public float heals;
     [Tooltip("A skill tome: its number in the hotbar uses the skill of the same name in SkillTomes.")]

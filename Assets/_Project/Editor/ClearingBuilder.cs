@@ -76,7 +76,7 @@ public static class ClearingBuilder
         // ---- the sword in the rock
         s.rock = Standing(root, "SwordRock", Picture("Rock_Sword"), home + new Vector3(8f, -0.4f), new Vector2(1.1f, 0.5f));
         s.rockEmpty = Picture("Rock_Empty");
-        var sword = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Items/Weapons/sword_lvl1.prefab"), s.rock.transform.parent);
+        var sword = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Resources/Items/Weapons/sword_lvl1.prefab"), s.rock.transform.parent);
         sword.name = "RockSwordItem";
         sword.transform.localPosition = new Vector3(0f, 0.35f);
         foreach (var r in sword.GetComponentsInChildren<SpriteRenderer>(true)) r.enabled = false; // the rock's picture has it

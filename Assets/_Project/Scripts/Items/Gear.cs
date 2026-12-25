@@ -139,7 +139,7 @@ public struct GearBonus
         {
             if (item == null) continue;
             if (item.equipSlot == EquipSlot.Weapon) sum.element = item.Element;
-            sum.armour += LootRules.ArmourOf(item) / 100f;
+            sum.armour += item.lessDamage / 100f;
             foreach (ItemLine line in item.Lines)
             {
                 float by = Gear.Amount(line);

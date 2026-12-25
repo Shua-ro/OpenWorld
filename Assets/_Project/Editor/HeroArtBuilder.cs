@@ -19,7 +19,7 @@ public static class HeroArtBuilder
     const string Folder = "Assets/_Project/Art/Character/Hero/";
     const string Clips = "Assets/_Project/Animations/Player/";
     const string Controller = "Assets/_Project/Art/Character/walk shadow/Player.controller";
-    const string Weapons = "Assets/_Project/Prefabs/Items/Weapons/";
+    const string Weapons = "Assets/_Project/Resources/Items/Weapons/";
     const string Bootstrap = "Assets/_Project/Scenes/Bootstrap.unity";
     const string UI = "Assets/_Project/Scenes/UI.unity";
     const int Cell = 96, Columns = 17, Count = Columns * 4;

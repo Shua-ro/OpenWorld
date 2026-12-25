@@ -30,17 +30,11 @@ public static class Crafting
         public bool swapped;    // Ascend turned an old line into another one
     }
 
-    public static bool IsStone(Item item) => item != null && item.itemName.StartsWith("ManaStone");
-
     public static Plan PlanFor(Item gear, Item stone, int stones)
     {
         var plan = new Plan { have = stones };
-        if (stone != null)
-        {
-            if (stone.itemName == "ManaStoneFGrade") { plan.action = CraftAction.Awaken; plan.stone = "F"; }
-            else if (stone.itemName == "ManaStoneEGrade") { plan.action = CraftAction.Reshape; plan.stone = "E"; }
-            else if (stone.itemName == "ManaStoneDGrade") { plan.action = CraftAction.Ascend; plan.stone = "D"; }
-        }
+        plan.action = ManaStones.GradeOf(stone) switch { Grade.F => CraftAction.Awaken, Grade.E => CraftAction.Reshape, Grade.D => CraftAction.Ascend, _ => CraftAction.None };
+        if (plan.action != CraftAction.None) plan.stone = ManaStones.GradeOf(stone).ToString();
 
         Rarity now = gear != null ? gear.Rarity : Rarity.Common;
         switch (plan.action)
@@ -105,7 +99,7 @@ public static class Crafting
         why = gear == null ? "Choose a piece of gear"
             : gear.Rarity == Rarity.Unique ? "Uniques can't be broken down"
             : gear.Rarity == Rarity.Common ? "Common gear gives nothing" : null;
-        return why != null ? null : ItemLookup.FindItem(gear.Rarity == Rarity.Rare ? LootRules.RareBreaksInto : LootRules.MagicBreaksInto);
+        return why != null ? null : ItemLookup.FindItem(ManaStones.NameOf(gear.Rarity == Rarity.Rare ? LootRules.RareBreaksInto : LootRules.MagicBreaksInto));
     }
 
     // ------------------------------------------------------------ for the player's own things

@@ -10,14 +10,14 @@ public static class ItemDropper
     /// <summary>How far apart things land: an ordinary enemy's, and a boss's (room for every name).</summary>
     public static readonly Vector2 Close = new Vector2(1.2f, 0.9f), Wide = new Vector2(3.6f, 1.6f);
 
-    /// <summary>This exact item, lying at a place in the current zone. Null if it has no prefab in the Item Database.</summary>
+    /// <summary>This exact item, lying at a place in the current zone. Null if there is no such item.</summary>
     public static ItemPickup Spawn(Item item, Vector3 at, int count = 1)
     {
         if (item == null) return null;
         GameObject prefab = ItemLookup.FindPrefab(item.itemName);
         if (prefab == null)
         {
-            Debug.LogWarning($"No prefab in the hotbar's Item Database for '{item.itemName}', so it can't be dropped.");
+            Debug.LogWarning($"No prefab in Resources/Items for '{item.itemName}', so it can't be dropped.");
             return null;
         }
         var pickup = Object.Instantiate(prefab, at, Quaternion.identity).GetComponentInChildren<ItemPickup>(true);

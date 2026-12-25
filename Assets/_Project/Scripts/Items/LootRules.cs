@@ -70,9 +70,9 @@ public static class LootRules
     public static Table Of(Mob mob) => mob == Mob.OldGulper ? OldGulper : Slime;
 
     // Which stone, when an enemy drops one.
-    public static readonly (string item, float share)[] Stones =
+    public static readonly (Grade grade, float share)[] Stones =
     {
-        ("ManaStoneFGrade", 93f), ("ManaStoneEGrade", 6.5f), ("ManaStoneDGrade", 0.5f),
+        (Grade.F, 93f), (Grade.E, 6.5f), (Grade.D, 0.5f),
     };
 
     // How good the gear of ordinary enemies is, by scene name. A zone that isn't here gives F.
@@ -158,8 +158,8 @@ public static class LootRules
     public const int AwakenCost = 3, ReshapeMagicCost = 1, ReshapeRareCost = 4, AscendCost = 1;
     // D: the chance that one old line is swapped for a random one.
     public const float AscendRisk = 25f;
-    // Breaking gear down gives one of these. Common gives nothing.
-    public const string MagicBreaksInto = "ManaStoneFGrade", RareBreaksInto = "ManaStoneEGrade";
+    // Breaking gear down gives one stone of this grade. Common gives nothing.
+    public const Grade MagicBreaksInto = Grade.F, RareBreaksInto = Grade.E;
 
     // ------------------------------------------------------------ elements
 
@@ -168,27 +168,6 @@ public static class LootRules
     {
         (Element.Physical, 60f), (Element.Fire, 10f), (Element.Ice, 10f), (Element.Wind, 10f), (Element.Lightning, 10f),
     };
-
-    // ------------------------------------------------------------ armour
-
-    /// <summary>A plain piece of armour. LootBuilder makes its prefab. Enemies never drop armour: merchants will sell it.</summary>
-    public class ArmourBase
-    {
-        public string item, label;  // item: in save files, and the name of its picture
-        public EquipSlot slot;
-        public Grade grade;
-        public float lessDamage;    // how much less damage the hero takes
-    }
-
-    public static readonly ArmourBase[] Armour =
-    {
-        new ArmourBase { item = "WornLeatherCap",      label = "Worn Leather Cap",      slot = EquipSlot.Head,  grade = Grade.F, lessDamage = 2f },
-        new ArmourBase { item = "WornLeatherVest",     label = "Worn Leather Vest",     slot = EquipSlot.Chest, grade = Grade.F, lessDamage = 4f },
-        new ArmourBase { item = "WornLeatherTrousers", label = "Worn Leather Trousers", slot = EquipSlot.Legs,  grade = Grade.F, lessDamage = 3f },
-    };
-
-    /// <summary>How much less damage this item gives by itself, without its lines. 0 = it isn't armour.</summary>
-    public static float ArmourOf(Item item) => System.Array.Find(Armour, a => a.item == item.itemName)?.lessDamage ?? 0f;
 
     // Names: "Fine Iron Sword" for Magic, two words such as "Grim Edge" for Rare.
     public const string MagicWord = "Fine";

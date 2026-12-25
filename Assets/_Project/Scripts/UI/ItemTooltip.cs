@@ -83,7 +83,7 @@ public class ItemTooltip : MonoBehaviour
         }
 
         bool details = GameInput.DetailsHeld;
-        int have = Crafting.IsStone(item) ? Have(item) : 0;
+        int have = ManaStones.GradeOf(item) != null ? Have(item) : 0;
         if (item != hovered || details != detailed || have != stonesHad)
         {
             if (item != hovered) hoverTime = 0f;
@@ -137,7 +137,7 @@ public class ItemTooltip : MonoBehaviour
             Row("Put it in the hotbar, press its number", Soft);
             more = false;
         }
-        else if (Crafting.IsStone(item)) FillStone(item);
+        else if (ManaStones.GradeOf(item) != null) FillStone(item);
         else if (item.heals > 0f)
         {
             Row($"Restores {item.heals} life", Ink);
@@ -198,8 +198,7 @@ public class ItemTooltip : MonoBehaviour
 
         if (weapon != null && item.Element == Element.Physical) Row($"Damage {weapon.Total}", Ink);
         else if (weapon != null) ElementRow(item.Element, $"{item.Element} damage {weapon.Total}");
-        float armour = LootRules.ArmourOf(item);
-        if (armour > 0f) Row($"-{armour:0.#}% damage taken", Ink);
+        if (item.lessDamage > 0f) Row($"-{item.lessDamage:0.#}% damage taken", Ink);
 
         // Grey: a line for another element than the hero's hits have with this item on.
         var stats = PlayerStats.Instance;

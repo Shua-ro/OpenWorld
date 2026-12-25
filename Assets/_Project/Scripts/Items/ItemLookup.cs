@@ -1,52 +1,49 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>
-/// Finds an item's world prefab (and weapon stats) by item name, using the
-/// Item Database list on the HotbarManager in the UI scene.
-///
-/// Phase 2 idea: replace name lookups with ScriptableObject item assets, so a
-/// typo in a name can't silently break things.
+/// Every item in the game: the prefabs in Resources/Items, found by their item name. A new item is only a new prefab there.
+/// Tools > OpenWorld > Check Content finds double names and typos.
 /// </summary>
 public static class ItemLookup
 {
-    public static GameObject FindPrefab(string itemName)
-    {
-        var hotbar = HotbarManager.Instance;
-        if (hotbar == null || hotbar.itemDatabase == null) return null;
+    static Dictionary<string, ItemPickup> byName;
 
-        foreach (var entry in hotbar.itemDatabase)
+    /// <summary>In the order of their names.</summary>
+    public static IReadOnlyCollection<ItemPickup> All => Loaded.Values;
+
+    static Dictionary<string, ItemPickup> Loaded
+    {
+        get
         {
-            if (entry.itemName == itemName)
-                return entry.prefab;
+            if (byName != null) return byName;
+            byName = new Dictionary<string, ItemPickup>();
+            foreach (var pickup in Resources.LoadAll<GameObject>("Items").Select(p => p.GetComponentInChildren<ItemPickup>(true)).Where(p => p != null).OrderBy(p => p.item.itemName, StringComparer.Ordinal))
+                if (!byName.TryAdd(pickup.item.itemName, pickup)) Debug.LogError($"[Items] Two items are called '{pickup.item.itemName}': {byName[pickup.item.itemName].name} counts, {pickup.name} doesn't.", pickup);
+            return byName;
         }
-        return null;
     }
 
-    /// <summary>The item on its world prefab, shared by everyone who asks: gear needs Make or Gear.Roll. Null if it isn't in the Item Database.</summary>
-    public static Item FindItem(string itemName)
-    {
-        GameObject prefab = FindPrefab(itemName);
-        var pickup = prefab != null ? prefab.GetComponentInChildren<ItemPickup>(true) : null;
-        return pickup != null ? pickup.item : null;
-    }
+    /// <summary>Look into the folder again (statics outlive Play; tests and tools in the editor).</summary>
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    public static void Reload() => byName = null;
+
+    /// <summary>What lies on the ground. Null if there is no such item.</summary>
+    public static GameObject FindPrefab(string itemName) => Find(itemName)?.transform.root.gameObject;
+
+    static ItemPickup Find(string itemName) => itemName != null && Loaded.TryGetValue(itemName, out var pickup) ? pickup : null;
+
+    /// <summary>The item on its prefab, shared by everyone who asks: gear needs Make or Gear.Roll. Null if there is no such item.</summary>
+    public static Item FindItem(string itemName) => Find(itemName)?.item;
 
     /// <summary>The bases of this grade that enemies can drop: weapons except Uniques, never armour (merchants will sell that). Shared, like FindItem.</summary>
-    public static List<Item> GearOf(Grade grade)
-    {
-        var found = new List<Item>();
-        var hotbar = HotbarManager.Instance;
-        if (hotbar == null || hotbar.itemDatabase == null) return found;
-        foreach (var entry in hotbar.itemDatabase)
-        {
-            Item item = FindItem(entry.itemName);
-            if (item != null && item.IsGear && !item.IsArmour && item.grade == grade && item.Rarity != Rarity.Unique && item.icon != null) found.Add(item);
-        }
-        return found;
-    }
+    public static List<Item> GearOf(Grade grade) =>
+        All.Select(p => p.item).Where(i => i.IsGear && !i.IsArmour && i.grade == grade && i.Rarity != Rarity.Unique && i.icon != null).ToList();
 
     /// <summary>An item from a save file or from the ground: gear is its own copy with what it had rolled.
-    /// Nothing rolled (also in old saves) = Common and physical. Null if it isn't in the Item Database.</summary>
+    /// Nothing rolled (also in old saves) = Common and physical. Null if there is no such item.</summary>
     public static Item Make(string itemName, SaveData.Roll roll)
     {
         Item item = FindItem(itemName);
@@ -58,9 +55,6 @@ public static class ItemLookup
     public static WeaponData FindWeaponData(string itemName)
     {
         GameObject prefab = FindPrefab(itemName);
-        if (prefab == null) return null;
-
-        Weapon weapon = prefab.GetComponent<Weapon>();
-        return weapon != null ? weapon.weapon : null;
+        return prefab != null && prefab.TryGetComponent(out Weapon weapon) ? weapon.weapon : null;
     }
 }

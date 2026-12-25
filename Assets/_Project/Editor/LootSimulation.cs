@@ -70,7 +70,7 @@ public static class LootSimulation
     /// rerolls that (E) once there is a D to raise it with, and breaks down all other gear.</summary>
     static void Crafted(StringBuilder text, int players)
     {
-        Item f = ItemLookup.FindItem("ManaStoneFGrade"), e = ItemLookup.FindItem("ManaStoneEGrade"), d = ItemLookup.FindItem("ManaStoneDGrade");
+        Item f = ItemLookup.FindItem(ManaStones.NameOf(Grade.F)), e = ItemLookup.FindItem(ManaStones.NameOf(Grade.E)), d = ItemLookup.FindItem(ManaStones.NameOf(Grade.D));
         var runs = new int[players];
         for (int p = 0; p < players; p++)
         {

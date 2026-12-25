@@ -140,7 +140,7 @@ public class GroundLook : MonoBehaviour
     }
 
     /// <summary>Mana stones of grade D and better: named from any distance, like coloured gear.</summary>
-    static bool IsPrecious(Item item) => item.itemName.StartsWith("ManaStone") && item.itemName[9] is not ('F' or 'E');
+    static bool IsPrecious(Item item) => ManaStones.GradeOf(item) >= Grade.D;
 
     // Sets the words and returns where the plate is.
     Rect Write(bool f)

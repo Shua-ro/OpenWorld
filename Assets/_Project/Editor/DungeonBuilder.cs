@@ -14,7 +14,7 @@ using UnityEngine.Tilemaps;
 /// Builds the DGrade scene from the room list below: floor, walls, collision, torches, slimes, chest, potions and the boss (BossBuilder).
 /// The walls draw themselves around the rooms: to change the layout, edit Rooms / Ways and build again.
 /// It replaces World, DungeonProps, DungeonThings and DungeonLights in that scene; anything else you put there stays.
-/// Also makes the Chest, HealthPotion and FloatingText prefabs, and adds the altar and the camp chest to the forest road.
+/// Also makes the Chest and FloatingText prefabs, and adds the altar and the camp chest to the forest road.
 /// </summary>
 public static class DungeonBuilder
 {
@@ -23,10 +23,8 @@ public static class DungeonBuilder
     const string Art = "Assets/_Project/Art/World/Dungeon/", Tiles = "Assets/_Project/Tiles/WorldKit/DungeonStone/";
     const string Kit = "Assets/_Project/Tiles/WorldKit";
     const string ChestPath = "Assets/_Project/Prefabs/Chest.prefab";
-    const string PotionPath = "Assets/_Project/Prefabs/Items/HealthPotion.prefab";
+    const string PotionPath = "Assets/_Project/Resources/Items/HealthPotion.prefab";
     const string TextPath = "Assets/_Project/Resources/FloatingText.prefab";
-    const string PotionArt = "Assets/_Project/Art/Items/HealthPotion.png";
-    const string PotionName = "Health Potion";
 
     // Layout "A2, the bends": the drawing and its checks are in Tools/Redesign/Dungeon/layouts.py.
     // Floor cells, both corners included. y goes up. Every room and every way is one piece of the map.
@@ -59,7 +57,6 @@ public static class DungeonBuilder
     internal static void Build()
     {
         BuildPrefabs();
-        AddToItemDatabase();
 
         Scene scene = EditorSceneManager.OpenScene(ScenePath);
         foreach (var old in scene.GetRootGameObjects())
@@ -326,7 +323,7 @@ public static class DungeonBuilder
     static void BuildThings(Transform parent)
     {
         WaypointBuilder.Place(parent, "Waypoint_ToRoad", Altar, "the forest road", "WorldMap", "Waypoint_ToDungeon");
-        PlaceChest(parent, new Vector2(13.5f, 23.8f), "Dungeon1", "Assets/_Project/Prefabs/Items/Weapons/sword_lvl2.prefab");
+        PlaceChest(parent, new Vector2(13.5f, 23.8f), "Dungeon1", "Assets/_Project/Resources/Items/Weapons/sword_lvl2.prefab");
         foreach (var at in new Vector2[] { new(-5.5f, 20.5f), new(38.5f, 22.5f) }) Put(parent, PotionPath, at);
         // Corners to clear: their slimes, the floor before their bars, and bars on EVERY way ahead, so they don't show the right one.
         RectInt[] first = { Entrance, ToCorner1, Corner1 },
@@ -609,7 +606,6 @@ public static class DungeonBuilder
     static void BuildPrefabs()
     {
         BuildFloatingText();
-        BuildPotion();
         BuildChest();
         AssetDatabase.SaveAssets();
     }
@@ -634,34 +630,6 @@ public static class DungeonBuilder
         text.fontSharedMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Fonts/monogram (Pixel) Outlined.mat");
         go.AddComponent<FloatingText>().text = text;
         Save(go, TextPath);
-    }
-
-    static void BuildPotion()
-    {
-        var ti = (TextureImporter)AssetImporter.GetAtPath(PotionArt);
-        ti.textureType = TextureImporterType.Sprite;
-        ti.spriteImportMode = SpriteImportMode.Single;
-        ti.spritePixelsPerUnit = 32;
-        ti.filterMode = FilterMode.Point;
-        ti.mipmapEnabled = false;
-        ti.textureCompression = TextureImporterCompression.Uncompressed;
-        ti.SaveAndReimport();
-        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(PotionArt);
-
-        var go = new GameObject("HealthPotion") { tag = "Item" };
-        var r = go.AddComponent<SpriteRenderer>();
-        r.sprite = sprite;
-        r.sortingLayerName = "Players";
-        var box = go.AddComponent<BoxCollider2D>();
-        box.isTrigger = true;
-        box.size = new Vector2(0.6f, 0.7f);
-        go.AddComponent<ItemSpin>();
-        go.AddComponent<ItemPickup>().item = new Item { itemName = PotionName, icon = sprite, itemType = "Potion", heals = 60f };
-        Save(go, PotionPath);
-        // The item points at its own prefab, like the others.
-        var saved = AssetDatabase.LoadAssetAtPath<GameObject>(PotionPath);
-        saved.GetComponent<ItemPickup>().item.worldPrefab = saved;
-        EditorUtility.SetDirty(saved);
     }
 
     static void BuildChest()
@@ -725,18 +693,5 @@ public static class DungeonBuilder
         ti.spritePixelsPerUnit = 4;
         ti.SaveAndReimport();
         return AssetDatabase.LoadAssetAtPath<Sprite>(path);
-    }
-
-    /// <summary>Without its row in the hotbar's Item Database an item can't be dropped or saved.</summary>
-    static void AddToItemDatabase()
-    {
-        Scene ui = EditorSceneManager.OpenScene("Assets/_Project/Scenes/UI.unity");
-        var hotbar = ui.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<HotbarManager>(true)).First();
-        if (hotbar.itemDatabase.Any(e => e.itemName == PotionName)) return;
-        hotbar.itemDatabase = hotbar.itemDatabase.Append(new HotbarManager.ItemPrefabEntry
-            { itemName = PotionName, itemType = "Potion", prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PotionPath) }).ToArray();
-        EditorUtility.SetDirty(hotbar);
-        EditorSceneManager.MarkSceneDirty(ui);
-        EditorSceneManager.SaveScene(ui);
     }
 }

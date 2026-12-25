@@ -264,12 +264,10 @@ public static partial class InventoryUIBuilder
     /// <summary>The icons of the mana stones' own prefabs, in the order of CraftScreen.Grades.</summary>
     static Sprite[] StoneIcons()
     {
-        var items = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/_Project/Prefabs" })
-            .Select(guid => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid)).GetComponentInChildren<ItemPickup>(true))
-            .Where(pickup => pickup != null && Crafting.IsStone(pickup.item)).Select(pickup => pickup.item).ToList();
-        return CraftScreen.Grades.Select(g =>
+        ItemLookup.Reload();
+        return CraftScreen.Grades.Select((g, i) =>
         {
-            Item item = items.Find(i => i.itemName == "ManaStone" + g + "Grade");
+            Item item = ItemLookup.FindItem(ManaStones.NameOf((Grade)i));
             if (item == null) Debug.LogError($"[Craft] No prefab for the {g} stone.");
             return item?.icon;
         }).ToArray();

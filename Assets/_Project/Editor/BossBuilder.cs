@@ -15,7 +15,7 @@ public static class BossBuilder
     const string Art = "Assets/_Project/Art/Enemy/Boss/";
     const string PrefabPath = "Assets/_Project/Prefabs/Enemy/GiantSlime.prefab";
     const string SmallSlimePath = "Assets/_Project/Prefabs/Enemy/slime_gulper.prefab";
-    const string Items = "Assets/_Project/Prefabs/Items/";
+    const string Items = "Assets/_Project/Resources/Items/";
     const int Poses = 18;
     const float Life = 15000f; // a D boss is a fight for four D ranks: a Steel Sword deals about 120 a second, and he can be hit about a third of the time
 

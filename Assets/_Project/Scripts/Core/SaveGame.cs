@@ -221,6 +221,6 @@ public class SaveGame : MonoBehaviour
     void Unknown(SaveData.Stack stack)
     {
         unknown.Add(stack);
-        Debug.LogWarning($"[Save] '{stack.item}' x{stack.count} isn't in the hotbar's Item Database. Kept in the save file.");
+        Debug.LogWarning($"[Save] '{stack.item}' x{stack.count} isn't in Resources/Items. Kept in the save file.");
     }
 }
