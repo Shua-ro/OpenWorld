@@ -17,7 +17,7 @@ public static class BossBuilder
     const string SmallSlimePath = "Assets/_Project/Prefabs/Enemy/slime_gulper.prefab";
     const string Items = "Assets/_Project/Prefabs/Items/";
     const int Poses = 18;
-    const float Life = 7500f; // a Steel Sword deals about 120 a second, and he can be hit about a third of the time
+    const float Life = 15000f; // a D boss is a fight for four D ranks: a Steel Sword deals about 120 a second, and he can be hit about a third of the time
 
     static readonly Vector2 Middle = new Vector2(0.5f, 0.5f), Bottom = new Vector2(0.5f, 0f);
 

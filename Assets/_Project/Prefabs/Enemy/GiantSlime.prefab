@@ -219,7 +219,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00d029a6f89c741428caa4ab55ee6d32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 7500
+  maxHealth: 15000
   expWhenKilled: 0
 --- !u!114 &7436317671037241748
 MonoBehaviour:
@@ -253,9 +253,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GiantSlime
   secondPhase: 0.7
   lastPhase: 0.35
-  leapDamage: 70
-  waveDamage: 35
-  waveSpeed: 8.5
+  leapDamage: 115
+  waveDamage: 65
+  waveSpeed: 9
   leapCrouch:
   - 0.55
   - 0.42
@@ -264,13 +264,13 @@ MonoBehaviour:
   - 0.85
   - 0.75
   - 0.68
-  globDamage: 35
-  poolDamage: 9
+  globDamage: 60
+  poolDamage: 15
   poolTick: 0.35
   poolTime: 7
   globFlight: 0.95
-  globs: 05000000080000000b000000i
-  rushDamage: 65
+  globs: 06000000090000000c000000i
+  rushDamage: 105
   rushLock:
   - 0.7
   - 0.58
@@ -279,29 +279,29 @@ MonoBehaviour:
   - 14
   - 16
   - 18
-  biteDamage: 130
+  biteDamage: 260
   inhaleTime: 2.4
   inhalePull: 3.2
-  biteHeal: 0.03
-  geyserDamage: 40
+  biteHeal: 0.05
+  geyserDamage: 75
   geyserWarning: 0.8
-  orbDamage: 28
+  orbDamage: 50
   orbSpeed: 4.2
-  floodDamage: 120
+  floodDamage: 240
   floodTime:
   - 2.4
   - 1.9
   - 1.7
   tiredTime:
-  - 1.7
   - 1.5
   - 1.3
-  pause: 0.35
+  - 1.1
+  pause: 0.25
   wakeTime: 0.6
   knockback: 9
   mercy: 0.35
   smallSlime: {fileID: 3760175374080175802, guid: d27e2cab40d14bb449438119a73e7c3e, type: 3}
-  smallSlimeLife: 90
+  smallSlimeLife: 180
   body: {fileID: 1218691053995715522}
   solid: {fileID: 8430918779309640668}
   withSword:

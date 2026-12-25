@@ -21,36 +21,38 @@ public class GiantSlime : MonoBehaviour
     static readonly Pose[] Idle = { Pose.Idle0, Pose.Idle1, Pose.Idle2, Pose.Idle3 }, Asleep = { Pose.Sleep0, Pose.Sleep1 },
                            Tired = { Pose.Tired0, Pose.Tired1 }, Rushing = { Pose.Rush0, Pose.Rush1 };
 
+    // The story: a D boss takes four D ranks, and he meets one beginner (200 life at level 1). So the two attacks with the longest
+    // warnings, bite and flood, kill him at once, and of the others two or three hits do. Warnings stay long enough to get away.
     // Numbers in threes: one for each phase.
     [Header("Phases, as shares of his life")]
     public float secondPhase = 0.7f;
     public float lastPhase = 0.35f;
     [Header("Leap")]
-    public float leapDamage = 70f;
-    public float waveDamage = 35f, waveSpeed = 8.5f;
+    public float leapDamage = 115f;
+    public float waveDamage = 65f, waveSpeed = 9f;
     public float[] leapCrouch = { 0.55f, 0.42f, 0.34f }, leapAir = { 0.85f, 0.75f, 0.68f };
     [Header("Acid")]
-    public float globDamage = 35f;
-    public float poolDamage = 9f, poolTick = 0.35f, poolTime = 7f, globFlight = 0.95f;
-    public int[] globs = { 5, 8, 11 };
+    public float globDamage = 60f;
+    public float poolDamage = 15f, poolTick = 0.35f, poolTime = 7f, globFlight = 0.95f;
+    public int[] globs = { 6, 9, 12 };
     [Header("Rush")]
-    public float rushDamage = 65f;
+    public float rushDamage = 105f;
     public float[] rushLock = { 0.7f, 0.58f, 0.5f }, rushSpeed = { 14f, 16f, 18f };
     [Header("Swallow")]
-    public float biteDamage = 130f;
-    public float inhaleTime = 2.4f, inhalePull = 3.2f, biteHeal = 0.03f;
+    public float biteDamage = 260f;
+    public float inhaleTime = 2.4f, inhalePull = 3.2f, biteHeal = 0.05f;
     [Header("Geysers and spiral")]
-    public float geyserDamage = 40f;
-    public float geyserWarning = 0.8f, orbDamage = 28f, orbSpeed = 4.2f;
+    public float geyserDamage = 75f;
+    public float geyserWarning = 0.8f, orbDamage = 50f, orbSpeed = 4.2f;
     [Header("Flood")]
-    public float floodDamage = 120f;
+    public float floodDamage = 240f;
     public float[] floodTime = { 2.4f, 1.9f, 1.7f };
     [Header("In between")]
-    public float[] tiredTime = { 1.7f, 1.5f, 1.3f };
-    public float pause = 0.35f, wakeTime = 0.6f, knockback = 9f;
+    public float[] tiredTime = { 1.5f, 1.3f, 1.1f };
+    public float pause = 0.25f, wakeTime = 0.6f, knockback = 9f;
     [Tooltip("After a hit nothing hurts him for this long, so two things at once never count double.")] public float mercy = 0.35f;
     public GameObject smallSlime;
-    public float smallSlimeLife = 90f;
+    public float smallSlimeLife = 180f;
 
     [Header("Set by the builder")]
     public SpriteRenderer body;
