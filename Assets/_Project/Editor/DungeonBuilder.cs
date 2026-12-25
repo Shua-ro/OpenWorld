@@ -344,6 +344,7 @@ public static class DungeonBuilder
         door.transform.position = new Vector3(BossDoor.center.x, BossDoor.y - 1f);
         boss.doorOpen = Picture("boss_door_open");
         boss.doorShut = Picture("boss_door_closed");
+        boss.doorOpening = Enumerable.Range(1, 4).Select(i => Picture("boss_door_opening_" + i)).ToArray();
         boss.door = Standing(door, boss.doorOpen);
     }
 

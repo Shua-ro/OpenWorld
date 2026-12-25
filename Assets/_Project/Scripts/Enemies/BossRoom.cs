@@ -33,6 +33,8 @@ public class BossRoom : MonoBehaviour
     public SpriteRenderer door;
     public Collider2D doorBlock;
     public Sprite doorOpen, doorShut;
+    [Tooltip("From nearly shut to nearly open.")]
+    public Sprite[] doorOpening = new Sprite[0];
 
     // How far past the doorway the fight starts, and how near a loaded game may be to a sleeping boss.
     const float StartDepth = 1.3f, WakeRange = 4.5f;
@@ -48,6 +50,7 @@ public class BossRoom : MonoBehaviour
     Health bossHealth;
     Transform cameraSpot;
     Coroutine doorMove;
+    bool held;             // the door stays shut until DungeonStory opens it
     bool cameInside;       // through the door, not by loading a game in here
 
     static Vector2? Hero => Player.Instance != null ? (Vector2)Player.Instance.transform.position : (Vector2?)null;
@@ -201,9 +204,30 @@ public class BossRoom : MonoBehaviour
         doorMove = null;
     }
 
+    /// <summary>On: the door is shut although nobody fights. Off: as usual.</summary>
+    public void HoldDoor(bool on)
+    {
+        held = on;
+        ShowDoor(state == State.Fighting);
+    }
+
+    /// <summary>It opens by itself, slowly, and is no longer held.</summary>
+    public IEnumerator OpenDoor()
+    {
+        Sfx.Play(Sound.BossDoor);
+        yield return new WaitForSecondsRealtime(0.25f);
+        foreach (var picture in doorOpening)
+        {
+            if (door != null) door.sprite = picture;
+            yield return new WaitForSecondsRealtime(0.3f);
+        }
+        HoldDoor(false);
+    }
+
     void ShowDoor(bool shut)
     {
         if (door == null || doorBlock == null) return;
+        shut |= held;
         door.sprite = shut ? doorShut : doorOpen;
         doorBlock.enabled = shut;
     }

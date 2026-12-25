@@ -15,6 +15,7 @@ public enum Sound
     DropRare, DropUnique,
     Mist, StoneCut, Static,
     Door, Lock, Punch, Slam, Rummage, Steel, Pour, Sip, Cup, Page,
+    BossDoor,
 }
 
 /// <summary>

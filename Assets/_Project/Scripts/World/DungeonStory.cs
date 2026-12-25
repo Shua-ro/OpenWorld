@@ -55,11 +55,16 @@ public class DungeonStory : StoryScene
         ahead = StoryFlags.Has(Entered);
         Her.position = ahead ? atDoor : atEntrance;
         Her.gameObject.SetActive(Due);
+        room.HoldDoor(Due); // it opens after their talk
     }
 
     IEnumerator Start()
     {
         if (!Due) yield break;
+        while (Busy) yield return null;
+        // Loaded near the boss room: she is there at once, or he would stand alone before a shut door.
+        if (!ahead && Vector2.Distance(Hero.transform.position, atDoor) < Vector2.Distance(Hero.transform.position, atEntrance)) GoAhead();
+
         var talk = StoryFlags.Has(Entered) ? null : StartCoroutine(TalkInside());
         while (Busy || !ahead || Vector2.Distance(Hero.transform.position, atDoor) > near) yield return null;
 
@@ -83,6 +88,11 @@ public class DungeonStory : StoryScene
     {
         // She goes ahead only while neither place is on the screen.
         if (ahead || Busy || !Her.gameObject.activeSelf || OnScreen(atEntrance) || OnScreen(atDoor)) return;
+        GoAhead();
+    }
+
+    void GoAhead()
+    {
         ahead = true;
         Her.position = atDoor;
     }
@@ -120,6 +130,9 @@ public class DungeonStory : StoryScene
         Hero.Movement.Lead(Vector2.zero);
         Hero.Movement.Face(atDoor - (Vector2)Hero.transform.position);
         yield return Say(doorTalk);
+        yield return Silence(1.2f); // he doesn't answer
+        yield return room.OpenDoor();
+        yield return Wait(0.6f);
 
         // ---- part 10
         GamePause.Request(this); // no slime reaches him behind the video
@@ -131,6 +144,7 @@ public class DungeonStory : StoryScene
     IEnumerator Alone()
     {
         Her.gameObject.SetActive(false);
+        room.HoldDoor(false);
         Waypoint.MovePlayer(insideRoom);
         Hero.Movement.Face(Vector2.up);
         CameraFollow.SnapAll();
@@ -142,8 +156,11 @@ public class DungeonStory : StoryScene
     void GiveBack()
     {
         GamePause.Release(this);
+        ShowHud();
         playing = Running = false;
     }
+
+    void LateUpdate() { if (playing && Running) HideHud(); }
 
     void OnDestroy() { if (playing) GiveBack(); }
 }

@@ -12851,6 +12851,11 @@ MonoBehaviour:
   doorBlock: {fileID: 668097732}
   doorOpen: {fileID: -536030874, guid: a399fa85f997f6447a1226beb7b7f4a0, type: 3}
   doorShut: {fileID: 41139182, guid: fee5ced32c6dc994f914450d792f2127, type: 3}
+  doorOpening:
+  - {fileID: -1389167039, guid: 13c25638cf36ef34685effa5598e231e, type: 3}
+  - {fileID: 1462070221, guid: d6efab39241963341a6e72e1ea2b1c8c, type: 3}
+  - {fileID: 546256189, guid: 0a6fd8cd49f94d44b9b2769f6e9092c4, type: 3}
+  - {fileID: 310755388, guid: 84e58a38fa3f8ab41836853ee49be041, type: 3}
 --- !u!1 &629492854
 GameObject:
   m_ObjectHideFlags: 0
