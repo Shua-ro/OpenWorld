@@ -20,7 +20,6 @@ public class DungeonStory : StoryScene
         (true, "(...It's cold.)"),
         (false, "It looks like an E."),
         (true, "It always does."),
-        (true, "(Every dungeon looks almost the same anyway.)"),
         (false, "Then lead the way. You claim to know this place."),
     };
     const string FightLine = "(Sorry, Elda. I have to beat this one alone.)";
