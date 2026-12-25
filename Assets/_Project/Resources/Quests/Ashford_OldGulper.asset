@@ -19,7 +19,7 @@ MonoBehaviour:
   startsWith:
   - Ashford_AtTheGate
   endsWith: []
-  reward: An answer
+  reward: ???
   steps:
   - text: Enter the gate
     goals:

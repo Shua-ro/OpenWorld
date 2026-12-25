@@ -33,7 +33,7 @@ public static class QuestBuilder
             Step("Follow Elda to the gate", (GateScene.Reached, "EldaAtGate", "Village")));
 
         // No arrow in the dungeon: finding the way is the dungeon.
-        Make("Ashford_OldGulper", "The One That Swallows", QuestData.Kind.Sub, 10, "An answer",
+        Make("Ashford_OldGulper", "The One That Swallows", QuestData.Kind.Sub, 10, "???",
             new[] { GateScene.Over }, new string[0],
             Step("Enter the gate", (ClosedGate.Entered, "Gate", "Village")),
             Step("Find the boss room", (BossRoom.Found, "", "")),

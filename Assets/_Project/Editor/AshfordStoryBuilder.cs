@@ -206,7 +206,7 @@ public static class AshfordStoryBuilder
         {
             "#THE ONE THAT SWALLOWS", "Eight entered this gate. None returned.", "",
             "Objective:\tDefeat Old Gulper *ALONE*", "Location:\tAshford Gate", "True grade:\tD", "Time limit:\t3 hours", "", // the time is story only
-            "Reward:\tAn answer", "\tAffinity with Elda increases", "Failure:\t???",
+            "Reward:\t???", "Failure:\t???",
         };
 
         s.gateTalk = Talk("Ashford_8_Gate",
@@ -329,6 +329,11 @@ public static class AshfordStoryBuilder
         s.carried = On(elda, "Carried_Pot", "Teapot", elda.position, 1);
         s.carried.transform.localScale = new Vector3(1f / Size, 1f / Size, 1f); // a thing of the room, not of hers
         s.cupInHand = On(s.transform, "Cup_InHand", "Cup_Hand", s.heTalks, 50);
+        // Him drinking with his own arm: cells like Body.png. Take these lines out and the cup alone is shown again.
+        const string Drink = "Assets/_Project/Art/Character/Swordsman_Drink_Right.png";
+        EldaArtBuilder.Slice(Drink, Enumerable.Range(0, 3).Select(i => ("Swordsman_Drink_" + i, new Rect(i * 96, 0, 96, 96))).ToList(),
+                             SpriteAlignment.Custom, new Vector2(0.5f, 0.427f), ppu: 48);
+        s.drink = AssetDatabase.LoadAllAssetsAtPath(Drink).OfType<Sprite>().OrderBy(x => x.name).ToArray();
         s.floorCup = On(s.transform, "Cup_Floor", "Cup", At(8.05f, 4.5f), 0);
 
         // The notice hangs between the two lamps, over the counter: he reads it over the counter, from its end or from behind it.

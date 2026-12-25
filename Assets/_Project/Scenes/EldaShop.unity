@@ -4691,6 +4691,10 @@ MonoBehaviour:
   carried: {fileID: 1332488003}
   cupInHand: {fileID: 771827650}
   floorCup: {fileID: 164321193}
+  drink:
+  - {fileID: -387345106, guid: 0c8d9be25bdb86346a52a76726a27115, type: 3}
+  - {fileID: -374617994, guid: 0c8d9be25bdb86346a52a76726a27115, type: 3}
+  - {fileID: -120084818, guid: 0c8d9be25bdb86346a52a76726a27115, type: 3}
   potPours: {fileID: 1268875214, guid: 635ba25ddb0516049bab955f95dbe1df, type: 3}
   cupFull: {fileID: -1661095783, guid: 7c2d76bfc2f50384f9309f0206c873b8, type: 3}
   cupEmpty: {fileID: 1030332412, guid: 5f48d30858c489e4cb939ad93c3c8ac6, type: 3}

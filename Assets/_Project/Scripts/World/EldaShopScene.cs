@@ -59,6 +59,8 @@ public class EldaShopScene : StoryScene
     public SpriteRenderer pot, hisCup, herCup, stream; // on the counter
     public SpriteRenderer carried;                     // the pot, in her hands
     public SpriteRenderer cupInHand, floorCup;
+    [Tooltip("His own body drinking: cup at the chest, half way, at the mouth. Empty = the cup alone (cupInHand).")]
+    public Sprite[] drink;
     public Sprite potPours, cupFull, cupEmpty, saucer;
     public Vector2 potPlace, cupPlace, cupForHim;      // places on the counter
 
@@ -210,9 +212,51 @@ public class EldaShopScene : StoryScene
 
     void OnDisable() { if (tipOn) TipBox.Hide(); }
 
-    void OnDestroy() { if (Running) GiveBack(); }
+    void OnDestroy()
+    {
+        PutDownCup();
+        if (swordAway && held != null) held.Instead = null; // the hero goes on to the next zone
+        if (Running) GiveBack();
+    }
 
-    void LateUpdate() { if (Running) HideHud(); }
+    void LateUpdate()
+    {
+        if (Running) HideHud();
+        Hands();
+    }
+
+    // ------------------------------------------------------------ what he holds
+
+    HeldSword held;
+    Sprite drinking, beforeDrink; // his body while he drinks, and what it was
+    bool swordAway;
+
+    // No sword in his hand while they talk and drink. The Animator writes the body every frame, so the drinking goes on top of it here.
+    void Hands()
+    {
+        if (held == null && Hero != null) held = Hero.GetComponentInChildren<HeldSword>(true);
+        if (held == null) return;
+        bool away = drinking != null || (Running && TalkDue);
+        if (away) held.Instead = new Sprite[0];
+        else if (swordAway) held.Instead = null;
+        swordAway = away;
+        if (drinking != null) held.body.sprite = drinking;
+    }
+
+    void Drink(int frame)
+    {
+        if (held == null) return;
+        if (drinking == null) beforeDrink = held.body.sprite;
+        drinking = drink[frame];
+        Hands();
+    }
+
+    void PutDownCup()
+    {
+        if (drinking == null) return;
+        drinking = null;
+        if (held != null) held.body.sprite = beforeDrink;
+    }
 
     void GiveBack()
     {
@@ -232,6 +276,7 @@ public class EldaShopScene : StoryScene
         Her.position = counterSpot;
         her.color = Color.white;
         arms.enabled = carried.enabled = cupInHand.enabled = stream.enabled = false;
+        PutDownCup();
         herPlace.enabled = false;
         room.lampsOut = 0f;
         sleeper.enabled = blanket.enabled = false;
@@ -475,17 +520,39 @@ public class EldaShopScene : StoryScene
         yield return Wait(0.3f);
         hisCup.sprite = saucer;
         Hero.Movement.Face(Vector2.right);
-        cupInHand.enabled = true;
-        cupInHand.transform.position = Snap((Vector2)Hero.transform.position + new Vector2(0.13f, -0.3f) * people);
-        Sfx.Play(Sound.Cup, 0.5f);
-        yield return Wait(0.7f);
-        cupInHand.transform.position = Snap((Vector2)Hero.transform.position + new Vector2(0.13f, -0.2f) * people);
-        yield return Wait(0.15f);
-        Sfx.Play(Sound.Sip);
-        yield return Wait(1.1f);
-        cupInHand.transform.position = Snap((Vector2)Hero.transform.position + new Vector2(0.13f, -0.3f) * people);
-        yield return Wait(0.5f);
-        cupInHand.enabled = false;
+        Hands(); // finds his body
+        if (drink != null && drink.Length == 3 && held != null)
+        {
+            yield return null; // turned before the first frame goes over him
+            Drink(0);
+            Sfx.Play(Sound.Cup, 0.5f);
+            yield return Wait(0.6f);
+            Drink(1);
+            yield return Wait(0.12f);
+            Drink(2);
+            yield return Wait(0.1f);
+            Sfx.Play(Sound.Sip);
+            yield return Wait(1.1f);
+            Drink(1);
+            yield return Wait(0.12f);
+            Drink(0);
+            yield return Wait(0.45f);
+            PutDownCup();
+        }
+        else
+        {
+            cupInHand.enabled = true;
+            cupInHand.transform.position = Snap((Vector2)Hero.transform.position + new Vector2(0.13f, -0.3f) * people);
+            Sfx.Play(Sound.Cup, 0.5f);
+            yield return Wait(0.7f);
+            cupInHand.transform.position = Snap((Vector2)Hero.transform.position + new Vector2(0.13f, -0.2f) * people);
+            yield return Wait(0.15f);
+            Sfx.Play(Sound.Sip);
+            yield return Wait(1.1f);
+            cupInHand.transform.position = Snap((Vector2)Hero.transform.position + new Vector2(0.13f, -0.3f) * people);
+            yield return Wait(0.5f);
+            cupInHand.enabled = false;
+        }
         hisCup.sprite = cupFull;
         Sfx.Play(Sound.Cup, 0.7f);
         Hero.Movement.Face(Vector2.up);

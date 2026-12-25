@@ -259,8 +259,7 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > **True grade:** D
 > **Time limit:** 3 hours
 >
-> **Reward:** An answer
-> Affinity with Elda increases
+> **Reward:** ???
 > **Failure:** ???
 
 *Only he can see the screen.*

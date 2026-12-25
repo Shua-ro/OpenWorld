@@ -63,6 +63,11 @@ public class ClearingScene : StoryScene
     static readonly Color CircleTrace = new Color(0.13f, 0.15f, 0.24f, 0.3f);
 
     const float StoneReach = 1.9f, StoneBrightness = 0.8f;
+    // Until the sword is worn he can't go further down than this, this far below where he woke.
+    const float SwordLine = 3.6f, TipStays = 4f;
+    BoxCollider2D swordWall;
+    Collider2D heroBody;
+    float triedAt = -100f;
 
     readonly List<SpriteRenderer> hidden = new List<SpriteRenderer>();
     MistVfx mist;
@@ -265,6 +270,7 @@ public class ClearingScene : StoryScene
         SetAltars();
         if (Zones.Travelling || RespawnManager.IsDying || Hero == null) { TipBox.Hide(); return; }
 
+        BarTheWay();
         WakeSlimes();
         // Three slimes are exactly level 2; whatever happened to one of them, he must get there.
         var exp = Hero.Experience;
@@ -277,6 +283,28 @@ public class ClearingScene : StoryScene
         }
         if (!Has(Done)) WatchTips();
         ShowTip(lit);
+    }
+
+    // ------------------------------------------------------------ not without the sword
+
+    // A wall nobody sees, across the whole map. Only solid while he is above it, so it can never shut him in below.
+    void BarTheWay()
+    {
+        bool barred = !HasSword && !Has(Slimes) && !Has(Done);
+        if (swordWall == null)
+        {
+            if (!barred) return;
+            swordWall = new GameObject("SwordWall").AddComponent<BoxCollider2D>();
+            swordWall.transform.SetParent(transform, false);
+            swordWall.transform.position = new Vector3(spawn.position.x, spawn.position.y - SwordLine);
+            swordWall.size = new Vector2(120f, 0.4f);
+            swordWall.enabled = false;
+        }
+        if (heroBody == null && !Hero.TryGetComponent(out heroBody)) return;
+        float wall = swordWall.transform.position.y;
+        float feet = heroBody.bounds.min.y;
+        swordWall.enabled = barred && (swordWall.enabled ? feet > wall : feet > wall + 0.21f);
+        if (swordWall.enabled && feet < wall + 0.35f) triedAt = Time.time;
     }
 
     // ------------------------------------------------------------ slimes: one, then the others
@@ -398,11 +426,12 @@ public class ClearingScene : StoryScene
             return;
         }
 
-        if (!Has(Moved)) TipBox.Show(GameInput.MoveKeys, "Move");
+        bool tried = Time.time - triedAt < TipStays; // at the wall: the tip of the step that is missing
+        if (!Has(Moved) && !tried) TipBox.Show(GameInput.MoveKeys, "Move");
         else if (!SwordTaken)
         {
             bool near = Vector2.Distance(Hero.transform.position, rock.transform.position) < 3f;
-            if (!Has(Dashed) && !near) TipBox.Show(new[] { GameInput.DashKey }, "Dash");
+            if (!Has(Dashed) && !near && !tried) TipBox.Show(new[] { GameInput.DashKey }, "Dash");
             else TipBox.Show(null, "Walk up to the sword to pick it up");
         }
         else if (!HasSword && !Has(Slimes))
