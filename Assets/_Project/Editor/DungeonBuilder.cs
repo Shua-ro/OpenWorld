@@ -19,8 +19,9 @@ using UnityEngine.Tilemaps;
 public static class DungeonBuilder
 {
     const string ScenePath = "Assets/_Project/Scenes/DungeonScene/DGrade.unity";
-    // A blue-grey copy of "free D.png", cut the same way. STAND-IN until the final tiles are painted.
-    const string Stone = "Assets/_Project/Art/Tiles/Dungeon/free D blue.png", Tiles = "Assets/_Project/Tiles/WorldKit/DungeonBlue/";
+    const string Stone = "Assets/_Project/Art/Tiles/Dungeon/free D blue.png"; // the old props
+    // Our own art. What each cell of dungeon_tiles.png is for: Tools/Redesign/Dungeon/art/INSTALL.md.
+    const string Art = "Assets/_Project/Art/World/Dungeon/", Tiles = "Assets/_Project/Tiles/WorldKit/DungeonStone/";
     const string Kit = "Assets/_Project/Tiles/WorldKit";
     const string ChestPath = "Assets/_Project/Prefabs/Chest.prefab";
     const string PotionPath = "Assets/_Project/Prefabs/Items/HealthPotion.prefab";
@@ -110,7 +111,9 @@ public static class DungeonBuilder
         bool Floor(int x, int y) => floor.Contains(new Vector2Int(x, y));
         bool Open(int x, int y) { var p = new Vector2Int(x, y); return floor.Contains(p) || low.Contains(p) || high.Contains(p); }
 
-        foreach (var p in floor) ground.SetTile((Vector3Int)p, FloorTile(p));
+        foreach (var p in floor) ground.SetTile((Vector3Int)p, FloorTile(p, floor));
+        foreach (var at in BrokenFloor)
+            for (int i = 0; i < 4; i++) ground.SetTile(new Vector3Int(at.x + i % 2, at.y + i / 2), Sheet((2 + i % 2, 5 - i / 2)));
 
         var around = new HashSet<Vector2Int>();
         foreach (var p in floor.Concat(low).Concat(high))
@@ -120,47 +123,20 @@ public static class DungeonBuilder
         var blocker = WorldKit.BlockerTile();
         foreach (var p in around)
         {
-            int x = p.x, y = p.y, third = 1 + (x % 3 + 3) % 3;
+            int x = p.x, y = p.y;
             bool left = Floor(x - 1, y), right = Floor(x + 1, y), above = Floor(x, y + 1);
-            var draw = new List<(int col, int row)>(); // tiles in the sheet, bottom one first
-            if (low.Contains(p) || high.Contains(p))
+            if (low.Contains(p) || high.Contains(p)) // the front of a wall, with an end piece where floor is beside it
             {
-                bool top = high.Contains(p);
-                if (above || left || right) ground.SetTile((Vector3Int)p, FloorTile(p)); // the floor shows behind the wall's edge and corners
-                if (top && !above) // a narrower room above: its side runs down to this wall's edge
-                {
-                    if (Floor(x + 1, y + 1)) draw.Add((0, 1));
-                    if (Floor(x - 1, y + 1)) draw.Add((4, 1));
-                }
-                if (top && left && right && !above) Dark(world, new Vector2(x + 0.5f, y + 27f / 32f), new Vector2(8f, 10f) / 32f, -78);
-                else if (top && left != right && !above) Dark(world, new Vector2(x + (right ? 10f : 22f) / 32f, y + 27f / 32f), new Vector2(20f, 10f) / 32f, -78); // no floor showing over the wall's end
-                draw.Add(left && right ? (5, top ? 7 : 8) : right ? (1, top ? 11 : 12) : left ? (3, top ? 11 : 12) : (third, top ? 0 : 1));
+                int down = low.Contains(p) ? 1 : 0;
+                walls.SetTile((Vector3Int)p, Sheet((Mod(x, 16), down)));
+                if (left || right) edges.SetTile((Vector3Int)p, Sheet((left && right ? 7 : left ? 5 : 6, 4 + down)));
             }
-            else
-            {
-                bool openLeft = Open(x - 1, y), openRight = Open(x + 1, y);
-                if (openLeft && openRight && above)
-                {
-                    draw.Add((5, 5));
-                    Dark(world, new Vector2(x + 0.5f, y + 7f / 32f), new Vector2(8f, 14f) / 32f, -78);
-                }
-                else
-                {
-                    if (above) draw.Add((third, 4));
-                    else
-                    {
-                        if (Floor(x + 1, y + 1) && !openRight) draw.Add((0, 4));
-                        if (Floor(x - 1, y + 1) && !openLeft) draw.Add((4, 4));
-                    }
-                    if (openRight) draw.Add((0, Open(x + 1, y + 1) || Open(x, y + 1) ? 1 : 0));
-                    if (openLeft) draw.Add((4, Open(x - 1, y + 1) || Open(x, y + 1) ? 1 : 0));
-                }
-            }
-            if (draw.Count > 0) walls.SetTile((Vector3Int)p, Sheet(draw[0]));
-            if (draw.Count > 1) edges.SetTile((Vector3Int)p, Sheet(draw[1]));
-            if (draw.Count > 2) Debug.LogWarning($"[Dungeon] Three wall pieces meet at {p}: one isn't drawn.");
+            else if (WallTop(above, Side(x - 1, y, above), Side(x + 1, y, above), Mod(x, 4)) is { } top) walls.SetTile((Vector3Int)p, Sheet(top));
             collision.SetTile((Vector3Int)p, blocker);
         }
+
+        // What is beside a wall's top: 1 = a room, 2 = only the corner of one, 0 = nothing.
+        int Side(int x, int y, bool above) => Open(x, y) ? 1 : !above && Floor(x, y + 1) ? 2 : 0;
 
         // The scene stores the finished collision shape, so it must be up to date before saving.
         // The colliders are added after the tiles: added before, the first tiles were left out of the shape.
@@ -200,15 +176,41 @@ public static class DungeonBuilder
         return go.GetComponent<Tilemap>();
     }
 
-    static TileBase FloorTile(Vector2Int p) => Sheet((1 + (p.x % 3 + 3) % 3, p.y % 2 == 0 ? 3 : 2));
+    // The cell for the top of a wall. Null = only darkness there.
+    static (int col, int row)? WallTop(bool above, int left, int right, int turn) =>
+        above ? (turn + (left == 1 ? 4 : 0) + (right == 1 ? 8 : 0), 6) : (left, right) switch
+        {
+            (1, 0) => (0, 7), (2, 0) => (1, 7), (0, 1) => (2, 7), (0, 2) => (3, 7),
+            (1, 1) => (4, 7), (1, 2) => (5, 7), (2, 1) => (6, 7), (2, 2) => (7, 7),
+            _ => null,
+        };
+
+    static int Mod(int a, int b) => (a % b + b) % b;
+
+    // Looks random, but is the same at every build.
+    static int Hash(int x, int y, int k) => unchecked((x * 73856093) ^ (y * 19349663) ^ (k * 83492791)) & 0x7fffffff;
+
+    // Mostly plain slabs, some wide ones (2 tiles), a few damp or cracked: no pattern to see.
+    static TileBase FloorTile(Vector2Int p, HashSet<Vector2Int> floor)
+    {
+        int x0 = p.x - ((p.x + p.y) & 1), i = p.x - x0, h = Hash(x0, p.y, 1) % 100;
+        bool pair = floor.Contains(new(x0, p.y)) && floor.Contains(new(x0 + 1, p.y));
+        if (pair && h < 14) return Sheet((Hash(x0, p.y, 2) % 4 * 2 + i, 3));
+        if (pair && h < 18) return Sheet((8 + Hash(x0, p.y, 2) % 4 * 2 + i, 3));
+        h = Hash(p.x, p.y, 3) % 100;
+        return Sheet(h < 14 ? (9 + h % 5, 2) : (Hash(p.x, p.y, 4) % 9, 2));
+    }
+
+    // Holes worn into the floor, 2 x 2 tiles, from the lower left one. He can walk over them.
+    static readonly Vector2Int[] BrokenFloor = { new(6, 4), new(25, 20) };
 
     static readonly Dictionary<(int, int), TileBase> sheet = new();
 
-    /// <summary>The tile asset at this column and row (from the top) of the stone picture, made when it is first needed.</summary>
+    /// <summary>The tile asset at this column and row (from the top) of dungeon_tiles.png, made when it is first needed.</summary>
     static TileBase Sheet((int col, int row) at)
     {
         if (sheet.TryGetValue(at, out var tile) && tile != null) return tile;
-        Sprite sprite = SheetSprite(at.col, at.row);
+        Sprite sprite = Picture("dungeon_tiles", 16, 8, at.row * 16 + at.col, SpriteAlignment.Center);
         if (sprite != null)
         {
             string path = Tiles + sprite.name + ".asset";
@@ -222,8 +224,29 @@ public static class DungeonBuilder
                 tile = made;
             }
         }
-        if (tile == null) Debug.LogError($"[Dungeon] No tile at column {at.col}, row {at.row} of free D.png.");
+        if (tile == null) Debug.LogError($"[Dungeon] No tile at column {at.col}, row {at.row} of dungeon_tiles.png.");
         return sheet[at] = tile;
+    }
+
+    static readonly Dictionary<string, Sprite[]> pictures = new();
+
+    /// <summary>One picture of a file in our dungeon art, cut into columns and rows; they are counted from the top left.</summary>
+    static Sprite Picture(string file, int columns = 1, int rows = 1, int index = 0, SpriteAlignment stands = SpriteAlignment.BottomCenter) =>
+        Pictures(file, columns, rows, stands)[index];
+
+    static Sprite[] Pictures(string file, int columns = 1, int rows = 1, SpriteAlignment stands = SpriteAlignment.BottomCenter)
+    {
+        if (pictures.TryGetValue(file, out var made) && made.All(m => m != null)) return made;
+        string path = Art + file + ".png";
+        var size = new Texture2D(2, 2);
+        size.LoadImage(System.IO.File.ReadAllBytes(path));
+        int w = size.width / columns, h = size.height / rows;
+        Object.DestroyImmediate(size);
+        string Name(int i) => columns * rows == 1 ? file : file + "_" + i.ToString("00");
+        var cells = Enumerable.Range(0, columns * rows).Select(i => (Name(i), new Rect(i % columns * w, (rows - 1 - i / columns) * h, w, h))).ToList();
+        EldaArtBuilder.Slice(path, cells, stands, new Vector2(0.5f, stands == SpriteAlignment.Center ? 0.5f : 0f));
+        var all = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToDictionary(p => p.name);
+        return pictures[file] = Enumerable.Range(0, columns * rows).Select(i => all[Name(i)]).ToArray();
     }
 
     static Sprite SheetSprite(int col, int row) => AssetDatabase.LoadAllAssetsAtPath(Stone).OfType<Sprite>()
