@@ -12,11 +12,11 @@ using UnityEngine.Serialization;
 /// </summary>
 public class Health : MonoBehaviour
 {
-    [Tooltip("Health at full. The old 'health' value from the Die script carries over here.")]
+    [Tooltip("Health at full. An enemy's comes from its EnemyData.")]
     [FormerlySerializedAs("health")]
     public float maxHealth = 100f;
 
-    [Tooltip("XP the player gets when this dies. Leave 0 on the player.")]
+    [Tooltip("XP the player gets when this dies. Leave 0 on the player. An enemy's comes from its EnemyData.")]
     public int expWhenKilled;
 
     public float CurrentHealth { get; private set; }
@@ -47,6 +47,7 @@ public class Health : MonoBehaviour
 
     void Awake()
     {
+        if (TryGetComponent(out Enemy enemy) && enemy.data != null) (maxHealth, expWhenKilled) = (enemy.data.life, enemy.data.exp);
         CurrentHealth = maxHealth;
     }
 
@@ -120,7 +121,7 @@ public class Health : MonoBehaviour
     {
         IsDead = true;
 
-        // Listeners (RespawnManager for the player, MobDrops for enemies) react here.
+        // Listeners (RespawnManager for the player, Enemy for enemies) react here.
         Died?.Invoke(this);
 
         if (IsPlayer)

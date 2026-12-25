@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6373ff9bb1d4c41a864db44739c815, type: 3}
+  m_Name: GiantSlime
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  notes: '15000: a D boss is a fight for four D ranks. A Steel Sword deals about 120 a second, and he can be hit about a third of the time.
+
+    The Tooth is very hard to farm on purpose: it is the prize for beating him on the first try, see BossRoom.'
+  life: 15000
+  exp: 0
+  isBoss: 1
+  touchDamage: 0
+  touchEvery: 0
+  knockback: 0
+  walkSpeed: 0
+  dropsNothing: 0
+  loot:
+    items:
+    - item: ManaStoneFGrade
+      chance: 100
+      count: 3
+      onlyIn: 
+    - item: ManaStoneEGrade
+      chance: 100
+      count: 1
+      onlyIn: 
+    - item: SwallowedIron
+      chance: 100
+      count: 1
+      onlyIn: 
+    - item: ManaStoneDGrade
+      chance: 12
+      count: 1
+      onlyIn: 
+    stone: 0
+    gear: 100
+    rarity:
+      magic: 55
+      rare: 8
+    ownGrade: 1
+    grade: 2
+    unique: GulpersTooth
+    uniqueChance: 0.5
+    uniqueBy: 200

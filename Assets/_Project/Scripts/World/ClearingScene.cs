@@ -327,7 +327,7 @@ public class ClearingScene : StoryScene
     static void SetAsleep(EnemyGroup group, bool asleep)
     {
         foreach (var part in group.GetComponentsInChildren<Aggro>(true)) SetPart(part, asleep);
-        foreach (var part in group.GetComponentsInChildren<SlimeAttack>(true)) SetPart(part, asleep);
+        foreach (var part in group.GetComponentsInChildren<EnemyTouch>(true)) SetPart(part, asleep);
     }
 
     static void SetPart(Component part, bool asleep)

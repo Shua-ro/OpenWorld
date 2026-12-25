@@ -52,7 +52,6 @@ public class GiantSlime : MonoBehaviour
     public float pause = 0.25f, wakeTime = 0.6f, knockback = 9f;
     [Tooltip("After a hit nothing hurts him for this long, so two things at once never count double.")] public float mercy = 0.35f;
     public GameObject smallSlime;
-    public float smallSlimeLife = 180f;
 
     [Header("Set by the builder")]
     public SpriteRenderer body;
@@ -676,10 +675,6 @@ public class GiantSlime : MonoBehaviour
             Vector2 at = Inside((Vector2)transform.position + new Vector2(side, -0.4f), Vector2.one * 0.7f);
             var small = Instantiate(smallSlime, at, Quaternion.identity, things);
             small.name = "slime";
-            var life = small.GetComponent<Health>();
-            life.SetMaxHealth(smallSlimeLife);
-            life.expWhenKilled = 0;
-            if (small.TryGetComponent(out MobDrops drops)) drops.enabled = false;
         }
     }
 

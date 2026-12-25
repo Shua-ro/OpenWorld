@@ -107,6 +107,7 @@ GameObject:
   - component: {fileID: 7374010296280292736}
   - component: {fileID: 7436317671037241748}
   - component: {fileID: 632431791139055065}
+  - component: {fileID: 7610857279591562212}
   m_Layer: 6
   m_Name: GiantSlime
   m_TagString: Enemy
@@ -301,7 +302,6 @@ MonoBehaviour:
   knockback: 9
   mercy: 0.35
   smallSlime: {fileID: 3760175374080175802, guid: d27e2cab40d14bb449438119a73e7c3e, type: 3}
-  smallSlimeLife: 180
   body: {fileID: 1218691053995715522}
   solid: {fileID: 8430918779309640668}
   withSword:
@@ -365,3 +365,16 @@ MonoBehaviour:
   unlit: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   glow: {fileID: 2100000, guid: 8eefd4fd00ae2c94f9ff116e89a6fa80, type: 2}
   danger: {fileID: 2100000, guid: f898834b044c5914e86db1c0b5f79a7e, type: 2}
+--- !u!114 &7610857279591562212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8506186906560247676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82a109c548cbddd47a28455d77fbd3b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  data: {fileID: 11400000, guid: cc68d6353bebe4348bfb01e5bb085fc6, type: 2}

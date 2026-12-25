@@ -9,12 +9,17 @@ using System.Text;
 /// </summary>
 public static class LootSimulation
 {
+    static LootTable Slime => Of("slime");
+    static LootTable OldGulper => Of("GiantSlime");
+    /// <summary>The table in Prefabs/Enemy/(name).asset.</summary>
+    static LootTable Of(string enemy) => UnityEditor.AssetDatabase.LoadAssetAtPath<EnemyData>($"Assets/_Project/Prefabs/Enemy/{enemy}.asset").loot;
+
     public static string Report(int kills, int players)
     {
         var text = new StringBuilder();
-        Kills(text, "Forest slime", LootRules.Slime, "WorldMap", kills);
-        Kills(text, "Dungeon slime", LootRules.Slime, "DGrade", kills);
-        Kills(text, "Old Gulper (the rule that makes the Tooth certain left out)", LootRules.OldGulper, "DGrade", kills);
+        Kills(text, "Forest slime", Slime, "WorldMap", kills);
+        Kills(text, "Dungeon slime", Slime, "DGrade", kills);
+        Kills(text, "Old Gulper (the rule that makes the Tooth certain left out)", OldGulper, "DGrade", kills);
 
         var lines = new List<ItemLine>();
         Item sword = ItemLookup.GearOf(Grade.D)[0];
@@ -32,7 +37,7 @@ public static class LootSimulation
         return text.ToString();
     }
 
-    static void Kills(StringBuilder text, string who, LootRules.Table table, string zone, int kills)
+    static void Kills(StringBuilder text, string who, LootTable table, string zone, int kills)
     {
         var count = new SortedDictionary<string, int>();
         void Add(string what, int n = 1) => count[what] = (count.TryGetValue(what, out int had) ? had : 0) + n;
@@ -48,6 +53,7 @@ public static class LootSimulation
     static void Runs(StringBuilder text, string goal, int players, Func<Item, bool> wanted)
     {
         var runs = new int[players];
+        LootTable slime = Slime, gulper = OldGulper;
         for (int p = 0; p < players; p++)
         {
             bool done = false;
@@ -55,8 +61,8 @@ public static class LootSimulation
             while (!done)
             {
                 runs[p]++;
-                for (int s = 0; s < 6; s++) done |= Loot.Roll(LootRules.Slime, "DGrade").Exists(f => wanted(f.item));
-                var boss = Loot.Roll(LootRules.OldGulper, "DGrade", without + 1 >= LootRules.OldGulper.uniqueBy);
+                for (int s = 0; s < 6; s++) done |= Loot.Roll(slime, "DGrade").Exists(f => wanted(f.item));
+                var boss = Loot.Roll(gulper, "DGrade", without + 1 >= gulper.uniqueBy);
                 without = boss.Exists(f => f.item.Rarity == Rarity.Unique) ? 0 : without + 1;
                 done |= boss.Exists(f => wanted(f.item));
             }
@@ -72,6 +78,7 @@ public static class LootSimulation
     {
         Item f = ItemLookup.FindItem(ManaStones.NameOf(Grade.F)), e = ItemLookup.FindItem(ManaStones.NameOf(Grade.E)), d = ItemLookup.FindItem(ManaStones.NameOf(Grade.D));
         var runs = new int[players];
+        LootTable slime = Slime, gulper = OldGulper;
         for (int p = 0; p < players; p++)
         {
             var have = new Dictionary<string, int> { [f.itemName] = 0, [e.itemName] = 0, [d.itemName] = 0 };
@@ -97,7 +104,7 @@ public static class LootSimulation
             while (!Done())
             {
                 runs[p]++;
-                var found = Enumerable.Range(0, 6).SelectMany(_ => Loot.Roll(LootRules.Slime, "DGrade")).Concat(Loot.Roll(LootRules.OldGulper, "DGrade"));
+                var found = Enumerable.Range(0, 6).SelectMany(_ => Loot.Roll(slime, "DGrade")).Concat(Loot.Roll(gulper, "DGrade"));
                 foreach (var one in found)
                     if (one.item.IsGear) Keep(one.item);
                     else if (have.ContainsKey(one.item.itemName)) have[one.item.itemName] += one.count;

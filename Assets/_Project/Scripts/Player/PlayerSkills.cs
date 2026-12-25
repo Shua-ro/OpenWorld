@@ -292,7 +292,7 @@ public class PlayerSkills : MonoBehaviour
         if (enemy.IsDead) health.Heal(stats.Gear.lifeOnKill);
     }
 
-    static bool IsBoss(Health enemy) => enemy.TryGetComponent(out GiantSlime _);
+    static bool IsBoss(Health enemy) => enemy.TryGetComponent(out Enemy kind) && kind.IsBoss;
 
     /// <summary>A swing starts. True if it is a Third Strike.</summary>
     public bool StartSwing()

@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -7518094247727984221, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
+      propertyPath: data
+      value: 
+      objectReference: {fileID: 11400000, guid: 3583a5956cded4b44add41978f714ad8, type: 2}
     - target: {fileID: 93923550349330015, guid: 8ce8e1c63f42c3741b1b451c47a9ea3d, type: 3}
       propertyPath: m_Color.b
       value: 0.52

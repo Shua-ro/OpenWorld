@@ -6,7 +6,7 @@ using UnityEngine;
 using Object = UnityEngine.Object;
 
 /// <summary>
-/// Tools > OpenWorld > Check Content: looks for missing and wrong data in items and loot. One Console line for each problem;
+/// Tools > OpenWorld > Check Content: looks for missing and wrong data in items and enemies. One Console line for each problem;
 /// clicking it selects the file. Run it after adding something. The test ContentTests runs it too.
 /// </summary>
 public static class ContentCheck
@@ -25,7 +25,7 @@ public static class ContentCheck
         var problems = new List<(string, Object)>();
         ItemLookup.Reload();
         Items((words, file) => problems.Add((words, file)));
-        Loots((words, file) => problems.Add((words, file)));
+        Enemies((words, file) => problems.Add((words, file)));
         return problems;
     }
 
@@ -56,13 +56,35 @@ public static class ContentCheck
             if (ItemLookup.FindItem(skill.item) is not { isTome: true }) wrong($"Skill {skill.item}: no item of this name with Is Tome on", null);
     }
 
-    static void Loots(Action<string, Object> wrong)
+    static void Enemies(Action<string, Object> wrong)
     {
-        foreach (var (at, table) in new[] { ("Loot Slime: ", LootRules.Slime), ("Loot OldGulper: ", LootRules.OldGulper) })
+        var used = new HashSet<EnemyData>();
+        foreach (var prefab in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/_Project" }).Select(g => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g))))
         {
-            foreach (var drop in table.items) if (ItemLookup.FindItem(drop.item) == null) wrong(at + $"there is no item '{drop.item}'", null);
-            if (table.unique != null && ItemLookup.FindItem(table.unique) is not { Rarity: Rarity.Unique }) wrong(at + $"there is no Unique '{table.unique}'", null);
-            if (table.grade is { } own && ItemLookup.GearOf(own).Count == 0) wrong(at + "there is no gear of grade " + own, null);
+            if (!prefab.CompareTag("Enemy") || !prefab.TryGetComponent(out Health _)) continue;
+            if (prefab.TryGetComponent(out Enemy enemy) && enemy.data != null) used.Add(enemy.data);
+            else wrong($"Enemy {prefab.name}: no data file in its Enemy component", prefab);
+        }
+
+        var places = EditorBuildSettings.scenes.Select(s => System.IO.Path.GetFileNameWithoutExtension(s.path)).ToList();
+        foreach (var data in AssetDatabase.FindAssets("t:EnemyData").Select(g => AssetDatabase.LoadAssetAtPath<EnemyData>(AssetDatabase.GUIDToAssetPath(g))))
+        {
+            string at = "Enemy data " + data.name + ": ";
+            if (!used.Contains(data)) wrong(at + "no enemy uses it", data);
+            if (data.life <= 0f) wrong(at + "no Life", data);
+            if (data.touchDamage > 0f && data.touchEvery <= 0f) wrong(at + "Touch Every is 0: it would hit every frame", data);
+            if (data.dropsNothing) continue;
+
+            LootTable loot = data.loot;
+            if (loot.items.Length == 0 && loot.stone <= 0f && loot.gear <= 0f) wrong(at + "its loot is empty. Meant so? Tick Drops Nothing", data);
+            foreach (var drop in loot.items)
+            {
+                if (ItemLookup.FindItem(drop.item) == null) wrong(at + $"there is no item '{drop.item}'", data);
+                if (drop.chance <= 0f || drop.count <= 0) wrong(at + $"'{drop.item}' never drops: its Chance or Count is 0", data);
+                if (!string.IsNullOrEmpty(drop.onlyIn) && !places.Contains(drop.onlyIn)) wrong(at + $"'{drop.item}' only drops in '{drop.onlyIn}', and there is no such scene", data);
+            }
+            if (loot.gear > 0f && loot.ownGrade && ItemLookup.GearOf(loot.grade).Count == 0) wrong(at + "there is no gear of grade " + loot.grade, data);
+            if (loot.HasUnique && ItemLookup.FindItem(loot.unique) is not { Rarity: Rarity.Unique }) wrong(at + $"there is no Unique '{loot.unique}'", data);
         }
         foreach (var (grade, _) in LootRules.Stones)
             if (ItemLookup.FindItem(ManaStones.NameOf(grade)) == null) wrong("LootRules.Stones: there is no item " + ManaStones.NameOf(grade), null);

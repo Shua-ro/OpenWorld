@@ -1,18 +1,17 @@
 using UnityEngine;
 
 /// <summary>
-/// Damages and knocks back the player while they touch the slime, once per cooldown.
+/// Damages and knocks back the player while they touch this attack box, once per cooldown. The numbers are in its EnemyData.
 /// </summary>
-public class SlimeAttack : MonoBehaviour
+public class EnemyTouch : MonoBehaviour
 {
-    public SlimeData data;
-    [Tooltip("Speed the player is pushed away at when hit")]
-    public float knockbackForce = 7f;
     public bool inArea = false;
     public float cooldown = 0f;
     public Collider2D myCollider;
 
-    const float AttackInterval = 1.5f;
+    Enemy enemy;
+
+    void Awake() => enemy = GetComponentInParent<Enemy>(true);
 
     void Start()
     {
@@ -36,26 +35,25 @@ public class SlimeAttack : MonoBehaviour
 
         // A dodged hit (i-frames) doesn't use up the cooldown or knock back.
         Health health = other.GetComponentInParent<Health>();
-        // This sits on the slime's attack box: the name to show is the slime's own.
-        Health self = GetComponentInParent<Health>();
-        if (health == null || !health.TakeDamage(data.attackMelee, myCollider.bounds.center, self != null ? self.name : null))
+        // The name to show is the enemy's own, not this box's.
+        if (health == null || !health.TakeDamage(enemy.data.touchDamage, myCollider.bounds.center, enemy.name))
         {
-            if (health != null && health.Dodged) cooldown = AttackInterval; // dodged by luck: this attack is over
+            if (health != null && health.Dodged) cooldown = enemy.data.touchEvery; // dodged by luck: this attack is over
             return;
         }
-        cooldown = AttackInterval;
+        cooldown = enemy.data.touchEvery;
 
         PlayerMovement movement = other.GetComponentInParent<PlayerMovement>();
         if (movement == null) return;
 
-        // Push the player directly away from the slime.
+        // Push the player directly away from it.
         Vector2 direction = (Vector2)other.transform.position - (Vector2)myCollider.bounds.center;
         if (direction.sqrMagnitude < 0.0001f)
             direction = -movement.lastDirection;
         if (direction.sqrMagnitude < 0.0001f)
             direction = Vector2.down;
 
-        movement.ApplyKnockback(direction.normalized * knockbackForce);
+        movement.ApplyKnockback(direction.normalized * enemy.data.knockback);
     }
 
     void OnTriggerExit2D(Collider2D other)

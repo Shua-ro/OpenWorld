@@ -33,9 +33,7 @@ public class BossRoom : MonoBehaviour
     public int firstExp = 300, laterExp = 150;
     [Tooltip("Instead, if he wins without ever having lost here: from level 1 to 8. The Unique is certain then, too.")]
     public int firstTryExp = 3600;
-    [Tooltip("Dropped every time: see LootRules.")]
-    public Mob mob = Mob.OldGulper;
-    [Tooltip("On top of that, only the first time.")]
+    [Tooltip("On top of what the boss's EnemyData says, only the first time.")]
     public GameObject[] firstLoot = new GameObject[0];
 
     [Header("The door that shuts behind him")]
@@ -177,11 +175,11 @@ public class BossRoom : MonoBehaviour
     // Rolled and saved at once, but unseen until the body bursts: leaving or quitting in between loses nothing.
     List<ItemPickup> DropLoot()
     {
-        LootRules.Table table = LootRules.Of(mob);
+        LootTable table = boss.GetComponent<Enemy>().data.loot;
         var save = SaveGame.Instance;
         bool firstTry = IsFirstTry;
         var loot = Loot.Roll(table, Zones.Current, uniqueNow: firstTry || save.WinsWithoutTooth + 1 >= table.uniqueBy, stoneFind: PlayerStats.StoneFind);
-        save.WinsWithoutTooth = loot.Exists(l => l.item.itemName == table.unique) ? 0 : save.WinsWithoutTooth + 1;
+        save.WinsWithoutTooth = loot.Exists(l => table.HasUnique && l.item.itemName == table.unique) ? 0 : save.WinsWithoutTooth + 1;
 
         if (!StoryFlags.Has(beatenFlag))
             foreach (var prefab in firstLoot)

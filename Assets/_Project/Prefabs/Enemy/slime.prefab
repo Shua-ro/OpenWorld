@@ -197,10 +197,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2c7a7fa7692e534cb4757e523294580, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlimeAttack
-  data:
-    health: 100
-    attackMelee: 5
-  knockbackForce: 7
   inArea: 0
   cooldown: 0
   myCollider: {fileID: 0}
@@ -509,9 +505,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::slime_movement
   playerTransform: {fileID: 0}
-  data:
-    health: 100
-    attackMelee: 5
   attack: {fileID: 1565355013824622580}
 --- !u!114 &6299850616020315513
 MonoBehaviour:
@@ -539,7 +532,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82a109c548cbddd47a28455d77fbd3b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MobDrops
-  mob: 0
+  data: {fileID: 11400000, guid: ba690c5ed0485cc4dbb4cbb8235f54c3, type: 2}
 --- !u!114 &16194441113416449
 MonoBehaviour:
   m_ObjectHideFlags: 0

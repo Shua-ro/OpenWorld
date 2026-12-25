@@ -1,22 +1,22 @@
 using UnityEngine;
 
 /// <summary>
-/// Moves the slime toward the player while the player is inside its Aggro zone,
-/// and stops while it is close enough to attack. (This used to be "slime_movement".)
+/// Walks toward the player while the player is inside its Aggro zone,
+/// and stops while it is close enough to touch him. How fast is in its EnemyData.
 /// </summary>
-public class SlimeMovement : MonoBehaviour
+public class EnemyWalk : MonoBehaviour
 {
     public Transform playerTransform;
-    public SlimeData data;
-    public SlimeAttack attack;
+    public EnemyTouch attack;
 
-    float moveSpeed = 1f;
+    Enemy enemy;
     Animator anim;
     Aggro aggro;
     Rigidbody2D rb;
 
     void Start()
     {
+        enemy = GetComponent<Enemy>();
         anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         aggro = GetComponentInChildren<Aggro>();
@@ -31,7 +31,7 @@ public class SlimeMovement : MonoBehaviour
         if (!aggro.inAggroZone || attack.inArea) return;
 
         Vector2 direction = (playerTransform.position - transform.position).normalized;
-        rb.MovePosition(rb.position + direction * moveSpeed * Time.fixedDeltaTime);
+        rb.MovePosition(rb.position + direction * enemy.data.walkSpeed * Time.fixedDeltaTime);
 
         if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
         {

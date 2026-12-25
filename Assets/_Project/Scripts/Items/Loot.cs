@@ -2,26 +2,26 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-/// <summary>What a dead enemy leaves: rolls a table of <see cref="LootRules"/>. Putting it on the ground is ItemDropper.Scatter.</summary>
+/// <summary>What a dead enemy leaves: rolls the <see cref="LootTable"/> of its EnemyData. Putting it on the ground is ItemDropper.Scatter.</summary>
 public static class Loot
 {
     public struct Found { public Item item; public int count; }
 
     /// <summary>One kill, the best item first. <paramref name="uniqueNow"/>: this time the Unique is certain.
     /// <paramref name="stoneFind"/>: 0.1 = every chance of a mana stone is a tenth higher, so 50% becomes 55%.</summary>
-    public static List<Found> Roll(LootRules.Table table, string zone, bool uniqueNow = false, float stoneFind = 0f)
+    public static List<Found> Roll(LootTable table, string zone, bool uniqueNow = false, float stoneFind = 0f)
     {
         var found = new List<Found>();
         void Add(Item item, int count = 1) { if (item != null) found.Add(new Found { item = item, count = count }); }
 
         foreach (var drop in table.items)
-            if ((drop.onlyIn == null || drop.onlyIn == zone) && Chance(ManaStones.GradeOf(drop.item) != null ? drop.chance * (1f + stoneFind) : drop.chance)) Add(Find(drop.item), drop.count);
+            if ((string.IsNullOrEmpty(drop.onlyIn) || drop.onlyIn == zone) && Chance(ManaStones.GradeOf(drop.item) != null ? drop.chance * (1f + stoneFind) : drop.chance)) Add(Find(drop.item), drop.count);
         if (Chance(table.stone * (1f + stoneFind))) Add(Find(AnyStone()));
 
-        if (table.unique != null && (uniqueNow || Chance(table.uniqueChance))) Add(Gear.Roll(Find(table.unique), Rarity.Unique));
+        if (table.HasUnique && (uniqueNow || Chance(table.uniqueChance))) Add(Gear.Roll(Find(table.unique), Rarity.Unique));
         else if (Chance(table.gear))
         {
-            Grade grade = table.grade ?? LootRules.GradeOf(zone);
+            Grade grade = table.GradeIn(zone);
             List<Item> bases = ItemLookup.GearOf(grade);
             if (bases.Count > 0) Add(Gear.Roll(Gear.RollElement(bases[Random.Range(0, bases.Count)]), table.rarity));
             else Debug.LogError($"[Loot] There is no gear of grade {grade}.");

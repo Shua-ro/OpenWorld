@@ -197,7 +197,7 @@ public class RespawnManager : MonoBehaviour
     {
         foreach (var aggro in FindObjectsByType<Aggro>(FindObjectsSortMode.None))
             if (Vector2.Distance(aggro.transform.position, around) < AggroRange) aggro.inAggroZone = false;
-        foreach (var attack in FindObjectsByType<SlimeAttack>(FindObjectsSortMode.None))
+        foreach (var attack in FindObjectsByType<EnemyTouch>(FindObjectsSortMode.None))
             if (Vector2.Distance(attack.transform.position, around) < AggroRange) attack.inArea = false;
     }
 

@@ -13,6 +13,7 @@ public class GiveItemWindow : EditorWindow
     readonly bool[] on = new bool[LootRules.Lines.Length];
     readonly LineStrength[] strength = new LineStrength[LootRules.Lines.Length];
     string given = "";
+    int enemy;
 
     [MenuItem("Tools/OpenWorld/Give Item (in Play)")]
     static void Open() => GetWindow<GiveItemWindow>("Give Item");
@@ -44,20 +45,24 @@ public class GiveItemWindow : EditorWindow
                 }
         }
 
+        var enemies = AssetDatabase.FindAssets("t:EnemyData").Select(g => AssetDatabase.LoadAssetAtPath<EnemyData>(AssetDatabase.GUIDToAssetPath(g))).Where(e => !e.dropsNothing).ToArray();
+        EnemyData data = enemies[enemy = Mathf.Min(enemy, enemies.Length - 1)];
+
         EditorGUILayout.Space();
         if (GUILayout.Button("Give")) Give(WithElement(chooseLines && from.IsGear ? Chosen(from) : Gear.Roll(from, rarity)));
-        if (GUILayout.Button("Give random gear (Old Gulper's chances)"))
+        if (GUILayout.Button("Give random gear (the chances of the enemy below)"))
         {
             var gear = names.Select(ItemLookup.FindItem).Where(i => i != null && i.IsGear && i.Rarity != Rarity.Unique && i.icon != null).ToList();
-            if (gear.Count > 0) Give(Gear.Roll(Gear.RollElement(gear[Random.Range(0, gear.Count)]), LootRules.OldGulper.rarity));
+            if (gear.Count > 0) Give(Gear.Roll(Gear.RollElement(gear[Random.Range(0, gear.Count)]), data.loot.rarity));
         }
         EditorGUILayout.LabelField(given, EditorStyles.wordWrappedLabel);
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Let it fall here, with the real chances", EditorStyles.boldLabel);
-        if (GUILayout.Button("A slime's loot")) Fall(Loot.Roll(LootRules.Slime, Zones.Current), ItemDropper.Close);
-        if (GUILayout.Button("Old Gulper's loot")) Fall(Loot.Roll(LootRules.OldGulper, Zones.Current), ItemDropper.Wide);
-        if (GUILayout.Button("Old Gulper's loot with the Unique")) Fall(Loot.Roll(LootRules.OldGulper, Zones.Current, uniqueNow: true), ItemDropper.Wide);
+        enemy = EditorGUILayout.Popup("Enemy", enemy, enemies.Select(e => e.name).ToArray());
+        Vector2 apart = data.isBoss ? ItemDropper.Wide : ItemDropper.Close;
+        if (GUILayout.Button("Its loot")) Fall(Loot.Roll(data.loot, Zones.Current), apart);
+        if (data.loot.HasUnique && GUILayout.Button("Its loot with the Unique")) Fall(Loot.Roll(data.loot, Zones.Current, uniqueNow: true), apart);
         if (GUILayout.Button("A Rare sword")) Fall(new List<Loot.Found> { new Loot.Found { item = Gear.Roll(ItemLookup.FindItem("Sword Level 3"), Rarity.Rare), count = 1 } }, ItemDropper.Close);
         if (GUILayout.Button("Check the chances (writes to the Console)")) Simulate();
     }

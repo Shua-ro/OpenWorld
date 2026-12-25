@@ -8,7 +8,7 @@ using UnityEngine.Rendering;
 /// The first boss: slices its art, makes the GiantSlime prefab and puts the fight in the dungeon's boss room.
 /// DungeonBuilder calls this; there is no menu item of its own.
 /// The boss's sheet (Art/Enemy/Boss/OldGulper.png) is 6x6 frames of 192x144, all facing right: the first 18 with the sword in the lip, then the same without.
-/// Numbers changed by hand on the prefab are lost when the dungeon is built again: change the defaults in GiantSlime instead.
+/// Numbers changed by hand on the prefab are lost when the dungeon is built again: change the defaults in GiantSlime instead. His life and loot are in GiantSlime.asset beside it, which stays.
 /// </summary>
 public static class BossBuilder
 {
@@ -17,7 +17,6 @@ public static class BossBuilder
     const string SmallSlimePath = "Assets/_Project/Prefabs/Enemy/slime_gulper.prefab";
     const string Items = "Assets/_Project/Resources/Items/";
     const int Poses = 18;
-    const float Life = 15000f; // a D boss is a fight for four D ranks: a Steel Sword deals about 120 a second, and he can be hit about a third of the time
 
     static readonly Vector2 Middle = new Vector2(0.5f, 0.5f), Bottom = new Vector2(0.5f, 0f);
 
@@ -67,7 +66,8 @@ public static class BossBuilder
         picture.sprite = body[4]; // asleep
         picture.sortingLayerName = "Players";
 
-        root.AddComponent<Health>().maxHealth = Life;
+        root.AddComponent<Health>();
+        root.AddComponent<Enemy>().data = Data(PrefabPath); // his life and loot
         var hit = root.AddComponent<HitFeedback>(); // colour only: a boss isn't pushed around
         hit.flashColor = new Color(1f, 0.6f, 0.65f);
         hit.flashTime = 0.08f;
@@ -110,6 +110,7 @@ public static class BossBuilder
         var small = (GameObject)PrefabUtility.InstantiatePrefab(Load("Assets/_Project/Prefabs/Enemy/slime.prefab"));
         foreach (var r in small.GetComponentsInChildren<SpriteRenderer>(true))
             if (r.name != "Shadow") r.color = new Color(0.75f, 0.78f, 0.52f); // bright blue turns to dark teal
+        small.GetComponent<Enemy>().data = Data(SmallSlimePath);
         var saved = PrefabUtility.SaveAsPrefabAsset(small, SmallSlimePath);
         Object.DestroyImmediate(small);
         return saved;
@@ -126,6 +127,15 @@ public static class BossBuilder
         var sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().OrderBy(s => s.name, System.StringComparer.Ordinal).ToArray();
         if (sprites.Length != frames.Count) Debug.LogError($"[Boss] {path}: {sprites.Length} sprites instead of {frames.Count}.");
         return sprites;
+    }
+
+    // The data file beside a prefab.
+    static EnemyData Data(string prefabPath)
+    {
+        string path = prefabPath.Replace(".prefab", ".asset");
+        var data = AssetDatabase.LoadAssetAtPath<EnemyData>(path);
+        if (data == null) Debug.LogError("[Boss] Not found: " + path);
+        return data;
     }
 
     static GameObject Load(string path)
