@@ -10,29 +10,22 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b0560699f0b1e94095b201297c8b7ce, type: 3}
-  m_Name: Ashford_5_Shop
+  m_Name: Ashford_5_Tea
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   mustFinish: 1
   inTheDark: 0
   goesOnAfter: 0
   lines:
   - speaker: Elda
-    portrait: {fileID: -302665896, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
-    text: No one in this town knows that name.
-    setFlag: 
-    endHere: 0
-    askName: 0
-    choices: []
-  - speaker: Elda
-    portrait: {fileID: -302665896, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
-    text: So how is it that you do?
+    portrait: {fileID: 515243661, guid: b5900711e0dcb6e47b26b914fb53390c, type: 3}
+    text: You look cold. Drink.
     setFlag: 
     endHere: 0
     askName: 0
     choices: []
   - speaker: You
-    portrait: {fileID: 1915168003, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
-    text: "I told you. It's from a \u25A0\u25A0\u25A0\u25A0. Ngh...!"
+    portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
+    text: <i>(In the game, her tea restores your health.)</i>
     setFlag: 
     endHere: 0
     askName: 0

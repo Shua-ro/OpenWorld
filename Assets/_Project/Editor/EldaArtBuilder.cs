@@ -31,6 +31,10 @@ public static class EldaArtBuilder
     const string HeroPath = "Assets/_Project/Art/Character/Portraits/Swordsman_Faces.png";
     // In the sheet's order: four on top, four below.
     static readonly string[] HeroFaces = { "serious", "shocked", "confused", "awkward_laugh", "frozen_smile", "resolute", "soft_smile", "afraid" };
+    // The 12 of the calm Elda and his (Tools/Redesign/rig/faces_12.py), six and six; the names go by the tables in Elda_Portrait_Handoff.md.
+    const string Elda12 = Art + "Elda_Expressions.png", Hero12 = "Assets/_Project/Art/Character/Portraits/Swordsman_Expressions.png";
+    static readonly string[] EldaFaces12 = { "polite_smile", "sweet_smile", "cold", "stunned", "unimpressed", "commanding", "sad", "determined", "embarrassed", "teasing", "anxious", "upset" };
+    static readonly string[] HeroFaces12 = { "tired", "puzzled", "deadpan", "stunned", "disgust", "half_smile", "awkward", "sorrow", "wonder", "focus", "uneasy", "smile" };
     const string PrefabPath = "Assets/_Project/Prefabs/Npc.prefab";
     const string Dialogue = "Assets/_Project/Dialogue/";
 
@@ -98,7 +102,17 @@ public static class EldaArtBuilder
 
     /// <summary>Every face for the conversation box: "Elda_scared", "Swordsman_shocked".</summary>
     internal static Dictionary<string, Sprite> AllFaces() =>
-        new[] { PortraitPath, HeroPath }.SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToDictionary(s => s.name);
+        new[] { PortraitPath, HeroPath, Elda12, Hero12 }.SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToDictionary(s => s.name);
+
+    [MenuItem("Tools/OpenWorld/Build Story Faces")]
+    static void BuildStoryFaces()
+    {
+        Slice(Elda12, EldaFaces12.Select((f, i) => ("Elda_" + f, new Rect(i % 6 * 500 + FaceCut.x, (i < 6 ? 500 : 0) + FaceCut.y, FaceCut.width, FaceCut.height))).ToList(),
+              SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true);
+        Slice(Hero12, HeroFaces12.Select((f, i) => ("Swordsman_" + f, new Rect(i % 6 * 448, i < 6 ? 448 : 0, 448, 448))).ToList(),
+              SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true);
+        Debug.Log("[Faces] The 12 faces of Elda and of the hero are cut.");
+    }
 
     [MenuItem("Tools/OpenWorld/Build Hero Faces")]
     static void BuildHeroFaces()

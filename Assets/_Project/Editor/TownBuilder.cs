@@ -40,6 +40,7 @@ public static class TownBuilder
         ("Tree_Large", new(-0.45f, -0.45f, 0.45f, 0), new[] { 6.9f, 15.3f }),
         ("Bench", new(-0.64f, -0.38f, 0.64f, 0), new[] { 25.35f, 9.3f, 14f, 15.25f }),
         ("Flower_Box", new(-0.64f, -0.3f, 0.64f, 0), new[] { 12.75f, 15.25f, 15.25f, 15.25f, 6.25f, 8.7f }),
+        ("Bread_Table", new(-0.64f, -0.3f, 0.64f, 0), new[] { 8.95f, 8.6f }), // eight loaves for the eight who are in the gate
         ("Crates", new(-0.56f, -0.52f, 0.56f, 0), new[] { 15.6f, 13.8f, 14.95f, 8.2f }),
         ("Sacks", new(-0.49f, -0.38f, 0.49f, 0), new[] { 14.8f, 14.15f }),
         ("Handcart", new(-0.56f, -0.38f, 0.56f, 0), new[] { 13.85f, 14.3f }),

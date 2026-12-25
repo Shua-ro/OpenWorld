@@ -8,15 +8,16 @@ using UnityEngine;
 /// The first story scene in Ashford, parts 1 to 4 of Ashford_Script.md. He strolls from the warp stone into the square: the player walks,
 /// slowly, and nothing else. The well, the bakery and the crooked lamp give him a thought each, in any order. After the third he sees the
 /// square as he remembers it, by day and full of people; then it is night again, empty, and Elda stands behind him.
-/// It plays once, on the evening he arrives from the clearing; the flag <see cref="Met"/> is set at its end. Every thought has a flag of
+/// At the end she walks ahead to her shop and waits beside the door, and the player walks there himself, still slowly.
+/// It plays once, on the evening he arrives from the clearing; the flag <see cref="Met"/> is set when she has said her last word. Every thought has a flag of
 /// its own, so a game closed halfway goes on with what is missing. Saves that know Ashford by day never get it.
 /// The words are in Dialogue/Ashford_*, everything is placed by Tools > OpenWorld > Ashford > Build Story.
 ///
-/// Then <see cref="AfterTheSquare"/> takes him to her shop, where <see cref="EldaShopScene"/> goes on with part 5.
+/// Behind the shop's door <see cref="EldaShopScene"/> goes on with part 5.
 /// </summary>
 public class AshfordScene : StoryScene
 {
-    /// <summary>Parts 1 to 4 are over: she told him to come to her shop. From now on her door is open and part 5 waits behind it.</summary>
+    /// <summary>Parts 1 to 4 are over: she told him to come to her shop. From now on her door is open, she waits beside it, and part 5 waits behind it.</summary>
     public const string Met = "Ashford_MetElda";
 
     [Serializable]
@@ -39,6 +40,11 @@ public class AshfordScene : StoryScene
     [Tooltip("Four rows of six steps: down, left, right, up.")]
     public Sprite[] steps;
     public float behindHim = 1.15f, closeToHim = 0.75f;
+    [Tooltip("Beside the shop's door, not in front of it.")]
+    public Vector2 waitsAt;
+    [Tooltip("The height of the free way along the houses, from one end of the square to her shop.")]
+    public float laneY;
+    public float herPace = 2.1f;
 
     [Header("3. The guard who looks over")]
     public GuardIdle guard;
@@ -55,8 +61,8 @@ public class AshfordScene : StoryScene
     [Tooltip("The light over the picture halfway into the day.")] [Range(0f, 1f)] public float glare = 0.1f;
 
     [Header("Words")]
-    public DialogueData leadTalk;
-    public DialogueData memoryTalk, shockTalk;
+    public DialogueData memoryTalk;
+    public DialogueData shockTalk;
     public DialogueData voiceTalk, nameTalk, coldTalk, wordTalk, guardTalk, questionTalk, stoneTalk;
 
     const float Feet = 0.4375f;          // his root is this far over them
@@ -68,14 +74,17 @@ public class AshfordScene : StoryScene
 
     static bool Due => StoryFlags.Has(Town.Evening) && !StoryFlags.Has(Town.Day) && !StoryFlags.Has(Met);
 
+    // She has gone ahead. A game loaded here goes on with her at the door.
+    static bool WaitsAtShop => StoryFlags.Has(Met) && !EldaShopScene.LampIsOut && !StoryFlags.Has(EldaShopScene.LeftForGate);
+
     void Awake()
     {
         Her.gameObject.SetActive(false);
-        mine = Due;
+        mine = Due || WaitsAtShop;
         if (!mine) return;
         Running = true; // before the screen fades in
         townspeople = FindObjectsByType<Townsperson>().Where(p => p.name == "Sprite").Select(p => p.transform.parent.gameObject).ToArray();
-        if (Missing() == 0) ShowTownspeople(false);
+        if (!StoryFlags.Has(Met) && Missing() == 0) ShowTownspeople(false);
     }
 
     // The square is empty while the two of them talk (the user, 2026-12-24). The guards and the trader in his stall stay:
@@ -93,14 +102,26 @@ public class AshfordScene : StoryScene
     {
         if (!mine) yield break;
         // A save made before the first thought: back to the stone while the screen is still black. Later he stays where he was.
-        bool fromTheStone = Missing() == spots.Length;
+        bool fromTheStone = !StoryFlags.Has(Met) && Missing() == spots.Length;
         while (Zones.Travelling || Hero == null || DialogueSystem.Instance == null)
         {
             if (Hero != null && fromTheStone) Waypoint.MovePlayer(start);
             yield return null;
         }
-        yield return Careful(Play());
-        yield return Finish();
+        bool now = !StoryFlags.Has(Met);
+        if (now)
+        {
+            yield return Careful(Play());
+            EndMemory(); // only if something went wrong in it
+            StoryFlags.Set(Met); // a save made before starts this scene again
+            yield return Careful(SheGoesAhead());
+            crowd.Return(0.5f);
+        }
+        ShowTownspeople(true);
+        SheWaits();
+        Walks(true);
+        if (!Town.IsFirstEvening) GiveBack(); // he has left town in between: he walks as always
+        // Until he goes in at her door: OnDestroy gives everything back.
     }
 
     void OnDestroy() { if (mine) GiveBack(); }
@@ -139,13 +160,13 @@ public class AshfordScene : StoryScene
         yield return MakeRoom();
         crowd.Silence(crowdGoesQuiet);
         yield return Wait(crowdGoesQuiet * 0.6f);
-        yield return Say(leadTalk);
-        yield return Memory(); // at once: the last thought is still fading
+        yield return Wait(crowdGoesQuiet * 0.4f);
+        yield return Memory();
         yield return Wait(silenceAfter);
         yield return Say(shockTalk);
         yield return Wait(1.6f);
 
-        // 2. The woman. He doesn't turn around until she has said it was a nice town.
+        // 2. The woman. He doesn't turn around until she speaks of the lamp.
         yield return Say(voiceTalk);
         yield return Wait(0.9f);
         Hero.Movement.Face(ToHer);
@@ -167,8 +188,6 @@ public class AshfordScene : StoryScene
         // 4. Why she listens
         yield return Say(stoneTalk);
         yield return Wait(0.3f);
-        elda.look = Vector2.right; // to her shop
-        yield return Wait(0.5f);
     }
 
     MemoryLight memory;
@@ -299,28 +318,78 @@ public class AshfordScene : StoryScene
 
     void Turn(Sprite[] cells) { guard.stand = cells[0]; guard.breath = cells[1]; guard.blink = cells[2]; }
 
-    IEnumerator Finish()
+    // She walks ahead, and while she goes the people are back. He may follow as soon as she has a start.
+    IEnumerator SheGoesAhead()
     {
-        yield return ScreenFade.To(1f, 0.6f);
-        EndMemory(); // only if something went wrong in it
-        ShowTownspeople(true); // while the screen is black
-        crowd.Return(0.5f);
-        Her.gameObject.SetActive(false);
-        if (AfterTheSquare()) yield break; // OnDestroy gives everything back
+        var way = WayToShop();
+        elda.look = Vector2.right;
         yield return Wait(0.4f);
-        GiveBack();
-        yield return ScreenFade.To(0f, 0.6f);
+        crowd.Return(2f);
+        MakeSpace();
+        ShowTownspeople(true);
+        Fade(townspeople, 0f);
+        StartCoroutine(FadePeopleIn(1.4f));
+        bool free = false;
+        float gone = 0f;
+        foreach (var to in way)
+        {
+            int row = Mathf.Abs(to.x - Her.position.x) > Mathf.Abs(to.y - Her.position.y) ? (to.x < Her.position.x ? 1 : 2) : to.y < Her.position.y ? 0 : 3;
+            elda.look = to - (Vector2)Her.position;
+            for (float t = 0f; (Vector2)Her.position != to; t += Time.deltaTime)
+            {
+                Pose(steps[row * 6 + (int)(t / HurriedStep) % 6]);
+                Her.position = Vector2.MoveTowards(Her.position, to, herPace * Time.deltaTime);
+                gone += herPace * Time.deltaTime;
+                if (!free && gone > 3f) { free = true; Walks(true); }
+                yield return null;
+            }
+        }
     }
 
-    /// <summary>
-    /// The screen is black, she is gone and the player still has no control: on to her shop, where <see cref="EldaShopScene"/>
-    /// plays parts 5 to 7. The flag is set in the same moment, so no save falls in between: before it this scene starts again,
-    /// after it the shop's scene does, there or as soon as he goes in at her door.
-    /// </summary>
-    bool AfterTheSquare()
+    const float HurriedStep = 0.065f;
+
+    IEnumerator FadePeopleIn(float seconds)
     {
-        StoryFlags.Set(Met);
-        return Zones.Travel(Town.Shop);
+        for (float t = 0f; t < 1f; t = Mathf.Min(t + Step / seconds, 1f))
+        {
+            Fade(townspeople, Mathf.SmoothStep(0f, 1f, t));
+            yield return null;
+        }
+        Fade(townspeople, 1f);
+    }
+
+    void SheWaits()
+    {
+        Her.gameObject.SetActive(true);
+        Her.position = waitsAt;
+        elda.look = Vector2.zero; // to him, when he is near
+        Pose(null);
+    }
+
+    // Straight to the free lane along the houses, a little aside first if something is in the way.
+    Vector2[] WayToShop()
+    {
+        Vector2 from = Her.position;
+        for (float far = 0f; far <= 5f; far += 0.25f)
+            foreach (float dx in new[] { far, -far })
+            {
+                Vector2 aside = from + Vector2.right * dx, lane = new Vector2(aside.x, laneY);
+                if ((far == 0f || CanWalk(from, aside)) && CanWalk(aside, lane)) return new[] { aside, lane, new Vector2(waitsAt.x, laneY), waitsAt };
+            }
+        return new[] { new Vector2(from.x, laneY), new Vector2(waitsAt.x, laneY), waitsAt };
+    }
+
+    // Nobody comes back on top of the two of them.
+    void MakeSpace()
+    {
+        foreach (var one in townspeople)
+        {
+            var person = one.GetComponentInChildren<Townsperson>(true);
+            if (Free(one.transform.position)) continue;
+            for (int i = 0; i < person.way.Length; i++)
+                if (Free(person.way[i].at)) { person.StandAt(i, person.way[i].look); break; }
+        }
+        bool Free(Vector2 at) => Vector2.Distance(at, HisFeet) > 1.1f && Vector2.Distance(at, Her.position) > 1.1f;
     }
 
     // ------------------------------------------------------------ him
@@ -389,7 +458,8 @@ public class AshfordScene : StoryScene
 
     static bool CanWalk(Vector2 from, Vector2 to)
     {
-        for (float t = 0.25f; t < 1f; t += 0.25f)
+        float step = Mathf.Min(0.25f, 0.25f / Mathf.Max(Vector2.Distance(from, to), 0.01f));
+        for (float t = step; t <= 1f; t += step)
             foreach (var c in Physics2D.OverlapBoxAll(Vector2.Lerp(from, to, t) + Vector2.up * 0.1f, new Vector2(0.5f, 0.3f), 0f))
                 if (!c.isTrigger && !c.transform.IsChildOf(Hero.transform)) return false;
         return true;

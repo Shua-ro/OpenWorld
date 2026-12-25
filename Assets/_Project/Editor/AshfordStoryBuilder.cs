@@ -9,14 +9,14 @@ using UnityEngine.Rendering.Universal;
 /// Parts 5 to 8 (EldaShopScene) are placed by <see cref="PlaceInShop"/>, which Build Elda Shop calls.
 /// Tools > OpenWorld > Ashford > Build Story: Elda, the crowd's noise and the conversations of AshfordScene (parts 1 to 4) and GateScene (the end of part 8),
 /// all under "Ashford/Story". Build Town calls it too, so a rebuilt town keeps its story. Run Build Elda Art first if her pictures changed.
-/// The words are LOCKED in Ashford_Script.md: change them there first. Faces per line are chosen here.
+/// The words are LOCKED in Ashford_Script.md: change them there first. Faces per line are chosen here (Tools/Redesign/Elda_Portrait_Handoff.md).
 /// </summary>
 public static class AshfordStoryBuilder
 {
     const string Talks = "Assets/_Project/Dialogue/", CrowdSound = "Assets/_Project/Resources/Sounds/Crowd.wav", Word = "\u25A0\u25A0\u25A0\u25A0"; // the word that won't come out
     const string PixelFont = "Assets/_Project/Fonts/Pixel/monogram (Pixel).asset", BlockFont = "Assets/_Project/Fonts/Pixel/Blocked Word.asset", Letters = "Assets/TextMesh Pro/Fonts/LiberationSans.ttf";
 
-    const string HerArt = "Assets/_Project/Art/Npc/Elda/", ScreenArt = "Assets/_Project/Art/World/LevelScreen/", GateView = "Assets/_Project/Art/World/EldaShop/Gate_View.png";
+    const string HerArt = "Assets/_Project/Art/Npc/Elda/", ScreenArt = "Assets/_Project/Art/World/LevelScreen/", ShopArt = "Assets/_Project/Art/World/EldaShop/", GateView = ShopArt + "Gate_View.png";
 
     // Part 8: where the townspeople stand aside, in the order of TownBuilder's Routes: which stop of their own way, and where they look.
     static readonly (string name, int stop, char look)[] Aside =
@@ -57,9 +57,9 @@ public static class AshfordStoryBuilder
         s.start = TownBuilder.At(TownBuilder.Arrival.x, TownBuilder.Arrival.y);
         s.spots = new[]
         {
-            Spot("Ashford_SawWell", 13.41f, 11.04f, 14.99f, 11.9f, 1.1f, "Ashford_1_Well", "(The well. There's a coin at the bottom nobody can reach.)", "(...It's there.)"),
-            Spot("Ashford_SawBakery", 6.4f, 7.6f, 9.2f, 8.4f, 1.25f, "Ashford_1_Bakery", "(The bakery.)", "(...It smells like bread. It never smelled like anything before.)"),
-            Spot("Ashford_SawLamp", 10.1f, 11.3f, 10.5f, 11.5f, 1.1f, "Ashford_1_Lamp", "(The crooked lamp. Still on.)", "(Give it an hour.)"),
+            Spot("Ashford_SawWell", 13.41f, 11.04f, 14.99f, 11.9f, 1.1f, "Ashford_1_Well", "wonder", "(The well. There's a coin at the bottom nobody can reach.)", "(...It's there.)"),
+            Spot("Ashford_SawBakery", 6.4f, 7.6f, 9.2f, 8.4f, 1.25f, "Ashford_1_Bakery", "wonder", "(The bakery.)", "(It smells like bread. It never smelled like anything before.)"),
+            Spot("Ashford_SawLamp", 10.1f, 11.3f, 10.5f, 11.5f, 1.1f, "Ashford_1_Lamp", "serious", "(The crooked lamp. Still on.)", "(Give it an hour.)"),
         };
         QuestTargets(root);
         s.inTheWay = new[] { town.Find("Things"), town.Find("Buildings") };
@@ -76,6 +76,8 @@ public static class AshfordStoryBuilder
         s.elda.back = Row(3, 0, 3);
         s.steps = Enumerable.Range(0, 4).SelectMany(row => Row(row, 3, 6)).ToArray();
         elda.gameObject.SetActive(false);
+        s.waitsAt = TownBuilder.At(22.7f, 9.45f); // left of her door, clear of the way in
+        s.laneY = TownBuilder.At(0f, 9.75f).y;
 
         // One of the two at the arch. Their sheets: front, left, right, back, three cells each.
         s.guard = town.Find("People/Guard3_Old").GetComponent<GuardIdle>();
@@ -97,42 +99,34 @@ public static class AshfordStoryBuilder
         s.crowd = noise.gameObject.AddComponent<CrowdNoise>();
         s.town = Object.FindAnyObjectByType<Town>();
 
-        // No face: the close-up is on the screen.
-        // "shocked" is the nearest there is to a blank shock
-        s.leadTalk = Talk("Ashford_1_Wait", ("You", "confused", "(...Wait.)"), ("You", "confused", "(Is this really the game I know?)"));
-        s.memoryTalk = Talk("Ashford_1_Memory", ("You", "serious", "(This is exactly how I remember it.)"));
+        s.memoryTalk = Talk("Ashford_1_Memory", ("You", "wonder", "(This is exactly how I remember it.)"));
         s.memoryTalk.goesOnAfter = 1.7f;
-        s.shockTalk = Talk("Ashford_1_Shock", ("You", "shocked", "(...I've stood here a thousand times.)"), ("You", "shocked", "(No. I haven't.)"), ("You", "shocked", "(...Not like this.)"));
+        s.shockTalk = Talk("Ashford_1_Shock", ("You", "stunned", "(...I've stood here a thousand times.)"));
         s.voiceTalk = Talk("Ashford_2_Elda", // her name in the file's name: the box gives "???" her voice
-            ("???", "shop_smile", "You must be new here."),
+            ("???", "polite_smile", "You must be new here."),
             ("You", "serious", "Something like that."),
-            ("???", "shop_smile", "Most people look at the shop windows. You look as though you have seen a ghost."),
-            ("You", "serious", "It's a nice town."),
-            ("???", "shop_smile", "It was."));
-        s.nameTalk = Talk("Ashford_2_Name", ("You", "shocked", "....Elda...?"), ("You", "confused", "(Elda. She welcomes every beginner. Always smiling.)"));
-        s.coldTalk = Talk("Ashford_2_Cold", // there is no smile with cold eyes
-            ("Elda", "suspicious", "...Where did you hear that name?"),
-            ("You", "confused", "(She's not supposed to react like that.)"));
+            ("???", "polite_smile", "Most people look at the shop windows. You were staring at a lamp."));
+        s.nameTalk = Talk("Ashford_2_Name", ("You", "stunned", "Elda...?"), ("You", "serious", "(Elda. She says that to every beginner.)"));
+        s.coldTalk = Talk("Ashford_2_Cold",
+            ("Elda", "cold", "Where did you hear that name?"),
+            ("You", "uneasy", "(That's not her line.)"));
         s.wordTalk = Talk("Ashford_3_Word",
             ("You", "serious", "From a " + Word + "."),
-            ("Elda", "doubtful", "From a what?"),
-            ("You", "confused", "(...The word won't come out.)"),
-            ("Elda", "suspicious", "Do you take me for a fool?"),
-            ("You", "serious", "No."),
-            ("Elda", "suspicious", "Then who sent you?"));
+            ("Elda", "unimpressed", "From a what?"),
+            ("You", "puzzled", "(The word won't come out.)"),
+            ("Elda", "cold", "Who sent you?"));
         s.guardTalk = Talk("Ashford_3_Guard", // AshfordScene turns them with the lines
             ("Guard", "", "Everything all right, miss?"),
-            ("Elda", "shop_smile", "Perfectly. He is lost."),
-            ("You", "frozen_smile", "...Very."));
+            ("Elda", "polite_smile", "Perfectly. He is lost."),
+            ("You", "deadpan", "Very."));
         s.questionTalk = Talk("Ashford_3_Question",
-            ("Elda", "suspicious", "I asked you a question."),
-            ("You", "serious", "Nobody sent me. I just got here."));
+            ("Elda", "cold", "I asked you a question."),
+            ("You", "serious", "Nobody. I just got here."));
         s.stoneTalk = Talk("Ashford_4_Stone",
-            ("Elda", "suspicious", "I know. I saw."),
-            ("Elda", "doubtful", "That stone has been dead for years. And yet you walked out of it."),
-            ("You", "serious", "(...So that's why she came over.)"),
-            ("Elda", "suspicious", "My shop. Now. Before you say that name again."));
-        foreach (var old in new[] { "Ashford_1_Square", "Ashford_2_Scared", "Ashford_3_Anger", "Ashford_3_Wait" }) AssetDatabase.DeleteAsset(Talks + old + ".asset");
+            ("Elda", "cold", "I know. I saw."),
+            ("Elda", "unimpressed", "That stone has been dead for years. You walked out of it in your socks."),
+            ("Elda", "commanding", "My shop. Now. Before you say that name again."));
+        AssetDatabase.DeleteAsset(Talks + "Ashford_1_Wait.asset");
 
         PlaceAtGate(town, root, s.crowd);
     }
@@ -143,19 +137,16 @@ public static class AshfordStoryBuilder
         var root = TownBuilder.Group(story, "Gate");
         var s = root.gameObject.AddComponent<GateScene>();
         s.crowd = crowd;
-        // Left of the crooked lamp, over the big tree, then down in front of the gate. Her feet.
-        s.way = new Vector2[] { TownBuilder.At(11.9f, 12.5f), TownBuilder.At(8.9f, 12.5f), TownBuilder.At(5.6f, 12.5f), TownBuilder.At(2f, 13.3f) };
         s.heStands = Feet(3.4f, 13.3f);
-        s.pair = Pair(root, s.way[0]);
-
         s.withSword = Sword()[4];
-        var elda = TownBuilder.Stand(root, "Elda", s.withSword, s.way[^1], new Vector4(-0.25f, -0.25f, 0.25f, 0f));
+        var elda = TownBuilder.Stand(root, "Elda", s.withSword, TownBuilder.At(2f, 13.3f), new Vector4(-0.25f, -0.25f, 0.25f, 0f));
         EldaShopBuilder.Shadow(elda, "Shadow_Elda", Vector2.zero, 2);
         s.elda = elda.Find("Sprite").gameObject.AddComponent<NpcSprite>();
+        QuestTargetOn(elda.gameObject, "EldaAtGate", 1.15f);
         elda.gameObject.SetActive(false);
 
         s.town = town.GetComponent<Town>();
-        s.onThem = DungeonBuilder.NewLight(root, "OnThem", s.way[0], new Color(0.8f, 0.9f, 1f), 0f, Light2D.LightType.Point);
+        s.onThem = DungeonBuilder.NewLight(root, "OnThem", s.heStands, new Color(0.8f, 0.9f, 1f), 0f, Light2D.LightType.Point);
         s.onThem.pointLightInnerRadius = 0.8f;
         s.onThem.pointLightOuterRadius = 2.6f;
         DungeonBuilder.SetLayers(s.onThem, SortingLayer.layers.Where(l => l.name == "Players")); // people, not the ground
@@ -183,22 +174,19 @@ public static class AshfordStoryBuilder
         {
             "#THE ONE THAT SWALLOWS", "Eight entered this gate. None returned.", "",
             "Objective:\tDefeat Old Gulper *ALONE*", "Location:\tAshford Gate", "True grade:\tD", "Time limit:\t3 hours", "", // the time is story only
-            "Reward:\t???", "\tAffinity with Elda increases", "Failure:\t???",
+            "Reward:\tAn answer", "\tAffinity with Elda increases", "Failure:\t???",
         };
 
         s.gateTalk = Talk("Ashford_8_Gate",
-            ("You", "serious", "Are you sure you want us to go in there?"),
-            ("You", "serious", "If I'm right, that boss takes four D ranks. There are two of us."),
-            ("Elda", "suspicious", "I do not need to defeat it. I need to see it."),
-            ("Elda", "suspicious", "And if it is an E, I will strike you again."),
+            ("You", "uneasy", "Are you sure you want us to go in there?"),
+            ("Elda", "determined", "I do not need to defeat it. I need to see it."),
+            ("Elda", "teasing", "And if it is an E, I will make you another cup."),
             ("You", "serious", "And if it's a D?"),
-            ("Elda", "worried", "..."));
+            ("Elda", "anxious", "..."));
         s.aloneTalk = Talk("Ashford_8_Alone",
-            ("You", "serious", "(True grade, D. ...I was right.)"),
-            ("You", "shocked", "(...Alone?)"),
-            ("You", "confused", "(That takes four people.)"),
-            ("Elda", "doubtful", "What are you staring at?"),
-            ("You", "frozen_smile", "...Nothing."));
+            ("You", "uneasy", "(Alone. It never said that before.)"),
+            ("Elda", "unimpressed", "What are you staring at?"),
+            ("You", "serious", "Nothing."));
 
         var prompt = TownBuilder.Group(root, "ClosedGate");
         prompt.position = TownBuilder.At(TownBuilder.Gate.x, TownBuilder.Gate.y);
@@ -209,25 +197,11 @@ public static class AshfordStoryBuilder
 
     static Sprite[] Sword() => EldaShopBuilder.Grid(HerArt + "Elda_Sword.png", 6, 1, new Vector2(0.5f, 20f / 96f));
 
-    // Her with the hero by his hood, a shadow under each.
-    static DragPair Pair(Transform parent, Vector2 at)
-    {
-        var root = TownBuilder.Group(parent, "Drag");
-        root.position = at;
-        root.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerName = "Players";
-        var pair = root.gameObject.AddComponent<DragPair>();
-        pair.cells = EldaShopBuilder.Grid(HerArt + "Pair_Drag.png", 7, 1, new Vector2(34f / 96f, 20f / 96f));
-        pair.picture = TownBuilder.Picture(root, "Sprite", pair.cells[0], root.position, "Players", 0);
-        EldaShopBuilder.Shadow(root, "Shadow_Elda", Vector2.zero, 2);
-        EldaShopBuilder.Shadow(root, "Shadow_Hero", new Vector2(30f / 48f, -2f / 48f), 4);
-        root.gameObject.SetActive(false);
-        return pair;
-    }
-
     // What quests in town point at: the tip of the arrow, over the thing's picture.
     static void QuestTargets(Transform story)
     {
-        foreach (var (id, at) in new[] { ("Well", new Vector2(14.2f, 12.35f)), ("Bakery", new Vector2(7.62f, 15.25f)), ("CrookedLamp", new Vector2(10.4f, 12.8f)) })
+        foreach (var (id, at) in new[] { ("Well", new Vector2(14.2f, 12.35f)), ("Bakery", new Vector2(7.62f, 15.25f)), ("CrookedLamp", new Vector2(10.4f, 12.8f)),
+            ("Gate", (Vector2)TownBuilder.At(TownBuilder.Gate.x, TownBuilder.Gate.y - 2.6f)) })
         {
             var t = TownBuilder.Group(story, "Quest_" + id);
             t.position = at;
@@ -235,14 +209,14 @@ public static class AshfordStoryBuilder
         }
     }
 
-    static void QuestTargetOnElda(GameObject elda)
+    static void QuestTargetOn(GameObject thing, string id, float over)
     {
-        var t = elda.AddComponent<QuestTarget>();
-        t.id = "Elda";
-        t.offset = new Vector2(0f, 1.5f); // over her head; she is 1.5 times as big in here
+        var t = thing.AddComponent<QuestTarget>();
+        t.id = id;
+        t.offset = new Vector2(0f, over);
     }
 
-    /// <summary>Parts 5 to 8: Elda, her poses and the words, in the finished room. counter = the group of its pieces.</summary>
+    /// <summary>Parts 5 to 8: Elda, her poses, the tea and the words, in the finished room. counter = the group of its pieces.</summary>
     internal static void PlaceInShop(Transform shop, ShopRoom room, Transform counter)
     {
         BlockedLetter();
@@ -253,17 +227,22 @@ public static class AshfordStoryBuilder
 
         var s = TownBuilder.Group(shop, "Story").gameObject.AddComponent<EldaShopScene>();
         const float Size = EldaShopBuilder.People; // whoever is scaled gets it when all their parts are in place
-        Vector2 HisFeet(float x, float y) => (Vector2)EldaShopBuilder.At(x, y) + Vector2.up * (TownBuilder.HeroRoot * Size);
+        Vector2 At(float x, float y) => EldaShopBuilder.At(x, y);
+        Vector2 HisFeet(float x, float y) => At(x, y) + Vector2.up * (TownBuilder.HeroRoot * Size);
         s.room = room;
+        s.street = shop.Find("Door_Street").GetComponent<Door>();
         s.people = Size;
-        s.lockSpot = EldaShopBuilder.At(10.375f - 10f / 48f * Size, 8.75f); // her hand, 10 pixels beside her, over the handle
-        s.punchSpot = EldaShopBuilder.At(11.5f, 6.719f);
-        s.counterSpot = EldaShopBuilder.At(13.188f, Behind);
-        s.toCounter = new Vector2[] { EldaShopBuilder.At(BesideCounter, 5.938f), EldaShopBuilder.At(BesideCounter, Behind) };
+        s.lockSpot = At(10.375f - 10f / 48f * Size, 8.75f); // her hand, 10 pixels beside her, over the handle
+        s.counterSpot = At(13.188f, Behind);
+        s.windowSpot = At(6.67f, 4.15f);
+        s.toTable = new[] { At(10f, 7.75f), At(7.75f, 7.75f) };
+        s.tableToCounter = new[] { At(BesideCounter, 7.75f), At(BesideCounter, Behind), s.counterSpot };
+        s.counterToWindow = new[] { At(BesideCounter, Behind), s.windowSpot };
+        s.counterToDoor = new[] { At(BesideCounter, Behind), At(10.3f, 8.4f), At(10f, 9.6f) };
 
         var elda = TownBuilder.Group(s.transform, "Elda");
         elda.position = s.counterSpot;
-        QuestTargetOnElda(elda.gameObject);
+        QuestTargetOn(elda.gameObject, "Elda", 1.5f); // she is 1.5 times as big in here
         elda.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerName = "Players";
         var body = elda.gameObject.AddComponent<SpriteRenderer>();
         body.sortingLayerName = "Players";
@@ -278,37 +257,61 @@ public static class AshfordStoryBuilder
         s.herShadow = EldaShopBuilder.Shadow(elda, "Shadow_Elda", Vector2.zero, 2);
         s.herShadow.gameObject.SetActive(false);
         elda.localScale = new Vector3(Size, Size, 1f);
-        s.door = EldaShopBuilder.Grid(HerArt + "Elda_Door.png", 5, 1, feet);
-        s.smile = EldaShopBuilder.Grid(HerArt + "Elda_Smile.png", 5, 1, feet);
-        s.slamBody = slam.Take(7).ToArray();
-        s.slamArms = slam.Skip(7).ToArray();
-        s.arms = TownBuilder.Picture(counter, "HerArms", s.slamArms[3], s.counterSpot, "Players", 5); // above everything on the counter
+        s.smile = EldaShopBuilder.Grid(HerArt + "Elda_Smile.png", 5, 1, feet).Take(4).ToArray();
+        s.leanBody = slam[6];
+        s.leanArm = slam[13];
+        s.arms = TownBuilder.Picture(counter, "HerArms", s.leanArm, s.counterSpot, "Players", 8); // above everything on the counter
         s.arms.transform.localScale = new Vector3(Size, Size, 1f);
         s.arms.enabled = false;
-
-        // Cell 0 is exactly the two game sprites side by side: hers 14 pixels left of the middle of the cell, his 27 to the right of
-        // her and 2 lower than somebody whose feet stand as high as hers.
-        var both = TownBuilder.Group(s.transform, "Both");
-        both.position = s.punchSpot;
-        both.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerName = "Players";
-        s.both = both.gameObject;
-        s.pairCells = EldaShopBuilder.Grid(HerArt + "Pair_Collar.png", 13, 1, new Vector2(34f / 96f, 20f / 96f));
-        s.pair = TownBuilder.Picture(both, "Sprite", s.pairCells[0], both.position, "Players", 0);
-        EldaShopBuilder.Shadow(both, "Shadow_Elda", Vector2.zero, 2);
-        s.hisShadow = EldaShopBuilder.Shadow(both, "Shadow_Hero", new Vector2(27f / 48f, -2f / 48f), 4);
-        both.localScale = new Vector3(Size, Size, 1f);
-        both.gameObject.SetActive(false);
-        s.hePunched = s.punchSpot + new Vector2(27f, 19f) / 48f * Size;
+        s.sword = Sword();
+        s.swordSteps = EldaShopBuilder.Grid(HerArt + "Elda_Walk_Sword.png", 6, 1, feet);
+        var place = TownBuilder.Group(s.transform, "HerPlace");
+        place.position = s.windowSpot;
+        TownBuilder.Box(place.gameObject, new Vector4(-0.4f, -0.4f, 0.4f, 0f));
+        s.herPlace = place.GetComponent<Collider2D>();
+        s.herPlace.enabled = false;
         s.heStarts = HisFeet(10.9f, 7.7f);
         s.heTalks = HisFeet(13.188f, 6.281f);
 
+        // The tea. It stands on the small table until she brings it over.
+        Sprite Thing(string name) => AssetDatabase.LoadAllAssetsAtPath(ShopArt + name + ".png").OfType<Sprite>().First();
+        SpriteRenderer On(Transform parent, string name, string picture, Vector2 at, int order)
+        {
+            var r = TownBuilder.Picture(parent, name, Thing(picture), at, "Players", order);
+            r.enabled = false;
+            return r;
+        }
+        s.table = shop.Find("Things/Table/Sprite").GetComponent<SpriteRenderer>();
+        s.tableEmpty = Thing("Table_Empty");
+        s.potPlace = At(13.5f, 4.42f);
+        s.cupPlace = At(13f, 4.28f);
+        s.cupForHim = At(13.22f, 4.53f);
+        s.herCup = On(counter, "Cup_Hers", "Cup_Empty", s.cupPlace, 5);
+        s.stream = On(counter, "Tea_Stream", "Tea_Stream", s.cupPlace, 6);
+        s.hisCup = On(counter, "Cup_His", "Cup_Empty", s.cupPlace, 6);
+        s.pot = On(counter, "Teapot", "Teapot", s.potPlace, 7);
+        s.potPours = Thing("Teapot_Pour");
+        s.cupFull = Thing("Cup");
+        s.cupEmpty = Thing("Cup_Empty");
+        s.saucer = Thing("Saucer");
+        s.carried = On(elda, "Carried_Pot", "Teapot", elda.position, 1);
+        s.carried.transform.localScale = new Vector3(1f / Size, 1f / Size, 1f); // a thing of the room, not of hers
+        s.cupInHand = On(s.transform, "Cup_InHand", "Cup_Hand", s.heTalks, 50);
+        s.floorCup = On(s.transform, "Cup_Floor", "Cup", At(8.05f, 4.5f), 0);
+
+        // The notice hangs between the two lamps, over the counter: he reads it over the counter, from its end or from behind it.
+        var notice = TownBuilder.Picture(s.transform, "Notice", Thing("Notice"), At(13.188f, 2.55f), "FrontObjects", 1);
+        QuestTargetOn(notice.gameObject, "Notice", 0.75f);
+        s.noticeReach = Rect.MinMaxRect(9.9f, At(0f, 7.1f).y, 16.9f, At(0f, 3.2f).y);
+        s.ledger = On(counter, "Ledger", "Ledger_Closed", At(14.13f, 4.46f), 3);
+        s.ledgerClosed = Thing("Ledger_Closed");
+        s.ledgerOpen = Thing("Ledger_Names");
+
         // 7b. The night
-        var stone = TownBuilder.Picture(counter, "Stone", AssetDatabase.LoadAllAssetsAtPath("Assets/_Project/Art/World/EldaShop/Stone.png").OfType<Sprite>().First(),
-            EldaShopBuilder.At(12.7f, 4.35f), "Players", 4); // beside her hand
-        s.stone = stone.transform;
-        room.onCounter = room.onCounter.Append(s.stone).ToArray();
-        s.atLamps = new Vector2[] { EldaShopBuilder.At(14.5f, Behind), EldaShopBuilder.At(14.19f, Behind), EldaShopBuilder.At(12.19f, Behind), EldaShopBuilder.At(BesideCounter, Behind) };
-        s.toChair = new Vector2[] { EldaShopBuilder.At(BesideCounter, 6.5f), EldaShopBuilder.At(9.1f, 6.5f) };
+        s.stone = TownBuilder.Picture(counter, "Stone", Thing("Stone"), At(12.55f, 4.35f), "Players", 4).transform; // beside her hand
+        s.atLamps = new[] { At(14.5f, Behind), At(14.19f, Behind), At(12.19f, Behind), At(BesideCounter, Behind) };
+        s.toChair = new[] { At(BesideCounter, 6.85f), At(7.94f, 6.85f) };
+        s.sitting = EldaShopBuilder.Grid(HerArt + "Elda_Sit.png", 1, 1, feet)[0];
         s.toBed = new[] { HisFeet(10.2f, 6.2f), HisFeet(8.9f, 5.2f), HisFeet(6.69f, 4.3f) };
         s.sleeperFrames = AssetDatabase.LoadAllAssetsAtPath("Assets/_Project/Art/World/Clearing/Hero_WakeUp.png").OfType<Sprite>().OrderBy(x => x.name).ToArray();
         SpriteRenderer Lying(string name, Sprite sprite, int order)
@@ -318,151 +321,122 @@ public static class AshfordStoryBuilder
             r.enabled = false;
             return r;
         }
-        Sprite Wool(string name) => EldaShopBuilder.Grid("Assets/_Project/Art/World/EldaShop/" + name + ".png", 1, 1, new Vector2(0.5f, 0.427f))[0];
+        Sprite Wool(string name) => EldaShopBuilder.Grid(ShopArt + name + ".png", 1, 1, new Vector2(0.5f, 0.427f))[0];
         s.sleeper = Lying("Sleeper", s.sleeperFrames[0], 0);
         s.blanket = Lying("Blanket", Wool("Blanket"), 1);
         s.heap = Lying("Blanket_Heap", Wool("Blanket_Heap"), 1);
-
-        // Part 8
-        s.sword = Sword();
-        s.drag = Pair(s.transform, s.heTalks - DragPair.HisPlace * Size);
-        s.drag.transform.localScale = new Vector3(Size, Size, 1f);
-        s.toHim = new Vector2[] { EldaShopBuilder.At(BesideCounter, Behind), EldaShopBuilder.At(BesideCounter, 5.5f), s.heTalks - DragPair.HisPlace * Size };
-        var place = TownBuilder.Group(s.transform, "HerPlace");
-        place.position = s.counterSpot;
-        TownBuilder.Box(place.gameObject, new Vector4(-0.4f, -0.4f, 0.4f, 0f));
-        s.herPlace = place.GetComponent<Collider2D>();
-        s.herPlace.enabled = false;
-
-        s.shopTalk = Talk("Ashford_5_Shop",
-            ("Elda", "suspicious", "No one in this town knows that name."),
-            ("Elda", "suspicious", "So how is it that you do?"),
-            ("You", "confused", "I told you. It's from a " + Word + ". Ngh...!"));
-        s.grabTalk = Talk("Ashford_5_Grab",
-            ("Elda", "suspicious", "There is no one here to hear you now. Choose your next words with care."),
-            ("You", "afraid", "The stone."),
-            ("You", "afraid", "...It showed me a name. Yours."));
-        s.looseTalk = Talk("Ashford_5_Loose", ("Elda", "doubtful", "...The stone did?"), ("You", "confused", "(...She bought it?)"));
-        s.punchTalk = Talk("Ashford_5_Punch", ("You", "shocked", "Khh...!"), ("Elda", "suspicious", "I know a liar when I see one. Try again."));
-        s.truthTalk = Talk("Ashford_5_Truth",
-            ("You", "resolute", "...Fine. There was no name on the stone."),
-            ("You", "serious", "I know you. You've never met me."),
-            ("You", "serious", "Don't ask me how I got here. I'd like to know too."));
-        s.proveTalk = Talk("Ashford_5b_Prove",
-            ("Elda", "suspicious", "Anyone can say that. Prove it."),
-            ("You", "serious", "...The crooked lamp outside."),
-            ("Elda", "doubtful", "What of it?"),
-            ("You", "resolute", "It flickers twice. Then it goes out."),
-            ("Elda", "suspicious", "It has burned every night since I came h--"));
-        s.whatTalk = Talk("Ashford_5b_What",
-            ("Elda", "shocked", "...What are you?"),
-            ("You", "serious", "You're overthinking it."));
-        s.caseTalk = Talk("Ashford_5b_Case",
-            ("Elda", "suspicious", "...In any case. That name does not leave this room."),
-            ("You", "serious", "Then what do I call you?"),
-            ("Elda", "suspicious", "You do not."));
-        s.gateTalk = Talk("Ashford_6_Gate",
-            ("Elda", "suspicious", "That gate. Tell me what you know of it."),
-            ("You", "serious", "It's a way into a dungeon. Monsters inside, and a master at the end."),
-            ("You", "serious", "The colour is the grade. F is the weakest, then E, then D. All the way up to S."));
         EldaArtBuilder.Slice(GateView, new() { ("Gate_View", new Rect(0, 0, 960, 540)) }, SpriteAlignment.Center, new Vector2(0.5f, 0.5f), ppu: 48);
         s.gateView = AssetDatabase.LoadAssetAtPath<Sprite>(GateView); // the real square, a picture from the game
-        s.slamTalk = Talk("Ashford_6_Slam", // EldaShopScene has a pose for each line
-            ("Elda", "furious", "I DID NOT ASK FOR A LESSON! Every child knows that!"),
-            ("You", "shocked", "(...She's insane.)"),
-            ("Elda", "furious", "What is INSIDE that one?!"),
-            ("You", "confused", "(...What got her so worked up?)"));
-        s.quietTalk = Talk("Ashford_6_Quiet",
-            ("Elda", "doubtful", "Every gate has its own master. No one knows what waits in that one."),
-            ("Elda", "worried", "Eight people went in. No one returned."),
-            ("You", "serious", "...How long ago?"),
-            ("Elda", "worried", "Long enough."),
-            ("Elda", "worried", "One of the guards bought a mana stone from me that morning, for his lantern. He said he would pay when he came back."),
-            ("You", "serious", "(...So that's it.)"),
-            ("Elda", "worried", "I must assume they are dead."));
+
+        // ---- the words. No name = the narrator, or something written.
+        s.teaTalk = Talk("Ashford_5_Tea",
+            ("Elda", "polite_smile", "You look cold. Drink."),
+            ("You", "serious", "(In the game, her tea restores your health.)"));
+        s.poisonTalk = Talk("Ashford_5_Poison",
+            ("Elda", "polite_smile", "How is it?"),
+            ("You", "disgust", "Bitter."),
+            ("Elda", "sweet_smile", "That would be the poison."),
+            ("You", "deadpan", "(She's insane.)"),
+            ("Elda", "cold", "You have until morning, and I have the antidote. Where did you hear that name?"),
+            ("You", "awkward", "The stone outside. It showed me."),
+            ("Elda", "unimpressed", "I sell stones. They do not talk."),
+            ("You", "serious", "Fine. I know you. You've never met me. I'd tell you how, but the word won't come out."),
+            ("Elda", "unimpressed", "You are dying, and that is your answer?"),
+            ("You", "serious", "It's the true one."));
+        s.proveTalk = Talk("Ashford_5b_Prove",
+            ("Elda", "cold", "Anyone can learn a name. Prove it. Tell me something a stranger could not know."),
+            ("You", "serious", "The crooked lamp outside. Two flickers, then it dies. Should be about now."));
+        s.burnsTalk = Talk("Ashford_5b_Burns", ("Elda", "unimpressed", "That lamp has burned every night since I came h--"));
+        s.whatTalk = Talk("Ashford_5b_What",
+            ("Elda", "stunned", "...What are you?"),
+            ("You", "half_smile", "You're overthinking it."),
+            ("You", "awkward", "(That sounded cooler in my head.)"));
+        s.caseTalk = Talk("Ashford_5b_Case",
+            ("Elda", "commanding", "In any case. That name does not leave this room."),
+            ("You", "serious", "What do I call you, then?"),
+            ("Elda", "unimpressed", "\"Miss\". Like everyone else."),
+            ("", "", "She looks him over, from the hoodie down to the socks, the way one looks at a beggar who has wandered in."));
+        s.touchTalk = Talk("Ashford_5b_Touch", ("Elda", "commanding", "Do not touch anything."));
+        s.lockedTalk = Talk("Ashford_5b_Locked",
+            ("Elda", "unimpressed", "It is locked."),
+            ("You", "deadpan", "(Of course it is.)"));
+        s.noticeText = Talk("Ashford_6_Notice", ("", "", "GATE OPEN. GRADE E.\nBeginners welcome. Party of eight leaves at dawn."));
+        s.whenTalk = Talk("Ashford_6_When",
+            ("You", "puzzled", "When was this?"),
+            ("Elda", "sad", "Nine days ago. Leave it."));
+        s.gateTalk = Talk("Ashford_6_Gate",
+            ("Elda", "cold", "You knew about the lamp. What do you know about that gate?"),
+            ("You", "serious", "It's a way into a dungeon. Monsters inside, and a master at the end."),
+            ("You", "serious", "The colour is the grade. F is the weakest, then E, then D. All the way up to S."),
+            ("Elda", "unimpressed", "I did not ask for a lesson. Every child knows that."),
+            ("Elda", "commanding", "I asked what is inside that one."));
+        s.breadTalk = Talk("Ashford_6_Bread", ("Elda", "sad", "The bakery still puts out bread for them. Eight loaves, every morning."));
         s.slimesTalk = Talk("Ashford_7_Slimes",
-            ("You", "serious", "(The first gate in Ashford. I've cleared it a hundred times.)"),
-            ("You", "serious", "Six slimes. And a fat one that swallows people whole."),
-            ("Elda", "doubtful", "...Slimes."),
-            ("You", "serious", "Slimes."),
-            ("Elda", "suspicious", "Farmers kill slimes. With SHOVELS."),
-            ("Elda", "furious", "It is an E gate. We sent guards, and adventurers besides. And you expect me to believe they fell to SLIMES?"),
-            ("You", "serious", "Who did you send?"),
-            ("Elda", "suspicious", "Four E ranks, as the rule demands. Two F ranks, to learn. And two guards."),
-            ("Elda", "doubtful", "For an E gate, that is more than enough. It was supposed to be training."),
-            ("You", "serious", "...That's not an E."),
-            ("You", "resolute", "The slimes are nothing. The fat one is a D."),
-            ("Elda", "shocked", "...A D?"),
-            ("Elda", "doubtful", "That takes four D ranks."),
-            ("Elda", "worried", "...And we sent them in."));
-        s.colourTalk = Talk("Ashford_7b_Colour",
-            ("Elda", "doubtful", "I saw the colour of that gate myself. It was an E."),
-            ("You", "serious", "The colour's wrong."),
-            ("Elda", "suspicious", "Colours are never wrong."),
-            ("You", "resolute", "This one is."));
-        s.eightTalk = Talk("Ashford_7b_Eight",
-            ("Elda", "worried", "If you are right, eight people walked in there because we told them it was safe."),
-            ("You", "serious", "..."),
-            ("Elda", "worried", "You have nothing to say to that?"),
-            ("You", "serious", "Nothing that helps."));
-        s.stayTalk = Talk("Ashford_7b_Stay", // she looks at him again with "I shall go in"
-            ("Elda", "doubtful", "No. I do not believe you."),
-            ("You", "serious", "Then forget I said it."),
-            ("Elda", "worried", "...I cannot."),
-            ("Elda", "suspicious", "I shall go in and see it for myself. At first light."),
-            ("You", "shocked", "(She's going in...?)"),
-            ("You", "serious", "(She's a D rank adventurer. But it takes four D ranks to bring down one D rank boss.)"),
-            ("You", "serious", "(...And she'd be alone.)"),
-            ("Elda", "suspicious", "Until then, you stay here. Where I can see you."),
-            ("You", "serious", "And if I'd rather leave?"),
-            ("Elda", "doubtful", "In those socks?"),
-            ("You", "confused", "(...Fair.)"));
+            ("You", "serious", "Slimes. And a fat one that swallows people whole."),
+            ("Elda", "unimpressed", "Farmers kill slimes. With shovels."),
+            ("You", "focus", "Not the fat one. It's a D."),
+            ("Elda", "commanding", "The gate is an E. I saw the colour myself. I wrote that notice."),
+            ("You", "uneasy", "Then where are they?"));
+        s.pageTalk = Talk("Ashford_7_Page",
+            ("", "", "A page of names, all crossed out but one."),
+            ("Elda", "sad", "One mana stone, for a lantern. Unpaid."),
+            ("You", "serious", "Cross it out."),
+            ("Elda", "sad", "He said he would pay when he came back."),
+            ("You", "sorrow", "He's not coming back."));
+        s.leaveTalk = Talk("Ashford_7_Leave", // he looks at her again with the second line
+            ("Elda", "determined", "I am going in at first light. He owes me money."),
+            ("You", "uneasy", "That boss takes four D ranks. You're one."),
+            ("Elda", "commanding", "I can count. You will stay here tonight, where I can see you."),
+            ("You", "deadpan", "And if I'd rather leave?"),
+            ("Elda", "sweet_smile", "Without the antidote?"));
+        s.hourTalk = Talk("Ashford_7b_Hour", ("", "", "An hour passes."));
         s.darkTalks = new[]
         {
             Talk("Ashford_7b_Asleep",
-                ("Elda", "doubtful", "...Are you asleep?"),
-                ("You", "serious", "Yes."),
-                ("Elda", "worried", "...I must apologise. For the punch."),
-                ("Elda", "worried", "I took you for an assassin."),
-                ("You", "confused", "In socks?"),
-                ("Elda", "worried", "...I thought it a clever disguise."),
-                ("You", "serious", "And if I hadn't talked?")),
-            Talk("Ashford_7b_Cellar",
-                ("Elda", "worried", "...I would have tortured you."),
-                ("You", "shocked", "..."),
-                ("Elda", "worried", "In the cellar. I had already chosen the pliers."),
-                ("You", "afraid", "(...I'm locked in with her.)"),
-                ("Elda", "furious", "I SAID I was sorry!")),
+                ("Elda", "unimpressed", "Are you asleep?"),
+                ("You", "serious", "I'm waiting to die."),
+                ("Elda", "embarrassed", "...There was no poison."),
+                ("You", "serious", "It was bitter."),
+                ("Elda", "embarrassed", "I am told I make terrible tea.")),
+            Talk("Ashford_7b_Assassin",
+                ("Elda", "sad", "I took you for an assassin."),
+                ("You", "deadpan", "In socks?"),
+                ("Elda", "unimpressed", "You are far too weak to fight me. So I thought you would use poison. Or that you were a spy, sent ahead of the others."),
+                ("You", "deadpan", "So you poisoned me first."),
+                ("Elda", "teasing", "I pretended to. It is cheaper.")),
             Talk("Ashford_7b_Looking",
-                ("Elda", "doubtful", "Will anyone be looking for you?"),
-                ("You", "confused", "...Why are you asking?"),
-                ("Elda", "furious", "Not for THAT reason!"),
-                ("You", "serious", "...I don't think so.")),
-            Talk("Ashford_7b_Sleep", ("Elda", "doubtful", "Sleep. You are of no use to me tired.")),
+                ("Elda", "anxious", "Will anyone be looking for you?"),
+                ("You", "serious", "My landlord. On the first."),
+                ("Elda", "sad", "Then he will find you. They always do.")),
+            Talk("Ashford_7b_Sleep",
+                ("Elda", "unimpressed", "Sleep. You are of no use to me tired."),
+                ("You", "serious", "(Answers wait at the end.)"),
+                ("You", "sorrow", "(I never did see the end.)")),
         };
-        foreach (var d in s.darkTalks) d.inTheDark = true;
+        foreach (var d in s.darkTalks.Append(s.hourTalk)) d.inTheDark = true;
         s.wokeTalk = Talk("Ashford_7b_Morning",
-            ("You", "confused", "...Did you--"),
-            ("Elda", "doubtful", "You were shivering. It was loud."));
-        foreach (var old in new[] { "Ashford_6_NotLying", "Ashford_6_Grades", "Ashford_7b_Tools", "Ashford_8_Doubt", "Ashford_8_Affinity" }) AssetDatabase.DeleteAsset(Talks + old + ".asset");
+            ("You", "puzzled", "Did you--"),
+            ("Elda", "embarrassed", "You were shivering. It was loud."));
         s.swordTalk = Talk("Ashford_8_Sword",
-            ("You", "shocked", "(...She's really going.)"),
-            ("You", "frozen_smile", "Good luck."));
-        s.hoodTalk = Talk("Ashford_8_Hood", // the picture changes with the second line
-            ("Elda", "suspicious", "You are coming with me."),
-            ("You", "serious", "...Of course I am."));
+            ("You", "uneasy", "(She's really going.)"),
+            ("You", "awkward", "Good luck."),
+            ("Elda", "teasing", "You could come along."),
+            ("You", "puzzled", "To fight?"),
+            ("Elda", "teasing", "To cheer for me. Or stay. There is more tea."));
+        foreach (var old in new[] { "5_Shop", "5_Grab", "5_Loose", "5_Punch", "5_Truth", "6_Slam", "6_Quiet", "7b_Colour", "7b_Eight", "7b_Stay", "7b_Cellar", "8_Hood" })
+            AssetDatabase.DeleteAsset(Talks + "Ashford_" + old + ".asset");
     }
 
     // A place in the layout (feet, y down) as the root of somebody cut like the hero.
     static Vector2 Feet(float x, float y) => (Vector2)TownBuilder.At(x, y) + Vector2.up * TownBuilder.HeroRoot;
 
     // left, top, right, bottom on the layout; near = how close his feet must come.
-    static AshfordScene.Spot Spot(string flag, float left, float top, float right, float bottom, float near, string talk, params string[] thoughts) => new AshfordScene.Spot
+    static AshfordScene.Spot Spot(string flag, float left, float top, float right, float bottom, float near, string talk, string face, params string[] thoughts) => new AshfordScene.Spot
     {
         flag = flag,
         at = new Rect(TownBuilder.At(left, bottom), new Vector2(right - left, bottom - top)),
         near = near,
-        thought = Talk(talk, thoughts.Select(t => ("You", "serious", t)).ToArray()),
+        thought = Talk(talk, thoughts.Select(t => ("You", face, t)).ToArray()),
     };
 
     static DialogueData Talk(string name, params (string who, string face, string text)[] lines)

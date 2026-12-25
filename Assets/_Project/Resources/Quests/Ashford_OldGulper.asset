@@ -19,8 +19,18 @@ MonoBehaviour:
   startsWith:
   - Ashford_AtTheGate
   endsWith: []
-  reward: ???
+  reward: An answer
   steps:
+  - text: Enter the gate
+    goals:
+    - flag: Ashford_EnteredGate
+      target: Gate
+      scene: Village
+  - text: Find the boss room
+    goals:
+    - flag: Ashford_BossRoomDoor
+      target: 
+      scene: 
   - text: Defeat Old Gulper alone
     goals:
     - flag: Boss_OldGulper

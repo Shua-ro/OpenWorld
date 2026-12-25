@@ -43,7 +43,7 @@ public static class EldaShopBuilder
     // Its back edge is further down than in the layout (4.094): people of this size got stuck between it and the safe.
     static readonly Vector4 CounterSolid = new(11.094f, 4.4f, 15.281f, 5.219f);
     static readonly (string name, float x, float y)[] Counter = // in this order, the last on top
-        { ("Counter_Front", 13.188f, 5.219f), ("Counter_Top", 13.188f, 4.531f), ("Scale", 11.781f, 4.375f), ("Ledger", 13.719f, 4.438f), ("Lamp", 14.875f, 4.375f) };
+        { ("Counter_Front", 13.188f, 5.219f), ("Counter_Top", 13.188f, 4.531f), ("Scale", 11.781f, 4.375f), ("Lamp", 14.875f, 4.375f) };
 
     // To half a pixel: the layout's numbers are rounded, and a hair too little moves a picture by a whole pixel on the screen.
     internal static Vector3 At(float x, float y) => new(Mathf.Round(x * 64f) / 64f, H - Mathf.Round(y * 64f) / 64f);
@@ -102,8 +102,7 @@ public static class EldaShopBuilder
         counter.position = At(CounterFoot.x, CounterFoot.y);
         counter.gameObject.AddComponent<SortingGroup>().sortingLayerName = Standing;
         TownBuilder.Box(counter.gameObject, FromFoot(CounterSolid, CounterFoot));
-        var pieces = Counter.Select((c, i) => Pic(counter, c.name, At(c.x, c.y), Standing, i).transform).ToArray();
-        room.onCounter = pieces.Skip(2).ToArray();
+        for (int i = 0; i < Counter.Length; i++) Pic(counter, Counter[i].name, At(Counter[i].x, Counter[i].y), Standing, i);
 
         // The hero's collider reaches 0.75 over his feet at this size: with the back wall solid down to here they stop at 4.03,
         // and he just fits behind the counter.
@@ -137,6 +136,7 @@ public static class EldaShopBuilder
         door.way = Vector2.down;
         door.arriveSpot = spawn.position;
         door.room = room;
+        door.opensWith = EldaShopScene.LeftForGate; // she has locked it until she goes herself
 
         AshfordStoryBuilder.PlaceInShop(root, room, counter);
     }

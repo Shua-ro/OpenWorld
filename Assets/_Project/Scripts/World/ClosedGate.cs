@@ -1,11 +1,15 @@
 using UnityEngine;
 
 /// <summary>
-/// The prompt at Ashford's gate, once part 8 of the story is over: F leads into the dungeon. Part 9 (Elda inside) is not built yet.
+/// The prompt at Ashford's gate, once part 8 of the story is over: F leads into the dungeon (the first step of the quest, <see cref="Entered"/>).
+/// Part 9 (Elda inside) is not built yet.
 /// Placed by Tools > OpenWorld > Ashford > Build Story; this object is where the gate stands.
 /// </summary>
 public class ClosedGate : MonoBehaviour
 {
+    /// <summary>He has gone in once.</summary>
+    public const string Entered = "Ashford_EnteredGate";
+
     [Tooltip("His feet must be in this oval, seen from the gate's foot.")]
     public Vector2 middle = new Vector2(0f, -0.6f), reach = new Vector2(1.5f, 0.9f);
     public string prompt = "Enter Gate", zone = "DGrade";
@@ -30,7 +34,9 @@ public class ClosedGate : MonoBehaviour
 
     void Use()
     {
-        if (Zones.Travel(zone)) Sfx.Play(Sound.Travel);
+        if (!Zones.Travel(zone)) return;
+        StoryFlags.Set(Entered);
+        Sfx.Play(Sound.Travel);
     }
 
     bool HeroIsHere()

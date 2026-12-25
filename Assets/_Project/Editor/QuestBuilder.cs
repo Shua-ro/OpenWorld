@@ -24,14 +24,19 @@ public static class QuestBuilder
             new[] { Town.Evening }, new[] { Town.Day, AshfordScene.Met },
             Step("Look at the well, the bakery and the crooked lamp", ("Ashford_SawWell", "Well", "Village"), ("Ashford_SawBakery", "Bakery", "Village"), ("Ashford_SawLamp", "CrookedLamp", "Village")));
 
-        // Over and Day: also saves in which he had left the town before the night was written. Over the counter she waits for him all the same.
-        Make("Ashford_TalkToElda", "The Next Morning", QuestData.Kind.Main, 20, "",
-            new[] { EldaShopScene.Over, Town.Day }, new[] { GateScene.Over },
-            Step("Talk to Elda", (GateScene.Dragged, "Elda", Town.Shop)));
+        // It took the place of "The Next Morning". The arrow to somebody in another zone points at the door that leads there.
+        AssetDatabase.DeleteAsset(Folder + "/Ashford_TalkToElda.asset");
+        Make("Ashford_Shopkeeper", "The Shopkeeper", QuestData.Kind.Main, 20, "",
+            new[] { AshfordScene.Met }, new[] { GateScene.Over },
+            Step("Follow Elda to her shop", (EldaShopScene.InShop, "Elda", Town.Shop)),
+            Step("Read the notice on the wall", (EldaShopScene.ReadNotice, "Notice", Town.Shop)),
+            Step("Follow Elda to the gate", (GateScene.Reached, "EldaAtGate", "Village")));
 
-        // No arrow: the gate is still closed.
-        Make("Ashford_OldGulper", "The One That Swallows", QuestData.Kind.Sub, 10, "???",
+        // No arrow in the dungeon: finding the way is the dungeon.
+        Make("Ashford_OldGulper", "The One That Swallows", QuestData.Kind.Sub, 10, "An answer",
             new[] { GateScene.Over }, new string[0],
+            Step("Enter the gate", (ClosedGate.Entered, "Gate", "Village")),
+            Step("Find the boss room", (BossRoom.Found, "", "")),
             Step("Defeat Old Gulper alone", ("Boss_OldGulper", "", "")));
 
         AssetDatabase.SaveAssets();

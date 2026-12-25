@@ -18,6 +18,10 @@ public class BossRoom : MonoBehaviour
     [Tooltip("Remembered once beaten: the first win gives more.")]
     public string beatenFlag = "Boss_OldGulper";
 
+    /// <summary>He has stood at its door once (the quest step "Find the boss room").</summary>
+    public const string Found = "Ashford_BossRoomDoor";
+    const float DoorNear = 3f; // tiles from the middle of the doorway, seen from outside
+
     [Header("Reward")]
     public int firstExp = 300, laterExp = 150;
     [Tooltip("Dropped every time: see LootRules.")]
@@ -75,7 +79,13 @@ public class BossRoom : MonoBehaviour
 
         if (state == State.Sleeping)
         {
-            if (!inside) { cameInside = true; return; }
+            if (!inside)
+            {
+                cameInside = true;
+                if (!StoryFlags.Has(Found) && door != null && Vector2.Distance(hero, door.transform.position) < DoorNear) StoryFlags.Set(Found);
+                return;
+            }
+            StoryFlags.Set(Found);
             bool deep = hero.y > floor.yMin + StartDepth;
             bool near = Vector2.Distance(hero, bossSpot) < WakeRange;
             bool hurt = bossHealth.CurrentHealth < bossHealth.maxHealth;

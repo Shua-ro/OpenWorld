@@ -4,33 +4,29 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Part 8 of Ashford_Script.md, in the square: people have moved aside, the guards stand in a row, Elda drags him past them to the gate
-/// and lets go, and the blue screen gives him a sub quest. It follows right after her shop (<see cref="EldaShopScene"/> sets
-/// <see cref="Dragged"/>); <see cref="Over"/> is set at its end. Closed halfway, it starts again from the square.
-/// Afterwards Elda stands beside the gate and <see cref="ClosedGate"/> offers the way in.
-/// The quest is only shown: nothing is given, and affinity does not exist yet.
+/// The end of part 8 of Ashford_Script.md, in the square: Elda waits at the gate with her sword, by day, and the player walks there himself.
+/// When he reaches her, from any side, people have moved aside and the guards stand in a row, the two of them talk, and the blue screen
+/// gives him a sub quest. She has left her shop with <see cref="EldaShopScene.LeftForGate"/>; <see cref="Reached"/> is set when he comes to
+/// her, <see cref="Over"/> at the end. Closed halfway, the talk starts again.
+/// Afterwards she stands beside the gate and <see cref="ClosedGate"/> offers the way in.
 /// The words are in Dialogue/Ashford_8_*, everything is placed by Tools > OpenWorld > Ashford > Build Story.
 /// </summary>
 public class GateScene : StoryScene
 {
-    /// <summary>She has him by the hood: from now on the rest of part 8 waits in the square.</summary>
-    public const string Dragged = "Ashford_Dragged";
+    /// <summary>He has followed her to the gate.</summary>
+    public const string Reached = "Ashford_FollowedElda";
     /// <summary>Part 8 is over. Part 9 starts from here.</summary>
     public const string Over = "Ashford_AtTheGate";
 
     [Serializable] public struct Guard { public Transform who; public Vector2 at; }
     [Serializable] public struct Watcher { public Townsperson who; public int stop, look; } // one of the stops of their own way
 
-    [Header("Elda beside the gate. Her place is where the last way point is.")]
+    [Header("Elda beside the gate")]
     public NpcSprite elda;
     public Sprite withSword;
-
-    [Header("Where she drags him (her feet)")]
-    public DragPair pair;
-    public Vector2[] way;
-    [Tooltip("From this point of the way on he has given up.")]
-    public int givesUp = 1;
-    public Vector2 heStands; // his root, when she has let go
+    [Tooltip("So near to her, his feet from hers, and the talk begins.")]
+    public float near = 1.7f;
+    public Vector2 heStands; // his root
 
     [Header("So both can be seen in the dark by the gate, only while the scene plays")]
     public Town town;
@@ -52,67 +48,74 @@ public class GateScene : StoryScene
     public DialogueData gateTalk;
     public DialogueData aloneTalk;
 
-    bool mine; // Running is for all story scenes
     Vector3[] posts;
 
     GameObject Her => elda.transform.parent.gameObject; // elda is only the picture
+
+    static bool Due => StoryFlags.Has(EldaShopScene.LeftForGate) && !StoryFlags.Has(Over);
 
     void Awake()
     {
         elda.look = Vector2.right; // never mirrored
         elda.pose = withSword;
-        Her.SetActive(StoryFlags.Has(Over));
-        mine = StoryFlags.Has(Dragged) && !StoryFlags.Has(Over);
-        if (mine) Running = true; // before the screen fades in
+        Her.SetActive(StoryFlags.Has(EldaShopScene.LeftForGate) || StoryFlags.Has(Over));
+        if (Due && StoryFlags.Has(Reached)) Running = playing = true; // before the screen fades in
     }
+
+    bool playing; // Running is for all story scenes
 
     IEnumerator Start()
     {
-        if (!mine) yield break;
+        if (!Due) yield break;
         posts = Array.ConvertAll(guards, g => g.who.position);
-        foreach (var g in guards) g.who.position = new Vector3(g.at.x, g.at.y, g.who.position.z);
-        foreach (var w in watchers) w.who.StandAt(w.stop, w.look);
-        crowd.Silence(0f);
-        pair.Show(1);
         while (Zones.Travelling || Hero == null || DialogueSystem.Instance == null)
         {
-            if (Hero != null) pair.Put(way[0]);
+            if (Hero != null && playing) Waypoint.MovePlayer(heStands);
             yield return null;
         }
+        while (!playing)
+        {
+            Vector2 feet = (Vector2)Hero.transform.position + Vector2.down * TownFeet;
+            if (!GamePause.IsPaused && !RespawnManager.IsDying && !Zones.Travelling && Vector2.Distance(feet, Her.transform.position) < near) break;
+            yield return null;
+        }
+        Running = playing = true;
+        Hero.Movement.Lead(Vector2.zero);
+        StoryFlags.Set(Reached);
         yield return Careful(Play());
         yield return Finish();
     }
 
-    void OnDestroy() { if (mine && Running) GiveBack(); }
+    const float TownFeet = 0.4375f; // under his root
+
+    void OnDestroy() { if (playing && Running) GiveBack(); }
 
     void LateUpdate()
     {
-        onThem.enabled = mine && Running;
+        onThem.enabled = playing && Running;
         if (!onThem.enabled) return;
         HideHud();
         if (Hero == null) return;
-        // It comes up on the last stretch of the way: before that it would light the tree they pass, and the lamps are enough.
-        float x = Hero.transform.position.x;
-        onThem.intensity = strength * town.Dark * Mathf.InverseLerp(way[^2].x, heStands.x, x);
+        onThem.intensity = strength * town.Dark;
         onThem.transform.position = Hero.transform.position + Vector3.left * 0.5f;
     }
 
     IEnumerator Play()
     {
         while (GamePause.IsPaused) yield return null;
-        pair.Put(way[0]);
-        for (int i = 1; i < way.Length; i++)
-            yield return i <= givesUp ? pair.Drag(way[i], 1, 4) : pair.Drag(way[i], 5, 2);
-        pair.Show(0);
-        yield return Wait(0.5f);
 
-        // She lets go.
-        pair.End();
-        Her.SetActive(true);
-        yield return WalkHero(heStands, 1.6f);
-        Hero.Movement.Lead(Vector2.zero);
+        // A moment of black, in which the crowd moves aside and the guards line up.
+        Hero.Movement.Face(Her.transform.position - Hero.transform.position);
+        crowd.Silence(1f);
+        yield return Wait(0.3f);
+        yield return ScreenFade.To(1f, 0.4f);
+        foreach (var g in guards) g.who.position = new Vector3(g.at.x, g.at.y, g.who.position.z);
+        foreach (var w in watchers) w.who.StandAt(w.stop, w.look);
+        Waypoint.MovePlayer(heStands);
         Hero.Movement.Face(Vector2.left);
         yield return Wait(0.3f);
+        yield return ScreenFade.To(0f, 0.5f);
+        yield return Wait(0.8f);
         yield return Say(gateTalk);
         yield return Wait(0.4f);
 
@@ -130,8 +133,6 @@ public class GateScene : StoryScene
         yield return ScreenFade.To(1f, 0.4f);
         levelScreen.Stop();
         screenBox.Hide();
-        pair.End();
-        Her.SetActive(true);
         Waypoint.MovePlayer(heStands);
         for (int i = 0; i < guards.Length; i++) guards[i].who.position = posts[i];
         crowd.Return(0.5f);
@@ -143,6 +144,7 @@ public class GateScene : StoryScene
 
     void GiveBack()
     {
+        playing = false;
         if (Hero != null && Hero.Movement != null) Hero.Movement.Lead(Vector2.zero);
         ShowHud();
         Running = false;

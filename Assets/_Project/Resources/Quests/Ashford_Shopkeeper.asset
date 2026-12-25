@@ -10,21 +10,30 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e3666559e70acde41909fbe633e6ca47, type: 3}
-  m_Name: Ashford_TalkToElda
+  m_Name: Ashford_Shopkeeper
   m_EditorClassIdentifier: Assembly-CSharp::QuestData
-  id: Ashford_TalkToElda
-  title: The Next Morning
+  id: Ashford_Shopkeeper
+  title: The Shopkeeper
   kind: 0
   order: 20
   startsWith:
-  - Ashford_ShopTalk
-  - Ashford_Day
+  - Ashford_MetElda
   endsWith:
   - Ashford_AtTheGate
   reward: 
   steps:
-  - text: Talk to Elda
+  - text: Follow Elda to her shop
     goals:
-    - flag: Ashford_Dragged
+    - flag: Ashford_InShop
       target: Elda
       scene: EldaShop
+  - text: Read the notice on the wall
+    goals:
+    - flag: Ashford_ReadNotice
+      target: Notice
+      scene: EldaShop
+  - text: Follow Elda to the gate
+    goals:
+    - flag: Ashford_FollowedElda
+      target: EldaAtGate
+      scene: Village

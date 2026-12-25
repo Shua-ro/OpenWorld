@@ -27,10 +27,13 @@ public class Door : MonoBehaviour
 
     public bool IsShut => !string.IsNullOrEmpty(opensWith) && !StoryFlags.Has(opensWith);
 
+    /// <summary>He walks against it, shut or not.</summary>
+    public bool HeroIsAtIt => Player.Instance != null && Player.Instance.Movement.lastDirection == way
+        && step.Contains(Player.Instance.transform.position + Vector3.down * (Feet * Player.Instance.transform.localScale.y));
+
     void Update()
     {
-        if (Player.Instance == null || Zones.Travelling || GamePause.IsPaused || StoryScene.Running || RespawnManager.IsDying || IsShut) return;
-        if (Player.Instance.Movement.lastDirection != way || !step.Contains(Player.Instance.transform.position + Vector3.down * (Feet * Player.Instance.transform.localScale.y))) return;
+        if (Zones.Travelling || GamePause.IsPaused || StoryScene.Running || RespawnManager.IsDying || IsShut || !HeroIsAtIt) return;
         if (room != null) room.DoorIsOpen = true;
         Sfx.Play(Sound.Door);
         enabled = false; // this zone is on its way out

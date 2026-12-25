@@ -182,12 +182,13 @@ public class DialogueSystem : MonoBehaviour
             if (left) heroFace.Show(heroPicture, playerTalks, HisTint); else heroFace.Hide();
             if (right) otherFace.Show(otherPicture, !playerTalks, HerTint); else otherFace.Hide();
             Arrange(left, right, hasFace && !playerTalks);
+            nameTab.gameObject.SetActive(nameText.text != ""); // no name: the narrator, or something written
         }
         bubble.gameObject.SetActive(!thinking && !hasFace && !playerTalks && figureLook != null);
 
         FitWords(words);
         voice = playerTalks ? Sound.VoiceHero : who == Elda ? Sound.VoiceElda : Sound.VoiceOther;
-        voiceVolume = who == "Tip" || who == "Stone" ? 0f : thinking ? 0.65f : 1f; // nobody is talking
+        voiceVolume = who == "Tip" || who == "Stone" || string.IsNullOrEmpty(who) ? 0f : thinking ? 0.65f : 1f; // nobody is talking
         sinceBlip = LettersPerBlip;
         visible = 0; typing = true; read = 0f;
         typeTimer = shown < 1f ? -0.25f : thinking != wasThinking ? -0.15f : 0f; // the box first, then the words

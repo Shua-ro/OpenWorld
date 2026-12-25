@@ -17,50 +17,36 @@ MonoBehaviour:
   goesOnAfter: 0
   lines:
   - speaker: Elda
-    portrait: {fileID: 257820660, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
-    text: ...Are you asleep?
+    portrait: {fileID: 294730215, guid: b5900711e0dcb6e47b26b914fb53390c, type: 3}
+    text: Are you asleep?
     setFlag: 
     endHere: 0
     askName: 0
     choices: []
   - speaker: You
     portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
-    text: Yes.
+    text: I'm waiting to die.
     setFlag: 
     endHere: 0
     askName: 0
     choices: []
   - speaker: Elda
-    portrait: {fileID: -312694736, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
-    text: ...I must apologise. For the punch.
-    setFlag: 
-    endHere: 0
-    askName: 0
-    choices: []
-  - speaker: Elda
-    portrait: {fileID: -312694736, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
-    text: I took you for an assassin.
-    setFlag: 
-    endHere: 0
-    askName: 0
-    choices: []
-  - speaker: You
-    portrait: {fileID: 1915168003, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
-    text: In socks?
-    setFlag: 
-    endHere: 0
-    askName: 0
-    choices: []
-  - speaker: Elda
-    portrait: {fileID: -312694736, guid: f561769c4ef4b4343bc3680a32fb75d4, type: 3}
-    text: ...I thought it a clever disguise.
+    portrait: {fileID: 1630329650, guid: b5900711e0dcb6e47b26b914fb53390c, type: 3}
+    text: ...There was no poison.
     setFlag: 
     endHere: 0
     askName: 0
     choices: []
   - speaker: You
     portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
-    text: And if I hadn't talked?
+    text: It was bitter.
+    setFlag: 
+    endHere: 0
+    askName: 0
+    choices: []
+  - speaker: Elda
+    portrait: {fileID: 1630329650, guid: b5900711e0dcb6e47b26b914fb53390c, type: 3}
+    text: I am told I make terrible tea.
     setFlag: 
     endHere: 0
     askName: 0

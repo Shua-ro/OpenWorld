@@ -17,15 +17,15 @@ MonoBehaviour:
   goesOnAfter: 0
   lines:
   - speaker: You
-    portrait: {fileID: -688363750, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
-    text: ....Elda...?
+    portrait: {fileID: -259954524, guid: 60f8aeada9ef19f4fbbce279d2cc7246, type: 3}
+    text: Elda...?
     setFlag: 
     endHere: 0
     askName: 0
     choices: []
   - speaker: You
-    portrait: {fileID: 1915168003, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
-    text: <i>(Elda. She welcomes every beginner. Always smiling.)</i>
+    portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
+    text: <i>(Elda. She says that to every beginner.)</i>
     setFlag: 
     endHere: 0
     askName: 0

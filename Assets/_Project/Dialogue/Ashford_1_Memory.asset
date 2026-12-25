@@ -17,7 +17,7 @@ MonoBehaviour:
   goesOnAfter: 1.7
   lines:
   - speaker: You
-    portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
+    portrait: {fileID: 1203291440, guid: 60f8aeada9ef19f4fbbce279d2cc7246, type: 3}
     text: <i>(This is exactly how I remember it.)</i>
     setFlag: 
     endHere: 0
