@@ -21,7 +21,7 @@ public class BossRoom : MonoBehaviour
     // Never lost here before. The flag he gets for it also gives the title (Titles) and affinity with Elda (Resources/Affinity).
     string LostFlag => beatenFlag + "_Lost";
     string FirstTryFlag => beatenFlag + "_FirstTry";
-    bool IsFirstTry => !StoryFlags.Has(beatenFlag) && !StoryFlags.Has(LostFlag);
+    bool IsFirstTry => !StoryFlags.Has(beatenFlag) && !StoryFlags.Has(LostFlag) && !RespawnManager.IsDying;
 
     /// <summary>He has stood at its door once (the quest step "Find the boss room").</summary>
     public const string Found = "Ashford_BossRoomDoor";
@@ -129,7 +129,6 @@ public class BossRoom : MonoBehaviour
         Follow(cameraSpot);
         ShowDoor(true);
         if (BossBar.Instance != null) BossBar.Instance.Show(bossName, bossHealth, boss.secondPhase, boss.lastPhase);
-        bossHealth.expWhenKilled = IsFirstTry ? firstTryExp : StoryFlags.Has(beatenFlag) ? laterExp : firstExp;
         boss.Wake();
         Sfx.Play(Sound.BossWake); // boss music would start here
     }
@@ -155,6 +154,7 @@ public class BossRoom : MonoBehaviour
 
     void OnBossDied(Health _)
     {
+        bossHealth.expWhenKilled = IsFirstTry ? firstTryExp : StoryFlags.Has(beatenFlag) ? laterExp : firstExp; // paid right after this
         state = State.Won;
         Sfx.Stop(Sound.BossRush);
         Sfx.Play(Sound.BossDie); // boss music would stop here
