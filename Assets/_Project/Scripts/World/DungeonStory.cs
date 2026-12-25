@@ -78,6 +78,9 @@ public class DungeonStory : StoryScene
 
     void Update()
     {
+        // As big as he is: outside the town he is larger than the pictures. Every frame, because the zone he leaves gives him his size back late.
+        if (Hero != null) Her.localScale = new Vector3(Hero.transform.localScale.x, Hero.transform.localScale.y, 1f);
+
         // She goes ahead only while neither place is on the screen.
         if (ahead || Busy || !Her.gameObject.activeSelf || OnScreen(atEntrance) || OnScreen(atDoor)) return;
         GoAhead();
