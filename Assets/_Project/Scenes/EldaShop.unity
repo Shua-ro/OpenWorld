@@ -4760,7 +4760,6 @@ MonoBehaviour:
   darkTalks:
   - {fileID: 11400000, guid: b6ed975dcd03d264f91104a4bb789c02, type: 2}
   - {fileID: 11400000, guid: b6451a6c4a830994f8996431e3c438cb, type: 2}
-  - {fileID: 11400000, guid: b755765c21eed084099bc8f888e5604b, type: 2}
   - {fileID: 11400000, guid: 06a2ebdd88023fe49bf6ea423310709f, type: 2}
   wokeTalk: {fileID: 11400000, guid: 754f28e0bbc786740a442ff25a73785f, type: 2}
   swordTalk: {fileID: 11400000, guid: b962121b322075746bb3e45b75b6ccc8, type: 2}

@@ -632,7 +632,7 @@ public class EldaShopScene : StoryScene
     }
 
     static readonly Color InTheDark = new Color(0.07f, 0.07f, 0.12f); // only a shape
-    static readonly float[] DarkSilences = { 0.8f, 1.3f, 1f, 1.4f };
+    static readonly float[] DarkSilences = { 0.8f, 1.3f, 1.4f };
 
     IEnumerator HeLiesDown(System.Action done)
     {

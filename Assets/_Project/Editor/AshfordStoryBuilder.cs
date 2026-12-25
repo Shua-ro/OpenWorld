@@ -439,12 +439,8 @@ public static class AshfordStoryBuilder
                 ("Elda", "unimpressed", "You are far too weak to fight me. So I thought you would use poison."),
                 ("You", "deadpan", "So you poisoned me first."),
                 ("Elda", "teasing", "I pretended to. It is less to clean up.")),
-            Talk("Ashford_7b_Looking",
-                ("Elda", "anxious", "Will anyone be looking for you?"),
-                ("You", "serious", "My landlord. On the first."),
-                ("Elda", "sad", "Then he will find you. They always do.")),
             Talk("Ashford_7b_Sleep",
-                ("Elda", "unimpressed", "Sleep. You are of no use to me tired."),
+                ("Elda", "unimpressed", "Good night, then."),
                 ("You", "serious", "(Answers wait at the end.)"),
                 ("You", "sorrow", "(I never did see the end.)")),
         };
@@ -458,7 +454,7 @@ public static class AshfordStoryBuilder
             ("Elda", "teasing", "You could come along."),
             ("You", "puzzled", "To fight?"),
             ("Elda", "teasing", "To cheer for me. Or stay. There is more tea."));
-        foreach (var old in new[] { "5_Shop", "5_Grab", "5_Loose", "5_Punch", "5_Truth", "6_Slam", "6_Quiet", "7_Page", "7b_Colour", "7b_Eight", "7b_Stay", "7b_Cellar", "8_Hood" })
+        foreach (var old in new[] { "5_Shop", "5_Grab", "5_Loose", "5_Punch", "5_Truth", "6_Slam", "6_Quiet", "7_Page", "7b_Colour", "7b_Eight", "7b_Stay", "7b_Cellar", "7b_Looking", "8_Hood" })
             AssetDatabase.DeleteAsset(Talks + "Ashford_" + old + ".asset");
     }
 
