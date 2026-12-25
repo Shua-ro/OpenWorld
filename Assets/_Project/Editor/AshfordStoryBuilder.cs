@@ -436,7 +436,7 @@ public static class AshfordStoryBuilder
             Talk("Ashford_7b_Assassin",
                 ("Elda", "sad", "I took you for an assassin."),
                 ("You", "deadpan", "In socks?"),
-                ("Elda", "unimpressed", "You are far too weak to fight me. So I thought you would use poison. Or that you were a spy, sent ahead of the others."),
+                ("Elda", "unimpressed", "You are far too weak to fight me. So I thought you would use poison."),
                 ("You", "deadpan", "So you poisoned me first."),
                 ("Elda", "teasing", "I pretended to. It is less to clean up.")),
             Talk("Ashford_7b_Looking",
