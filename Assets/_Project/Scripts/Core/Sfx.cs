@@ -50,6 +50,7 @@ public class Sfx : MonoBehaviour
     int[] lastTake;
     float[] lastAt;
     readonly Voice[] voices = new Voice[Voices];
+    readonly Voice spoken = new Voice(); // a recorded line has a place of its own: no hit or step may cut it off
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => instance = null;
@@ -90,6 +91,9 @@ public class Sfx : MonoBehaviour
             source.spatialBlend = 0f; // the same everywhere on the screen
             voices[i] = new Voice { source = source };
         }
+        spoken.source = gameObject.AddComponent<AudioSource>();
+        spoken.source.playOnAwake = false;
+        spoken.source.spatialBlend = 0f;
     }
 
     /// <summary>Play a sound. <paramref name="volume"/> below 1 makes this one softer.</summary>
@@ -105,6 +109,31 @@ public class Sfx : MonoBehaviour
         foreach (var v in instance.voices)
             if (v.sound == sound && v.source.isPlaying && v.fade <= 0f) v.fade = FadeTime;
     }
+
+    // ------------------------------------------------------------ recorded lines
+
+    /// <summary>The recording of one line of a conversation (line from 0), or null: Resources/Voice/Ashford_5_Tea_1 is line 0 of Ashford_5_Tea.</summary>
+    public static AudioClip Recording(string dialogue, int line) => Resources.Load<AudioClip>($"Voice/{dialogue}_{line + 1}");
+
+    /// <summary>Says a recorded line. The one before stops.</summary>
+    public static void Say(AudioClip clip)
+    {
+        if (instance == null || clip == null) return;
+        var v = instance.spoken;
+        v.volume = 1f;
+        v.fade = 0f;
+        v.source.clip = clip;
+        v.source.volume = 1f;
+        v.source.Play();
+    }
+
+    /// <summary>Whoever is speaking stops.</summary>
+    public static void Hush()
+    {
+        if (instance != null && instance.spoken.source.isPlaying && instance.spoken.fade <= 0f) instance.spoken.fade = FadeTime;
+    }
+
+    public static bool Speaking => instance != null && instance.spoken.source.isPlaying;
 
     void PlayNow(Sound sound, float volume)
     {
@@ -145,12 +174,15 @@ public class Sfx : MonoBehaviour
 
     void Update()
     {
-        foreach (var v in voices)
-        {
-            if (v.fade <= 0f) continue;
-            v.fade -= Time.unscaledDeltaTime;
-            if (v.fade <= 0f) v.source.Stop();
-            else v.source.volume = v.volume * v.fade / FadeTime;
-        }
+        foreach (var v in voices) Fade(v);
+        Fade(spoken);
+    }
+
+    static void Fade(Voice v)
+    {
+        if (v.fade <= 0f) return;
+        v.fade -= Time.unscaledDeltaTime;
+        if (v.fade <= 0f) v.source.Stop();
+        else v.source.volume = v.volume * v.fade / FadeTime;
     }
 }

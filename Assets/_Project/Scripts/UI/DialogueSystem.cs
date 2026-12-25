@@ -53,6 +53,8 @@ public class DialogueSystem : MonoBehaviour
     Sound voice;             // whose blips the text makes
     float voiceVolume;
     int sinceBlip;
+    bool recorded;           // this line is spoken: no blips
+    float pace = 1f;         // of the letters: a spoken line ends together with its text
     bool typing;
     Vector2 arrowHome, thoughtArrowHome;
 
@@ -133,6 +135,7 @@ public class DialogueSystem : MonoBehaviour
     {
         if (!IsOpen) return;
         IsOpen = false;
+        Sfx.Hush();
         ClosedFrame = Time.frameCount;
         closedAt = Time.unscaledTime;
         Sfx.Play(Sound.WindowClose);
@@ -190,11 +193,13 @@ public class DialogueSystem : MonoBehaviour
         voice = playerTalks ? Sound.VoiceHero : who == Elda ? Sound.VoiceElda : Sound.VoiceOther;
         voiceVolume = who == "Tip" || who == "Stone" || string.IsNullOrEmpty(who) ? 0f : thinking ? 0.65f : 1f; // nobody is talking
         sinceBlip = LettersPerBlip;
+        SpeakLine();
         visible = 0; typing = true; read = 0f;
         typeTimer = shown < 1f ? -0.25f : thinking != wasThinking ? -0.15f : 0f; // the box first, then the words
         SetChoices(false);
         continueArrow.gameObject.SetActive(false);
         thoughtArrow.gameObject.SetActive(false);
+        if (recorded) typeTimer = Mathf.Max(typeTimer, -0.1f);
         if (l.askName && HeroName.Known) FinishTyping(); // "No, wait.": straight back to typing
     }
 
@@ -354,7 +359,7 @@ public class DialogueSystem : MonoBehaviour
     void FinishTyping()
     {
         typing = false;
-        for (int i = visible; i < Words.textInfo.characterCount; i++) if (IsBlocked(i)) { Sfx.Play(Sound.Static); break; } // he skipped to the end
+        for (int i = visible; i < Words.textInfo.characterCount; i++) if (!recorded && IsBlocked(i)) { Sfx.Play(Sound.Static); break; } // he skipped to the end
         Words.maxVisibleCharacters = int.MaxValue;
         bool hasChoices = data.lines[line].choices.Length > 0, asks = data.lines[line].askName && nameEntry != null;
         SetChoices(hasChoices);
@@ -416,9 +421,9 @@ public class DialogueSystem : MonoBehaviour
         if (typing)
         {
             typeTimer += Time.unscaledDeltaTime;
-            while (typing && typeTimer >= Delay())
+            while (typing && typeTimer >= Delay() * pace)
             {
-                typeTimer -= Delay();
+                typeTimer -= Delay() * pace;
                 visible++;
                 Words.maxVisibleCharacters = visible;
                 Speak();
@@ -428,7 +433,7 @@ public class DialogueSystem : MonoBehaviour
         }
         else if (ByItself)
         {
-            if ((read += Time.unscaledDeltaTime) >= data.goesOnAfter) Next();
+            if ((read += Time.unscaledDeltaTime) >= data.goesOnAfter && !(recorded && Sfx.Speaking)) Next();
             return;
         }
         else if (nameEntry != null && nameEntry.IsOpen)
@@ -466,9 +471,24 @@ public class DialogueSystem : MonoBehaviour
             if (visible < 2 || !IsBlocked(visible - 2)) Sfx.Play(Sound.Static);
             return;
         }
-        if (voiceVolume <= 0f || sinceBlip < LettersPerBlip || visible > info.characterCount || !char.IsLetterOrDigit(info.characterInfo[visible - 1].character)) return;
+        if (recorded || voiceVolume <= 0f || sinceBlip < LettersPerBlip || visible > info.characterCount || !char.IsLetterOrDigit(info.characterInfo[visible - 1].character)) return;
         sinceBlip = 0;
         Sfx.Play(voice, voiceVolume);
+    }
+
+    // The recording, if there is one: Resources/Voice, named after the conversation and the line. Every other line keeps its blips.
+    void SpeakLine()
+    {
+        Sfx.Hush();
+        var clip = Sfx.Recording(data.name, line);
+        recorded = clip != null;
+        pace = 1f;
+        if (!recorded) return;
+        Sfx.Say(clip);
+        float normal = 0f;
+        for (visible = 0; visible < Words.textInfo.characterCount; visible++) normal += Delay();
+        visible = 0;
+        if (normal > 0f) pace = clip.length / normal;
     }
 
     // Short pause after punctuation so sentences breathe.
