@@ -284,15 +284,15 @@ public class GiantSlime : MonoBehaviour
         }
         Destroy(ring.gameObject);
 
+        solid.enabled = true;
         MoveTo(target);
         body.transform.localPosition = Vector3.zero;
         shadow.transform.localScale = Vector3.one;
-        solid.enabled = true;
         Show(Pose.Land, mirror);
         punch = 1f;
         Slam(target, LeapSize, 0.34f);
         if (InOval(HeroFeet, target, LeapSize)) Hurt(leapDamage, HeroFeet - target);
-        if (wave) SendWave(target);
+        if (wave) SendWave(target, teaches);
         yield return new WaitForSeconds(0.22f);
     }
 
@@ -323,11 +323,20 @@ public class GiantSlime : MonoBehaviour
     }
 
     // It runs over the whole floor. He dashes through it: the band is thin.
-    void SendWave(Vector2 from)
+    // teaches: from here on he can do nothing until the lesson stops it before him.
+    void SendWave(Vector2 from, bool teaches)
     {
-        var zone = Zone(DangerZone.Shape.Wave, from, LeapSize * 0.6f, -48);
+        float reach = LeapSize.x * 0.6f;
+        if (teaches)
+        {
+            lesson.TakeControl();
+            // He ran towards the landing: smaller, or it would begin behind him and could teach nothing.
+            Vector2 to = HeroFeet - from;
+            reach = Mathf.Clamp(new Vector2(to.x, to.y / Flat).magnitude - LessonNear, 0f, reach);
+        }
+        var zone = Zone(DangerZone.Shape.Wave, from, new Vector2(reach, reach * Flat), -48);
         zone.band = WaveBand;
-        waves.Add(new Wave { zone = zone, reach = LeapSize.x * 0.6f });
+        waves.Add(new Wave { zone = zone, reach = reach });
     }
 
     // On the hero, but the body must land inside the room. Away from him: so far that he sees the wave coming (WaveLesson).
@@ -825,6 +834,27 @@ public class GiantSlime : MonoBehaviour
     {
         rb.position = at;
         transform.position = at;
+        LetHimPass();
+    }
+
+    // His body may never push the hero: between him and a wall there is no room, and physics would push the hero through the wall.
+    // So every move makes it passable for the hero, and it is solid again once the hero is clear of it.
+    bool passable;
+
+    public void LetHimPass() => Passable(true);
+
+    void Passable(bool on)
+    {
+        if (Player.Instance == null || !Player.Instance.TryGetComponent(out Collider2D hero)) return;
+        passable = on;
+        Physics2D.IgnoreCollision(solid, hero, on);
+    }
+
+    void FixedUpdate()
+    {
+        if (!passable || Player.Instance == null || !Player.Instance.TryGetComponent(out Collider2D hero)) return;
+        var gap = Physics2D.Distance(solid, hero); // not valid in the air, where he has no body
+        Passable(!gap.isValid || gap.distance < 0f);
     }
 
     SpriteRenderer OnFloor(string name, Sprite sprite, int order)

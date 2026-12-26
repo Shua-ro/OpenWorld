@@ -4,9 +4,10 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Once in a game, at Old Gulper's first wave: just before it reaches the hero everything stands still, he remembers how players of the old
-/// game got past it, and the fight goes on when the player dashes through it. That one dash always works. GiantSlime says when
-/// (the wave is near) and lands far enough away as long as the lesson is <see cref="Due"/>. It is over with the dash, not before:
+/// Once in a game, at Old Gulper's first wave: the player loses control as the wave starts, and just before it reaches the hero everything
+/// stands still. He remembers how players of the old game got past it; only then the dash works, and the fight goes on when the player
+/// dashes through it. That one dash always works. GiantSlime says when (<see cref="TakeControl"/> as the wave starts, <see cref="Begin"/>
+/// as it is near) and lands far enough away as long as the lesson is <see cref="Due"/>. It is over with the dash, not before:
 /// dying or quitting earlier brings it again.
 /// </summary>
 public class WaveLesson : MonoBehaviour
@@ -14,6 +15,8 @@ public class WaveLesson : MonoBehaviour
     const string Learned = "Ashford_WaveLesson";
     const float Between = 0.35f, WithoutVoice = 2.5f; // seconds after a thought, and for one without a recording
     const float After = 0.5f;                         // from the dash to "Still works."
+    const float TimeToSee = 0.25f;                    // a dash pressed sooner after the tip came was meant for before
+    const float LongestWait = 2f;                     // without control before it stops; the wave needs about half a second
 
     /// <summary>He hasn't dashed through it yet.</summary>
     public static bool Due => !StoryFlags.Has(Learned);
@@ -21,11 +24,16 @@ public class WaveLesson : MonoBehaviour
     /// <summary>Everything waits for his dash. Only that and the pause menu work.</summary>
     public static bool Frozen { get; private set; }
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetOnPlay() { Frozen = false; chevron = null; }
+    /// <summary>The wave is on its way: the player has no control and nothing hurts him.</summary>
+    public static bool Coming { get; private set; }
 
-    bool held; // the pause menu is open: the voice waits
-    bool told; // the thoughts are over
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay() { Frozen = Coming = false; chevron = null; }
+
+    float waiting; // seconds left of Coming
+    bool held;  // the pause menu is open: the voice waits
+    bool told;  // the thoughts are over
+    float asked; // seconds the tip has been on the screen
     readonly List<SpriteRenderer> arrow = new();
 
     /// <summary>He could dash now. In the middle of something it has to wait.</summary>
@@ -40,17 +48,39 @@ public class WaveLesson : MonoBehaviour
         }
     }
 
+    /// <summary>Whatever he is doing ends, and he can do nothing until <see cref="Begin"/>.</summary>
+    public void TakeControl()
+    {
+        var hero = Player.Instance;
+        if (!Due || Frozen || hero == null || hero.Movement == null || hero.Health.IsDead) return;
+        hero.Movement.Halt(false);
+        Coming = true;
+        waiting = LongestWait;
+        Update();
+    }
+
+    void Update()
+    {
+        if (!Coming) return;
+        waiting -= Time.deltaTime;
+        var hero = Player.Instance;
+        if (waiting <= 0f || hero == null || hero.Health.IsDead || RespawnManager.IsDying) Coming = false;
+        else hero.Health.MakeInvulnerable(0.2f);
+    }
+
     /// <summary>passed: he goes through it, so it can't hit him any more.</summary>
     public void Begin(Transform boss, Vector2 wave, Material unlit, Action passed) => StartCoroutine(Teach(boss, wave, unlit, passed));
 
     IEnumerator Teach(Transform boss, Vector2 wave, Material unlit, Action passed)
     {
         Frozen = true;
+        Coming = false;
         told = held = false;
+        asked = 0f;
         GamePause.Request(this);
         Sfx.Quiet(true);
         Talks.Prepare("Ashford_10");
-        var thoughts = StartCoroutine(Thoughts());
+        StartCoroutine(Thoughts());
 
         while (true)
         {
@@ -59,14 +89,14 @@ public class WaveLesson : MonoBehaviour
                 held = GameMenu.IsOpen;
                 Sfx.HoldVoice(held);
             }
-            if (!held && GameInput.DashPressed) break;
+            if (!held && asked > TimeToSee && GameInput.DashPressed) break;
             if (told && !held) TipBox.Show(new[] { GameInput.DashKey }, "Dash through it!");
             else TipBox.Hide();
+            if (told && !held) asked += Time.unscaledDeltaTime;
             if (told) Point(boss, unlit);
             yield return null;
         }
 
-        StopCoroutine(thoughts);
         GoOn();
         passed();
         StoryFlags.Set(Learned);
@@ -97,6 +127,7 @@ public class WaveLesson : MonoBehaviour
     {
         foreach (var part in arrow) if (part != null) Destroy(part.gameObject);
         arrow.Clear();
+        Coming = false;
         if (!Frozen) return;
         Frozen = false;
         Subtitle.Clear();

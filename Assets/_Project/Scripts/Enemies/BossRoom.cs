@@ -78,6 +78,8 @@ public class BossRoom : MonoBehaviour
     bool held;             // the door stays shut until DungeonStory opens it
     bool cameInside;       // through the door, not by loading a game in here
 
+    const float NetDepth = 2.5f; // tiles outside the floor. Farther away he left some other way
+
     static Vector2? Hero => Player.Instance != null ? (Vector2)Player.Instance.transform.position : (Vector2?)null;
 
     void Start()
@@ -117,7 +119,9 @@ public class BossRoom : MonoBehaviour
 
     void Update()
     {
-        if (Hero is not Vector2 hero || Zones.Travelling) return;
+        if (Hero is null || Zones.Travelling) return;
+        if (state == State.Fighting) KeepOnFloor();
+        Vector2 hero = Hero.Value;
         bool inside = floor.Contains(hero);
 
         if (state == State.Sleeping)
@@ -148,6 +152,19 @@ public class BossRoom : MonoBehaviour
             Vector2 middle = floor.center;
             cameraSpot.position = new Vector3(Mathf.Clamp(hero.x, middle.x - 1f, middle.x + 1f), Mathf.Clamp(hero.y, middle.y - 2.4f, middle.y + 1f));
         }
+    }
+
+    // Safety net: the walls are thin lines, so whoever is pushed through one can't come back. While they fight the door is shut,
+    // so the middle of his body is never off the floor.
+    void KeepOnFloor()
+    {
+        if (RespawnManager.IsDying || !Player.Instance.TryGetComponent(out Collider2D body)) return;
+        Vector2 middle = body.bounds.center, half = (Vector2)body.bounds.extents + Vector2.one * 0.02f;
+        if (floor.Contains(middle)) return;
+        var spot = new Vector2(Mathf.Clamp(middle.x, floor.xMin + half.x, floor.xMax - half.x), Mathf.Clamp(middle.y, floor.yMin + half.y, floor.yMax - half.y));
+        if (Vector2.Distance(middle, spot) > NetDepth) return;
+        Waypoint.MovePlayer(Player.Instance.transform.position + (Vector3)(spot - middle));
+        boss.LetHimPass(); // he may stand there
     }
 
     void StartFight()

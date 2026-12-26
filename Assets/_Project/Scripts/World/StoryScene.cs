@@ -19,7 +19,7 @@ public abstract class StoryScene : MonoBehaviour
     public static float Stroll { get; protected set; }
 
     /// <summary>The player has no control, or only walks.</summary>
-    public static bool HandsOff => Running || Stroll > 0f || WaveLesson.Frozen;
+    public static bool HandsOff => Running || Stroll > 0f || WaveLesson.Coming || WaveLesson.Frozen;
 
     /// <summary>The townspeople go on walking although a scene plays.</summary>
     public static bool PeopleWalk { get; protected set; }

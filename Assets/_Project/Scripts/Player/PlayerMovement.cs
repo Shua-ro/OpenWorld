@@ -213,6 +213,7 @@ public class PlayerMovement : MonoBehaviour
             moveInput = GamePause.IsPaused ? Vector2.zero : ledWay;
             return;
         }
+        if (WaveLesson.Coming) moveInput = Vector2.zero;
 
         if (StoryScene.HandsOff) return;
 
