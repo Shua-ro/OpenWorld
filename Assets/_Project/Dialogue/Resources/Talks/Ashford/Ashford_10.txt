@@ -5,3 +5,15 @@ time: After the video, over the start of the fight
 @subtitle
 @voiced
 You: (Sorry, Elda. I have to beat this one alone.)
+
+== Wave
+@subtitle
+@voiced
+You: (Seventy percent of players never got past this wave.)
+You: (They all ran from it.)
+You: (Until somebody ran into it.)
+
+== Through
+@subtitle
+@voiced
+You: (0.15 seconds. Still works.)

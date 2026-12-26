@@ -69,6 +69,8 @@ Ashford_9_Door | Elda, You | 6 |
 
 ## Ashford_10: The boss room. After the video, over the start of the fight
 Ashford_10_Fight | You | 1 | subtitle, voiced
+Ashford_10_Wave | You | 3 | subtitle, voiced
+Ashford_10_Through | You | 1 | subtitle, voiced
 
 ## Clearing: The clearing. The first night: he wakes up, the blue screen, the warp stone
 Clearing_Wake | You | 1 |

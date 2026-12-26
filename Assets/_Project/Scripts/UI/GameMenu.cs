@@ -80,7 +80,10 @@ public class GameMenu : MonoBehaviour
         settingsRows = rows.ToArray();
     }
 
-    void LateUpdate() => busyBefore = open || GamePause.IsPaused || Zones.Travelling || RespawnManager.IsDying;
+    // By something that Esc must not interrupt. The wave lesson waits as long as he likes, so there the menu opens.
+    static bool Paused => GamePause.IsPaused && !WaveLesson.Frozen;
+
+    void LateUpdate() => busyBefore = open || Paused || Zones.Travelling || RespawnManager.IsDying;
 
     // ------------------------------------------------------------ title
 
@@ -125,7 +128,7 @@ public class GameMenu : MonoBehaviour
             if (bag != null && bag.IsOpen && !CraftScreen.CancelQuestion()) bag.CloseInventory();
             return;
         }
-        if (GamePause.IsPaused || Zones.Current == null || StoryScene.Running) return;
+        if (Paused || Zones.Current == null || StoryScene.Running) return;
 
         GamePause.Request(this);
         chooser.Begin(0);

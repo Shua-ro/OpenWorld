@@ -32,6 +32,9 @@ public class HotbarManager : MonoBehaviour
     TMP_Text potionHint; // the "Q" on the first slot holding a potion
     float potionReady;
 
+    /// <summary>He drank this one.</summary>
+    public event System.Action<Item> Drunk;
+
     void Awake()
     {
         Instance = this;
@@ -92,7 +95,7 @@ public class HotbarManager : MonoBehaviour
         if (before >= health.maxHealth) { Refuse(above, "Life is full"); return; }
 
         health.Heal(from.GetItem(slot).heals);
-        from.RemoveOne(slot);
+        Drunk?.Invoke(from.RemoveOne(slot));
         FloatingText.Show(above, "+" + Mathf.RoundToInt(health.CurrentHealth - before), HealColor);
         Sfx.Play(Sound.Potion);
     }

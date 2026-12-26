@@ -65,6 +65,7 @@ public class PlayerMovement : MonoBehaviour
     float dashTimer, dashCooldownTimer;
     Vector2 dashVelocity;
     float dashLeft;          // tiles still to go
+    bool facesDash;          // he looks where he dashes, not where the keys say
     float normalAnimSpeed = 1f;
     string currentState;
     AfterimageTrail dashTrail;
@@ -252,14 +253,24 @@ public class PlayerMovement : MonoBehaviour
 
     bool CanDash() => !IsDashing && !IsKnockedBack && (dashCooldownTimer <= 0f || dashesUsed < DashCharges);
 
-    void StartDash()
+    /// <summary>A dash that is always ready, this way whatever keys are down, and nothing can hurt him until it is over (<see cref="WaveLesson"/>).</summary>
+    public void DashThrough(Vector2 way)
+    {
+        knockbackTimer = dashCooldownTimer = 0f;
+        Face(way);
+        StartDash(way);
+        health.MakeInvulnerable(dashDuration + 0.1f);
+    }
+
+    void StartDash(Vector2? way = null)
     {
         dashBufferTimer = 0f;
         if (IsSwinging) sword.End(); // dashing cancels a swing
         if (cutting) Cut();         // finish the last dash's path first
         cutting = false;
 
-        Vector2 direction = moveInput != Vector2.zero ? moveInput : lastDirection;
+        facesDash = way.HasValue;
+        Vector2 direction = way.HasValue ? way.Value : moveInput != Vector2.zero ? moveInput : lastDirection;
         dashVelocity = direction.normalized * (dashDistance / Mathf.Max(dashDuration, 0.01f));
         dashTimer = dashDuration;
         dashLeft = dashDistance;
@@ -335,7 +346,7 @@ public class PlayerMovement : MonoBehaviour
     void UpdateFacingFromMovement()
     {
         if (Spinning && !IsSwinging) { SetFacing(Round[(int)(Time.time / 0.055f) % 4]); return; }
-        if (IsSwinging || moveInput == Vector2.zero) return;
+        if (IsSwinging || moveInput == Vector2.zero || (IsDashing && facesDash)) return;
 
         // Led by a story scene he goes straight to a point, so there is nearly always a little up or down in it: the longer way counts.
         // He keeps facing as he does until the other way is clearly longer, or he would flicker on a slope near 45 degrees.

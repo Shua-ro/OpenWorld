@@ -124,6 +124,10 @@ Ashford_9_Door_4,Elda,spoken,unimpressed,And you?,,yes,
 Ashford_9_Door_5,Hero,spoken,uneasy,...,a silence: nothing to record,yes,
 Ashford_9_Door_6,Elda,spoken,anxious,...Are you planning to die?,,yes,
 Ashford_10_Fight_1,Hero,thought,,"Sorry, Elda. I have to beat this one alone.",,yes,recorded
+Ashford_10_Through_1,Hero,thought,,0.15 seconds. Still works.,,no,recorded
+Ashford_10_Wave_1,Hero,thought,,Seventy percent of players never got past this wave.,,no,recorded
+Ashford_10_Wave_2,Hero,thought,,They all ran from it.,,no,recorded
+Ashford_10_Wave_3,Hero,thought,,Until somebody ran into it.,,no,recorded
 Ashford_6_Notice_1,(no speaker),spoken,,GATE OPEN. E RANK. Beginners welcome. Party of eight leaves at dawn.,,no,
 Clearing_Look_1,Hero,thought,serious,...,a silence: nothing to record,no,
 Clearing_Screen_1,Hero,thought,shocked,...!,a silence: nothing to record,no,

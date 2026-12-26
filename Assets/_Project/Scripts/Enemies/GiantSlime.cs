@@ -68,6 +68,7 @@ public class GiantSlime : MonoBehaviour
     const float LaneHalf = 28f / 32f, LaneMiddle = 0.45f; // the lane's middle, above the boss's feet
     const float RushReach = 1.7f, HalfWidth = 2f, WaveBand = 0.28f, Flat = 0.67f; // Flat: how much lower than wide an oval on the floor is
     const int MostPools = 14;
+    const float LessonLeap = 5f, LessonNear = 0.9f; // WaveLesson: how far from him he lands, and how near the wave comes
 
     static readonly Vector2 Mouth = new Vector2(0.75f, 1.8f); // above his feet, to the front
     static readonly Vector2 Feet = new Vector2(0f, -0.4f);
@@ -82,6 +83,8 @@ public class GiantSlime : MonoBehaviour
     Rigidbody2D rb;
     Health health;
     BossFx fx;
+    WaveLesson lesson;
+    float lessonSide; // 1 = he lands to the right of the hero
     Sprite[] frames;
     SpriteRenderer shadow;
     Pose[] loop = Asleep;
@@ -92,17 +95,20 @@ public class GiantSlime : MonoBehaviour
     readonly List<Orb> orbs = new();
     Material bodyMaterial; // a crit swaps it for a moment
 
-    /// <summary>Called right after it is made.</summary>
-    public void Setup(BossRoom owner, Transform thingsParent, bool hasSword)
+    /// <summary>Called right after it is made. life = the share he has left; then he is already in the phase that belongs to it.</summary>
+    public void Setup(BossRoom owner, Transform thingsParent, bool hasSword, float life = 1f)
     {
         room = owner;
         things = thingsParent;
         rb = GetComponent<Rigidbody2D>();
         health = GetComponent<Health>();
+        if (life < 1f) health.Restore(health.maxHealth * life);
+        phase = PhaseNow;
         frames = hasSword ? withSword : withoutSword;
         bodyMaterial = body.sharedMaterial;
         shadow = OnFloor("Shadow", bigShadow, -47);
         fx = BossFx.Make(things, unlit, glow);
+        lesson = gameObject.AddComponent<WaveLesson>();
         health.Damaged += OnDamaged;
         Loop(Asleep, 1.2f);
     }
@@ -155,8 +161,7 @@ public class GiantSlime : MonoBehaviour
             Loop(Idle, 6f);
             yield return new WaitForSeconds(pause);
 
-            float share = health.CurrentHealth / health.maxHealth;
-            if (phase < (share <= lastPhase ? 2 : share <= secondPhase ? 1 : 0))
+            if (phase < PhaseNow)
             {
                 phase++; // one at a time, however hard he was hit
                 yield return NextPhase();
@@ -238,11 +243,14 @@ public class GiantSlime : MonoBehaviour
         float crouch = leapCrouch[phase], air = leapAir[phase];
         Show(Pose.Squash);
         Sfx.Play(Sound.BossWarn);
-        Vector2 target = spot ?? LeapSpot();
+        bool teaches = wave && WaveLesson.Due;
+        float off = transform.position.x - HeroFeet.x;
+        lessonSide = Mathf.Abs(off) > 1f ? Mathf.Sign(off) : HeroFeet.x < room.floor.center.x ? 1f : -1f; // now, or it would jump from side to side
+        Vector2 target = spot ?? LeapSpot(teaches);
         var ring = Zone(DangerZone.Shape.Oval, target, LeapSize);
         for (float t = 0f; t < crouch; t += Time.deltaTime)
         {
-            if (!spot.HasValue) target = LeapSpot(); // it follows him until the jump
+            if (!spot.HasValue) target = LeapSpot(teaches); // it follows him until the jump
             ring.at = target;
             ring.fill = 0.25f * t / crouch;
             body.transform.localPosition = Shiver(t);
@@ -322,10 +330,22 @@ public class GiantSlime : MonoBehaviour
         waves.Add(new Wave { zone = zone, reach = LeapSize.x * 0.6f });
     }
 
-    // On the hero, but the body must land inside the room.
-    Vector2 LeapSpot()
+    // On the hero, but the body must land inside the room. Away from him: so far that he sees the wave coming (WaveLesson).
+    Vector2 LeapSpot(bool away)
     {
         Vector2 to = HeroFeet;
+        if (away)
+        {
+            // More beside him than above or below, so the camera sees both; or the nearest direction where the room is long enough.
+            float up = Mathf.Clamp(transform.position.y - to.y, -LessonLeap / 2f, LessonLeap / 2f);
+            Vector2 side = new Vector2(lessonSide * Mathf.Sqrt(LessonLeap * LessonLeap - up * up), up) / LessonLeap;
+            for (int turn = 0; turn <= 180; turn += 5)
+                foreach (int way in new[] { turn, -turn })
+                {
+                    Vector2 at = to + (Vector2)(Quaternion.Euler(0f, 0f, way) * side) * LessonLeap;
+                    if (at.x > room.floor.xMin + HalfWidth && at.x < room.floor.xMax - HalfWidth && at.y > room.floor.yMin + 1f && at.y < room.floor.yMax - 1.6f) return at;
+                }
+        }
         return new Vector2(Mathf.Clamp(to.x, room.floor.xMin + HalfWidth, room.floor.xMax - HalfWidth),
                            Mathf.Clamp(to.y, room.floor.yMin + 1f, room.floor.yMax - 1.6f));
     }
@@ -685,6 +705,16 @@ public class GiantSlime : MonoBehaviour
         float dt = Time.deltaTime;
         Vector2 feet = HeroFeet;
 
+        if (WaveLesson.CanBegin)
+            foreach (Wave w in waves)
+            {
+                Vector2 to = feet - w.zone.at;
+                float gap = new Vector2(to.x, to.y / Flat).magnitude - w.reach; // below 0 he is inside the ring
+                if (w.hit || gap < -WaveBand || gap > Mathf.Max(LessonNear, WaveBand + 2f * waveSpeed * dt)) continue;
+                lesson.Begin(transform, w.zone.at, unlit, () => w.hit = true);
+                return;
+            }
+
         for (int i = waves.Count - 1; i >= 0; i--)
         {
             Wave w = waves[i];
@@ -743,6 +773,9 @@ public class GiantSlime : MonoBehaviour
     }
 
     // ------------------------------------------------------------ helpers
+
+    // By the life he has left.
+    int PhaseNow => health.CurrentHealth <= health.maxHealth * lastPhase ? 2 : health.CurrentHealth <= health.maxHealth * secondPhase ? 1 : 0;
 
     Vector2 Chest => (Vector2)transform.position + Vector2.up;
     Vector2 MouthNow => (Vector2)body.transform.position + new Vector2(body.flipX ? -Mouth.x : Mouth.x, Mouth.y);

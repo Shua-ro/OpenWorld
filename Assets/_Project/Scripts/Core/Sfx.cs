@@ -29,6 +29,7 @@ public class Sfx : MonoBehaviour
     const int Voices = 16;           // more at once and the oldest stops
     const float Gap = 0.05f;         // the same sound twice in this time is heard once: five slimes hit by one swing
     const float FadeTime = 0.08f;    // for Stop, so it doesn't click
+    const float QuietShare = 0.25f, QuietTime = 0.4f; // how loud while Quiet, and the seconds to get there
     const float Vary = 0.04f;        // pitch, up or down
 
     // Heard often: never exactly the same twice.
@@ -52,6 +53,7 @@ public class Sfx : MonoBehaviour
     int[] lastTake;
     float[] lastAt;
     readonly Voice[] voices = new Voice[Voices];
+    float loud = 1f, loudGoal = 1f; // everything but the recorded lines, see Quiet
     float words; // seconds of the line itself
     readonly Voice spoken = new Voice(); // a recorded line has a place of its own: no hit or step may cut it off
 
@@ -113,6 +115,12 @@ public class Sfx : MonoBehaviour
             if (v.sound == sound && v.source.isPlaying && v.fade <= 0f) v.fade = FadeTime;
     }
 
+    /// <summary>All sounds but the recorded lines go down, or come back.</summary>
+    public static void Quiet(bool on)
+    {
+        if (instance != null) instance.loudGoal = on ? QuietShare : 1f;
+    }
+
     // ------------------------------------------------------------ recorded lines
 
     /// <summary>The recording of one line of a conversation (line from 0), or null: Resources/Voice/Ashford_5_Tea_1 is line 0 of Ashford_5_Tea.</summary>
@@ -172,7 +180,7 @@ public class Sfx : MonoBehaviour
         v.volume = volume;
         v.fade = 0f;
         v.source.clip = takes[take];
-        v.source.volume = volume;
+        v.source.volume = volume * loud;
         v.source.pitch = Varied.Contains(sound) ? UnityEngine.Random.Range(1f - Vary, 1f + Vary) : 1f;
         v.source.Play();
     }
@@ -191,15 +199,21 @@ public class Sfx : MonoBehaviour
 
     void Update()
     {
-        foreach (var v in voices) Fade(v);
-        Fade(spoken);
+        bool changes = loud != loudGoal;
+        loud = Mathf.MoveTowards(loud, loudGoal, Time.unscaledDeltaTime * (1f - QuietShare) / QuietTime);
+        foreach (var v in voices)
+        {
+            if (changes && v.fade <= 0f) v.source.volume = v.volume * loud;
+            Fade(v, loud);
+        }
+        Fade(spoken, 1f);
     }
 
-    static void Fade(Voice v)
+    static void Fade(Voice v, float loud)
     {
         if (v.fade <= 0f) return;
         v.fade -= Time.unscaledDeltaTime;
         if (v.fade <= 0f) v.source.Stop();
-        else v.source.volume = v.volume * v.fade / FadeTime;
+        else v.source.volume = v.volume * loud * v.fade / FadeTime;
     }
 }

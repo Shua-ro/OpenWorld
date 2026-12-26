@@ -4,8 +4,9 @@ using UnityEngine;
 
 /// <summary>
 /// Runs a boss fight in one room. The boss sleeps until the hero comes in; then the door shuts behind him, the life
-/// bar shows and the camera stays on the room. If the hero is suddenly outside (died, travelled), everything
-/// made for the fight is thrown away and a fresh boss sleeps there again. The boss's moves are in GiantSlime.
+/// bar shows and the camera stays on the room. If he dies, RespawnManager puts him back just inside the door (TryAgain): everything
+/// made for the fight is thrown away and a fresh boss sleeps there again, from half life on once he was that low.
+/// The boss's moves are in GiantSlime.
 /// </summary>
 public class BossRoom : MonoBehaviour
 {
@@ -21,6 +22,16 @@ public class BossRoom : MonoBehaviour
     // Beaten and he hasn't left the dungeon since: also after closing the game in here the boss stays dead. Leaving brings a new one.
     string StillBeatenFlag => beatenFlag + "_StillBeaten";
 
+    // Brought to half life: so the next try begins, until he is beaten or the hero leaves the dungeon. Kept like StillBeatenFlag.
+    string HalfFlag => beatenFlag + "_Half";
+    const float Half = 0.5f;
+
+    /// <summary>The room where he fights a boss right now, or null.</summary>
+    public static BossRoom Fight { get; private set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay() => Fight = null;
+
     /// <summary>He has stood at its door once (the quest step "Find the boss room").</summary>
     public const string Found = "Ashford_BossRoomDoor";
     const float DoorNear = 3f; // tiles from the middle of the doorway, seen from outside
@@ -32,6 +43,13 @@ public class BossRoom : MonoBehaviour
     [Tooltip("On top of what the boss's EnemyData says, only the first time.")]
     public GameObject[] firstLoot = new GameObject[0];
 
+    [Tooltip("One of them stands on the death screen, the next one the next time.")]
+    public string[] lore =
+    {
+        "70% of players got stuck here.",
+        "In the old game, dying here meant starting over from the very beginning.",
+    };
+
     [Header("The door that shuts behind him")]
     public SpriteRenderer door;
     public Collider2D doorBlock;
@@ -41,6 +59,7 @@ public class BossRoom : MonoBehaviour
 
     // How far past the doorway the fight starts, and how near a loaded game may be to a sleeping boss.
     const float StartDepth = 1.3f, WakeRange = 4.5f;
+    const float EntryDepth = 0.8f; // where he stands after dying: too far away to wake him
 
     enum State { Sleeping, Fighting, Won }
     State state;
@@ -51,6 +70,9 @@ public class BossRoom : MonoBehaviour
     GameObject run;        // the boss and everything it makes; a new one for every try
     GiantSlime boss;
     Health bossHealth;
+    float lifeAtStart;     // of this try
+    int loreShown;
+    readonly List<Item> drunk = new List<Item>(); // potions, in this fight
     Transform cameraSpot;
     Coroutine doorMove;
     bool held;             // the door stays shut until DungeonStory opens it
@@ -72,6 +94,7 @@ public class BossRoom : MonoBehaviour
     {
         EndFight();
         StoryFlags.Clear(StillBeatenFlag);
+        StoryFlags.Clear(HalfFlag);
     }
 
     void NewBoss()
@@ -81,8 +104,9 @@ public class BossRoom : MonoBehaviour
         run.transform.SetParent(transform, false);
         boss = Instantiate(bossPrefab, bossSpot, Quaternion.identity, run.transform);
         boss.name = bossName; // shown if it kills the hero
-        boss.Setup(this, run.transform, !StoryFlags.Has(beatenFlag));
+        boss.Setup(this, run.transform, !StoryFlags.Has(beatenFlag), StoryFlags.Has(HalfFlag) ? Half : 1f);
         bossHealth = boss.GetComponent<Health>();
+        lifeAtStart = bossHealth.CurrentHealth;
         bossHealth.Died += OnBossDied;
         bossHealth.Defence = amount => state == State.Sleeping && !IsDeepInside ? 0f : amount; // no killing him asleep from the door
         state = State.Sleeping;
@@ -107,11 +131,12 @@ public class BossRoom : MonoBehaviour
             if (StoryScene.Running) return; // DungeonStory brings him in; the fight waits for it
             StoryFlags.Set(Found);
             bool near = Vector2.Distance(hero, bossSpot) < WakeRange;
-            bool hurt = bossHealth.CurrentHealth < bossHealth.maxHealth;
+            bool hurt = bossHealth.CurrentHealth < lifeAtStart;
             if ((IsDeepInside && cameInside) || near || hurt) StartFight();
         }
         else if (state == State.Fighting)
         {
+            if (!StoryFlags.Has(HalfFlag) && bossHealth.CurrentHealth <= bossHealth.maxHealth * Half) StoryFlags.Set(HalfFlag);
             if (!inside && hero.y < floor.yMin - 0.3f)
             {
                 EndFight();
@@ -128,6 +153,9 @@ public class BossRoom : MonoBehaviour
     void StartFight()
     {
         state = State.Fighting;
+        Fight = this;
+        drunk.Clear();
+        if (HotbarManager.Instance != null) HotbarManager.Instance.Drunk += drunk.Add;
         cameraSpot.position = floor.center + Vector2.down * 1.5f;
         Follow(cameraSpot);
         ShowDoor(true);
@@ -140,12 +168,44 @@ public class BossRoom : MonoBehaviour
     void EndFight()
     {
         Sfx.Stop(Sound.BossRush);
+        FightIsOver();
         if (BossBar.Instance != null) BossBar.Instance.Hide();
         if (doorMove != null) StopCoroutine(doorMove);
         doorMove = null;
         ShowDoor(false);
         cameInside = false;
         if (Player.Instance != null) Follow(Player.Instance.transform);
+    }
+
+    void FightIsOver()
+    {
+        if (Fight == this) Fight = null;
+        if (HotbarManager.Instance != null) HotbarManager.Instance.Drunk -= drunk.Add;
+    }
+
+    // ------------------------------------------------------------ dying (RespawnManager)
+
+    /// <summary>Just inside the door.</summary>
+    public Vector2 Entry => new Vector2(door != null ? door.transform.position.x : floor.center.x, floor.yMin + EntryDepth);
+
+    /// <summary>The next words for the death screen.</summary>
+    public string NextLore() => lore.Length == 0 ? "" : lore[loreShown++ % lore.Length];
+
+    /// <summary>The potions he drank in this fight come back. Only those: dropping some first gives nothing. At once when he dies, so quitting
+    /// on the death screen loses none.</summary>
+    public void GiveBackPotions()
+    {
+        foreach (var potion in drunk)
+            if (!HotbarManager.Instance.TooManyPotions(potion) && !HotbarManager.Instance.AddItem(potion)) ItemDropper.Spawn(potion, Entry);
+        drunk.Clear();
+    }
+
+    /// <summary>Everything as before the fight: the boss asleep, the door open until he walks up to him.</summary>
+    public void TryAgain()
+    {
+        EndFight();
+        NewBoss();
+        cameInside = true;
     }
 
     static void Follow(Transform target)
@@ -159,6 +219,8 @@ public class BossRoom : MonoBehaviour
     {
         bossHealth.expWhenKilled = StoryFlags.Has(beatenFlag) ? laterExp : firstExp; // paid right after this
         state = State.Won;
+        FightIsOver();
+        StoryFlags.Clear(HalfFlag);
         Sfx.Stop(Sound.BossRush);
         Sfx.Play(Sound.BossDie); // boss music would stop here
         foreach (var other in run.GetComponentsInChildren<Health>())

@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// The player's death: freeze, fall, "NOT YET", then F (or a click on the plate) returns
-/// them to the RespawnPoint. The world is paused throughout, so all timing is unscaled.
+/// them to the RespawnPoint, or into the boss room if a boss did it (<see cref="BossRoom"/>). The world is paused throughout, so all timing is unscaled.
 /// The screen is built by Tools > OpenWorld > Build Death Screen.
 /// </summary>
 public class RespawnManager : MonoBehaviour
@@ -36,6 +36,8 @@ public class RespawnManager : MonoBehaviour
     Health playerHealth;
     DeathStage stage;
     Vector2? lastHit;
+    TMP_Text promptText, note;
+    string usualPrompt, usualNote;
     bool accepted;
     readonly List<SpriteRenderer> hidden = new List<SpriteRenderer>();
 
@@ -45,6 +47,9 @@ public class RespawnManager : MonoBehaviour
         if (respawnScreen != null && !transform.IsChildOf(respawnScreen.transform))
             respawnScreen.SetActive(false);
         if (promptButton != null) promptButton.onClick.AddListener(Accept);
+        promptText = prompt.GetComponentInChildren<TMP_Text>(true);
+        note = firstDeathNote.GetComponent<TMP_Text>();
+        (usualPrompt, usualNote) = (promptText.text, note.text);
     }
 
     // The player lives in another scene, which may load after this one.
@@ -88,6 +93,7 @@ public class RespawnManager : MonoBehaviour
         Sfx.Play(Sound.HeroDeath);
         GamePause.Request(this);
         CancelEverything();
+        if (BossRoom.Fight != null) BossRoom.Fight.GiveBackPotions();
         StartCoroutine(Die(health));
     }
 
@@ -98,6 +104,7 @@ public class RespawnManager : MonoBehaviour
         if (SkillTreeScreen.Instance != null) SkillTreeScreen.Instance.Close();
         if (WorldMapScreen.Instance != null) WorldMapScreen.Instance.Close();
         if (DialogueSystem.Instance != null) DialogueSystem.Instance.CloseNow();
+        Subtitle.Clear();
         foreach (var w in FindObjectsByType<Waypoint>(FindObjectsSortMode.None)) w.Cancel();
         foreach (var p in FindObjectsByType<DungeonPortal>(FindObjectsSortMode.None)) p.CloseDungeonCanvas();
         foreach (var fx in FindObjectsByType<LevelUpEffect>(FindObjectsSortMode.None)) fx.Cancel();
@@ -116,6 +123,9 @@ public class RespawnManager : MonoBehaviour
 
         bool first = !StoryFlags.Has(DiedFlag);
         StoryFlags.Set(DiedFlag);
+        BossRoom room = BossRoom.Fight;
+        promptText.text = room != null ? GameInput.InteractKey + "  Try again" : usualPrompt;
+        note.text = room != null ? room.NextLore() : usualNote;
 
         stage = new DeathStage(hero, away.normalized, pool, poolEdgeAlpha, beamFrames, unlit, silhouette);
         HidePlayer();
@@ -137,7 +147,7 @@ public class RespawnManager : MonoBehaviour
             stage.Animate(t);
             if (t >= TitleAt) { title.SetActive(true); subtitle.SetActive(true); }
             if (prompt.activeSelf && GameInput.InteractPressed) break;
-            if (t >= PromptAt) { prompt.SetActive(true); firstDeathNote.SetActive(first); }
+            if (t >= PromptAt) { prompt.SetActive(true); firstDeathNote.SetActive(first || room != null); }
             yield return null;
             t += Time.unscaledDeltaTime;
         }
@@ -161,7 +171,13 @@ public class RespawnManager : MonoBehaviour
         ShowHud(true);
         GameObject point = GameObject.FindWithTag("RespawnPoint");
         Vector3 home = point != null ? point.transform.position : player.transform.position;
-        if (player.Movement != null) player.Movement.Halt(true);
+        if (room != null)
+        {
+            room.TryAgain();
+            home = room.Entry;
+            if (player.Movement != null) player.Movement.Face(Vector2.up);
+        }
+        if (player.Movement != null) player.Movement.Halt(faceDown: room == null);
         Waypoint.MovePlayer(home);
         health.ResetToFull();
         CalmEnemies(home);

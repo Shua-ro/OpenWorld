@@ -128,7 +128,8 @@ public class SaveGame : MonoBehaviour
         if (RespawnManager.IsDying) // quit on the death screen: you had already come back
         {
             GameObject spawn = GameObject.FindWithTag("RespawnPoint");
-            if (spawn != null) data.position = spawn.transform.position;
+            if (BossRoom.Fight != null) data.position = BossRoom.Fight.Entry;
+            else if (spawn != null) data.position = spawn.transform.position;
             data.life = player.Health.maxHealth;
         }
 
