@@ -403,7 +403,6 @@ An item, an enemy, a skill, a tome: see "How to add" at the top.
 
 - Optional: ScriptableObject **event channels** if cross-scene links grow.
 - Review and delete leftovers in the editor:
-  - `Assets/_Recovery/` (a crash recovery copy)
   - The empty `Player_Data` script (still on an object in Bootstrap)
 
 ## 8. Behaviour changes to know about
