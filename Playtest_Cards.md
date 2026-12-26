@@ -36,9 +36,14 @@ Status: To do, Doing, Check (fixed, the user has not seen it yet), Done (the use
 | 8 | "(Ashford... I know that name.)" has a calm face | Shocked, wide eyes | Check: shocked face |
 | 9 | Blue quest screen shows the reward | Reward: ??? on the screen and in the quest list | Check: Reward: ??? on the screen and in the quest list |
 
+## Doing now: backlog picked by the user on 2026-12-27
+
+| # | Card | Done when | Status |
+|---|---|---|---|
+| 24 | More slimes in the clearing area | About twice as many to fight after the tutorial; the tutorial itself is unchanged | Check: after the three tutorial slimes, walk down to the warp stone: 8 new ones, along the road and two pairs in the field by the fence (16 slimes in all) |
+| 25 | An item dropped with G beside a warp stone lands on the stone | It lands on free ground beside it and can be taken from every side | Check: drop beside the stone from each side; from above it, the item lands partly behind the tall stone |
+| 26 | Town portal like in PoE 2 | A button opens a portal where he stands; it leads to Ashford and back | To do: plan first |
+
 ## Backlog
 
-- Old Gulper: does closing the game in the middle of the fight count as a loss? Today it does not.
-- Dropping with G beside a warp stone lands the item on the stone; it can then only be taken from below.
-- More slimes in the clearing area.
-- A town portal like in PoE 2: a button opens a portal where he stands, it leads back to Ashford. For quicker farming.
+Nothing waiting. Decided by the user on 2026-12-27: closing the game in the middle of the Old Gulper fight does NOT count as a loss (as it is today).

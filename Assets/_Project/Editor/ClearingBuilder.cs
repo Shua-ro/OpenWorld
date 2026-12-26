@@ -88,6 +88,17 @@ public static class ClearingBuilder
         s.firstGroup = Slimes(root, "FirstSlime", ClearingScene.FirstSlime, ("Slime_First", home + new Vector3(0f, -6.6f)));
         s.restGroup = Slimes(root, "MoreSlimes", ClearingScene.Slimes, ("Slime_Left", home + new Vector3(-1.4f, -12.2f)), ("Slime_Right", home + new Vector3(0.9f, -13f)));
 
+        // ---- ordinary slimes down the road for after the tutorial, singly or in pairs. No group: they return like the others.
+        // Switched off here; ClearingScene switches them on.
+        var later = Slimes(root, "LaterSlimes", null,
+            ("Slime_Road1", new Vector3(15.5f, -4f)), ("Slime_Road2", new Vector3(19f, -22.5f)),
+            ("Slime_Road3", new Vector3(18f, -53.5f)), ("Slime_Road4", new Vector3(19f, -83f)),
+            ("Slime_West1", new Vector3(8f, -96f)), ("Slime_West2", new Vector3(10.5f, -97.5f)),
+            ("Slime_East1", new Vector3(31f, -96f)), ("Slime_East2", new Vector3(33.5f, -97.5f))).gameObject;
+        Object.DestroyImmediate(later.GetComponent<EnemyGroup>());
+        later.SetActive(false);
+        s.laterSlimes = later;
+
         // ---- the blue screen at level 2. The words are locked (Clearing_Script.md, 5b)
         s.levelScreen = root.gameObject.AddComponent<LevelScreen>();
         s.levelScreen.screen = Grid("Screen_World", 6);

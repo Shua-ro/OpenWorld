@@ -103,13 +103,49 @@ public static class ItemDropper
 
         Vector2 facing = player.Movement != null ? player.Movement.lastDirection : Vector2.down;
         Vector2 from = player.transform.position, to = from + facing * DropDistance;
-        if (IsBlocked(from, to))
+        if (Waypoint.Covers(to)) to = BesideStone(from, facing);
+        if (Waypoint.Covers(to) || IsBlocked(from, to))
         {
             FloatingText.Show(from + new Vector2(0f, 1.1f), "No room to drop it", new Color32(220, 220, 225, 255));
             Sfx.Play(Sound.Refused);
             return false;
         }
         return Spawn(item, new Vector3(to.x, to.y, player.transform.position.z));
+    }
+
+    /// <summary>What the bag can't take back: at the hero's feet, or beside the warp stone he stands on.</summary>
+    public static ItemPickup DropAtFeet(Item item, int count)
+    {
+        Vector3 at = Player.Instance.transform.position;
+        if (Waypoint.Covers(at))
+        {
+            Vector2 beside = BesideStone(at, Player.Instance.Movement.lastDirection);
+            at = new Vector3(beside.x, beside.y, at.z);
+        }
+        return Spawn(item, at, count);
+    }
+
+    // On a stone an item could only be taken from outside it (F is the stone's). The nearest ground he can walk to
+    // that is clear of it, with a little room to spare, the way he faces first. None: where he stands.
+    static Vector2 BesideStone(Vector2 hero, Vector2 facing)
+    {
+        float first = Mathf.Atan2(facing.y, facing.x) * Mathf.Rad2Deg;
+        for (float far = 0.5f; far <= 5f; far += 0.25f)
+            for (int i = 0; i < 24; i++)
+            {
+                float turn = first + (i % 2 == 0 ? i : -i - 1) * 7.5f;
+                Vector2 at = hero + (Vector2)(Quaternion.Euler(0f, 0f, turn) * Vector2.right) * far;
+                if (!ClearOfStones(at) || IsBlocked(hero, at)) continue;
+                return at;
+            }
+        return hero;
+    }
+
+    static bool ClearOfStones(Vector2 at)
+    {
+        const float Room = 0.3f;
+        return !Waypoint.Covers(at) && !Waypoint.Covers(at + Vector2.up * Room) && !Waypoint.Covers(at + Vector2.down * Room)
+            && !Waypoint.Covers(at + Vector2.left * Room) && !Waypoint.Covers(at + Vector2.right * Room);
     }
 
     static bool IsBlocked(Vector2 from, Vector2 to)

@@ -136,7 +136,7 @@ public class InventoryManager : MonoBehaviour
             return;
         }
         if (Player.Instance == null || Zones.Current == null) return;
-        if (ItemDropper.Spawn(Hand.Item, Player.Instance.transform.position, Hand.Count)) Hand.Clear();
+        if (ItemDropper.DropAtFeet(Hand.Item, Hand.Count)) Hand.Clear();
     }
 
     void OnSlotClicked(int index)
