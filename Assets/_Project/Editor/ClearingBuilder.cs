@@ -41,7 +41,9 @@ public static class ClearingBuilder
         kept = new Dictionary<string, Vector3>();
         var old = all.FirstOrDefault(t => t.name == "Clearing" && t.parent == null);
         if (old != null) foreach (var t in old.GetComponentsInChildren<Transform>(true)) kept[t.name] = t.position;
-        foreach (var t in all.Where(t => t != null && (t == old || t.name is "Elda" or "ArrivalSlimes" or "RoadGate" or "ArrivalSword" or "Spawn_Npc")).ToList())
+        foreach (var packs in all.Where(t => t.name == "FarmPacks" && t.parent == null))
+            foreach (var t in packs.GetComponentsInChildren<Transform>(true)) kept[t.name] = t.position;
+        foreach (var t in all.Where(t => t != null && (t == old || t.name is "FarmPacks" or "Elda" or "ArrivalSlimes" or "RoadGate" or "ArrivalSword" or "Spawn_Npc")).ToList())
             if (t != null) Object.DestroyImmediate(t.gameObject);
         if (spawn.TryGetComponent(out SpriteRenderer stoneCircle)) stoneCircle.enabled = false; // the old stone circle
 
@@ -88,16 +90,7 @@ public static class ClearingBuilder
         s.firstGroup = Slimes(root, "FirstSlime", ClearingScene.FirstSlime, ("Slime_First", home + new Vector3(0f, -6.6f)));
         s.restGroup = Slimes(root, "MoreSlimes", ClearingScene.Slimes, ("Slime_Left", home + new Vector3(-1.4f, -12.2f)), ("Slime_Right", home + new Vector3(0.9f, -13f)));
 
-        // ---- ordinary slimes down the road for after the tutorial, singly or in pairs. No group: they return like the others.
-        // Switched off here; ClearingScene switches them on.
-        var later = Slimes(root, "LaterSlimes", null,
-            ("Slime_Road1", new Vector3(15.5f, -4f)), ("Slime_Road2", new Vector3(19f, -22.5f)),
-            ("Slime_Road3", new Vector3(18f, -53.5f)), ("Slime_Road4", new Vector3(19f, -83f)),
-            ("Slime_West1", new Vector3(8f, -96f)), ("Slime_West2", new Vector3(10.5f, -97.5f)),
-            ("Slime_East1", new Vector3(31f, -96f)), ("Slime_East2", new Vector3(33.5f, -97.5f))).gameObject;
-        Object.DestroyImmediate(later.GetComponent<EnemyGroup>());
-        later.SetActive(false);
-        s.laterSlimes = later;
+        Packs();
 
         // ---- the blue screen at level 2. The words are locked (Clearing_Script.md, 5b)
         s.levelScreen = root.gameObject.AddComponent<LevelScreen>();
@@ -271,6 +264,34 @@ public static class ClearingBuilder
         r.sortingLayerName = "Players";
         r.sortingOrder = 1;
         return r.gameObject;
+    }
+
+    // Slimes to farm once he has been to Ashford (FarmPacks.cs), in packs with open ground between: one pack at a time
+    // notices him. Their own root object, so the tutorial never counts them.
+    static void Packs()
+    {
+        var root = new GameObject("FarmPacks").AddComponent<FarmPacks>().transform;
+        var colours = new[] { "slime", "slime_green", "slime_red" }
+            .Select(n => AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Enemy/" + n + ".prefab")).ToArray();
+        int number = 0;
+        void Pack(string name, float x, float y, params (float x, float y)[] slimes)
+        {
+            var pack = new GameObject(name).transform;
+            pack.SetParent(root, false);
+            pack.position = Place(name, new Vector3(x, y));
+            foreach (var at in slimes)
+            {
+                var one = (GameObject)PrefabUtility.InstantiatePrefab(colours[number % colours.Length], pack);
+                one.name = "Farm_Slime" + ++number;
+                one.transform.position = Place(one.name, new Vector3(at.x, at.y));
+            }
+        }
+        Pack("Pack_FieldWest", 8f, -96.5f, (9.5f, -96.1f), (7.5f, -95f), (8.6f, -97.9f), (6.5f, -96.8f));
+        Pack("Pack_FieldEast", 32.5f, -96.5f, (32.5f, -96.5f), (34f, -96.1f), (32f, -95f), (33.1f, -97.9f));
+        Pack("Pack_Camp", 17f, -54f, (17f, -54f), (18.5f, -53.6f), (16.5f, -52.5f), (17.6f, -55.4f));
+        Pack("Pack_Bridge", 19f, -22f, (20.5f, -21.6f), (19.6f, -23.4f), (20.3f, -20.3f));
+        Pack("Pack_Road", 16f, -4f, (16f, -4f), (17.5f, -3.6f), (15.5f, -2.5f));
+        Pack("Pack_Top", 20.5f, 23f, (20.5f, 23f), (22f, 23.4f), (20f, 24.5f), (21.1f, 21.6f), (19f, 22.7f));
     }
 
     static EnemyGroup Slimes(Transform parent, string name, string flag, params (string name, Vector3 at)[] slimes)

@@ -291,7 +291,8 @@ public class PlayerSkills : MonoBehaviour
         if (!plain) burstHits = burst ? 0 : burstHits + 1;
         if (burst)
         {
-            SlimeSplash.Show(enemy.transform.position + Vector3.up * 0.2f, new Vector2(2.6f, 1.8f), 22);
+            SlimeSplash.Show(enemy.transform.position + Vector3.up * 0.2f, new Vector2(2.6f, 1.8f), 22,
+                enemy.TryGetComponent(out SlimeColour slime) ? slime.splash : null);
             Sfx.Play(Sound.Splat);
         }
         if (crit) stats.CritFeedback(enemy);

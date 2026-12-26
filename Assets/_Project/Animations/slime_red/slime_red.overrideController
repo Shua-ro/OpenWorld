@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: slime_red
+  m_Controller: {fileID: 9100000, guid: c666f1b825d0e7848be4e5da84d69922, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: b55dde097b00d664990d32579d5d2bc9, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 4bf78b32efb72bc449ff681bd5dfa8a6, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 53d536b85461fe548b8fe5be6ec88ed3, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 5dee215ea32bb7549b2cb7d655205fa4, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: b74e987013fdf1a4ab005d7adbb169e3, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 868669fb36a14714f9e1b83aad1ffd82, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 2dea807ac9fa1cc4da7c626517cf29a4, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: d6e3cc2348ac87f4ea2a684537db2785, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: b384e4130a9c51142b4fe1047aa51a46, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: c8e899cdcd1bd46438c3d189e90b2502, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d79709c3a58d75a4c8345dbe293882fd, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a5959fc7e55a04b42b6efd62f930fd8d, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 6986ad51d3effe747b4500c375de7c9c, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 8bb11be971b827b4aaf43db4462b3ea4, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 6838bc6e18f57f44f9a35b62987a5729, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 84d295a4b958fb746b8418094a7493d0, type: 2}

@@ -40,7 +40,7 @@ Status: To do, Doing, Check (fixed, the user has not seen it yet), Done (the use
 
 | # | Card | Done when | Status |
 |---|---|---|---|
-| 24 | More slimes in the clearing area | About twice as many to fight after the tutorial; the tutorial itself is unchanged | Check: after the three tutorial slimes, walk down to the warp stone: 8 new ones, along the road and two pairs in the field by the fence (16 slimes in all) |
+| 24 | More slimes in the clearing area | Many to farm when he comes back, in packs, blue, green and red; the first visit is unchanged | Check: play the tutorial (no extra slimes), reach Ashford, come back: 23 slimes in 6 packs. Leave and return to fill them again; load beside a pack and that pack is left out |
 | 25 | An item dropped with G beside a warp stone lands on the stone | It lands on free ground beside it and can be taken from every side | Check: drop beside the stone from each side; from above it, the item lands partly behind the tall stone |
 | 26 | Town portal like in PoE 2 | A button opens a portal where he stands; it leads to Ashford and back | To do: plan first |
 

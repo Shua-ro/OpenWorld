@@ -40,7 +40,6 @@ public class ClearingScene : StoryScene
     public SpriteRenderer rock;
     public Sprite rockEmpty;
     public EnemyGroup firstGroup, restGroup;
-    public GameObject laterSlimes; // ordinary ones down the road: not there until the tutorial's three are dead
 
     [Header("The blue screen at level 2")]
     public LevelScreen levelScreen;
@@ -99,8 +98,7 @@ public class ClearingScene : StoryScene
         GlowCircle(Has(Awake_) ? 0f : 1f);
         SetAsleep(firstGroup, true);
         SetAsleep(restGroup, true);
-        foreach (var h in GetComponentsInChildren<Health>()) h.Damaged += OnSlimeHurt; // saved switched off, so not the later ones
-        laterSlimes.SetActive(Has(Slimes));
+        foreach (var h in GetComponentsInChildren<Health>()) h.Damaged += OnSlimeHurt;
         ShowTime();
         if (!Story.IsDue("Clearing_Wake")) return;
 
@@ -324,7 +322,6 @@ public class ClearingScene : StoryScene
     {
         if (!firstAwake && HasSword) { firstAwake = true; SetAsleep(firstGroup, false); }
         if (!restAwake && Has(FirstSlime) && HasSword) { restAwake = true; SetAsleep(restGroup, false); }
-        if (!laterSlimes.activeSelf && Has(Slimes)) laterSlimes.SetActive(true);
     }
 
     void OnSlimeHurt(float amount, Vector2? from)
