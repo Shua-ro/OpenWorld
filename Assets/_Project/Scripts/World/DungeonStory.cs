@@ -102,7 +102,8 @@ public class DungeonStory : StoryScene
             while (Busy) yield return null;
             Subtitle.Say(talk, i);
             while (Subtitle.Showing) yield return null;
-            yield return new WaitForSeconds(0.5f);
+            // A recording has 0.07 s of silence at its end and 0.03 s at its start (Tools/Voice/level.py): 0.25 s in all.
+            yield return new WaitForSeconds(Sfx.Recording(talk.id, i) != null ? 0.15f : 0.5f);
         }
         StoryFlags.Set(Entered); // only now: closed halfway, they talk again
     }
