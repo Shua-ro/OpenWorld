@@ -157,13 +157,13 @@ From knowledge, not tried here. **Ink** is strong at branching prose, but face, 
 2. **Text files,** written by a one-time script from `before.txt`, not by hand. Parser, `Talks`, check. Nothing uses them yet. Export again from the text: `after.txt` must equal `before.txt`.
 3. **Switch.** `DialogueSystem`, `Say` and all scene scripts to ids; `Spot.thought` becomes an id (moved inside the scenes by script). Marks instead of line numbers.
 4. **The rest:** subtitles, thoughts aloud, skip summaries.
-5. **Remove the old way:** both `Talk` helpers and all words in the builders, the fields, all `DialogueData` assets and the class, `DialogueTrigger`, the sample. Also its other users: the sample in `DialogueUIBuilder`, the old talks in `EldaArtBuilder`, `fallbackDialogue` in the box and in `UI.unity`. Builders place people and scenes only, so they can't bring old words back. The 5 unused Elda talks stay in git history and in `before.txt`.
+5. **Remove the old way:** both `Talk` helpers and all words in the builders, the fields, all `DialogueData` assets (the empty class `DialogueData.cs` is still there and can go), `DialogueTrigger`, the sample. Also its other users: the sample in `DialogueUIBuilder`, the old talks in `EldaArtBuilder`, `fallbackDialogue` in the box and in `UI.unity`. Builders place people and scenes only, so they can't bring old words back. The 5 unused Elda talks stay in git history and in `before.txt`.
 6. **Around it:** check with voices and flags, index, `RULES.md`, `Start_` files, `Tools/Voice/lines.py` reads the text files (its list must come out the same, without the old Elda talks), `ARCHITECTURE.md`.
 
 ## Proof that nothing changed
 - `before.txt` = `after.txt`, and `before_shown.txt` = `after_shown.txt`, byte for byte. Pictures are compared by file and id, not by name, because some face names exist twice. The unused old talks are listed apart as removed.
 - `shown` is taken twice: each talk alone, and all in story order one after the other, because faces stay for 10 seconds between talks.
-- `.gitattributes` keeps talk files on one kind of line end, and the parser accepts both.
+- Line ends: the parser, the check and `lines.py` accept both kinds.
 - Every scene call against the "field = id" list from step 1: the same id at the same place.
 - Order of talks, flags set and marks in a full run from the clearing to the boss door, in the Temper.
 - `LINES.csv` before and after are the same, apart from the removed old Elda talks.
