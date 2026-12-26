@@ -6,7 +6,7 @@ State read 2026-12-25 (Phase 1). Numbers and line places must be checked again b
 - 44 story talks (36 Ashford, 8 clearing) as assets, made by C# in two builders, wired by hand into about 40 scene fields. 5 old Elda talks and 1 sample are not used by the story.
 - Other spoken words sit in C# only: `DungeonStory.Entrance` and `FightLine`, `ClearingScene.ThoughtAloud`, 5 skip summaries.
 - Hidden rules: "???" gets Elda's voice if the asset's name contains "Elda"; poses hang on line numbers; a recording is found by line number, so a new line in the middle silently moves the recordings.
-- `NpcDialogue` and `DialogueTrigger` are in no scene or prefab.
+- `NpcDialogue` and `DialogueTrigger` were in no scene or prefab.
 
 ## The idea
 A talk is plain text, read by the game while it runs. There are no generated talk assets and no wiring.
@@ -152,22 +152,8 @@ Each problem as `Ashford_5.txt:12: no face "happpy" for Elda`; a click opens the
 ## Why not a package
 From knowledge, not tried here. **Ink** is strong at branching prose, but face, voice and marks would be loose tags, and it keeps its own variables beside `StoryFlags`. **Yarn Spinner** is closer (speaker names, commands, line ids), but brings its own variable storage, line views and compiled project, and our box, thoughts, skipping and saves would all need bridges. Both are good for large branching stories; ours is mostly straight talks timed with scenes. Our parser is a few hundred lines with one flag store. The files are regular enough to convert later if that ever changes.
 
-## Moving over: one commit per step, the game works after each
-1. **Before.** `Tools/Dialogue_System/before.txt`: every talk as the game has it (id, line, speaker, face, words, flags, name, choices, options, recording), from the assets, plus the words in C# read from the code itself. And `before_shown.txt`: a script plays each talk in the running game and notes what the box really shows per line: name, words, picture and tint left and right, bubble, thought or box, letter sound, recording, going on by itself. The scene fields give the list "field = id".
-2. **Text files,** written by a one-time script from `before.txt`, not by hand. Parser, `Talks`, check. Nothing uses them yet. Export again from the text: `after.txt` must equal `before.txt`.
-3. **Switch.** `DialogueSystem`, `Say` and all scene scripts to ids; `Spot.thought` becomes an id (moved inside the scenes by script). Marks instead of line numbers.
-4. **The rest:** subtitles, thoughts aloud, skip summaries.
-5. **Remove the old way:** both `Talk` helpers and all words in the builders, the fields, all `DialogueData` assets (the empty class `DialogueData.cs` is still there and can go), `DialogueTrigger`, the sample. Also its other users: the sample in `DialogueUIBuilder`, the old talks in `EldaArtBuilder`, `fallbackDialogue` in the box and in `UI.unity`. Builders place people and scenes only, so they can't bring old words back. The 5 unused Elda talks stay in git history and in `before.txt`.
-6. **Around it:** check with voices and flags, index, `RULES.md`, `Start_` files, `Tools/Voice/lines.py` reads the text files (its list must come out the same, without the old Elda talks), `ARCHITECTURE.md`.
-
-## Proof that nothing changed
-- `before.txt` = `after.txt`, and `before_shown.txt` = `after_shown.txt`, byte for byte. Pictures are compared by file and id, not by name, because some face names exist twice. The unused old talks are listed apart as removed.
-- `shown` is taken twice: each talk alone, and all in story order one after the other, because faces stay for 10 seconds between talks.
-- Line ends: the parser, the check and `lines.py` accept both kinds.
-- Every scene call against the "field = id" list from step 1: the same id at the same place.
-- Order of talks, flags set and marks in a full run from the clearing to the boss door, in the Temper.
-- `LINES.csv` before and after are the same, apart from the removed old Elda talks.
-- Saves hold flags, not talks. No flag gets a new name.
+## Moved over
+Done on 2026-12-26. Old and new were compared and are the same: `Tools/Temper/RESULTS_dialogue_system.md`. The lists of every talk before the move are in git, commit `8251ba7`, `Tools/Dialogue_System/before*.txt`; the 6 talks nobody used are in `before_removed.txt` there.
 
 ## New text from the Story Director
 `Ashford_Script.md` stays the locked script. A new part becomes one new file: `> **Elda:** words` turns into `Elda face: words`, `[Name]` into `You`, and stage directions stay in the script or become `@mark`. `lines.py` still says which spoken lines are in no locked script.

@@ -267,7 +267,7 @@ In a conversation the hero's face is on the left and the other one on the right;
 - **Pictures:** `Art/UI/Talk`, made by `Tools/Redesign/Dialogue_Polish/make_ui.py`. The frame is cut 9 dots from its edge; less smears the corners.
 
 ### The clearing (the tutorial)
-The first minutes of a new game, all in `WorldMap`. The story words are locked in `Clearing_Script.md`. `ClearingScene` (`World/`) plays it; **Tools > OpenWorld > Build Clearing** (`Editor/ClearingBuilder.cs`) imports the art from `Tools/Redesign/Clearing` and `Tools/Redesign/Level_Screen` and places everything under "Clearing". Things moved by hand keep their places.
+The first minutes of a new game, all in `WorldMap`. The story words are locked in `Clearing_Script.md`. `ClearingScene` (`World/`) plays it; **Tools > OpenWorld > Build Clearing** (`Editor/ClearingBuilder.cs`) imports the art from `Tools/Redesign/Clearing` and `Tools/Redesign/Level_Screen` and places everything under "Clearing". Things moved by hand keep their places. Run **Tools > OpenWorld > Map > 7. Light and Filters** after it: the moonlight on the hero and the edge around the carved words come from there.
 
 1. He wakes at night in a magic circle. It glows, goes out in six steps and leaves a faint trace.
 2. Solid dark smoke closes in (`MistVfx`, shader `Art/VFX/SolidSmoke.shader`), three sword cuts clear it, and words are left carved in the ground.
@@ -355,7 +355,7 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
 `Waypoint`: an altar; F or a click opens the world map. Its `destinationScene` and `arriveAt` say where its own path leads: that place is chosen first on the map (F, F travels there), and standing on the altar unlocks it. That is how the hero first reaches a new zone.
 
 **The world map** (`UI/WorldMapScreen`, `UI/WorldMapPlace`) draws the files in `Resources/Places`; change `At` there to move a place. A place is found once the hero was in the zone or stood on an altar that leads there, saved as the flag `Place_<scene>`; until then it shows as "???". Places whose scene isn't in the build's scene list are not shown. A trip arrives at the altar's own `arriveAt` if it leads there, otherwise at the place's `altar`. An altar the map can't show a way for travels directly, as before. **Tools > OpenWorld > Build World Map** rebuilds the screen; the art is in `Art/UI/WorldMap`.
-**Mana stones** (F to S) and **crafting materials** (Slime Gel, Slime Core, Healing Moss, Swallowed Iron) are built by **Tools > OpenWorld > Build Stones and Materials** from `Art/Items/ManaStones` and `Art/Items/Materials`. An `Item` can have `iconFrames` (its icon moves in the slots, `IconFrames`) and a `displayName` (what the player reads; `itemName` is what saves store). `SpriteLoop` plays frames in the world. **Show Stones and Materials (in Play)** puts them all around the hero. F, E and D drop so far.
+**Mana stones** (F to S) and **crafting materials** (Slime Gel, Slime Core, Healing Moss, Swallowed Iron) are prefabs in `Resources/Items`; their pictures are in `Art/Items/ManaStones` and `Art/Items/Materials`. An `Item` can have `iconFrames` (its icon moves in the slots, `IconFrames`) and a `displayName` (what the player reads; `itemName` is what saves store). `SpriteLoop` plays frames in the world. F, E and D drop so far.
 
 `Chest`: F opens it, gives its item once and stays open (flag `Chest_<onceId>`). With a full bag it stays closed and says so. To place one, drag in `Prefabs/Chest`, give it a unique `onceId` and an item prefab.
 `DungeonPortal`: the older dungeon panel, not used now; altars do this.
@@ -413,9 +413,7 @@ An item, an enemy, a skill, a tome: see "How to add" at the top.
 - Optional: ScriptableObject **event channels** if cross-scene links grow.
 - Review and delete leftovers in the editor:
   - `Assets/_Recovery/` (a crash recovery copy)
-  - A second `Assets/Bootstrap.unity` that differs from `Assets/Scenes/Bootstrap.unity`. The build uses the one in `Scenes`.
-  - The unused `Player_Data` script
-- 38 slime instances in WorldMap still carry an old `experience` override that matches no field. It is harmless, and Unity ignores it.
+  - The empty `Player_Data` script (still on an object in Bootstrap)
 
 ## 8. Behaviour changes to know about
 

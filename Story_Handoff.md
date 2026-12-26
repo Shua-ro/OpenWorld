@@ -1,5 +1,7 @@
 # OPEN WORLD: STORY HANDOFF (December 22, 2026)
 
+**OUT OF DATE, kept for its ideas (note of 2026-12-26).** The prologue, the clearing, Elda and Ashford were all replaced since. What counts now: `Clearing_Script.md` and `Ashford_Script.md`. Talks are written in the game as `Tools/Dialogue_System/RULES.md` says.
+
 Paste or upload this whole file into a new chat to keep writing.
 
 ---
