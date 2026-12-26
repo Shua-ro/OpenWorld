@@ -93,7 +93,7 @@ public static class LootRules
     // ------------------------------------------------------------ crafting
 
     // How many stones: F makes Common Magic, E rerolls every line, D makes Magic Rare.
-    public const int AwakenCost = 3, ReshapeMagicCost = 1, ReshapeRareCost = 4, AscendCost = 1;
+    public const int AwakenCost = 1, ReshapeMagicCost = 1, ReshapeRareCost = 4, AscendCost = 1;
     // D: the chance that one old line is swapped for a random one.
     public const float AscendRisk = 25f;
     // Breaking gear down gives one stone of this grade. Common gives nothing.
