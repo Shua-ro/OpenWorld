@@ -115,7 +115,7 @@ public class TalkCheck : AssetPostprocessor
         talk.steps.Where(s => s.kind == TalkStep.Kind.Set).Select(s => (s.word, s.source))
             .Concat(talk.lines.SelectMany(l => l.choices).Where(c => c.setFlag != null).Select(c => (c.setFlag, c.source)));
 
-    static AffinityData Person(string id) => AssetDatabase.FindAssets("t:AffinityData").Select(g => AssetDatabase.LoadAssetAtPath<AffinityData>(AssetDatabase.GUIDToAssetPath(g))).FirstOrDefault(a => a.id == id);
+    internal static AffinityData Person(string id) => AssetDatabase.FindAssets("t:AffinityData").Select(g => AssetDatabase.LoadAssetAtPath<AffinityData>(AssetDatabase.GUIDToAssetPath(g))).FirstOrDefault(a => a.id == id);
 
     // ------------------------------------------------------------ who plays what, flags and marks
 

@@ -1,0 +1,71 @@
+# The first evening in Ashford, the night in Elda's shop, the gate. How to write a part: Tools/Story_System/RULES.md
+# The evening lasts until Ashford_Day: the morning in the shop, or he leaves the town.
+
+== Ashford_Square: Well, bakery, crooked lamp. A memory of the day. Elda speaks to him
+after: Clearing_Stone
+when: not Ashford_Day
+place: Village 14 16.65
+time: night until Ashford_Day
+plays: AshfordScene
+done: Ashford_MetElda
+flags: Ashford_FirstEvening, Place_Village, Ashford_SawWell, Ashford_SawBakery, Ashford_SawLamp
+
+== Ashford_Tea: He follows her into her shop. Tea, then the lamp goes out
+place: EldaShop 13.19 5.6
+from: Village 14 12
+time: night until Ashford_Day
+plays: EldaShopScene
+done: Ashford_LampOut
+flags: Ashford_InShop, Place_EldaShop
+
+== Ashford_Notice: The door is locked. He finds the notice on the wall
+place: EldaShop 13.19 5.6
+time: night until Ashford_Day
+plays: EldaShopScene
+done: Ashford_ReadNotice
+
+== Ashford_Talk: The gate, the slimes, she takes the notice down
+place: EldaShop 13.19 5.6
+time: night until Ashford_Day
+plays: EldaShopScene
+done: Ashford_ShopTalk
+
+== Ashford_Night: They talk in the dark, he sleeps on her floor
+place: EldaShop 13.19 5.6
+time: night until Ashford_Day
+plays: EldaShopScene
+done: Ashford_Slept
+
+== Ashford_Morning: It is day. She takes the sword and goes to the gate
+place: EldaShop 13.19 5.6
+time: night until Ashford_Day
+plays: EldaShopScene
+done: Ashford_Dragged
+flags: Ashford_Day
+
+== Ashford_Gate: She waits at the gate. The guards, the quest on the blue screen
+place: Village 22 11.7
+time: clock
+plays: GateScene
+done: Ashford_AtTheGate
+flags: Ashford_FollowedElda
+
+== Ashford_Inside: Inside the gate they talk while he walks
+place: DGrade 4.5 3.6
+from: Village 5 10
+time: clock
+plays: DungeonStory
+done: Ashford_InsideTalk
+flags: Ashford_EnteredGate, Place_DGrade
+
+== Ashford_BossDoor: She waits at the boss door. The video, he is inside alone
+place: DGrade 4.5 3.6
+time: clock
+plays: DungeonStory
+done: Ashford_BossVideo
+flags: Ashford_BossRoomDoor
+
+== Ashford_Boss: The fight with Old Gulper
+place: DGrade 34.9 26
+time: clock
+done: Boss_OldGulper

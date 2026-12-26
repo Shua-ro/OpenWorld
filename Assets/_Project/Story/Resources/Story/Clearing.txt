@@ -1,0 +1,33 @@
+# The first minutes, after the prologue video. How to write a part: Tools/Story_System/RULES.md
+
+== Clearing_Wake: He wakes in the magic circle, the mist comes, words are cut into the ground
+after: start
+place: WorldMap 20.5 30.5
+time: night
+plays: ClearingScene
+done: Clearing_Awake
+flags: Clearing_ScreenComes, Place_WorldMap
+
+== Clearing_Fight: The sword in the rock and three slimes
+place: WorldMap 20.5 30.5
+time: night
+done: Clearing_Slimes
+flags: Tip_Move, Tip_Dash, Picked_Weapon, Taken_ArrivalSword, Tip_Attack, Clearing_FirstSlime
+
+== Clearing_Level: Level 2, the blue screen
+place: WorldMap 20.5 30.5
+time: night
+plays: ClearingScene
+done: Clearing_Screen
+
+== Clearing_Points: He spends his first points
+place: WorldMap 20.5 30.5
+time: night
+done: Tip_Skill
+flags: Tip_Level
+
+== Clearing_Stone: The warp stone asks his name and takes him to Ashford
+place: WorldMap 20.5 30.5
+time: night
+plays: ClearingScene
+done: Clearing_Done

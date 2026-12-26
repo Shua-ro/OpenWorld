@@ -1,0 +1,23 @@
+# The story in order
+
+Written by Unity, don't edit. Files: `Assets/_Project/Story/Resources/Story/`, the name before the first `_`.
+id | what happens | place, time | what plays | needs besides the part before | over with the flag | next
+
+## Clearing
+Clearing_Wake | He wakes in the magic circle, the mist comes, words are cut into the ground | WorldMap, night | ClearingScene | - | Clearing_Awake | Clearing_Fight
+Clearing_Fight | The sword in the rock and three slimes | WorldMap, night | the player | - | Clearing_Slimes | Clearing_Level
+Clearing_Level | Level 2, the blue screen | WorldMap, night | ClearingScene | - | Clearing_Screen | Clearing_Points
+Clearing_Points | He spends his first points | WorldMap, night | the player | - | Tip_Skill | Clearing_Stone
+Clearing_Stone | The warp stone asks his name and takes him to Ashford | WorldMap, night | ClearingScene | - | Clearing_Done | Ashford_Square
+
+## Ashford
+Ashford_Square | Well, bakery, crooked lamp. A memory of the day. Elda speaks to him | Village, night | AshfordScene | not Ashford_Day | Ashford_MetElda | Ashford_Tea
+Ashford_Tea | He follows her into her shop. Tea, then the lamp goes out | EldaShop, night | EldaShopScene | - | Ashford_LampOut | Ashford_Notice
+Ashford_Notice | The door is locked. He finds the notice on the wall | EldaShop, night | EldaShopScene | - | Ashford_ReadNotice | Ashford_Talk
+Ashford_Talk | The gate, the slimes, she takes the notice down | EldaShop, night | EldaShopScene | - | Ashford_ShopTalk | Ashford_Night
+Ashford_Night | They talk in the dark, he sleeps on her floor | EldaShop, night | EldaShopScene | - | Ashford_Slept | Ashford_Morning
+Ashford_Morning | It is day. She takes the sword and goes to the gate | EldaShop, night | EldaShopScene | - | Ashford_Dragged | Ashford_Gate
+Ashford_Gate | She waits at the gate. The guards, the quest on the blue screen | Village, by the clock | GateScene | - | Ashford_AtTheGate | Ashford_Inside
+Ashford_Inside | Inside the gate they talk while he walks | DGrade, by the clock | DungeonStory | - | Ashford_InsideTalk | Ashford_BossDoor
+Ashford_BossDoor | She waits at the boss door. The video, he is inside alone | DGrade, by the clock | DungeonStory | - | Ashford_BossVideo | Ashford_Boss
+Ashford_Boss | The fight with Old Gulper | DGrade, by the clock | the player | - | Boss_OldGulper | (end)
