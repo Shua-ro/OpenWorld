@@ -175,7 +175,7 @@ public class ItemTooltip : MonoBehaviour
         Rule();
         Row("Works on", Soft, string.Join(" and ", uses.Select(u => u.on)) + " gear", Ink);
         bool oneCost = uses.All(u => u.plan.cost == plan.cost);
-        Row("Costs", Soft, oneCost ? $"{plan.cost} {plan.stone}" : string.Join(", ", uses.Select(u => $"{u.plan.cost} {plan.stone} on {u.on}")), Ink);
+        Row("Costs", Soft, oneCost ? Ranks.Stones(plan.cost, plan.stone) : string.Join(", ", uses.Select(u => $"{u.plan.cost} on {u.on}")), Ink);
         Row("You have", Soft, stonesHad.ToString(), uses.Any(u => stonesHad >= u.plan.cost) ? Ink : worse);
         Row("Can be lost", Soft, plan.risk <= 0f ? "Nothing" : plan.risk >= 100f ? "All old lines" : $"{plan.risk:0.#}%: one line is swapped",
             plan.risk <= 0f ? Ink : worse);
@@ -194,7 +194,7 @@ public class ItemTooltip : MonoBehaviour
     void FillGear(Item item)
     {
         WeaponData weapon = ItemLookup.FindWeaponData(item.itemName);
-        typeText.text = $"{item.Rarity} {KindOf(item)} - Grade {item.grade}";
+        typeText.text = $"{item.Rarity} {KindOf(item)} - {Ranks.Name(item.grade)}";
 
         if (weapon != null && item.Element == Element.Physical) Row($"Damage {weapon.Total}", Ink);
         else if (weapon != null) ElementRow(item.Element, $"{item.Element} damage {weapon.Total}");

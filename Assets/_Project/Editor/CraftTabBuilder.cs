@@ -123,14 +123,14 @@ public static partial class InventoryUIBuilder
         view.introBottom = CraftText("Bottom", intro, X, 78, Width, Ink);
         var help = new (int stone, string cost, string what)[]
         {
-            (0, LootRules.AwakenCost + " F", "Common to Magic"), (1, LootRules.ReshapeMagicCost + " E", "new lines, Magic"),
-            (1, LootRules.ReshapeRareCost + " E", "new lines, Rare"), (2, LootRules.AscendCost + " D", "Magic to Rare"),
+            (0, LootRules.AwakenCost + " F Rank", "Common to Magic"), (1, LootRules.ReshapeMagicCost + " E Rank", "new lines, Magic"),
+            (1, LootRules.ReshapeRareCost + " E Rank", "new lines, Rare"), (2, LootRules.AscendCost + " D Rank", "Magic to Rare"),
         };
         for (int i = 0; i < help.Length; i++)
         {
             Picture("HelpStone" + i, intro, view.stones[help[i].stone], X - 4, 94 + i * 22, 32, 32);
-            CraftText("HelpCost" + i, intro, X + 28, 104 + i * 22, 30, Ink).text = help[i].cost;
-            CraftText("HelpWhat" + i, intro, X + 58, 104 + i * 22, 130, CraftSoft).text = help[i].what;
+            CraftText("HelpCost" + i, intro, X + 28, 104 + i * 22, 52, Ink).text = help[i].cost;
+            CraftText("HelpWhat" + i, intro, X + 80, 104 + i * 22, 108, CraftSoft).text = help[i].what;
         }
 
         // ---- an item
@@ -172,7 +172,7 @@ public static partial class InventoryUIBuilder
         CraftText("Gone", ask, X, 112, Width, CraftRed).text = "are gone for good.";
         Fill("Rule", ask, X, 139, Width, 1, CraftRule);
         view.questionGet = CraftText("Get", ask, X, 156, Width, Ink);
-        view.questionStone = Picture("Stone", ask, view.stones[1], X + 82, 145, 32, 32);
+        view.questionStone = Picture("Stone", ask, view.stones[1], X + 138, 145, 32, 32);
         view.breakIt = Flat("BreakIt", ask, X, 192, 92, CraftRed, new Color32(132, 42, 44, 255), Cream, "Break it").button;
         view.keepIt = Flat("KeepIt", ask, X + 96, 192, 92, Quiet, QuietStrip, Ink, "Keep it").button;
         ask.gameObject.SetActive(false);

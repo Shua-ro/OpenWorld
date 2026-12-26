@@ -94,6 +94,13 @@ public enum Element { Physical = 0, Fire = 1, Ice = 2, Wind = 3, Lightning = 4 }
 
 public enum Grade { F, E, D, C, B, A, S }
 
+/// <summary>How the player reads a grade: never the letter alone.</summary>
+public static class Ranks
+{
+    public static string Name(object grade) => grade + " Rank";       // a Grade or its letter
+    public static string Stones(int count, object grade) => $"{count} {Name(grade)} stone{(count == 1 ? "" : "s")}";
+}
+
 /// <summary>One random line on a piece of gear. The rolled number itself is kept, so changing LootRules later leaves old items alone.</summary>
 [Serializable]
 public struct ItemLine

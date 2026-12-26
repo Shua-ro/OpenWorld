@@ -169,7 +169,7 @@ public static class AshfordStoryBuilder
         s.questLines = new[] // the marks are explained in ScreenBox
         {
             "#THE ONE THAT SWALLOWS", "Eight entered this gate. None returned.", "",
-            "Objective:\tDefeat Old Gulper *ALONE*", "Location:\tAshford Gate", "True grade:\tD", "Time limit:\t3 hours", "", // the time is story only
+            "Objective:\tDefeat Old Gulper *ALONE*", "Location:\tAshford Gate", "True rank:\tD Rank", "Time limit:\t3 hours", "", // the time is story only
             "Reward:\t???", "Failure:\t???",
         };
 

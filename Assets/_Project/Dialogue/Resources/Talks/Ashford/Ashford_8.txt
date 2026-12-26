@@ -11,13 +11,13 @@ Elda teasing: To cheer for me. Or stay. There is more tea.
 == Gate
 You uneasy: Are you sure you want us to go in there?
 Elda determined: I do not need to defeat it. I need to see it.
-Elda teasing: And if it is an E, I will make you another cup.
-You serious: And if it's a D?
+Elda teasing: And if it is E Rank, I will make you another cup.
+You serious: And if it's D Rank?
 Elda anxious: ...
 
 == Skip
 @summary
-Narrator: Elda only wants to see what is inside, not fight it. You ask what she will do if the gate really is a D. She has no answer.
+Narrator: Elda only wants to see what is inside, not fight it. You ask what she will do if the gate really is D Rank. She has no answer.
 
 == Alone
 You uneasy: (Alone. It never said that before.)

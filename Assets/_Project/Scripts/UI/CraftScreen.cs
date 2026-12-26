@@ -440,7 +440,7 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
         else if (brokenInto != null)
         {
             introTop.text = "Broken down.";
-            introBottom.text = $"You got 1 {brokenInto} stone.";
+            introBottom.text = $"You got {Ranks.Stones(1, brokenInto)}.";
         }
         else if (gear.Count == 0)
         {
@@ -463,7 +463,7 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
         questionName.color = RarityLook.OnPaper(picked.Rarity);
         string what = ItemTooltip.KindOf(picked).Split(' ').Last();
         questionWhat.text = $"The {what} and its {(picked.Lines.Count == 1 ? "line" : picked.Lines.Count + " lines")}";
-        questionGet.text = "You get   1 " + letter;
+        questionGet.text = "You get   " + Ranks.Stones(1, letter);
         questionStone.sprite = stones[Grades.IndexOf(letter, StringComparison.Ordinal)];
     }
 
@@ -472,7 +472,7 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
         bool rare = picked.Rarity == Rarity.Rare;
         nameText.text = picked.Label;
         nameText.color = RarityLook.OnPaper(picked.Rarity);
-        baseText.text = (rare ? picked.BaseName : $"{picked.Rarity} {ItemTooltip.KindOf(picked)}") + " - Grade " + picked.grade;
+        baseText.text = (rare ? picked.BaseName : $"{picked.Rarity} {ItemTooltip.KindOf(picked)}") + " - " + Ranks.Name(picked.grade);
 
         int icon = (int)picked.Element - 1;
         elementIcon.enabled = picked.equipSlot == EquipSlot.Weapon && icon >= 0 && icon < elementIcons.Length;
@@ -525,7 +525,7 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
         else if (plan.Can) ShowPlan(plan);
         else if (Short(plan))
         {
-            Say(0, $"Needs {plan.cost} {plan.stone} stones.", Red);
+            Say(0, $"Needs {Ranks.Stones(plan.cost, plan.stone)}.", Red);
             Say(1, $"You have {plan.have}.", Red);
         }
         else Refusal(plan.why + ".");
@@ -545,7 +545,7 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
         {
             Say(0, now == 1 ? "Its line is rolled again." : $"All {now} lines are rolled again.", Ink);
             Say(1, now == 1 ? "The line above is lost." : "The lines above are lost.", Red);
-            Say(2, $"Costs {plan.cost} {plan.stone}, you have {plan.have}", Soft);
+            Say(2, $"Costs {plan.cost} {Ranks.Name(plan.stone)}, you have {plan.have}", Soft);
         }
         else
         {
@@ -575,7 +575,7 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
     bool Short(Crafting.Plan plan) => plan.action != CraftAction.None && plan.have < plan.cost && Crafting.PlanFor(picked, stoneItems[stone], plan.cost).Can;
 
     string ShortReason(Crafting.Plan plan) =>
-        Short(plan) ? $"Needs {plan.cost} {plan.stone}, you have {plan.have}." : $"Already {picked.Rarity}.";
+        Short(plan) ? $"Needs {Ranks.Stones(plan.cost, plan.stone)}, you have {plan.have}." : $"Already {picked.Rarity}.";
 
     /// <summary>In red, over two rows if it is long.</summary>
     void Refusal(string why)

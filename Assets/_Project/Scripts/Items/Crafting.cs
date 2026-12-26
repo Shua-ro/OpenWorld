@@ -48,10 +48,10 @@ public static class Crafting
         else if (stone != null && plan.action == CraftAction.None) plan.why = "This stone can't be used yet";
         else if (gear == null) plan.why = "Choose a piece of gear";
         else if (stone == null) plan.why = "Choose a mana stone";
-        else if (plan.action == CraftAction.Awaken && now != Rarity.Common) plan.why = "F stones only work on Common gear";
-        else if (plan.action == CraftAction.Reshape && now == Rarity.Common) plan.why = "E stones only work on Magic and Rare gear";
-        else if (plan.action == CraftAction.Ascend && now != Rarity.Magic) plan.why = "D stones only work on Magic gear";
-        else if (stones < plan.cost) plan.why = $"Needs {plan.cost} {plan.stone} stones, you have {stones}";
+        else if (plan.action == CraftAction.Awaken && now != Rarity.Common) plan.why = "F Rank stones only work on Common gear";
+        else if (plan.action == CraftAction.Reshape && now == Rarity.Common) plan.why = "E Rank stones only work on Magic and Rare gear";
+        else if (plan.action == CraftAction.Ascend && now != Rarity.Magic) plan.why = "D Rank stones only work on Magic gear";
+        else if (stones < plan.cost) plan.why = $"Needs {Ranks.Stones(plan.cost, plan.stone)}, you have {stones}";
         return plan;
     }
 

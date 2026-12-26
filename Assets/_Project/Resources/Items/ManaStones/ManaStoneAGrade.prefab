@@ -305,7 +305,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
   item:
     itemName: ManaStoneAGrade
-    displayName: Mana Stone (A)
+    displayName: A Rank Mana Stone
     icon: {fileID: 1322685118, guid: 967d8696e0065614fa6c3f724552a8c7, type: 3}
     iconFrames:
     - {fileID: 1322685118, guid: 967d8696e0065614fa6c3f724552a8c7, type: 3}
