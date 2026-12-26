@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Global NPC conversation box. Built by Tools > OpenWorld > Build Dialogue UI.
-/// Start one with StartDialogue(npc) (PlayerInteractor does this on F).
+/// The words are text files (<see cref="Talks"/>); scenes play one with StoryScene.Say(id), NPCs with <see cref="NpcDialogue"/>.
 /// Pauses the game, hides the HUD, types text out, shows choices, asks the hero's name, sets story flags.
 /// The hero's face is on the left, the other one on the right; whoever listens is dark. A thought, a line that begins with "(",
 /// has no box: only his face and the words over a dark fade. Someone without a face gets a small bubble over his figure.
@@ -36,19 +36,22 @@ public class DialogueSystem : MonoBehaviour
     [Header("Feel")]
     public float secondsPerChar = 0.035f;
     public Color choiceHighlight = new Color(1f, 0.85f, 0.55f, 0.6f);
-    [Tooltip("Used by NPCs without an NpcDialogue.")]
-    public DialogueData fallbackDialogue;
 
     public bool IsOpen { get; private set; }
-    /// <summary>The line on show, from 0. A story scene changes poses with it.</summary>
-    public int Line => line;
+    /// <summary>The line on show, from 0, counted in the order of the file.</summary>
+    public int Line => line.number;
+    /// <summary>One more with every line that comes on, also when a jump shows the same one again.</summary>
+    public int Shown { get; private set; }
+    /// <summary>The marks that came with the line on show.</summary>
+    public readonly System.Collections.Generic.List<string> Marks = new();
     /// <summary>Frame the box closed on, so the same F press doesn't reopen it.</summary>
     public int ClosedFrame { get; private set; } = -1;
 
-    DialogueData data;
-    string npcName;
-    Sprite npcPortrait;
-    int line, visible, selected, openedFrame;
+    Talk data;
+    TalkLine line;
+    int step;                // where the talk goes on after this line
+    readonly System.Collections.Generic.List<TalkChoice> choices = new(); // of this line, those that can be picked now
+    int visible, selected, openedFrame;
     float typeTimer;
     Sound voice;             // whose blips the text makes
     float voiceVolume;
@@ -59,14 +62,14 @@ public class DialogueSystem : MonoBehaviour
     Vector2 arrowHome, thoughtArrowHome;
 
     float read;               // seconds since the line was complete, when it goes on by itself
-    bool ByItself => data != null && data.goesOnAfter > 0f;
+    bool ByItself => data != null && data.auto > 0f;
     bool thinking;            // this line is a thought
     float shown, rise, mix;   // how far it has come in, how far up, and from talk (0) to thought (1)
     Transform figure;         // who speaks when there is no face
     SpriteRenderer figureLook;
     Vector2 middle;           // of the light, in canvas units
     // Faces seen since the zone was loaded: whoever takes part again is there from the first line on.
-    string otherName;
+    Person other;
     Sprite otherPicture, heroPicture;
     bool otherHere, heroHere, otherHidden; // hidden: a dark shape while the name is still "???"
     float closedAt = float.NegativeInfinity;
@@ -84,7 +87,7 @@ public class DialogueSystem : MonoBehaviour
 
     void OnDestroy() => SceneManager.sceneLoaded -= ForgetFaces;
 
-    void ForgetFaces(Scene scene, LoadSceneMode mode) { otherName = null; otherPicture = heroPicture = null; closedAt = float.NegativeInfinity; }
+    void ForgetFaces(Scene scene, LoadSceneMode mode) { other = null; otherPicture = heroPicture = null; closedAt = float.NegativeInfinity; }
 
     void Start()
     {
@@ -97,23 +100,19 @@ public class DialogueSystem : MonoBehaviour
 
     // ------------------------------------------------------------ open / close
 
-    /// <summary>Old entry point (collider of an NPC tagged "Npc").</summary>
+    /// <summary>F beside an NPC. Nothing happens if they have nothing to say.</summary>
     public void EnterDialogue(Collider2D npc)
     {
-        var talk = npc.GetComponentInParent<NpcDialogue>();
-        if (talk != null) { StartDialogue(talk); return; }
-        var sr = npc.GetComponentInParent<SpriteRenderer>();
-        StartDialogue(fallbackDialogue, npc.name, sr != null ? sr.sprite : null);
+        var one = npc.GetComponentInParent<NpcDialogue>();
+        if (one != null) StartDialogue(one.Current, one.transform);
     }
 
-    /// <summary>Nothing happens if this NPC has nothing to say.</summary>
-    public void StartDialogue(NpcDialogue npc) => StartDialogue(npc.Current, npc.DisplayName, npc.Portrait, npc.transform);
-
     /// <param name="who">The figure of someone without a face: it gets the bubble.</param>
-    public void StartDialogue(DialogueData dialogue, string speakerName, Sprite portrait, Transform who = null)
+    public void StartDialogue(Talk talk, Transform who = null)
     {
-        if (IsOpen || RespawnManager.IsDying || dialogue == null || dialogue.lines.Length == 0) return;
-        data = dialogue; npcName = speakerName; npcPortrait = portrait;
+        if (IsOpen || RespawnManager.IsDying || talk == null || talk.lines.Count == 0) return;
+        data = talk;
+        line = talk.lines[0];
         IsOpen = true;
         openedFrame = Time.frameCount;
         figure = who;
@@ -127,7 +126,8 @@ public class DialogueSystem : MonoBehaviour
         edges.enabled = !ByItself; // the picture goes on: only darker behind the words
         Sfx.Play(Sound.WindowOpen);
         Started?.Invoke();
-        ShowLine(0);
+        step = 0;
+        Continue(first: true);
     }
 
     // Wired to the old quit button in the UI scene: keep this name.
@@ -156,30 +156,58 @@ public class DialogueSystem : MonoBehaviour
 
     // ------------------------------------------------------------ flow
 
-    void ShowLine(int index)
+    // On from this step to the next spoken line. What stands between is done when the talk gets there.
+    void Continue(bool first = false)
     {
-        if (index < 0 || index >= data.lines.Length) { QuitDialogue(); return; }
-        if (index != 0) Sfx.Play(Sound.Click); // the first line comes with the box opening
-        line = index;
-        var l = data.lines[line];
-        StoryFlags.Set(l.setFlag);
+        Marks.Clear();
+        for (int done = 0; step < data.steps.Count; done++)
+        {
+            if (done > 1000) { Debug.LogError($"[Talks] {data.id} goes round in circles."); break; }
+            var now = data.steps[step++];
+            switch (now.kind)
+            {
+                case TalkStep.Kind.Line: ShowLine(now.line, first); return;
+                case TalkStep.Kind.Mark: Marks.Add(now.word); break;
+                case TalkStep.Kind.Set: StoryFlags.Set(now.word); break;
+                case TalkStep.Kind.End: step = data.steps.Count; break;
+                case TalkStep.Kind.GoTo: if (now.when == null || now.when.Holds) step = StepOf(now.word); break;
+            }
+        }
+        Finished();
+    }
+
+    int StepOf(string label) => label == TalkParser.End ? data.steps.Count : data.labels[label];
+
+    // Played to its end, not broken off by a skip, a death or travelling.
+    void Finished()
+    {
+        if (data.once) StoryFlags.Set(data.PlayedFlag);
+        QuitDialogue();
+    }
+
+    void ShowLine(TalkLine l, bool first)
+    {
+        if (!first) Sfx.Play(Sound.Click); // the first line comes with the box opening
+        line = l;
+        Shown++;
+        choices.Clear();
+        choices.AddRange(l.choices.FindAll(c => c.when == null || c.when.Holds));
 
         // Who it is goes by the line ("You"), never by the name shown: the player may be called Elda too.
-        bool playerTalks = l.speaker == "You";
-        string who = Key(l);
-        string words = HeroName.Fill(l.text);
+        bool playerTalks = l.person.IsHero;
+        string words = HeroName.Fill(l.IsThought ? $"<i>{l.text}</i>" : l.text);
         bool wasThinking = thinking;
-        thinking = IsThought(words);
-        if (index == 0 && shown <= 0f) mix = thinking ? 1f : 0f;
+        thinking = l.IsThought;
+        if (first && shown <= 0f) mix = thinking ? 1f : 0f;
 
-        var picture = playerTalks || l.portrait != null ? l.portrait : npcPortrait;
+        var picture = Talks.FaceOf(l);
         bool hasFace = SpeakerFace.Fits(picture);
         if (hasFace && playerTalks) heroPicture = picture;
-        else if (hasFace) { otherPicture = picture; otherName = who; otherHere = true; otherHidden = l.speaker == "???"; }
+        else if (hasFace) { otherPicture = picture; other = l.person; otherHere = true; otherHidden = l.unknown; }
         if (thinking) { if (hasFace) thinkFace.Show(picture, true, playerTalks ? HisTint : HerTint); else thinkFace.Hide(); PlaceChoices(96); }
         else
         {
-            nameText.text = playerTalks ? HeroName.Speaker : string.IsNullOrEmpty(l.speaker) ? npcName : l.speaker;
+            nameText.text = playerTalks ? HeroName.Speaker : l.unknown ? "???" : l.person.shows;
             // Nobody listens beside a speaker without a face: the name would seem to belong to the wrong one.
             bool left = hasFace && (playerTalks || heroHere && heroPicture != null), right = hasFace && (!playerTalks || otherHere);
             if (left) heroFace.Show(heroPicture, playerTalks, HisTint); else heroFace.Hide();
@@ -187,11 +215,11 @@ public class DialogueSystem : MonoBehaviour
             Arrange(left, right, hasFace && !playerTalks);
             nameTab.gameObject.SetActive(nameText.text != ""); // no name: the narrator, or something written
         }
-        bubble.gameObject.SetActive(!thinking && !hasFace && !playerTalks && figureLook != null);
+        bubble.gameObject.SetActive(!thinking && !hasFace && !playerTalks && !l.person.silent && figureLook != null);
 
         FitWords(words);
-        voice = playerTalks ? Sound.VoiceHero : who == Elda ? Sound.VoiceElda : Sound.VoiceOther;
-        voiceVolume = who == "Tip" || who == "Stone" || string.IsNullOrEmpty(who) ? 0f : thinking ? 0.65f : 1f; // nobody is talking
+        voice = l.person.sound;
+        voiceVolume = l.person.silent ? 0f : thinking ? 0.65f : 1f; // nobody is talking
         sinceBlip = LettersPerBlip;
         SpeakLine();
         visible = 0; typing = true; read = 0f;
@@ -203,20 +231,8 @@ public class DialogueSystem : MonoBehaviour
         if (l.askName && HeroName.Known) FinishTyping(); // "No, wait.": straight back to typing
     }
 
-    Color HisTint => data.inTheDark ? SpeakerFace.VeryDark : Color.white;
-    Color HerTint => otherHidden || data.inTheDark ? SpeakerFace.Shape : Color.white;
-
-    const string Elda = "Elda";
-
-    static bool IsThought(string words) => words.TrimStart().StartsWith("(") || words.StartsWith("<i>(");
-
-    // Who speaks: "You", a name, or Elda also while she is still "???".
-    string Key(DialogueLine l)
-    {
-        string who = string.IsNullOrEmpty(l.speaker) ? npcName : l.speaker;
-        bool elda = who == "???" ? (npcName + data.name).Contains(Elda) : who != null && who.Contains(Elda);
-        return elda ? Elda : who;
-    }
+    Color HisTint => data.dark ? SpeakerFace.VeryDark : Color.white;
+    Color HerTint => otherHidden || data.dark ? SpeakerFace.Shape : Color.white;
 
     // Who is there from the first line on: he always, someone else only if he has shown his face here before.
     // A scene tells one talk in several pieces: right after the last piece both are still there, whoever has the words.
@@ -225,12 +241,12 @@ public class DialogueSystem : MonoBehaviour
     void MeetFaces()
     {
         heroHere = otherHere = false;
-        otherHidden = System.Array.Exists(data.lines, l => l.speaker == "???"); // the next talk shows the face
+        otherHidden = data.lines.Exists(l => l.unknown); // the next talk shows the face
         Sprite first = null;
         foreach (var l in data.lines)
         {
-            if (l.speaker != "You") { otherHere |= otherPicture != null && Key(l) == otherName; continue; }
-            if (first == null && SpeakerFace.Fits(l.portrait)) first = l.portrait;
+            if (!l.person.IsHero) { otherHere |= otherPicture != null && l.person == other; continue; }
+            if (first == null && SpeakerFace.Fits(Talks.FaceOf(l))) first = Talks.FaceOf(l);
         }
         if (heroPicture == null) heroPicture = first;
         heroHere = first != null;
@@ -361,34 +377,28 @@ public class DialogueSystem : MonoBehaviour
         typing = false;
         for (int i = visible; i < Words.textInfo.characterCount; i++) if (!recorded && IsBlocked(i)) { Sfx.Play(Sound.Static); break; } // he skipped to the end
         Words.maxVisibleCharacters = int.MaxValue;
-        bool hasChoices = data.lines[line].choices.Length > 0, asks = data.lines[line].askName && nameEntry != null;
+        bool hasChoices = choices.Count > 0, asks = line.askName && nameEntry != null;
         SetChoices(hasChoices);
         if (asks) nameEntry.Open(HeroName.Value);
         Arrow.gameObject.SetActive(!hasChoices && !asks && !ByItself);
-    }
-
-    void Next()
-    {
-        var l = data.lines[line];
-        if (l.endHere) QuitDialogue(); else ShowLine(line + 1);
     }
 
     /// <summary>Wired to each choice row's button.</summary>
     public void Choose(int index)
     {
         if (!IsOpen || typing) return;
-        var choices = data.lines[line].choices;
-        if (index < 0 || index >= choices.Length) return;
-        StoryFlags.Set(choices[index].setFlag);
-        ShowLine(choices[index].goTo); // -1 ends
+        if (index < 0 || index >= choices.Count) return;
+        var picked = choices[index];
+        StoryFlags.Set(picked.setFlag);
+        step = StepOf(picked.goTo);
+        Continue();
     }
 
     void SetChoices(bool show)
     {
         // A row clicked earlier stays "selected" in Unity's UI, and Enter would press it again.
         if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
-        var choices = data.lines[line].choices;
-        int count = show ? Mathf.Min(choices.Length, choiceRows.Length) : 0;
+        int count = show ? Mathf.Min(choices.Count, choiceRows.Length) : 0;
         if (choicePanel != null)
         {
             choicePanel.gameObject.SetActive(count > 0);
@@ -416,7 +426,7 @@ public class DialogueSystem : MonoBehaviour
         Animate();
         if (!IsOpen || Time.frameCount == openedFrame || SkipBox.HasKeys) return;
 
-        if (GameInput.CancelPressed && !data.mustFinish && !ByItself) { QuitDialogue(); return; }
+        if (GameInput.CancelPressed && data.canLeave && !ByItself) { Finished(); return; }
 
         if (typing)
         {
@@ -433,7 +443,7 @@ public class DialogueSystem : MonoBehaviour
         }
         else if (ByItself)
         {
-            if ((read += Time.unscaledDeltaTime) >= data.goesOnAfter && !(recorded && Sfx.Speaking)) Next();
+            if ((read += Time.unscaledDeltaTime) >= data.auto && !(recorded && Sfx.Speaking)) Continue();
             return;
         }
         else if (nameEntry != null && nameEntry.IsOpen)
@@ -442,16 +452,16 @@ public class DialogueSystem : MonoBehaviour
             if (name == null) return;
             HeroName.Set(name);
             nameEntry.Close();
-            Next();
+            Continue();
         }
         else if (choicePanel != null && choicePanel.gameObject.activeSelf)
         {
-            int count = Mathf.Min(data.lines[line].choices.Length, choiceRows.Length);
+            int count = Mathf.Min(choices.Count, choiceRows.Length);
             if (GameInput.MenuUpPressed) { selected = (selected + count - 1) % count; Highlight(); Sfx.Play(Sound.MenuMove); }
             if (GameInput.MenuDownPressed) { selected = (selected + 1) % count; Highlight(); Sfx.Play(Sound.MenuMove); }
             if (GameInput.AdvancePressed) Choose(selected); // mouse uses the row buttons
         }
-        else if (GameInput.AdvancePressed || GameInput.ClickPressed) Next();
+        else if (GameInput.AdvancePressed || GameInput.ClickPressed) Continue();
 
         Arrow.anchoredPosition = (thinking ? thoughtArrowHome : arrowHome) + Vector2.down * (Mathf.Repeat(Time.unscaledTime, 0.6f) < 0.3f ? 0f : 2f);
     }
@@ -480,7 +490,7 @@ public class DialogueSystem : MonoBehaviour
     void SpeakLine()
     {
         Sfx.Hush();
-        var clip = Sfx.Recording(data.name, line);
+        var clip = Sfx.Recording(data.id, line.number);
         recorded = clip != null;
         pace = 1f;
         if (!recorded) return;

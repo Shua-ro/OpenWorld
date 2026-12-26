@@ -1,33 +1,27 @@
 # Every spoken line of the game -> LINES.csv: what to record, in the order of the story, and what the file must be called.
-# Run again after a recording is added or a conversation is rebuilt: py Tools/Voice/lines.py
+# Run again after a recording is added or a talk is changed: py Tools/Voice/lines.py
 import csv, glob, os, re
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..",".."); os.chdir(R)
-D="Assets/_Project/Dialogue/"; V="Assets/_Project/Resources/Voice/"
-faces={}
-for m in glob.glob("Assets/_Project/Art/**/*.png.meta",recursive=True):
-    t=open(m,encoding="utf8").read()
-    if "Swordsman_" not in t and "Elda_" not in t: continue
-    g=re.search(r"guid: (\w+)",t).group(1)
-    for n,i in re.findall(r"name: (\S+)\n(?:.*\n)*?\s+internalID: (-?\d+)",t): faces[g,i]=n
-def unquote(x):
-    x=re.sub(r"\n\s+"," ",x).strip()
-    if x[:1]=='"': return re.sub(r"\\u([0-9A-Fa-f]{4})|\\x([0-9A-Fa-f]{2})|\\(.)",lambda m:chr(int(m[1] or m[2],16)) if m[1] or m[2] else {"n":"\n","t":" "}.get(m[3],m[3]),x[1:-1])
-    return x[1:-1].replace("''","'") if x[:1]=="'" else x
+D="Assets/_Project/Dialogue/Resources/Talks/"; V="Assets/_Project/Resources/Voice/"
 plain=lambda x:re.sub(r"\s+"," ",re.sub(r"</?i>|\*","",x)).strip()
 script="".join(plain(open(f,encoding="utf8").read())+" " for f in("Clearing_Script.md","Ashford_Script.md"))
 talks=[]
-for f in glob.glob(D+"**/*.asset",recursive=True):
-    t=open(f,encoding="utf8").read().replace("\r",""); name=os.path.basename(f)[:-6]; rows=[]
-    for b in re.split(r"\n  - speaker:",t)[1:]:
-        who=b.split("\n")[0].strip().strip("'\""); p=re.search(r"portrait: \{fileID: (-?\d+), guid: (\w+)",b)
-        w=plain(unquote(re.search(r"    text: ((?:.*\n)(?:      .*\n|\n)*)",b).group(1)))
-        rows.append((who,faces.get((p[2],p[1]),"") if p else "",w))
-    at=min([script.find(w) for _,_,w in rows if len(w)>7 and script.find(w)>=0] or [10**9])
-    talks.append((at,name,rows))
-# Voice only, no words on the screen: started by a scene itself.
-talks.append((min(a for a,n,_ in talks if n=="Clearing_Level")+1,"Clearing_AfterScreen",[("You","","(Slimes, XP, a window floating in my face... either I'm in a game, or I really need to sleep more.)"),("You","","(Ow. ...Okay, pinching myself hurts. So it's not the sleep.)")]))
-for name,rows in (("Ashford_9_Entrance",[("You","","(...It's cold.)"),("Elda","","It looks like an E."),("You","","It always does."),("Elda","","Then lead the way. You claim to know this place.")]),("Ashford_10_Fight",[("You","","(Sorry, Elda. I have to beat this one alone.)")])):
-    talks.append((script.find(rows[0][2]),name,rows)) # subtitles, from DungeonStory.cs
+people=sorted((l.split("|")[0].strip() for l in open(D+"People.txt",encoding="utf8") if l.strip() and l[0]!="#"),key=len,reverse=True)
+faces=dict(re.findall(r"(?m)^(\w[^|\n]*?) \|.*?faces (\w+)",open(D+"People.txt",encoding="utf8").read()))
+for f in glob.glob(D+"*/*.txt"): # the format: Tools/Dialogue_System/RULES.md
+    for block in re.split(r"(?m)^== ",open(f,encoding="utf8").read().replace("\r",""))[1:]:
+        head,*body=block.split("\n"); name=os.path.basename(f)[:-4]+"_"+head.strip(); rows=[]
+        if "@summary" in body: continue
+        for l in body:
+            if l[:1] in (" ","\t") and l.strip() and rows: rows[-1][2]=plain(rows[-1][2]+" "+l)
+            elif l and l[0] not in "#@- \t":
+                left,w=l.split(":",1); who=next(p for p in people if left==p or left.startswith((p+" ",p+"?")))
+                face=left[len(who):].lstrip("?").strip(); rows.append([who,faces[who]+"_"+face if face else "",plain(w)])
+        rows=[("" if who=="Narrator" else who,face,w) for who,face,w in rows]
+        at=min([script.find(w) for _,_,w in rows if len(w)>7 and script.find(w)>=0] or [10**9])
+        talks.append((at,name,rows))
+after=min(a for a,n,_ in talks if n=="Clearing_Level")+1 # said aloud after the blue screen
+talks=[(after if n=="Clearing_AfterScreen" else a,n,r) for a,n,r in talks]
 out=[]; have=set(os.path.splitext(x)[0] for x in os.listdir(V) if x.endswith((".mp3",".wav",".ogg"))) if os.path.isdir(V) else set()
 for at,name,rows in sorted(talks):
     for i,(who,face,w) in enumerate(rows):

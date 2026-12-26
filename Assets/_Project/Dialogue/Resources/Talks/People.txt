@@ -1,0 +1,8 @@
+# Who can speak, one row each. The first word is the name used in the talks.
+# shows = the name in the box ("shows nothing" = none), faces = whose pictures (Faces/), sound = Hero, Elda or Other,
+# silent = no letter sounds, colour = the name in a subtitle. Only the first is needed.
+You | faces Swordsman | sound Hero | colour 96C8F0
+Elda | faces Elda | sound Elda | colour F6A0B0
+Guard
+Stone | silent
+Narrator | shows nothing | silent

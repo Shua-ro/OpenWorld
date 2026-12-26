@@ -1,0 +1,40 @@
+place: The clearing
+time: The first night: he wakes up, the blue screen, the warp stone
+
+== Wake
+You confused: (...Where am I?)
+
+== Look
+You serious: (...)
+
+== Mist
+You shocked: (Ngh...! I can't see.)
+
+== Carved
+You confused: (Something's carved into the ground.)
+You serious: (...The end of what?)
+
+== Screen
+You shocked: (...!)
+
+== Level
+You shocked: (A level...? Wait. Don't tell me...)
+
+# said aloud over the game, some seconds after the blue screen
+== AfterScreen
+@subtitle alone
+@voiced
+You: (Slimes, XP, a window floating in my face...
+   either I'm in a game, or I really need to sleep more.)
+You: (Ow. ...Okay, pinching myself hurts.
+   So it's not the sleep.)
+
+== Stone
+You confused: (Something's written on this stone.)
+Stone: ASHFORD
+   Speak your name to pass.
+@askname
+You shocked: (The letters are glowing...)
+
+== Ashford
+You shocked: (Ashford... I know that name.)

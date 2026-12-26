@@ -1,0 +1,25 @@
+place: Elda's shop, then the gate of Ashford
+time: The morning: she takes the sword. Then in front of the gate
+
+== Sword
+You uneasy: (She's really going.)
+You awkward: Good luck.
+Elda teasing: You could come along.
+You puzzled: To fight?
+Elda teasing: To cheer for me. Or stay. There is more tea.
+
+== Gate
+You uneasy: Are you sure you want us to go in there?
+Elda determined: I do not need to defeat it. I need to see it.
+Elda teasing: And if it is an E, I will make you another cup.
+You serious: And if it's a D?
+Elda anxious: ...
+
+== Skip
+@summary
+Narrator: Elda only wants to see what is inside, not fight it. You ask what she will do if the gate really is a D. She has no answer.
+
+== Alone
+You uneasy: (Alone. It never said that before.)
+Elda unimpressed: What are you staring at?
+You serious: Nothing.

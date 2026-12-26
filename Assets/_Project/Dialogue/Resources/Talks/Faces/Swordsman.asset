@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7581d1b104ea58742bdff2f83f8d84fa, type: 3}
+  m_Name: Swordsman
+  m_EditorClassIdentifier: Assembly-CSharp::TalkFaces
+  faces:
+  - {fileID: -339133199, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
+  - {fileID: -168343407, guid: 60f8aeada9ef19f4fbbce279d2cc7246, type: 3}
+  - {fileID: -178936883, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
+  - {fileID: 1915168003, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
+  - {fileID: -658229838, guid: 60f8aeada9ef19f4fbbce279d2cc7246, type: 3}
+  - {fileID: 161044194, guid: 60f8aeada9ef19f4fbbce279d2cc7246, type: 3}
+  - {fileID: 983623532, guid: 60f8aeada9ef19f4fbbce279d2cc7246, type: 3}
+  - {fileID: -1824295317, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
+  - {fileID: 1494022933, guid: 60f8aeada9ef19f4fbbce279d2cc7246, type: 3}
+  - {fileID: -1309524497, guid: 60f8aeada9ef19f4fbbce279d2cc7246, type: 3}
+  - {fileID: 1889263131, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
+  - {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
+  - {fileID: -688363750, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
+  - {fileID: -797558296, guid: 60f8aeada9ef19f4fbbce279d2cc7246, type: 3}
+  - {fileID: -837601450, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
+  - {fileID: -1838112935, guid: 60f8aeada9ef19f4fbbce279d2cc7246, type: 3}
+  - {fileID: -259954524, guid: 60f8aeada9ef19f4fbbce279d2cc7246, type: 3}
+  - {fileID: -808879680, guid: 60f8aeada9ef19f4fbbce279d2cc7246, type: 3}
+  - {fileID: 1259284612, guid: 60f8aeada9ef19f4fbbce279d2cc7246, type: 3}
+  - {fileID: 1203291440, guid: 60f8aeada9ef19f4fbbce279d2cc7246, type: 3}

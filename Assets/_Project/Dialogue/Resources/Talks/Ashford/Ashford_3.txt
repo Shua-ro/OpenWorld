@@ -1,0 +1,18 @@
+place: Ashford, the square
+time: First evening: the blocked word and the guard
+
+== Word
+You serious: From a ■■■■.
+Elda unimpressed: From a what?
+You puzzled: (The word won't come out.)
+Elda cold: Who sent you?
+
+== Guard
+@mark turn
+Guard: Everything all right, miss?
+Elda polite_smile: Perfectly. He is lost.
+You deadpan: Very.
+
+== Question
+Elda cold: I asked you a question.
+You serious: Nobody. I just got here.

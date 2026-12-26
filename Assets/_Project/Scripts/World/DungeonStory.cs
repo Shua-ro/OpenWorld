@@ -14,18 +14,7 @@ public class DungeonStory : StoryScene
     /// <summary>The video was seen; he is alone with the boss.</summary>
     public const string Over = "Ashford_BossVideo";
 
-    // Not in a box, so not in Dialogue/. The recordings are Resources/Voice/Ashford_9_Entrance_1 to _5 and Ashford_10_Fight_1; Tools/Voice/lines.py has the words too.
-    static readonly (bool his, string words)[] Entrance =
-    {
-        (true, "(...It's cold.)"),
-        (false, "It looks like an E."),
-        (true, "It always does."),
-        (false, "Then lead the way. You claim to know this place."),
-    };
-    const string FightLine = "(Sorry, Elda. I have to beat this one alone.)";
     const string Video = "Videos/BossRoom"; // in Resources
-
-    static readonly Color32 HisColor = new(150, 200, 240, 255), HerColor = new(246, 160, 176, 255);
 
     public BossRoom room;
     public NpcSprite elda;
@@ -36,7 +25,6 @@ public class DungeonStory : StoryScene
     public float near = 3.5f;
     [Tooltip("Where he stands after the video.")]
     public Vector2 insideRoom;
-    public DialogueData doorTalk;
 
     bool playing; // Running is for all story scenes
     bool ahead;   // she is at the door
@@ -54,6 +42,7 @@ public class DungeonStory : StoryScene
         ahead = StoryFlags.Has(Entered);
         Her.position = ahead ? atDoor : atEntrance;
         Her.gameObject.SetActive(Due);
+        if (Due) Talks.Prepare("Ashford_9", "Ashford_10");
         room.HoldDoor(Due); // it opens after their talk
     }
 
@@ -107,24 +96,22 @@ public class DungeonStory : StoryScene
     {
         while (Busy) yield return null;
         yield return new WaitForSeconds(1.5f);
-        for (int i = 0; i < Entrance.Length; i++)
+        var talk = Talks.Get("Ashford_9_Entrance");
+        for (int i = 0; i < talk?.lines.Count; i++)
         {
             while (Busy) yield return null;
-            Speak("Ashford_9_Entrance", i, Entrance[i].his, Entrance[i].words);
+            Subtitle.Say(talk, i);
             while (Subtitle.Showing) yield return null;
             yield return new WaitForSeconds(0.5f);
         }
         StoryFlags.Set(Entered); // only now: closed halfway, they talk again
     }
 
-    static void Speak(string talk, int line, bool his, string words) =>
-        Subtitle.Say(Sfx.Recording(talk, line), words, his ? HeroName.Speaker : "Elda", his ? HisColor : HerColor, thought: words.StartsWith("("));
-
     IEnumerator AtTheDoor()
     {
         Hero.Movement.Lead(Vector2.zero);
         Hero.Movement.Face(atDoor - (Vector2)Hero.transform.position);
-        yield return Say(doorTalk);
+        yield return Say("Ashford_9_Door");
         yield return Silence(1.2f); // he doesn't answer
         yield return room.OpenDoor();
         yield return Wait(0.6f);
@@ -145,7 +132,7 @@ public class DungeonStory : StoryScene
         CameraFollow.SnapAll();
         StoryFlags.Set(Over);
         GiveBack();
-        Speak("Ashford_10_Fight", 0, true, FightLine); // as soon as the video ends, over the start of the fight
+        Subtitle.Say(Talks.Get("Ashford_10_Fight"), 0); // as soon as the video ends, over the start of the fight
         yield return ScreenFade.To(0f, 0.4f);
     }
 

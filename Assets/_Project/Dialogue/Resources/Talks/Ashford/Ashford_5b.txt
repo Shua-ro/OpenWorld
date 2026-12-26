@@ -1,0 +1,31 @@
+place: Elda's shop
+time: First evening: he proves it with the lamp. Locked: when he tries the door afterwards
+
+== Prove
+Elda cold: Anyone can learn a name. Prove it. Tell me something a stranger could not know.
+You serious: The crooked lamp outside. Two flickers, then it dies. Should be about now.
+
+== Burns
+Elda unimpressed: That lamp has burned every night since I came h--
+
+== What
+Elda stunned: ...What are you?
+You half_smile: You're overthinking it.
+You awkward: (That sounded cooler in my head.)
+
+== Case
+Elda commanding: In any case. That name does not leave this room.
+You serious: What do I call you, then?
+Elda unimpressed: "Miss". Like everyone else.
+Narrator: She looks him over, from the hoodie down to the socks, the way one looks at a beggar who has wandered in.
+
+== Touch
+Elda commanding: Do not touch anything.
+
+== Locked
+Elda unimpressed: It is locked.
+You deadpan: (Of course it is.)
+
+== Skip
+@summary
+Narrator: To prove you know this place, you tell her the crooked lamp outside is about to go out. It does. Now she takes you seriously. Nobody else may hear her name.

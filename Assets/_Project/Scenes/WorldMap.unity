@@ -62420,18 +62420,12 @@ MonoBehaviour:
   wordsEdge: {fileID: 503723514}
   unlit: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   smoke: {fileID: 2100000, guid: b6174e6b1fb0e5c4dafa4cf068f3f6a2, type: 2}
-  wakeTalk: {fileID: 11400000, guid: a1c5b0b7013881b44980808a15ffcfb6, type: 2}
-  lookTalk: {fileID: 11400000, guid: be0cba822f4c63a42852ef8dfd89c740, type: 2}
-  mistTalk: {fileID: 11400000, guid: fff29b51cf01af941ad03e10ea58033c, type: 2}
-  carvedTalk: {fileID: 11400000, guid: a570cf8c07e31824c9ea8bd4a2807b8f, type: 2}
   rock: {fileID: 846492709}
   rockEmpty: {fileID: -519743045, guid: e6bf56c57cfb50847824fc82db0d9313, type: 3}
   firstGroup: {fileID: 95780571}
   restGroup: {fileID: 797610346}
   levelScreen: {fileID: 569449104}
   screenBox: {fileID: 569449103}
-  shockTalk: {fileID: 11400000, guid: 076ea2805d1fc4149bec07c324f50e16, type: 2}
-  levelTalk: {fileID: 11400000, guid: 219978d0b166b894e9ec91d654af8a0f, type: 2}
   screenTitle: LEVEL UP
   screenLines:
   - You are now level 2.
@@ -62439,8 +62433,6 @@ MonoBehaviour:
   stone: {fileID: 601010830}
   stoneGlow: {fileID: 1342934014}
   stoneLight: {fileID: 1427074208}
-  stoneTalk: {fileID: 11400000, guid: dc67ffa4c6e0bbb4aa037826a892d253, type: 2}
-  ashfordTalk: {fileID: 11400000, guid: c70a47efde507924f9845715ce0b1262, type: 2}
   stoneAltarHere: {fileID: 1306467798}
   stoneZone: Village
   stoneAltar: Waypoint_ToRoad

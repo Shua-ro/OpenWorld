@@ -1,0 +1,25 @@
+place: Elda's shop
+time: First evening: he reads the notice about the gate
+
+== Notice
+Narrator: GATE OPEN. GRADE E.
+   Beginners welcome. Party of eight leaves at dawn.
+
+== When
+You puzzled: When was this?
+Elda sad: Nine days ago. Leave it.
+
+== Gate
+Elda cold: You knew about the lamp. What do you know about that gate?
+You serious: It's a way into a dungeon. Monsters inside, and a master at the end.
+You serious: The colour is the grade. F is the weakest, then E, then D. All the way up to S.
+Elda unimpressed: I did not ask for a lesson. Every child knows that.
+Elda commanding: I asked what is inside that one.
+
+== Bread
+Elda sad: The bakery still puts out bread for them. Eight loaves, every morning.
+
+# covers parts 6 and 7
+== Skip
+@summary
+Narrator: Eight people went into the gate nine days ago. None came back. Its colour says grade E, but you know the boss is a D. One of them had asked Elda if it was safe, and she said yes. So she is going in at first light.

@@ -1,0 +1,22 @@
+place: Elda's shop
+time: First evening: the tea
+
+== Tea
+Elda polite_smile: You look cold. Drink.
+You serious: (In the game, her tea restores your health.)
+
+== Poison
+Elda polite_smile: How is it?
+You disgust: Bitter.
+Elda sweet_smile: That would be the poison.
+You deadpan: (She's insane.)
+Elda cold: You have until morning, and I have the antidote. Where did you hear that name?
+You awkward: The stone outside. It showed me.
+Elda unimpressed: I sell stones. They do not talk.
+You serious: Fine. I know you. You've never met me. I'd tell you how, but the word won't come out.
+Elda unimpressed: You are dying, and that is your answer?
+You serious: It's the true one.
+
+== Skip
+@summary
+Narrator: Elda locks the door and gives you tea. Then she says it was poisoned. You get the antidote if you tell her where you heard her name. You can't explain it.

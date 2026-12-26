@@ -35,7 +35,6 @@ public class ClearingScene : StoryScene
     public Light2D wordsLight;     // moonlight on them
     public SpriteRenderer wordsEdge; // a pale line around them, so they can be read at night
     public Material unlit, smoke;
-    public DialogueData wakeTalk, lookTalk, mistTalk, carvedTalk;
 
     [Header("Sword and slimes")]
     public SpriteRenderer rock;
@@ -45,7 +44,6 @@ public class ClearingScene : StoryScene
     [Header("The blue screen at level 2")]
     public LevelScreen levelScreen;
     public ScreenBox screenBox;
-    public DialogueData shockTalk, levelTalk;
     public string screenTitle;
     public string[] screenLines;
 
@@ -53,7 +51,6 @@ public class ClearingScene : StoryScene
     public Transform stone;
     public SpriteRenderer stoneGlow;
     public Light2D stoneLight;
-    public DialogueData stoneTalk, ashfordTalk;
     public Waypoint stoneAltarHere;  // at its foot; does the work once he has been to Ashford
     public string stoneZone = "Village", stoneAltar = "Waypoint_ToRoad";
 
@@ -93,6 +90,7 @@ public class ClearingScene : StoryScene
         if (!Has(Slimes)) StoryFlags.Set(ScreenComes);
         else if (!Has(ScreenComes)) StoryFlags.Set(ScreenSeen);
 
+        if (!Has(Done)) Talks.Prepare("Clearing");
         waker.enabled = false;
         groundText.enabled = Has(Awake_);
         LightWords();
@@ -190,9 +188,9 @@ public class ClearingScene : StoryScene
         Waypoint.MovePlayer(spawn.position);
         yield return FadeCircle();
         yield return Show((0, 0.8f), (1, 0.8f), (0, 0.12f), (1, 0.6f), (2, 0.15f), (3, 0.6f));
-        yield return Say(wakeTalk);
+        yield return Say("Clearing_Wake");
         yield return Show((5, 0.8f), (3, 0.8f), (4, 0.12f), (3, 0.3f));
-        yield return Say(lookTalk);
+        yield return Say("Clearing_Look");
         yield return Show((6, 0.18f), (7, 0.2f), (8, 0.3f));
 
         mist = new GameObject("Mist").AddComponent<MistVfx>();
@@ -202,7 +200,7 @@ public class ClearingScene : StoryScene
         StartCoroutine(PushIn(4.4f));
         yield return mist.CloseIn(4.4f);
         LetGoOfCamera(); // nobody can see it now
-        yield return Say(mistTalk);
+        yield return Say("Clearing_Mist");
         yield return Wait(0.6f);
         Vector3 words = groundText.transform.position;
         yield return mist.Slash(words + new Vector3(-1.6f, 0f), 62f);
@@ -213,7 +211,7 @@ public class ClearingScene : StoryScene
         yield return mist.TearApart(1.1f);
         Destroy(mist.gameObject);
         yield return Wait(0.5f);
-        yield return Say(carvedTalk);
+        yield return Say("Clearing_Carved");
 
         StopRunning();
         StoryFlags.Set(Awake_); // only now: a save made before starts from the beginning
@@ -351,16 +349,11 @@ public class ClearingScene : StoryScene
 
     const float BeforeHeSpeaks = 7f, BeforeThePinch = 5f;
 
-    static readonly string[] ThoughtAloud =
-    {
-        "Slimes, XP, a window floating in my face...\neither I'm in a game, or I really need to sleep more.",
-        "Ow. ...Okay, pinching myself hurts.\nSo it's not the sleep.",
-    };
-
     // His voice with a subtitle, and the game goes on. A talk that opens meanwhile stops it.
     IEnumerator ThinksAloud()
     {
-        for (int line = 0; line < ThoughtAloud.Length; line++)
+        var talk = Talks.Get("Clearing_AfterScreen");
+        for (int line = 0; line < talk?.lines.Count; line++)
         {
             // The second wait starts when the first recording has ended.
             for (float t = 0f; t < (line == 0 ? BeforeHeSpeaks : BeforeThePinch); t = Sfx.Speaking ? 0f : t + Time.unscaledDeltaTime)
@@ -368,9 +361,8 @@ public class ClearingScene : StoryScene
                 if (Running || RespawnManager.IsDying || Zones.Travelling || DialogueSystem.Instance.IsOpen) yield break;
                 yield return null;
             }
-            var voice = Sfx.Recording("Clearing_AfterScreen", line);
-            if (voice == null) yield break; // not recorded yet
-            Subtitle.Say(voice, ThoughtAloud[line], thought: true);
+            if (Sfx.Recording(talk.id, line) == null) yield break; // not recorded yet
+            Subtitle.Say(talk, line);
         }
     }
 
@@ -382,9 +374,9 @@ public class ClearingScene : StoryScene
         if (RespawnManager.IsDying) yield break;
         GamePause.Request(this);
         yield return levelScreen.Open();
-        yield return Say(shockTalk);
+        yield return Say("Clearing_Screen");
         yield return screenBox.Play(screenTitle, screenLines);
-        yield return Say(levelTalk);
+        yield return Say("Clearing_Level");
         yield return levelScreen.Close();
     }
 
@@ -468,7 +460,7 @@ public class ClearingScene : StoryScene
         TipBox.Hide();
         GamePause.Request(this);
         if (Hero.Movement != null) Hero.Movement.Halt(false);
-        yield return Say(stoneTalk);
+        yield return Say("Clearing_Stone");
 
         // The light covers him.
         Sfx.Play(Sound.Travel);
@@ -481,7 +473,7 @@ public class ClearingScene : StoryScene
             yield return null;
         }
         HideHero();
-        yield return Say(ashfordTalk);
+        yield return Say("Clearing_Ashford");
 
         StoryFlags.Set(Done);
         var carried = new List<SpriteRenderer>(hidden);

@@ -1,0 +1,97 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+/// <summary>
+/// Every talk by its id. The id says where it is: Ashford_5_Tea is "Tea" in Talks/Ashford/Ashford_5.txt. A file is read when somebody first
+/// asks for it and then kept.
+/// </summary>
+public static class Talks
+{
+    static readonly Dictionary<string, TalkParser.File> files = new();
+    static readonly Dictionary<string, Dictionary<string, Sprite>> faces = new();
+    static Dictionary<string, Person> people;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay() => Forget();
+
+    /// <summary>Reads everything again when it is asked for: a text file was changed.</summary>
+    public static void Forget()
+    {
+        files.Clear();
+        faces.Clear();
+        people = null;
+    }
+
+    static Dictionary<string, Person> Everybody
+    {
+        get
+        {
+            if (people != null) return people;
+            var problems = new List<TalkParser.Problem>();
+            people = TalkParser.People(Resources.Load<TextAsset>("Talks/People").text, problems);
+            foreach (var p in problems) Debug.LogError("[Talks] " + p);
+            return people;
+        }
+    }
+
+    /// <summary>All talks of one file, or null if there is no such file.</summary>
+    public static TalkParser.File FileOf(string name)
+    {
+        if (files.TryGetValue(name, out var file)) return file;
+        var text = Resources.Load<TextAsset>($"Talks/{name.Split('_')[0]}/{name}");
+        if (text != null)
+        {
+            file = TalkParser.Read(name, text.text, Everybody);
+            foreach (var p in file.problems) Debug.LogError("[Talks] " + p);
+            Resources.UnloadAsset(text);
+        }
+        return files[name] = file;
+    }
+
+    /// <summary>Exactly this one. Null, and an error in the Console, if it doesn't exist.</summary>
+    public static Talk Get(string id)
+    {
+        var talk = Of(id)?.Find(t => t.id == id);
+        if (talk == null) Debug.LogError($"[Talks] There is no talk \"{id}\".");
+        return talk;
+    }
+
+    /// <summary>The version to play now: the last one of Baker, Baker-Gate, Baker-Night... whose conditions hold. Null = nothing to say.</summary>
+    public static Talk Pick(string id)
+    {
+        var versions = Of(id)?.FindAll(t => t.id == id || t.id.StartsWith(id + "-"));
+        if (versions == null || versions.Count == 0) { Debug.LogError($"[Talks] There is no talk \"{id}\"."); return null; }
+        return versions.FindLast(t => t.Fits);
+    }
+
+    static List<Talk> Of(string id)
+    {
+        int cut = string.IsNullOrEmpty(id) ? -1 : id.LastIndexOf('_');
+        return cut < 0 ? null : FileOf(id[..cut])?.talks;
+    }
+
+    /// <summary>The words of a summary.</summary>
+    public static string Words(string id) => Get(id)?.lines[0].text ?? "";
+
+    /// <summary>While the screen is still dark: reads these files and loads the pictures of everybody in them.</summary>
+    public static void Prepare(params string[] names)
+    {
+        foreach (var name in names)
+            foreach (var line in FileOf(name)?.talks.SelectMany(t => t.lines) ?? Enumerable.Empty<TalkLine>())
+                if (line.face != "") FaceOf(line);
+    }
+
+    /// <summary>The picture of a line, or null.</summary>
+    public static Sprite FaceOf(TalkLine line)
+    {
+        string whose = line.person.faces;
+        if (line.face == "" || string.IsNullOrEmpty(whose)) return null;
+        if (!faces.TryGetValue(whose, out var all))
+        {
+            var file = Resources.Load<TalkFaces>("Talks/Faces/" + whose);
+            faces[whose] = all = file == null ? new Dictionary<string, Sprite>() : file.faces.Where(f => f != null).ToDictionary(f => f.name);
+        }
+        return all.TryGetValue(whose + "_" + line.face, out var face) ? face : null;
+    }
+}

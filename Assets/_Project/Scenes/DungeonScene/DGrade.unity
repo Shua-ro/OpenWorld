@@ -39388,7 +39388,6 @@ MonoBehaviour:
   atDoor: {x: 34.9, y: 28.2}
   near: 3.5
   insideRoom: {x: 36, y: 34.2}
-  doorTalk: {fileID: 11400000, guid: 7c4e5a0cb3105314fbb9f951dabf9140, type: 2}
 --- !u!4 &1262933623
 Transform:
   m_ObjectHideFlags: 0

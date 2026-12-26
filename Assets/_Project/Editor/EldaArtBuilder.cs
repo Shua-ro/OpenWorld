@@ -36,21 +36,7 @@ public static class EldaArtBuilder
     static readonly string[] EldaFaces12 = { "polite_smile", "sweet_smile", "cold", "stunned", "unimpressed", "commanding", "sad", "determined", "embarrassed", "teasing", "anxious", "upset" };
     static readonly string[] HeroFaces12 = { "tired", "puzzled", "deadpan", "stunned", "disgust", "half_smile", "awkward", "sorrow", "wonder", "focus", "uneasy", "smile" };
     const string PrefabPath = "Assets/_Project/Prefabs/Npc.prefab";
-    const string Dialogue = "Assets/_Project/Dialogue/";
-
-    // The old conversations (her dropped story, not used). One face per line, in order: the Swordsman's for lines by "You", otherwise Elda's.
-    static readonly Dictionary<string, string[]> Faces = new Dictionary<string, string[]>
-    {
-        ["Elda_Arrival"] = new[] { "shocked", "shocked", "confused", "worried", "confused", "worried" },
-        ["Elda_Hurry"] = new[] { "worried" },
-        ["Elda_EquipTip"] = new[] { "shop_smile", "shop_smile" },
-        ["Elda_AfterFight"] = new[]
-        {
-            "shocked", "serious", "shop_smile", "awkward_laugh", "frozen_smile", "worried", "resolute", "reluctant_smile",
-            "shop_smile", "shop_smile", "shop_smile", "serious", "worried", "shop_smile", "serious", "shop_smile",
-        },
-        ["Elda_Idle"] = new[] { "shop_smile" },
-    };
+    const string TalkFacesFolder = "Assets/_Project/Dialogue/Resources/Talks/Faces/";
 
     [MenuItem("Tools/OpenWorld/Build Elda Art")]
     static void Build()
@@ -82,15 +68,9 @@ public static class EldaArtBuilder
         PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
         PrefabUtility.UnloadPrefabContents(root);
 
-        // ---- the portraits on her conversations
-        foreach (var name in Faces.Keys)
-        {
-            var d = AssetDatabase.LoadAssetAtPath<DialogueData>(Dialogue + name + ".asset");
-            if (d == null) { Debug.LogError("Build Elda Art: missing " + Dialogue + name + ".asset"); continue; }
-            SetPortraits(d, name);
-        }
+        RefreshTalkFaces();
         AssetDatabase.SaveAssets();
-        Debug.Log("Elda art built: 10 frames, her faces and the hero's, Npc prefab and old conversations updated.");
+        Debug.Log("Elda art built: 10 frames, her faces and the hero's, Npc prefab updated.");
     }
 
     /// <summary>Her three pictures of one side ("front", "side", "back"): idle, breathe, blink.</summary>
@@ -111,6 +91,7 @@ public static class EldaArtBuilder
               SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true);
         Slice(Hero12, HeroFaces12.Select((f, i) => ("Swordsman_" + f, new Rect(i % 6 * 448, i < 6 ? 448 : 0, 448, 448))).ToList(),
               SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true);
+        RefreshTalkFaces();
         Debug.Log("[Faces] The 12 faces of Elda and of the hero are cut.");
     }
 
@@ -120,22 +101,26 @@ public static class EldaArtBuilder
         File.Copy(HeroSource, HeroPath, true);
         Slice(HeroPath, HeroFaces.Select((f, i) => ("Swordsman_" + f, new Rect(i % 4 * 400, i < 4 ? 400 : 0, 400, 400))).ToList(),
               SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true, maxSize: 2048);
+        RefreshTalkFaces();
         Debug.Log("[Faces] Hero faces installed.");
     }
 
-    /// <summary>Puts the faces from the list above on the lines of a conversation.</summary>
-    public static void SetPortraits(DialogueData data, string name)
+    /// <summary>One asset per person with all their faces, for the talks. New faces: cut them, add their picture to AllFaces, run this.</summary>
+    [MenuItem("Tools/OpenWorld/Refresh Talk Faces")]
+    public static void RefreshTalkFaces()
     {
-        string[] faces = Faces[name];
-        if (faces.Length != data.lines.Length) { Debug.LogError($"{name} has {data.lines.Length} lines but {faces.Length} faces in EldaArtBuilder.Faces."); return; }
-        var sprites = AllFaces();
-        for (int i = 0; i < faces.Length; i++)
+        Directory.CreateDirectory(TalkFacesFolder);
+        AssetDatabase.Refresh();
+        foreach (var person in AllFaces().Values.GroupBy(f => f.name.Split('_')[0]))
         {
-            string face = (data.lines[i].speaker == "You" ? "Swordsman_" : "Elda_") + faces[i];
-            if (sprites.TryGetValue(face, out var sprite)) data.lines[i].portrait = sprite;
-            else Debug.LogWarning($"{name}: no picture {face} yet. Run Build Elda Art.");
+            string path = TalkFacesFolder + person.Key + ".asset";
+            var file = AssetDatabase.LoadAssetAtPath<TalkFaces>(path);
+            if (file == null) { file = ScriptableObject.CreateInstance<TalkFaces>(); AssetDatabase.CreateAsset(file, path); }
+            file.faces = person.OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray();
+            EditorUtility.SetDirty(file);
         }
-        EditorUtility.SetDirty(data);
+        AssetDatabase.SaveAssets();
+        Talks.Forget();
     }
 
     internal static void Slice(string path, List<(string name, Rect rect)> frames, SpriteAlignment alignment, Vector2 pivot, bool smooth = false, int ppu = 32, int maxSize = 4096)

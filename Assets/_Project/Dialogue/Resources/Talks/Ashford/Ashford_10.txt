@@ -1,0 +1,7 @@
+place: The boss room
+time: After the video, over the start of the fight
+
+== Fight
+@subtitle
+@voiced
+You: (Sorry, Elda. I have to beat this one alone.)

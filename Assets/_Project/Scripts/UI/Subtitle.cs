@@ -36,11 +36,17 @@ public class Subtitle : MonoBehaviour
         if (instance != null) instance.left = 0f;
     }
 
-    public static void Say(AudioClip voice, string text, string speaker, Color32 color, bool thought = false) =>
-        Say(voice, $"<color=#{ColorUtility.ToHtmlStringRGB(color)}>{speaker}</color>  {text}", text.Length, thought);
-
-    /// <summary>thought = he only thinks it: the voice sounds like it.</summary>
-    public static void Say(AudioClip voice, string text, bool thought = false) => Say(voice, text, text.Length, thought);
+    /// <summary>One line of a talk with @subtitle (line from 0), with its recording. "alone": no name and no brackets, he talks to himself.</summary>
+    public static void Say(Talk talk, int line)
+    {
+        if (talk == null || line >= talk.lines.Count) return;
+        var l = talk.lines[line];
+        string words = HeroName.Fill(l.text);
+        if (talk.alone && l.IsThought) words = words[1..^1];
+        string name = l.person.IsHero ? HeroName.Speaker : l.unknown ? "???" : l.person.shows;
+        string shown = talk.alone || name == "" ? words : $"<color=#{ColorUtility.ToHtmlStringRGB(l.person.colour)}>{name}</color>  {words}";
+        Say(Sfx.Recording(talk.id, line), shown, words.Length, l.IsThought);
+    }
 
     static void Say(AudioClip voice, string text, int letters, bool thought)
     {

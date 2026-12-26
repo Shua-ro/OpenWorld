@@ -4174,7 +4174,6 @@ MonoBehaviour:
   - {fileID: 1473117743}
   secondsPerChar: 0.035
   choiceHighlight: {r: 1, g: 0.85, b: 0.55, a: 0.6}
-  fallbackDialogue: {fileID: 11400000, guid: e5b40bc294826ed4f9549790253aa304, type: 2}
 --- !u!114 &117986001
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -26,7 +26,7 @@ public class AshfordScene : StoryScene
         public string flag;          // he has had this thought
         public Rect at;              // the thing, on the ground
         public float near;           // his feet, so far from it
-        public DialogueData thought;
+        public string talkId;        // what he thinks there
     }
 
     [Header("1. The square")]
@@ -61,9 +61,6 @@ public class AshfordScene : StoryScene
     [Tooltip("The light over the picture halfway into the day.")] [Range(0f, 1f)] public float glare = 0.1f;
 
     [Header("Words")]
-    public DialogueData memoryTalk;
-    public DialogueData shockTalk;
-    public DialogueData voiceTalk, nameTalk, coldTalk, wordTalk, guardTalk, questionTalk, stoneTalk;
 
     const float Feet = 0.4375f;          // his root is this far over them
     const float Stride = 28f / 48f, StepSeconds = 0.12f; // her walk: ground in one round of six
@@ -83,6 +80,7 @@ public class AshfordScene : StoryScene
         mine = Due || WaitsAtShop;
         if (!mine) return;
         Running = true; // before the screen fades in
+        if (Due) Talks.Prepare("Ashford_1", "Ashford_2", "Ashford_3", "Ashford_4");
         townspeople = FindObjectsByType<Townsperson>().Where(p => p.name == "Sprite").Select(p => p.transform.parent.gameObject).ToArray();
         if (!StoryFlags.Has(Met) && Missing() == 0) ShowTownspeople(false);
     }
@@ -153,7 +151,7 @@ public class AshfordScene : StoryScene
             Walks(false);
             Hero.Movement.Face(here.at.center - HisFeet);
             yield return Wait(0.45f);
-            yield return Say(here.thought);
+            yield return Say(here.talkId);
             StoryFlags.Set(here.flag);
             yield return Wait(0.25f);
         }
@@ -163,30 +161,30 @@ public class AshfordScene : StoryScene
         yield return Wait(crowdGoesQuiet * 0.4f);
         yield return Memory();
         yield return Wait(silenceAfter);
-        yield return Say(shockTalk);
+        yield return Say("Ashford_1_Shock");
         yield return Wait(1.6f);
 
         // 2. The woman. He doesn't turn around until she speaks of the lamp.
-        yield return Say(voiceTalk);
+        yield return Say("Ashford_2_Elda");
         yield return Wait(0.9f);
         Hero.Movement.Face(ToHer);
         yield return Wait(0.9f);
-        yield return Say(nameTalk);
+        yield return Say("Ashford_2_Name");
         yield return Wait(1f);
         yield return StepClose();
         yield return Wait(0.35f);
-        yield return Say(coldTalk);
+        yield return Say("Ashford_2_Cold");
         yield return Wait(0.7f);
 
         // 3. The blocked word
-        yield return Say(wordTalk);
+        yield return Say("Ashford_3_Word");
         yield return Wait(0.5f);
         yield return TheGuard();
-        yield return Say(questionTalk);
+        yield return Say("Ashford_3_Question");
         yield return Wait(1f);
 
         // 4. Why she listens
-        yield return Say(stoneTalk);
+        yield return Say("Ashford_4_Stone");
         yield return Wait(0.3f);
     }
 
@@ -222,7 +220,7 @@ public class AshfordScene : StoryScene
 
         float until = Time.unscaledTime + dayStays;
         yield return Wait(thoughtAfter);
-        yield return Say(memoryTalk); // goes on by itself
+        yield return Say("Ashford_1_Memory"); // goes on by itself
         while (Time.unscaledTime < until - crowdFirst) yield return null;
 
         // Back: the sound first, then the people, then the light. She is there when it is night again.
@@ -302,9 +300,9 @@ public class AshfordScene : StoryScene
         Vector2 toHim = guard.transform.position - Her.position;
         Turn(toHim.x > 0f ? guardLeft : guardRight);
         yield return Wait(0.7f);
-        yield return Say(guardTalk, line =>
+        yield return Say("Ashford_3_Guard", mark =>
         {
-            if (line != 0) return;
+            if (mark != "turn") return;
             elda.look = toHim;
             Hero.Movement.Face(guard.transform.position - Hero.transform.position);
         }, guard.transform);

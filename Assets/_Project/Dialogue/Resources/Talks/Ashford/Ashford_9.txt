@@ -1,0 +1,18 @@
+place: The dungeon behind the gate
+time: Just inside, and at the door of the boss room
+
+== Entrance
+@subtitle
+@voiced
+You: (...It's cold.)
+Elda: It looks like an E.
+You: It always does.
+Elda: Then lead the way. You claim to know this place.
+
+== Door
+Elda determined: This must be the boss room.
+Elda sad: Eight people came in here, and we have not found one of them.
+You serious: One look. Then you leave.
+Elda unimpressed: And you?
+You uneasy: ...
+Elda anxious: ...Are you planning to die?

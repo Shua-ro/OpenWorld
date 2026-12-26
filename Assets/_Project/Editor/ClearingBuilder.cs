@@ -18,8 +18,7 @@ using UnityEngine.Tilemaps;
 /// </summary>
 public static class ClearingBuilder
 {
-    const string Source = "Tools/Redesign/Clearing/", Art = "Assets/_Project/Art/World/Clearing/", Talks = "Assets/_Project/Dialogue/";
-    const string Faces = "Assets/_Project/Art/Character/Portraits/Swordsman_Faces.png";
+    const string Source = "Tools/Redesign/Clearing/", Art = "Assets/_Project/Art/World/Clearing/";
     const string ScreenSource = "Tools/Redesign/Level_Screen/", ScreenArt = "Assets/_Project/Art/World/LevelScreen/";
 
     static Dictionary<string, Vector3> kept;
@@ -100,8 +99,6 @@ public static class ClearingBuilder
         s.screenBox.box = Bordered("Screen_Box", new Vector4(24, 24, 24, 24));
         s.screenBox.divider = Bordered("Screen_Divider", new Vector4(8, 0, 8, 0));
         s.screenBox.font = AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>("Assets/_Project/Fonts/Pixel/monogram (Pixel).asset");
-        s.shockTalk = Talk("Clearing_Screen", ("shocked", "(...!)"));
-        s.levelTalk = Talk("Clearing_Level", ("shocked", "(A level...? Wait. Don't tell me...)"));
         s.screenTitle = "LEVEL UP";
         s.screenLines = new[] { "You are now level 2.", "Spend your skill point." };
 
@@ -143,13 +140,6 @@ public static class ClearingBuilder
         Light(lights, "RockLight", s.rock.transform.position + Vector3.up * 0.5f, new Color(0.8f, 0.82f, 1f), 0.6f, 3.2f);
 
         // ---- conversations
-        s.wakeTalk = Talk("Clearing_Wake", ("confused", "(...Where am I?)"));
-        s.lookTalk = Talk("Clearing_Look", ("serious", "(...)"));
-        s.mistTalk = Talk("Clearing_Mist", ("shocked", "(Ngh...! I can't see.)"));
-        s.carvedTalk = Talk("Clearing_Carved", ("confused", "(Something's carved into the ground.)"), ("serious", "(...The end of what?)"));
-        s.stoneTalk = Talk("Clearing_Stone", ("confused", "(Something's written on this stone.)"),
-            (null, "ASHFORD\nSpeak your name to pass."), ("shocked", "(The letters are glowing...)"));
-        s.ashfordTalk = Talk("Clearing_Ashford", ("shocked", "(Ashford... I know that name.)"));
 
         MapSorting.Sort(scene);
         MapShadows.Props(scene);
@@ -297,22 +287,5 @@ public static class ClearingBuilder
         light.falloffIntensity = 0.6f;
         DungeonBuilder.SetLayers(light, SortingLayer.layers);
         return light;
-    }
-
-    // ------------------------------------------------------------ words
-
-    // A face = his thought. No face = the letters on the stone, after which he gives his name.
-    static DialogueData Talk(string name, params (string face, string text)[] lines)
-    {
-        string path = Talks + name + ".asset";
-        var d = AssetDatabase.LoadAssetAtPath<DialogueData>(path);
-        if (d == null) { d = ScriptableObject.CreateInstance<DialogueData>(); AssetDatabase.CreateAsset(d, path); }
-        var faces = AssetDatabase.LoadAllAssetsAtPath(Faces).OfType<Sprite>().ToDictionary(s => s.name);
-        d.mustFinish = true;
-        d.lines = lines.Select(l => l.face == null
-            ? new DialogueLine { speaker = "Stone", text = l.text, askName = true }
-            : new DialogueLine { speaker = "You", text = "<i>" + l.text + "</i>", portrait = faces["Swordsman_" + l.face] }).ToArray();
-        EditorUtility.SetDirty(d);
-        return d;
     }
 }

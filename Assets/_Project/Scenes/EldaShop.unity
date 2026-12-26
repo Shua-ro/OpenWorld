@@ -4745,28 +4745,6 @@ MonoBehaviour:
   heStarts: {x: 10.90625, y: 4.203125}
   heTalks: {x: 13.1875, y: 5.625}
   gateView: {fileID: -229306446, guid: c176b4bbd9096ee4ca59a12d2ea89960, type: 3}
-  teaTalk: {fileID: 11400000, guid: bf02e1571878d3e44add59f2c9c233f3, type: 2}
-  poisonTalk: {fileID: 11400000, guid: bc3a3867aaed15846b6150fe2546a771, type: 2}
-  proveTalk: {fileID: 11400000, guid: 6ec510e9599573f4487b8411c0c25656, type: 2}
-  burnsTalk: {fileID: 11400000, guid: 13e72913441b38d4097cee8dd371f1f2, type: 2}
-  whatTalk: {fileID: 11400000, guid: dfb6c4c6357a617409c3aca9379c25bb, type: 2}
-  caseTalk: {fileID: 11400000, guid: 7f2384ab514572546b8d509bbdb9d33d, type: 2}
-  touchTalk: {fileID: 11400000, guid: 6c6681d4b59f5244693b61e43463fc24, type: 2}
-  lockedTalk: {fileID: 11400000, guid: 7547899c7f82cbc4cae74abb2d510258, type: 2}
-  noticeText: {fileID: 11400000, guid: 9df45511036207b4bae5d3ccf39fc0bf, type: 2}
-  whenTalk: {fileID: 11400000, guid: bcfcd7eab129a9345be6244a4a3d9b1e, type: 2}
-  gateTalk: {fileID: 11400000, guid: 0c32b5e532bdfe840afc48a5dcdc5e54, type: 2}
-  breadTalk: {fileID: 11400000, guid: 5ce54cdb892844b44beb48432ad9bbfb, type: 2}
-  slimesTalk: {fileID: 11400000, guid: 60848e742932c66439fd72f88d8f08ab, type: 2}
-  safeTalk: {fileID: 11400000, guid: 4b0dea906e992df40a13d21e4060506c, type: 2}
-  leaveTalk: {fileID: 11400000, guid: 6c7c06bcc1d6c744a8f35388793a7e97, type: 2}
-  hourTalk: {fileID: 11400000, guid: 70961964c4afb284cb9d72078a7c54ea, type: 2}
-  darkTalks:
-  - {fileID: 11400000, guid: b6ed975dcd03d264f91104a4bb789c02, type: 2}
-  - {fileID: 11400000, guid: b6451a6c4a830994f8996431e3c438cb, type: 2}
-  - {fileID: 11400000, guid: 06a2ebdd88023fe49bf6ea423310709f, type: 2}
-  wokeTalk: {fileID: 11400000, guid: 754f28e0bbc786740a442ff25a73785f, type: 2}
-  swordTalk: {fileID: 11400000, guid: b962121b322075746bb3e45b75b6ccc8, type: 2}
 --- !u!1 &1332488001
 GameObject:
   m_ObjectHideFlags: 0

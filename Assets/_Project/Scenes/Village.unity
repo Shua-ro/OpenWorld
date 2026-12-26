@@ -4778,8 +4778,6 @@ MonoBehaviour:
   - 
   - "Reward:\t???"
   - "Failure:\t???"
-  gateTalk: {fileID: 11400000, guid: f3f4924c5363298459b4c1381fc69553, type: 2}
-  aloneTalk: {fileID: 11400000, guid: cc660fdb7d63d084fa0795e177387b4e, type: 2}
 --- !u!1 &551391457
 GameObject:
   m_ObjectHideFlags: 0
@@ -25111,7 +25109,7 @@ MonoBehaviour:
       width: 1.5799999
       height: 0.85999966
     near: 1.1
-    thought: {fileID: 11400000, guid: c53e0e85de02c34499d4621887edc9ed, type: 2}
+    talkId: Ashford_1_Well
   - flag: Ashford_SawBakery
     at:
       serializedVersion: 2
@@ -25120,7 +25118,7 @@ MonoBehaviour:
       width: 2.7999997
       height: 0.7999997
     near: 1.25
-    thought: {fileID: 11400000, guid: 3cdbe006e294a6744b02a37a31313b19, type: 2}
+    talkId: Ashford_1_Bakery
   - flag: Ashford_SawLamp
     at:
       serializedVersion: 2
@@ -25129,7 +25127,7 @@ MonoBehaviour:
       width: 0.39999962
       height: 0.19999981
     near: 1.1
-    thought: {fileID: 11400000, guid: df4780cfba7b9e74bba649633b3e30ad, type: 2}
+    talkId: Ashford_1_Lamp
   inTheWay:
   - {fileID: 1954391145}
   - {fileID: 2954210}
@@ -25183,15 +25181,6 @@ MonoBehaviour:
   crowdFirst: 0.25
   thoughtAfter: 0.4
   glare: 0.1
-  memoryTalk: {fileID: 11400000, guid: 9608c384dcec264418f3c16fcea042d4, type: 2}
-  shockTalk: {fileID: 11400000, guid: 249001112b5edc342bab27233b456a21, type: 2}
-  voiceTalk: {fileID: 11400000, guid: 4bfb78621742f7f4cbd8aef2cc3b984f, type: 2}
-  nameTalk: {fileID: 11400000, guid: 3ef3e90ebfb3ad7488b0e88fb1c3e7ac, type: 2}
-  coldTalk: {fileID: 11400000, guid: 0b612838be859de4c83cb622250f1b7d, type: 2}
-  wordTalk: {fileID: 11400000, guid: d164b7c0d81589342a33ffd42c663f5e, type: 2}
-  guardTalk: {fileID: 11400000, guid: 9461172c7def345469d87ef3cfc0ded9, type: 2}
-  questionTalk: {fileID: 11400000, guid: c43472eb2ebc1f14186ad3a8e6f2cfe1, type: 2}
-  stoneTalk: {fileID: 11400000, guid: 0e0b115f05f6847439bd7a74a8bd2d9f, type: 2}
 --- !u!1 &2095637790
 GameObject:
   m_ObjectHideFlags: 0

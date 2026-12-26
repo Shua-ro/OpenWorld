@@ -50,14 +50,22 @@ public abstract class StoryScene : MonoBehaviour
         }
     }
 
-    /// <summary>onLine: told the number of each line when it comes, for poses that go with the words. who: a speaker without a face, for the bubble.</summary>
-    protected static IEnumerator Say(DialogueData talk, Action<int> onLine = null, Transform who = null)
+    /// <summary>Plays a talk (<see cref="Talks"/>) and waits for its end. onMark: told every @mark of the talk together with the line after it, for
+    /// poses that go with the words. who: a speaker without a face, for the bubble.</summary>
+    protected static IEnumerator Say(string id, Action<string> onMark = null, Transform who = null)
     {
-        while (DialogueSystem.Instance.IsOpen) yield return null;
-        DialogueSystem.Instance.StartDialogue(talk, "", null, who);
-        for (int told = -1; DialogueSystem.Instance.IsOpen;)
+        var box = DialogueSystem.Instance;
+        while (box.IsOpen) yield return null;
+        var talk = Talks.Pick(id);
+        if (talk == null) { Debug.LogError($"[Talks] Nothing to play for \"{id}\"."); yield break; }
+        box.StartDialogue(talk, who);
+        for (int told = -1; box.IsOpen;)
         {
-            if (told != DialogueSystem.Instance.Line) onLine?.Invoke(told = DialogueSystem.Instance.Line);
+            if (told != box.Shown)
+            {
+                told = box.Shown;
+                if (onMark != null) foreach (string mark in box.Marks.ToArray()) onMark(mark);
+            }
             yield return null;
         }
     }
@@ -99,7 +107,7 @@ public abstract class StoryScene : MonoBehaviour
 
     readonly List<Coroutine> beside = new List<Coroutine>();
 
-    /// <summary>Like Careful, but Esc asks whether to skip it (<see cref="SkipBox"/>). summary: what he misses, in two or three sentences.
+    /// <summary>Like Careful, but Esc asks whether to skip it (<see cref="SkipBox"/>). summary: the id of the talk with what he misses, in two or three sentences.
     /// black: false = only the words are cut, the picture stays as it is. costs: whose affinity is lost by skipping (an <see cref="AffinityData"/> id).</summary>
     protected IEnumerator Skippable(IEnumerator part, string summary, bool black = true, string costs = null)
     {
@@ -107,7 +115,7 @@ public abstract class StoryScene : MonoBehaviour
         var person = costs == null || StoryFlags.Has(Affinity.SkippedFlag(costs)) ? null : Affinity.Find(costs);
         Skipped = false;
         beside.Clear();
-        SkipBox.Offer(this, summary, person);
+        SkipBox.Offer(this, Talks.Words(summary), person);
         var run = Held(part);
         while (!SkipBox.Accepted && run.MoveNext()) yield return run.Current;
         Skipped = SkipBox.Accepted;

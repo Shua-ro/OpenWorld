@@ -45,10 +45,6 @@ public class GateScene : StoryScene
     public string[] questLines;
 
     [Header("Words")]
-    public DialogueData gateTalk;
-    public DialogueData aloneTalk;
-
-    const string GateSummary = "Elda only wants to see what is inside, not fight it. You ask what she will do if the gate really is a D. She has no answer.";
 
     Vector3[] posts;
 
@@ -61,6 +57,7 @@ public class GateScene : StoryScene
         elda.look = Vector2.right; // never mirrored
         elda.pose = withSword;
         Her.SetActive(StoryFlags.Has(EldaShopScene.LeftForGate) || StoryFlags.Has(Over));
+        if (Due) Talks.Prepare("Ashford_8");
         if (Due && StoryFlags.Has(Reached)) Running = playing = true; // before the screen fades in
     }
 
@@ -118,14 +115,14 @@ public class GateScene : StoryScene
         yield return Wait(0.3f);
         yield return ScreenFade.To(0f, 0.5f);
         yield return Wait(0.8f);
-        yield return Skippable(Say(gateTalk), GateSummary, black: false);
+        yield return Skippable(Say("Ashford_8_Gate"), "Ashford_8_Skip", black: false);
         yield return Wait(0.4f);
 
         // Only he can see it. It stays open until he says it is nothing.
         Hero.Movement.Face(Vector2.right);
         yield return levelScreen.Open(startled: false);
         yield return screenBox.Play(questTitle, questLines);
-        yield return Say(aloneTalk);
+        yield return Say("Ashford_8_Alone");
         yield return levelScreen.Close();
     }
 

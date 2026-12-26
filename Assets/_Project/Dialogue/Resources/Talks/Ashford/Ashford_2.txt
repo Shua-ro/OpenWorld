@@ -1,0 +1,15 @@
+place: Ashford, the square
+time: First evening: Elda speaks to him from behind
+
+== Elda
+Elda? polite_smile: You must be new here.
+You serious: Something like that.
+Elda? polite_smile: Most people look at the shop windows. You were staring at a lamp.
+
+== Name
+You stunned: Elda...?
+You serious: (Elda. She says that to every beginner.)
+
+== Cold
+Elda cold: Where did you hear that name?
+You uneasy: (That's not her line.)

@@ -1,37 +1,13 @@
 using UnityEngine;
 
-/// <summary>Put on an NPC (tagged "Npc") to give it a name, portrait and conversation.</summary>
+/// <summary>
+/// Put on an NPC (tagged "Npc"): F beside them plays their talk. What they say changes with the story in the text file alone:
+/// the versions Baker, Baker-Gate... with @when and @once.
+/// </summary>
 public class NpcDialogue : MonoBehaviour
 {
-    public string npcName;
-    [Tooltip("Empty = the NPC's own sprite.")] public Sprite portrait;
-    [Tooltip("Empty = has nothing to say: F does nothing.")] public DialogueData dialogue;
-    [Tooltip("Later conversations: the LAST one whose flag is set plays instead of the default.")]
-    public FlagDialogue[] byFlag = new FlagDialogue[0];
+    [Tooltip("The id of the talk, for example Ashford_People_Baker. Empty = has nothing to say: F does nothing.")] public string talkId;
 
-    [System.Serializable]
-    public class FlagDialogue { public string requiredFlag; public DialogueData dialogue; }
-
-    /// <summary>The conversation for pressing F right now.</summary>
-    public DialogueData Current
-    {
-        get
-        {
-            for (int i = byFlag.Length - 1; i >= 0; i--)
-                if (byFlag[i].dialogue != null && StoryFlags.Has(byFlag[i].requiredFlag)) return byFlag[i].dialogue;
-            return dialogue;
-        }
-    }
-
-    public string DisplayName => string.IsNullOrEmpty(npcName) ? "???" : npcName;
-
-    public Sprite Portrait
-    {
-        get
-        {
-            if (portrait != null) return portrait;
-            var sr = GetComponentInChildren<SpriteRenderer>();
-            return sr != null ? sr.sprite : null;
-        }
-    }
+    /// <summary>The talk for pressing F right now, or null.</summary>
+    public Talk Current => string.IsNullOrEmpty(talkId) ? null : Talks.Pick(talkId);
 }

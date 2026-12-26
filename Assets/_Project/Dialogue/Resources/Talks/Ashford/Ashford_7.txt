@@ -1,0 +1,23 @@
+place: Elda's shop
+time: First evening: slimes, and she takes the notice down
+
+== Slimes
+You serious: Slimes. And a fat one that swallows people whole.
+Elda unimpressed: Farmers kill slimes. With shovels.
+You focus: Not the fat one. It's a D.
+Elda commanding: The gate is an E. I saw the colour myself. I wrote that notice.
+You uneasy: Then where are they?
+
+== Safe
+Elda sad: One of them asked me if it was safe.
+Elda sad: I said yes.
+You serious: You went by the colour. Anyone would.
+Elda sad: They went by me.
+
+== Leave
+Elda determined: I am going in at first light.
+@mark look
+You uneasy: That boss takes four D ranks. You're one.
+Elda commanding: I can count. You will stay here tonight, where I can see you.
+You deadpan: And if I'd rather leave?
+Elda sweet_smile: Without the antidote?

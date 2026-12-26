@@ -21,7 +21,6 @@ using UnityEngine.UI;
 public static partial class InventoryUIBuilder
 {
     const string DialogueCanvasName = "DialogueUI";
-    const string SampleDialoguePath = "Assets/_Project/Dialogue/SampleDialogue.asset";
     const int MaxChoices = 4;
     const string TalkArt = "Assets/_Project/Art/UI/Talk/"; // made by Tools/Redesign/Dialogue_Polish/make_ui.py
 
@@ -198,7 +197,6 @@ public static partial class InventoryUIBuilder
             sys.hideWhileTalking = new[] { group };
         }
 
-        sys.fallbackDialogue = SampleDialogue();
         all.gameObject.SetActive(false);
 
         EditorSceneManager.MarkSceneDirty(scene);
@@ -207,8 +205,7 @@ public static partial class InventoryUIBuilder
 
         return "Built the dialogue box in the UI scene and saved it.\n\n" +
                (!hudFound ? "Couldn't find the InventoryUI canvas: the HUD won't hide while talking.\n\n" : "") +
-               "NPCs without an NpcDialogue use " + SampleDialoguePath + ".\n" +
-               "To give an NPC its own lines: add NpcDialogue to it and create a conversation with Assets > Create > OpenWorld > Dialogue.";
+               "To give an NPC a talk: add NpcDialogue to it with the id of a talk. The words: Tools/Dialogue_System/RULES.md.";
     }
 
     static RawImage Raw(string name, Transform parent, Color color)
@@ -318,28 +315,5 @@ public static partial class InventoryUIBuilder
         entry.textOff = new Color32(126, 106, 92, 255);
         panel.gameObject.SetActive(false);
         return entry;
-    }
-
-    static DialogueData SampleDialogue()
-    {
-        var existing = AssetDatabase.LoadAssetAtPath<DialogueData>(SampleDialoguePath);
-        if (existing != null) return existing;
-        if (!AssetDatabase.IsValidFolder("Assets/_Project/Dialogue")) AssetDatabase.CreateFolder("Assets/_Project", "Dialogue");
-        var d = ScriptableObject.CreateInstance<DialogueData>();
-        d.lines = new[]
-        {
-            new DialogueLine { text = "Oh, a traveller. The roads haven't been safe since the cult moved in." },
-            new DialogueLine { text = "Will you help us?", choices = new[]
-            {
-                new DialogueChoice { text = "I'll help you", goTo = 2, setFlag = "Sample_AgreedToHelp" },
-                new DialogueChoice { text = "What's in it for me?", goTo = 3 },
-                new DialogueChoice { text = "Not now", goTo = -1 },
-            }},
-            new DialogueLine { text = "Thank you. Come back when you're ready.", endHere = true },
-            new DialogueLine { text = "Gold, if you live. Think about it.", endHere = true },
-        };
-        AssetDatabase.CreateAsset(d, SampleDialoguePath);
-        AssetDatabase.SaveAssets();
-        return d;
     }
 }

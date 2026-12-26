@@ -92,20 +92,6 @@ public class EldaShopScene : StoryScene
     [Header("Part 6: the gate in the square, as he sees it through the window")]
     public Sprite gateView;
 
-    [Header("Words")]
-    public DialogueData teaTalk;
-    public DialogueData poisonTalk, proveTalk, burnsTalk, whatTalk, caseTalk, touchTalk;
-    public DialogueData lockedTalk, noticeText, whenTalk, gateTalk, breadTalk, slimesTalk, safeTalk, leaveTalk;
-    public DialogueData hourTalk;
-    [Tooltip("In the dark, with a silence between them.")]
-    public DialogueData[] darkTalks;
-    public DialogueData wokeTalk, swordTalk;
-
-    // What a player who skips has to know. Shown when he is asked.
-    const string TeaSummary = "Elda locks the door and gives you tea. Then she says it was poisoned. You get the antidote if you tell her where you heard her name. You can't explain it.";
-    const string ProofSummary = "To prove you know this place, you tell her the crooked lamp outside is about to go out. It does. Now she takes you seriously. Nobody else may hear her name.";
-    const string NoticeSummary = "Eight people went into the gate nine days ago. None came back. Its colour says grade E, but you know the boss is a D. One of them had asked Elda if it was safe, and she said yes. So she is going in at first light.";
-    const string NightSummary = "You spend the night in the shop. In the dark, Elda admits there was no poison. She took you for an assassin and wanted to scare you.";
 
     const float Pixel = 1f / 48f;
     const float Calm = 0.13f, Brisk = 0.09f;      // seconds a step picture
@@ -137,6 +123,7 @@ public class EldaShopScene : StoryScene
         if (StoryFlags.Has(AshfordScene.Met)) StoryFlags.Set(InShop);
         Rest();
         Running = (TalkDue || SwordDue) && !NoticeDue; // before the screen fades in
+        if (TalkDue || SwordDue) Talks.Prepare("Ashford_5", "Ashford_5b", "Ashford_6", "Ashford_7", "Ashford_7b", "Ashford_8");
         if (!TalkDue) return;
         if (LampIsOut) { AtTheWindow(); return; }
         room.DoorIsOpen = true;
@@ -164,13 +151,13 @@ public class EldaShopScene : StoryScene
         {
             if (!LampIsOut)
             {
-                yield return Skippable(PartFive(), TeaSummary, costs: Affinity.Elda);
+                yield return Skippable(PartFive(), "Ashford_5_Skip", costs: Affinity.Elda);
                 if (Skipped)
                 {
                     TeaIsServed();
                     yield return ScreenFade.To(0f, 0.5f);
                 }
-                yield return Skippable(ProveIt(), ProofSummary, costs: Affinity.Elda);
+                yield return Skippable(ProveIt(), "Ashford_5b_Skip", costs: Affinity.Elda);
                 room.outside = 0f;
                 StoryFlags.Set(LampOut); // every flag only now: a save made before starts the part again
                 if (Skipped)
@@ -182,7 +169,7 @@ public class EldaShopScene : StoryScene
                 }
             }
             if (NoticeDue) yield return HeLooksAround();
-            yield return Skippable(PartsSixAndSeven(), NoticeSummary, costs: Affinity.Elda);
+            yield return Skippable(PartsSixAndSeven(), "Ashford_6_Skip", costs: Affinity.Elda);
             StoryFlags.Set(Over); // before Rest(): the notice stays off the wall
             Rest();
             ShowHero();
@@ -194,7 +181,7 @@ public class EldaShopScene : StoryScene
         }
         if (NightDue)
         {
-            yield return Skippable(Night(), NightSummary, costs: Affinity.Elda);
+            yield return Skippable(Night(), "Ashford_7b_Skip", costs: Affinity.Elda);
             yield return ScreenFade.To(1f, 1f);
             LieDown(true); // the save keeps this place
             StoryFlags.Set(Slept);
@@ -388,22 +375,22 @@ public class EldaShopScene : StoryScene
         Put(hisCup, cupForHim);
         yield return Wait(0.25f);
         Lean(false);
-        yield return Say(teaTalk);
+        yield return Say("Ashford_5_Tea");
         yield return HeDrinks();
-        yield return Say(poisonTalk);
+        yield return Say("Ashford_5_Poison");
     }
 
     // 5b. The lamp outside. She pours her own cup while she talks, and stops halfway.
     IEnumerator ProveIt()
     {
         yield return Wait(0.3f);
-        yield return Say(proveTalk);
+        yield return Say("Ashford_5b_Prove");
         herCup.enabled = true;
         Put(herCup, cupPlace, cupEmpty);
         Sfx.Play(Sound.Cup, 0.7f);
         yield return Wait(0.3f);
         Beside(LiftPot(0.6f, 1.1f));
-        yield return Say(burnsTalk);
+        yield return Say("Ashford_5b_Burns");
         yield return Wait(0.3f);
         yield return Outside(0.05f, 0.05f);
         yield return Wait(0.1f);
@@ -419,17 +406,17 @@ public class EldaShopScene : StoryScene
         yield return Silence(1.6f);
         elda.look = Vector2.down;
         yield return Wait(0.5f);
-        yield return Say(whatTalk);
+        yield return Say("Ashford_5b_What");
         yield return LiftPot(0f, 0.6f);
         Sfx.Play(Sound.Cup, 0.7f);
         yield return Wait(0.6f);
-        yield return Say(caseTalk);
+        yield return Say("Ashford_5b_Case");
         yield return Wait(0.4f);
 
         foreach (var to in counterToWindow) yield return Walk(to, Calm);
         AtTheWindow();
         yield return Silence(0.8f);
-        yield return Say(touchTalk);
+        yield return Say("Ashford_5b_Touch");
     }
 
     IEnumerator HeComesIn()
@@ -588,7 +575,7 @@ public class EldaShopScene : StoryScene
                 Running = true;
                 Hero.Movement.Lead(Vector2.zero);
                 Sfx.Play(Sound.Lock, 0.7f);
-                yield return Say(lockedTalk);
+                yield return Say("Ashford_5b_Locked");
                 GiveBack();
             }
             wasAtDoor = atDoor;
@@ -618,8 +605,8 @@ public class EldaShopScene : StoryScene
     {
         AtTheWindow(); // also if something went wrong before, or the game was closed after the notice
         ShowHero();
-        yield return Say(noticeText);
-        yield return Say(whenTalk);
+        yield return Say("Ashford_6_Notice");
+        yield return Say("Ashford_6_When");
         yield return Wait(0.4f);
         Beside(Glimpse(gateView, 2.2f)); // past the dark lamp
         yield return Wait(1.2f);
@@ -629,7 +616,7 @@ public class EldaShopScene : StoryScene
         yield return Wait(2.3f);
         elda.look = Vector2.right;
         yield return Wait(0.4f);
-        yield return Say(gateTalk);
+        yield return Say("Ashford_6_Gate");
         yield return Wait(0.4f);
 
         // Back behind the counter. A stone that was already straight.
@@ -649,14 +636,14 @@ public class EldaShopScene : StoryScene
         yield return Wait(0.6f);
         Lean(false);
         yield return Silence(0.7f);
-        yield return Say(breadTalk);
+        yield return Say("Ashford_6_Bread");
         yield return Silence(1f);
 
         // 7. The notice comes down
-        yield return Say(slimesTalk);
+        yield return Say("Ashford_7_Slimes");
         yield return Silence(1.2f);
         yield return TakeTheNotice();
-        yield return Say(safeTalk);
+        yield return Say("Ashford_7_Safe");
         Hero.Movement.Face(Vector2.left); // he is the one who looks away
         yield return Silence(1.6f);
         inHerHands.sprite = noticeFolded;
@@ -665,7 +652,7 @@ public class EldaShopScene : StoryScene
         inHerHands.enabled = false; // into her pocket
         Sfx.Play(Sound.Page, 0.4f);
         yield return Silence(1.2f);
-        yield return Say(leaveTalk, line => { if (line == 1) Hero.Movement.Face(Vector2.up); });
+        yield return Say("Ashford_7_Leave", mark => { if (mark == "look") Hero.Movement.Face(Vector2.up); });
         yield return Wait(0.6f);
     }
 
@@ -726,12 +713,12 @@ public class EldaShopScene : StoryScene
         while (!lies) yield return null;
 
         yield return Silence(0.8f);
-        yield return Say(hourTalk);
+        yield return Say("Ashford_7b_Hour");
         // Awake, both of them.
-        for (int i = 0; i < darkTalks.Length; i++)
+        for (int i = 0; i < DarkSilences.Length; i++)
         {
             yield return Silence(DarkSilences[i]);
-            yield return Say(darkTalks[i]);
+            yield return i == 0 ? Say("Ashford_7b_Asleep") : i == 1 ? Say("Ashford_7b_Assassin") : Say("Ashford_7b_Sleep");
         }
         yield return Silence(0.6f);
         sleeper.sprite = sleeperFrames[0];
@@ -804,7 +791,7 @@ public class EldaShopScene : StoryScene
         heap.sortingLayerName = sleeper.sortingLayerName; // over his legs
         heap.sortingOrder = sleeper.sortingOrder + 1;
         yield return Frames((2, 0.3f), (3, 0.9f), (4, 0.12f), (3, 0.9f));
-        yield return Say(wokeTalk);
+        yield return Say("Ashford_7b_Morning");
         yield return Silence(1.2f);
     }
 
@@ -819,7 +806,7 @@ public class EldaShopScene : StoryScene
         yield return AtCounter(1, 0.11f);
         Sfx.Play(Sound.Steel);
         yield return AtCounter(3, 0.7f);
-        yield return Say(swordTalk);
+        yield return Say("Ashford_8_Sword");
         yield return Wait(0.3f);
         yield return Frames((5, 0.5f), (3, 0.3f), (6, 0.3f));
         HeapOnFloor();

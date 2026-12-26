@@ -1,0 +1,36 @@
+place: Elda's shop
+time: The night in the dark, and the morning after
+
+== Hour
+@dark
+Narrator: An hour passes.
+
+== Asleep
+@dark
+Elda unimpressed: Are you asleep?
+You serious: I'm waiting to die.
+Elda embarrassed: ...There was no poison.
+You serious: It was bitter.
+Elda embarrassed: I am told I make terrible tea.
+
+== Assassin
+@dark
+Elda sad: I took you for an assassin.
+You deadpan: In socks?
+Elda unimpressed: You are far too weak to fight me. So I thought you would use poison.
+You deadpan: So you poisoned me first.
+Elda teasing: I pretended to. It is less to clean up.
+
+== Sleep
+@dark
+Elda unimpressed: Good night, then.
+You serious: (Answers wait at the end.)
+You sorrow: (I never did see the end.)
+
+== Skip
+@summary
+Narrator: You spend the night in the shop. In the dark, Elda admits there was no poison. She took you for an assassin and wanted to scare you.
+
+== Morning
+You puzzled: Did you--
+Elda embarrassed: You were shivering. It was loud.
