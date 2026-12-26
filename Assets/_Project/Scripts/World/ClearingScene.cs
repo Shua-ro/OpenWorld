@@ -106,6 +106,7 @@ public class ClearingScene : StoryScene
         Running = true;
         GamePause.Request(this);
         HideHero();
+        Grow(waker.transform.parent); // he lies, sits and stands up as big as he walks
         waker.sprite = wakeFrames[0];
         waker.enabled = true;
     }
@@ -169,6 +170,15 @@ public class ClearingScene : StoryScene
         hidden.Clear();
         ShowHud();
         GamePause.Release(this);
+    }
+
+    // The waking pictures are cut like the walking ones: the same size and the same spot, so he does not jump.
+    void Grow(Transform lying)
+    {
+        float size = Hero.transform.localScale.y;
+        lying.localScale = new Vector3(size, size, 1f);
+        Vector3 at = lying.position;
+        lying.position = new Vector3(at.x, at.y, -0.4375f * size); // sorted by his feet
     }
 
     void HideHero()
