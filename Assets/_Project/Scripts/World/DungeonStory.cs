@@ -31,7 +31,7 @@ public class DungeonStory : StoryScene
 
     Transform Her => elda.transform.parent; // elda is only the picture
 
-    bool Due => StoryFlags.Has(GateScene.Over) && !StoryFlags.Has(Over) && !StoryFlags.Has(room.beatenFlag);
+    static bool Due => Story.IsDue("Ashford_Inside") || Story.IsDue("Ashford_BossDoor");
 
     static bool Busy => Hero == null || DialogueSystem.Instance == null || Zones.Travelling || RespawnManager.IsDying || GamePause.IsPaused;
 
@@ -39,7 +39,7 @@ public class DungeonStory : StoryScene
     {
         elda.look = Vector2.right; // never mirrored
         elda.pose = withSword;
-        ahead = StoryFlags.Has(Entered);
+        ahead = Story.IsDone("Ashford_Inside");
         Her.position = ahead ? atDoor : atEntrance;
         Her.gameObject.SetActive(Due);
         if (Due) Talks.Prepare("Ashford_9", "Ashford_10");
@@ -53,7 +53,7 @@ public class DungeonStory : StoryScene
         // Loaded near the boss room: she is there at once, or he would stand alone before a shut door.
         if (!ahead && Vector2.Distance(Hero.transform.position, atDoor) < Vector2.Distance(Hero.transform.position, atEntrance)) GoAhead();
 
-        var talk = StoryFlags.Has(Entered) ? null : StartCoroutine(TalkInside());
+        var talk = Story.IsDue("Ashford_Inside") ? StartCoroutine(TalkInside()) : null;
         while (Busy || !ahead || Vector2.Distance(Hero.transform.position, atDoor) > near) yield return null;
 
         if (talk != null) StopCoroutine(talk);

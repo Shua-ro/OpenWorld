@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// The prompt at Ashford's gate, once part 8 of the story is over: F leads into the dungeon (the first step of the quest, <see cref="Entered"/>).
-/// Part 9 (Elda inside) is not built yet.
+/// Inside, <see cref="DungeonStory"/> goes on.
 /// Placed by Tools > OpenWorld > Ashford > Build Story; this object is where the gate stands.
 /// </summary>
 public class ClosedGate : MonoBehaviour
@@ -20,7 +20,7 @@ public class ClosedGate : MonoBehaviour
 
     void Update()
     {
-        bool free = StoryFlags.Has(GateScene.Over) && !StoryScene.Running && !GamePause.IsPaused && !Zones.Travelling && !RespawnManager.IsDying;
+        bool free = Story.IsDone("Ashford_Gate") && !StoryScene.Running && !GamePause.IsPaused && !Zones.Travelling && !RespawnManager.IsDying;
         if (!free || !HeroIsHere())
         {
             if (showing) TipBox.Hide();

@@ -50,13 +50,13 @@ public class GateScene : StoryScene
 
     GameObject Her => elda.transform.parent.gameObject; // elda is only the picture
 
-    static bool Due => StoryFlags.Has(EldaShopScene.LeftForGate) && !StoryFlags.Has(Over);
+    static bool Due => Story.IsDue("Ashford_Gate");
 
     void Awake()
     {
         elda.look = Vector2.right; // never mirrored
         elda.pose = withSword;
-        Her.SetActive(StoryFlags.Has(EldaShopScene.LeftForGate) || StoryFlags.Has(Over));
+        Her.SetActive(Story.IsDone("Ashford_Morning"));
         if (Due) Talks.Prepare("Ashford_8");
         if (Due && StoryFlags.Has(Reached)) Running = playing = true; // before the screen fades in
     }
