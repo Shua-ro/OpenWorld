@@ -90,6 +90,7 @@ public static class AshfordStoryBuilder
         Sprite[] walk = EldaShopBuilder.Grid(HerArt + "Elda_Walk.png", 9, 4, new Vector2(0.5f, 20f / 96f));
         Sprite[] Row(int row, int from, int count) => walk.Skip(row * 9 + from).Take(count).ToArray(); // down, left, right, up
         var elda = TownBuilder.Stand(root, "Elda", walk[0], s.start, default);
+        Grow(elda);
         EldaShopBuilder.Shadow(elda, "Shadow_Elda", Vector2.zero, 2);
         s.elda = elda.Find("Sprite").gameObject.AddComponent<NpcSprite>();
         s.elda.front = Row(0, 0, 3);
@@ -134,9 +135,10 @@ public static class AshfordStoryBuilder
         s.heStands = Feet(3.4f, 13.3f);
         s.withSword = Sword()[4];
         var elda = TownBuilder.Stand(root, "Elda", s.withSword, TownBuilder.At(2f, 13.3f), new Vector4(-0.25f, -0.25f, 0.25f, 0f));
+        Grow(elda);
         EldaShopBuilder.Shadow(elda, "Shadow_Elda", Vector2.zero, 2);
         s.elda = elda.Find("Sprite").gameObject.AddComponent<NpcSprite>();
-        QuestTargetOn(elda.gameObject, "EldaAtGate", 1.15f);
+        QuestTargetOn(elda.gameObject, "EldaAtGate", 1.15f * EldaShopBuilder.People);
         elda.gameObject.SetActive(false);
 
         s.town = town.GetComponent<Town>();
@@ -176,6 +178,9 @@ public static class AshfordStoryBuilder
         prompt.position = TownBuilder.At(TownBuilder.Gate.x, TownBuilder.Gate.y);
         prompt.gameObject.AddComponent<ClosedGate>();
     }
+
+    // In town she is as big as in her shop.
+    static void Grow(Transform her) => her.localScale = new Vector3(EldaShopBuilder.People, EldaShopBuilder.People, 1f);
 
     static Sprite Named(string path, string name) => AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().First(s => s.name == name);
 
@@ -323,7 +328,7 @@ public static class AshfordStoryBuilder
     }
 
     // A place in the layout (feet, y down) as the root of somebody cut like the hero.
-    static Vector2 Feet(float x, float y) => (Vector2)TownBuilder.At(x, y) + Vector2.up * TownBuilder.HeroRoot;
+    static Vector2 Feet(float x, float y) => (Vector2)TownBuilder.At(x, y) + Vector2.up * (TownBuilder.HeroRoot * EldaShopBuilder.People);
 
     // left, top, right, bottom on the layout; near = how close his feet must come.
     static AshfordScene.Spot Spot(string flag, float left, float top, float right, float bottom, float near, string talk) => new AshfordScene.Spot

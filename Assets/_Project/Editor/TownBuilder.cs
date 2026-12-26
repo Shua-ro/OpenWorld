@@ -17,7 +17,8 @@ public static class TownBuilder
 {
     const string ScenePath = "Assets/_Project/Scenes/Village.unity", Art = "Assets/_Project/Art/World/Ashford/", RootName = "Ashford";
     const string StoneArt = "Assets/_Project/Art/World/Clearing/WarpStone.png";
-    internal const float W = 28f, H = 22f, HeroRoot = 0.4375f; // his root is this far over his feet
+    internal const float W = 28f, H = 22f, HeroRoot = 0.4375f; // his root is this far over his feet, at size 1
+    const float People = EldaShopBuilder.People; // he and everybody in town: as big as everywhere else
     const string Standing = "Players", Under = "FrontObjects";
 
     // ------------------------------------------------------------ the layout (left, top, right, bottom)
@@ -125,7 +126,7 @@ public static class TownBuilder
             var edges = root.gameObject.AddComponent<ZoneLimits>();
             edges.area = new Rect(0f, 0f, W, H);
             edges.lostThings = At(12.6f, 9.6f);
-            edges.heroSize = 1f;
+            edges.heroSize = People;
 
             town.sky = scene.GetRootGameObjects().Select(g => g.GetComponent<Light2D>()).First(l => l != null && l.lightType == Light2D.LightType.Global);
             DungeonBuilder.SetLayers(town.sky, SortingLayer.layers);
@@ -197,7 +198,9 @@ public static class TownBuilder
 
         // The trader stands between the stall and its counter.
         var stall = Stand(parent, "Stall", Pic("Stall"), At(Stall), new(-1.3f, -1.5f, 1.3f, 0));
-        Person(Picture(stall, "Trader", Cells("People/Merchant")[0], stall.position + new Vector3(0f, 0.67f), Standing, 1), "Merchant");
+        var trader = Picture(stall, "Trader", Cells("People/Merchant")[0], stall.position + new Vector3(0f, 0.34f), Standing, 1); // low, so little of the hat is over the awning
+        trader.transform.localScale = new Vector3(People, People, 1f);
+        Person(trader, "Merchant");
         Picture(stall, "Counter", Pic("Stall_Counter"), stall.position, Standing, 2);
         Lamp(lights, "StallLight", At(Stall.x, Stall.y - 0.1f), 2.4f, 0.7f);
 
@@ -222,11 +225,12 @@ public static class TownBuilder
         {
             var body = Citizen(name, way[0].x, way[0].y);
             var one = Person(body, name);
+            body.transform.parent.localScale = new Vector3(People, People, 1f); // picture and what is solid of them
             one.way = way.Select(s => new Townsperson.Stop { at = At(s.x, s.y), look = "v<>^".IndexOf(s.look), wait = s.wait }).ToArray();
             var box = body.GetComponentInParent<BoxCollider2D>();
-            one.feet = new Rect(box.offset - box.size / 2f, box.size);
-            one.stride = Gait[name].pixels / 48f;
-            one.speed = one.stride / (Gait[name].step * 0.006f);
+            one.feet = new Rect((box.offset - box.size / 2f) * People, box.size * People);
+            one.stride = Gait[name].pixels / 48f * People;
+            one.speed = Gait[name].pixels / 48f / (Gait[name].step * 0.006f); // the same pace as before
             var moves = box.gameObject.AddComponent<Rigidbody2D>(); // solid and moving, but pushed by nothing
             moves.bodyType = RigidbodyType2D.Kinematic;
         }
@@ -241,14 +245,15 @@ public static class TownBuilder
         {
             // Cut like the hero: the root is at the waist, z makes him count from his feet.
             var cells = Cells("People/" + name);
-            var guard = Stand(parent, name, cells[0], At(x, y) + new Vector3(0f, HeroRoot, -HeroRoot), new(-0.2f, -0.2f + HeroRoot, 0.2f, HeroRoot));
+            var guard = Stand(parent, name, cells[0], At(x, y) + new Vector3(0f, HeroRoot, -HeroRoot) * People, new(-0.2f, -0.2f + HeroRoot, 0.2f, HeroRoot));
             var idle = guard.gameObject.AddComponent<GuardIdle>();
             idle.body = guard.Find("Sprite").GetComponent<SpriteRenderer>();
             idle.stand = cells[0];
             idle.breath = cells[1];
             idle.blink = cells[2];
-            var lantern = Lamp(guard, "Lantern", guard.position + new Vector3(-0.09f, -0.24f), 0.9f, 0.5f);
+            var lantern = Lamp(guard, "Lantern", guard.position + new Vector3(-0.09f, -0.24f) * People, 0.9f, 0.5f);
             atNight.Add(lantern.gameObject);
+            guard.localScale = new Vector3(People, People, 1f);
         }
     }
 
@@ -287,11 +292,11 @@ public static class TownBuilder
         door.transform.position = At(23.62f, 8.9f);
         door.zone = Town.Shop;
         door.arriveAt = "Door_Street";
-        // His collider reaches half a tile over his feet: against the wall they are at 9.4.
-        Vector2 corner = At(23.22f, 9.55f);
-        door.step = new Rect(corner, new Vector2(0.8f, 0.65f));
+        // His collider reaches three quarters of a tile over his feet: against the wall they are at about 9.65.
+        Vector2 corner = At(23.22f, 9.95f);
+        door.step = new Rect(corner, new Vector2(0.8f, 1.05f));
         door.way = Vector2.up;
-        door.arriveSpot = At(23.62f, 9.8f - HeroRoot);
+        door.arriveSpot = At(23.62f, 10.1f - HeroRoot * People);
         door.opensWith = AshfordScene.Met;
     }
 

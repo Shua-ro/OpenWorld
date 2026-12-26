@@ -39,7 +39,7 @@ public class AshfordScene : StoryScene
     public NpcSprite elda;
     [Tooltip("Four rows of six steps: down, left, right, up.")]
     public Sprite[] steps;
-    public float behindHim = 1.15f, closeToHim = 0.75f;
+    public float behindHim = 1.4f, closeToHim = 1.05f;
     [Tooltip("Beside the shop's door, not in front of it.")]
     public Vector2 waitsAt;
     [Tooltip("The height of the free way along the houses, from one end of the square to her shop.")]
@@ -62,7 +62,7 @@ public class AshfordScene : StoryScene
 
     [Header("Words")]
 
-    const float Feet = 0.4375f;          // his root is this far over them
+    static float Feet => 0.4375f * Hero.transform.localScale.y; // his root is this far over them
     const float Stride = 28f / 48f, StepSeconds = 0.12f; // her walk: ground in one round of six
 
     bool mine; // Running is for all story scenes, and GateScene is in this zone too
@@ -477,7 +477,7 @@ public class AshfordScene : StoryScene
         for (float t = 0f; (Vector2)Her.position != to; t += Time.unscaledDeltaTime)
         {
             Pose(steps[row * 6 + (int)(t / StepSeconds) % 6]);
-            Her.position = Vector2.MoveTowards(Her.position, to, Stride / (6f * StepSeconds) * Time.unscaledDeltaTime);
+            Her.position = Vector2.MoveTowards(Her.position, to, Stride * Her.localScale.y / (6f * StepSeconds) * Time.unscaledDeltaTime);
             yield return null;
         }
         Pose(null);

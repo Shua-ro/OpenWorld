@@ -70,7 +70,7 @@ public class GateScene : StoryScene
         yield return Arrival(() => { if (playing) Waypoint.MovePlayer(heStands); });
         while (!playing)
         {
-            Vector2 feet = (Vector2)Hero.transform.position + Vector2.down * TownFeet;
+            Vector2 feet = (Vector2)Hero.transform.position + Vector2.down * (TownFeet * Hero.transform.localScale.y);
             if (NothingElse && Vector2.Distance(feet, Her.transform.position) < near) break;
             yield return null;
         }

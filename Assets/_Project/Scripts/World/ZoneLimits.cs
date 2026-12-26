@@ -12,7 +12,7 @@ public class ZoneLimits : MonoBehaviour
     [Tooltip("Where things reappear that were dropped on a spot that is solid now (saves from before a zone was rebuilt).")]
     public Vector2 lostThings;
 
-    [Tooltip("How big the hero is here. 0 = as everywhere else. The town is drawn for people as tall as their pictures (1).")]
+    [Tooltip("How big the hero is here. 0 = as everywhere else.")]
     public float heroSize;
 
     Vector3 usualSize;

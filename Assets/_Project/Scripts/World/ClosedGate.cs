@@ -42,7 +42,7 @@ public class ClosedGate : MonoBehaviour
     bool HeroIsHere()
     {
         if (Player.Instance == null) return false;
-        Vector2 feet = Player.Instance.transform.position + Vector3.down * Feet;
+        Vector2 feet = Player.Instance.transform.position + Vector3.down * (Feet * Player.Instance.transform.localScale.y);
         return ((feet - (Vector2)transform.position - middle) / reach).sqrMagnitude < 1f;
     }
 
