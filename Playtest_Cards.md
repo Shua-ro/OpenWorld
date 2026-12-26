@@ -3,6 +3,22 @@
 Solo Kanban: one card at a time. "Fix now" comes first, ideas wait in the Backlog.
 Status: To do, Doing, Check (fixed, the user has not seen it yet), Done (the user has seen it).
 
+## Fix now: playtest of 2026-12-26, evening
+
+| # | Card | Done when | Status |
+|---|---|---|---|
+| 10 | Clearing: he is small in the opening with the smoke | He has the same size there as when he walks | Check: same size in the opening |
+| 11 | Ashford: he is suddenly smaller than in the clearing (1x there, 1.5x everywhere else) | He looks the same size in every place, and the people of Ashford fit him | Check: 1.5x in Ashford too; house doors look short beside him |
+| 12 | Slimes are no threat to a level 1 hero (5 damage of 200 life) | A slime hurts: first try 15 a touch | Check: 15 a touch, 14 touches to die |
+| 13 | "F  World map" lies on top of the stone, the waypoint looks hidden behind it | Stone and label are clear at first sight | Check: prompt at the top, nothing on the stone |
+| 14 | The warning about losing affinity with Elda goes away | It comes every time, until the player ticks "Don't show this again" | Check: comes every time until ticked off |
+| 15 | Awakening gear costs 3 F stones | It costs 1 | Check: costs 1 F Rank stone |
+| 16 | Voices: one is louder than the other | All recordings equally loud | Check: all recordings equally loud |
+| 17 | Dungeon entrance: awkward pause between his answer and "Then lead the way" | The talk flows | Check: about 0.25 s between speakers |
+| 18 | Elda's voice is too old for her face | A new voice that sounds 19 to 22, chosen by the user | To do: Voice Director |
+| 19 | New words at the entrance: Elda "It looks like an E Rank Dungeon to me." and his answer "It is. ...Mostly." (chosen by the user) | New words in the game and recorded | To do: Voice Director |
+| 20 | Rank letters stand alone ("an E", "D") | The player always reads "E Rank", "D Rank" and so on: talks, quests, items, stones, menus | Check: "E Rank" everywhere; badges keep the letter |
+
 ## Fix now: playtest of 2026-12-25, evening
 
 | # | Card | Done when | Status |
@@ -21,3 +37,5 @@ Status: To do, Doing, Check (fixed, the user has not seen it yet), Done (the use
 
 - Old Gulper: does closing the game in the middle of the fight count as a loss? Today it does not.
 - Dropping with G beside a warp stone lands the item on the stone; it can then only be taken from below.
+- More slimes in the clearing area.
+- A town portal like in PoE 2: a button opens a portal where he stands, it leads back to Ashford. For quicker farming.
