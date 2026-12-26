@@ -112,6 +112,7 @@ public class SaveGame : MonoBehaviour
             hero = (int)Hero,
             zone = Zones.Current,
             position = safeSpot,
+            portal = TownPortal.Trip ?? new PortalTrip(),
             level = player.Experience.currentLevel,
             exp = player.Experience.currentExp,
             life = player.Health.CurrentHealth,
@@ -164,6 +165,7 @@ public class SaveGame : MonoBehaviour
         StoryFlags.Load(data.flags);
         HeroName.Set(data.heroName);
         Zones.LoadDrops(data.drops);
+        TownPortal.Load(data.portal);
         WinsWithoutTooth = data.winsWithoutTooth;
         DayClock.Seconds = data.dayClock;
 

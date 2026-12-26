@@ -34,6 +34,8 @@ public static class GameInput
     public static bool CancelPressed => Keys != null && Keys.escapeKey.wasPressedThisFrame;
     /// <summary>Esc, while held (skipping the prologue).</summary>
     public static bool CancelHeld => Keys != null && Keys.escapeKey.isPressed;
+    /// <summary>T: opens a portal to town.</summary>
+    public static bool TownPortalPressed => Keys != null && Keys.tKey.wasPressedThisFrame;
     public static bool DeletePressed => Keys != null && Keys.deleteKey.wasPressedThisFrame;
     public static bool MenuUpPressed => Keys != null && (Keys.wKey.wasPressedThisFrame || Keys.upArrowKey.wasPressedThisFrame);
     public static bool MenuDownPressed => Keys != null && (Keys.sKey.wasPressedThisFrame || Keys.downArrowKey.wasPressedThisFrame);
@@ -84,6 +86,7 @@ public static class GameInput
     public static string BagKey => Name(k => k.bKey, "B");
     public static string StatsKey => Name(k => k.cKey, "C");
     public static string SkillsKey => Name(k => k.kKey, "K");
+    public static string TownPortalKey => Name(k => k.tKey, "T");
     public static string AttackKey => "Left click";
 
     static string Name(Func<Keyboard, InputControl> key, string usual)

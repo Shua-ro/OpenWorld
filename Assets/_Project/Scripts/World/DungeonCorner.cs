@@ -28,12 +28,14 @@ public class DungeonCorner : MonoBehaviour
     const float FrameTime = 0.08f, Feet = 0.4375f, Edge = 0.3f;
 
     public bool IsOpen { get; private set; }
+    bool looked; // cleared before he came (back through his town portal): open without a sound
 
     void Update()
     {
         if (IsOpen || Zones.Travelling || Player.Instance == null) return;
         if (!IsBefore(Player.Instance.transform.position + Vector3.down * Feet, Edge)) Open(false);
-        else if (System.Array.TrueForAll(guards, g => g == null || g.IsDead || !IsBefore(g.transform.position, 2f * Edge))) Open(true);
+        else if (System.Array.TrueForAll(guards, g => g == null || g.IsDead || !IsBefore(g.transform.position, 2f * Edge))) Open(looked);
+        looked = true;
     }
 
     bool IsBefore(Vector2 at, float edge)

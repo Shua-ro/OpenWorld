@@ -95,8 +95,8 @@ public class BossRoom : MonoBehaviour
     void OnDisable()
     {
         EndFight();
-        StoryFlags.Clear(StillBeatenFlag);
-        StoryFlags.Clear(HalfFlag);
+        TownPortal.EndOfVisit(StillBeatenFlag); // through a town portal the visit goes on
+        TownPortal.EndOfVisit(HalfFlag);
     }
 
     void NewBoss()

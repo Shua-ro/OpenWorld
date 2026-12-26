@@ -45,6 +45,7 @@ public class Zones : MonoBehaviour
         Instance = this;
         if (!TryGetComponent(out SaveGame _)) gameObject.AddComponent<SaveGame>();
         if (!TryGetComponent(out DayClock _)) gameObject.AddComponent<DayClock>();
+        if (!TryGetComponent(out TownPortal _)) gameObject.AddComponent<TownPortal>();
     }
 
     IEnumerator Start()
@@ -96,6 +97,7 @@ public class Zones : MonoBehaviour
         // Statics outlive the scenes.
         StoryFlags.Load(null);
         HeroName.Set(null);
+        TownPortal.Load(null);
         leftBehind.Clear();
         GamePause.ReleaseAll();
         GamePause.Request(Instance); // until the new scene is there
@@ -113,8 +115,9 @@ public class Zones : MonoBehaviour
     /// <summary>
     /// Leave this zone for another. arriveAt = the name of a waypoint or door there (empty = its SpawnPoint).
     /// hiddenHero = parts of the hero the caller switched off; they come back on arrival.
+    /// at = an exact spot instead, if it is free (the town portal).
     /// </summary>
-    public static bool Travel(string zone, string arriveAt = null, List<SpriteRenderer> hiddenHero = null)
+    public static bool Travel(string zone, string arriveAt = null, List<SpriteRenderer> hiddenHero = null, Vector2? at = null)
     {
         if (Instance == null || Travelling || !CanTravelTo(zone))
         {
@@ -123,17 +126,18 @@ public class Zones : MonoBehaviour
         }
         Travelling = true;
         Heading = zone;
+        TownPortal.Leaving(zone);
         // Anything open closes and gives back its own pause; what's left belongs to the zone we leave.
         if (InventoryManager.Instance != null && InventoryManager.Instance.IsOpen) InventoryManager.Instance.CloseInventory();
         if (SkillTreeScreen.Instance != null) SkillTreeScreen.Instance.Close();
         if (WorldMapScreen.Instance != null) WorldMapScreen.Instance.Close();
         if (DialogueSystem.Instance != null) DialogueSystem.Instance.CloseNow();
         GamePause.Request(Instance);
-        Instance.StartCoroutine(Instance.Go(zone, arriveAt, hiddenHero));
+        Instance.StartCoroutine(Instance.Go(zone, arriveAt, hiddenHero, at));
         return true;
     }
 
-    IEnumerator Go(string zone, string arriveAt, List<SpriteRenderer> hiddenHero)
+    IEnumerator Go(string zone, string arriveAt, List<SpriteRenderer> hiddenHero, Vector2? at)
     {
         yield return ScreenFade.To(1f, 0.15f);
 
@@ -147,7 +151,7 @@ public class Zones : MonoBehaviour
         GamePause.ReleaseAll();
         GamePause.Request(this);
 
-        yield return Enter(zone, arriveAt, hiddenHero);
+        yield return Enter(zone, arriveAt, hiddenHero, at);
     }
 
     IEnumerator Enter(string zone, string arriveAt, List<SpriteRenderer> hiddenHero, Vector2? at = null)
@@ -157,6 +161,7 @@ public class Zones : MonoBehaviour
         SceneManager.SetActiveScene(scene); // drops and effects belong to the zone and go when it goes
         Current = zone;
         WorldPlaces.MarkFound(zone);
+        TownPortal.Loaded(scene); // before anything has moved
         PutDropsBack(zone);
 
         Waypoint waypoint = string.IsNullOrEmpty(arriveAt) ? null

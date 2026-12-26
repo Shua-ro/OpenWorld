@@ -353,6 +353,13 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
 `Chest`: F opens it, gives its item once and stays open (flag `Chest_<onceId>`). With a full bag it stays closed and says so. To place one, drag in `Prefabs/Chest`, give it a unique `onceId` and an item prefab.
 `DungeonPortal`: the older dungeon panel, not used now; altars do this.
 
+**The town portal** (`World/TownPortal`, on the object of `Zones`; picture `TownPortalView`): T, stand still 1.5 s, F to the square of Ashford, F there back to exactly where he stood. Works from the end of `Ashford_Gate`. `Refusal()` holds the places where it says no.
+- **Same visit:** a trip through it does not refill the place he left. `TownPortal.Loaded` notes every enemy and loose item by name and starting place as a zone loads, before anything moves, and takes out the ones that were gone. So give enemies on the same spot different names (a warning in the Console says so). It also keeps the dungeon's fog. Any other way out of town ends the visit, and the place is fresh again.
+- **A flag that lasts one visit** (Old Gulper beaten, his half life): end it with `TownPortal.EndOfVisit(flag)`, not `StoryFlags.Clear`.
+- **Something that decides on arrival** who is there can ask `TownPortal.CameBack` (`FarmPacks` does).
+- **Saved** as `SaveData.portal`, only while he is in town with a way back. Rooms (`Is Room`) belong to the town.
+- **Pictures:** `Tools/Town_Portal/portal.py`. A doorway, never an oval with a swirl: those are dungeon gates.
+
 **The first dungeon (`DGrade`)** is built by **Tools > OpenWorld > World Kit > 10. Build First Dungeon** (`Editor/DungeonBuilder.cs`) from a list of rooms: floor, walls, collision, torches, slimes, chest, potions and the boss. Running it again replaces everything in the scene, including changes made by hand. The boss room at the top has no pillars on purpose: the boss rushes from wall to wall.
 - **Layout:** "A2, the bends" (drawing and checks: `Tools/Redesign/Dungeon/layouts.py`). Rooms and ways are named areas at the top of the builder.
 - **Bars:** `DungeonCorner`, one per corner, shuts every way ahead until that corner's slimes are dead, then stays open for the visit. The way back never has bars. It also opens when the hero is already past it (a loaded game), and a slime he can't reach doesn't count. The iron sinks into the floor in 6 pictures; the stone posts stay. Seen from the side a gate runs slanted across its tile, or its bars would hide each other; the blocker is straight.

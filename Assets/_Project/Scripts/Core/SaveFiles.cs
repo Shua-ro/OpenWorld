@@ -30,6 +30,7 @@ public class SaveData
     public int hero;                    // enum Hero; an older file lacks it: 0 = Swordsman, right for all of them
     public string zone;
     public Vector2 position;
+    public PortalTrip portal = new();   // the way back from town, see TownPortal. No zone = none
     public int level = 1;
     public float exp, life;
     public int strength, dexterity, intellect;
@@ -41,6 +42,17 @@ public class SaveData
     public List<Drop> drops = new();
     public float dayClock = DayClock.Morning; // see DayClock.Seconds; older saves start by day
     public int winsWithoutTooth;        // see SaveGame.WinsWithoutTooth
+}
+
+/// <summary>What the town portal remembers of the place he left through it.</summary>
+[Serializable]
+public class PortalTrip
+{
+    public string zone = "";
+    public Vector2 at, door;            // where he stood, and the portal's foot
+    public List<string> gone = new();   // killed enemies and taken items, see TownPortal.Key
+    public List<int> seen = new();      // DungeonMap
+    public List<string> flags = new();  // of that visit: cleared if he never goes back
 }
 
 /// <summary>

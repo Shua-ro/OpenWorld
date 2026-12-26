@@ -49,6 +49,20 @@ public class DungeonMap : MonoBehaviour
         drawnFor = null;
     }
 
+    /// <summary>The areas he has explored, for the town portal.</summary>
+    public System.Collections.Generic.List<int> Seen()
+    {
+        var list = new System.Collections.Generic.List<int>();
+        for (int i = 0; i < seen.Length; i++) if (seen[i]) list.Add(i);
+        return list;
+    }
+
+    public void SeeAgain(System.Collections.Generic.List<int> before)
+    {
+        foreach (int i in before) if (i >= 0 && i < seen.Length) seen[i] = true;
+        drawnFor = null;
+    }
+
     int AreaAt(Vector2 at) => System.Array.FindIndex(areas, a => a.Contains(Vector2Int.FloorToInt(at)));
 
     public bool IsFloor(Vector2 at) => AreaAt(at) >= 0;

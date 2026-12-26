@@ -1,0 +1,294 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+/// <summary>
+/// The hero's own portal to Ashford: T, stand still for <see cref="CastTime"/>, F. In the square an open one waits (<see cref="InTown"/>) that
+/// leads back to exactly where he stood, and closes behind him. One at a time, free, from the end of part 8 of the story.
+///
+/// A trip through it is the SAME VISIT to the place he left, or it would refill enemies and the boss beside him: the killed enemies and taken
+/// items stay gone (<see cref="Key"/>), the fog stays open and flags that end with a visit wait (<see cref="EndOfVisit"/>). Any other way
+/// out of town (warp stone, gate) ends that visit: <see cref="Leaving"/>. A room (the shop) belongs to the town.
+/// It sits beside Zones in Bootstrap by itself. The pictures are made by Tools/Town_Portal/portal.py.
+/// </summary>
+public class TownPortal : MonoBehaviour
+{
+    public const string Town = "Village";
+    const string Unlock = "Ashford_Gate", Known = "Tip_TownPortal";
+
+    public const float CastTime = 1.5f;
+    static readonly Vector2 InTown = new(12.4f, 11f);  // left of the well, clear of every way of the townspeople
+    static readonly Vector2 Reach = new(1.7f, 1.2f);   // his feet from the portal's foot
+    const float Beside = 1.4f, Below = 0.9f;          // tiles: from his feet to a new portal; how far under the one in town he appears
+    const float SafeTime = 1.5f, LetGo = 0.15f;        // letGo: time to take the finger off a walking key
+    const float MessageTime = 2f, TipTime = 10f;
+
+    /// <summary>The open way back, while he is in town. Null = none.</summary>
+    public static PortalTrip Trip { get; private set; }
+    /// <summary>He came to this zone back through his portal.</summary>
+    public static bool CameBack { get; private set; }
+
+    static bool goingBack;                 // through the portal in town, just now
+    static Vector2 closingDoor;            // where it closes behind him
+    static readonly Dictionary<string, Component> here = new(); // everybody and everything that stood in this zone when it loaded
+    static readonly List<string> goneBefore = new();            // from the visit so far
+
+    TownPortalView view;                   // the open portal in this zone, or the one being opened
+    float cast = -1f, tipLeft;             // cast: seconds, -1 = no
+    Vector2 castFrom;
+    string message;
+    float messageUntil;
+    bool showing, arrived;
+    Health life;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay() { Load(null); CameBack = false; here.Clear(); goneBefore.Clear(); }
+
+    /// <summary>From a save, or null for none.</summary>
+    public static void Load(PortalTrip saved)
+    {
+        Trip = saved != null && !string.IsNullOrEmpty(saved.zone) ? saved : null;
+        goingBack = false;
+    }
+
+    static bool IsTown(string zone) => zone == Town || WorldPlaces.Find(zone)?.isRoom == true;
+    static float FeetUnder => 0.4375f * Player.Instance.transform.localScale.y; // as in ClosedGate
+    static Vector2 Feet => Player.Instance.transform.position + Vector3.down * FeetUnder;
+
+    // ------------------------------------------------------------ the visit (Zones)
+
+    /// <summary>A journey begins. Any way out of town but the portal gives the way back up.</summary>
+    public static void Leaving(string zone)
+    {
+        if (Trip == null || goingBack || IsTown(zone)) return;
+        foreach (string flag in Trip.flags) StoryFlags.Clear(flag);
+        Trip = null;
+    }
+
+    /// <summary>For a flag that lasts one visit: cleared now, or kept while his portal back is open.</summary>
+    public static void EndOfVisit(string flag)
+    {
+        if (Trip == null) StoryFlags.Clear(flag);
+        else if (StoryFlags.Has(flag) && !Trip.flags.Contains(flag)) Trip.flags.Add(flag);
+    }
+
+    /// <summary>The zone is there, nothing in it has moved yet and he can't see it.</summary>
+    public static void Loaded(Scene scene)
+    {
+        here.Clear();
+        goneBefore.Clear();
+        foreach (var root in scene.GetRootGameObjects())
+        {
+            foreach (var enemy in root.GetComponentsInChildren<Enemy>(true)) // the farm packs are switched off now
+                if (enemy.GetComponentInParent<BossRoom>(true) == null) Note(enemy); // a boss has flags of his own
+            if (root.name.EndsWith("(Clone)")) continue; // drops: Zones keeps them
+            foreach (var item in root.GetComponentsInChildren<ItemPickup>(true)) Note(item);
+        }
+
+        CameBack = goingBack && Trip != null && Trip.zone == scene.name;
+        goingBack = false;
+        if (CameBack)
+        {
+            goneBefore.AddRange(Trip.gone);
+            foreach (string key in Trip.gone)
+            {
+                if (!here.TryGetValue(key, out var one)) continue;
+                here.Remove(key);
+                one.gameObject.SetActive(false);
+                Destroy(one.gameObject);
+            }
+            if (DungeonMap.Current != null) DungeonMap.Current.SeeAgain(Trip.seen);
+            closingDoor = Trip.door;
+            Trip = null;
+        }
+        if (Instance != null) Instance.arrived = true;
+    }
+
+    static TownPortal Instance => Zones.Instance != null ? Zones.Instance.GetComponent<TownPortal>() : null;
+
+    static void Note(Component one)
+    {
+        if (!here.TryAdd(Key(one), one)) Debug.LogWarning($"[TownPortal] Two of '{Key(one)}': one would stay away with the other. Give them different names.", one);
+    }
+
+    /// <summary>Name and starting place: scenes have no other name for somebody.</summary>
+    static string Key(Component one)
+    {
+        Vector2 at = one.transform.position;
+        return string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0} {1:0.00} {2:0.00}", one.name, at.x, at.y);
+    }
+
+    static bool IsGone(Component one) => one == null || one is ItemPickup { IsTaken: true } || one.TryGetComponent(out Health health) && health.IsDead;
+
+    // ------------------------------------------------------------ playing
+
+    void Update()
+    {
+        if (Player.Instance == null || Zones.Current == null || Zones.Travelling) { cast = -1f; return; }
+        if (arrived) Arrive();
+        if (life == null && Player.Instance.Health != null) (life = Player.Instance.Health).Damaged += OnHit;
+
+        if (RespawnManager.IsDying) // he wakes somewhere else
+        {
+            if (Trip == null) Close(true);
+            cast = -1f;
+            return;
+        }
+        if (cast >= 0f) Cast();
+        if (!Free) return;
+        if (GameInput.TownPortalPressed && cast < 0f && Story.IsDone(Unlock)) Begin();
+        else if (GameInput.InteractPressed && CanEnter) Enter();
+    }
+
+    void OnDestroy() { if (life != null) life.Damaged -= OnHit; }
+
+    static bool Free => !GamePause.IsPaused && !StoryScene.HandsOff && !GameMenu.IsOpen && !WorldMapScreen.IsOpen && !RespawnManager.IsDying && !Zones.Travelling
+        && (DialogueSystem.Instance == null || !DialogueSystem.Instance.IsOpen && DialogueSystem.Instance.ClosedFrame != Time.frameCount);
+
+    void Arrive()
+    {
+        arrived = false;
+        cast = -1f;
+        message = null;
+        tipLeft = TipTime;
+        if (CameBack)
+        {
+            Player.Instance.Health.MakeInvulnerable(SafeTime);
+            Sfx.Play(Sound.Arrive);
+            TownPortalView.At(closingDoor, open: true).Close();
+        }
+        if (Trip != null && Zones.Current == Town) view = TownPortalView.At(InTown, open: true);
+    }
+
+    /// <summary>Why not, or null.</summary>
+    static string Refusal()
+    {
+        if (BossRoom.Fight != null) return "Not during a boss fight";
+        if (IsTown(Zones.Current)) return "You are already in " + Zones.NameOf(Town);
+        if (Zones.Current == "DGrade" && (Story.IsDue("Ashford_Inside") || Story.IsDue("Ashford_BossDoor"))) return "Not while Elda is waiting";
+        return null;
+    }
+
+    void Begin()
+    {
+        string no = Refusal();
+        Vector2 at = default;
+        if (no == null && !FindRoom(out at)) no = "No room for a portal here";
+        if (no != null) { Say(no); return; }
+        Close(true);
+        view = TownPortalView.At(at, open: false);
+        cast = 0f;
+        castFrom = Player.Instance.transform.position;
+    }
+
+    void Cast()
+    {
+        if (view == null || StoryScene.HandsOff || BossRoom.Fight != null) { Stop(null); return; }
+        if (GamePause.IsPaused) return;
+        cast += Time.deltaTime;
+        var hero = Player.Instance.Movement;
+        bool walks = GameInput.Up || GameInput.Down || GameInput.Left || GameInput.Right;
+        if (cast < LetGo) castFrom = Player.Instance.transform.position; // he brakes
+        else if (walks || Vector2.Distance(castFrom, Player.Instance.transform.position) > 0.25f) { Stop("Interrupted"); return; }
+        if (hero.IsBusy || hero.Spinning || hero.SkillSpeed != 1f) { Stop("Interrupted"); return; }
+
+        view.Opening(cast / CastTime);
+        if (cast < CastTime) return;
+        cast = -1f;
+        view.Open();
+        Sfx.Play(Sound.Arrive);
+        StoryFlags.Set(Known);
+    }
+
+    void OnHit(float amount, Vector2? from) { if (cast >= 0f) Stop("Interrupted"); }
+
+    void Stop(string why)
+    {
+        cast = -1f;
+        Close(false);
+        if (why != null) Say(why);
+    }
+
+    void Close(bool atOnce)
+    {
+        if (view == null) return;
+        if (atOnce) Destroy(view.gameObject); else view.Close();
+        view = null;
+    }
+
+    void Say(string words)
+    {
+        message = words;
+        messageUntil = Time.unscaledTime + MessageTime;
+        Sfx.Play(Sound.Refused);
+    }
+
+    bool CanEnter => cast < 0f && view != null && Free && BossRoom.Fight == null && PlayerInteractor.KeyTarget == null && !Waypoint.HeroIsOnOne && !Chest.HeroIsAtOne
+        && ((Feet - (Vector2)view.transform.position) / Reach).sqrMagnitude < 1f;
+
+    void Enter()
+    {
+        if (Trip != null)
+        {
+            if (!Zones.CanTravelTo(Trip.zone)) { Trip = null; Close(false); return; }
+            goingBack = true;
+            if (Zones.Travel(Trip.zone, at: Trip.at)) Sfx.Play(Sound.Travel);
+            else goingBack = false;
+            return;
+        }
+        var trip = new PortalTrip { zone = Zones.Current, at = castFrom, door = view.transform.position };
+        trip.gone.AddRange(goneBefore);
+        trip.gone.AddRange(here.Where(h => IsGone(h.Value)).Select(h => h.Key));
+        if (DungeonMap.Current != null) trip.seen = DungeonMap.Current.Seen();
+        Trip = trip;
+        if (Zones.Travel(Town, at: InTown + new Vector2(0f, FeetUnder - Below))) Sfx.Play(Sound.Travel);
+        else Trip = null;
+    }
+
+    // ------------------------------------------------------------ room for it
+
+    // To the side he faces, the other side, behind him, and only then in front, where it covers the view.
+    static bool FindRoom(out Vector2 at)
+    {
+        float side = Player.Instance.Movement.lastDirection.x < -0.1f ? -1f : 1f;
+        foreach (var way in new[] { new Vector2(side, 0f), new Vector2(-side, 0f), new Vector2(side * 0.7f, 0.5f), new Vector2(-side * 0.7f, 0.5f), Vector2.up * 0.7f, Vector2.down * 0.7f })
+        {
+            at = Feet + way * Beside;
+            if (IsRoom(at)) return true;
+        }
+        at = default;
+        return false;
+    }
+
+    static bool IsRoom(Vector2 at)
+    {
+        Vector2 half = Vector2.right * 0.45f;
+        if (!Zones.IsFree(at) || !Zones.IsFree(at + half) || !Zones.IsFree(at - half) || Waypoint.Covers(at)) return false;
+        foreach (var hit in Physics2D.LinecastAll(Feet + Vector2.up * 0.1f, at + Vector2.up * 0.1f)) // no wall or bars in between
+            if (Zones.IsSolid(hit.collider)) return false;
+        return true;
+    }
+
+    // ------------------------------------------------------------ words at the top of the screen
+
+    // In LateUpdate like the altars, which come first.
+    void LateUpdate()
+    {
+        string[] key = null;
+        string words = null;
+        if (Player.Instance != null && Zones.Current != null && Free)
+        {
+            if (message != null && Time.unscaledTime < messageUntil) words = message;
+            else if (CanEnter) (key, words) = (new[] { GameInput.InteractKey }, Trip != null ? "Back to " + Zones.NameOf(Trip.zone) : "Go to " + Zones.NameOf(Town));
+            else if (cast < 0f && tipLeft > 0f && !StoryFlags.Has(Known) && !Waypoint.HeroIsOnOne && Story.IsDone(Unlock) && Refusal() == null)
+            {
+                tipLeft -= Time.deltaTime;
+                (key, words) = (new[] { GameInput.TownPortalKey }, "Open a town portal");
+            }
+        }
+        if (words != null) TipBox.Show(key, words);
+        else if (showing && !Waypoint.HeroIsOnOne) TipBox.Hide();
+        showing = words != null;
+    }
+}

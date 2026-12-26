@@ -3,7 +3,8 @@ using UnityEngine;
 
 /// <summary>
 /// Packs of ordinary slimes to farm in a zone, one child per pack. Not there on the first visit: only once the hero has
-/// reached Ashford. A zone is rebuilt on every arrival (and load), so they are all back each time. Placed by
+/// reached Ashford. A zone is rebuilt on every arrival (and load), so they are all back each time, except through his own
+/// town portal (<see cref="TownPortal"/> takes the dead ones out). Placed by
 /// Tools > OpenWorld > Build Clearing.
 /// </summary>
 public class FarmPacks : MonoBehaviour
@@ -21,7 +22,7 @@ public class FarmPacks : MonoBehaviour
         if (!StoryFlags.Has(OpenFlag)) yield break;
         while (Zones.Travelling || Player.Instance == null) yield return null; // only now is he where he arrives
         foreach (Transform pack in transform)
-            SetPack(pack, Vector2.Distance(pack.position, Player.Instance.transform.position) > TooNear);
+            SetPack(pack, TownPortal.CameBack || Vector2.Distance(pack.position, Player.Instance.transform.position) > TooNear);
     }
 
     /// <summary>The one place a pack is switched on or off.</summary>
