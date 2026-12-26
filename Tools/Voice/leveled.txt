@@ -1,0 +1,8 @@
+# Written by level.py: recording | fingerprint of the levelled file.
+Ashford_10_Fight_1.mp3 | d5878403f832947e
+Ashford_9_Entrance_1.mp3 | e7ef9beae438fe6c
+Ashford_9_Entrance_2.mp3 | d54a203aec9f3e62
+Ashford_9_Entrance_3.mp3 | 87b98f74d48aa903
+Ashford_9_Entrance_4.mp3 | a325c0600f4a0e19
+Clearing_AfterScreen_1.mp3 | 1c617fec919697d2
+Clearing_AfterScreen_2.mp3 | 67a87bdafc5b2343

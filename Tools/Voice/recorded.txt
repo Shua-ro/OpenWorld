@@ -1,9 +1,9 @@
 # Written by Check Talks: recording | fingerprint of the sound | the words it says.
 # The words of a line changed, but the recording is still right? Delete its row here.
-Ashford_10_Fight_1 | 15BCD1EC75097588 | (Sorry, Elda. I have to beat this one alone.)
-Ashford_9_Entrance_1 | 798E02E0A7126599 | (...It's cold.)
-Ashford_9_Entrance_2 | FD171849A4AC916C | It looks like an E.
-Ashford_9_Entrance_3 | 54798BC1D8D45F57 | It always does.
-Ashford_9_Entrance_4 | C67845BE22B705E7 | Then lead the way. You claim to know this place.
-Clearing_AfterScreen_1 | 4B3AA246C548D79C | (Slimes, XP, a window floating in my face... either I'm in a game, or I really need to sleep more.)
-Clearing_AfterScreen_2 | EF20DC1A2AECC1DA | (Ow. ...Okay, pinching myself hurts. So it's not the sleep.)
+Ashford_10_Fight_1 | D5878403F832947E | (Sorry, Elda. I have to beat this one alone.)
+Ashford_9_Entrance_1 | E7EF9BEAE438FE6C | (...It's cold.)
+Ashford_9_Entrance_2 | D54A203AEC9F3E62 | It looks like an E.
+Ashford_9_Entrance_3 | 87B98F74D48AA903 | It always does.
+Ashford_9_Entrance_4 | A325C0600F4A0E19 | Then lead the way. You claim to know this place.
+Clearing_AfterScreen_1 | 1C617FEC919697D2 | (Slimes, XP, a window floating in my face... either I'm in a game, or I really need to sleep more.)
+Clearing_AfterScreen_2 | 67A87BDAFC5B2343 | (Ow. ...Okay, pinching myself hurts. So it's not the sleep.)
