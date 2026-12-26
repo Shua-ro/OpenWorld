@@ -117,9 +117,7 @@ public static class ClearingBuilder
         s.stoneAltarHere.transform.position = foot + new Vector3(1.4f, -0.45f);
         s.stoneAltarHere.spot = new Vector2(-1.4f, 0.65f);
         s.stoneAltarHere.reach = new Vector2(2.1f, 1.4f);
-        s.stoneAltarHere.label.transform.localPosition = new Vector3(-1.4f, 3.3f); // just over the top of the stone, where it covers nobody
         PrefabUtility.RecordPrefabInstancePropertyModifications(s.stoneAltarHere.transform);
-        PrefabUtility.RecordPrefabInstancePropertyModifications(s.stoneAltarHere.label.transform);
         PrefabUtility.RecordPrefabInstancePropertyModifications(s.stoneAltarHere);
         s.stone = stone.transform.parent;
         s.stoneGlow = Object.Instantiate(stone, stone.transform.parent);

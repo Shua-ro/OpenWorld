@@ -9,6 +9,7 @@ using UnityEngine.UI;
 /// TipBox.Show every frame while it is needed, TipBox.Hide once it isn't. Makes itself the first time.
 /// Key names come from GameInput.
 /// </summary>
+[DefaultExecutionOrder(1000)] // draws after every Show and Hide of the frame
 public class TipBox : MonoBehaviour
 {
     const float Height = 24f, KeyHeight = 16f, Side = 8f, Gap = 3f, Top = 26f, TopInWindow = 8f, FadeTime = 0.2f;
@@ -101,7 +102,7 @@ public class TipBox : MonoBehaviour
         box.sizeDelta = new Vector2(Mathf.Ceil((x + wide + Side) / 2f) * 2f, Height);
     }
 
-    void Update()
+    void LateUpdate()
     {
         scaler.scaleFactor = Mathf.Max(1, Mathf.Min(Screen.width / 640, Screen.height / 360));
         box.anchoredPosition = new Vector2(0f, GamePause.IsPaused ? -TopInWindow : -Top); // clear of the tabs of an open window

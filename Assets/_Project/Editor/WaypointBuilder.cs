@@ -1,5 +1,4 @@
 using System.Linq;
-using TMPro;
 using UnityEditor;
 using UnityEngine;
 
@@ -48,27 +47,6 @@ public static class WaypointBuilder
         altar.transform.localPosition = (stone.pivot - stone.rect.size / 2f) / stone.pixelsPerUnit; // its pivot is off-centre
         w.glow = Renderer(root, "Glow", w.floorFrames[0], "Ground2", 1);
         w.air = Renderer(root, "Air", w.airFrames[0], "Players", 200);
-
-        w.label = new GameObject("Label");
-        w.label.transform.SetParent(root.transform, false);
-        w.label.transform.localPosition = new Vector3(0f, -1.6875f, 0f);
-        w.labelPlate = Renderer(w.label, "Plate", Import("waypoint_plate", false), "Players", 201);
-        w.labelPlate.drawMode = SpriteDrawMode.Sliced;
-        w.labelPlate.size = new Vector2(4f, 0.5625f);
-
-        var textGo = new GameObject("Text");
-        textGo.transform.SetParent(w.label.transform, false);
-        var text = textGo.AddComponent<TextMeshPro>();
-        text.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/_Project/Fonts/Pixel/monogram (Pixel).asset");
-        text.fontSize = 5f; // 16px font at 32 px per unit
-        text.alignment = TextAlignmentOptions.Center;
-        text.textWrappingMode = TextWrappingModes.NoWrap;
-        text.color = new Color32(214, 250, 255, 255);
-        text.rectTransform.sizeDelta = new Vector2(8f, 0.5625f);
-        text.text = "F  Travel to the village";
-        text.sortingLayerID = SortingLayer.NameToID("Players");
-        text.sortingOrder = 202;
-        w.labelText = text;
 
         PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
         Object.DestroyImmediate(root);

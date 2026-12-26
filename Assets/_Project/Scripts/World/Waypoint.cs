@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 /// <summary>
@@ -9,7 +8,7 @@ using UnityEngine;
 /// always a way on. An altar that leads somewhere in its own zone (<see cref="destination"/>) skips the map.
 ///   no destination = dormant (plain stone)
 ///   ready          = runes and basin glow, small motes rise
-///   player on it   = brighter glow + "F  World map" label
+///   player on it   = brighter glow + "[F] World map" at the top of the screen (<see cref="TipBox"/>): nothing lies on the stone
 ///   place chosen   = ring lights up, beam, black screen, arrive in the other altar's beam
 /// The prefab is built by Tools > OpenWorld > World Kit > 9. Build Waypoints.
 /// </summary>
@@ -21,7 +20,7 @@ public class Waypoint : MonoBehaviour
     public string destinationScene;
     [Tooltip("The name of the waypoint to arrive on in that scene. Empty = its SpawnPoint.")]
     public string arriveAt;
-    [Tooltip("Shown on the label of an altar that skips the map: Travel to ...")]
+    [Tooltip("Shown in the prompt of an altar that skips the map: Travel to ...")]
     public string destinationName = "the village";
     [Tooltip("How close to the middle the player must stand (an oval).")]
     public Vector2 reach = new Vector2(1.4f, 1.15f);
@@ -38,9 +37,6 @@ public class Waypoint : MonoBehaviour
     [Header("Set by the builder")]
     public SpriteRenderer glow;      // flat light on the stone, under the player
     public SpriteRenderer air;       // motes and beam, over the player
-    public GameObject label;
-    public TMP_Text labelText;
-    public SpriteRenderer labelPlate;
     public Sprite[] floorFrames;     // 0 ready, 1 player on it, 2-5 charge, 6 full
     public Sprite[] airFrames;       // 0-7 motes, 8-11 beam: thin, full, medium, thin
 
@@ -68,18 +64,21 @@ public class Waypoint : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => under = null;
 
-    void Start()
+    bool prompting;
+
+    // In LateUpdate, so a scene that puts its own tips away in Update can't hide it.
+    void LateUpdate()
     {
-        labelText.text = destination == null ? "F  World map" : "F  Travel to " + destinationName;
-        labelText.ForceMeshUpdate();
-        labelPlate.size = new Vector2(Mathf.Ceil(labelText.preferredWidth * 32f + 14f) / 32f, labelPlate.size.y);
-        label.SetActive(false);
+        bool show = !busy && under == this && !GamePause.IsPaused && !RespawnManager.IsDying && !Zones.Travelling;
+        if (show) TipBox.Show(new[] { GameInput.InteractKey }, destination == null ? "World map" : "Travel to " + destinationName);
+        else if (prompting) TipBox.Hide();
+        prompting = show;
     }
 
     void Update()
     {
         if (busy) return;
-        if (RespawnManager.IsDying) { label.SetActive(false); return; }
+        if (RespawnManager.IsDying) return;
 
         bool active = Leads && !heldBack && !StoryScene.HandsOff;
         bool near = active && PlayerIsOn();
@@ -87,7 +86,6 @@ public class Waypoint : MonoBehaviour
         else if (under == this) under = null;
         glow.enabled = active && !plain;
         air.enabled = active;
-        label.SetActive(near && !GamePause.IsPaused);
         if (!active) return;
 
         glow.sprite = floorFrames[near ? Near : Ready];
@@ -121,8 +119,7 @@ public class Waypoint : MonoBehaviour
     bool PointerIsOn()
     {
         if (Camera.main == null) return false;
-        Vector2 at = Camera.main.ScreenToWorldPoint(GameInput.PointerPosition);
-        return IsInside(at) || (labelPlate.isVisible && labelPlate.bounds.Contains(new Vector3(at.x, at.y, labelPlate.bounds.center.z)));
+        return IsInside(Camera.main.ScreenToWorldPoint(GameInput.PointerPosition));
     }
 
     bool PlayerIsOn()
@@ -143,7 +140,6 @@ public class Waypoint : MonoBehaviour
         busy = true;
         GamePause.Request(this);
         Sfx.Play(Sound.Travel);
-        label.SetActive(false);
         air.enabled = false;
         glow.color = Color.white;
 
@@ -197,7 +193,6 @@ public class Waypoint : MonoBehaviour
     IEnumerator Arrive()
     {
         busy = true;
-        label.SetActive(false);
         glow.enabled = !plain;
         air.enabled = true;
         glow.color = Color.white;
@@ -258,6 +253,8 @@ public class Waypoint : MonoBehaviour
     void OnDisable()
     {
         if (under == this) under = null;
+        if (prompting) TipBox.Hide();
+        prompting = false;
         if (!busy) return;
         busy = false;
         ShowPlayer();
