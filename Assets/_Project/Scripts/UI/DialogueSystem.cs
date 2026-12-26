@@ -48,6 +48,7 @@ public class DialogueSystem : MonoBehaviour
     public int ClosedFrame { get; private set; } = -1;
 
     Talk data;
+    string endFlag;
     TalkLine line;
     int step;                // where the talk goes on after this line
     readonly System.Collections.Generic.List<TalkChoice> choices = new(); // of this line, those that can be picked now
@@ -108,10 +109,12 @@ public class DialogueSystem : MonoBehaviour
     }
 
     /// <param name="who">The figure of someone without a face: it gets the bubble.</param>
-    public void StartDialogue(Talk talk, Transform who = null)
+    /// <param name="flagAtEnd">A story flag for when it was played to its end, not broken off.</param>
+    public void StartDialogue(Talk talk, Transform who = null, string flagAtEnd = null)
     {
         if (IsOpen || RespawnManager.IsDying || talk == null || talk.lines.Count == 0) return;
         data = talk;
+        endFlag = flagAtEnd;
         line = talk.lines[0];
         IsOpen = true;
         openedFrame = Time.frameCount;
@@ -181,6 +184,7 @@ public class DialogueSystem : MonoBehaviour
     // Played to its end, not broken off by a skip, a death or travelling.
     void Finished()
     {
+        StoryFlags.Set(endFlag);
         if (data.once) StoryFlags.Set(data.PlayedFlag);
         QuitDialogue();
     }
