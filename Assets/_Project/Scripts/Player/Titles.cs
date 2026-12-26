@@ -12,23 +12,23 @@ public static class Titles
         public string flag;
         public string name;
         public string words;     // what it does
-        public float moveSpeed;  // 0.05 = 5% faster
+        public float crit;       // 0.01 = 1% more crit chance
     }
 
     // Later rows are the better ones: the last one he has is shown.
     public static readonly Title[] All =
     {
-        new Title { flag = "Boss_OldGulper_FirstTry", name = "The Hero in Socks", words = "+5% move speed", moveSpeed = 0.05f },
+        new Title { flag = "Boss_OldGulper", name = "The Hero in Socks", words = "+1% crit chance", crit = 0.01f },
     };
 
     public static Title Shown => All.LastOrDefault(t => StoryFlags.Has(t.flag));
 
-    public static float MoveSpeed
+    public static float Crit
     {
         get
         {
             float sum = 0f;
-            foreach (var t in All) if (StoryFlags.Has(t.flag)) sum += t.moveSpeed;
+            foreach (var t in All) if (StoryFlags.Has(t.flag)) sum += t.crit;
             return sum;
         }
     }

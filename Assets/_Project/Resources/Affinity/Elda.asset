@@ -37,6 +37,6 @@ MonoBehaviour:
   - flag: Affinity_Elda_Listened
     points: 50
     words: Listened to her that night
-  - flag: Boss_OldGulper_FirstTry
+  - flag: Boss_OldGulper
     points: 30
-    words: Beat Old Gulper first try
+    words: Beat Old Gulper

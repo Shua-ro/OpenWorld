@@ -32,7 +32,7 @@ public static class BossBuilder
         room.bossPrefab = prefab;
         room.floor = floor;
         room.bossSpot = new Vector2(floor.center.x, floor.yMin + 5.4f);
-        room.firstLoot = new[] { Load(Items + "Weapons/sword_lvl3.prefab"), Load(Items + "HealthPotion.prefab") };
+        room.firstLoot = new[] { Load(Items + "Weapons/sword_lvl3.prefab"), Load(Items + "HealthPotion.prefab"), Load(Items + "Tomes/TomeChargedSlash.prefab") };
 
         var shut = new GameObject("Door block");
         shut.transform.SetParent(go.transform, false);

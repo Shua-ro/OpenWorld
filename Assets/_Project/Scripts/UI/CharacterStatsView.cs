@@ -208,7 +208,8 @@ public class CharacterStatsView : MonoBehaviour
             if (dex > 0) lines.Add(($"Dexterity {dex}", "+" + Percent(PlayerStats.DexCrit * dex)));
             if (stats.Gear.crit > 0f) lines.Add(("Gear", $"+{Mathf.RoundToInt(stats.Gear.crit * 100f)}%"));
             if (Tree(Mod.Crit) > 0f) lines.Add(("Skills", $"+{Mathf.RoundToInt(Tree(Mod.Crit) * 100f)}%"));
-            int over = Mathf.RoundToInt((PlayerStats.BaseCrit + PlayerStats.DexCrit * dex + Tree(Mod.Crit) + stats.Gear.crit - PlayerStats.MaxCrit) * 100f);
+            if (Titles.Crit > 0f) lines.Add(("Title", $"+{Mathf.RoundToInt(Titles.Crit * 100f)}%"));
+            int over = Mathf.RoundToInt((PlayerStats.BaseCrit + PlayerStats.DexCrit * dex + Tree(Mod.Crit) + stats.Gear.crit + Titles.Crit - PlayerStats.MaxCrit) * 100f);
             if (over > 0) lines.Add(($"Cap {Mathf.RoundToInt(PlayerStats.MaxCrit * 100f)}%", $"-{over}%"));
             lines.Add(("Crit damage", $"{Mathf.RoundToInt(now.critDamage * 100f)}%"));
         }

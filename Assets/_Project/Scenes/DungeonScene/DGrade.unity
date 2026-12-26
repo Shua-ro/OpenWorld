@@ -12841,12 +12841,13 @@ MonoBehaviour:
     width: 18
     height: 10
   beatenFlag: Boss_OldGulper
-  firstExp: 300
+  firstExp: 3600
   laterExp: 150
   mob: 1
   firstLoot:
   - {fileID: 7269754460090501036, guid: dcad8007d553e3d4b96986f8e7e69f26, type: 3}
   - {fileID: 1296390950051387125, guid: 2846fce4744029c44a3b9a9303db23e9, type: 3}
+  - {fileID: 7015502345128410882, guid: caff755fd6de1574ca287b16d15dd5fc, type: 3}
   door: {fileID: 574097048}
   doorBlock: {fileID: 668097732}
   doorOpen: {fileID: -536030874, guid: a399fa85f997f6447a1226beb7b7f4a0, type: 3}

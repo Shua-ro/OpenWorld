@@ -15,24 +15,20 @@ public class BossRoom : MonoBehaviour
     public Vector2 bossSpot = new Vector2(20f, 32.4f);
     [Tooltip("The room's floor, in world units.")]
     public Rect floor = new Rect(11f, 27f, 18f, 10f);
-    [Tooltip("Remembered once beaten: the first win gives more.")]
+    [Tooltip("Remembered once beaten: the first win gives more. The flag also gives the title (Titles) and affinity with Elda (Resources/Affinity).")]
     public string beatenFlag = "Boss_OldGulper";
 
-    // Never lost here before. The flag he gets for it also gives the title (Titles) and affinity with Elda (Resources/Affinity).
-    string LostFlag => beatenFlag + "_Lost";
-    string FirstTryFlag => beatenFlag + "_FirstTry";
     // Beaten and he hasn't left the dungeon since: also after closing the game in here the boss stays dead. Leaving brings a new one.
     string StillBeatenFlag => beatenFlag + "_StillBeaten";
-    bool IsFirstTry => !StoryFlags.Has(beatenFlag) && !StoryFlags.Has(LostFlag) && !RespawnManager.IsDying;
 
     /// <summary>He has stood at its door once (the quest step "Find the boss room").</summary>
     public const string Found = "Ashford_BossRoomDoor";
     const float DoorNear = 3f; // tiles from the middle of the doorway, seen from outside
 
     [Header("Reward")]
-    public int firstExp = 300, laterExp = 150;
-    [Tooltip("Instead, if he wins without ever having lost here: from level 1 to 8. The Unique is certain then, too.")]
-    public int firstTryExp = 3600;
+    [Tooltip("The first win brings him from level 1 to 8, also if he died here before.")]
+    public int firstExp = 3600;
+    public int laterExp = 150;
     [Tooltip("On top of what the boss's EnemyData says, only the first time.")]
     public GameObject[] firstLoot = new GameObject[0];
 
@@ -116,7 +112,6 @@ public class BossRoom : MonoBehaviour
         }
         else if (state == State.Fighting)
         {
-            if (RespawnManager.IsDying) StoryFlags.Set(LostFlag); // at once: quitting on the death screen changes nothing
             if (!inside && hero.y < floor.yMin - 0.3f)
             {
                 EndFight();
@@ -162,7 +157,7 @@ public class BossRoom : MonoBehaviour
 
     void OnBossDied(Health _)
     {
-        bossHealth.expWhenKilled = IsFirstTry ? firstTryExp : StoryFlags.Has(beatenFlag) ? laterExp : firstExp; // paid right after this
+        bossHealth.expWhenKilled = StoryFlags.Has(beatenFlag) ? laterExp : firstExp; // paid right after this
         state = State.Won;
         Sfx.Stop(Sound.BossRush);
         Sfx.Play(Sound.BossDie); // boss music would stop here
@@ -177,15 +172,13 @@ public class BossRoom : MonoBehaviour
     {
         LootTable table = boss.GetComponent<Enemy>().data.loot;
         var save = SaveGame.Instance;
-        bool firstTry = IsFirstTry;
-        var loot = Loot.Roll(table, Zones.Current, uniqueNow: firstTry || save.WinsWithoutTooth + 1 >= table.uniqueBy, stoneFind: PlayerStats.StoneFind);
+        var loot = Loot.Roll(table, Zones.Current, uniqueNow: save.WinsWithoutTooth + 1 >= table.uniqueBy, stoneFind: PlayerStats.StoneFind);
         save.WinsWithoutTooth = loot.Exists(l => table.HasUnique && l.item.itemName == table.unique) ? 0 : save.WinsWithoutTooth + 1;
 
         if (!StoryFlags.Has(beatenFlag))
             foreach (var prefab in firstLoot)
                 if (prefab != null && prefab.TryGetComponent(out ItemPickup first))
                     loot.Add(new Loot.Found { item = first.item.IsGear ? first.item.Copy() : first.item, count = 1 });
-        if (firstTry) StoryFlags.Set(FirstTryFlag);
         StoryFlags.Set(beatenFlag);
         StoryFlags.Set(StillBeatenFlag);
         save.Soon(); // the flag only saves the first time

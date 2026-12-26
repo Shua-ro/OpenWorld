@@ -113,7 +113,7 @@ public class StoryCheck : AssetPostprocessor
             || flag.StartsWith("Place_") && WorldPlaces.Find(flag[6..]) != null
             || Regex.Match(flag, "^(Taken|Chest)_(.+)$") is { Success: true } once && (said.Contains(once.Groups[2].Value) || data.Contains($"onceId: {once.Groups[2].Value}"))
             || Regex.Match(flag, "^Picked_(.+)$") is { Success: true } picked && Enum.TryParse(picked.Groups[1].Value, out EquipSlot _)
-            || flag.StartsWith("Affinity_") || Regex.IsMatch(flag, "_(Lost|FirstTry|StillBeaten)$") && data.Contains("beatenFlag: " + flag[..flag.LastIndexOf('_')]);
+            || flag.StartsWith("Affinity_") || Regex.IsMatch(flag, "_(Half|StillBeaten)$") && data.Contains("beatenFlag: " + flag[..flag.LastIndexOf('_')]);
 
         var surely = new Dictionary<StoryPart, HashSet<StoryPart>>();
         foreach (var part in parts)

@@ -83,7 +83,7 @@ public static partial class InventoryUIBuilder
         elda.rewards = new[]
         {
             new AffinityData.Reward { flag = Affinity.ListenedFlag(Affinity.Elda), points = 50, words = "Listened to her that night" },
-            new AffinityData.Reward { flag = "Boss_OldGulper_FirstTry", points = 30, words = "Beat Old Gulper first try" },
+            new AffinityData.Reward { flag = "Boss_OldGulper", points = 30, words = "Beat Old Gulper" },
         };
         AssetDatabase.CreateAsset(elda, path);
         AssetDatabase.SaveAssets();

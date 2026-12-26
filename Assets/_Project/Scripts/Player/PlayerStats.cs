@@ -48,8 +48,8 @@ public class PlayerStats : MonoBehaviour
     /// <summary>The same against a boss, where boss damage counts too.</summary>
     public float DamageToBoss => Damage + gear.bossDamage;
     public float CritMultiplier => CritMultiplierFor(gear);
-    /// <summary>Walking speed multiplier from skills, gear and titles.</summary>
-    public float MoveSpeed => 1f + Tree(Mod.MoveSpeed) + gear.moveSpeed + Titles.MoveSpeed;
+    /// <summary>Walking speed multiplier from skills and gear.</summary>
+    public float MoveSpeed => 1f + Tree(Mod.MoveSpeed) + gear.moveSpeed;
     /// <summary>How much likelier mana stones are: 0.1 = a tenth.</summary>
     public static float StoneFind => Instance != null ? Instance.gear.stoneFind : 0f;
     /// <summary>What the lines on everything worn add up to.</summary>
@@ -126,7 +126,7 @@ public class PlayerStats : MonoBehaviour
     public static float DodgeFor(GearBonus gear) => Mathf.Min(gear.dodge, LootRules.MaxDodge / 100f);
     /// <summary>The Dexterity part only: it is capped, the skill tree's and gear's come on top.</summary>
     public static float AttackSpeedFor(int dex) => 1f + Mathf.Min(DexSpeed * dex, MaxAttackSpeedBonus);
-    public static float CritFor(int dex, GearBonus gear) => Mathf.Min(BaseCrit + DexCrit * dex + Tree(Mod.Crit) + gear.crit, MaxCrit);
+    public static float CritFor(int dex, GearBonus gear) => Mathf.Min(BaseCrit + DexCrit * dex + Tree(Mod.Crit) + gear.crit + Titles.Crit, MaxCrit);
 
     float DashFor(int intel)
     {
