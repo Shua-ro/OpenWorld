@@ -9,7 +9,7 @@ Clearing_AfterScreen_2,Hero,thought,,"Ow. ...Okay, pinching myself hurts. So it'
 Clearing_Stone_1,Hero,thought,confused,Something's written on this stone.,,yes,
 Clearing_Stone_2,Stone,spoken,,ASHFORD Speak your name to pass.,,yes,
 Clearing_Stone_3,Hero,thought,shocked,The letters are glowing...,,yes,
-Clearing_Ashford_1,Hero,thought,serious,Ashford... I know that name.,,yes,
+Clearing_Ashford_1,Hero,thought,shocked,Ashford... I know that name.,,yes,
 Ashford_2_Elda_1,Elda,spoken,polite_smile,You must be new here.,,yes,
 Ashford_2_Elda_2,Hero,spoken,serious,Something like that.,,yes,
 Ashford_2_Elda_3,Elda,spoken,polite_smile,Most people look at the shop windows. You were staring at a lamp.,,yes,

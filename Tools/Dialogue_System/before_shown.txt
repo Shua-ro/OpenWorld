@@ -1,0 +1,574 @@
+== each alone
+Clearing_Wake 1 | thought | <i>(...Where am I?)</i> | L  | R  | T Swordsman_confused 404cad3bb9802de479eeb753e2e9ba6d:1915168003 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Wake
+Clearing_Look 1 | thought | <i>(...)</i> | L  | R  | T Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Look
+Clearing_Mist 1 | thought | <i>(Ngh...! I can't see.)</i> | L  | R  | T Swordsman_shocked 404cad3bb9802de479eeb753e2e9ba6d:-688363750 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Mist
+Clearing_Carved 1 | thought | <i>(Something's carved into the ground.)</i> | L  | R  | T Swordsman_confused 404cad3bb9802de479eeb753e2e9ba6d:1915168003 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+Clearing_Carved 2 | thought | <i>(...The end of what?)</i> | L  | R  | T Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Carved
+Clearing_Screen 1 | thought | <i>(...!)</i> | L  | R  | T Swordsman_shocked 404cad3bb9802de479eeb753e2e9ba6d:-688363750 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Screen
+Clearing_Level 1 | thought | <i>(A level...? Wait. Don't tell me...)</i> | L  | R  | T Swordsman_shocked 404cad3bb9802de479eeb753e2e9ba6d:-688363750 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Level
+Clearing_Stone 1 | thought | <i>(Something's written on this stone.)</i> | L  | R  | T Swordsman_confused 404cad3bb9802de479eeb753e2e9ba6d:1915168003 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+Clearing_Stone 2 | Stone | ASHFORD\nSpeak your name to pass. | L - | R - | T  | bubble=False voice=VoiceOther 0.00 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=True arrow=False
+Clearing_Stone 3 | thought | <i>(The letters are glowing...)</i> | L  | R  | T Swordsman_shocked 404cad3bb9802de479eeb753e2e9ba6d:-688363750 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Stone
+Clearing_Ashford 1 | thought | <i>(Ashford... I know that name.)</i> | L  | R  | T Swordsman_shocked 404cad3bb9802de479eeb753e2e9ba6d:-688363750 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Ashford
+Ashford_1_Well 1 | thought | <i>(The well. There's a coin at the bottom nobody can reach.)</i> | L  | R  | T Swordsman_wonder 60f8aeada9ef19f4fbbce279d2cc7246:1203291440 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+Ashford_1_Well 2 | thought | <i>(...It's there.)</i> | L  | R  | T Swordsman_wonder 60f8aeada9ef19f4fbbce279d2cc7246:1203291440 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_1_Well
+Ashford_1_Bakery 1 | thought | <i>(The bakery.)</i> | L  | R  | T Swordsman_wonder 60f8aeada9ef19f4fbbce279d2cc7246:1203291440 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+Ashford_1_Bakery 2 | thought | <i>(It smells like bread. It never smelled like anything before.)</i> | L  | R  | T Swordsman_wonder 60f8aeada9ef19f4fbbce279d2cc7246:1203291440 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_1_Bakery
+Ashford_1_Lamp 1 | thought | <i>(The crooked lamp. Still on.)</i> | L  | R  | T Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+Ashford_1_Lamp 2 | thought | <i>(Give it an hour.)</i> | L  | R  | T Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_1_Lamp
+Ashford_1_Memory 1 | thought | <i>(This is exactly how I remember it.)</i> | L  | R  | T Swordsman_wonder 60f8aeada9ef19f4fbbce279d2cc7246:1203291440 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=True room=20,-20 paused=False
+   end: choices=False name=False arrow=False
+-- closed Ashford_1_Memory
+Ashford_1_Shock 1 | thought | <i>(...I've stood here a thousand times.)</i> | L  | R  | T Swordsman_stunned 60f8aeada9ef19f4fbbce279d2cc7246:-259954524 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_1_Shock
+Ashford_2_Elda 1 | ??? | You must be new here. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_2_Elda 2 | You | Something like that. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #000000 shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_2_Elda 3 | ??? | Most people look at the shop windows. You were staring at a lamp. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_2_Elda
+Ashford_2_Name 1 | You | Elda...? | L Swordsman_stunned 60f8aeada9ef19f4fbbce279d2cc7246:-259954524 #FFFFFF shade0.00 | R - | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+Ashford_2_Name 2 | thought | <i>(Elda. She says that to every beginner.)</i> | L  | R  | T Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_2_Name
+Ashford_2_Cold 1 | Elda | Where did you hear that name? | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.55 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_2_Cold 2 | thought | <i>(That's not her line.)</i> | L  | R  | T Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_2_Cold
+Ashford_3_Word 1 | You | From a ■■■■. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R - | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+Ashford_3_Word 2 | Elda | From a what? | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_3_Word 3 | thought | <i>(The word won't come out.)</i> | L  | R  | T Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_3_Word 4 | Elda | Who sent you? | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.55 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_3_Word
+Ashford_3_Guard 1 | Guard | Everything all right, miss? | L - | R - | T  | bubble=True voice=VoiceOther 1.00 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+Ashford_3_Guard 2 | Elda | Perfectly. He is lost. | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #FFFFFF shade0.55 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_3_Guard 3 | You | Very. | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #FFFFFF shade0.00 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_3_Guard
+Ashford_3_Question 1 | Elda | I asked you a question. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_3_Question 2 | You | Nobody. I just got here. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_3_Question
+Ashford_4_Stone 1 | Elda | I know. I saw. | L - | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=20,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_4_Stone 2 | Elda | That stone has been dead for years. You walked out of it in your socks. | L - | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=20,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_4_Stone 3 | Elda | My shop. Now. Before you say that name again. | L - | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=20,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_4_Stone
+Ashford_5_Tea 1 | Elda | You look cold. Drink. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Tea 2 | thought | <i>(In the game, her tea restores your health.)</i> | L  | R  | T Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5_Tea
+Ashford_5_Poison 1 | Elda | How is it? | L Swordsman_disgust 60f8aeada9ef19f4fbbce279d2cc7246:161044194 #FFFFFF shade0.55 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 2 | You | Bitter. | L Swordsman_disgust 60f8aeada9ef19f4fbbce279d2cc7246:161044194 #FFFFFF shade0.00 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 3 | Elda | That would be the poison. | L Swordsman_disgust 60f8aeada9ef19f4fbbce279d2cc7246:161044194 #FFFFFF shade0.55 | R Elda_sweet_smile b5900711e0dcb6e47b26b914fb53390c:308762153 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 4 | thought | <i>(She's insane.)</i> | L  | R  | T Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 5 | Elda | You have until morning, and I have the antidote. Where did you hear that name? | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #FFFFFF shade0.55 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 6 | You | The stone outside. It showed me. | L Swordsman_awkward 60f8aeada9ef19f4fbbce279d2cc7246:-168343407 #FFFFFF shade0.00 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 7 | Elda | I sell stones. They do not talk. | L Swordsman_awkward 60f8aeada9ef19f4fbbce279d2cc7246:-168343407 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 8 | You | Fine. I know you. You've never met me. I'd tell you how, but the word won't come out. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 9 | Elda | You are dying, and that is your answer? | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 10 | You | It's the true one. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5_Poison
+Ashford_5b_Prove 1 | Elda | Anyone can learn a name. Prove it. Tell me something a stranger could not know. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5b_Prove 2 | You | The crooked lamp outside. Two flickers, then it dies. Should be about now. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5b_Prove
+Ashford_5b_Burns 1 | Elda | That lamp has burned every night since I came h-- | L - | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=20,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5b_Burns
+Ashford_5b_What 1 | Elda | ...What are you? | L Swordsman_half_smile 60f8aeada9ef19f4fbbce279d2cc7246:1494022933 #FFFFFF shade0.55 | R Elda_stunned b5900711e0dcb6e47b26b914fb53390c:-1634247262 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5b_What 2 | You | You're overthinking it. | L Swordsman_half_smile 60f8aeada9ef19f4fbbce279d2cc7246:1494022933 #FFFFFF shade0.00 | R Elda_stunned b5900711e0dcb6e47b26b914fb53390c:-1634247262 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5b_What 3 | thought | <i>(That sounded cooler in my head.)</i> | L  | R  | T Swordsman_awkward 60f8aeada9ef19f4fbbce279d2cc7246:-168343407 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5b_What
+Ashford_5b_Case 1 | Elda | In any case. That name does not leave this room. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5b_Case 2 | You | What do I call you, then? | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5b_Case 3 | Elda | "Miss". Like everyone else. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5b_Case 4 | (no name) | She looks him over, from the hoodie down to the socks, the way one looks at a beggar who has wandered in. | L - | R - | T  | bubble=False voice=VoiceOther 0.00 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5b_Case
+Ashford_5b_Touch 1 | Elda | Do not touch anything. | L - | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=20,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5b_Touch
+Ashford_5b_Locked 1 | Elda | It is locked. | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5b_Locked 2 | thought | <i>(Of course it is.)</i> | L  | R  | T Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5b_Locked
+Ashford_6_Notice 1 | (no name) | GATE OPEN. GRADE E.\nBeginners welcome. Party of eight leaves at dawn. | L - | R - | T  | bubble=False voice=VoiceOther 0.00 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_6_Notice
+Ashford_6_When 1 | You | When was this? | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.00 | R - | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+Ashford_6_When 2 | Elda | Nine days ago. Leave it. | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.55 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_6_When
+Ashford_6_Gate 1 | Elda | You knew about the lamp. What do you know about that gate? | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_6_Gate 2 | You | It's a way into a dungeon. Monsters inside, and a master at the end. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_6_Gate 3 | You | The colour is the grade. F is the weakest, then E, then D. All the way up to S. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_6_Gate 4 | Elda | I did not ask for a lesson. Every child knows that. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_6_Gate 5 | Elda | I asked what is inside that one. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_6_Gate
+Ashford_6_Bread 1 | Elda | The bakery still puts out bread for them. Eight loaves, every morning. | L - | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=20,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_6_Bread
+Ashford_7_Slimes 1 | You | Slimes. And a fat one that swallows people whole. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R - | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Slimes 2 | Elda | Farmers kill slimes. With shovels. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Slimes 3 | You | Not the fat one. It's a D. | L Swordsman_focus 60f8aeada9ef19f4fbbce279d2cc7246:983623532 #FFFFFF shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Slimes 4 | Elda | The gate is an E. I saw the colour myself. I wrote that notice. | L Swordsman_focus 60f8aeada9ef19f4fbbce279d2cc7246:983623532 #FFFFFF shade0.55 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Slimes 5 | You | Then where are they? | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.00 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7_Slimes
+Ashford_7_Safe 1 | Elda | One of them asked me if it was safe. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Safe 2 | Elda | I said yes. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Safe 3 | You | You went by the colour. Anyone would. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Safe 4 | Elda | They went by me. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7_Safe
+Ashford_7_Leave 1 | Elda | I am going in at first light. | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.55 | R Elda_determined b5900711e0dcb6e47b26b914fb53390c:-570912499 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Leave 2 | You | That boss takes four D ranks. You're one. | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.00 | R Elda_determined b5900711e0dcb6e47b26b914fb53390c:-570912499 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Leave 3 | Elda | I can count. You will stay here tonight, where I can see you. | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.55 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Leave 4 | You | And if I'd rather leave? | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #FFFFFF shade0.00 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Leave 5 | Elda | Without the antidote? | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #FFFFFF shade0.55 | R Elda_sweet_smile b5900711e0dcb6e47b26b914fb53390c:308762153 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7_Leave
+Ashford_7b_Hour 1 | (no name) | An hour passes. | L - | R - | T  | bubble=False voice=VoiceOther 0.00 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7b_Hour
+Ashford_7b_Asleep 1 | Elda | Are you asleep? | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #2B2E45 shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Asleep 2 | You | I'm waiting to die. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #2B2E45 shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #000000 shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Asleep 3 | Elda | ...There was no poison. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #2B2E45 shade0.55 | R Elda_embarrassed b5900711e0dcb6e47b26b914fb53390c:1630329650 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Asleep 4 | You | It was bitter. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #2B2E45 shade0.00 | R Elda_embarrassed b5900711e0dcb6e47b26b914fb53390c:1630329650 #000000 shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Asleep 5 | Elda | I am told I make terrible tea. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #2B2E45 shade0.55 | R Elda_embarrassed b5900711e0dcb6e47b26b914fb53390c:1630329650 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7b_Asleep
+Ashford_7b_Assassin 1 | Elda | I took you for an assassin. | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #2B2E45 shade0.55 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Assassin 2 | You | In socks? | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #2B2E45 shade0.00 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #000000 shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Assassin 3 | Elda | You are far too weak to fight me. So I thought you would use poison. | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #2B2E45 shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Assassin 4 | You | So you poisoned me first. | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #2B2E45 shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #000000 shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Assassin 5 | Elda | I pretended to. It is less to clean up. | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #2B2E45 shade0.55 | R Elda_teasing b5900711e0dcb6e47b26b914fb53390c:-2031566282 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7b_Assassin
+Ashford_7b_Sleep 1 | Elda | Good night, then. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #2B2E45 shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Sleep 2 | thought | <i>(Answers wait at the end.)</i> | L  | R  | T Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #2B2E45 shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Sleep 3 | thought | <i>(I never did see the end.)</i> | L  | R  | T Swordsman_sorrow 60f8aeada9ef19f4fbbce279d2cc7246:-1838112935 #2B2E45 shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7b_Sleep
+Ashford_7b_Morning 1 | You | Did you-- | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.00 | R - | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Morning 2 | Elda | You were shivering. It was loud. | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.55 | R Elda_embarrassed b5900711e0dcb6e47b26b914fb53390c:1630329650 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7b_Morning
+Ashford_8_Sword 1 | thought | <i>(She's really going.)</i> | L  | R  | T Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Sword 2 | You | Good luck. | L Swordsman_awkward 60f8aeada9ef19f4fbbce279d2cc7246:-168343407 #FFFFFF shade0.00 | R - | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Sword 3 | Elda | You could come along. | L Swordsman_awkward 60f8aeada9ef19f4fbbce279d2cc7246:-168343407 #FFFFFF shade0.55 | R Elda_teasing b5900711e0dcb6e47b26b914fb53390c:-2031566282 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Sword 4 | You | To fight? | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.00 | R Elda_teasing b5900711e0dcb6e47b26b914fb53390c:-2031566282 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Sword 5 | Elda | To cheer for me. Or stay. There is more tea. | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.55 | R Elda_teasing b5900711e0dcb6e47b26b914fb53390c:-2031566282 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_8_Sword
+Ashford_8_Gate 1 | You | Are you sure you want us to go in there? | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.00 | R - | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-20 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Gate 2 | Elda | I do not need to defeat it. I need to see it. | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.55 | R Elda_determined b5900711e0dcb6e47b26b914fb53390c:-570912499 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Gate 3 | Elda | And if it is an E, I will make you another cup. | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.55 | R Elda_teasing b5900711e0dcb6e47b26b914fb53390c:-2031566282 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Gate 4 | You | And if it's a D? | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_teasing b5900711e0dcb6e47b26b914fb53390c:-2031566282 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Gate 5 | Elda | ... | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_anxious b5900711e0dcb6e47b26b914fb53390c:-1812494215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_8_Gate
+Ashford_8_Alone 1 | thought | <i>(Alone. It never said that before.)</i> | L  | R  | T Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Alone 2 | Elda | What are you staring at? | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Alone 3 | You | Nothing. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_8_Alone
+Ashford_9_Door 1 | Elda | This must be the boss room. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_determined b5900711e0dcb6e47b26b914fb53390c:-570912499 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_9_Door 2 | Elda | Eight people came in here, and we have not found one of them. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_9_Door 3 | You | One look. Then you leave. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_9_Door 4 | Elda | And you? | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_9_Door 5 | You | ... | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_9_Door 6 | Elda | ...Are you planning to die? | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.55 | R Elda_anxious b5900711e0dcb6e47b26b914fb53390c:-1812494215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_9_Door
+== in story order
+Clearing_Wake 1 | thought | <i>(...Where am I?)</i> | L  | R  | T Swordsman_confused 404cad3bb9802de479eeb753e2e9ba6d:1915168003 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Wake
+Clearing_Look 1 | thought | <i>(...)</i> | L  | R  | T Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Look
+Clearing_Mist 1 | thought | <i>(Ngh...! I can't see.)</i> | L  | R  | T Swordsman_shocked 404cad3bb9802de479eeb753e2e9ba6d:-688363750 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Mist
+Clearing_Carved 1 | thought | <i>(Something's carved into the ground.)</i> | L  | R  | T Swordsman_confused 404cad3bb9802de479eeb753e2e9ba6d:1915168003 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Clearing_Carved 2 | thought | <i>(...The end of what?)</i> | L  | R  | T Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Carved
+Clearing_Screen 1 | thought | <i>(...!)</i> | L  | R  | T Swordsman_shocked 404cad3bb9802de479eeb753e2e9ba6d:-688363750 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Screen
+Clearing_Level 1 | thought | <i>(A level...? Wait. Don't tell me...)</i> | L  | R  | T Swordsman_shocked 404cad3bb9802de479eeb753e2e9ba6d:-688363750 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Level
+Clearing_Stone 1 | thought | <i>(Something's written on this stone.)</i> | L  | R  | T Swordsman_confused 404cad3bb9802de479eeb753e2e9ba6d:1915168003 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Clearing_Stone 2 | Stone | ASHFORD\nSpeak your name to pass. | L - | R - | T  | bubble=False voice=VoiceOther 0.00 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=True arrow=False
+Clearing_Stone 3 | thought | <i>(The letters are glowing...)</i> | L  | R  | T Swordsman_shocked 404cad3bb9802de479eeb753e2e9ba6d:-688363750 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Stone
+Clearing_Ashford 1 | thought | <i>(Ashford... I know that name.)</i> | L  | R  | T Swordsman_shocked 404cad3bb9802de479eeb753e2e9ba6d:-688363750 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Clearing_Ashford
+Ashford_1_Well 1 | thought | <i>(The well. There's a coin at the bottom nobody can reach.)</i> | L  | R  | T Swordsman_wonder 60f8aeada9ef19f4fbbce279d2cc7246:1203291440 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+Ashford_1_Well 2 | thought | <i>(...It's there.)</i> | L  | R  | T Swordsman_wonder 60f8aeada9ef19f4fbbce279d2cc7246:1203291440 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_1_Well
+Ashford_1_Bakery 1 | thought | <i>(The bakery.)</i> | L  | R  | T Swordsman_wonder 60f8aeada9ef19f4fbbce279d2cc7246:1203291440 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+Ashford_1_Bakery 2 | thought | <i>(It smells like bread. It never smelled like anything before.)</i> | L  | R  | T Swordsman_wonder 60f8aeada9ef19f4fbbce279d2cc7246:1203291440 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_1_Bakery
+Ashford_1_Lamp 1 | thought | <i>(The crooked lamp. Still on.)</i> | L  | R  | T Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+Ashford_1_Lamp 2 | thought | <i>(Give it an hour.)</i> | L  | R  | T Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_1_Lamp
+Ashford_1_Memory 1 | thought | <i>(This is exactly how I remember it.)</i> | L  | R  | T Swordsman_wonder 60f8aeada9ef19f4fbbce279d2cc7246:1203291440 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=True room=20,-20 paused=False
+   end: choices=False name=False arrow=False
+-- closed Ashford_1_Memory
+Ashford_1_Shock 1 | thought | <i>(...I've stood here a thousand times.)</i> | L  | R  | T Swordsman_stunned 60f8aeada9ef19f4fbbce279d2cc7246:-259954524 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_1_Shock
+Ashford_2_Elda 1 | ??? | You must be new here. | L Swordsman_stunned 60f8aeada9ef19f4fbbce279d2cc7246:-259954524 #FFFFFF shade0.55 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_2_Elda 2 | You | Something like that. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #000000 shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_2_Elda 3 | ??? | Most people look at the shop windows. You were staring at a lamp. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_2_Elda
+Ashford_2_Name 1 | You | Elda...? | L Swordsman_stunned 60f8aeada9ef19f4fbbce279d2cc7246:-259954524 #FFFFFF shade0.00 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_2_Name 2 | thought | <i>(Elda. She says that to every beginner.)</i> | L  | R  | T Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_2_Name
+Ashford_2_Cold 1 | Elda | Where did you hear that name? | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_2_Cold 2 | thought | <i>(That's not her line.)</i> | L  | R  | T Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_2_Cold
+Ashford_3_Word 1 | You | From a ■■■■. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_3_Word 2 | Elda | From a what? | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_3_Word 3 | thought | <i>(The word won't come out.)</i> | L  | R  | T Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_3_Word 4 | Elda | Who sent you? | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.55 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_3_Word
+Ashford_3_Guard 1 | Guard | Everything all right, miss? | L - | R - | T  | bubble=True voice=VoiceOther 1.00 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+Ashford_3_Guard 2 | Elda | Perfectly. He is lost. | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.55 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_3_Guard 3 | You | Very. | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #FFFFFF shade0.00 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_3_Guard
+Ashford_3_Question 1 | Elda | I asked you a question. | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #FFFFFF shade0.55 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_3_Question 2 | You | Nobody. I just got here. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_3_Question
+Ashford_4_Stone 1 | Elda | I know. I saw. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_4_Stone 2 | Elda | That stone has been dead for years. You walked out of it in your socks. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_4_Stone 3 | Elda | My shop. Now. Before you say that name again. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_4_Stone
+Ashford_5_Tea 1 | Elda | You look cold. Drink. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Tea 2 | thought | <i>(In the game, her tea restores your health.)</i> | L  | R  | T Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5_Tea
+Ashford_5_Poison 1 | Elda | How is it? | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 2 | You | Bitter. | L Swordsman_disgust 60f8aeada9ef19f4fbbce279d2cc7246:161044194 #FFFFFF shade0.00 | R Elda_polite_smile b5900711e0dcb6e47b26b914fb53390c:515243661 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 3 | Elda | That would be the poison. | L Swordsman_disgust 60f8aeada9ef19f4fbbce279d2cc7246:161044194 #FFFFFF shade0.55 | R Elda_sweet_smile b5900711e0dcb6e47b26b914fb53390c:308762153 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 4 | thought | <i>(She's insane.)</i> | L  | R  | T Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 5 | Elda | You have until morning, and I have the antidote. Where did you hear that name? | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #FFFFFF shade0.55 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 6 | You | The stone outside. It showed me. | L Swordsman_awkward 60f8aeada9ef19f4fbbce279d2cc7246:-168343407 #FFFFFF shade0.00 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 7 | Elda | I sell stones. They do not talk. | L Swordsman_awkward 60f8aeada9ef19f4fbbce279d2cc7246:-168343407 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 8 | You | Fine. I know you. You've never met me. I'd tell you how, but the word won't come out. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 9 | Elda | You are dying, and that is your answer? | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5_Poison 10 | You | It's the true one. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5_Poison
+Ashford_5b_Prove 1 | Elda | Anyone can learn a name. Prove it. Tell me something a stranger could not know. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5b_Prove 2 | You | The crooked lamp outside. Two flickers, then it dies. Should be about now. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5b_Prove
+Ashford_5b_Burns 1 | Elda | That lamp has burned every night since I came h-- | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5b_Burns
+Ashford_5b_What 1 | Elda | ...What are you? | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_stunned b5900711e0dcb6e47b26b914fb53390c:-1634247262 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5b_What 2 | You | You're overthinking it. | L Swordsman_half_smile 60f8aeada9ef19f4fbbce279d2cc7246:1494022933 #FFFFFF shade0.00 | R Elda_stunned b5900711e0dcb6e47b26b914fb53390c:-1634247262 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5b_What 3 | thought | <i>(That sounded cooler in my head.)</i> | L  | R  | T Swordsman_awkward 60f8aeada9ef19f4fbbce279d2cc7246:-168343407 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5b_What
+Ashford_5b_Case 1 | Elda | In any case. That name does not leave this room. | L Swordsman_awkward 60f8aeada9ef19f4fbbce279d2cc7246:-168343407 #FFFFFF shade0.55 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5b_Case 2 | You | What do I call you, then? | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5b_Case 3 | Elda | "Miss". Like everyone else. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5b_Case 4 | (no name) | She looks him over, from the hoodie down to the socks, the way one looks at a beggar who has wandered in. | L - | R - | T  | bubble=False voice=VoiceOther 0.00 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5b_Case
+Ashford_5b_Touch 1 | Elda | Do not touch anything. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5b_Touch
+Ashford_5b_Locked 1 | Elda | It is locked. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_5b_Locked 2 | thought | <i>(Of course it is.)</i> | L  | R  | T Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_5b_Locked
+Ashford_6_Notice 1 | (no name) | GATE OPEN. GRADE E.\nBeginners welcome. Party of eight leaves at dawn. | L - | R - | T  | bubble=False voice=VoiceOther 0.00 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_6_Notice
+Ashford_6_When 1 | You | When was this? | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_6_When 2 | Elda | Nine days ago. Leave it. | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.55 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_6_When
+Ashford_6_Gate 1 | Elda | You knew about the lamp. What do you know about that gate? | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.55 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_6_Gate 2 | You | It's a way into a dungeon. Monsters inside, and a master at the end. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_6_Gate 3 | You | The colour is the grade. F is the weakest, then E, then D. All the way up to S. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_cold b5900711e0dcb6e47b26b914fb53390c:-1662149417 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_6_Gate 4 | Elda | I did not ask for a lesson. Every child knows that. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_6_Gate 5 | Elda | I asked what is inside that one. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_6_Gate
+Ashford_6_Bread 1 | Elda | The bakery still puts out bread for them. Eight loaves, every morning. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_6_Bread
+Ashford_7_Slimes 1 | You | Slimes. And a fat one that swallows people whole. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Slimes 2 | Elda | Farmers kill slimes. With shovels. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Slimes 3 | You | Not the fat one. It's a D. | L Swordsman_focus 60f8aeada9ef19f4fbbce279d2cc7246:983623532 #FFFFFF shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Slimes 4 | Elda | The gate is an E. I saw the colour myself. I wrote that notice. | L Swordsman_focus 60f8aeada9ef19f4fbbce279d2cc7246:983623532 #FFFFFF shade0.55 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Slimes 5 | You | Then where are they? | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.00 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7_Slimes
+Ashford_7_Safe 1 | Elda | One of them asked me if it was safe. | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.55 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Safe 2 | Elda | I said yes. | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.55 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Safe 3 | You | You went by the colour. Anyone would. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Safe 4 | Elda | They went by me. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7_Safe
+Ashford_7_Leave 1 | Elda | I am going in at first light. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_determined b5900711e0dcb6e47b26b914fb53390c:-570912499 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Leave 2 | You | That boss takes four D ranks. You're one. | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.00 | R Elda_determined b5900711e0dcb6e47b26b914fb53390c:-570912499 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Leave 3 | Elda | I can count. You will stay here tonight, where I can see you. | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.55 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Leave 4 | You | And if I'd rather leave? | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #FFFFFF shade0.00 | R Elda_commanding b5900711e0dcb6e47b26b914fb53390c:-829454881 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7_Leave 5 | Elda | Without the antidote? | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #FFFFFF shade0.55 | R Elda_sweet_smile b5900711e0dcb6e47b26b914fb53390c:308762153 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7_Leave
+Ashford_7b_Hour 1 | (no name) | An hour passes. | L - | R - | T  | bubble=False voice=VoiceOther 0.00 recorded=False self=False room=20,-20 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7b_Hour
+Ashford_7b_Asleep 1 | Elda | Are you asleep? | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #2B2E45 shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Asleep 2 | You | I'm waiting to die. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #2B2E45 shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #000000 shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Asleep 3 | Elda | ...There was no poison. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #2B2E45 shade0.55 | R Elda_embarrassed b5900711e0dcb6e47b26b914fb53390c:1630329650 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Asleep 4 | You | It was bitter. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #2B2E45 shade0.00 | R Elda_embarrassed b5900711e0dcb6e47b26b914fb53390c:1630329650 #000000 shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Asleep 5 | Elda | I am told I make terrible tea. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #2B2E45 shade0.55 | R Elda_embarrassed b5900711e0dcb6e47b26b914fb53390c:1630329650 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7b_Asleep
+Ashford_7b_Assassin 1 | Elda | I took you for an assassin. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #2B2E45 shade0.55 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Assassin 2 | You | In socks? | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #2B2E45 shade0.00 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #000000 shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Assassin 3 | Elda | You are far too weak to fight me. So I thought you would use poison. | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #2B2E45 shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Assassin 4 | You | So you poisoned me first. | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #2B2E45 shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #000000 shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Assassin 5 | Elda | I pretended to. It is less to clean up. | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #2B2E45 shade0.55 | R Elda_teasing b5900711e0dcb6e47b26b914fb53390c:-2031566282 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7b_Assassin
+Ashford_7b_Sleep 1 | Elda | Good night, then. | L Swordsman_deadpan 60f8aeada9ef19f4fbbce279d2cc7246:-658229838 #2B2E45 shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #000000 shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Sleep 2 | thought | <i>(Answers wait at the end.)</i> | L  | R  | T Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #2B2E45 shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Sleep 3 | thought | <i>(I never did see the end.)</i> | L  | R  | T Swordsman_sorrow 60f8aeada9ef19f4fbbce279d2cc7246:-1838112935 #2B2E45 shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7b_Sleep
+Ashford_7b_Morning 1 | You | Did you-- | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_7b_Morning 2 | Elda | You were shivering. It was loud. | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.55 | R Elda_embarrassed b5900711e0dcb6e47b26b914fb53390c:1630329650 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_7b_Morning
+Ashford_8_Sword 1 | thought | <i>(She's really going.)</i> | L  | R  | T Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Sword 2 | You | Good luck. | L Swordsman_awkward 60f8aeada9ef19f4fbbce279d2cc7246:-168343407 #FFFFFF shade0.00 | R Elda_embarrassed b5900711e0dcb6e47b26b914fb53390c:1630329650 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Sword 3 | Elda | You could come along. | L Swordsman_awkward 60f8aeada9ef19f4fbbce279d2cc7246:-168343407 #FFFFFF shade0.55 | R Elda_teasing b5900711e0dcb6e47b26b914fb53390c:-2031566282 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Sword 4 | You | To fight? | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.00 | R Elda_teasing b5900711e0dcb6e47b26b914fb53390c:-2031566282 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Sword 5 | Elda | To cheer for me. Or stay. There is more tea. | L Swordsman_puzzled 60f8aeada9ef19f4fbbce279d2cc7246:-1309524497 #FFFFFF shade0.55 | R Elda_teasing b5900711e0dcb6e47b26b914fb53390c:-2031566282 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_8_Sword
+Ashford_8_Gate 1 | You | Are you sure you want us to go in there? | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.00 | R Elda_teasing b5900711e0dcb6e47b26b914fb53390c:-2031566282 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Gate 2 | Elda | I do not need to defeat it. I need to see it. | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.55 | R Elda_determined b5900711e0dcb6e47b26b914fb53390c:-570912499 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Gate 3 | Elda | And if it is an E, I will make you another cup. | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.55 | R Elda_teasing b5900711e0dcb6e47b26b914fb53390c:-2031566282 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Gate 4 | You | And if it's a D? | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_teasing b5900711e0dcb6e47b26b914fb53390c:-2031566282 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Gate 5 | Elda | ... | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_anxious b5900711e0dcb6e47b26b914fb53390c:-1812494215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_8_Gate
+Ashford_8_Alone 1 | thought | <i>(Alone. It never said that before.)</i> | L  | R  | T Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.00 | bubble=False voice=VoiceHero 0.65 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Alone 2 | Elda | What are you staring at? | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_8_Alone 3 | You | Nothing. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_8_Alone
+Ashford_9_Door 1 | Elda | This must be the boss room. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_determined b5900711e0dcb6e47b26b914fb53390c:-570912499 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_9_Door 2 | Elda | Eight people came in here, and we have not found one of them. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_9_Door 3 | You | One look. Then you leave. | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.00 | R Elda_sad b5900711e0dcb6e47b26b914fb53390c:-301421350 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_9_Door 4 | Elda | And you? | L Swordsman_serious 404cad3bb9802de479eeb753e2e9ba6d:-406148010 #FFFFFF shade0.55 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_9_Door 5 | You | ... | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.00 | R Elda_unimpressed b5900711e0dcb6e47b26b914fb53390c:294730215 #FFFFFF shade0.55 | T  | bubble=False voice=VoiceHero 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+Ashford_9_Door 6 | Elda | ...Are you planning to die? | L Swordsman_uneasy 60f8aeada9ef19f4fbbce279d2cc7246:1259284612 #FFFFFF shade0.55 | R Elda_anxious b5900711e0dcb6e47b26b914fb53390c:-1812494215 #FFFFFF shade0.00 | T  | bubble=False voice=VoiceElda 1.00 recorded=False self=False room=121,-121 paused=True
+   end: choices=False name=False arrow=True
+-- closed Ashford_9_Door
