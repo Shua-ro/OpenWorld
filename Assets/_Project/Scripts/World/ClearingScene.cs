@@ -8,7 +8,7 @@ using UnityEngine.Rendering.Universal;
 /// The first minutes of a new game, right after the prologue video: the hero wakes in the magic circle at night, dark smoke
 /// closes in, words are cut into the ground, then tips teach the controls (sword in the rock, slimes, points) and the warp
 /// stone at the far end of the road takes him to Ashford. The words are in Dialogue/Clearing_*, everything is placed by Tools > OpenWorld > Build Clearing.
-/// Each finished part is a story flag, so a save made halfway goes on from there. Once <see cref="Done"/> is set <see cref="DayClock"/> decides the time and
+/// Its parts are in the list of the story (Clearing.txt), each ends with a flag, so a save made halfway goes on from there. Once <see cref="Done"/> is set <see cref="DayClock"/> decides the time and
 /// the stone is an ordinary altar (its Waypoint takes over: world map, arriving from Ashford).
 /// </summary>
 [DefaultExecutionOrder(-50)] // the flags for older saves must be set before EnemyGroup and ItemPickup look at them
@@ -78,6 +78,7 @@ public class ClearingScene : StoryScene
 
     static bool Has(string flag) => StoryFlags.Has(flag);
     static bool HasSword => PlayerCombatStats.Instance != null && PlayerCombatStats.Instance.HasWeapon;
+    static bool StoneDone => Story.IsDone("Clearing_Stone");
     static bool SwordTaken => Has("Taken_" + SwordId);
 
     // ------------------------------------------------------------ start
@@ -90,7 +91,7 @@ public class ClearingScene : StoryScene
         if (!Has(Slimes)) StoryFlags.Set(ScreenComes);
         else if (!Has(ScreenComes)) StoryFlags.Set(ScreenSeen);
 
-        if (!Has(Done)) Talks.Prepare("Clearing");
+        if (!StoneDone) Talks.Prepare("Clearing");
         waker.enabled = false;
         groundText.enabled = Has(Awake_);
         LightWords();
@@ -99,7 +100,7 @@ public class ClearingScene : StoryScene
         SetAsleep(restGroup, true);
         foreach (var h in GetComponentsInChildren<Health>()) h.Damaged += OnSlimeHurt;
         ShowTime();
-        if (Has(Awake_)) return;
+        if (!Story.IsDue("Clearing_Wake")) return;
 
         // Before the screen fades in, so he is never seen standing.
         Running = true;
@@ -113,7 +114,7 @@ public class ClearingScene : StoryScene
     {
         while (Zones.Travelling || Hero == null || DialogueSystem.Instance == null) yield return null;
         ShowTime();
-        if (Running && !Has(Done)) yield return WakeUp();
+        if (Running && !StoneDone) yield return WakeUp();
         else if (Running) StopRunning();
         lastSpot = Hero.transform.position;
         ready = true;
@@ -129,7 +130,7 @@ public class ClearingScene : StoryScene
 
     void ShowTime()
     {
-        storyNight = !Has(Done);
+        storyNight = !StoneDone;
         ShowSky(storyNight ? 1f : DayClock.Dark);
         SetAltars();
     }
@@ -145,7 +146,7 @@ public class ClearingScene : StoryScene
     }
 
     // He gives his name at the stone before it is an altar like the others.
-    static bool StoneFirst => !Has(Done) || !HeroName.Known;
+    static bool StoneFirst => !StoneDone || !HeroName.Known;
 
     void SetAltars()
     {
@@ -257,8 +258,8 @@ public class ClearingScene : StoryScene
         if (SwordTaken) rock.sprite = rockEmpty;
         LightWords();
 
-        bool lit = Has(Done) || (Has(Slimes) && Has(Skilled));
-        if (lit && !wasLit && ready && !Has(Done)) Sfx.Play(Sound.Arrive);
+        bool lit = StoneDone || Story.IsDue("Clearing_Stone");
+        if (lit && !wasLit && ready && !StoneDone) Sfx.Play(Sound.Arrive);
         wasLit = lit;
         float glow = Mathf.MoveTowards(stoneGlow.color.a, lit ? 1f : 0f, Time.unscaledDeltaTime / 1.2f);
         stoneGlow.color = new Color(1f, 1f, 1f, glow);
@@ -273,13 +274,13 @@ public class ClearingScene : StoryScene
         // Three slimes are exactly level 2; whatever happened to one of them, he must get there.
         var exp = Hero.Experience;
         if (Has(Slimes) && !Has(Done) && exp.currentLevel < 2) exp.AddExperience(Mathf.CeilToInt(exp.requiredExp - exp.currentExp));
-        if (Has(Slimes) && !Has(ScreenSeen) && !Has(Done))
+        if (Story.IsDue("Clearing_Level"))
         {
             TipBox.Hide(); // they wait for it
             if (!GamePause.IsPaused) StartCoroutine(BlueScreen());
             return;
         }
-        if (!Has(Done)) WatchTips();
+        if (!StoneDone) WatchTips();
         ShowTip(lit);
     }
 
