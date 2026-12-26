@@ -192,7 +192,8 @@ public class StoryCheck : AssetPostprocessor
         {
             if (part.file != file) b.Append($"\n## {file = part.file}\n");
             var next = parts.Where(p => p.before.Contains(part)).Select(p => p.id).ToList();
-            b.Append(string.Join(" | ", part.id, part.words, $"{part.zone}, {(part.night ? "night" : "by the clock")}", part.plays ?? "the player",
+            string time = !part.night ? "by the clock" : part.nightUntil == null ? "night" : "night until " + part.nightUntil;
+            b.Append(string.Join(" | ", part.id, part.words, $"{part.zone}, {time}", part.plays ?? "the player",
                 part.when.Count == 0 ? "-" : string.Join(" and ", part.when), part.done, next.Count == 0 ? "(end)" : string.Join(" or ", next)) + "\n");
         }
         string text = b.ToString();
