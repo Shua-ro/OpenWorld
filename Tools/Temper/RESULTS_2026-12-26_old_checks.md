@@ -4,8 +4,8 @@ Played in the Unity editor by script: real key and mouse events, plus direct gam
 
 **No game bug was found that needed a fix.** No game file was changed. No console errors from the game.
 
-## CHECKLIST.md was NOT ticked
-The permission check (auto mode) blocked the edit. These line numbers were seen working and are ready to tick if you allow it (numbers as of commit 3fbcb7e):
+## CHECKLIST.md: ticked later the same day, with the user's yes
+These line numbers were seen working (numbers as of commit 3fbcb7e):
 36, 37, 71, 72, 79, 81, 88, 89, 90, 96, 98, 99, 113, 114, 115, 119, 142, 143, 153, 155, 157, 159, 161, 167, 168, 171, 172, 173, 177, 185, 188, 189, 206, 207, 217, 229, 239, 243, 246, 252, 253, 254, 255, 257, 258, 268, 278, 280, 291, 293, 298, 299, 308, 309.
 
 ## Passed
