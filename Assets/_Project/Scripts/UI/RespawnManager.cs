@@ -220,6 +220,7 @@ public class RespawnManager : MonoBehaviour
     /// <summary>"Slain by a slime", from an object name like "slime (6)" or "Slime(Clone)".</summary>
     static string Cause(string attacker)
     {
+        if (BossRoom.Fight != null && attacker == BossRoom.Fight.bossName) return "Slain by " + attacker; // a boss has a name
         string name = attacker == null ? "" : Regex.Replace(attacker, @"\((Clone|\d+)\)", "").Replace('_', ' ').Trim().ToLowerInvariant();
         if (name.Length == 0) return "You fell in battle";
         return "Slain by " + ("aeiou".IndexOf(name[0]) >= 0 ? "an " : "a ") + name;
