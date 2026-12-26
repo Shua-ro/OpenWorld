@@ -101,11 +101,7 @@ public class AshfordScene : StoryScene
         if (!mine) yield break;
         // A save made before the first thought: back to the stone while the screen is still black. Later he stays where he was.
         bool fromTheStone = Due && Missing() == spots.Length;
-        while (Zones.Travelling || Hero == null || DialogueSystem.Instance == null)
-        {
-            if (Hero != null && fromTheStone) Waypoint.MovePlayer(start);
-            yield return null;
-        }
+        yield return Arrival(() => { if (fromTheStone) Waypoint.MovePlayer(start); });
         if (Due)
         {
             yield return Careful(Play());
@@ -129,10 +125,7 @@ public class AshfordScene : StoryScene
     {
         mine = false;
         PeopleWalk = false;
-        if (Hero != null && Hero.Movement != null) Hero.Movement.Lead(Vector2.zero);
-        ShowHud();
-        Stroll = 0f;
-        Running = false;
+        GiveControl();
     }
 
     // ------------------------------------------------------------ the scene

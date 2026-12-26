@@ -112,7 +112,7 @@ public class ClearingScene : StoryScene
 
     IEnumerator Start()
     {
-        while (Zones.Travelling || Hero == null || DialogueSystem.Instance == null) yield return null;
+        yield return Arrival();
         ShowTime();
         if (Running && !StoneDone) yield return WakeUp();
         else if (Running) StopRunning();

@@ -135,16 +135,13 @@ public class EldaShopScene : StoryScene
     {
         if (!TalkDue && !SwordDue) yield break;
         // While the screen is still black: where the part that comes begins. In the free part he stays where he was.
-        while (Zones.Travelling || Hero == null || DialogueSystem.Instance == null)
+        yield return Arrival(() =>
         {
-            if (Hero != null && !NoticeDue)
-            {
-                if (TalkDue) Waypoint.MovePlayer(LampIsOut ? heTalks : heStarts);
-                else if (NightDue) Waypoint.MovePlayer(heTalks);
-                else LieDown(true);
-            }
-            yield return null;
-        }
+            if (NoticeDue) return;
+            if (TalkDue) Waypoint.MovePlayer(LampIsOut ? heTalks : heStarts);
+            else if (NightDue) Waypoint.MovePlayer(heTalks);
+            else LieDown(true);
+        });
         while (GamePause.IsPaused) yield return null;
 
         if (TalkDue)
@@ -248,9 +245,7 @@ public class EldaShopScene : StoryScene
     void GiveBack()
     {
         ShowHero();
-        if (Hero != null && Hero.Movement != null) Hero.Movement.Lead(Vector2.zero);
-        ShowHud();
-        Running = false;
+        GiveControl();
     }
 
     // As the room is when nothing happens: she stands behind the counter and looks at him, until she has gone to the gate.
@@ -567,7 +562,7 @@ public class EldaShopScene : StoryScene
         wasAtDoor = true; // a game loaded right at the door: only when he comes back to it
         while (true)
         {
-            bool free = !GamePause.IsPaused && !RespawnManager.IsDying && !DialogueSystem.Instance.IsOpen && !Zones.Travelling;
+            bool free = NothingElse;
             bool atDoor = street.HeroIsAtIt;
             if (free && atDoor && !wasAtDoor)
             {

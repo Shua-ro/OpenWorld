@@ -67,15 +67,11 @@ public class GateScene : StoryScene
     {
         if (!Due) yield break;
         posts = Array.ConvertAll(guards, g => g.who.position);
-        while (Zones.Travelling || Hero == null || DialogueSystem.Instance == null)
-        {
-            if (Hero != null && playing) Waypoint.MovePlayer(heStands);
-            yield return null;
-        }
+        yield return Arrival(() => { if (playing) Waypoint.MovePlayer(heStands); });
         while (!playing)
         {
             Vector2 feet = (Vector2)Hero.transform.position + Vector2.down * TownFeet;
-            if (!GamePause.IsPaused && !RespawnManager.IsDying && !Zones.Travelling && Vector2.Distance(feet, Her.transform.position) < near) break;
+            if (NothingElse && Vector2.Distance(feet, Her.transform.position) < near) break;
             yield return null;
         }
         Running = playing = true;
@@ -144,8 +140,6 @@ public class GateScene : StoryScene
     void GiveBack()
     {
         playing = false;
-        if (Hero != null && Hero.Movement != null) Hero.Movement.Lead(Vector2.zero);
-        ShowHud();
-        Running = false;
+        GiveControl();
     }
 }

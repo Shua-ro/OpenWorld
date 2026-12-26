@@ -33,7 +33,7 @@ public class DungeonStory : StoryScene
 
     static bool Due => Story.IsDue("Ashford_Inside") || Story.IsDue("Ashford_BossDoor");
 
-    static bool Busy => Hero == null || DialogueSystem.Instance == null || Zones.Travelling || RespawnManager.IsDying || GamePause.IsPaused;
+    static bool Busy => !NothingElse;
 
     void Awake()
     {
@@ -139,8 +139,8 @@ public class DungeonStory : StoryScene
     void GiveBack()
     {
         GamePause.Release(this);
-        ShowHud();
-        playing = Running = false;
+        playing = false;
+        GiveControl();
     }
 
     void LateUpdate() { if (playing && Running) HideHud(); }

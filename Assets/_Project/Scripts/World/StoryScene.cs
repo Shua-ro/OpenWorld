@@ -34,6 +34,32 @@ public abstract class StoryScene : MonoBehaviour
     PixelPerfectCamera pixels;
     float lensSize;
 
+    // ------------------------------------------------------------ beginning and end
+
+    /// <summary>First thing in Start: waits until the zone is there and he is in it. whileBlack: done every frame until then, while the screen is still
+    /// black, to put him where the scene begins.</summary>
+    protected static IEnumerator Arrival(Action whileBlack = null)
+    {
+        while (Zones.Travelling || Hero == null || DialogueSystem.Instance == null)
+        {
+            if (Hero != null) whileBlack?.Invoke();
+            yield return null;
+        }
+    }
+
+    /// <summary>Nothing else is going on: no pause, death, talk or journey. Ask before something begins by itself or by a key.</summary>
+    protected static bool NothingElse => Hero != null && DialogueSystem.Instance != null && !DialogueSystem.Instance.IsOpen && !GamePause.IsPaused
+        && !RespawnManager.IsDying && !Zones.Travelling;
+
+    /// <summary>Last thing of every scene, and in OnDestroy: he stands, the HUD is back and the player has control.</summary>
+    protected void GiveControl()
+    {
+        if (Hero != null && Hero.Movement != null) Hero.Movement.Lead(Vector2.zero);
+        ShowHud();
+        Stroll = 0f;
+        Running = false;
+    }
+
     // ------------------------------------------------------------ waiting
 
     protected static WaitForSecondsRealtime Wait(float seconds) => new WaitForSecondsRealtime(seconds);
