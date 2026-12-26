@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// The time of day: 20 real minutes for a whole day, 14 of day and 6 of night, with a minute of dusk and a minute of dawn.
 /// It runs in every zone while the game is played, and stands still in menus, talks, story scenes and while travelling.
-/// Until the hero has left Ashford after his first evening the story decides, and the clock waits in the morning.
+/// While a part of the story holds the night ("time: night" in its list, <see cref="Story.Night"/>) the clock waits where it is.
 /// Only looks depend on it: <see cref="Town"/> and <see cref="ClearingScene"/> read <see cref="Dark"/>. Zones adds this component.
 /// </summary>
 public class DayClock : MonoBehaviour
@@ -29,10 +29,6 @@ public class DayClock : MonoBehaviour
         }
     }
 
-    // On the way to Ashford for the first time, and there until he leaves.
-    static bool StoryDecides => StoryFlags.Has(Town.Evening) ? !StoryFlags.Has(Town.Day)
-        : !StoryFlags.Has("Place_Village") && !StoryFlags.Has("Place_DGrade");
-
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => seconds = Morning;
 
@@ -40,7 +36,7 @@ public class DayClock : MonoBehaviour
 
     void Update()
     {
-        if (GamePause.IsPaused || Zones.Travelling || Zones.Current == null || StoryScene.Running || StoryDecides) return;
+        if (GamePause.IsPaused || Zones.Travelling || Zones.Current == null || StoryScene.Running || Story.Night) return;
         Seconds += Time.deltaTime;
     }
 }

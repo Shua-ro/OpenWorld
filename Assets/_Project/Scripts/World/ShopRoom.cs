@@ -58,7 +58,7 @@ public class ShopRoom : MonoBehaviour
 
     void Shine()
     {
-        Dark = Town.IsFirstEvening ? 1f : DayClock.Dark;
+        Dark = Story.Night ? 1f : DayClock.Dark;
         day.intensity = full * (1f - Dark);
         evening.intensity = full * Dark;
         dayLamp.intensity = day.intensity;

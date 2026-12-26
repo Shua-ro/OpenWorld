@@ -69,10 +69,10 @@ public class AshfordScene : StoryScene
 
     Transform Her => elda.transform.parent; // elda is only the picture
 
-    static bool Due => StoryFlags.Has(Town.Evening) && !StoryFlags.Has(Town.Day) && !StoryFlags.Has(Met);
+    static bool Due => Story.IsDue("Ashford_Square");
 
     // She has gone ahead. A game loaded here goes on with her at the door.
-    static bool WaitsAtShop => StoryFlags.Has(Met) && !EldaShopScene.LampIsOut && !StoryFlags.Has(EldaShopScene.LeftForGate);
+    static bool WaitsAtShop => Story.IsDue("Ashford_Tea");
 
     void Awake()
     {
@@ -82,7 +82,7 @@ public class AshfordScene : StoryScene
         Running = true; // before the screen fades in
         if (Due) Talks.Prepare("Ashford_1", "Ashford_2", "Ashford_3", "Ashford_4");
         townspeople = FindObjectsByType<Townsperson>().Where(p => p.name == "Sprite").Select(p => p.transform.parent.gameObject).ToArray();
-        if (!StoryFlags.Has(Met) && Missing() == 0) ShowTownspeople(false);
+        if (Due && Missing() == 0) ShowTownspeople(false);
     }
 
     // The square is empty while the two of them talk (the user, 2026-12-24). The guards and the trader in his stall stay:
@@ -100,14 +100,13 @@ public class AshfordScene : StoryScene
     {
         if (!mine) yield break;
         // A save made before the first thought: back to the stone while the screen is still black. Later he stays where he was.
-        bool fromTheStone = !StoryFlags.Has(Met) && Missing() == spots.Length;
+        bool fromTheStone = Due && Missing() == spots.Length;
         while (Zones.Travelling || Hero == null || DialogueSystem.Instance == null)
         {
             if (Hero != null && fromTheStone) Waypoint.MovePlayer(start);
             yield return null;
         }
-        bool now = !StoryFlags.Has(Met);
-        if (now)
+        if (Due)
         {
             yield return Careful(Play());
             EndMemory(); // only if something went wrong in it
@@ -118,7 +117,7 @@ public class AshfordScene : StoryScene
         ShowTownspeople(true);
         SheWaits();
         Walks(true);
-        if (!Town.IsFirstEvening) GiveBack(); // he has left town in between: he walks as always
+        if (!Story.Night) GiveBack(); // he has left town in between: he walks as always
         // Until he goes in at her door: OnDestroy gives everything back.
     }
 

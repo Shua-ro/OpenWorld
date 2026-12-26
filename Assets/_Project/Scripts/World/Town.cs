@@ -2,8 +2,8 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Ashford by day and in the evening. The hero comes straight from the clearing at night, so his first visit is in the evening;
-/// once he has left, <see cref="DayClock"/> decides, like on the road. Saves that had been in Ashford before start by day.
+/// Ashford by day and in the evening. On his first visit the list of the story (<see cref="Story.Night"/>) holds the evening;
+/// once he has left, <see cref="DayClock"/> decides, like on the road.
 /// Elda's shop (<see cref="ShopRoom"/>) is part of the town: going in there is not leaving, and it is as dark as outside.
 /// Built by Tools > OpenWorld > Ashford (TownBuilder).
 /// </summary>
@@ -14,9 +14,6 @@ public class Town : MonoBehaviour
     /// <summary>The scene of Elda's shop.</summary>
     public const string Shop = "EldaShop";
     const string Found = "Place_Village";
-
-    /// <summary>He came from the clearing and has not left the town since.</summary>
-    public static bool IsFirstEvening => StoryFlags.Has(Evening) && !StoryFlags.Has(Day);
 
     public Light2D sky;
     public Color dayColor = Color.white, nightColor = new Color(0.5f, 0.5f, 0.72f);
@@ -32,15 +29,15 @@ public class Town : MonoBehaviour
     public float Lit => NightFade.Lit(Dark);
 
     NightFade lamps;
-    bool firstEvening; // stays until he is gone, so nothing changes while the screen goes black
+    bool storyNight; // the list of the story holds the night; stays until he is gone, so nothing changes while the screen goes black
     bool arrived; // loading the zone counts as travelling too
 
     void Awake()
     {
         if (!StoryFlags.Has(Found)) StoryFlags.Set(Evening); // Zones marks it as found right after loading it
         lamps = new NightFade(nightLights);
-        firstEvening = IsFirstEvening;
-        Show(firstEvening ? 1f : DayClock.Dark);
+        storyNight = Story.Night;
+        Show(storyNight ? 1f : DayClock.Dark);
     }
 
     public void Show(float dark)
@@ -60,7 +57,7 @@ public class Town : MonoBehaviour
     {
         // On the way to another zone. Going back to the title clears Current first, so that doesn't count.
         arrived |= !Zones.Travelling;
-        if (!firstEvening) Show(DayClock.Dark);
+        if (!storyNight) Show(DayClock.Dark);
         else if (arrived && Zones.Travelling && Zones.Current == gameObject.scene.name && Zones.Heading != Shop) StoryFlags.Set(Day);
     }
 }

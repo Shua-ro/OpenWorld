@@ -27,7 +27,7 @@ public class EldaShopScene : StoryScene
     public const string LeftForGate = "Ashford_Dragged";
 
     /// <summary>Also in saves that ended after part 7 before the lamp was part of the story.</summary>
-    public static bool LampIsOut => StoryFlags.Has(LampOut) || StoryFlags.Has(Over);
+    public static bool LampIsOut => Story.IsDone("Ashford_Tea");
 
     public ShopRoom room;
     public Door street;
@@ -107,11 +107,11 @@ public class EldaShopScene : StoryScene
 
     Transform Her => elda.transform;
 
-    static bool Gone => StoryFlags.Has(LeftForGate);
-    static bool TalkDue => StoryFlags.Has(AshfordScene.Met) && !StoryFlags.Has(Over) && !Gone;
-    static bool NoticeDue => TalkDue && LampIsOut && !StoryFlags.Has(ReadNotice);
-    static bool NightDue => StoryFlags.Has(Over) && !StoryFlags.Has(Slept) && !Gone;
-    static bool SwordDue => StoryFlags.Has(Over) && !Gone;
+    static bool Gone => Story.IsDone("Ashford_Morning");
+    static bool TalkDue => Story.IsDue("Ashford_Tea") || NoticeDue || Story.IsDue("Ashford_Talk");
+    static bool NoticeDue => Story.IsDue("Ashford_Notice");
+    static bool NightDue => Story.IsDue("Ashford_Night");
+    static bool SwordDue => NightDue || Story.IsDue("Ashford_Morning");
 
     void Awake()
     {
@@ -120,7 +120,7 @@ public class EldaShopScene : StoryScene
         potStands = pot.sprite;
         stoneHome = stone.localPosition;
         sleeperHome = sleeper.transform.localPosition;
-        if (StoryFlags.Has(AshfordScene.Met)) StoryFlags.Set(InShop);
+        if (Story.IsDone("Ashford_Square")) StoryFlags.Set(InShop);
         Rest();
         Running = (TalkDue || SwordDue) && !NoticeDue; // before the screen fades in
         if (TalkDue || SwordDue) Talks.Prepare("Ashford_5", "Ashford_5b", "Ashford_6", "Ashford_7", "Ashford_7b", "Ashford_8");
@@ -256,7 +256,7 @@ public class EldaShopScene : StoryScene
     // As the room is when nothing happens: she stands behind the counter and looks at him, until she has gone to the gate.
     void Rest()
     {
-        room.DoorIsOpen = Gone && !StoryFlags.Has(GateScene.Over);
+        room.DoorIsOpen = Story.IsDue("Ashford_Gate");
         elda.gameObject.SetActive(!Gone);
         elda.look = Vector2.zero;
         Pose(null);
