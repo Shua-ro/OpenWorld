@@ -16,7 +16,7 @@ MonoBehaviour:
   life: 100
   exp: 50
   isBoss: 0
-  touchDamage: 5
+  touchDamage: 15
   touchEvery: 1.5
   knockback: 7
   walkSpeed: 1
