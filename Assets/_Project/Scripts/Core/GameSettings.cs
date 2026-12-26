@@ -37,6 +37,15 @@ public static class GameSettings
         }
     }
 
+    const string WarningKey = "AffinityWarning";
+
+    /// <summary>The skip question says what skipping costs. On until the player ticks "Don't show this again" there.</summary>
+    public static bool AffinityWarning
+    {
+        get => PlayerPrefs.GetInt(WarningKey, 1) != 0;
+        set { PlayerPrefs.SetInt(WarningKey, value ? 1 : 0); PlayerPrefs.Save(); }
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Apply()
     {

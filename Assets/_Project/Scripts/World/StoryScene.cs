@@ -137,11 +137,10 @@ public abstract class StoryScene : MonoBehaviour
     /// black: false = only the words are cut, the picture stays as it is. costs: whose affinity is lost by skipping (an <see cref="AffinityData"/> id).</summary>
     protected IEnumerator Skippable(IEnumerator part, string summary, bool black = true, string costs = null)
     {
-        // Lost already: the heart would promise something.
-        var person = costs == null || StoryFlags.Has(Affinity.SkippedFlag(costs)) ? null : Affinity.Find(costs);
+        var person = costs == null ? null : Affinity.Find(costs);
         Skipped = false;
         beside.Clear();
-        SkipBox.Offer(this, Talks.Words(summary), person);
+        SkipBox.Offer(this, Talks.Words(summary), person, person != null && StoryFlags.Has(Affinity.SkippedFlag(person.id)));
         var run = Held(part);
         while (!SkipBox.Accepted && run.MoveNext()) yield return run.Current;
         Skipped = SkipBox.Accepted;

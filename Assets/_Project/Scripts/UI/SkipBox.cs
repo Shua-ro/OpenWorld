@@ -6,7 +6,8 @@ using UnityEngine.UI;
 /// <summary>
 /// Skipping a part of the story. While a part can be skipped, a small [Esc] Skip stands in the corner. Esc stops everything and asks:
 /// what happens in this part, in two or three sentences, then Keep watching or Skip.
-/// A part that counts for somebody's affinity has a heart beside the Esc; the first time in a game the question also says what skipping costs.
+/// A part that counts for somebody's affinity has a heart beside the Esc, and its question says every time what skipping costs, until the
+/// player ticks "Don't show this again" (a setting of the game, not of the save; Settings brings it back).
 /// StoryScene.Skippable does the rest; scenes only write the summary. Makes itself the first time.
 /// </summary>
 public class SkipBox : MonoBehaviour
@@ -21,17 +22,22 @@ public class SkipBox : MonoBehaviour
     UnityEngine.Object owner; // the scene that offers it. Gone = nothing to skip any more
     string summary;
     AffinityData costs;       // who likes him less for skipping it: null = nobody
-    const string Warned = "Affinity_Warned";
-    bool accepted;
+    bool lost;                // an earlier skip already took what could be lost
+    bool accepted, warn;
+    float openedAt;
+    const float TooSoon = 0.4f; // a key that was meant for the talk answers nothing
 
     CanvasScaler scaler;
     CanvasGroup hint;
-    GameObject window, heart, warning;
+    GameObject window, heart, warning, tick;
+    RectTransform check;
+    TMP_Text checkLabel;
     RectTransform box, corner, key;
     TMP_Text lose, need;
     TMP_Text words;
     TMP_FontAsset font;
     readonly RectTransform[] buttons = new RectTransform[2]; // 0 keep watching, 1 skip
+    RectTransform[] withCheck;
     readonly TMP_Text[] labels = new TMP_Text[2];
     readonly MenuChooser chooser = new();
 
@@ -45,7 +51,7 @@ public class SkipBox : MonoBehaviour
     /// <summary>The player said yes.</summary>
     public static bool Accepted => instance != null && instance.accepted;
 
-    public static void Offer(UnityEngine.Object owner, string summary, AffinityData costs = null)
+    public static void Offer(UnityEngine.Object owner, string summary, AffinityData costs = null, bool lost = false)
     {
         if (instance == null)
         {
@@ -56,9 +62,11 @@ public class SkipBox : MonoBehaviour
         instance.owner = owner;
         instance.summary = summary;
         instance.costs = costs;
-        instance.heart.SetActive(costs != null);
-        instance.corner.sizeDelta = new Vector2(costs != null ? 80f : 66f, 20f);
-        instance.key.anchoredPosition = new Vector2(costs != null ? 17f : 3f, 0f);
+        instance.lost = lost;
+        bool atStake = costs != null && !lost; // a heart would promise something that is gone already
+        instance.heart.SetActive(atStake);
+        instance.corner.sizeDelta = new Vector2(atStake ? 80f : 66f, 20f);
+        instance.key.anchoredPosition = new Vector2(atStake ? 17f : 3f, 0f);
         instance.accepted = false;
     }
 
@@ -77,8 +85,17 @@ public class SkipBox : MonoBehaviour
         {
             if (owner == null) { Withdraw(); return; }
             if (GameInput.CancelPressed) { Close(); return; }
-            if (!chooser.Choose(buttons, Draw, sideways: true)) return;
+            // W goes up to the check box, S back to the buttons; A D and the mouse reach all three.
+            if (warn && GameInput.MenuUpPressed) Pick(2);
+            if (warn && chooser.Selected == 2 && GameInput.MenuDownPressed) Pick(0);
+            if (!chooser.Choose(warn ? withCheck : buttons, Draw, sideways: true) || Time.unscaledTime - openedAt < TooSoon) return;
             Sfx.Play(Sound.Click);
+            if (chooser.Selected == 2)
+            {
+                GameSettings.AffinityWarning = !GameSettings.AffinityWarning;
+                Draw();
+                return;
+            }
             accepted = chooser.Selected == 1;
             Close();
             return;
@@ -88,22 +105,30 @@ public class SkipBox : MonoBehaviour
         if (offered && !HasKeys && GameInput.CancelPressed) Open();
     }
 
+    void Pick(int which)
+    {
+        chooser.Selected = which;
+        Sfx.Play(Sound.MenuMove);
+        Draw();
+    }
+
     void OnDestroy() => GamePause.Release(this);
 
     void Open()
     {
-        bool warn = costs != null && !StoryFlags.Has(Warned);
+        warn = costs != null && GameSettings.AffinityWarning;
         warning.SetActive(warn);
+        check.gameObject.SetActive(warn);
         if (warn)
         {
-            StoryFlags.Set(Warned);
-            lose.text = $"If you skip, you lose affinity with {costs.displayName}.";
-            need.text = $"You need it to get quests about {costs.displayName}.";
+            lose.text = lost ? $"You already lost this affinity with {costs.displayName}." : $"If you skip, you lose affinity with {costs.displayName}.";
+            need.text = lost ? "Skipping takes nothing more." : $"You need it to get quests about {costs.displayName}.";
         }
+        openedAt = Time.unscaledTime;
         words.text = summary;
         float high = Mathf.Ceil(words.GetPreferredValues(summary, Wide - Side * 2f, 0f).y);
         words.rectTransform.sizeDelta = new Vector2(Wide - Side * 2f, high);
-        box.sizeDelta = new Vector2(Wide, Mathf.Ceil((high + (warn ? 156f : 116f)) / 2f) * 2f);
+        box.sizeDelta = new Vector2(Wide, Mathf.Ceil((high + (warn ? 174f : 116f)) / 2f) * 2f);
         hint.alpha = 0f;
         window.SetActive(true);
         GamePause.Request(this);
@@ -130,6 +155,9 @@ public class SkipBox : MonoBehaviour
             buttons[i].GetComponent<Image>().color = chosen ? Gold : Grey;
             labels[i].color = chosen ? Ink : Cream;
         }
+        tick.SetActive(!GameSettings.AffinityWarning);
+        checkLabel.color = chooser.Selected == 2 ? Gold : Quiet;
+        check.GetChild(0).GetComponent<Image>().color = chooser.Selected == 2 ? Gold : Edge;
     }
 
     // ------------------------------------------------------------ building it
@@ -174,7 +202,7 @@ public class SkipBox : MonoBehaviour
         words.alignment = TextAlignmentOptions.TopLeft;
         words.textWrappingMode = TextWrappingModes.Normal;
 
-        var row = Box("Warning", box, Bottom, new Vector2(0f, 44f), new Vector2(Wide - 28f, 32f), new Color32(52, 32, 46, 255));
+        var row = Box("Warning", box, Bottom, new Vector2(0f, 62f), new Vector2(Wide - 28f, 32f), new Color32(52, 32, 46, 255));
         warning = row.gameObject;
         var small = Box("Heart", row, new Vector2(0f, 0.5f), new Vector2(8f, 0f), new Vector2(9f, 8f), Color.white);
         small.GetComponent<Image>().sprite = PixelUI.Heart(true);
@@ -187,6 +215,13 @@ public class SkipBox : MonoBehaviour
             buttons[i] = Box("Button", box, Bottom, new Vector2(i == 0 ? -68f : 68f, 14f), new Vector2(ButtonWide, ButtonHigh), Grey);
             labels[i] = Text(buttons[i], i == 0 ? "Keep watching" : "Skip", Middle, Vector2.zero, new Vector2(ButtonWide, 16f), Cream);
         }
+        check = Box("Check", box, Bottom, new Vector2(0f, 42f), new Vector2(170f, 14f), Color.clear);
+        var square = Box("Square", check, new Vector2(0f, 0.5f), new Vector2(4f, 0f), new Vector2(10f, 10f), Edge);
+        Box("Hole", square, Middle, Vector2.zero, new Vector2(8f, 8f), Plate);
+        tick = Box("Tick", square, Middle, Vector2.zero, new Vector2(4f, 4f), Gold).gameObject;
+        checkLabel = Text(check, "Don't show this again", new Vector2(0f, 0.5f), new Vector2(20f, 0f), new Vector2(150f, 14f), Quiet);
+        checkLabel.alignment = TextAlignmentOptions.Left;
+        withCheck = new[] { buttons[0], buttons[1], check };
         window.SetActive(false);
     }
 
