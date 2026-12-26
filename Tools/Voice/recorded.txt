@@ -1,6 +1,10 @@
 # Written by Check Talks: recording | fingerprint of the sound | the words it says.
 # The words of a line changed, but the recording is still right? Delete its row here.
 Ashford_10_Fight_1 | D5878403F832947E | (Sorry, Elda. I have to beat this one alone.)
+Ashford_10_Through_1 | 70193580A00AB74D | (0.15 seconds. Still works.)
+Ashford_10_Wave_1 | D9A4A42DF4A874DE | (Seventy percent of players never got past this wave.)
+Ashford_10_Wave_2 | 655D56FB0749DB0A | (They all ran from it.)
+Ashford_10_Wave_3 | 7F5627FB34E98758 | (Until somebody ran into it.)
 Ashford_9_Entrance_1 | E7EF9BEAE438FE6C | (...It's cold.)
 Ashford_9_Entrance_2 | BF38773E8ACBD669 | It looks like an E Rank Dungeon to me.
 Ashford_9_Entrance_3 | 09084961F64DB22E | It is. ...Mostly.

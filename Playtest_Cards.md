@@ -18,6 +18,7 @@ Status: To do, Doing, Check (fixed, the user has not seen it yet), Done (the use
 | 18 | Elda's voice is too old for her face | A new voice that sounds 19 to 22, chosen by the user | Check: Elda's new voice is in |
 | 19 | New words at the entrance: Elda "It looks like an E Rank Dungeon to me." and his answer "It is. ...Mostly." (chosen by the user) | New words in the game and recorded | Check: new words and recordings in the game |
 | 20 | Rank letters stand alone ("an E", "D") | The player always reads "E Rank", "D Rank" and so on: talks, quests, items, stones, menus | Check: "E Rank" everywhere; badges keep the letter |
+| 21 | Old Gulper: try again inside his room, the shockwave lesson with the old game's lore, new rewards | He comes back in the room, half-life checkpoint, "Dash through it!" at the first wave, tome Charged Slash and title +1% crit at the first win | Check: built and tested by script; fight it once by hand, listen to the four thoughts |
 
 ## Fix now: playtest of 2026-12-25, evening
 
