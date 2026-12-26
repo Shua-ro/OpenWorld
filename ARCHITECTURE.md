@@ -13,6 +13,7 @@ Copy the nearest one that exists, change it, then run **Tools > OpenWorld > Chec
 - **A skill in the tree:** one row in `Player/SkillTreeSwordsman.cs` with the node's id (point at the node in the Editor to see it). More than numbers: a name at the end of `Power` in `SkillTree.cs`, given in the row, and its effect where the code asks `PlayerSkills.Has(Power.X)`.
 - **A skill tome:** a class in `Player/Tomes` (copy the nearest), its name in `Tome.Make`, and an item with the same `Item Name` and `Is Tome` on.
 - **A talk:** a few lines in a small text file in `Dialogue/Resources/Talks`; no code, no scene. How to write one is one page: `Tools/Dialogue_System/RULES.md`. All talks: `Tools/Dialogue_System/INDEX.md`. Then **Tools > OpenWorld > Check Talks**.
+- **A part of the story:** a few lines in `Story/Resources/Story/<chapter>.txt`: what must be over, place, night or clock, what plays, the flag at the end. A part that is only a talk needs no code. One page: `Tools/Story_System/RULES.md`; the whole story in order, one row per part: `Tools/Story_System/INDEX.md`. Then **Tools > OpenWorld > Story > Check Story**; **Start From...** plays from any part.
 - **A playable class:** a list like `SkillTreeSwordsman`, joined in `SkillTree.Filled`; its entry in `HeroClasses.asset`; its attack beside `Player/SwordAttack.cs`. The prologue, first zone and first weapon are still the Swordsman's.
 
 ## 1. How the game is put together
@@ -72,6 +73,7 @@ Assets/_Project/Scripts
   Enemies/    Enemy, EnemyData (one file per enemy), EnemyWalk, EnemyTouch, Aggro, and the boss
   Items/      What an item is: Item, Gear (rolls gear), LootRules (its numbers), LootTable (what one enemy drops), Crafting (what mana stones do), ItemPickup, ItemLookup, ItemDropper, Weapon, WeaponData
   Inventory/  Bag, hotbar, equipment: the slot data, the slot drawing, the managers
+  Story/      Story (whose turn it is), StoryParser (reads the list)
   Quests/     Quests as data: QuestData, Quests (who is where), QuestTracker (the list), QuestTarget (for the arrows)
   UI/         Screens and HUD: HealthGlobeUI, ExpBarUI, DialogueSystem, RespawnManager, FloatingText, DungeonEntryScreen
   World/      Things placed in the world: Waypoint, Chest, DungeonPortal, DungeonCorner (bars), DungeonMap (fog of war)
@@ -276,6 +278,8 @@ The first minutes of a new game, all in `WorldMap`. The story words are locked i
 5. The warp stone at the bottom of the map is dark until all that is done. F reads it, he types his name and warps to Ashford. From then on it is day and the stone is an ordinary altar. He arrives beside the stone; `Waypoint.spot` puts the reach of F at the stone itself (the same in Ashford), with the label over its top.
 
 - **Flags:** each finished part is a story flag (`Clearing_Awake`, `Clearing_Slimes`, `Clearing_Done` ...), so a save made halfway goes on from there. Older saves that are past a part count it as done.
+- **`Story`** (`Scripts/Story`) reads the list and answers `Story.IsDue("Ashford_Tea")`, `Story.IsDone(...)` and `Story.Night` from the flags. It sets none and saves nothing. No scene checks flags for its turn.
+- **What every scene repeats** is in `StoryScene`: `Arrival` (wait until he is there), `NothingElse` (may something begin now?), `GiveControl` (the last thing of a scene).
 - **`StoryScene.Running`** (`World/StoryScene.cs`, the base of every scene that plays by itself) is true meanwhile. It blocks walking, attacking, pickups, altars and the pause menu. The base also has `Say`, `Careful`, the hidden HUD and the camera moving in.
 - **`StoryScene.Stroll`** above 0: the player walks him, at that speed, and can do nothing else (no sprint, dash, sword, bag, altar). The pause menu works. Ask `StoryScene.HandsOff` for "running or strolling".
 - **Tips:** `UI/TipBox` draws one tip at the top of the screen and never stops the game. `TipBox.Show` every frame it is needed, `TipBox.Hide` after. Key names come from `GameInput`.
@@ -294,7 +298,7 @@ The outside of the town. **Tools > OpenWorld > Ashford > Build Town** (`Editor/T
 
 **The first story scene** (`World/AshfordScene.cs`, parts 1 to 4 of `Ashford_Script.md`) plays on the first evening: the player strolls into the square (`strollSpeed`), three thoughts, a memory of the square by day, Elda behind him, the blocked word, a guard who looks over. Then she walks ahead to her shop, waits beside the door, and the player walks there himself. **Tools > OpenWorld > Ashford > Build Story** (`Editor/AshfordStoryBuilder.cs`) places everything under "Ashford/Story"; Build Town calls it too.
 
-- **When:** `Ashford_FirstEvening` is set, `Ashford_Day` and `Ashford_MetElda` are not. The last one is set when she has said her last word. Older saves know Ashford by day and never get it. If something goes wrong inside, it still ends and gives control back.
+- **When:** the part `Ashford_Square` of the story list. `Ashford_MetElda` is set when she has said her last word. If something goes wrong inside, it still ends and gives control back.
 - **Thoughts:** the table `spots` in the builder: a place, how near his feet must come, a flag (`Ashford_SawWell`, `Ashford_SawBakery`, `Ashford_SawLamp`) and the id of the talk. Any order, each once. Closed before the first one, the scene starts at the stone again; after it, he goes on where he was with what is missing; with all three it starts at the memory.
 - **Quest:** the three places are the quest "Back in Ashford" (section 4, "Quests"). Its yellow arrows point at the objects `Story/Quest_*`; the scene itself knows nothing of arrows.
 - **After the third thought:** `MakeRoom()` walks him to a free place if Elda would not fit behind him (he is never moved while he can be seen), the crowd goes quiet, then `Memory()`: `Town.Show` goes 1 to 0 while `World/MemoryLight` and the people fade in, and back again. Nobody pops: `Fade` changes the alpha of pictures and shadows, `EndMemory` puts everything back, also when something went wrong. Elda is switched on, clear, in the last half of the way back. All lengths are fields of `AshfordScene` under "The memory".
@@ -312,20 +316,7 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
 - **Doors** (`World/Door.cs`): walk against one and you are in the other zone, at the door named in `arriveAt`. `opensWith` keeps it shut until a story flag is set; it is also shut during story scenes. The shop opens with `Ashford_MetElda`, so older saves that never play parts 1 to 4 can't go in. From inside it is locked until `Ashford_Dragged`. `HeroIsAtIt` tells a scene that he tries a door, shut or not.
 - **Light** (`World/ShopRoom.cs`): four pictures of light (`Light_*.png`, made by `Tools/Redesign/Elda_Shop/light.py` from the approved room) instead of lamps, faded between day and evening by `DayClock.Dark` like the town. Going into the shop does not count as leaving Ashford, so the first evening lasts until he really leaves or the night is over. `Light_Night` and `Light_Night_1` to `3` (`night.py`) are the evening taken apart, so the lamps can go out one by one (`ShopRoom.lampsOut`); `Light_Moon` comes up with the last one; `Light_Window` is the crooked lamp behind the curtain (`ShopRoom.outside`).
 - **People are 1.5 times as big in here** as in town (user's choice, 2026-12-24), so a pixel of theirs is as big as one of the furniture. One number: `EldaShopBuilder.People`. The hero gets it through `ZoneLimits.heroSize` and has his town size back when he leaves; Elda, every pose sheet, the distances in the poses and the walking speeds in `EldaShopScene` grow with it. The counter's solid back edge is lower than in `LAYOUT.md`, or he gets stuck between it and the safe.
-- **The story** (`World/EldaShopScene.cs`) goes from flag to flag, each set at the end of its part. A game closed in between goes on from the last one:
-
-| Flag that is set | What comes next |
-|---|---|
-| `Ashford_MetElda` | 5 and 5b: lock, tea, "poison", the crooked lamp goes out. `Ashford_InShop` is set on the way in |
-| `Ashford_LampOut` | the player is free in the room, Elda stands at the window. F at the notice (`noticeReach`: before, beside and behind the counter) |
-| `Ashford_ReadNotice` | 6 and 7: the notice, the gate, the bread, she takes the notice down |
-| `Ashford_ShopTalk` | 7b, the night: lamps out, the talk in the dark. Only on the first evening |
-| `Ashford_Slept` (set while it is black) | the morning and the sword: blanket, tea, she walks out. Sets `Ashford_Day` and the clock to the morning |
-| `Ashford_Dragged` (old name; `EldaShopScene.LeftForGate`) | she waits at the gate, the shop's door stands open, the player is free |
-| `Ashford_FollowedElda` | he has reached her: the talk and the quest screen |
-| `Ashford_AtTheGate` | he stands at the gate; from now on F there leads into the dungeon |
-| `Ashford_InsideTalk` | 9: they have talked just inside the gate; she waits at the boss room |
-| `Ashford_BossVideo` | 10: the boss room video was seen; from now on the boss room is an ordinary one |
+- **The story** (`World/EldaShopScene.cs`) plays the parts `Ashford_Tea` to `Ashford_Morning` of the story list; each ends with its flag, and a game closed in between goes on from the last one. What comes when: `Tools/Story_System/INDEX.md`. `Ashford_Dragged` is an old name: she has left for the gate.
 
 - **The tea:** pot, cups, saucer, notice and the empty table are pictures of their own, switched by the scene; `Rest()` puts all of them where the flags say. The notice hangs until `Ashford_ShopTalk`: in part 7 she takes it down, folds it and keeps it. Drawn by `Tools/Redesign/Elda_Shop/story3/props.py`.
 - **The gate through the window** (part 6): `StoryScene.Glimpse` shows a picture over the whole screen, softly in and out. The picture is `Art/World/EldaShop/Gate_View.png`, the corner of the real square on the first evening, taken in the game. Take it again if the square changes there.
@@ -338,7 +329,7 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
 - **Elda's poses:** sheets in `Art/Npc/Elda`, cells and times in `Tools/Redesign/Elda_Actions/PROGRESS.md`. With a hand on the counter her arm is a picture of its own above it. In the night she sits in the right chair (`Elda_Sit.png`, only ever a dark shape). `Elda_Walk_Sword.png` is her walk with the sword of `Elda_Sword.png` laid over it. Not used since the calm version, but kept: `Pair_Collar`, `Pair_Drag`, `Elda_Door`, most of `Elda_Slam`. Her smile (`Elda_Smile.png`, `Elda_Actions/smile.py`) is a few changed pixels in the same cells. Lying down he is the sheet of the clearing (`Hero_WakeUp.png`), with `Blanket.png` and `Blanket_Heap.png` over it.
 - **Faces:** 12 each, `Elda_Expressions.png` and `Swordsman_Expressions.png`, cut by `Tools/Redesign/rig/faces_12.py` and sliced by **Build Story Faces**. Which line gets which is in `AshfordStoryBuilder`. His neutral face is the old "serious" (`Swordsman_Faces.png`), not the new "tired": the user prefers its eyes.
 - **A line without a speaker** has no name and no voice: the narrator, or something written.
-- **Trying a part again:** **Tools > OpenWorld > Ashford > Test Game** starts at one of eight points with a save of its own (`Library/AshfordTest`), then Load game in the title. The real saves are not touched.
+- **Trying a part again:** **Tools > OpenWorld > Story > Start From...**, a button for every part of the story, with a save of its own (`Library/StoryTestGame`); then Load game in the title. The real saves are not touched.
 - **Words:** the talks `Ashford_5` to `Ashford_8`, one talk per beat.
 - Rooms like this one have a file in `Resources/Places` with `Is Room` on: only its name and floor count, it is not on the world map.
 - There is no trade window yet: prices are not decided.
@@ -346,7 +337,7 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
 ### Map look and draw order
 - **Draw order** is y + z of a thing's root, so what stands lower on the screen is in front. A root that isn't at the feet carries the difference as z: `SortAtFeet` on characters, `Editor/MapSorting.cs` for trees and props. Pebbles lie flat under everybody.
 - **Solid stones:** stones from about knee height up have a base about 70% as deep as they look. Pebbles are walkable.
-- **Time of day** (`World/DayClock.cs`): 20 real minutes, 14 day and 6 night, with a minute of dusk and of dawn. Stands still in menus, talks, story scenes and while travelling, and waits in the morning until the hero has left Ashford after his first evening. `DayClock.Dark` goes from 0 (day) to 1 (night); `Town` and `ClearingScene` pass it to the sky, `DayNightLook` (filters, moving things) and `NightFade` (lamps, lit windows, moonlight). Saved as `SaveData.dayClock`. Looks only.
+- **Time of day** (`World/DayClock.cs`): 20 real minutes, 14 day and 6 night, with a minute of dusk and of dawn. Stands still in menus, talks, story scenes and while travelling, and while a part of the story with `time: night` is due (`Story.Night`). `DayClock.Dark` goes from 0 (day) to 1 (night); `Town` and `ClearingScene` pass it to the sky, `DayNightLook` (filters, moving things) and `NightFade` (lamps, lit windows, moonlight). Saved as `SaveData.dayClock`. Looks only.
 - **Shadows** fall to the lower right and darken what is under them, so they work by day and at night (`Editor/MapShadows.cs`; rules in `Tools/Redesign/Shading_Guide.md`).
 - **Water** is one moving tile that draws its own banks (`World/EdgeTile`, `Editor/MapWater.cs`).
 - **Rebuilding:** Tools > OpenWorld > Map: 1. Fix Layers, 2. Add Shadows, 3. Fix Water, 4. Dress Ground. The forest is solid by whole squares and a tree only at its trunk (`MapShadows.TrunkOnly`): Dress Ground ends with `ForestPainter.OpenGaps`, which opens the reachable squares with nothing drawn over them and makes the trunks there solid. After Build Route run 3, 2, 4, then Bake Minimap. Build Clearing does its own sorting and shadows. The pictures come from `Tools/Redesign/Map_Pass/make_map_art.py`.
