@@ -5,8 +5,8 @@ time: Just inside, and at the door of the boss room
 @subtitle
 @voiced
 You: (...It's cold.)
-Elda: It looks like an E.
-You: It always does.
+Elda: It looks like an E Rank Dungeon to me.
+You: It is. ...Mostly.
 Elda: Then lead the way. You claim to know this place.
 
 == Door
