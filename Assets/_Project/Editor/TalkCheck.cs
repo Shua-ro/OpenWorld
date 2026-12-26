@@ -156,7 +156,9 @@ public class TalkCheck : AssetPostprocessor
         foreach (string path in AssetDatabase.FindAssets("t:Scene t:Prefab t:ScriptableObject", new[] { "Assets/_Project" }).Select(AssetDatabase.GUIDToAssetPath).Distinct())
         {
             if (!path.EndsWith(".unity") && !path.EndsWith(".prefab") && !path.EndsWith(".asset")) continue;
-            foreach (string line in File.ReadLines(path))
+            string all = File.ReadAllText(path);
+            if (!all.Contains("talkId: ") && !wanted.Any(all.Contains)) continue; // nearly every file: much faster than its lines
+            foreach (string line in all.Split('\n'))
             {
                 int colon = line.IndexOf(": ", System.StringComparison.Ordinal);
                 if (colon > 0 && line[..colon].EndsWith("talkId") && line.Length > colon + 2) Use(line[(colon + 2)..].Trim(), Path.GetFileName(path));
@@ -206,6 +208,13 @@ public class TalkCheck : AssetPostprocessor
         File.ReadLines(Recorded).Where(l => l != "" && l[0] != '#').Select(l => l.Split(new[] { " | " }, 3, System.StringSplitOptions.None)).Where(p => p.Length == 3)
             .GroupBy(p => p[1]).ToDictionary(g => g.Key, g => g.First()[2]);
 
+    // Which line has the words of this recording now, or null. The same words can stand in two talks: then the one it was in.
+    static string PlaceOf(string says, string name, Dictionary<string, (Talk talk, TalkLine line)> lines)
+    {
+        var places = lines.Where(l => Flat(l.Value.line.text) == says).Select(l => l.Key).ToList();
+        return places.Count == 1 ? places[0] : places.FirstOrDefault(p => p[..p.LastIndexOf('_')] == name[..name.LastIndexOf('_')]);
+    }
+
     static void CheckVoices()
     {
         var lines = SpokenLines();
@@ -221,7 +230,7 @@ public class TalkCheck : AssetPostprocessor
             if (!known.TryGetValue(print, out string says)) says = now; // never seen: it says what stands there
             if (says != null) rows.Add($"{name} | {print} | {says}");
             if (there && says == now) continue;
-            string other = says == null ? null : lines.FirstOrDefault(l => Flat(l.Value.line.text) == says).Key;
+            string other = says == null ? null : PlaceOf(says, name, lines);
             string place = there ? At(at.talk.file, at.line.source) : "";
             Errors.Add($"{place}the recording {name} {(there ? "says other words" : "belongs to no line")}{(other != null ? $"; its words are now {other}. Run Rename Moved Recordings" : says != null ? $": \"{says}\"" : "")}");
         }
@@ -242,9 +251,7 @@ public class TalkCheck : AssetPostprocessor
         {
             string name = Path.GetFileNameWithoutExtension(path);
             if (!known.TryGetValue(Fingerprint(path), out string says) || (lines.TryGetValue(name, out var at) && Flat(at.line.text) == says)) continue;
-            var places = lines.Where(l => Flat(l.Value.line.text) == says).Select(l => l.Key).ToList();
-            // The same words can stand in two talks: then the one it was in.
-            string to = places.Count == 1 ? places[0] : places.FirstOrDefault(p => p[..p.LastIndexOf('_')] == name[..name.LastIndexOf('_')]);
+            string to = PlaceOf(says, name, lines);
             if (to != null) moves.Add((name, to));
         }
         var stays = VoiceFiles().Select(Path.GetFileNameWithoutExtension).Except(moves.Select(m => m.from)).ToHashSet();
