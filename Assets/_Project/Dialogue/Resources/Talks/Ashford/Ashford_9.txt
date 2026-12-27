@@ -11,7 +11,6 @@ Elda: Then lead the way. You claim to know this place.
 
 == Door
 Elda determined: This must be the boss room.
-== Door
 Elda determined: One look. Then we leave.
 You serious: Sure.
 
