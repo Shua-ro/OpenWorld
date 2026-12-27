@@ -12,7 +12,7 @@ using UnityEngine.Rendering.Universal;
 /// the stone is an ordinary altar (its Waypoint takes over: world map, arriving from Ashford).
 /// </summary>
 [DefaultExecutionOrder(-50)] // the flags for older saves must be set before EnemyGroup and ItemPickup look at them
-public class ClearingScene : StoryScene
+public class ClearingScene : StoryScene, IClickable
 {
     public const string Awake_ = "Clearing_Awake", FirstSlime = "Clearing_FirstSlime", Slimes = "Clearing_Slimes", Done = "Clearing_Done", ScreenSeen = "Clearing_Screen", SwordId = "ArrivalSword";
     const string ScreenComes = "Clearing_ScreenComes"; // set before the slimes die, so older saves that are past them don't get the blue screen
@@ -413,6 +413,7 @@ public class ClearingScene : StoryScene
 
     void ShowTip(bool stoneLit)
     {
+        stoneAnswers = stoneLit && StoneFirst;
         bool bag = InventoryManager.Instance != null && InventoryManager.Instance.IsOpen;
         bool tree = SkillTreeScreen.Instance != null && SkillTreeScreen.Instance.IsOpen;
         bool otherWindow = DialogueSystem.Instance.IsOpen || GameMenu.IsOpen || WorldMapScreen.IsOpen;
@@ -430,11 +431,11 @@ public class ClearingScene : StoryScene
         }
 
         bool tried = Time.time - triedAt < TipStays; // at the wall: the tip of the step that is missing
-        if (!Has(Moved) && !tried) TipBox.Show(GameInput.MoveKeys, "Move");
+        if (!Has(Moved) && !tried) TipBox.Show(GameInput.MoveKeys, GameInput.MoveWords);
         else if (!SwordTaken)
         {
             bool near = Vector2.Distance(Hero.transform.position, rock.transform.position) < 3f;
-            if (!Has(Dashed) && !near && !tried) TipBox.Show(new[] { GameInput.DashKey }, "Dash, hold to run");
+            if (!Has(Dashed) && !near && !tried) TipBox.Show(new[] { GameInput.DashKey }, GameInput.DashWords);
             else TipBox.Show(null, "Walk up to the sword to pick it up");
         }
         else if (!HasSword && !Has(Slimes))
@@ -446,7 +447,7 @@ public class ClearingScene : StoryScene
         {
             if (bag) TipBox.Show(new[] { GameInput.BagKey }, "Close the bag");
             else if (!Has(Attacked)) TipBox.Show(new[] { GameInput.AttackKey }, "Attack");
-            else if (!Has(Dashed)) TipBox.Show(new[] { GameInput.DashKey }, "Dash, hold to run");
+            else if (!Has(Dashed)) TipBox.Show(new[] { GameInput.DashKey }, GameInput.DashWords);
             else TipBox.Hide();
         }
         else if (!Has(Levelled))
@@ -462,6 +463,16 @@ public class ClearingScene : StoryScene
     }
 
     // ------------------------------------------------------------ the warp stone
+
+    bool stoneAnswers; // it is lit and waits for him
+    void OnEnable() => Clickables.Add(this);
+    void OnDisable() => Clickables.Remove(this);
+
+    bool IClickable.CanClick => stoneAnswers && StoneFirst && !Running;
+    bool IClickable.IsUnder(Vector2 point) => Clickables.Standing(point, stone.position, 0.95f, 2.8f);
+    Vector2 IClickable.Spot => stone.position;
+    bool IClickable.InReach => AtStone();
+    void IClickable.Use() => StartCoroutine(UseStone());
 
     bool AtStone() => PlayerInteractor.KeyTarget == null && Vector2.Distance(Hero.transform.position, stone.position) < StoneReach;
 

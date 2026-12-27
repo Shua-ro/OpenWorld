@@ -133,7 +133,7 @@ public class SpotMarkers : MonoBehaviour
 
     // ------------------------------------------------------------ not behind the HUD
 
-    static readonly string[] Parts = { "HUD/Status", "HUD/Minimap", "Hotbar" }; // names from InventoryUIBuilder
+    static readonly string[] Parts = { "HUD/Status", "HUD/Minimap", "Hotbar", "PotionBar", "PortalButton" }; // names from InventoryUIBuilder
     readonly List<Rect> solid = new List<Rect>();
     Rect list; // the minimap and the quests under it
 

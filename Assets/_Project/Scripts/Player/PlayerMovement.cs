@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Everything about how the player moves (his sword swing is in <see cref="SwordAttack"/>, called from here):
 ///   - 8-way walking with quick acceleration/deceleration, sprint while the dash key is held on
-///   - dash on Space with i-frames and a cooldown
+///   - dash on Space with i-frames and a cooldown; in Mouse mode toward the mouse, where also <see cref="MouseWalk"/> says where he walks
 ///   - when a swing may start; it slows you down and locks your facing, and a dash cancels it at any time
 ///   - knockback when hit
 ///   - input buffering: pressing attack/dash slightly early still works
@@ -28,7 +28,7 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("Seconds for two steps of the legs at walking speed")] public float legLoop = 0.467f;
     [Tooltip("The legs follow his real speed: slower on a stroll")] public bool legsFollowSpeed = true;
 
-    [Header("Dash (Space)")]
+    [Header("Dash")]
     public float dashDistance = 2f;
     public float dashDuration = 0.22f;
     public float dashCooldown = 0.8f;
@@ -36,7 +36,7 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("Invincible for this long from the start of the dash")] public float dashInvulnerableTime = 0.15f;
     [Tooltip("The skill Cutting Dash, times the weapon's damage. Its text is in SkillTree")] public float cuttingDashDamage = 2f;
 
-    [Header("Sword swing (left click)")]
+    [Header("Sword swing")]
     public SwordAttack sword = new SwordAttack();
     public RuntimeAnimatorController swordController;
     public RuntimeAnimatorController noSwordController;
@@ -70,6 +70,8 @@ public class PlayerMovement : MonoBehaviour
     float normalAnimSpeed = 1f;
     string currentState;
     AfterimageTrail dashTrail;
+    MouseWalk mouseWalk;     // the Mouse control mode
+    bool strikesOn;          // Mouse mode: the attack button is held on, so he goes on striking
     float attackBufferTimer, dashBufferTimer;
     Vector2 lastSpot;
     float walked;            // since the last footstep
@@ -96,6 +98,7 @@ public class PlayerMovement : MonoBehaviour
 
         // Smooths the sprite between physics steps so the camera doesn't jitter.
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        if (!TryGetComponent(out mouseWalk)) mouseWalk = gameObject.AddComponent<MouseWalk>();
     }
 
     void Start()
@@ -127,7 +130,7 @@ public class PlayerMovement : MonoBehaviour
         if (!GameInput.DashHeld || IsSwinging || IsKnockedBack || SkillSpeed != 1f || Spinning || StoryScene.HandsOff) sprinting = false;
 
         if (dashBufferTimer > 0f && CanDash()) StartDash();
-        if (attackBufferTimer > 0f && CanSwing()) StartSwing();
+        if (attackBufferTimer > 0f) BasicStrike();
 
         UpdateFacingFromMovement();
         UpdateAnimator();
@@ -208,20 +211,24 @@ public class PlayerMovement : MonoBehaviour
 
     void ReadInput()
     {
-        // Opposite keys cancel out; diagonals aren't faster.
+        // Opposite keys cancel out; diagonals aren't faster. In Mouse mode these keys are off, in WASD mode the mouse gives nothing.
         float x = (GameInput.Right ? 1f : 0f) - (GameInput.Left ? 1f : 0f);
         float y = (GameInput.Up ? 1f : 0f) - (GameInput.Down ? 1f : 0f);
-        moveInput = new Vector2(x, y).normalized;
+        moveInput = new Vector2(x, y).normalized + mouseWalk.Way(running: sprinting && !IsDashing);
         if (GamePause.IsPaused || StoryScene.Running) // clicks in the bag/dialogue aren't attacks
         {
             moveInput = GamePause.IsPaused ? Vector2.zero : ledWay;
+            strikesOn = false;
             return;
         }
         if (WaveLesson.Coming) moveInput = Vector2.zero;
 
-        if (StoryScene.HandsOff) return;
+        if (StoryScene.HandsOff) { strikesOn = false; return; }
 
-        if (GameInput.AttackPressed && !Waypoint.TakesClick) attackBufferTimer = inputBufferTime;
+        bool strikes = GameInput.AttackPressed && !(GameInput.AttackIsClick && Waypoint.TakesClick);
+        if (strikes) strikesOn = GameSettings.MouseMode;
+        else if (!GameInput.IsHeld(GameKey.Attack)) strikesOn = false;
+        if (strikes || strikesOn) attackBufferTimer = inputBufferTime;
         if (GameInput.DashPressed)
         {
             dashBufferTimer = inputBufferTime;
@@ -248,6 +255,12 @@ public class PlayerMovement : MonoBehaviour
 
         sword.Tick(dt);
     }
+
+    /// <summary>The player walks him now, by keys or mouse.</summary>
+    public bool WantsToWalk => moveInput != Vector2.zero;
+
+    /// <summary>He stops where the mouse sent him to. Nothing in WASD mode.</summary>
+    public void StopWalk() => mouseWalk.Stop();
 
     /// <summary>A story scene (<see cref="StoryScene"/>) walks him this way. Zero = he stands.</summary>
     public void Lead(Vector2 way, float speed = 0f)
@@ -278,6 +291,12 @@ public class PlayerMovement : MonoBehaviour
         if (cutting) Cut();         // finish the last dash's path first
         cutting = false;
 
+        if (!way.HasValue && GameSettings.MouseMode && DirectionToMouse() is var toMouse && toMouse != Vector2.zero)
+        {
+            way = toMouse;
+            Face(toMouse);
+            mouseWalk.Dashed(toMouse);
+        }
         facesDash = way.HasValue;
         Vector2 direction = way.HasValue ? way.Value : moveInput != Vector2.zero ? moveInput : lastDirection;
         dashVelocity = direction.normalized * (dashDistance / Mathf.Max(dashDuration, 0.01f));
@@ -330,11 +349,22 @@ public class PlayerMovement : MonoBehaviour
 
     public bool HasWeapon => PlayerCombatStats.Instance != null && PlayerCombatStats.Instance.HasWeapon;
 
+    // The attack button. What it does is asked in one place: BasicAttack.
+    void BasicStrike()
+    {
+        var tome = BasicAttack.ReadyTome;
+        if (tome == null) { if (CanSwing()) StartSwing(); return; }
+        if (!CanUseSkill || !sword.Rested || !SkillCaster.Instance.IsFree) return; // the buffer waits
+        attackBufferTimer = 0f;
+        SkillCaster.Instance.Press(tome.item, GameKey.Attack);
+    }
+
     bool CanSwing() => HasWeapon && !IsSwinging && !IsDashing && !IsKnockedBack && sword.Rested && SkillSpeed == 1f && !Spinning;
 
     void StartSwing(System.Action<Vector2> skill = null, float lunge = 0f)
     {
         attackBufferTimer = 0f;
+        mouseWalk.Struck();
         Vector2 aim = sword.aimWithMouse ? DirectionToMouse() : lastDirection;
         sword.Begin(aim == Vector2.zero ? lastDirection : aim, skill, lunge);
     }
@@ -474,7 +504,8 @@ public class PlayerMovement : MonoBehaviour
         sword.Rest();
         attackBufferTimer = dashBufferTimer = 0f;
         dashesUsed = 0;
-        sprinting = cutting = false;
+        sprinting = cutting = strikesOn = false;
+        mouseWalk.Stop();
         if (PlayerSkills.Instance != null) PlayerSkills.Instance.StopEffects();
         moveInput = Vector2.zero;
         rb.linearVelocity = Vector2.zero;

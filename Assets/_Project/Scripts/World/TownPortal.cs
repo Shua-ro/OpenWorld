@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
 /// out of town (warp stone, gate) ends that visit: <see cref="Leaving"/>. A room (the shop) belongs to the town.
 /// It sits beside Zones in Bootstrap by itself. The pictures are made by Tools/Town_Portal/portal.py.
 /// </summary>
-public class TownPortal : MonoBehaviour
+public class TownPortal : MonoBehaviour, IClickable
 {
     public const string Town = "Village";
     const string Unlock = "Ashford_Gate", Known = "Tip_TownPortal";
@@ -109,7 +109,7 @@ public class TownPortal : MonoBehaviour
         if (Instance != null) Instance.arrived = true;
     }
 
-    static TownPortal Instance => Zones.Instance != null ? Zones.Instance.GetComponent<TownPortal>() : null;
+    public static TownPortal Instance => Zones.Instance != null ? Zones.Instance.GetComponent<TownPortal>() : null;
 
     static void Note(Component one)
     {
@@ -141,8 +141,30 @@ public class TownPortal : MonoBehaviour
         }
         if (cast >= 0f) Cast();
         if (!Free) return;
-        if (GameInput.TownPortalPressed && cast < 0f && Story.IsDone(Unlock)) Begin();
+        if (GameInput.TownPortalPressed) Open();
         else if (GameInput.InteractPressed && CanEnter) Enter();
+    }
+
+    void OnEnable() => Clickables.Add(this);
+    void OnDisable() => Clickables.Remove(this);
+
+    bool IClickable.CanClick => view != null && cast < 0f && Player.Instance != null;
+    bool IClickable.IsUnder(Vector2 point) => Clickables.Standing(point, view.transform.position, 0.9f, 2.5f);
+    Vector2 IClickable.Spot => Clickables.OverFeet(view.transform.position);
+    bool IClickable.InReach => CanEnter;
+    void IClickable.Use() => Enter();
+
+    /// <summary>He can open one at all: from the end of part 8 of the story. The button on the HUD shows from then on.</summary>
+    public static bool Unlocked => Story.IsDone(Unlock);
+    /// <summary>It would open here and now. If not, <see cref="Open"/> says why.</summary>
+    public static bool Works => Refusal() == null;
+
+    /// <summary>The key, or the button on the HUD.</summary>
+    public void Open()
+    {
+        if (Player.Instance == null || Zones.Current == null || !Free || cast >= 0f || !Story.IsDone(Unlock)) return;
+        Player.Instance.Movement.StopWalk();
+        Begin();
     }
 
     void OnDestroy() { if (life != null) life.Damaged -= OnHit; }
@@ -192,9 +214,8 @@ public class TownPortal : MonoBehaviour
         if (GamePause.IsPaused) return;
         cast += Time.deltaTime;
         var hero = Player.Instance.Movement;
-        bool walks = GameInput.Up || GameInput.Down || GameInput.Left || GameInput.Right;
         if (cast < LetGo) castFrom = Player.Instance.transform.position; // he brakes
-        else if (walks || Vector2.Distance(castFrom, Player.Instance.transform.position) > 0.25f) { Stop("Interrupted"); return; }
+        else if (hero.WantsToWalk || Vector2.Distance(castFrom, Player.Instance.transform.position) > 0.25f) { Stop("Interrupted"); return; }
         if (hero.IsBusy || hero.Spinning || hero.SkillSpeed != 1f) { Stop("Interrupted"); return; }
 
         view.Opening(cast / CastTime);

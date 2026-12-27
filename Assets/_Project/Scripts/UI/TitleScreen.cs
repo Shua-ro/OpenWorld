@@ -113,7 +113,8 @@ public class TitleScreen : MonoBehaviour
         {
             // One page takes input per frame: a page that opens now sees the next key press, not this one.
             menu.Fit();
-            if (menu.SettingsOpen)
+            if (menu.Controls.IsOpen && !menu.SettingsOpen) menu.Controls.Tick(); // which control mode, at a new game
+            else if (menu.SettingsOpen)
             {
                 menu.SettingsInput();
                 if (!menu.SettingsOpen) Open(Page.Main, 2);
@@ -217,7 +218,8 @@ public class TitleScreen : MonoBehaviour
         if (!chooser.Choose(cardBoxes, Draw, sideways: true)) return;
         var entry = classes.entries[chooser.Selected];
         if (!entry.playable) { Sfx.Play(Sound.Refused); return; }
-        Pick(newSlot, null, entry.hero);
+        Sfx.Play(Sound.Click);
+        menu.Controls.AskMode(chosen => { if (chosen) Pick(newSlot, null, entry.hero); });
     }
 
     void DrawHeroes()

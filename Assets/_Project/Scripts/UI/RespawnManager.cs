@@ -53,7 +53,7 @@ public class RespawnManager : MonoBehaviour
         if (promptButton != null) promptButton.onClick.AddListener(Accept);
         promptText = prompt.GetComponentInChildren<TMP_Text>(true);
         note = firstDeathNote.GetComponent<TMP_Text>();
-        (usualPrompt, usualNote) = (promptText.text, note.text);
+        (usualPrompt, usualNote) = (promptText.text.TrimStart('F'), note.text);
     }
 
     // The player lives in another scene, which may load after this one.
@@ -129,7 +129,7 @@ public class RespawnManager : MonoBehaviour
         StoryFlags.Set(DiedFlag);
         bool sendsHome = SendsHome;
         BossRoom room = sendsHome ? null : BossRoom.Fight;
-        promptText.text = room != null ? GameInput.InteractKey + "  Try again" : usualPrompt;
+        promptText.text = GameInput.ConfirmKey + (room != null ? "  Try again" : usualPrompt);
         note.text = room != null ? room.NextLore() : usualNote;
 
         stage = new DeathStage(hero, away.normalized, pool, poolEdgeAlpha, beamFrames, unlit, silhouette);
@@ -151,7 +151,7 @@ public class RespawnManager : MonoBehaviour
             scaler.scaleFactor = Mathf.Max(1, Mathf.Min(Screen.width / 640, Screen.height / 360));
             stage.Animate(t);
             if (t >= TitleAt) { title.SetActive(true); subtitle.SetActive(true); }
-            if (prompt.activeSelf && GameInput.InteractPressed) break;
+            if (prompt.activeSelf && GameInput.ConfirmPressed) break;
             if (t >= PromptAt) { prompt.SetActive(true); firstDeathNote.SetActive(first || room != null); }
             yield return null;
             t += Time.unscaledDeltaTime;

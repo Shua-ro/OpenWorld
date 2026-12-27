@@ -11,11 +11,24 @@ public class PlayerInteractor : MonoBehaviour
     /// <summary>What F would pick up now, or null.</summary>
     public static ItemPickup KeyTarget { get; private set; }
 
+    static PlayerInteractor instance;
+    /// <summary>He is close enough to use this item or talk to this person.</summary>
+    public static bool Reaches(Collider2D thing) => instance != null && thing != null && instance.area.IsTouching(thing);
+    /// <summary>He was sent to it with the mouse.</summary>
+    public static void Take(ItemPickup pickup) { if (instance != null && !pickup.IsTaken && HotbarManager.Instance != null) instance.PickUp(pickup); }
+
+    Collider2D area;
     Collider2D nearbyNpc;
     readonly List<ItemPickup> waiting = new(); // in reach, but they need F
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetOnPlay() => KeyTarget = null;
+    static void ResetOnPlay() { KeyTarget = null; instance = null; }
+
+    void Awake()
+    {
+        instance = this;
+        area = GetComponent<Collider2D>();
+    }
 
     void OnTriggerEnter2D(Collider2D other)
     {

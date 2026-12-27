@@ -40,7 +40,8 @@ public class SlotGridView
     /// <param name="slots">The slot buttons, in order.</param>
     /// <param name="onClick">Called with the slot index when a slot is clicked.</param>
     /// <param name="iconOverrides">Optional icon Images to use instead of each slot's "slot_icon" child.</param>
-    public SlotGridView(IList<Transform> slots, Action<int> onClick, IList<Image> iconOverrides = null)
+    /// <param name="hand">What the mouse holds: then things can also be dragged from here and dropped here.</param>
+    public SlotGridView(IList<Transform> slots, Action<int> onClick, IList<Image> iconOverrides = null, HeldItem hand = null)
     {
         icons = new Image[slots.Count];
         countTexts = new TMP_Text[slots.Count];
@@ -71,6 +72,7 @@ public class SlotGridView
             int index = i; // capture a copy for the click listener
             if (button != null) button.onClick.AddListener(() => Click(index, onClick));
             else Debug.LogError($"{slot.name} has no Button component", slot);
+            if (hand != null) slot.gameObject.AddComponent<SlotDrag>().Begin(hand, () => Click(index, onClick));
         }
     }
 

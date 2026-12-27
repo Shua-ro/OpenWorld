@@ -143,6 +143,8 @@ public class SaveGame : MonoBehaviour
 
         Copy(bag.Slots, data.bag);
         Copy(hotbar.Slots, data.hotbar);
+        Copy(hotbar.PotionSlots, data.potions);
+        if (BasicAttack.Instance != null) Copy(BasicAttack.Instance.Slots, data.basic);
         if (!bag.Hand.IsEmpty) data.bag.Add(StackOf(-1, bag.Hand.Item, bag.Hand.Count));
 
         var equipment = FindAnyObjectByType<EquipmentManager>(FindObjectsInactive.Include);
@@ -192,6 +194,8 @@ public class SaveGame : MonoBehaviour
         }
         player.Health.Restore(data.life); // after everything that sets the maximum: stats, skills, gear
         Put(data.hotbar, HotbarManager.Instance.Slots, left);
+        Put(data.potions, HotbarManager.Instance.PotionSlots, left);
+        Put(data.basic, BasicAttack.Instance != null ? BasicAttack.Instance.Slots : null, left);
         Put(data.bag, InventoryManager.Instance.Slots, left);
         Put(data.craft, null, left); // older saves had a grid of nine slots: now hotbar, bag or at the hero's feet
         Put(data.unknown, null, left); // maybe they exist again

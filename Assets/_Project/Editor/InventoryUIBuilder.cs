@@ -232,6 +232,9 @@ public static partial class InventoryUIBuilder
         // ---- skill tree (covers everything else)
         BuildSkillTree(rootRect);
 
+        // ---- potion slots, portal button, basic attack spot
+        BuildControlsHud(rootRect, inventory, hotbar);
+
         // ---- HUD (health, level, minimap), drawn under the inventory dim
         BuildHud(rootRect, scene);
 
@@ -820,9 +823,9 @@ public static partial class InventoryUIBuilder
     {
         Sprite("Panel", 6); Sprite("Panel_2", 6); Sprite("Title_Panel_1", 6); Sprite("Tooltips_Panel", 6);
         Sprite("Slot", 4); Sprite("Gold_Desc_Frame", 4); Sprite("Btn_Frame", 4);
-        Sprite("Tab_Btn_1", 0); Sprite("Tab_Btn_2", 0); Sprite("Cross_Icon", 0); Sprite("Arrow_Icon", 0);
+        Sprite("Tab_Btn_1", 0); Sprite("Tab_Btn_2", 0); Sprite("Cross_Icon", 0); Sprite("Arrow_Icon", 0); Sprite("Portal_Icon", 0);
         Sprite("Bar_Frame", 2); Sprite("HP_Bar", 0); Sprite("STM_Bar", 0); Sprite("MGC_Bar", 0);
-        foreach (var h in new[] { "head", "chest", "legs", "weapon", "shield", "ring", "amulet" })
+        foreach (var h in new[] { "head", "chest", "legs", "weapon", "shield", "ring", "amulet", "basic", "potion" })
             Sprite("Hints/hint_" + h, 0);
         foreach (string element in Elements) Sprite("Elements/Element_" + element, 0);
     }

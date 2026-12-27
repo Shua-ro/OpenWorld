@@ -37,6 +37,23 @@ public static class GameSettings
         }
     }
 
+    const string ControlsKey = "MouseMode";
+    static bool mouse;
+
+    /// <summary>The control mode: off = WASD (the default), on = walking with the mouse. Each has its own keys (<see cref="KeyBinds"/>).</summary>
+    public static bool MouseMode
+    {
+        get => mouse;
+        set
+        {
+            if (mouse == value) return;
+            mouse = value;
+            PlayerPrefs.SetInt(ControlsKey, value ? 1 : 0);
+            PlayerPrefs.Save();
+            KeyBinds.Touch();
+        }
+    }
+
     const string WarningOff = "SkipWarningOff";
 
     /// <summary>The skip question says what skipping costs. On until the player ticks "Don't show this again" there. Kept in the save, so a new game asks again.</summary>
@@ -50,6 +67,7 @@ public static class GameSettings
     static void Apply()
     {
         high = PlayerPrefs.GetInt(GraphicsKey, 1) != 0;
+        mouse = PlayerPrefs.GetInt(ControlsKey, 0) != 0;
         float share = Volume / (float)MaxVolume;
         AudioListener.volume = share * share; // ears: this makes the steps sound even
     }

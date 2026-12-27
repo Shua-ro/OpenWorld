@@ -25,7 +25,7 @@ public class EquipmentManager : MonoBehaviour
     {
         var slots = SlotGridView.ChildrenOf(equipment);
         equipped = new Item[slots.Count];
-        view = new SlotGridView(slots, OnSlotClicked);
+        view = new SlotGridView(slots, OnSlotClicked, hand: inventoryManager.Hand);
         for (int i = 0; i < equipped.Length; i++)
             view.Refresh(i, null, 0);
 

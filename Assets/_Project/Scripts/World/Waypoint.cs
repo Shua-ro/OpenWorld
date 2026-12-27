@@ -12,7 +12,7 @@ using UnityEngine;
 ///   place chosen   = ring lights up, beam, black screen, arrive in the other altar's beam
 /// The prefab is built by Tools > OpenWorld > World Kit > 9. Build Waypoints.
 /// </summary>
-public class Waypoint : MonoBehaviour
+public class Waypoint : MonoBehaviour, IClickable
 {
     [Tooltip("Somewhere in this scene, usually another Waypoint. Without this or a scene below, the altar is dormant.")]
     public Transform destination;
@@ -104,9 +104,23 @@ public class Waypoint : MonoBehaviour
         if (!near || GamePause.IsPaused) return;
         if (destination == null && !Locked && WorldPlaces.MarkFound(destinationScene))
             FloatingText.Show(Player.Instance.transform.position + new Vector3(0f, 1.1f), WorldPlaces.NameOf(destinationScene) + " found", new Color32(214, 250, 255, 255));
-        if (!GameInput.InteractPressed && !(GameInput.ClickPressed && TakesClick)) return;
+        if (!GameInput.InteractPressed && !(!GameSettings.MouseMode && GameInput.ClickPressed && TakesClick)) return;
         var dialogue = DialogueSystem.Instance;
         if (dialogue != null && dialogue.ClosedFrame == Time.frameCount) return; // the F that closed it
+        Use();
+    }
+
+    void OnEnable() => Clickables.Add(this);
+
+    bool IClickable.CanClick => Leads && !heldBack && !busy;
+    bool IClickable.IsUnder(Vector2 point) => IsInside(point) || plain && Clickables.Standing(point, transform.position, 0.95f, 2.8f); // the warp stone on it
+    Vector2 IClickable.Spot => (Vector2)transform.position + spot + Vector2.down * 0.2f;
+    bool IClickable.InReach => under == this;
+    void IClickable.Use() => Use();
+
+    void Use()
+    {
+        if (busy) return;
         if (Sealed) { refusedUntil = Time.unscaledTime + 2f; Sfx.Play(Sound.Refused); return; }
         if (Homeward) { StartCoroutine(Travel(TownPortal.Town, "Waypoint_ToRoad")); return; } // beside Ashford's warp stone
         if (destination == null && !Zones.CanTravelTo(destinationScene))
@@ -257,11 +271,13 @@ public class Waypoint : MonoBehaviour
         if (!busy) return;
         StopAllCoroutines();
         OnDisable();
+        Clickables.Add(this); // it is still here
     }
 
     // Safety: never leave the game paused, the screen black or the player invisible.
     void OnDisable()
     {
+        Clickables.Remove(this);
         if (under == this) under = null;
         if (prompting) TipBox.Hide();
         prompting = false;

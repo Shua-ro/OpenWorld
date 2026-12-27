@@ -6,7 +6,7 @@ using UnityEngine;
 /// A chest: stand next to it and press F. Gives its item once and stays open,
 /// also after leaving the zone and loading a save.
 /// </summary>
-public class Chest : MonoBehaviour
+public class Chest : MonoBehaviour, IClickable
 {
     [Tooltip("Any unique name. Needed: it is how the game remembers this chest was opened.")]
     public string onceId;
@@ -54,6 +54,15 @@ public class Chest : MonoBehaviour
         label.SetActive(false);
     }
 
+    void OnEnable() => Clickables.Add(this);
+    void OnDisable() => Clickables.Remove(this);
+
+    bool IClickable.CanClick => !opened && item != null;
+    bool IClickable.IsUnder(Vector2 point) => body.bounds.Contains(new Vector3(point.x, point.y, body.bounds.center.z));
+    Vector2 IClickable.Spot => transform.position;
+    bool IClickable.InReach => PlayerIsNear();
+    void IClickable.Use() => Open();
+
     void Update()
     {
         if (opened) return;
@@ -67,7 +76,7 @@ public class Chest : MonoBehaviour
         label.SetActive(show);
         if (show)
         {
-            SetText(refused ? refusal : "F  Open");
+            SetText(refused ? refusal : GameInput.InteractKey + "  Open");
             SetLabelY(LabelY);
         }
 

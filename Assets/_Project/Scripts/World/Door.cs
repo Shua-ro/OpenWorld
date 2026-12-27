@@ -5,7 +5,7 @@ using UnityEngine;
 /// Zones.Travel(zone, "name of the door there") brings him out at that door's <see cref="arriveSpot"/>, his back to it.
 /// Shut during story scenes, and until <see cref="opensWith"/> is set.
 /// </summary>
-public class Door : MonoBehaviour
+public class Door : MonoBehaviour, IClickable
 {
     [Tooltip("The zone behind it, and the door there (empty = its SpawnPoint).")]
     public string zone, arriveAt;
@@ -30,6 +30,18 @@ public class Door : MonoBehaviour
     /// <summary>He walks against it, shut or not.</summary>
     public bool HeroIsAtIt => Player.Instance != null && Player.Instance.Movement.lastDirection == way
         && step.Contains(Player.Instance.transform.position + Vector3.down * (Feet * Player.Instance.transform.localScale.y));
+
+    static Vector2 HisFeet => Player.Instance.transform.position + Vector3.down * (Feet * Player.Instance.transform.localScale.y);
+
+    void OnEnable() => Clickables.Add(this);
+    void OnDisable() => Clickables.Remove(this);
+
+    // Shut too: then its scene says so.
+    bool IClickable.CanClick => Player.Instance != null && !StoryScene.Running;
+    bool IClickable.IsUnder(Vector2 point) => Mathf.Abs(point.x - step.center.x) < Mathf.Max(0.6f, step.width / 2f) && point.y > step.yMin - 0.2f && point.y < step.yMax + (way.y > 0f ? 1.6f : 0.2f);
+    Vector2 IClickable.Spot => Clickables.OverFeet(step.center);
+    bool IClickable.InReach => step.Contains(HisFeet);
+    void IClickable.Use() => Player.Instance.Movement.Face(way);
 
     void Update()
     {

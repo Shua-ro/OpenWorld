@@ -24,6 +24,7 @@ public class InventoryManager : MonoBehaviour
 
     [Header("Other slot panels")]
     public HotbarManager hotbarManager;
+    public BasicAttack basicAttack;
 
     public ItemSlots Slots { get; private set; }
     /// <summary>The stack currently picked up with the mouse (shared by every slot panel).</summary>
@@ -37,11 +38,13 @@ public class InventoryManager : MonoBehaviour
         Instance = this;
         Slots = new ItemSlots(slotRow.childCount, maxStack);
         Hand = new HeldItem();
+        if (basicAttack != null) basicAttack.Begin();
+        else Debug.LogError("[Inventory] No basic attack spot: run Tools > OpenWorld > Build Controls HUD.", this);
     }
 
     void Start()
     {
-        view = new SlotGridView(SlotGridView.ChildrenOf(slotRow), OnSlotClicked);
+        view = new SlotGridView(SlotGridView.ChildrenOf(slotRow), OnSlotClicked, hand: Hand);
         Slots.SlotChanged += index => view.Refresh(Slots, index);
         view.RefreshAll(Slots);
 

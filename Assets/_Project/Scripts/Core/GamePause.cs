@@ -15,6 +15,10 @@ public static class GamePause
 
     public static bool IsPaused => requests.Count > 0;
 
+    static int endedFrame = -1;
+    /// <summary>A pause ended this very frame: the key or click that closed the window must not do something in the world as well.</summary>
+    public static bool JustEnded => endedFrame == Time.frameCount;
+
     static bool hitStop;
 
     /// <summary>A few frozen frames on a crit. Doesn't count as paused (input still buffers),
@@ -33,7 +37,7 @@ public static class GamePause
 
     public static void Release(object owner)
     {
-        requests.Remove(owner);
+        if (requests.Remove(owner) && requests.Count == 0) endedFrame = Time.frameCount;
         Apply();
     }
 
@@ -56,5 +60,6 @@ public static class GamePause
     {
         requests.Clear();
         hitStop = false;
+        endedFrame = -1;
     }
 }

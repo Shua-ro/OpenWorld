@@ -1,0 +1,65 @@
+using UnityEngine;
+
+/// <summary>
+/// The "Basic attack" spot in the bag, beside the weapon, and THE ONE PLACE that says what the basic attack is. The attack button (left click in WASD
+/// mode, right click in Mouse mode) does the tome that lies in the spot. Empty, or that tome still on cooldown: the sword.
+/// It sits on the spot itself; built by InventoryUIBuilder.
+/// </summary>
+public class BasicAttack : MonoBehaviour
+{
+    public static BasicAttack Instance { get; private set; }
+
+    /// <summary>The one slot.</summary>
+    public ItemSlots Slots { get; private set; }
+
+    [Tooltip("Parent of the one slot.")] public Transform slotRow;
+    public InventoryManager inventoryManager;
+
+    SlotGridView view;
+
+    /// <summary>The tome in the spot, ready or not. Null = the sword.</summary>
+    public static Tome Tome => Instance != null && Instance.Slots != null ? Tome.Of(Instance.Slots.GetItem(0)) : null;
+
+    /// <summary>What the attack button does now: this tome, or null for a swing of the sword.</summary>
+    public static Tome ReadyTome
+    {
+        get
+        {
+            var tome = Tome;
+            var caster = SkillCaster.Instance;
+            return tome != null && caster != null && caster.Movement.HasWeapon && caster.SecondsLeft(tome) <= 0f ? tome : null;
+        }
+    }
+
+    /// <summary>The window is closed when the game starts, so InventoryManager calls this.</summary>
+    public void Begin()
+    {
+        Instance = this;
+        Slots = new ItemSlots(1, 1);
+        view = new SlotGridView(SlotGridView.ChildrenOf(slotRow), _ => Clicked(), hand: inventoryManager.Hand);
+        Slots.SlotChanged += i => view.Refresh(Slots, i);
+        view.RefreshAll(Slots);
+    }
+
+    void OnDestroy() { if (Instance == this) Instance = null; }
+
+    void Clicked()
+    {
+        if (GameInput.MoveStackModifier) { Slots.MoveStackTo(0, inventoryManager.AddItem); return; }
+        var hand = inventoryManager.Hand;
+        if (!hand.IsEmpty && Tome.Of(hand.Item) == null) { Sfx.Play(Sound.Refused); return; }
+        Slots.ClickWithHand(0, hand);
+    }
+
+    // The empty spot says what it is for.
+    bool told;
+    void Update()
+    {
+        bool tell = Slots != null && Slots.IsEmpty(0) && !StoryScene.HandsOff && RectTransformUtility.RectangleContainsScreenPoint((RectTransform)slotRow, GameInput.PointerPosition, null);
+        if (tell) TipBox.Show(new[] { GameInput.AttackKey }, "Basic attack: sword. Drag a skill tome here to use it instead");
+        else if (told) TipBox.Hide();
+        told = tell;
+    }
+
+    void OnDisable() { if (told) TipBox.Hide(); told = false; }
+}

@@ -36,6 +36,7 @@ public class SaveData
     public int strength, dexterity, intellect;
     public List<string> skills = new();
     public List<Stack> bag = new(), hotbar = new(), worn = new();
+    public List<Stack> potions = new(), basic = new(); // the potion slots, and the tome in the basic attack spot
     public List<Stack> craft = new();   // only in older files: the crafting grid there used to be
     public List<Stack> unknown = new(); // items this version of the game doesn't have: kept in case they return
     public List<string> flags = new();

@@ -134,18 +134,19 @@ public class ItemTooltip : MonoBehaviour
         {
             foreach (string part in tome.words.Split('\n')) Row(part, Ink);
             Row("Ready again after", Soft, $"{tome.cooldown:0.#} s", Ink);
-            Row("Put it in the hotbar, press its number", Soft);
+            Row("Put it on the bar and press its key,", Soft);
+            Row($"or in the Basic attack spot: {GameInput.AttackKey}", Soft);
             more = false;
         }
         else if (ManaStones.GradeOf(item) != null) FillStone(item);
         else if (item.heals > 0f)
         {
             Row($"Restores {item.heals} life", Ink);
-            Row("Press Q to drink", Soft);
+            Row(GameInput.PotionWords, Soft);
             more = false;
         }
         else if (detailed) Row("No use yet.", Ink); // materials and cores: nothing in the game takes them so far
-        if (more && !detailed) Row("Hold Alt for details", Off);
+        if (more && !detailed) Row($"Hold {GameInput.DetailsKey} for details", Off);
         Fit();
     }
 

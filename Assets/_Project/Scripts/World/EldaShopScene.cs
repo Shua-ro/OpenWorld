@@ -11,7 +11,7 @@ using UnityEngine;
 /// Closed halfway, it goes on from the last of these flags.
 /// The words are in Dialogue/Ashford_5 to 8; AshfordStoryBuilder places everything.
 /// </summary>
-public class EldaShopScene : StoryScene
+public class EldaShopScene : StoryScene, IClickable
 {
     /// <summary>He has gone in at her door for the first time.</summary>
     public const string InShop = "Ashford_InShop";
@@ -194,7 +194,7 @@ public class EldaShopScene : StoryScene
         GiveBack();
     }
 
-    void OnDisable() { if (tipOn) TipBox.Hide(); }
+    void OnDisable() { Clickables.Remove(this); if (tipOn) TipBox.Hide(); }
 
     void OnDestroy()
     {
@@ -577,15 +577,27 @@ public class EldaShopScene : StoryScene
 
             bool here = free && noticeReach.Contains(HisFeet);
             Tip(here);
-            if (here && GameInput.InteractPressed && PlayerInteractor.KeyTarget == null && DialogueSystem.Instance.ClosedFrame != Time.frameCount) break;
+            noticeWaits = free;
+            if (here && (noticeClicked || GameInput.InteractPressed && PlayerInteractor.KeyTarget == null && DialogueSystem.Instance.ClosedFrame != Time.frameCount)) break;
+            noticeClicked = false;
             yield return null;
         }
         Tip(false);
+        noticeWaits = noticeClicked = false;
         Running = true;
         Hero.Movement.Lead(Vector2.zero);
         Hero.Movement.Face(Vector2.up);
         StoryFlags.Set(ReadNotice);
     }
+
+    bool noticeWaits, noticeClicked;
+    void OnEnable() => Clickables.Add(this);
+
+    bool IClickable.CanClick => noticeWaits;
+    bool IClickable.IsUnder(Vector2 point) => new Rect(noticeReach.x, noticeReach.y, noticeReach.width, noticeReach.height + 2f).Contains(point);
+    Vector2 IClickable.Spot => Clickables.OverFeet(noticeReach.center);
+    bool IClickable.InReach => noticeReach.Contains(HisFeet);
+    void IClickable.Use() => noticeClicked = true;
 
     void Tip(bool on)
     {

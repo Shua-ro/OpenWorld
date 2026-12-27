@@ -29,10 +29,11 @@ public class TomeCooldowns : MonoBehaviour
             if (key == null || !key.TryGetComponent(out TMP_Text label)) continue;
             seconds[i] = Instantiate(label, icon);
             seconds[i].name = "tome_seconds";
-            seconds[i].alignment = TextAlignmentOptions.Center;
+            seconds[i].alignment = TextAlignmentOptions.BottomRight; // the letter of its key is top left
             seconds[i].color = Color.white;
             seconds[i].raycastTarget = false;
             RectTransform r = seconds[i].rectTransform;
+            r.pivot = new Vector2(1f, 0f);
             r.anchorMin = Vector2.zero;
             r.anchorMax = Vector2.one;
             r.offsetMin = r.offsetMax = Vector2.zero;

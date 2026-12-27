@@ -26,6 +26,8 @@ public class GroundLook : MonoBehaviour
     float below, width, lightAge = -1f;
     string shown;
     bool withKey, needsUpdate = true;
+    int keyVersion;  // of the player's keys
+    float keyWide = KeySize;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() { all.Clear(); placedFrame = -1; plateSprite = frameSprite = shadowSprite = rareRays = uniqueRays = null; unlit = null; font = null; }
@@ -77,9 +79,12 @@ public class GroundLook : MonoBehaviour
         key.size = Vector2.one * KeySize;
         words = Words("Text", RarityLook.OnGround(rarity));
         keyWords = Words("KeyText", KeyInk);
-        keyWords.text = "F";
         label.SetActive(false);
     }
+
+    /// <summary>Is this point on its name?</summary>
+    public bool IsUnder(Vector2 point) => label != null && label.activeSelf
+        && Mathf.Abs(point.x - label.transform.position.x) < width / 2f && Mathf.Abs(point.y - label.transform.position.y) < PlateHeight / 2f;
 
     /// <summary>The item has landed after dropping: the light shoots up.</summary>
     public void Reveal() => lightAge = 0f;
@@ -146,18 +151,22 @@ public class GroundLook : MonoBehaviour
     Rect Write(bool f)
     {
         string text = pickup.count > 1 ? $"{pickup.item.Label} x{pickup.count}" : pickup.item.Label;
-        if (text != shown || f != withKey || needsUpdate)
+        if (text != shown || f != withKey || needsUpdate || keyVersion != KeyBinds.Version)
         {
+            keyVersion = KeyBinds.Version;
+            keyWords.text = GameSettings.MouseMode ? "LMB" : GameInput.ShortName(GameKey.Use);
+            keyWide = Mathf.Max(KeySize, Mathf.Ceil((keyWords.GetPreferredValues(keyWords.text).x + 4f / PPU) * PPU / 2f) * 2f / PPU);
+            key.size = new Vector2(keyWide, KeySize);
             shown = text;
             withKey = f;
             needsUpdate = false;
             words.text = text;
-            float space = f ? KeySpace : 0f, wide = words.GetPreferredValues(text).x;
+            float space = f ? KeySpace + keyWide - KeySize : 0f, wide = words.GetPreferredValues(text).x;
             width = Mathf.Ceil((wide + 2f * Side + space) * PPU / 2f) * 2f / PPU;
             plate.size = frame.size = new Vector2(width, PlateHeight);
             words.transform.localPosition = new Vector3(space / 2f, 0f);
             key.enabled = keyWords.enabled = f;
-            key.transform.localPosition = keyWords.transform.localPosition = new Vector3(-width / 2f + 2f / PPU + KeySize / 2f, 0f);
+            key.transform.localPosition = keyWords.transform.localPosition = new Vector3(-width / 2f + 2f / PPU + keyWide / 2f, 0f);
         }
         // Under the item; above it when the hero stands on it. On whole pixels.
         Vector3 at = pickup.Home + (f ? Vector3.up : Vector3.down * below);

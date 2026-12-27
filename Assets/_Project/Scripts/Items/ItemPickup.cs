@@ -4,7 +4,7 @@ using UnityEngine;
 /// Put on an item lying in the world (tag "Item"). PlayerInteractor picks it up
 /// and adds <see cref="item"/> to the hotbar. How it looks on the ground (name, light) is GroundLook.
 /// </summary>
-public class ItemPickup : MonoBehaviour
+public class ItemPickup : MonoBehaviour, IClickable
 {
     public Item item;
     [Min(1), Tooltip("How many lie here. Gear is always 1.")]
@@ -38,6 +38,15 @@ public class ItemPickup : MonoBehaviour
         gameObject.SetActive(false);
         Destroy(gameObject);
     }
+
+    void OnEnable() => Clickables.Add(this);
+    void OnDisable() => Clickables.Remove(this);
+
+    bool IClickable.CanClick => Landed && !IsTaken && item != null;
+    bool IClickable.IsUnder(Vector2 point) => Vector2.Distance(point, Home) < 0.55f || look != null && look.IsUnder(point);
+    Vector2 IClickable.Spot => Home;
+    bool IClickable.InReach => PlayerInteractor.Reaches(GetComponent<Collider2D>());
+    void IClickable.Use() => PlayerInteractor.Take(this);
 
     void Start()
     {

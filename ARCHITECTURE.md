@@ -14,6 +14,9 @@ Copy the nearest one that exists, change it, then run **Tools > OpenWorld > Chec
 - **A skill tome:** a class in `Player/Tomes` (copy the nearest), its name in `Tome.Make`, and an item with the same `Item Name` and `Is Tome` on.
 - **A talk:** a few lines in a small text file in `Dialogue/Resources/Talks`; no code, no scene. How to write one is one page: `Tools/Dialogue_System/RULES.md`. All talks: `Tools/Dialogue_System/INDEX.md`. Then **Tools > OpenWorld > Check Talks**.
 - **A part of the story:** a few lines in `Story/Resources/Story/<chapter>.txt`: what must be over, place, night or clock, what plays, the flag at the end. A part that is only a talk needs no code. One page: `Tools/Story_System/RULES.md`; the whole story in order, one row per part: `Tools/Story_System/INDEX.md`. Then **Tools > OpenWorld > Story > Check Story**; **Start From...** plays from any part.
+- **A key the player can change:** a name in `GameKey` (`Core/KeyBinds.cs`), its row and its default in each control mode there, and a property in `GameInput` that scripts ask. The Keys page in the settings shows it by itself.
+- **Something the mouse can click in the world** (Mouse mode): `IClickable` (`World/IClickable.cs`) on its script, `Clickables.Add` in OnEnable and `Remove` in OnDisable. Copy `World/Chest.cs`. `Use()` does what F does there.
+- **One more potion slot:** `PotionSlots` in `Editor/ControlsHudBuilder.cs`, a `GameKey` with its row, and the slot in `GameInput.PotionSlot`; then **Tools > OpenWorld > Build Controls HUD**.
 - **A playable class:** a list like `SkillTreeSwordsman`, joined in `SkillTree.Filled`; its entry in `HeroClasses.asset`; its attack beside `Player/SwordAttack.cs`. The prologue, first zone and first weapon are still the Swordsman's.
 
 ## 1. How the game is put together
@@ -99,7 +102,7 @@ You can't drag something from the UI scene onto an object in WorldMap. Unity onl
 |---|---|
 | `Player.Instance` | `.Health`, `.Movement`, `.Experience` |
 | `InventoryManager.Instance` | The bag and the cursor item (`.Hand`) |
-| `HotbarManager.Instance` | Picking up items |
+| `HotbarManager.Instance` | Picking up items, the hotbar and the potion slots |
 | `PlayerCombatStats.Instance` | Current weapon damage |
 | `DialogueSystem.Instance` | Opening an NPC dialogue |
 
@@ -143,7 +146,7 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 
 ### Rule D: keys and pausing
 
-- **Keys:** scripts never read the keyboard directly. They ask `GameInput`, for example `GameInput.InteractPressed` or `GameInput.AttackPressed`. To rebind a key, edit one file.
+- **Keys:** scripts never read the keyboard directly. They ask `GameInput`, for example `GameInput.InteractPressed` or `GameInput.AttackPressed`. `GameInput` asks `Core/KeyBinds.cs`, which holds the player's own keys, one set for each control mode (section 9, "Two control modes"). Words on the screen take key names from `GameInput` too, never written by hand. World keys do nothing while the pointer is on the HUD (mouse buttons), a menu or a talk is open, or in the frame one closed. Menus and talks also have fixed keys (F, Enter, Esc, arrows, left click), so no choice of keys can lock the player out.
 - **Pausing:** never set `Time.timeScale` yourself. Call `GamePause.Request(this)` when your window opens and `GamePause.Release(this)` when it closes. `GamePause` keeps a list of who wants a pause, and the game resumes only when the list is empty. With a plain `timeScale = 1`, closing the dialogue would unpause the game while the respawn screen was still open. With request/release, each window only removes its own request.
 
 ## 4. System by system
@@ -156,6 +159,7 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 | `SwordAttack` | The sword swing itself, with its numbers. `PlayerMovement.sword`, called at fixed places of its frame. |
 | `Experience` | XP and level. Raises `Changed`. |
 | `SwordHitbox` | On hit, damages an "Enemy" using `PlayerCombatStats.TotalDamage`. |
+| `MouseWalk` | Mouse mode: walks to the click or the held pointer, and to a thing to use it. `PlayerMovement` asks `Way` instead of the walking keys. |
 | `PlayerInteractor` | Picks up "Item" objects and talks to "Npc" objects. Dropped plain gear waits for F (`KeyTarget`), after NPCs, chests and altars. |
 
 ### Combat (`Combat/`)
@@ -187,7 +191,9 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 | `SlotGridView` | **The drawing.** Updates slot buttons. Each slot needs children named exactly `slot_icon` and `slot_count`. |
 | `HeldItem` | The stack on the mouse cursor. Shared by all panels via `InventoryManager.Hand`. |
 | `InventoryManager` | The bag, opening and closing (B), the cursor icon. |
-| `HotbarManager` | 5 slots, keys 1-5, drop with G, drink a potion with Q. |
+| `HotbarManager` | The 5 hotbar slots and the potion slots beside them (`PotionSlots`), their keys, drop, drinking. |
+| `BasicAttack` | The spot over the weapon. A tome in it is what the basic attack button does. **The one place that answers this:** `BasicAttack.ReadyTome` (null = the sword, also while the tome isn't ready). |
+| `SlotDrag` | Drag and drop on every slot. Added by `SlotGridView`; a plain click still picks up and puts down. |
 | `EquipmentManager` | Equipment slots. Tells `PlayerCombatStats` when the weapon changes, and `PlayerStats.SetGear` what all worn lines add up to. `Replace` swaps a worn item for crafting: stats follow at once, it never heals. |
 
 The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` scripts are glue plus input. When data changes, `SlotChanged` fires and the view redraws that slot.
@@ -203,7 +209,7 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 - **Into the world:** `ItemDropper.Spawn(item, place, count)`, never `Instantiate` alone, or the lines are lost. `ItemDropper.Scatter` lets a whole roll fly out onto free floor.
 - **On the ground:** every `ItemPickup` makes its own `GroundLook` (name, count, shadow, light rays), drawn in code. Use `pickup.Home` for its place, not `transform.position`, which bobs.
 - **Uniques** are made by hand like any item, with the rarity Unique: `effect` and `flavour` are the tooltip's words, the effect itself is in `WeaponData` (`burstEvery`) and `PlayerSkills.Hit`. `SaveGame.WinsWithoutTooth` counts wins for the guarantee.
-- **Skill tomes:** an active skill is an item (`Item.isTome`), used with its number in the hotbar. Each is a class in `Player/Tomes` with its words, cooldown and move; `SkillCaster` has the keys, the cooldowns and what the moves share (hits go through `PlayerSkills.SkillHit`, 1 = a normal swing), the pictures in `Resources/SkillFx` (`SkillShow` plays them), the shade on the hotbar in `UI/TomeCooldowns.cs`. After drawing new effect sheets: **Tools > OpenWorld > Cut Skill Effects**. Nothing in the game drops tomes yet.
+- **Skill tomes:** an active skill is an item (`Item.isTome`), used with its key in the hotbar or as the basic attack. Each is a class in `Player/Tomes` with its words, cooldown and move; `SkillCaster` has the keys, the cooldowns and what the moves share (hits go through `PlayerSkills.SkillHit`, 1 = a normal swing), the pictures in `Resources/SkillFx` (`SkillShow` plays them), the shade on the hotbar in `UI/TomeCooldowns.cs`. After drawing new effect sheets: **Tools > OpenWorld > Cut Skill Effects**. Nothing in the game drops tomes yet.
 - **A new kind of line:** add it at the end of `LineKind`, add a row to `LootRules.Lines`, add it to the pools (`WeaponLines`, `ArmourLines`) and to `GearBonus`, and use it in `PlayerStats` or `PlayerSkills.Hit`.
 - **Elements:** a hit has one damage type, `PlayerStats.HitElement`: the weapon's `Item.Element`, else the hero's, else physical. Lines for another element do nothing (`GearBonus.Matching`) and are grey in the tooltip. Only `Loot.Roll` gives a weapon an element (`Gear.RollElement`); `item.With` and `Gear.Roll` keep it, so crafting must not roll it again.
 - **Armour:** how much a piece protects is `Less Damage` on its item. `Health.Defence` is where the hero's dodge and less damage taken work; both have a cap in `LootRules`. An attack that was dodged by luck is used up (`Health.Dodged`); one that i-frames ignored may try again.
@@ -213,12 +219,12 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 - **Craft tab** (`UI/CraftScreen.cs`, the Stone Circle; plan in `Tools/Redesign/Crafting_Tab/BRIEF.md`): only shows and calls `Crafting`. Gear stays in the bag, hotbar or worn slot and is swapped there; stones are counted in bag and hotbar together, so closing the tab has nothing to give back. Layout: `Editor/CraftTabBuilder.cs`, **Tools > OpenWorld > Build Craft Tab** rebuilds only this page. Its art is in `Art/UI/Crafting`, 1 pixel = 1 canvas unit (LiteUI is 2). A stone unlocks by itself once `Crafting.PlanFor` knows an action for it.
 - **Old saves** could hold items in a 3x3 crafting grid (`SaveData.craft`, no longer written). `SaveGame.Restore` puts them in the hotbar or bag, or at the hero's feet if both are full.
 - Life from gear never heals: putting it on only raises the maximum, taking it off cuts life down to the new one.
-- **Item details** (`UI/ItemTooltip.cs`): holding left Alt (`GameInput.DetailsHeld`) shows the long version. It reads every number from the rules: `Gear.StrengthWords` for a line's range, `Crafting.Uses` for what a stone works on and costs. What a line does is `LootRules.Line.does` (a new kind of line needs one, without numbers). Something that shows an item but isn't a `SlotGridView` slot calls `SlotGridView.SetShownAt`, as the stones in the circle do. `GameInput` resets the keyboard when the window loses or regains focus: without that, Alt+Tab left Alt down. Anything that isn't gear, a stone or a potion says "No use yet": change that in `ItemTooltip.Fill` once materials have a use.
+- **Item details** (`UI/ItemTooltip.cs`): holding the details key (left Alt at first, `GameInput.DetailsHeld`) shows the long version. It reads every number from the rules: `Gear.StrengthWords` for a line's range, `Crafting.Uses` for what a stone works on and costs. What a line does is `LootRules.Line.does` (a new kind of line needs one, without numbers). Something that shows an item but isn't a `SlotGridView` slot calls `SlotGridView.SetShownAt`, as the stones in the circle do. `GameInput` resets the keyboard when the window loses or regains focus: without that, Alt+Tab left Alt down. Anything that isn't gear, a stone or a potion says "No use yet": change that in `ItemTooltip.Fill` once materials have a use.
 - Colours and the slot frame are in `UI/RarityLook.cs`. The tooltip's "If equipped" is `PlayerStats.CalculateWith`, so caps and skills count.
 - **Trying it out:** Tools > OpenWorld > Give Item (in Play).
 
 ### UI (`UI/`)
-`HealthGlobeUI` and `ExpBarUI` (HUD, event driven), `DialogueSystem` (NPC box), `RespawnManager` (death screen, respawn), `DungeonEntryScreen` (the "enter dungeon?" panel, not used now), `FloatingText.Show(place, words, colour)` (words that rise and fade), `BossBar.Instance.Show(name, health)` / `Hide()` (a boss's name and life above the hotbar; **Tools > OpenWorld > Build Boss Bar**).
+`HealthGlobeUI` and `ExpBarUI` (HUD, event driven), `DialogueSystem` (NPC box), `RespawnManager` (death screen, respawn), `DungeonEntryScreen` (the "enter dungeon?" panel, not used now), `FloatingText.Show(place, words, colour)` (words that rise and fade), `BossBar.Instance.Show(name, health)` / `Hide()` (a boss's name and life above the hotbar; **Tools > OpenWorld > Build Boss Bar**), `ControlsScreen` (the Keys page and the question at a new game, built in code), `PortalButton` (town portal on the HUD; the rules are in `TownPortal`).
 
 ### Quests (`Quests/`)
 The list on the right, a bit above the middle of the screen (`QuestTracker.FromTop`), and the yellow arrows. A quest is data: one `QuestData` asset in `Resources/Quests`. No quest has code of its own.
@@ -427,6 +433,17 @@ An item, an enemy, a skill, a tome: see "How to add" at the top.
 
 ## 9. Movement and controls (feature/movement)
 
+### Two control modes
+
+- `GameSettings.MouseMode`, chosen in the settings and asked at every new game. It and the keys are in PlayerPrefs (`MouseMode`, `Keys_Wasd`, `Keys_Mouse`): they belong to the computer, not to a save. Esc is fixed.
+- **WASD:** W A S D walk, left click attacks, 1-5 hotbar, Q drinks (potion slots, then hotbar, then bag), T portal, Space dashes where he walks.
+- **Mouse:** left click only walks, or goes to a thing and uses it; it never attacks. Right click attacks toward the mouse, Q W E R T hotbar, 1 and 2 potion slots, V portal, Space dashes toward the mouse.
+- Items on the hotbar, potion slots and basic spot are the same in both modes and are saved (`SaveData.potions`, `basic`).
+- **Ways round walls:** `Core/PathFinder.cs` asks the physics whether his body fits, so there is nothing to bake for a new zone. Half-tile spots first, a quarter apart if that finds no way. Where there is no way he goes as near as he can. `MouseWalk` forgets the walk in a story scene, talk, pause, death, zone change and the wave lesson.
+- **HUD:** `Editor/ControlsHudBuilder.cs`, **Tools > OpenWorld > Build Controls HUD**: potion bar left, hotbar in the middle, portal button right, at 2/3 of the size of the slots in the bag.
+
+### Movement
+
 - WASD move (8 directions, quick acceleration/deceleration), Space dash (i-frames at its start), Space held on: sprint until he lets go, swings, uses a skill or is hit (user, 2026-12-27), left click swing.
 - **The numbers are the set "Medium"** (user's choice, 2026-12-24; research and reasons: `Tools/GameFeel/PROPOSAL.md`): walk 3.8 and sprint 5 tiles a second, 2.5 swings a second, dash 2 tiles every 0.8 s. **Tools > OpenWorld > Feel > Now / Soft / Medium / Strong** (`Editor/FeelMenu.cs`) changes the running hero in Play to compare; "Now" is the game before that day. It lasts until Play stops or the title screen. The game starts with what is on the Player in Bootstrap; to make another set the real one, change it there, in the defaults of `PlayerMovement` and `SwordAttack` and the text of Cutting Dash in `SkillTreeSwordsman`.
 - **A swing has three parts**, fields of `SwordAttack` ("Sword" on the PlayerMovement component): wind-up (`swingWindUp`: nothing can be hit yet), the cut (`swingHit`: hitbox, slash, sound and the step forward `swingStep`), follow-through (`swingFollowThrough`), then `swingRecovery`. Attack speed shortens all of them. The code shows the 8 pictures of the `Sword_Swing_*` clips by these times (`Show`, which picture belongs to which part: `SidePictures`...); the times and events in the clips are not used any more. A dash cancels a swing at any time, also in the wind-up: then nothing is hit.
@@ -443,5 +460,5 @@ An item, an enemy, a skill, a tome: see "How to add" at the top.
 - Dash effect: `AfterimageTrail` (Combat) leaves fading copies of the sprite behind while playing. PlayerMovement adds it automatically and calls `Play(dashDuration)` on dash. Reusable on any sprite (e.g. an enemy lunge). Colour and spacing are set on the component.
 - Death effect: `DeathEffect` (Combat) listens to `Health.Died` and plays a red pop plus a burst of pixel bits on a temporary object, so it shows even though the enemy is destroyed. Add it to any enemy prefab. The player gets a flash-only `HitFeedback` (added by PlayerMovement) because it already has its own knockback.
 - One-time editor setup: `Editor/OneTimeSetup.cs` adds the Pixel Perfect Camera to WorldMap/DGrade and runs Organize Project Folders on the first Unity load, then writes `ProjectSettings/OpenWorldSetupDone.txt` so it never runs again.
-- Inventory UI: built by `Editor/InventoryUIBuilder.cs` (Tools > OpenWorld > Build Inventory UI; also runs once automatically) on its own `InventoryUI` canvas in the UI scene: 640x360 reference, LiteUI Fantasy art (`Art/UI/LiteUI`, by cathean) drawn at 2x. One window with Bag/Stats/Craft tabs (`InventoryTabs`), equipment around the player portrait with silhouette hints (`slot_hint` children, hidden by SlotGridView when filled), 6x4 bag, `ItemTooltip` (works on any SlotGridView slot via `SlotGridView.ItemShownAt`), `InventoryStatsView`, and the hotbar at bottom centre. To change the layout, edit the builder and run it again; it replaces the old canvas. The previous gothic panels are switched off in the scene, not deleted.
+- Inventory UI: built by `Editor/InventoryUIBuilder.cs` (Tools > OpenWorld > Build Inventory UI; also runs once automatically) on its own `InventoryUI` canvas in the UI scene: 640x360 reference, LiteUI Fantasy art (`Art/UI/LiteUI`, by cathean) drawn at 2x. One window with Bag/Stats/Craft tabs (`InventoryTabs`), equipment around the player portrait with silhouette hints (`slot_hint` children, hidden by SlotGridView when filled), 6x4 bag, `ItemTooltip` (works on any SlotGridView slot via `SlotGridView.ItemShownAt`), `InventoryStatsView`, and the hotbar at bottom centre (small, see "Two control modes"). To change the layout, edit the builder and run it again; it replaces the old canvas. The previous gothic panels are switched off in the scene, not deleted.
 - HUD: the same builder adds a top-left status panel (level badge, HP bar with numbers, XP bar; driven by the existing `HealthGlobeUI` / `ExpBarUI`) and a top-right drawn minimap (`MinimapUI`). The minimap image is baked by `Editor/MinimapBaker.cs` (Tools > OpenWorld > Bake Minimap): one pixel per world unit, each the average colour of the tiles there, walls outlined; saved as `Art/UI/Minimap/<Scene>_map.png` + a `MinimapData` asset in `Resources/Minimaps`. Re-bake after editing the world. Markers: player, enemies (any Health), NPCs (tag Npc), portals (DungeonPortal). Hidden in scenes without a baked map. In dungeons a `DungeonMap` lays fog over it.

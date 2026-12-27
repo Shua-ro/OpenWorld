@@ -1,11 +1,13 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 /// <summary>
 /// Every key and mouse binding in the game, in one place.
 /// Scripts ask "was Interact pressed?" instead of checking a specific key,
-/// so changing a binding only means editing this file.
+/// and the player's own choice of keys and the control mode (WASD or Mouse) are settled here, with <see cref="KeyBinds"/>.
 /// </summary>
 public static class GameInput
 {
@@ -13,88 +15,107 @@ public static class GameInput
     static Keyboard Keys => typed == null ? Keyboard.current : null;
     static Mouse MouseDevice => Mouse.current;
 
+    // --- The player's own keys (KeyBinds): changed in Settings, one set for each control mode ---
+    static bool Is(GameKey key) => typed == null && KeyBinds.Button(KeyBinds.Of(key)) is { isPressed: true };
+    static bool Went(GameKey key) => typed == null && KeyBinds.Button(KeyBinds.Of(key)) is { wasPressedThisFrame: true };
+    // In the world: a mouse button that goes down on the HUD or a window belongs to that, and so does the press that closed one.
+    static bool WentInWorld(GameKey key) => Went(key) && !GamePause.JustEnded && !(KeyBinds.Of(key) >= KeyBinds.LeftMouse && PointerOnUI);
+
     // --- Movement -----------------------------------------------------------
-    public static bool Up => Keys != null && Keys.wKey.isPressed;
-    public static bool Down => Keys != null && Keys.sKey.isPressed;
-    public static bool Left => Keys != null && Keys.aKey.isPressed;
-    public static bool Right => Keys != null && Keys.dKey.isPressed;
+    public static bool Up => Is(GameKey.Up);
+    public static bool Down => Is(GameKey.Down);
+    public static bool Left => Is(GameKey.Left);
+    public static bool Right => Is(GameKey.Right);
+    /// <summary>Mouse mode: walk there (<see cref="MouseWalk"/>). Never on in WASD mode.</summary>
+    public static bool WalkPressed => WentInWorld(GameKey.Walk);
+    public static bool WalkHeld => Is(GameKey.Walk);
 
     // --- Combat -------------------------------------------------------------
-    public static bool AttackPressed => MouseDevice != null && MouseDevice.leftButton.wasPressedThisFrame;
+    public static bool AttackPressed => WentInWorld(GameKey.Attack);
+    /// <summary>The attack is on the button that clicks things too.</summary>
+    public static bool AttackIsClick => KeyBinds.Of(GameKey.Attack) == KeyBinds.LeftMouse;
     /// <summary>Held on after a dash he sprints.</summary>
-    public static bool DashHeld => Keys != null && Keys.spaceKey.isPressed;
-    public static bool DashPressed => Keys != null && Keys.spaceKey.wasPressedThisFrame;
+    public static bool DashHeld => Is(GameKey.Dash);
+    public static bool DashPressed => WentInWorld(GameKey.Dash);
 
     // --- Interaction --------------------------------------------------------
-    /// <summary>F, the frame it is pressed (portals).</summary>
-    public static bool InteractPressed => Keys != null && Keys.fKey.wasPressedThisFrame;
-    /// <summary>F, while held (talking to NPCs from a physics trigger).</summary>
-    // Dialogue: advance with F, Space or Enter; pick choices with W/S or arrows; Esc closes.
-    public static bool AdvancePressed => Keys != null && (Keys.fKey.wasPressedThisFrame || Keys.spaceKey.wasPressedThisFrame || Keys.enterKey.wasPressedThisFrame);
+    /// <summary>F, the frame it is pressed (people, chests, altars, portals).</summary>
+    public static bool InteractPressed => WentInWorld(GameKey.Use);
+    /// <summary>T: opens a portal to town.</summary>
+    public static bool TownPortalPressed => WentInWorld(GameKey.TownPortal);
+
+    // --- Menus and talks: fixed, so no choice of keys can lock the player out ---
+    // The player's own Use key does it too, unless it moves the choice or closes things there.
+    static bool UseConfirms => KeyBinds.Of(GameKey.Use) is var code && code != 0 && code != KeyBinds.LeftMouse && Array.IndexOf(MenuKeys, code) < 0;
+    static readonly int[] MenuKeys = Array.ConvertAll(new[] { Key.W, Key.A, Key.S, Key.D, Key.UpArrow, Key.DownArrow, Key.LeftArrow, Key.RightArrow, Key.Delete }, k => (int)k);
+
+    /// <summary>F, Space, Enter or the player's own Use key.</summary>
+    public static bool AdvancePressed => Keys != null && (Keys.spaceKey.wasPressedThisFrame || Keys.enterKey.wasPressedThisFrame) || ConfirmPressed;
+    /// <summary>Without Space, which is often still down from a fight (the death screen).</summary>
+    public static bool ConfirmPressed => Keys != null && Keys.fKey.wasPressedThisFrame || UseConfirms && Went(GameKey.Use);
     public static bool ClickPressed => MouseDevice != null && MouseDevice.leftButton.wasPressedThisFrame;
     public static bool CancelPressed => Keys != null && Keys.escapeKey.wasPressedThisFrame;
     /// <summary>Esc, while held (skipping the prologue).</summary>
     public static bool CancelHeld => Keys != null && Keys.escapeKey.isPressed;
-    /// <summary>T: opens a portal to town.</summary>
-    public static bool TownPortalPressed => Keys != null && Keys.tKey.wasPressedThisFrame;
     public static bool DeletePressed => Keys != null && Keys.deleteKey.wasPressedThisFrame;
     public static bool MenuUpPressed => Keys != null && (Keys.wKey.wasPressedThisFrame || Keys.upArrowKey.wasPressedThisFrame);
     public static bool MenuDownPressed => Keys != null && (Keys.sKey.wasPressedThisFrame || Keys.downArrowKey.wasPressedThisFrame);
-
     public static bool MenuLeftPressed => Keys != null && (Keys.aKey.wasPressedThisFrame || Keys.leftArrowKey.wasPressedThisFrame);
     public static bool MenuRightPressed => Keys != null && (Keys.dKey.wasPressedThisFrame || Keys.rightArrowKey.wasPressedThisFrame);
 
-    public static bool InteractHeld => Keys != null && Keys.fKey.isPressed;
-
     // --- Inventory ----------------------------------------------------------
-    public static bool ToggleInventoryPressed => Keys != null && Keys.bKey.wasPressedThisFrame;
-    public static bool ToggleStatsPressed => Keys != null && Keys.cKey.wasPressedThisFrame;
-    public static bool ToggleSkillsPressed => Keys != null && Keys.kKey.wasPressedThisFrame;
-    public static bool DropItemPressed => Keys != null && Keys.gKey.wasPressedThisFrame;
-    public static bool DrinkPotionPressed => Keys != null && Keys.qKey.wasPressedThisFrame;
-    /// <summary>Hold Ctrl while clicking a slot to move the whole stack.</summary>
-    public static bool MoveStackModifier => Keys != null && Keys.ctrlKey.isPressed;
+    public static bool ToggleInventoryPressed => WentInWorld(GameKey.Bag);
+    public static bool ToggleStatsPressed => WentInWorld(GameKey.Stats);
+    public static bool ToggleSkillsPressed => WentInWorld(GameKey.Skills);
+    public static bool DropItemPressed => WentInWorld(GameKey.Drop);
+    /// <summary>WASD mode: drink the first potion there is.</summary>
+    public static bool DrinkPotionPressed => WentInWorld(GameKey.Potion);
+    /// <summary>Mouse mode: drink from this potion slot.</summary>
+    public static bool PotionSlotPressed(int slot) => WentInWorld(PotionSlot(slot));
+    /// <summary>Hold it while clicking a slot to move the whole stack.</summary>
+    public static bool MoveStackModifier => Is(GameKey.MoveStack);
+    /// <summary>While held the hover box says more.</summary>
+    public static bool DetailsHeld => Is(GameKey.Details);
 
-    /// <summary>Left Alt, while held: the hover box says more.</summary>
-    public static bool DetailsHeld => Keys != null && Keys.leftAltKey.isPressed;
+    static GameKey PotionSlot(int slot) => slot switch { 0 => GameKey.Potion1, 1 => GameKey.Potion2, _ => GameKey.None };
+    /// <summary>The key of a hotbar slot.</summary>
+    public static GameKey HotbarKey(int slot) => slot >= 0 && slot < 5 ? GameKey.Slot1 + slot : GameKey.None;
+    /// <summary>For the skill tomes: the slot's key goes down.</summary>
+    public static bool HotbarSlotDown(int slot) => WentInWorld(HotbarKey(slot));
+    public static bool IsHeld(GameKey key) => Is(key);
 
-    /// <summary>Hotbar slot chosen with the number keys 1-5 this frame, or -1.</summary>
-    static UnityEngine.InputSystem.Controls.KeyControl SlotKey(int slot) =>
-        Keys != null && slot >= 0 && slot < 5 ? Keys[Key.Digit1 + slot] : null;
-    /// <summary>For the skill tomes: the slot's number goes down, or is still down.</summary>
-    public static bool HotbarSlotDown(int slot) => SlotKey(slot) is { wasPressedThisFrame: true };
-    public static bool HotbarSlotHeld(int slot) => SlotKey(slot) is { isPressed: true };
-
+    /// <summary>The hotbar slot whose key is down, or -1.</summary>
     public static int HotbarSlotPressed
     {
         get
         {
-            if (Keys == null) return -1;
-            if (Keys.digit1Key.isPressed) return 0;
-            if (Keys.digit2Key.isPressed) return 1;
-            if (Keys.digit3Key.isPressed) return 2;
-            if (Keys.digit4Key.isPressed) return 3;
-            if (Keys.digit5Key.isPressed) return 4;
+            for (int i = 0; i < 5; i++) if (Is(HotbarKey(i))) return i;
             return -1;
         }
     }
 
     // --- What the keys are called (for tips) ---------------------------------
-    // As they are printed on the player's own keyboard. Change these together with the bindings above.
-    public static string[] MoveKeys => new[] { Name(k => k.wKey, "W"), Name(k => k.aKey, "A"), Name(k => k.sKey, "S"), Name(k => k.dKey, "D") };
-    public static string DashKey => Name(k => k.spaceKey, "Space");
-    public static string InteractKey => Name(k => k.fKey, "F");
-    public static string BagKey => Name(k => k.bKey, "B");
-    public static string StatsKey => Name(k => k.cKey, "C");
-    public static string SkillsKey => Name(k => k.kKey, "K");
-    public static string TownPortalKey => Name(k => k.tKey, "T");
-    public static string AttackKey => "Left click";
-
-    static string Name(Func<Keyboard, InputControl> key, string usual)
-    {
-        string name = Keyboard.current != null ? key(Keyboard.current).displayName : null;
-        return string.IsNullOrWhiteSpace(name) ? usual : name;
-    }
+    // The player's own, as they are printed on his keyboard.
+    static string Name(GameKey key) => KeyBinds.NameOf(KeyBinds.Of(key));
+    static bool ByMouse => GameSettings.MouseMode;
+    public static string[] MoveKeys => ByMouse ? new[] { Name(GameKey.Walk) } : new[] { Name(GameKey.Up), Name(GameKey.Left), Name(GameKey.Down), Name(GameKey.Right) };
+    public static string MoveWords => ByMouse ? "Walk there, hold to keep walking" : "Move";
+    public static string DashKey => Name(GameKey.Dash);
+    public static string DashWords => ByMouse ? "Dash to the mouse, hold to run" : "Dash, hold to run";
+    /// <summary>For using what is near. In Mouse mode the click does it.</summary>
+    public static string InteractKey => Name(ByMouse ? GameKey.Walk : GameKey.Use);
+    /// <summary>For the next line of a box.</summary>
+    public static string ConfirmKey => ByMouse ? "Left click" : UseConfirms ? Name(GameKey.Use) : "F";
+    public static string BagKey => Name(GameKey.Bag);
+    public static string StatsKey => Name(GameKey.Stats);
+    public static string SkillsKey => Name(GameKey.Skills);
+    public static string TownPortalKey => Name(GameKey.TownPortal);
+    public static string AttackKey => Name(GameKey.Attack);
+    public static string DetailsKey => Name(GameKey.Details);
+    public static string PotionWords => ByMouse ? $"In a potion slot: {Name(GameKey.Potion1)} or {Name(GameKey.Potion2)} drinks" : $"Press {Name(GameKey.Potion)} to drink";
+    /// <summary>For the corner of a slot.</summary>
+    public static string ShortName(GameKey key) => KeyBinds.ShortOf(KeyBinds.Of(key));
+    public static string ShortPotionName(int slot) => ShortName(PotionSlot(slot));
 
     // --- Typing a name ------------------------------------------------------
     static Action<char> typed;
@@ -138,4 +159,27 @@ public static class GameInput
 
     // --- Pointer ------------------------------------------------------------
     public static Vector2 PointerPosition => MouseDevice != null ? MouseDevice.position.ReadValue() : Vector2.zero;
+
+    static readonly List<RaycastResult> under = new();
+    static PointerEventData pointer;
+    static EventSystem pointerOf;
+    static int askedFrame = -1;
+    static bool onUI;
+
+    /// <summary>The pointer is on a button, slot or window, not on the world.</summary>
+    public static bool PointerOnUI
+    {
+        get
+        {
+            if (askedFrame == Time.frameCount) return onUI;
+            askedFrame = Time.frameCount;
+            var events = EventSystem.current;
+            if (events == null) return onUI = false;
+            if (pointerOf != events) (pointer, pointerOf) = (new PointerEventData(events), events);
+            pointer.position = PointerPosition;
+            under.Clear();
+            events.RaycastAll(pointer, under);
+            return onUI = under.Count > 0;
+        }
+    }
 }

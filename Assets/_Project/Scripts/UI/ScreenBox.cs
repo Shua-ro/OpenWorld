@@ -53,7 +53,7 @@ public class ScreenBox : MonoBehaviour
         foreach (var row in rows) row.SetActive(false);
         Sfx.Play(Sound.WindowOpen);
 
-        var hint = Write(GameInput.InteractKey + "  Continue", 16f, size.y + 16f, LabelInk); // under the box
+        var hint = Write(GameInput.ConfirmKey + "  Continue", 16f, size.y + 16f, LabelInk); // under the box
         hint.SetActive(false);
 
         int shown = 0;

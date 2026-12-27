@@ -5,7 +5,7 @@ using UnityEngine;
 /// Inside, <see cref="DungeonStory"/> goes on.
 /// Placed by Tools > OpenWorld > Ashford > Build Story; this object is where the gate stands.
 /// </summary>
-public class ClosedGate : MonoBehaviour
+public class ClosedGate : MonoBehaviour, IClickable
 {
     /// <summary>He has gone in once.</summary>
     public const string Entered = "Ashford_EnteredGate";
@@ -18,10 +18,19 @@ public class ClosedGate : MonoBehaviour
 
     bool showing;
 
+    static bool Free => Story.IsDone("Ashford_Gate") && !StoryScene.Running && !GamePause.IsPaused && !Zones.Travelling && !RespawnManager.IsDying;
+
+    void OnEnable() => Clickables.Add(this);
+
+    bool IClickable.CanClick => Free;
+    bool IClickable.IsUnder(Vector2 point) => Clickables.Standing(point, transform.position, 1.5f, 3f);
+    Vector2 IClickable.Spot => Clickables.OverFeet((Vector2)transform.position + middle);
+    bool IClickable.InReach => HeroIsHere();
+    void IClickable.Use() => Use();
+
     void Update()
     {
-        bool free = Story.IsDone("Ashford_Gate") && !StoryScene.Running && !GamePause.IsPaused && !Zones.Travelling && !RespawnManager.IsDying;
-        if (!free || !HeroIsHere())
+        if (!Free || !HeroIsHere())
         {
             if (showing) TipBox.Hide();
             showing = false;
@@ -46,5 +55,5 @@ public class ClosedGate : MonoBehaviour
         return ((feet - (Vector2)transform.position - middle) / reach).sqrMagnitude < 1f;
     }
 
-    void OnDisable() { if (showing) TipBox.Hide(); }
+    void OnDisable() { Clickables.Remove(this); if (showing) TipBox.Hide(); }
 }

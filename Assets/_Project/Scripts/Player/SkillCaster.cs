@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Uses the skill tomes in the hotbar: press the slot's number. All damage goes through PlayerSkills, so gear, crits
+/// Uses the skill tomes in the hotbar (press the slot's key) and the one in the basic attack spot (<see cref="BasicAttack"/>). All damage goes through PlayerSkills, so gear, crits
 /// and the skill tree count. The cooldown starts when the skill really happens; a dash or a push before that cancels it for free.
 /// The moves are in Player/Tomes. Player adds this itself.
 /// </summary>
@@ -16,7 +16,7 @@ public class SkillCaster : MonoBehaviour
     readonly Tome[] tomes = Tome.Make();
     SkillRingVfx ring;
     BossFx fx;
-    int heldSlot = -1; // the key of the tome that runs
+    GameKey heldKey; // of the tome that runs: letting go of it may do something
 
     void Awake()
     {
@@ -42,17 +42,20 @@ public class SkillCaster : MonoBehaviour
         {
             var slots = HotbarManager.Instance.Slots;
             for (int i = 0; i < slots.Count; i++)
-                if (GameInput.HotbarSlotDown(i) && Tome.Of(slots.GetItem(i)) is { } tome && Press(tome.item)) heldSlot = i;
+                if (GameInput.HotbarSlotDown(i) && Tome.Of(slots.GetItem(i)) is { } tome) Press(tome.item, GameInput.HotbarKey(i));
         }
         Running?.Tick(Time.deltaTime);
-        if (heldSlot >= 0 && !GameInput.HotbarSlotHeld(heldSlot)) Running?.Release();
+        if (heldKey != GameKey.None && !GameInput.IsHeld(heldKey)) Running?.Release();
         Movement.Spinning = Running is { Spins: true };
     }
 
     Tome Running => System.Array.Find(tomes, t => t.Running);
 
-    /// <summary>The tome's key goes down. False if it can't be used now.</summary>
-    public bool Press(string item)
+    /// <summary>No tome runs now.</summary>
+    public bool IsFree => Running == null;
+
+    /// <summary>The tome's key goes down. False if it can't be used now. key: the one to hold on, for tomes that charge.</summary>
+    public bool Press(string item, GameKey key = GameKey.None)
     {
         Tome tome = System.Array.Find(tomes, t => t.item == item);
         if (Running != null) return false;
@@ -60,8 +63,10 @@ public class SkillCaster : MonoBehaviour
         if (SecondsLeft(tome) > 0f) { Refuse("Not ready"); return false; }
         if (!Movement.CanUseSkill) return false;
 
-        heldSlot = -1;
-        return tome.Press();
+        heldKey = GameKey.None;
+        if (!tome.Press()) return false;
+        heldKey = key;
+        return true;
     }
 
     // ------------------------------------------------------------ for the tomes

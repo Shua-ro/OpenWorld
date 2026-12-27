@@ -27,7 +27,7 @@ public class GameMenu : MonoBehaviour
     public TitleScreen title;
     public GameObject pausePanel, settingsPanel;
     public Row[] pauseRows;             // Resume, Settings, menu, quit
-    public Row[] settingsRows;          // Sound, Screen, Back (Graphics and Skip warning are added in Awake). There top and bottom are the < and >, action is the value
+    public Row[] settingsRows;          // Sound, Screen, Back (the rest is added in Awake). There top and bottom are the < and >, action is the value
     public Image[] volumePips;          // each in its own box, which takes the click
     public TMP_Text pauseNote;
 
@@ -38,6 +38,12 @@ public class GameMenu : MonoBehaviour
     int cameFrom; // cameFrom: the row that opened the settings
     readonly MenuChooser chooser = new();
     RectTransform[] pauseBoxes, settingsBoxes;
+
+    // The settings from the top, as Awake puts them together.
+    const int SoundRow = 0, ScreenRow = 1, GraphicsRow = 2, WarningRow = 3, ControlsRow = 4, KeysRow = 5, BackRow = 6;
+
+    /// <summary>The page of the keys, and the question for the control mode at a new game.</summary>
+    public ControlsScreen Controls { get; private set; }
 
     /// <summary>What was picked on the title screen: the slot, and its save (null = new game).</summary>
     public int PickedSlot { get; private set; } = -1;
@@ -53,7 +59,10 @@ public class GameMenu : MonoBehaviour
         settingsPanel.SetActive(false);
         AddRow("Graphics", "Graphics");
         AddRow("Warning", "Skip warning");
-        foreach (RectTransform part in settingsRows[0].box.parent) part.anchoredPosition += new Vector2(0f, 14f); // two rows more than built: the hint stays over the hotbar
+        AddRow("Controls", "Controls");
+        AddRow("Keys", "Keys");
+        PlaceSettings();
+        Controls = ControlsScreen.Make(transform, settingsRows[0].middle);
         pauseBoxes = Boxes(pauseRows);
         settingsBoxes = Boxes(settingsRows);
     }
@@ -63,21 +72,27 @@ public class GameMenu : MonoBehaviour
     // A copy of the Screen row over Back, so the built menu in the Bootstrap scene stays as it is.
     void AddRow(string name, string words)
     {
-        Row screen = settingsRows[1], back = settingsRows[^1];
+        Row screen = settingsRows[ScreenRow], back = settingsRows[^1];
         var box = Instantiate(screen.box, screen.box.parent);
         box.name = name;
         TMP_Text Part(string part) => box.Find(part).GetComponent<TMP_Text>();
         var row = new Row { box = box, border = box.GetComponent<Image>(), middle = Part("Text"), top = Part("Less"), bottom = Part("More"), action = Part("Value") };
         row.middle.text = words;
 
-        Vector2 down = new Vector2(0f, back.box.anchoredPosition.y < screen.box.anchoredPosition.y ? screen.box.anchoredPosition.y - settingsRows[0].box.anchoredPosition.y : 0f);
-        box.anchoredPosition = settingsRows[^2].box.anchoredPosition + down; // under the last of them
-        back.box.anchoredPosition += down;
-        var hint = box.parent.Find("Hint") as RectTransform;
-        if (hint != null) hint.anchoredPosition += down;
         var rows = new System.Collections.Generic.List<Row>(settingsRows);
         rows.Insert(rows.Count - 1, row);
         settingsRows = rows.ToArray();
+    }
+
+    // Four rows more than built: closer together, and the hint stays over the hotbar.
+    void PlaceSettings()
+    {
+        const float First = 82f, Step = 26f; // from the middle of the screen
+        void Down(RectTransform r, float y) => r.anchoredPosition = new Vector2(r.anchoredPosition.x, y);
+        for (int i = 0; i < settingsRows.Length; i++) Down(settingsRows[i].box, First - Step * i);
+        var page = settingsRows[0].box.parent;
+        if (page.Find("Name") is RectTransform name) Down(name, 140f);
+        if (page.Find("Hint") is RectTransform hint) Down(hint, First - Step * settingsRows.Length - 2f);
     }
 
     // By something that Esc must not interrupt. The wave lesson waits as long as he likes, so there the menu opens.
@@ -191,17 +206,18 @@ public class GameMenu : MonoBehaviour
 
     public void SettingsInput()
     {
+        if (Controls.IsOpen) { Controls.Tick(); return; }
         if (GameInput.CancelPressed) { CloseSettings(); return; }
 
         bool confirmed = chooser.Choose(settingsBoxes, Draw), clicked = GameInput.ClickPressed;
         int step = GameInput.MenuRightPressed ? 1 : GameInput.MenuLeftPressed ? -1 : 0;
-        if (clicked && chooser.Selected < 3)
+        if (clicked && chooser.Selected != KeysRow && chooser.Selected != BackRow)
         {
             if (Over(settingsRows[chooser.Selected].top.rectTransform)) step = -1;
             else if (Over(settingsRows[chooser.Selected].bottom.rectTransform)) step = 1;
         }
 
-        if (chooser.Selected == 0)
+        if (chooser.Selected == SoundRow)
         {
             int before = GameSettings.Volume, volume = before + step;
             for (int i = 0; clicked && i < volumePips.Length; i++)
@@ -209,13 +225,15 @@ public class GameMenu : MonoBehaviour
             volume = Mathf.Clamp(volume, 0, GameSettings.MaxVolume);
             if (volume != before) { GameSettings.Volume = volume; Sfx.Play(Sound.Click); } // hear how loud it is now
         }
-        else if (chooser.Selected == 1 && (step != 0 || confirmed)) { GameSettings.ToggleFullscreen(); Sfx.Play(Sound.Click); }
-        else if (chooser.Selected == 2 && (step != 0 || confirmed)) { GameSettings.HighGraphics = !GameSettings.HighGraphics; Sfx.Play(Sound.Click); }
-        else if (chooser.Selected == 3 && (step != 0 || confirmed)) {
+        else if (chooser.Selected == ScreenRow && (step != 0 || confirmed)) { GameSettings.ToggleFullscreen(); Sfx.Play(Sound.Click); }
+        else if (chooser.Selected == GraphicsRow && (step != 0 || confirmed)) { GameSettings.HighGraphics = !GameSettings.HighGraphics; Sfx.Play(Sound.Click); }
+        else if (chooser.Selected == WarningRow && (step != 0 || confirmed)) {
             if (OnTitle) Sfx.Play(Sound.Refused); // it belongs to a save, and none is loaded here
             else { GameSettings.AffinityWarning = !GameSettings.AffinityWarning; Sfx.Play(Sound.Click); }
         }
-        else if (chooser.Selected == 4 && confirmed) { CloseSettings(); return; }
+        else if (chooser.Selected == ControlsRow && (step != 0 || confirmed)) { GameSettings.MouseMode = !GameSettings.MouseMode; Sfx.Play(Sound.Click); }
+        else if (chooser.Selected == KeysRow && confirmed) { Sfx.Play(Sound.Click); Controls.OpenKeys(); return; }
+        else if (chooser.Selected == BackRow && confirmed) { CloseSettings(); return; }
 
         DrawSettings(); // every frame: the screen changes a frame later, and Alt+Enter does it too
     }
@@ -225,15 +243,17 @@ public class GameMenu : MonoBehaviour
         for (int i = 0; i < settingsRows.Length - 1; i++) // all but Back have a value
         {
             bool on = i == chooser.Selected;
-            settingsRows[i].top.enabled = settingsRows[i].bottom.enabled = on;
+            settingsRows[i].top.enabled = settingsRows[i].bottom.enabled = on && i != KeysRow;
             settingsRows[i].action.color = on ? Hot : Dim;
         }
         int volume = GameSettings.Volume;
         for (int i = 0; i < volumePips.Length; i++) volumePips[i].color = i >= volume ? Grey : chooser.Selected == 0 ? Cyan : Dim;
-        settingsRows[0].action.text = volume == 0 ? "Off" : volume.ToString();
-        settingsRows[1].action.text = GameSettings.Fullscreen ? "Fullscreen" : "Window";
-        settingsRows[2].action.text = GameSettings.HighGraphics ? "High" : "Low";
-        settingsRows[3].action.text = OnTitle ? "In game" : GameSettings.AffinityWarning ? "On" : "Off";
+        settingsRows[SoundRow].action.text = volume == 0 ? "Off" : volume.ToString();
+        settingsRows[ScreenRow].action.text = GameSettings.Fullscreen ? "Fullscreen" : "Window";
+        settingsRows[GraphicsRow].action.text = GameSettings.HighGraphics ? "High" : "Low";
+        settingsRows[WarningRow].action.text = OnTitle ? "In game" : GameSettings.AffinityWarning ? "On" : "Off";
+        settingsRows[ControlsRow].action.text = GameSettings.MouseMode ? "Mouse" : "WASD";
+        settingsRows[KeysRow].action.text = "Change";
     }
 
     // ------------------------------------------------------------ all
