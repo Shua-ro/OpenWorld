@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: af9b6829b1864ad4ba91d552acdf3566
+guid: 531e43502af85604496bb953e14ab5a9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2138534889620764463
-    second: Trophy_0
+      213: -4457850898058260020
+    second: Card_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -77,7 +77,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Trophy_0
+      name: Card_0
       rect:
         serializedVersion: 2
-        x: 6
-        y: 8
-        width: 116
-        height: 112
+        x: 0
+        y: 0
+        width: 840
+        height: 208
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1d8006c29d56252e0800000000000000
-      internalID: -2138534889620764463
+      spriteID: cc1d4971a388222c0800000000000000
+      internalID: -4457850898058260020
       vertices: []
       indices: 
       edges: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Trophy_0: -2138534889620764463
+      Card_0: -4457850898058260020
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
