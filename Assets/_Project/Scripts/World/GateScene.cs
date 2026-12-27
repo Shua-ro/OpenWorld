@@ -53,7 +53,7 @@ public class GateScene : StoryScene
 
     void Awake()
     {
-        Her.SetActive(Story.IsDone("Ashford_Morning"));
+        Her.SetActive(Story.IsDone("Ashford_Morning") && !Story.IsDone("Ashford_After")); // after the fight she is back in her shop
         if (Due) Talks.Prepare("Ashford_8");
         if (Due && StoryFlags.Has(Reached)) Running = playing = true; // before the screen fades in
     }

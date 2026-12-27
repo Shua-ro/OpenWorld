@@ -29,7 +29,7 @@ public class GiantSlime : MonoBehaviour
     public float lastPhase = 0.35f;
     [Header("Leap")]
     public float leapDamage = 115f;
-    public float waveDamage = 65f, waveSpeed = 9f;
+    public float waveDamage = 65f, waveSpeed = 9f, waveWait = 0.5f; // waveWait: from his landing to the wave, time to get ready for it
     public float[] leapCrouch = { 0.55f, 0.42f, 0.34f }, leapAir = { 0.85f, 0.75f, 0.68f };
     [Header("Acid")]
     public float globDamage = 60f;
@@ -292,7 +292,18 @@ public class GiantSlime : MonoBehaviour
         punch = 1f;
         Slam(target, LeapSize, 0.34f);
         if (InOval(HeroFeet, target, LeapSize)) Hurt(leapDamage, HeroFeet - target);
-        if (wave) SendWave(target, teaches);
+        if (wave)
+        {
+            // He stays down and trembles: it is coming.
+            for (float t = 0f; t < waveWait; t += Time.deltaTime)
+            {
+                body.transform.localPosition = Shiver(t);
+                yield return null;
+            }
+            body.transform.localPosition = Vector3.zero;
+            // Not after the fight is over.
+            if (!health.IsDead && Player.Instance != null && !Player.Instance.Health.IsDead && !RespawnManager.IsDying) SendWave(target, teaches);
+        }
         yield return new WaitForSeconds(0.22f);
     }
 

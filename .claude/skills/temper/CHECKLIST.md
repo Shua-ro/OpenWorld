@@ -336,3 +336,9 @@ Played by script in the editor on 2026-12-27: once from the win to control, once
 - [ ] Sounds, by ear: cave air and drips from the opening door to the black, her steps fade as she leaves, the chime with the card; all follow the volume setting and stop if the scene is left
 - [ ] Elda's eyes stay in shadow from "And if I had?" until she is gone (tears at "I know that."), also while clicking fast through the talks
 - [ ] Small faces in her other talks (village, shop, gate, dungeon): they match the portrait and are gone when the talk is over
+
+## Elda back in her shop, later wave (cards 42, 43)
+- [ ] A real F press and a real mouse click on Elda; F from behind the counter beside her
+- [ ] After a real part 11: walk back to Ashford, she is in her shop and not at the gate; still so after save and load
+- [ ] The boss or the hero dies in the half second between landing and wave: no wave appears
+- [ ] Later phases: the waves of two or three jumps still come in order and can be dashed through

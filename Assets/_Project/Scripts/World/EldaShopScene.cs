@@ -107,7 +107,8 @@ public class EldaShopScene : StoryScene, IClickable
 
     Transform Her => elda.transform;
 
-    static bool Gone => Story.IsDone("Ashford_Morning");
+    static bool Back => Story.IsDone("Ashford_After"); // Old Gulper has walked away: she is in her shop again, for good
+    static bool Gone => Story.IsDone("Ashford_Morning") && !Back;
     static bool TalkDue => Story.IsDue("Ashford_Tea") || NoticeDue || Story.IsDue("Ashford_Talk");
     static bool NoticeDue => Story.IsDue("Ashford_Notice");
     static bool NightDue => Story.IsDue("Ashford_Night");
@@ -122,6 +123,7 @@ public class EldaShopScene : StoryScene, IClickable
         sleeperHome = sleeper.transform.localPosition;
         if (Story.IsDone("Ashford_Square")) StoryFlags.Set(InShop);
         Rest();
+        if (Back) Merchant();
         Running = (TalkDue || SwordDue) && !NoticeDue; // before the screen fades in
         if (TalkDue || SwordDue) Talks.Prepare("Ashford_5", "Ashford_5b", "Ashford_6", "Ashford_7", "Ashford_7b", "Ashford_8");
         if (!TalkDue) return;
@@ -248,7 +250,15 @@ public class EldaShopScene : StoryScene, IClickable
         GiveControl();
     }
 
-    // As the room is when nothing happens: she stands behind the counter and looks at him, until she has gone to the gate.
+    // He uses her from in front of the counter (where they talked), or from beside her behind it.
+    void Merchant()
+    {
+        Vector2 down = Vector2.down * (0.4375f * people);
+        Vector2 hers = counterSpot + down, his = heTalks + down; // feet
+        elda.gameObject.AddComponent<EldaMerchant>().Set(Rect.MinMaxRect(hers.x - 1.2f, his.y - 0.3f, hers.x + 1.2f, hers.y + 1f), his, hers, people);
+    }
+
+    // As the room is when nothing happens: she stands behind the counter and looks at him. Gone from the morning until the fight is over.
     void Rest()
     {
         room.DoorIsOpen = Story.IsDue("Ashford_Gate");
@@ -264,8 +274,9 @@ public class EldaShopScene : StoryScene, IClickable
         sleeper.enabled = blanket.enabled = false;
 
         // The tea stays on the counter from the first evening on. In the morning his cup stands where he slept.
-        bool tea = LampIsOut, slept = StoryFlags.Has(Slept);
-        table.sprite = tea ? tableEmpty : tableSet;
+        // All cleared away when she is back; the small table stays empty.
+        bool made = LampIsOut, tea = made && !Back, slept = StoryFlags.Has(Slept) && !Back;
+        table.sprite = made ? tableEmpty : tableSet;
         pot.enabled = herCup.enabled = tea;
         PotRests();
         Put(herCup, cupPlace, cupEmpty);
