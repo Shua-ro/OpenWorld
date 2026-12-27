@@ -11,7 +11,7 @@ Elda determined: To show me what you know.
 == Gate
 You uneasy: Are you sure you want us to go in there?
 Elda determined: I do not need to defeat it. I need to see it.
-Elda teasing: And if it is E Rank, you may go wherever you like.
+Elda determined: And if it is E Rank, you may go wherever you like.
 You serious: And if it's D Rank?
 Elda anxious: ...
 
