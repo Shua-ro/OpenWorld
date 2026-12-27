@@ -6,7 +6,7 @@ using UnityEngine;
 ///   - 8-way walking with quick acceleration/deceleration, sprint while the dash key is held on
 ///   - dash on Space with i-frames and a cooldown; in Mouse mode toward the mouse, where also <see cref="MouseWalk"/> says where he walks
 ///   - when a swing may start; it slows you down and locks your facing, and a dash cancels it at any time
-///   - knockback when hit
+///   - knockback when hit, but not while a skill runs
 ///   - input buffering: pressing attack/dash slightly early still works
 /// Every number is tunable in the Inspector. Tools > OpenWorld > Feel tries whole sets of them while playing.
 /// The numbers and why: Tools/GameFeel/PROPOSAL.md.
@@ -337,7 +337,8 @@ public class PlayerMovement : MonoBehaviour
     /// <summary>For the tomes: walking speed while a skill charges (1 = normal), and turning round and round.</summary>
     public float SkillSpeed { get; set; } = 1f;
     public bool Spinning { get; set; }
-    public bool IsPushed => IsKnockedBack;
+    /// <summary>From pressing a tome until its move is over. A hit hurts him then, but doesn't push him or stop the skill.</summary>
+    public bool InSkill => sword.IsSkill || SkillCaster.Instance != null && !SkillCaster.Instance.IsFree;
     public bool CanUseSkill => HasWeapon && !IsSwinging && !IsDashing && !IsKnockedBack;
     /// <summary>A swing toward the mouse whose cut is <paramref name="strike"/>. A dash before the cut cancels it. Lunge: tiles he jumps forward with it.</summary>
     public bool SwingSkill(System.Action<Vector2> strike, float lunge = 0f)
@@ -380,27 +381,19 @@ public class PlayerMovement : MonoBehaviour
 
     // ---------------------------------------------------------------- facing
 
-    const float LedTurn = 1.25f; // so much longer must the other way be
+    const float Turn = 1.25f; // so much longer must the other way be
 
     void UpdateFacingFromMovement()
     {
         if (Spinning && !IsSwinging) { SetFacing(Round[(int)(Time.time / 0.055f) % 4]); return; }
         if (IsSwinging || moveInput == Vector2.zero || (IsDashing && facesDash)) return;
 
-        // Led by a story scene he goes straight to a point, so there is nearly always a little up or down in it: the longer way counts.
+        // The longer way counts, not any bit of up or down: with the mouse or in a story scene there is nearly always a little of it.
         // He keeps facing as he does until the other way is clearly longer, or he would flicker on a slope near 45 degrees.
-        if (StoryScene.Running)
-        {
-            float across = Mathf.Abs(moveInput.x), along = Mathf.Abs(moveInput.y);
-            bool sideways = facing == Facing.Left || facing == Facing.Right ? across * LedTurn >= along : across > along * LedTurn;
-            SetFacing(sideways ? (moveInput.x > 0f ? Facing.Right : Facing.Left) : (moveInput.y > 0f ? Facing.Up : Facing.Down));
-            return;
-        }
-
-        // Diagonals face up/down, matching the walk animation.
-        SetFacing(moveInput.y != 0f
-            ? (moveInput.y > 0f ? Facing.Up : Facing.Down)
-            : (moveInput.x > 0f ? Facing.Right : Facing.Left));
+        // So on an exact diagonal (two keys) he goes on facing the way he already does.
+        float across = Mathf.Abs(moveInput.x), along = Mathf.Abs(moveInput.y);
+        bool sideways = facing == Facing.Left || facing == Facing.Right ? across * Turn >= along : across > along * Turn;
+        SetFacing(sideways ? (moveInput.x > 0f ? Facing.Right : Facing.Left) : (moveInput.y > 0f ? Facing.Up : Facing.Down));
     }
 
     static readonly Facing[] Round = { Facing.Down, Facing.Left, Facing.Up, Facing.Right };
@@ -483,10 +476,11 @@ public class PlayerMovement : MonoBehaviour
     /// <summary>
     /// Push the player. Replaces their velocity (rather than adding to it)
     /// so walking into an enemy doesn't cancel the push out.
+    /// Nothing happens while he dashes or uses a skill. A push ends a plain sword swing.
     /// </summary>
     public void ApplyKnockback(Vector2 knockbackVelocity)
     {
-        if (IsDashing || (health != null && health.IsDead)) return;
+        if (IsDashing || InSkill || (health != null && health.IsDead)) return;
         if (IsSwinging) sword.End();
 
         rb.linearVelocity = knockbackVelocity;

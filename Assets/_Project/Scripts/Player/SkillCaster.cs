@@ -3,7 +3,8 @@ using UnityEngine;
 
 /// <summary>
 /// Uses the skill tomes in the hotbar (press the slot's key) and the one in the basic attack spot (<see cref="BasicAttack"/>). All damage goes through PlayerSkills, so gear, crits
-/// and the skill tree count. The cooldown starts when the skill really happens; a dash or a push before that cancels it for free.
+/// and the skill tree count. The cooldown starts when the skill really happens; a dash before that cancels it for free.
+/// Being hit never does: no push while a skill runs (<see cref="PlayerMovement.InSkill"/>).
 /// The moves are in Player/Tomes. Player adds this itself.
 /// </summary>
 public class SkillCaster : MonoBehaviour
@@ -16,6 +17,7 @@ public class SkillCaster : MonoBehaviour
     readonly Tome[] tomes = Tome.Make();
     SkillRingVfx ring;
     BossFx fx;
+    (string item, GameKey key, float until) early; // pressed while he was pushed, swinging or dashing: it still happens, like an early swing or dash
     GameKey heldKey; // of the tome that runs: letting go of it may do something
 
     void Awake()
@@ -44,6 +46,8 @@ public class SkillCaster : MonoBehaviour
             for (int i = 0; i < slots.Count; i++)
                 if (GameInput.HotbarSlotDown(i) && Tome.Of(slots.GetItem(i)) is { } tome) Press(tome.item, GameInput.HotbarKey(i));
         }
+        if (early.item != null && Time.time > early.until) early.item = null;
+        if (early.item != null && Running == null && Movement.CanUseSkill) Press(early.item, early.key);
         Running?.Tick(Time.deltaTime);
         if (heldKey != GameKey.None && !GameInput.IsHeld(heldKey)) Running?.Release();
         Movement.Spinning = Running is { Spins: true };
@@ -61,8 +65,13 @@ public class SkillCaster : MonoBehaviour
         if (Running != null) return false;
         if (!Movement.HasWeapon) { Refuse("You need a sword"); return false; }
         if (SecondsLeft(tome) > 0f) { Refuse("Not ready"); return false; }
-        if (!Movement.CanUseSkill) return false;
+        if (!Movement.CanUseSkill)
+        {
+            if (early.item != item) early = (item, key, Time.time + Mathf.Max(Movement.inputBufferTime, Movement.knockbackDuration + 0.05f));
+            return false;
+        }
 
+        early.item = null;
         heldKey = GameKey.None;
         if (!tome.Press()) return false;
         heldKey = key;
@@ -113,6 +122,7 @@ public class SkillCaster : MonoBehaviour
     /// <summary>Death, a story scene or another zone: drop whatever runs (not the cooldowns).</summary>
     public void Stop()
     {
+        early.item = null;
         foreach (var tome in tomes) tome.Stop();
         Movement.Spinning = false;
         ring?.Stop();

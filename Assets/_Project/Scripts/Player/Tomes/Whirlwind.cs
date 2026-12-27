@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>He spins while he walks and hits all around. A push ends it.</summary>
+/// <summary>He spins while he walks and hits all around. Being hit does not end it.</summary>
 public class Whirlwind : Tome
 {
     const int Hits = 4;
@@ -33,7 +33,6 @@ public class Whirlwind : Tome
 
     public override void Tick(float dt)
     {
-        if (hero.Movement.IsPushed) { Stop(); return; }
         if (picture == null)
         {
             picture = new GameObject("Whirlwind").AddComponent<SpriteRenderer>();

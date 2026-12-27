@@ -45,6 +45,8 @@ public class SwordAttack
     static readonly ContactFilter2D solids = new ContactFilter2D { useTriggers = false };
 
     public bool IsSwinging => swingAge >= 0f;
+    /// <summary>This swing is a skill's, also after its cut.</summary>
+    public bool IsSkill => IsSwinging && skillStrike != null;
     /// <summary>The pause after the last swing is over.</summary>
     public bool Rested => swingRecoveryTimer <= 0f;
 

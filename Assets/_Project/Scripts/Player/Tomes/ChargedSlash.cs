@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Hold to charge, let go to cut. A dash or a push cancels it for free.</summary>
+/// <summary>Hold to charge, let go to cut. A dash cancels it for free, a hit does not.</summary>
 public class ChargedSlash : Tome
 {
     const float ChargeSeconds = 1f, WeakCharge = 1.3f, FullCharge = 4f, ChargeSlow = 0.45f, ChargeArc = 150f, Lunge = 1.1f;
@@ -27,7 +27,7 @@ public class ChargedSlash : Tome
 
     public override void Tick(float dt)
     {
-        if (!hero.Movement.CanUseSkill) { Stop(); return; } // he dashed or was pushed
+        if (!hero.Movement.CanUseSkill) { Stop(); return; } // he dashed
         charge += dt;
         Vector2 middle = hero.Middle;
         if (Random.value < dt * 40f)
