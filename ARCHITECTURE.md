@@ -341,7 +341,7 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
 - **Faces:** 12 each, `Elda_Expressions.png` and `Swordsman_Expressions.png`, cut by `Tools/Redesign/rig/faces_12.py` and sliced by **Build Story Faces**. Which line gets which is in `AshfordStoryBuilder`. His neutral face is the old "serious" (`Swordsman_Faces.png`), not the new "tired": the user prefers its eyes.
 - **A line without a speaker** has no name and no voice: the narrator, or something written.
 - **Trying a part again:** **Tools > OpenWorld > Story > Start From...**, a button for every part of the story, with a save of its own (`Library/StoryTestGame`); then Load game in the title. The real saves are not touched.
-- **Words:** the talks `Ashford_5` to `Ashford_8`, one talk per beat.
+- **Words:** the talks `Ashford_3` to `Ashford_8`, one talk per beat.
 - Rooms like this one have a file in `Resources/Places` with `Is Room` on: only its name and floor count, it is not on the world map.
 - There is no trade window yet: prices are not decided.
 
