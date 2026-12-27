@@ -30,6 +30,15 @@ public static class SmallFaces
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => sprites = null;
 
+    static Sprite Find(string name)
+    {
+        sprites ??= Resources.LoadAll<Sprite>("SmallFaces").ToDictionary(s => s.name);
+        return sprites.TryGetValue(name, out var sprite) ? sprite : null;
+    }
+
+    /// <summary>The same picture of her walk ("Elda_Walk_05") with her eyes in shadow.</summary>
+    public static Sprite InShadow(Sprite step) => Find(step.name.Replace("Elda_Walk_", "Elda_Walk_Shadow_")) ?? step;
+
     static string Portrait()
     {
         var box = DialogueSystem.Instance;
@@ -37,21 +46,22 @@ public static class SmallFaces
         return face != null ? face.name.Substring(Who.Length + 1) : null;
     }
 
-    /// <summary>What to show in place of this standing picture. back: her three pictures from behind, for when nobody turns her.</summary>
-    public static Sprite Over(Sprite usual, bool turnedByScene, Sprite[] back, int frame, ref bool flip)
+    /// <summary>What to show in place of this standing picture. kept: a face a story scene holds on to, whatever the portrait says.
+    /// back: her three pictures from behind, for when nobody turns her.</summary>
+    public static Sprite Over(Sprite usual, string kept, bool turnedByScene, Sprite[] back, int frame, ref bool flip)
     {
-        string portrait = usual != null ? Portrait() : null;
-        if (portrait == null || !Standing(usual.name, out string view, out int i)) return usual;
-        if (portrait == TurnedAway)
+        string portrait = usual != null && kept == null ? Portrait() : null;
+        if (usual == null || kept == null && portrait == null || !Standing(usual.name, out string view, out int i)) return usual;
+        if (kept == null && portrait == TurnedAway)
         {
             // Where a scene has turned her, she stays turned.
             if (turnedByScene || back == null || frame >= back.Length) return usual;
             flip = false;
             return back[frame];
         }
-        if (!Table.TryGetValue(portrait, out string face)) return usual;
-        sprites ??= Resources.LoadAll<Sprite>("SmallFaces").ToDictionary(s => s.name);
-        return sprites.TryGetValue($"Elda_{face}_{view}_{i}", out var sprite) ? sprite : usual;
+        string face = kept;
+        if (face == null && !Table.TryGetValue(portrait, out face)) return usual;
+        return Find($"Elda_{face}_{view}_{i}") ?? usual;
     }
 
     // "Elda_front_0" and "Elda_side_2" of Elda.png, or the standing cells of Elda_Walk.png (rows of 9: down, left, right, up).

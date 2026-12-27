@@ -16,6 +16,8 @@ public class NpcSprite : MonoBehaviour
     [System.NonSerialized] public Vector2 look;
     /// <summary>Shown instead of the usual pictures, turned like the side ones.</summary>
     [System.NonSerialized] public Sprite pose;
+    /// <summary>A story scene holds her to this small face ("shadow"), see <see cref="SmallFaces"/>. Null: it goes by the portrait.</summary>
+    [System.NonSerialized] public string keepsFace;
 
     const float BlinkSeconds = 0.12f;
     const float TurnBias = 0.25f; // how much the other axis must win by, so diagonals don't flicker
@@ -75,7 +77,7 @@ public class NpcSprite : MonoBehaviour
 
         int i = blinkLeft > 0f ? 2 : breathing ? 1 : 0;
         Sprite sprite = pose != null ? pose : frames[i < frames.Length ? i : 0];
-        if (pose == null) sprite = SmallFaces.Over(sprite, look != Vector2.zero, back, i, ref flip);
+        if (pose == null) sprite = SmallFaces.Over(sprite, keepsFace, look != Vector2.zero, back, i, ref flip);
         if (sprite != null && body.sprite != sprite) body.sprite = sprite;
         if (body.flipX != flip) body.flipX = flip;
     }

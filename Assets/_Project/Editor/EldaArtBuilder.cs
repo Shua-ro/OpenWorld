@@ -91,6 +91,8 @@ public static class EldaArtBuilder
     static readonly string[] Small = { "smile", "happy", "cold", "shocked", "sad", "shy", "upset", "shadow", "tears" };
     const string SmallSource = "Tools/Redesign/Elda_Chibi_Faces/Elda_Faces.png";
     const string SmallFolder = Art + "Resources/SmallFaces/", SmallPath = SmallFolder + "Elda_Faces.png", SmallLeft = SmallFolder + "Elda_Faces_Left.png";
+    // Her walk with the eyes in shadow, cut like Elda_Walk.png (part 11).
+    const string ShadowWalkSource = "Tools/Redesign/Elda_Chibi_Faces/Elda_Walk_Shadow.png", ShadowWalk = SmallFolder + "Elda_Walk_Shadow.png";
     // The standing cells of Elda_Walk.png are Elda.png pasted 24 from the left and 16 from below into 96x96 with its pivot
     // at the feet (48, 20), so a face takes this pivot to stand exactly where they stood.
     static readonly Vector2 WalkPivot = new Vector2(24f / 48f, 4f / 48f);
@@ -138,6 +140,8 @@ public static class EldaArtBuilder
         Slice(SmallPath, frames.Concat(walkFrames).ToList(), SpriteAlignment.Custom, new Vector2(0.5f, Pivot), ppu: 48,
               other: n => n.Contains("_walk") ? WalkPivot : (Vector2?)null);
         Slice(SmallLeft, leftFrames, SpriteAlignment.Custom, WalkPivot, ppu: 48);
+        File.Copy(ShadowWalkSource, ShadowWalk, true);
+        EldaShopBuilder.Grid(ShadowWalk, 9, 4, new Vector2(0.5f, 20f / 96f));
         Debug.Log("[Faces] Elda's small faces are cut.");
     }
 
