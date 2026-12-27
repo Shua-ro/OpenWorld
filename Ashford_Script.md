@@ -48,19 +48,21 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 | Goes on when | The third thought is done |
 
 *The well:*
-> **[Name]:** (The well. There's a coin at the bottom nobody can reach.)
+> **[Name]:** (A well.)
+> **[Name]:** (...There's no way there's a coin at the bottom.)
+> **[Name]:** (There is.)
 
 *The bakery:*
 *Eight loaves sit on a tray by the door. Nobody takes them.*
-> **[Name]:** (The bakery.)
-> **[Name]:** (It smells like bread. It never smelled like anything before.)
+> **[Name]:** (That can't be the same bakery.)
+> **[Name]:** (The one I know didn't smell like anything.)
 
 *The crooked lamp:*
-> **[Name]:** (The crooked lamp. Still on.)
-> **[Name]:** (Give it an hour.)
+> **[Name]:** (A crooked lamp. Lots of lamps are crooked.)
+> **[Name]:** (...This one goes out.)
 
 *After the third one he stops. The noise of the crowd fades out. The world changes around him into a bright day full of people, as he remembers it. It stays for about 4 seconds:*
-> **[Name]:** (This is exactly how I remember it.)
+> **[Name]:** (...)
 
 *Then back to the night, silent and empty. Blank shock.*
 > **[Name]:** (...I've stood here a thousand times.)
@@ -99,7 +101,7 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > **Elda:** From the east. The east road is dreadful this season.
 > **[Name]:** Yeah. Dreadful.
 
-*Close shot of her ledger. She writes "east road", then draws one line through it.*
+*At the counter she writes "east road" in her ledger, then draws one line through it.* (No close shot: dropped by the user, 2026-12-28.)
 > **[Name]:** (Small talk. Just agree until she opens the shop menu.)
 
 **4. The lamp.**
@@ -395,7 +397,7 @@ For the builder: the win's other popups (title, tome, items) wait until after th
 
 **Parts 2 to 6** (built 2026-12-27)
 - Part 2 has no guard. She walks ahead to her shop and waits beside the door.
-- Part 3: the key turns without a sound behind his back. The ledger close-up is 16 frames (`Tools/Redesign/Ledger_Closeup`), **not approved yet**; until then only her writing at the counter is seen.
+- Part 3: the key turns without a sound behind his back. Only her writing at the counter is seen; the ledger close-up was dropped by the user (2026-12-28).
 - Part 4: the door says "It sticks. Leave it." only while the quest for the notice is open.
 - Part 5: the notice on the wall can be clicked and shows its text. She takes it down: it is gone from the wall from then on. The view of the gate past the dark lamp is kept from before.
 - Narrator lines without a speaker name: the notice and "An hour passes."

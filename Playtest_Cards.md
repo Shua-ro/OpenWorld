@@ -7,7 +7,7 @@ Status: To do, Doing, Check (fixed, the user has not seen it yet), Done (the use
 
 | # | Card | Done when | Status |
 |---|---|---|---|
-| 44 | Ashford parts 2 to 8: the quiet Elda (new script of the user) | The first evening, the night and the morning play as in `Ashford_Script.md` parts 2 to 8; new ledger close-up | Check: New game, or Tools > OpenWorld > Story > Start From... > Ashford_Square: she acts as if she had not heard her name, then tea and her ledger, the lamp, the notice, her question in the dark, the gate. The ledger close-up still waits for your yes |
+| 44 | Ashford parts 2 to 8: the quiet Elda (new script of the user) | The first evening, the night and the morning play as in `Ashford_Script.md` parts 2 to 8 | Check: New game, or Tools > OpenWorld > Story > Start From... > Ashford_Square: she acts as if she had not heard her name, then tea and her ledger, the lamp, the notice, her question in the dark, the gate. No ledger close-up (dropped by the user, 2026-12-28) |
 | 42 | After Old Gulper, Elda is not back in her shop, and the blanket and tea of the story still lie there | From the first return to Ashford on she stands behind her counter for good and can be clicked (F too); no trade window yet, nothing opens; blanket, cups and tea are gone | Check: after the boss (Start From, last part), go into the shop: Elda is behind the counter, the blanket, cups and pot are gone; F beside her or a click on her walks up and nothing opens; she is no longer at the gate |
 | 43 | Old Gulper's jump: the wave starts the moment he lands, no time to dodge | The wave starts 0.5 seconds after the landing, at every jump that makes one, also in the wave lesson | Check: fight Old Gulper: after a jump he trembles for half a second, then the wave starts; in the first wave of a game you are stopped when the wave starts |
 | 33 | Items left on the dungeon floor are still there on the next visit | A new visit starts with none; a portal trip and save/load keep them; opened chests stay opened | Check: drop something, leave by the altar, come back: it is gone |
@@ -67,7 +67,7 @@ Added by the user on 2026-12-27. Not started.
 
 | # | Card | Done when | Status |
 |---|---|---|---|
-| 36 | `Ashford_Script.md` still has the old entrance lines, rank words and Old Gulper story | The script says the same as the game | To do, after the user's dialogue edits ("dialogue done"). No Unity |
+| 36 | `Ashford_Script.md` still has the old entrance lines, rank words and Old Gulper story | The script says the same as the game | Done 2026-12-28: every spoken line of parts 1 to 11 compared with the talk files; only the thoughts in part 1 were old |
 | 37 | High graphics are slow (the user saw about 40 fps) | Measured what costs the most; High is faster and looks the same (aim 60 fps, not promised) | To do |
 | 38 | Armour and weapon shop in Ashford: buy and sell both, no separate blacksmith | Designed, approved by the user, built | To do, not designed yet |
 | 39 | Elda's trade window | The player can trade with Elda | To do, waits on the user: what she sells |

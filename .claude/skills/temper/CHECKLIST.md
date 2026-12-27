@@ -101,7 +101,6 @@ Seen by script: one full run from Start From, all five skips near their beginnin
 - [ ] By ear: no sound when she turns the key; the unlock and the door in the morning
 - [ ] A real click on the notice and on the shop door; the game closed in parts 3, 4 and 5
 - [ ] After Old Gulper: she is behind her counter, no notice, tea, blanket or ledger left
-- [ ] With the ledger close-up once it is approved: all frames and their times, skip during it
 - [ ] A recorded voice stops during the question and goes on after Keep watching; it is silent after a skip
 - [x] By mouse: both buttons, and a click beside the box does nothing (2026-12-26)
 - [x] Esc twice quickly; Esc closes the question; quit with Alt+F4 while it is open, then load (2026-12-26; quitting tested as save-on-quit, not a real Alt+F4)
@@ -344,6 +343,26 @@ Played by script in the editor on 2026-12-27: once from the win to control, once
 - [ ] Sounds, by ear: cave air and drips from the opening door to the black, her steps fade as she leaves, the chime with the card; all follow the volume setting and stop if the scene is left
 - [ ] Elda's eyes stay in shadow from "And if I had?" until she is gone (tears at "I know that."), also while clicking fast through the talks
 - [ ] Small faces in her other talks (village, shop, gate, dungeon): they match the portrait and are gone when the talk is over
+
+## Playtest fixes of 2026-12-25 to 27 (cards 1 to 35)
+Checked by script when built, unless a line says otherwise; details in `Playtest_Cards.md`. All of these are by hand.
+- [ ] Town portal (T): opens outside Ashford, F there and back to the same spot, killed slimes stay dead; not in the boss fight; behind the warp stone in Ashford
+- [ ] Before Old Gulper is beaten the stone in Ashford does not answer and the dungeon altar leads to Ashford; after it both work
+- [ ] Leaving the dungeon by its altar ends beside the warp stone in the clearing
+- [ ] Dungeon after the first win: 60 slimes in 10 packs, 6 large ones: fair, fun, frame rate; the first visit is unchanged
+- [ ] Large slimes: life, damage and size feel right, also several at once in a tunnel
+- [ ] New visit: dropped items are gone; a portal trip and save/load keep them; opened chests stay open; the two potions on the floor never come back
+- [ ] First fight: lose after half his life and try again in his room from there; after the first win every death ends in Ashford with full life and a fresh dungeon
+- [ ] Wave lesson: mash dash as he lands and during the thoughts; all are said, then "Dash through it!", and only then the dash works
+- [ ] Old Gulper with the shorter dash (2 tiles); hold Space after a dash to sprint
+- [ ] At the back wall while he leaps: never inside or behind a wall
+- [ ] "Don't show this again" in the skip box belongs to one save: a new game shows the warning
+- [ ] Elda at the gate, the dungeon entrance and the boss door: feet together, breathes and blinks
+- [ ] Clearing: slimes can't be reached before the sword is worn; the hero has the same size in the opening, the clearing and Ashford
+- [ ] G beside a warp stone: the item lands on free ground and can be taken again
+- [ ] A slime hits for 15 at level 1: fair? Awakening costs 1 F Rank stone; a level gives 1 stat and 1 tree point
+- [ ] By ear: all recordings equally loud, no long gap at the dungeon entrance
+- [ ] "E Rank" and so on everywhere the player reads a rank
 
 ## Elda back in her shop, later wave (cards 42, 43)
 - [ ] A real F press and a real mouse click on Elda; F from behind the counter beside her
