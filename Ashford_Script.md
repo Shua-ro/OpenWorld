@@ -44,7 +44,6 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 
 *The well:*
 > **[Name]:** (The well. There's a coin at the bottom nobody can reach.)
-> **[Name]:** (...It's there.)
 
 *The bakery:*
 *Eight loaves sit on a tray by the door. Nobody takes them.*
@@ -64,26 +63,27 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 **2. The woman.** Her voice comes from behind him. He doesn't turn around.
 > **???:** You must be new here.
 > **[Name]:** Something like that.
-> **???:** Most people look at the shop windows. You were staring at a lamp.
+> **???:** You look at this square as though you have lost something in it.
 
 *He turns around.*
 > **[Name]:** Elda...?
-> **[Name]:** (Elda. She says that to every beginner.)
+> **[Name]:** (Elda. She's the merchant of Ashford. To think I would encounter her already.)
 
 *Her smile stays. Her eyes don't. She steps close and lowers her voice.*
 > **Elda:** Where did you hear that name?
-> **[Name]:** (That's not her line.)
+> **[Name]:** (What does she mean?)
 
 **3. The blocked word.**
+> **[Name]:** (Should I tell her...? There might be consequences but let's test it out.)
 > **[Name]:** From a ■■■■.
 > **Elda:** From a what?
-> **[Name]:** (The word won't come out.)
+> **[Name]:** (The word "game" won't come out.)
 > **Elda:** Who sent you?
 
 *One of the guards at the arch looks over.*
 > **Guard:** Everything all right, miss?
 > **Elda:** Perfectly. He is lost.
-> **[Name]:** Very.
+> **[Name]:** ...
 
 *The guard turns away. Her smile is gone before he has finished turning.*
 > **Elda:** I asked you a question.
@@ -93,6 +93,7 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > **Elda:** I know. I saw.
 > **Elda:** That stone has been dead for years. You walked out of it in your socks.
 > **Elda:** My shop. Now. Before you say that name again.
+> **[Name]:** (Was her name a secret? ...I skipped most of the story.)
 
 *She walks ahead to her shop and waits at the door.*
 
@@ -119,15 +120,15 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > **Elda:** I sell stones. They do not talk.
 > **[Name]:** Fine. I know you. You've never met me. I'd tell you how, but the word won't come out.
 > **Elda:** You are dying, and that is your answer?
-> **[Name]:** It's the true one.
+> **[Name]:** I'm telling the truth.
 
 **5b. Prove it.**
-> **Elda:** Anyone can learn a name. Prove it. Tell me something a stranger could not know.
+> **Elda:** Very well then, anyone can learn a name. Prove it. Tell me something a stranger could not know.
 > **[Name]:** The crooked lamp outside. Two flickers, then it dies. Should be about now.
 > **Elda:** That lamp has burned every night since I came h--
 
 *Through the window, the light flickers. Once. Twice. Dark. The teapot stops halfway to her own cup. (The lamp in the square stays out for good.)*
-> **Elda:** ...What are you?
+> **Elda:** ...How did you?
 > **[Name]:** You're overthinking it.
 > **[Name]:** (That sounded cooler in my head.)
 > **Elda:** In any case. That name does not leave this room.
@@ -155,7 +156,7 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 
 **6. The notice.**
 
-> **GATE OPEN. GRADE E.**
+> **GATE OPEN. E RANK.**
 > Beginners welcome. Party of eight leaves at dawn.
 
 > **[Name]:** When was this?
@@ -164,18 +165,21 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 *She is still at the window. Past the dark lamp the gate glows, with guards around it.*
 > **Elda:** You knew about the lamp. What do you know about that gate?
 > **[Name]:** It's a way into a dungeon. Monsters inside, and a master at the end.
-> **[Name]:** The colour is the grade. F is the weakest, then E, then D. All the way up to S.
+> **[Name]:** The colour is the rank. F Rank is the weakest, then E Rank, then D Rank. All the way up to S Rank.
 > **Elda:** I did not ask for a lesson. Every child knows that.
 > **Elda:** I asked what is inside that one.
+> **[Name]:** ...
+> **Elda:** Answer me, if you wish to see the morning.
 
 *She straightens a stone on the counter that was already straight.*
 > **Elda:** The bakery still puts out bread for them. Eight loaves, every morning.
 
 **7. The notice comes down.**
-> **[Name]:** Slimes. And a fat one that swallows people whole.
+> **[Name]:** Okay I'll tell you.
+> **[Name]:** Mostly slimes. It's the boss you should worry about.
 > **Elda:** Farmers kill slimes. With shovels.
-> **[Name]:** Not the fat one. It's a D.
-> **Elda:** The gate is an E. I saw the colour myself. I wrote that notice.
+> **[Name]:** Not the Boss. It's D Rank.
+> **Elda:** The gate is E Rank. I saw the colour myself. I wrote that notice.
 > **[Name]:** Then where are they?
 
 *She doesn't answer. She takes the notice down from the wall.*
@@ -186,8 +190,8 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 
 *He is the one who looks away. She folds the notice and puts it in her pocket.*
 > **Elda:** I am going in at first light.
-> **[Name]:** That boss takes four D ranks. You're one.
-> **Elda:** I can count. You will stay here tonight, where I can see you.
+> **[Name]:** You can't defeat it alone.
+> **Elda:** I know... You will stay here tonight, where I can see you.
 > **[Name]:** And if I'd rather leave?
 > **Elda:** Without the antidote?
 
@@ -203,13 +207,6 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > **Elda:** ...There was no poison.
 > **[Name]:** It was bitter.
 > **Elda:** I am told I make terrible tea.
-
-*A long silence.*
-> **Elda:** I took you for an assassin.
-> **[Name]:** In socks?
-> **Elda:** You are far too weak to fight me. So I thought you would use poison.
-> **[Name]:** So you poisoned me first.
-> **Elda:** I pretended to. It is less to clean up.
 
 *A long pause.*
 > **Elda:** Good night, then.
@@ -243,8 +240,8 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 *The crowd moves aside. The guards line up in front of the gate. He stops next to her, still in his socks.*
 > **[Name]:** Are you sure you want us to go in there?
 > **Elda:** I do not need to defeat it. I need to see it.
-> **Elda:** And if it is an E, I will make you another cup.
-> **[Name]:** And if it's a D?
+> **Elda:** And if it is E Rank, I will make you another cup.
+> **[Name]:** And if it's D Rank?
 > **Elda:** ...
 
 *The blue screen from the clearing pops up:*
@@ -256,7 +253,7 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 >
 > **Objective:** Defeat Old Gulper **ALONE**
 > **Location:** Ashford Gate
-> **True grade:** D
+> **True rank:** D Rank
 > **Time limit:** 3 hours
 >
 > **Reward:** ???
@@ -280,8 +277,8 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > **[Name]:** (...It's cold.)
 
 *Elda is looking around, sword in hand.*
-> **Elda:** It looks like an E.
-> **[Name]:** It always does.
+> **Elda:** It looks like an E Rank Dungeon to me.
+> **[Name]:** It is. ...Mostly.
 > **Elda:** Then lead the way. You claim to know this place.
 
 **▶ PLAYER CONTROL 6**
@@ -322,6 +319,14 @@ A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/
 
 *The cutscene ends and the fight starts: boss bar, OLD GULPER. His thought plays over it, and the game doesn't stop:*
 > **[Name]:** (Sorry, Elda. I have to beat this one alone.)
+
+*In the fight, the first time the boss's wave comes, everything stops:*
+> **[Name]:** (Seventy percent of players never got past this wave.)
+> **[Name]:** (They all ran from it.)
+> **[Name]:** (Until somebody ran into it.)
+
+*After he dashes through it:*
+> **[Name]:** (0.15 seconds. Still works.)
 
 **▶ PLAYER CONTROL 7**
 
