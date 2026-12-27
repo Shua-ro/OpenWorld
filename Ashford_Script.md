@@ -4,6 +4,11 @@
 
 Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropped Elda story. It follows straight after `Clearing_Script.md`.
 
+## New since 2026-12-27: the quiet Elda (the user's script, "Yes, replace them")
+- Elda pretends she missed her name and asks him in the dark. The poison, the antidote, the blocked word in the square, the guard's question, "Prove it" and the assassin talk are gone. Part 7 is now inside parts 5 and 6; the numbers 8 to 11 stay.
+- The shop door is locked from part 3 on, without a sound; the player is only told that it sticks. She unlocks it in part 8.
+- The version before is in git (commit a0c1679 for the talks). Where a list below still speaks of the poison or "Prove it", this script wins.
+
 ## Decided by the user
 - **The look:** old but quite modern and fashionable, matching the new Elda design and inspired by "The Villain Wants to Live". Buildings and streets follow the same style.
 - **The town:** Ashford is a town of merchants, a mix of "small and rich" and "fading".
@@ -29,7 +34,7 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 - **Portals have grades, F to S,** like the mana stones, and each takes its stone's colour (from the orchestrator chat).
 - **What happened to the last group:** the gate's colour showed E, but it is really a D. The town sent two guards with four E and two F adventurers.
 
-## Script, parts 1 to 10 (LOCKED 2026-12-25)
+## Script, parts 1 to 10 (parts 2 to 8 NEW and locked 2026-12-27, the rest 2026-12-25)
 
 **1. The square.** The light fades. A dark, overgrown courtyard, silent. He walks through a narrow arch, past the guards, into the busy square. The player has control, but he only WALKS: movement is slower during this scene, and normal again when it ends. Three spots give him a short thought when he comes close, in any order. A small yellow arrow shows the way to each until he has had the thought.
 
@@ -67,33 +72,13 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 
 *He turns around.*
 > **[Name]:** Elda...?
-> **[Name]:** (Elda. She's the merchant of Ashford. To think I would encounter her already.)
 
-*Her smile stays. Her eyes don't. She steps close and lowers her voice.*
-> **Elda:** Where did you hear that name?
-> **[Name]:** (What does she mean?)
-
-**3. The blocked word.**
-> **[Name]:** (Should I tell her...? There might be consequences but let's test it out.)
-> **[Name]:** From a ■■■■.
-> **Elda:** From a what?
-> **[Name]:** (The word "game" won't come out.)
-> **Elda:** Who sent you?
-
-*One of the guards at the arch looks over.*
-> **Guard:** Everything all right, miss?
-> **Elda:** Perfectly. He is lost.
-> **[Name]:** ...
-
-*The guard turns away. Her smile is gone before he has finished turning.*
-> **Elda:** I asked you a question.
-> **[Name]:** Nobody. I just got here.
-
-**4. Why she listens.**
-> **Elda:** I know. I saw.
-> **Elda:** That stone has been dead for years. You walked out of it in your socks.
-> **Elda:** My shop. Now. Before you say that name again.
-> **[Name]:** (Was her name a secret? ...I skipped most of the story.)
+*A beat. Her smile doesn't move.*
+> **Elda:** Forgive me, the crowd is terribly loud. Did you say something?
+> **[Name]:** No. Nothing.
+> **[Name]:** (She didn't hear her own name. Good, because I have no way to explain how I know it.)
+> **Elda:** You have no shoes. Come. I will not have a guest standing in the street in his socks.
+> **[Name]:** (Free stuff already? She was never this nice.)
 
 *She walks ahead to her shop and waits at the door.*
 
@@ -106,39 +91,27 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 | The player | Walks across the square, still slowly. Every other door is shut |
 | Goes on when | He clicks the shop door |
 
-**5. The shop.** She closes the door, still smiling. The lock clicks. She pours a cup of tea and slides it across the counter.
+**3. The shop.** She lets him in first. Behind his back, she turns the key without a sound. She pours a cup of tea and slides it across the counter.
 > **Elda:** You look cold. Drink.
 > **[Name]:** (In the game, her tea restores your health.)
+> **Elda:** You have travelled far, I expect.
+> **[Name]:** Pretty far.
+> **Elda:** From the east. The east road is dreadful this season.
+> **[Name]:** Yeah. Dreadful.
 
-*He drinks.*
-> **Elda:** How is it?
-> **[Name]:** Bitter.
-> **Elda:** That would be the poison.
-> **[Name]:** (She's insane.)
-> **Elda:** You have until morning, and I have the antidote. Where did you hear that name?
-> **[Name]:** The stone outside. It showed me.
-> **Elda:** I sell stones. They do not talk.
-> **[Name]:** Fine. I know you. You've never met me. I'd tell you how, but the word won't come out.
-> **Elda:** You are dying, and that is your answer?
-> **[Name]:** I'm telling the truth.
+*Close shot of her ledger. She writes "east road", then draws one line through it.*
+> **[Name]:** (Small talk. Just agree until she opens the shop menu.)
 
-**5b. Prove it.**
-> **Elda:** Very well then, anyone can learn a name. Prove it. Tell me something a stranger could not know.
-> **[Name]:** The crooked lamp outside. Two flickers, then it dies. Should be about now.
+**4. The lamp.**
+> **Elda:** You will find Ashford very dull, I am afraid.
+> **[Name]:** It's not bad. Watch the crooked lamp outside. Two flickers, then it dies.
 > **Elda:** That lamp has burned every night since I came h--
 
 *Through the window, the light flickers. Once. Twice. Dark. The teapot stops halfway to her own cup. (The lamp in the square stays out for good.)*
-> **Elda:** ...How did you?
-> **[Name]:** You're overthinking it.
-> **[Name]:** (That sounded cooler in my head.)
-> **Elda:** In any case. That name does not leave this room.
-> **[Name]:** What do I call you, then?
-> **Elda:** "Miss". Like everyone else.
+> **[Name]:** Cool, right?
+> **Elda:** ...Delightful.
 
-*Narrator line, no speaker:*
-> She looks him over, from the hoodie down to the socks, the way one looks at a beggar who has wandered in.
-
-*She walks to the window, to the dark lamp. The door stays locked.*
+*She walks to the window, to the dark lamp.*
 > **Elda:** Do not touch anything.
 
 **▶ PLAYER CONTROL 3**
@@ -151,51 +124,38 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 | Goes on when | He clicks the notice |
 
 *If he tries the door first:*
-> **Elda:** It is locked.
-> **[Name]:** (Of course it is.)
+> **Elda:** It sticks. Leave it.
 
-**6. The notice.**
+**5. The notice.**
 
 > **GATE OPEN. E RANK.**
 > Beginners welcome. Party of eight leaves at dawn.
 
-> **[Name]:** When was this?
-> **Elda:** Nine days ago. Leave it.
+> **[Name]:** E Rank? That gate's D. The boss is, anyway.
 
-*She is still at the window. Past the dark lamp the gate glows, with guards around it.*
-> **Elda:** You knew about the lamp. What do you know about that gate?
-> **[Name]:** It's a way into a dungeon. Monsters inside, and a master at the end.
-> **[Name]:** The colour is the rank. F Rank is the weakest, then E Rank, then D Rank. All the way up to S Rank.
-> **Elda:** I did not ask for a lesson. Every child knows that.
-> **Elda:** I asked what is inside that one.
-> **[Name]:** ...
-> **Elda:** Answer me, if you wish to see the morning.
-
-*She straightens a stone on the counter that was already straight.*
+*She turns from the window.*
+> **Elda:** You are mistaken. I saw the colour myself. I wrote that notice.
+> **[Name]:** Then your party's in trouble. When did they leave?
+> **Elda:** Nine days ago.
 > **Elda:** The bakery still puts out bread for them. Eight loaves, every morning.
 
-**7. The notice comes down.**
-> **[Name]:** Okay I'll tell you.
-> **[Name]:** Mostly slimes. It's the boss you should worry about.
-> **Elda:** Farmers kill slimes. With shovels.
-> **[Name]:** Not the Boss. It's D Rank.
-> **Elda:** The gate is E Rank. I saw the colour myself. I wrote that notice.
-> **[Name]:** Then where are they?
-
-*She doesn't answer. She takes the notice down from the wall.*
+*He stops smiling. She takes the notice down from the wall.*
 > **Elda:** One of them asked me if it was safe.
 > **Elda:** I said yes.
 > **[Name]:** You went by the colour. Anyone would.
 > **Elda:** They went by me.
 
-*He is the one who looks away. She folds the notice and puts it in her pocket.*
-> **Elda:** I am going in at first light.
-> **[Name]:** You can't defeat it alone.
-> **Elda:** I know... You will stay here tonight, where I can see you.
-> **[Name]:** And if I'd rather leave?
-> **Elda:** Without the antidote?
+*She folds the notice and puts it in her pocket.*
+> **Elda:** It is late. Tell me where you are lodging.
+> **[Name]:** ...
+> **Elda:** Then you will stay here.
+> **[Name]:** Where's the bed?
+> **Elda:** This is a shop.
+> **[Name]:** So... the floor.
+> **Elda:** I will find you a blanket.
+> **[Name]:** (In the game, you just slept and woke up with full health. Nobody mentioned the floor.)
 
-**7b. The night.** Straight after part 7, still in the shop.
+**6. The night.**
 
 *She puts out the lamps, one by one. He lies down by the wall. She stays in her chair, only a dark shape.*
 
@@ -203,30 +163,43 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > An hour passes.
 
 > **Elda:** Are you asleep?
-> **[Name]:** I'm waiting to die.
-> **Elda:** ...There was no poison.
-> **[Name]:** It was bitter.
-> **Elda:** I am told I make terrible tea.
+> **[Name]:** Almost.
+> **Elda:** That stone has been dead for years. I watched you walk out of it.
+> **Elda:** There is no east road. And the crowd was not too loud.
+
+*A long silence.*
+> **Elda:** You said my name. Tell me where you heard it.
+> **[Name]:** (...She heard.)
+> **[Name]:** From a ■■■■.
+> **Elda:** From a what?
+> **[Name]:** (The word "game" won't come out.)
 
 *A long pause.*
+> **Elda:** Very well. That name does not leave this room.
+> **[Name]:** What do I call you, then?
+> **Elda:** "Miss". Like everyone else.
+> **Elda:** At first light I am going into that gate. You will come, and you will show me what else you know.
+> **[Name]:** And if I say no?
+> **Elda:** The door has been locked since you sat down.
+> **[Name]:** (NPCs don't do that.)
 > **Elda:** Good night, then.
 > **[Name]:** (Answers wait at the end.)
 > **[Name]:** (I never did see the end.)
 
-*Black. Morning light. A blanket lies over him that wasn't there before. A cup of tea stands next to him. She is already behind the counter.*
-> **[Name]:** Did you--
-> **Elda:** You were shivering. It was loud.
+*Black. Morning light. A blanket lies over him. A cup of tea stands next to him. She is already behind the counter.*
+> **[Name]:** Did you stay in that chair all night?
+> **Elda:** Drink your tea.
 
 **8. To the gate.** Straight after, still in the shop.
 
 *She reaches under the counter and pulls out a sword.*
 > **[Name]:** (She's really going.)
 > **[Name]:** Good luck.
-> **Elda:** You could come along.
+> **Elda:** You are coming along.
 > **[Name]:** To fight?
-> **Elda:** To cheer for me. Or stay. There is more tea.
+> **Elda:** To show me what you know.
 
-*He gets up. She walks out with her sword and leaves the door open.*
+*He gets up. She unlocks the door and walks out with her sword, leaving it open.*
 
 **▶ PLAYER CONTROL 4**
 
@@ -292,13 +265,10 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 
 **The boss room door.** Elda is waiting there.
 > **Elda:** This must be the boss room.
-> **Elda:** Eight people came in here, and we have not found one of them.
-> **[Name]:** One look. Then you leave.
-> **Elda:** And you?
-> **[Name]:** ...
-> **Elda:** ...Are you planning to die?
+> **Elda:** One look. Then we leave.
+> **[Name]:** Sure.
 
-*He doesn't answer. The double door creaks open and the boss room video starts (part 10).*
+*The double door creaks open and the boss room video starts (part 10).*
 
 A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/video/BossRoom_Draft3.mp4` (31.5 s, with speech bubbles, sound and boss theme). `BossRoom_Clean.mp4` is the same without bubbles.
 
@@ -343,7 +313,7 @@ A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/
 
 *Elda is standing there. He walks toward her.*
 
-> **Elda:** "One look. Then you leave." You did not mention yourself.
+> **Elda:** You shoved me out.
 > **[Name]:** ...
 > **Elda:** Why did you stay?
 > **[Name]:** If I'd told you I was staying, you'd have stayed too.
