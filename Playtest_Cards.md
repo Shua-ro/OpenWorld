@@ -1,7 +1,8 @@
 # Playtest cards
 
 Solo Kanban: one card at a time. "Fix now" comes first, ideas wait in the Backlog.
-Status: To do, Doing, Check (fixed, the user has not seen it yet), Done (the user has seen it).
+Status: Backlog, To do, Doing (one card only), Check (fixed, not seen yet), Done (seen, and right).
+Board: https://github.com/users/Shua-ro/projects/1/views/1 (private). It shows each card's title and column; the full text stays here. Change both when a card moves.
 
 ## Fix now: playtest of 2026-12-27
 
@@ -68,7 +69,7 @@ Added by the user on 2026-12-27. Not started.
 | # | Card | Done when | Status |
 |---|---|---|---|
 | 36 | `Ashford_Script.md` still has the old entrance lines, rank words and Old Gulper story | The script says the same as the game | Done 2026-12-28: every spoken line of parts 1 to 11 compared with the talk files; only the thoughts in part 1 were old |
-| 37 | High graphics are slow (the user saw about 40 fps) | Measured what costs the most; High is faster and looks the same (aim 60 fps, not promised) | To do |
+| 37 | High graphics are slow (the user saw about 40 fps) | Measured what costs the most; High is faster and looks the same (aim 60 fps, not promised) | Backlog, on hold until the word to start |
 | 38 | Armour and weapon shop in Ashford: buy and sell both, no separate blacksmith | Designed, approved by the user, built | To do, not designed yet |
 | 39 | Elda's trade window | The player can trade with Elda | To do, waits on the user: what she sells |
 | 40 | The story after Old Gulper | Written and locked with the user | Written and locked 2026-12-27 (`Ashford_Script.md` part 11). Built with card 41 |
