@@ -6,7 +6,7 @@ You uneasy: (She's really going.)
 You awkward: Good luck.
 Elda teasing: You could come along.
 You puzzled: To fight?
-Elda teasing: To cheer for me. Or stay. There is more tea.
+Elda teasing: To cheer for me. Or you may stay here and drink more of my tea.
 
 == Gate
 You uneasy: Are you sure you want us to go in there?

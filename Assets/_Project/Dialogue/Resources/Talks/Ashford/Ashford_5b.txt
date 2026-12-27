@@ -2,16 +2,16 @@ place: Elda's shop
 time: First evening: he proves it with the lamp. Locked: when he tries the door afterwards
 
 == Prove
-Elda cold: Anyone can learn a name. Prove it. Tell me something a stranger could not know.
+Elda cold: Very well. Anyone can learn a name. Prove it. Tell me something a stranger could not know.
 You serious: The crooked lamp outside. Two flickers, then it dies. Should be about now.
 
 == Burns
 Elda unimpressed: That lamp has burned every night since I came h--
 
 == What
-Elda stunned: ...What are you?
-You half_smile: You're overthinking it.
-You awkward: (That sounded cooler in my head.)
+Elda stunned: ...How did you?
+You half_smile: I told you. I just can't say how.
+You awkward: (It actually went out.)
 
 == Case
 Elda commanding: In any case. That name does not leave this room.

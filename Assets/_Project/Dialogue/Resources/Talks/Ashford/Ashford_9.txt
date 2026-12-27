@@ -11,8 +11,7 @@ Elda: Then lead the way. You claim to know this place.
 
 == Door
 Elda determined: This must be the boss room.
-Elda sad: Eight people came in here, and we have not found one of them.
-You serious: One look. Then you leave.
-Elda unimpressed: And you?
-You uneasy: ...
-Elda anxious: ...Are you planning to die?
+== Door
+Elda determined: One look. Then we leave.
+You serious: Sure.
+

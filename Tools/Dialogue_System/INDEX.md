@@ -4,7 +4,7 @@ Written by Unity, don't edit. The id without its last part is the file: `Assets/
 Row: id | who | lines | how, conditions, flags it sets
 
 ## Ashford_1: Ashford, the square. First evening, the player walks: well, bakery, lamp, then the memory
-Ashford_1_Well | You | 2 |
+Ashford_1_Well | You | 3 |
 Ashford_1_Bakery | You | 2 |
 Ashford_1_Lamp | You | 2 |
 Ashford_1_Memory | You | 1 | goes on by itself
@@ -16,12 +16,12 @@ Ashford_2_Name | You | 2 |
 Ashford_2_Cold | Elda, You | 2 |
 
 ## Ashford_3: Ashford, the square. First evening: the blocked word and the guard
-Ashford_3_Word | You, Elda | 4 |
+Ashford_3_Word | You, Elda | 5 |
 Ashford_3_Guard | Guard, Elda, You | 3 |
 Ashford_3_Question | Elda, You | 2 |
 
 ## Ashford_4: Ashford, the square. First evening: why she listens
-Ashford_4_Stone | Elda | 3 |
+Ashford_4_Stone | Elda, You | 4 |
 
 ## Ashford_5: Elda's shop. First evening: the tea
 Ashford_5_Tea | Elda, You | 2 |
@@ -40,19 +40,18 @@ Ashford_5b_Skip | Narrator | 1 | skip text
 ## Ashford_6: Elda's shop. First evening: he reads the notice about the gate
 Ashford_6_Notice | Narrator | 1 |
 Ashford_6_When | You, Elda | 2 |
-Ashford_6_Gate | Elda, You | 5 |
+Ashford_6_Gate | Elda, You | 7 |
 Ashford_6_Bread | Elda | 1 |
 Ashford_6_Skip | Narrator | 1 | skip text
 
 ## Ashford_7: Elda's shop. First evening: slimes, and she takes the notice down
-Ashford_7_Slimes | You, Elda | 5 |
+Ashford_7_Slimes | You, Elda | 6 |
 Ashford_7_Safe | Elda, You | 4 |
 Ashford_7_Leave | Elda, You | 5 |
 
 ## Ashford_7b: Elda's shop. The night in the dark, and the morning after
 Ashford_7b_Hour | Narrator | 1 | dark
 Ashford_7b_Asleep | Elda, You | 5 | dark
-Ashford_7b_Assassin | Elda, You | 5 | dark
 Ashford_7b_Sleep | Elda, You | 3 | dark
 Ashford_7b_Skip | Narrator | 1 | skip text
 Ashford_7b_Morning | You, Elda | 2 |
@@ -65,12 +64,20 @@ Ashford_8_Alone | You, Elda | 3 |
 
 ## Ashford_9: The dungeon behind the gate. Just inside, and at the door of the boss room
 Ashford_9_Entrance | You, Elda | 4 | subtitle, voiced
-Ashford_9_Door | Elda, You | 6 |
+Ashford_9_Door | Elda | 1 |
 
 ## Ashford_10: The boss room. After the video, over the start of the fight
 Ashford_10_Fight | You | 1 | subtitle, voiced
 Ashford_10_Wave | You | 3 | subtitle, voiced
 Ashford_10_Through | You | 1 | subtitle, voiced
+
+## Ashford_11: The boss room, at its open door. Right after the first win
+Ashford_11_Door | Elda, You | 5 |
+Ashford_11_Answer | You, Elda | 2 |
+Ashford_11_Leave | Elda, You | 3 |
+Ashford_11_Glad | Elda | 1 |
+Ashford_11_Npc | You | 1 |
+Ashford_11_Right | You | 1 |
 
 ## Clearing: The clearing. The first night: he wakes up, the blue screen, the warp stone
 Clearing_Wake | You | 1 |

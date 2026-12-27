@@ -2,20 +2,22 @@ place: Ashford, the square
 time: First evening, the player walks: well, bakery, lamp, then the memory
 
 == Well
-You wonder: (The well. There's a coin at the bottom nobody can reach.)
-You wonder: (...It's there.)
+You wonder: (A well.)
+You wonder: (...There's no way there's a coin at the bottom.)
+You stunned: (There is.)
+
 
 == Bakery
-You wonder: (The bakery.)
-You wonder: (It smells like bread. It never smelled like anything before.)
+You wonder: (That can't be the same bakery.)
+You serious: (The one I know didn't smell like anything.)
 
 == Lamp
-You serious: (The crooked lamp. Still on.)
-You serious: (Give it an hour.)
+You wonder: (A crooked lamp. Lots of lamps are crooked.)
+You serious: (...This one goes out.)
 
 == Memory
 @auto 1.7
-You wonder: (This is exactly how I remember it.)
+You wonder: (...)
 
 == Shock
 You stunned: (...I've stood here a thousand times.)

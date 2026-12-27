@@ -13,23 +13,15 @@ Elda embarrassed: ...There was no poison.
 You serious: It was bitter.
 Elda embarrassed: I am told I make terrible tea.
 
-== Assassin
-@dark
-Elda sad: I took you for an assassin.
-You deadpan: In socks?
-Elda unimpressed: You are far too weak to fight me. So I thought you would use poison.
-You deadpan: So you poisoned me first.
-Elda teasing: I pretended to. It is less to clean up.
-
 == Sleep
 @dark
 Elda unimpressed: Good night, then.
-You serious: (Answers wait at the end.)
-You sorrow: (I never did see the end.)
+You serious: (That message in the clearing. Answers wait at the end.)
+You sorrow: (The end of the game? I never got that far.)
 
 == Skip
 @summary
-Narrator: You spend the night in the shop. In the dark, Elda admits there was no poison. She took you for an assassin and wanted to scare you.
+Narrator: You spend the night in the shop. In the dark, Elda admits there was no poison.
 
 == Morning
 You puzzled: Did you--

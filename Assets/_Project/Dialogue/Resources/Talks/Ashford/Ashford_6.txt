@@ -12,9 +12,11 @@ Elda sad: Nine days ago. Leave it.
 == Gate
 Elda cold: You knew about the lamp. What do you know about that gate?
 You serious: It's a way into a dungeon. Monsters inside, and a master at the end.
-You serious: The colour is the rank. F Rank is the weakest, then E Rank, then D Rank. All the way up to S Rank.
+You serious: The colour shows the rank. F is the weakest, S is the strongest, and that one--
 Elda unimpressed: I did not ask for a lesson. Every child knows that.
 Elda commanding: I asked what is inside that one.
+You serious: ...
+Elda commanding: Answer me, if you wish to see the morning.
 
 == Bread
 Elda sad: The bakery still puts out bread for them. Eight loaves, every morning.

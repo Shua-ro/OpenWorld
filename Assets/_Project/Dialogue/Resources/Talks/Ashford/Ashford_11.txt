@@ -2,7 +2,7 @@ place: The boss room, at its open door
 time: Right after the first win
 
 == Door
-Elda unimpressed: "One look. Then you leave." You did not mention yourself.
+Elda unimpressed: You shoved me out.
 You uneasy: ...
 Elda sad: Why did you stay?
 You sorrow: If I'd told you I was staying, you'd have stayed too.

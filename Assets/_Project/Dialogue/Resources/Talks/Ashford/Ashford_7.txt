@@ -2,9 +2,10 @@ place: Elda's shop
 time: First evening: slimes, and she takes the notice down
 
 == Slimes
-You serious: Slimes. And a fat one that swallows people whole.
+You awkward: Okay, I'll tell you.
+You serious: Mostly slimes. It's the boss you should worry about.
 Elda unimpressed: Farmers kill slimes. With shovels.
-You focus: Not the fat one. It's D Rank.
+You focus: Not this boss. It's D Rank.
 Elda commanding: The gate is E Rank. I saw the colour myself. I wrote that notice.
 You uneasy: Then where are they?
 
@@ -17,7 +18,7 @@ Elda sad: They went by me.
 == Leave
 Elda determined: I am going in at first light.
 @mark look
-You uneasy: That boss takes four D Ranks. You're one.
-Elda commanding: I can count. You will stay here tonight, where I can see you.
+You uneasy: You can't defeat it alone.
+Elda commanding: I know... You will stay here tonight, where I can see you.
 You deadpan: And if I'd rather leave?
 Elda sweet_smile: Without the antidote?

@@ -15,7 +15,7 @@ You awkward: The stone outside. It showed me.
 Elda unimpressed: I sell stones. They do not talk.
 You serious: Fine. I know you. You've never met me. I'd tell you how, but the word won't come out.
 Elda unimpressed: You are dying, and that is your answer?
-You serious: It's the true one.
+You serious: I'm telling the truth.
 
 == Skip
 @summary
