@@ -39,20 +39,20 @@ public static class GameInput
     public static bool DashPressed => WentInWorld(GameKey.Dash);
 
     // --- Interaction --------------------------------------------------------
-    /// <summary>F, the frame it is pressed (people, chests, altars, portals).</summary>
+    /// <summary>WASD mode: F, the frame it is pressed (people, chests, altars, portals). Never in Mouse mode: there the click does it (IClickable).</summary>
     public static bool InteractPressed => WentInWorld(GameKey.Use);
     /// <summary>T: opens a portal to town.</summary>
     public static bool TownPortalPressed => WentInWorld(GameKey.TownPortal);
 
     // --- Menus and talks: fixed, so no choice of keys can lock the player out ---
-    // The player's own Use key does it too, unless it moves the choice or closes things there.
+    // WASD mode: F and the player's own Use key, unless that moves the choice or closes things there. Mouse mode: Enter; the click is asked for beside it.
     static bool UseConfirms => KeyBinds.Of(GameKey.Use) is var code && code != 0 && code != KeyBinds.LeftMouse && Array.IndexOf(MenuKeys, code) < 0;
     static readonly int[] MenuKeys = Array.ConvertAll(new[] { Key.W, Key.A, Key.S, Key.D, Key.UpArrow, Key.DownArrow, Key.LeftArrow, Key.RightArrow, Key.Delete }, k => (int)k);
 
-    /// <summary>F, Space, Enter or the player's own Use key.</summary>
+    /// <summary>Space, Enter, and in WASD mode F or the player's own Use key.</summary>
     public static bool AdvancePressed => Keys != null && (Keys.spaceKey.wasPressedThisFrame || Keys.enterKey.wasPressedThisFrame) || ConfirmPressed;
     /// <summary>Without Space, which is often still down from a fight (the death screen).</summary>
-    public static bool ConfirmPressed => Keys != null && Keys.fKey.wasPressedThisFrame || UseConfirms && Went(GameKey.Use);
+    public static bool ConfirmPressed => Keys != null && (ByMouse ? Keys.enterKey : Keys.fKey).wasPressedThisFrame || UseConfirms && Went(GameKey.Use);
     public static bool ClickPressed => MouseDevice != null && MouseDevice.leftButton.wasPressedThisFrame;
     public static bool CancelPressed => Keys != null && Keys.escapeKey.wasPressedThisFrame;
     /// <summary>Esc, while held (skipping the prologue).</summary>
@@ -106,6 +106,8 @@ public static class GameInput
     public static string InteractKey => Name(ByMouse ? GameKey.Walk : GameKey.Use);
     /// <summary>For the next line of a box.</summary>
     public static string ConfirmKey => ByMouse ? "Left click" : UseConfirms ? Name(GameKey.Use) : "F";
+    /// <summary>For the choice in a menu. A click does it in both modes.</summary>
+    public static string MenuKey => ByMouse ? "Enter" : "F";
     public static string BagKey => Name(GameKey.Bag);
     public static string StatsKey => Name(GameKey.Stats);
     public static string SkillsKey => Name(GameKey.Skills);
