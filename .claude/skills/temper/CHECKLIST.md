@@ -311,3 +311,15 @@ Tested by script in the editor on 2026-12-24 with a fast clock (results in `Tool
 
 ## Built game
 - [ ] A built .exe: a whole New Game to Ashford, with the smoke, water, tips and the blue screen
+
+## Controls: changeable keys, WASD and Mouse mode
+Tested by script in the editor on 2026-12-27 (plan and pictures in `Tools/Controls`).
+- [ ] A whole New Game in Mouse mode, with the wave lesson, fights and Old Gulper
+- [ ] The same in WASD: it must feel as before
+- [ ] Every key changed to something odd, then a talk, a shop, crafting, naming the hero and dying
+- [ ] Mouse mode in a crowd of enemies: clicked and held walking, held right click, dash and sprint
+- [ ] Clicking walkers, a chest behind a wall, items lying close together
+- [ ] Every tome as the basic attack, also Charge with the button held
+- [ ] Dragging fast between bag, hotbar, potion slots and worn gear; closing the bag in the middle of it
+- [ ] The smaller hotbar is easy to read and click at other window sizes
+- [ ] Alt+Tab with the walk or attack button held
