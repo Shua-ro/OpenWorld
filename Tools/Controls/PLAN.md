@@ -39,6 +39,15 @@ Design: the user's, confirmed 2026-12-27. WASD is the main mode, Mouse is like P
 
 The HUD bars were too big. Now 2/3 of the size, in three groups: potions left, hotbar in the middle, portal right (`Editor/ControlsHudBuilder.cs`). Pictures: `pictures/`.
 
+## Changed after the user's playtest (2026-12-27)
+
+- He faces the way he moves most, in both modes; on a diagonal he keeps facing as he does.
+- The bars are in the corners: potions bottom left, hotbar and portal bottom right, so the bottom centre takes walking clicks. The boss bar moved down into the free place.
+- Mouse mode has no F any more: things and talks go by left click, menus also by Enter. "Use what is near" is off its Keys page. WASD keeps F.
+- A hit doesn't push him or stop a skill while one runs. A tome pressed while he is pushed starts right after.
+
+These replace what the sections above say about them.
+
 ## Still to test by hand (meant for the Temper checklist)
 
 Tested by script in the editor on 2026-12-27: keys and swap, both modes, slots, tomes, potions, portal, Ashford, the clearing's tips.
