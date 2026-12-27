@@ -736,7 +736,7 @@ public class EldaShopScene : StoryScene, IClickable
         for (int i = 0; i < DarkSilences.Length; i++)
         {
             yield return Silence(DarkSilences[i]);
-            yield return i == 0 ? Say("Ashford_7b_Asleep") : i == 1 ? Say("Ashford_7b_Assassin") : Say("Ashford_7b_Sleep");
+            yield return Say(i == 0 ? "Ashford_7b_Asleep" : "Ashford_7b_Sleep");
         }
         yield return Silence(0.6f);
         sleeper.sprite = sleeperFrames[0];
@@ -755,7 +755,7 @@ public class EldaShopScene : StoryScene, IClickable
     }
 
     static readonly Color InTheDark = new Color(0.07f, 0.07f, 0.12f); // only a shape
-    static readonly float[] DarkSilences = { 0.8f, 1.3f, 1.4f };
+    static readonly float[] DarkSilences = { 0.8f, 1.4f };
 
     IEnumerator HeLiesDown(System.Action done)
     {
