@@ -1,19 +1,19 @@
-place: Ashford, the square
-time: First evening: the blocked word and the guard
+place: Elda's shop
+time: First evening: the tea and the small talk
 
-== Word
-You puzzled: (The truth, then. What's the worst an NPC can do?)
-You serious: From a ■■■■.
-Elda unimpressed: From a what?
-You puzzled: (I said "game." Why didn't it come out?)
-Elda cold: Who sent you?
+== Tea
+Elda polite_smile: You look cold. Drink.
+You serious: (In the game, her tea restores your health.)
 
-== Guard
-@mark turn
-Guard: Everything all right, miss?
-Elda polite_smile: Perfectly. He is lost.
-You serious: ...
+== Road
+Elda polite_smile: You have travelled far, I expect.
+You awkward: Pretty far.
+Elda sweet_smile: From the east. The east road is dreadful this season.
+You serious: Yeah. Dreadful.
 
-== Question
-Elda cold: I asked you a question.
-You serious: Nobody. I just got here.
+== Menu
+You deadpan: (Small talk. Just agree until she opens the shop menu.)
+
+== Skip
+@summary
+Narrator: Elda pretended not to hear you say her name. In her shop she locks the door behind your back, gives you tea and talks about the east road. You just agree.

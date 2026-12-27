@@ -6,8 +6,8 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Parts 5 to 8 (EldaShopScene) are placed by <see cref="PlaceInShop"/>, which Build Elda Shop calls.
-/// Tools > OpenWorld > Ashford > Build Story: Elda, the crowd's noise and the conversations of AshfordScene (parts 1 to 4) and GateScene (the end of part 8),
+/// Parts 3 to 8 (EldaShopScene) are placed by <see cref="PlaceInShop"/>, which Build Elda Shop calls.
+/// Tools > OpenWorld > Ashford > Build Story: Elda, the crowd's noise and the conversations of AshfordScene (parts 1 and 2) and GateScene (the end of part 8),
 /// all under "Ashford/Story". Build Town calls it too, so a rebuilt town keeps its story. Run Build Elda Art first if her pictures changed.
 /// The words are LOCKED in Ashford_Script.md: change them there first. Faces per line are chosen here (Tools/Redesign/Elda_Portrait_Handoff.md).
 /// </summary>
@@ -16,7 +16,7 @@ public static class AshfordStoryBuilder
     const string CrowdSound = "Assets/_Project/Resources/Sounds/Crowd.wav", Word = "\u25A0\u25A0\u25A0\u25A0"; // the word that won't come out
     const string PixelFont = "Assets/_Project/Fonts/Pixel/monogram (Pixel).asset", BlockFont = "Assets/_Project/Fonts/Pixel/Blocked Word.asset", Letters = "Assets/TextMesh Pro/Fonts/LiberationSans.ttf";
 
-    const string HerArt = "Assets/_Project/Art/Npc/Elda/", ScreenArt = "Assets/_Project/Art/World/LevelScreen/", ShopArt = "Assets/_Project/Art/World/EldaShop/", GateView = ShopArt + "Gate_View.png";
+    const string HerArt = "Assets/_Project/Art/Npc/Elda/", ScreenArt = "Assets/_Project/Art/World/LevelScreen/", ShopArt = "Assets/_Project/Art/World/EldaShop/", GateView = ShopArt + "Gate_View.png", LedgerCloseup = ShopArt + "Ledger_Closeup";
 
     // Part 8: where the townspeople stand aside, in the order of TownBuilder's Routes: which stop of their own way, and where they look.
     static readonly (string name, int stop, char look)[] Aside =
@@ -146,11 +146,6 @@ public static class AshfordStoryBuilder
         s.waitsAt = TownBuilder.At(22.7f, 9.45f); // left of her door, clear of the way in
         s.laneY = TownBuilder.At(0f, 9.75f).y;
 
-        // One of the two at the arch. Their sheets: front, left, right, back, three cells each.
-        s.guard = town.Find("People/Guard3_Old").GetComponent<GuardIdle>();
-        s.guardLeft = TownBuilder.Cells("People/Guard3_Old").Skip(3).Take(3).ToArray();
-        s.guardRight = TownBuilder.Cells("People/Guard3_Old").Skip(6).Take(3).ToArray();
-
         // The crooked lamp has a switch of its own.
         var crooked = town.Find("Things/Lamp_Crooked").gameObject;
         if (!crooked.TryGetComponent(out CrookedLamp lamp)) lamp = crooked.AddComponent<CrookedLamp>();
@@ -249,7 +244,7 @@ public static class AshfordStoryBuilder
         t.offset = new Vector2(0f, over);
     }
 
-    /// <summary>Parts 5 to 8: Elda, her poses, the tea and the words, in the finished room. counter = the group of its pieces.</summary>
+    /// <summary>Parts 3 to 8: Elda, her poses, the tea and the words, in the finished room. counter = the group of its pieces.</summary>
     internal static void PlaceInShop(Transform shop, ShopRoom room, Transform counter)
     {
         BlockedLetter();
@@ -336,6 +331,12 @@ public static class AshfordStoryBuilder
         s.drink = AssetDatabase.LoadAllAssetsAtPath(Drink).OfType<Sprite>().OrderBy(x => x.name).ToArray();
         s.floorCup = On(s.transform, "Cup_Floor", "Cup", At(8.05f, 4.5f), 0);
 
+        // Part 3: she writes in her ledger. The close shot of the page is a picture of its own; while there is none, only the writing is seen.
+        s.ledger = On(counter, "Ledger", "Ledger", At(12.45f, 4.55f), 5);
+        s.ledgerBlank = Thing("Ledger");
+        s.ledgerWritten = Thing("Ledger_Names");
+        s.ledgerFrames = LedgerFrames();
+
         // The notice hangs between the two lamps, over the counter: he reads it over the counter, from its end or from behind it.
         s.notice = TownBuilder.Picture(s.transform, "Notice", Thing("Notice"), At(13.188f, 2.55f), "FrontObjects", 1);
         QuestTargetOn(s.notice.gameObject, "Notice", 0.75f);
@@ -348,8 +349,8 @@ public static class AshfordStoryBuilder
         s.inHerHands.transform.localPosition = new Vector3(0f, 0.16f, 0f);
         s.inHerHands.transform.localScale = new Vector3(1f / Size, 1f / Size, 1f);
 
-        // 7b. The night
-        s.stone = TownBuilder.Picture(counter, "Stone", Thing("Stone"), At(12.55f, 4.35f), "Players", 4).transform; // beside her hand
+        // 6. The night
+        TownBuilder.Picture(counter, "Stone", Thing("Stone"), At(12.55f, 4.35f), "Players", 4); // beside her hand
         s.atLamps = new[] { At(14.5f, Behind), At(14.19f, Behind), At(12.19f, Behind), At(BesideCounter, Behind) };
         s.toChair = new[] { At(BesideCounter, 6.85f), At(7.94f, 6.85f) };
         s.sitting = EldaShopBuilder.Grid(HerArt + "Elda_Sit.png", 1, 1, feet)[0];
@@ -369,6 +370,17 @@ public static class AshfordStoryBuilder
         EldaArtBuilder.Slice(GateView, new() { ("Gate_View", new Rect(0, 0, 960, 540)) }, SpriteAlignment.Center, new Vector2(0.5f, 0.5f), ppu: 48);
         s.gateView = AssetDatabase.LoadAssetAtPath<Sprite>(GateView); // the real square, a picture from the game
 
+    }
+
+    // The 16 frames "Ledger_00_before.png" and on, in the folder LedgerCloseup. None there yet: an empty slot, and the scene leaves it out.
+    static Sprite[] LedgerFrames()
+    {
+        if (!System.IO.Directory.Exists(LedgerCloseup)) return new Sprite[0];
+        return System.IO.Directory.GetFiles(LedgerCloseup, "Ledger_*.png").Select(p => p.Replace('\\', '/')).OrderBy(p => p, System.StringComparer.Ordinal).Select(path =>
+        {
+            EldaArtBuilder.Slice(path, new() { (System.IO.Path.GetFileNameWithoutExtension(path), new Rect(0, 0, 960, 540)) }, SpriteAlignment.Center, new Vector2(0.5f, 0.5f), ppu: 48);
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }).ToArray();
     }
 
     // A place in the layout (feet, y down) as the root of somebody cut like the hero.

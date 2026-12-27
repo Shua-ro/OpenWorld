@@ -11,11 +11,11 @@ Clearing_Points | He spends his first points | WorldMap, night | the player | - 
 Clearing_Stone | The warp stone asks his name and takes him to Ashford | WorldMap, night | ClearingScene | - | Clearing_Done | Ashford_Square
 
 ## Ashford
-Ashford_Square | Well, bakery, crooked lamp. A memory of the day. Elda speaks to him | Village, night until Ashford_Day | AshfordScene | not Ashford_Day | Ashford_MetElda | Ashford_Tea
-Ashford_Tea | He follows her into her shop. Tea, then the lamp goes out | EldaShop, night until Ashford_Day | EldaShopScene | - | Ashford_LampOut | Ashford_Notice
+Ashford_Square | Well, bakery, crooked lamp. A memory of the day. Elda speaks to him and pretends she did not hear her name | Village, night until Ashford_Day | AshfordScene | not Ashford_Day | Ashford_MetElda | Ashford_Tea
+Ashford_Tea | He follows her into her shop. Tea and her ledger, then the lamp goes out | EldaShop, night until Ashford_Day | EldaShopScene | - | Ashford_LampOut | Ashford_Notice
 Ashford_Notice | The door is locked. He finds the notice on the wall | EldaShop, night until Ashford_Day | EldaShopScene | - | Ashford_ReadNotice | Ashford_Talk
-Ashford_Talk | The gate, the slimes, she takes the notice down | EldaShop, night until Ashford_Day | EldaShopScene | - | Ashford_ShopTalk | Ashford_Night
-Ashford_Night | They talk in the dark, he sleeps on her floor | EldaShop, night until Ashford_Day | EldaShopScene | - | Ashford_Slept | Ashford_Morning
+Ashford_Talk | The gate and the missing eight, she takes the notice down | EldaShop, night until Ashford_Day | EldaShopScene | - | Ashford_ShopTalk | Ashford_Night
+Ashford_Night | In the dark she asks about her name. He sleeps on her floor | EldaShop, night until Ashford_Day | EldaShopScene | - | Ashford_Slept | Ashford_Morning
 Ashford_Morning | It is day. She takes the sword and goes to the gate | EldaShop, night until Ashford_Day | EldaShopScene | - | Ashford_Dragged | Ashford_Gate
 Ashford_Gate | She waits at the gate. The guards, the quest on the blue screen | Village, by the clock | GateScene | - | Ashford_AtTheGate | Ashford_Inside
 Ashford_Inside | Inside the gate they talk while he walks | DGrade, by the clock | DungeonStory | - | Ashford_InsideTalk | Ashford_BossDoor

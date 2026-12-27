@@ -1,8 +1,23 @@
-place: Ashford, the square
-time: First evening: why she listens
+place: Elda's shop
+time: First evening: the lamp goes out. Locked: when he tries the door afterwards
 
-== Stone
-Elda cold: I know. I saw.
-Elda unimpressed: That stone has been dead for years. You walked out of it in your socks.
-Elda commanding: My shop. Now. Before you say that name again.
-You puzzled: (Was her name a secret? ...I skipped most of the story.)
+== Dull
+Elda polite_smile: You will find Ashford very dull, I am afraid.
+You half_smile: It's not bad. Watch the crooked lamp outside. Two flickers, then it dies.
+
+== Burns
+Elda unimpressed: That lamp has burned every night since I came h--
+
+== Cool
+You half_smile: Cool, right?
+Elda unimpressed: ...Delightful.
+
+== Touch
+Elda commanding: Do not touch anything.
+
+== Locked
+Elda unimpressed: It sticks. Leave it.
+
+== Skip
+@summary
+Narrator: You tell Elda the crooked lamp outside is about to go out. It does. She goes to the window and tells you not to touch anything.

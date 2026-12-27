@@ -10,51 +10,40 @@ Ashford_1_Lamp | You | 2 |
 Ashford_1_Memory | You | 1 | goes on by itself
 Ashford_1_Shock | You | 1 |
 
-## Ashford_2: Ashford, the square. First evening: Elda speaks to him from behind
+## Ashford_2: Ashford, the square. First evening: Elda speaks to him from behind and pretends she did not hear her name
 Ashford_2_Elda | Elda, You | 3 |
-Ashford_2_Name | You | 2 |
-Ashford_2_Cold | Elda, You | 2 |
+Ashford_2_Name | You | 1 |
+Ashford_2_Forgive | Elda, You | 5 |
 
-## Ashford_3: Ashford, the square. First evening: the blocked word and the guard
-Ashford_3_Word | You, Elda | 5 |
-Ashford_3_Guard | Guard, Elda, You | 3 |
-Ashford_3_Question | Elda, You | 2 |
+## Ashford_3: Elda's shop. First evening: the tea and the small talk
+Ashford_3_Tea | Elda, You | 2 |
+Ashford_3_Road | Elda, You | 4 |
+Ashford_3_Menu | You | 1 |
+Ashford_3_Skip | Narrator | 1 | skip text
 
-## Ashford_4: Ashford, the square. First evening: why she listens
-Ashford_4_Stone | Elda, You | 4 |
+## Ashford_4: Elda's shop. First evening: the lamp goes out. Locked: when he tries the door afterwards
+Ashford_4_Dull | Elda, You | 2 |
+Ashford_4_Burns | Elda | 1 |
+Ashford_4_Cool | You, Elda | 2 |
+Ashford_4_Touch | Elda | 1 |
+Ashford_4_Locked | Elda | 1 |
+Ashford_4_Skip | Narrator | 1 | skip text
 
-## Ashford_5: Elda's shop. First evening: the tea
-Ashford_5_Tea | Elda, You | 2 |
-Ashford_5_Poison | Elda, You | 10 |
+## Ashford_5: Elda's shop. First evening: the notice about the gate, and where he sleeps
+Ashford_5_Notice | Narrator | 1 |
+Ashford_5_Rank | You | 1 |
+Ashford_5_Wrote | Elda, You | 4 |
+Ashford_5_Safe | Elda, You | 4 |
+Ashford_5_Stay | Elda, You | 8 |
 Ashford_5_Skip | Narrator | 1 | skip text
 
-## Ashford_5b: Elda's shop. First evening: he proves it with the lamp. Locked: when he tries the door afterwards
-Ashford_5b_Prove | Elda, You | 2 |
-Ashford_5b_Burns | Elda | 1 |
-Ashford_5b_What | Elda, You | 3 |
-Ashford_5b_Case | Elda, You, Narrator | 4 |
-Ashford_5b_Touch | Elda | 1 |
-Ashford_5b_Locked | Elda, You | 2 |
-Ashford_5b_Skip | Narrator | 1 | skip text
-
-## Ashford_6: Elda's shop. First evening: he reads the notice about the gate
-Ashford_6_Notice | Narrator | 1 |
-Ashford_6_When | You, Elda | 2 |
-Ashford_6_Gate | Elda, You | 7 |
-Ashford_6_Bread | Elda | 1 |
+## Ashford_6: Elda's shop. The night in the dark, and the morning after
+Ashford_6_Hour | Narrator | 1 | dark
+Ashford_6_Asleep | Elda, You | 4 | dark
+Ashford_6_Heard | Elda, You | 5 | dark
+Ashford_6_Miss | Elda, You | 10 | dark
 Ashford_6_Skip | Narrator | 1 | skip text
-
-## Ashford_7: Elda's shop. First evening: slimes, and she takes the notice down
-Ashford_7_Slimes | You, Elda | 6 |
-Ashford_7_Safe | Elda, You | 4 |
-Ashford_7_Leave | Elda, You | 5 |
-
-## Ashford_7b: Elda's shop. The night in the dark, and the morning after
-Ashford_7b_Hour | Narrator | 1 | dark
-Ashford_7b_Asleep | Elda, You | 5 | dark
-Ashford_7b_Sleep | Elda, You | 3 | dark
-Ashford_7b_Skip | Narrator | 1 | skip text
-Ashford_7b_Morning | You, Elda | 2 |
+Ashford_6_Morning | You, Elda | 2 |
 
 ## Ashford_8: Elda's shop, then the gate of Ashford. The morning: she takes the sword. Then in front of the gate
 Ashford_8_Sword | You, Elda | 5 |
@@ -64,7 +53,7 @@ Ashford_8_Alone | You, Elda | 3 |
 
 ## Ashford_9: The dungeon behind the gate. Just inside, and at the door of the boss room
 Ashford_9_Entrance | You, Elda | 4 | subtitle, voiced
-Ashford_9_Door | Elda | 1 |
+Ashford_9_Door | Elda, You | 3 |
 
 ## Ashford_10: The boss room. After the video, over the start of the fight
 Ashford_10_Fight | You | 1 | subtitle, voiced

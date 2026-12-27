@@ -1,27 +1,42 @@
 place: Elda's shop
-time: First evening: he reads the notice about the gate
+time: The night in the dark, and the morning after
 
-== Notice
-Narrator: GATE OPEN. E RANK.
-   Beginners welcome. Party of eight leaves at dawn.
+== Hour
+@dark
+Narrator: An hour passes.
 
-== When
-You puzzled: When was this?
-Elda sad: Nine days ago. Leave it.
+== Asleep
+@dark
+Elda unimpressed: Are you asleep?
+You serious: Almost.
+Elda unimpressed: That stone has been dead for years. I watched you walk out of it.
+Elda cold: There is no east road. And the crowd was not too loud.
 
-== Gate
-Elda cold: You knew about the lamp. What do you know about that gate?
-You serious: It's a way into a dungeon. Monsters inside, and a master at the end.
-You serious: The colour shows the rank. F is the weakest, S is the strongest, and that one--
-Elda unimpressed: I did not ask for a lesson. Every child knows that.
-Elda commanding: I asked what is inside that one.
-You serious: ...
-Elda commanding: Answer me, if you wish to see the morning.
+== Heard
+@dark
+Elda cold: You said my name. Tell me where you heard it.
+You uneasy: (...She heard.)
+You serious: From a ■■■■.
+Elda unimpressed: From a what?
+You puzzled: (The word "game" won't come out.)
 
-== Bread
-Elda sad: The bakery still puts out bread for them. Eight loaves, every morning.
+== Miss
+@dark
+Elda commanding: Very well. That name does not leave this room.
+You serious: What do I call you, then?
+Elda unimpressed: "Miss". Like everyone else.
+Elda determined: At first light I am going into that gate. You will come, and you will show me what else you know.
+You awkward: And if I say no?
+Elda polite_smile: The door has been locked since you sat down.
+You shocked: (NPCs don't do that.)
+Elda polite_smile: Good night, then.
+You serious: (Answers wait at the end.)
+You sorrow: (I never did see the end.)
 
-# covers parts 6 and 7
 == Skip
 @summary
-Narrator: Eight people went into the gate nine days ago. None came back. Its colour says E Rank, but you know the boss is D Rank. One of them had asked Elda if it was safe, and she said yes. So she is going in at first light.
+Narrator: In the dark Elda says she did hear her name, and asks where you learned it. The word will not come out. At first light she is going into the gate, and you must come along. The door has been locked since you sat down.
+
+== Morning
+You puzzled: Did you stay in that chair all night?
+Elda unimpressed: Drink your tea.

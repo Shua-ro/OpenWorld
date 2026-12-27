@@ -1,5 +1,5 @@
 place: Ashford, the square
-time: First evening: Elda speaks to him from behind
+time: First evening: Elda speaks to him from behind and pretends she did not hear her name
 
 == Elda
 Elda? polite_smile: You must be new here.
@@ -8,8 +8,10 @@ Elda? polite_smile: You look at this square as though you have lost something in
 
 == Name
 You stunned: Elda...?
-You serious: (Elda. The shopkeeper. Of course she's here.)
 
-== Cold
-Elda cold: Where did you hear that name?
-You uneasy: (She's never made that face before.)
+== Forgive
+Elda polite_smile: Forgive me, the crowd is terribly loud. Did you say something?
+You awkward: No. Nothing.
+You puzzled: (She didn't hear her own name. Good, because I have no way to explain how I know it.)
+Elda polite_smile: You have no shoes. Come. I will not have a guest standing in the street in his socks.
+You half_smile: (Free stuff already? She was never this nice.)

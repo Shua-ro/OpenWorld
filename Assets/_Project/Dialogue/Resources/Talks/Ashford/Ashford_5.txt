@@ -1,22 +1,35 @@
 place: Elda's shop
-time: First evening: the tea
+time: First evening: the notice about the gate, and where he sleeps
 
-== Tea
-Elda polite_smile: You look cold. Drink.
-You serious: (In the game, her tea restores your health.)
+== Notice
+Narrator: GATE OPEN. E RANK.
+   Beginners welcome. Party of eight leaves at dawn.
 
-== Poison
-Elda polite_smile: How is it?
-You disgust: Bitter.
-Elda sweet_smile: That would be the poison.
-You deadpan: (She's insane.)
-Elda cold: You have until morning, and I have the antidote. Where did you hear that name?
-You awkward: The stone outside. It showed me.
-Elda unimpressed: I sell stones. They do not talk.
-You serious: Fine. I know you. You've never met me. I'd tell you how, but the word won't come out.
-Elda unimpressed: You are dying, and that is your answer?
-You serious: I'm telling the truth.
+== Rank
+You puzzled: E Rank? That gate's D. The boss is, anyway.
+
+== Wrote
+Elda unimpressed: You are mistaken. I saw the colour myself. I wrote that notice.
+You serious: Then your party's in trouble. When did they leave?
+Elda sad: Nine days ago.
+Elda sad: The bakery still puts out bread for them. Eight loaves, every morning.
+
+== Safe
+Elda sad: One of them asked me if it was safe.
+Elda sad: I said yes.
+You serious: You went by the colour. Anyone would.
+Elda sad: They went by me.
+
+== Stay
+Elda unimpressed: It is late. Tell me where you are lodging.
+You awkward: ...
+Elda commanding: Then you will stay here.
+You puzzled: Where's the bed?
+Elda unimpressed: This is a shop.
+You deadpan: So... the floor.
+Elda polite_smile: I will find you a blanket.
+You deadpan: (In the game, you just slept and woke up with full health. Nobody mentioned the floor.)
 
 == Skip
 @summary
-Narrator: Elda locks the door and gives you tea. Then she says it was poisoned. You get the antidote if you tell her where you heard her name. You can't explain it.
+Narrator: The notice says the gate is E Rank, but you know its boss is D Rank. The eight who went in nine days ago are still missing. One of them had asked Elda if it was safe, and she said yes. She takes the notice down, and you are to sleep on her floor.

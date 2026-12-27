@@ -5,19 +5,20 @@ using System.Linq;
 using UnityEngine;
 
 /// <summary>
-/// The first story scene in Ashford, parts 1 to 4 of Ashford_Script.md. He strolls from the warp stone into the square: the player walks,
+/// The first story scene in Ashford, parts 1 and 2 of Ashford_Script.md. He strolls from the warp stone into the square: the player walks,
 /// slowly, and nothing else. The well, the bakery and the crooked lamp give him a thought each, in any order. After the third he sees the
 /// square as he remembers it, by day and full of people; then it is night again, empty, and Elda stands behind him.
-/// At the end she walks ahead to her shop and waits beside the door, and the player walks there himself, still slowly.
+/// Her name slips out of him and she acts as if
+/// she had not heard it. At the end she walks ahead to her shop and waits beside the door, and the player walks there himself, still slowly.
 /// It plays once, on the evening he arrives from the clearing; the flag <see cref="Met"/> is set when she has said her last word. Every thought has a flag of
 /// its own, so a game closed halfway goes on with what is missing. Saves that know Ashford by day never get it.
 /// The words are in Dialogue/Ashford_*, everything is placed by Tools > OpenWorld > Ashford > Build Story.
 ///
-/// Behind the shop's door <see cref="EldaShopScene"/> goes on with part 5.
+/// Behind the shop's door <see cref="EldaShopScene"/> goes on with part 3.
 /// </summary>
 public class AshfordScene : StoryScene
 {
-    /// <summary>Parts 1 to 4 are over: she told him to come to her shop. From now on her door is open, she waits beside it, and part 5 waits behind it.</summary>
+    /// <summary>Parts 1 and 2 are over: she told him to come to her shop. From now on her door is open, she waits beside it, and part 3 waits behind it.</summary>
     public const string Met = "Ashford_MetElda";
 
     [Serializable]
@@ -39,16 +40,12 @@ public class AshfordScene : StoryScene
     public NpcSprite elda;
     [Tooltip("Four rows of six steps: down, left, right, up.")]
     public Sprite[] steps;
-    public float behindHim = 1.4f, closeToHim = 1.05f;
+    public float behindHim = 1.4f;
     [Tooltip("Beside the shop's door, not in front of it.")]
     public Vector2 waitsAt;
     [Tooltip("The height of the free way along the houses, from one end of the square to her shop.")]
     public float laneY;
     public float herPace = 2.1f;
-
-    [Header("3. The guard who looks over")]
-    public GuardIdle guard;
-    public Sprite[] guardLeft, guardRight; // stand, breath, blink
 
     public CrowdNoise crowd;
     public Town town;
@@ -63,7 +60,6 @@ public class AshfordScene : StoryScene
     [Header("Words")]
 
     static float Feet => 0.4375f * Hero.transform.localScale.y; // his root is this far over them
-    const float Stride = 28f / 48f, StepSeconds = 0.12f; // her walk: ground in one round of six
 
     bool mine; // Running is for all story scenes, and GateScene is in this zone too
 
@@ -80,7 +76,7 @@ public class AshfordScene : StoryScene
         mine = Due || WaitsAtShop;
         if (!mine) return;
         Running = true; // before the screen fades in
-        if (Due) Talks.Prepare("Ashford_1", "Ashford_2", "Ashford_3", "Ashford_4");
+        if (Due) Talks.Prepare("Ashford_1", "Ashford_2");
         townspeople = FindObjectsByType<Townsperson>().Where(p => p.name == "Sprite").Select(p => p.transform.parent.gameObject).ToArray();
         if (Due && Missing() == 0) ShowTownspeople(false);
     }
@@ -162,21 +158,8 @@ public class AshfordScene : StoryScene
         Hero.Movement.Face(ToHer);
         yield return Wait(0.9f);
         yield return Say("Ashford_2_Name");
-        yield return Wait(1f);
-        yield return StepClose();
-        yield return Wait(0.35f);
-        yield return Say("Ashford_2_Cold");
-        yield return Wait(0.7f);
-
-        // 3. The blocked word
-        yield return Say("Ashford_3_Word");
-        yield return Wait(0.5f);
-        yield return TheGuard();
-        yield return Say("Ashford_3_Question");
-        yield return Wait(1f);
-
-        // 4. Why she listens
-        yield return Say("Ashford_4_Stone");
+        yield return Silence(1.4f); // a beat: her smile does not move
+        yield return Say("Ashford_2_Forgive");
         yield return Wait(0.3f);
     }
 
@@ -285,28 +268,6 @@ public class AshfordScene : StoryScene
             taken.Add(one.transform.position);
         }
     }
-
-    IEnumerator TheGuard()
-    {
-        var usual = new[] { guard.stand, guard.breath, guard.blink };
-        Vector2 toHim = guard.transform.position - Her.position;
-        Turn(toHim.x > 0f ? guardLeft : guardRight);
-        yield return Wait(0.7f);
-        yield return Say("Ashford_3_Guard", mark =>
-        {
-            if (mark != "turn") return;
-            elda.look = toHim;
-            Hero.Movement.Face(guard.transform.position - Hero.transform.position);
-        }, guard.transform);
-        yield return Wait(0.3f);
-        Turn(usual);
-        yield return Wait(0.35f);
-        elda.look = -ToHer; // and her smile is gone
-        Hero.Movement.Face(ToHer);
-        yield return Wait(0.35f);
-    }
-
-    void Turn(Sprite[] cells) { guard.stand = cells[0]; guard.breath = cells[1]; guard.blink = cells[2]; }
 
     // She walks ahead, and while she goes the people are back. He may follow as soon as she has a start.
     IEnumerator SheGoesAhead()
@@ -467,21 +428,6 @@ public class AshfordScene : StoryScene
     }
 
     // ------------------------------------------------------------ her
-
-    IEnumerator StepClose()
-    {
-        Vector2 to = HisFeet + ToHer.normalized * closeToHim;
-        int row = to.x < Her.position.x ? 1 : 2;
-        elda.look = to - (Vector2)Her.position;
-        Sfx.Play(Zones.StepSound, 0.5f);
-        for (float t = 0f; (Vector2)Her.position != to; t += Time.unscaledDeltaTime)
-        {
-            Pose(steps[row * 6 + (int)(t / StepSeconds) % 6]);
-            Her.position = Vector2.MoveTowards(Her.position, to, Stride * Her.localScale.y / (6f * StepSeconds) * Time.unscaledDeltaTime);
-            yield return null;
-        }
-        Pose(null);
-    }
 
     void Pose(Sprite cell) => elda.pose = cell;
 }

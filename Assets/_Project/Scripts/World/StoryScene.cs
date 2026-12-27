@@ -177,8 +177,13 @@ public abstract class StoryScene : MonoBehaviour
 
     /// <summary>What he sees for a moment: a picture over the whole screen, softly in and out. seconds = how long it stands still.</summary>
     protected IEnumerator Glimpse(Sprite view, float seconds, float fade = 0.6f)
+        => view == null ? Film(null, null, fade) : Film(new[] { view }, new[] { fade * 2f + seconds }, fade);
+
+    /// <summary>Like <see cref="Glimpse"/>, with pictures that follow each other without a blend. seconds: how long each one stands,
+    /// the fades included. No pictures: nothing happens.</summary>
+    protected IEnumerator Film(Sprite[] frames, float[] seconds, float fade = 0.6f)
     {
-        if (view == null) yield break;
+        if (frames == null || frames.Length == 0) yield break;
         var canvas = new GameObject("Glimpse").AddComponent<Canvas>();
         glimpse = canvas.gameObject;
         canvas.transform.SetParent(transform, false); // gone with the scene, whatever happens
@@ -186,13 +191,21 @@ public abstract class StoryScene : MonoBehaviour
         canvas.sortingOrder = 300; // over the HUD, under the tips and the black of ScreenFade
         var picture = new GameObject("View").AddComponent<Image>();
         picture.transform.SetParent(canvas.transform, false);
-        picture.sprite = view;
+        picture.sprite = frames[0];
         picture.raycastTarget = false;
         var fit = picture.gameObject.AddComponent<AspectRatioFitter>();
-        fit.aspectRatio = view.rect.width / view.rect.height;
+        fit.aspectRatio = frames[0].rect.width / frames[0].rect.height;
         fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
-        for (float t = 0f, all = fade * 2f + seconds; t < all; t += Time.unscaledDeltaTime)
+        float all = 0f;
+        foreach (float one in seconds) all += one;
+        int shown = 0;
+        for (float t = 0f, next = seconds[0]; t < all; t += Time.unscaledDeltaTime)
         {
+            while (t >= next && shown < frames.Length - 1)
+            {
+                picture.sprite = frames[++shown];
+                next += seconds[shown];
+            }
             picture.color = new Color(1f, 1f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.Min(t, all - t) / fade));
             yield return null;
         }

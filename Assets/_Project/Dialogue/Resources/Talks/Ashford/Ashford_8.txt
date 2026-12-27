@@ -4,9 +4,9 @@ time: The morning: she takes the sword. Then in front of the gate
 == Sword
 You uneasy: (She's really going.)
 You awkward: Good luck.
-Elda teasing: You could come along.
+Elda commanding: You are coming along.
 You puzzled: To fight?
-Elda teasing: To cheer for me. Or you may stay here and drink more of my tea.
+Elda determined: To show me what you know.
 
 == Gate
 You uneasy: Are you sure you want us to go in there?

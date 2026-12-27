@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Tools > OpenWorld > Ashford > Build Elda Shop: the zone EldaShop, her shop from the inside, from the approved art in
-/// Art/World/EldaShop, and parts 5 to 8 of the story in it (AshfordStoryBuilder.PlaceInShop). It also puts the door into town.
+/// Art/World/EldaShop, and parts 3 to 8 of the story in it (AshfordStoryBuilder.PlaceInShop). It also puts the door into town.
 /// Safe to run again: it replaces everything in the scene. All numbers are those of Tools/Redesign/Elda_Shop/LAYOUT.md, in tiles,
 /// x right and y DOWN from the top left; At() turns them into the world. A position is the foot of the piece.
 /// </summary>
