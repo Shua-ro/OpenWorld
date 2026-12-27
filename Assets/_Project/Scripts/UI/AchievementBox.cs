@@ -30,7 +30,7 @@ public static class AchievementBox
         Write(card, "Achievement Unlocked", 20f, High / 2f - 6f, Small);
         Write(card, name, 27f, High / 2f + 26f, Color.white);
 
-        Sfx.Play(Sound.Learn);
+        Sfx.Play(Sound.Achievement);
         for (float t = 0f; t < Slide + Stays + Slide && root != null; t += Mathf.Min(Time.unscaledDeltaTime, 0.05f))
         {
             scaler.scaleFactor = Screen.height / 1080f;

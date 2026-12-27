@@ -202,6 +202,52 @@ HALL = {"LevelUp": (.55, 3.2)}   # echo: how much, how long. These are stereo.
 SEED = {"LevelUp": "LevelUpA"}   # which random choir sings: this one was chosen by ear
 TAIL = 1.3   # seconds added for it
 
+# ---- the quiet after Old Gulper (Ashford part 11): these three are built by hand, not from a list of layers
+
+LOOP = 20.0   # seconds of CaveAir
+SEAM = 3.0    # the end that is laid over the beginning
+
+def cave_air(v=0):
+    """Room tone: low moving air. Made longer than the loop, then folded onto itself."""
+    rng, n, s = random.Random("CaveAir"), int(LOOP * RATE), int(SEAM * RATE)
+    long = LOOP + SEAM
+    dry = render([noise([(0, 1), (long, 1)], low=260, high=50),
+                  noise([(0, .16), (long, .16)], low=900, high=280)], 1, rng)[:n + s]
+    body = dry[:n]
+    for i in range(s):
+        p = i / s
+        body[i] = dry[i] * math.sqrt(p) + dry[n + i] * math.sqrt(1 - p)
+    # it breathes a little: whole numbers of waves in one loop, so the seam fits
+    body = [v * (1 + .16 * math.sin(2 * math.pi * 2 * i / n) + .10 * math.sin(2 * math.pi * 5 * i / n + 1.7))
+            for i, v in enumerate(body)]
+    # finished with a run-up from the end, so the filter in finish() has settled when the loop begins
+    target = -46 + LOUDER
+    done = finish(body[-RATE:] + body, target, loops=True)
+    return done[RATE:]
+
+# take: (pitch of the drop, seconds until the pitch is reached, a second small drop after this long or 0)
+DRIPS = [(1250, .030, 0), (980, .038, 0), (1560, .022, .13), (820, .045, .19)]
+
+def drip(v):
+    pitch, rise, again = DRIPS[v]
+    rng = random.Random(f"Drip{v}")
+    layers = []
+    for at, p, loud in [(0, pitch, 1)] + ([(again, pitch * 1.32, .35)] if again else []):
+        layers += [tone([(0, p * .62), (rise, p * 1.25), (.1, p * 1.32)], hit(loud, .09, .003), "sine", 9000, at),
+                   noise(hit(loud * .22, .008, .001), low=6000, high=1800, at=at)]
+    dry = render(layers, 1, rng) + [0.0] * int(1.9 * RATE)
+    return finish(hall(dry, .75, 1.9, rng), -35 + LOUDER)
+
+def achievement(v=0):
+    """A soft pop, then two clean notes a fifth apart. No noise, no choir, no struck metal."""
+    E6, B6 = 1318.5, 1975.5
+    ring = lambda peak, length: [(0, 0), (.006, peak), (.07, peak * .7), (length * .45, peak * .3), (length, 0)]
+    layers = [tone([(0, 420), (.05, 880)], hit(.5, .07, .004), "sine"),
+              tone(E6, ring(.55, .38), "sine", 12000, .06), tone(E6 * 2, ring(.09, .2), "sine", 12000, .06),
+              tone(B6, ring(.7, 1.05), "sine", 14000, .17), tone(B6 * 2, ring(.08, .45), "sine", 16000, .17),
+              tone(B6 * 1.003, ring(.18, 1.05), "sine", 14000, .17)]   # a very slow shimmer
+    return finish(render(layers, 1, random.Random("Achievement")), -24 + LOUDER)
+
 SOUNDS = {
  "Swing": ("Sword", "Every sword swing", -30, 3, lambda r: [
     noise(swell(1, .02, .09), low=[(0, 1500), (.02, 3000), (.11, 900)], high=500, grain=14000)]),
@@ -394,7 +440,13 @@ SOUNDS = {
  "Page": ("Story", "The ledger: a cover and paper", -28, 1, lambda r: [
     noise(swell(.5, .08, .12), low=[(0, 2500), (.2, 6000)], high=900, grain=9000),
     noise(hit(.7, .06), low=[(0, 1800), (.06, 500)], at=.2), tone([(0, 170), (.06, 100)], hit(.6, .08), "triangle", 900, .2)]),
+ "CaveAir": ("After the boss", "The quiet cave, round and round", -46, 1, cave_air),
+ "Drip": ("After the boss", "Water drips now and then", -35, len(DRIPS), drip),
+ "Achievement": ("After the boss", "The achievement card slides in", -24, 1, achievement),
 }
+
+# These are made whole by their function, loudness and all.
+WHOLE = {"CaveAir", "Drip", "Achievement"}
 
 # These play round and round: the last seconds are laid over the first ones, so no seam is heard.
 LOOPS = {"Crowd": 1.0}
@@ -415,7 +467,9 @@ def take(job):
     name, v = job
     group, when, target, variants, recipe = SOUNDS[name]
     speed = 1 + (v - (variants - 1) / 2) * .05   # the takes differ a little in pitch too
-    if name in HALL:
+    if name in WHOLE:
+        sides = [recipe(v)]
+    elif name in HALL:
         sides, seed = [], SEED.get(name, name)
         for side in "LR": # slightly other voices and echoes left and right
             other = random.Random(seed + side)

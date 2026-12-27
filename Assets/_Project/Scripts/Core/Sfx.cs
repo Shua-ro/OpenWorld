@@ -17,6 +17,7 @@ public enum Sound
     Door, Lock, Punch, Slam, Rummage, Steel, Pour, Sip, Cup, Page,
     BossDoor,
     BossRoar, BossInhale, BossChomp, BossGeyser,
+    CaveAir, Drip, Achievement,
 }
 
 /// <summary>
@@ -37,7 +38,7 @@ public class Sfx : MonoBehaviour
     {
         Sound.Swing, Sound.HeavySwing, Sound.Hit, Sound.Crit, Sound.EnemyDeath, Sound.Hurt, Sound.Dash,
         Sound.StepGrass, Sound.StepStone, Sound.BossHit, Sound.BossWarn, Sound.BossLand, Sound.Splat, Sound.BossGeyser,
-        Sound.VoiceElda, Sound.VoiceHero, Sound.VoiceOther,
+        Sound.VoiceElda, Sound.VoiceHero, Sound.VoiceOther, Sound.Drip,
     };
 
     class Voice
@@ -55,6 +56,8 @@ public class Sfx : MonoBehaviour
     readonly Voice[] voices = new Voice[Voices];
     float loud = 1f, loudGoal = 1f; // everything but the recorded lines, see Quiet
     float words; // seconds of the line itself
+    AudioSource air; // the one sound that goes round and round, see Air
+    float airShare, airGoal, airSeconds = 1f;
     readonly Voice spoken = new Voice(); // a recorded line has a place of its own: no hit or step may cut it off
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -99,6 +102,10 @@ public class Sfx : MonoBehaviour
         spoken.source = gameObject.AddComponent<AudioSource>();
         spoken.source.playOnAwake = false;
         spoken.source.spatialBlend = 0f;
+        air = gameObject.AddComponent<AudioSource>();
+        air.playOnAwake = false;
+        air.spatialBlend = 0f;
+        air.loop = true;
     }
 
     /// <summary>Play a sound. <paramref name="volume"/> below 1 makes this one softer.</summary>
@@ -113,6 +120,27 @@ public class Sfx : MonoBehaviour
         if (instance == null) return;
         foreach (var v in instance.voices)
             if (v.sound == sound && v.source.isPlaying && v.fade <= 0f) v.fade = FadeTime;
+    }
+
+    /// <summary>A sound that goes round and round, coming in over so many seconds. Only one at a time: <see cref="AirOff"/> ends it.</summary>
+    public static void Air(Sound sound, float seconds)
+    {
+        if (instance == null) return;
+        var takes = instance.clips[(int)sound];
+        if (takes.Length == 0) return;
+        instance.air.clip = takes[0];
+        instance.air.volume = 0f;
+        instance.airShare = 0f;
+        instance.airGoal = 1f;
+        instance.airSeconds = Mathf.Max(seconds, 0.01f);
+        instance.air.Play();
+    }
+
+    public static void AirOff(float seconds)
+    {
+        if (instance == null) return;
+        instance.airGoal = 0f;
+        instance.airSeconds = Mathf.Max(seconds, 0.01f);
     }
 
     /// <summary>All sounds but the recorded lines go down, or come back.</summary>
@@ -207,6 +235,10 @@ public class Sfx : MonoBehaviour
             Fade(v, loud);
         }
         Fade(spoken, 1f);
+        if (!air.isPlaying) return;
+        airShare = Mathf.MoveTowards(airShare, airGoal, Time.unscaledDeltaTime / airSeconds);
+        air.volume = airShare * loud;
+        if (airShare <= 0f && airGoal <= 0f) air.Stop();
     }
 
     static void Fade(Voice v, float loud)

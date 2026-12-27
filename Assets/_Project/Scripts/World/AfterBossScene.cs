@@ -32,6 +32,7 @@ public class AfterBossScene : StoryScene
 
     Transform lensSpot; // what the camera follows while she is there
     bool playing; // Running is for all story scenes
+    Coroutine drips;
 
     Transform Her => elda.transform.parent; // elda is only the picture
 
@@ -84,6 +85,8 @@ public class AfterBossScene : StoryScene
         elda.look = Vector2.up;
         Her.gameObject.SetActive(true);
         Hero.Movement.Face(inDoor - (Vector2)Hero.transform.position);
+        Sfx.Air(Sound.CaveAir, 2.5f); // the small sounds of the quiet, from the opening door to the black
+        drips = StartCoroutine(Drips());
         yield return room.OpenDoor();
         yield return Wait(1f);
         lensSpot = new GameObject("CameraSpot").transform;
@@ -129,7 +132,7 @@ public class AfterBossScene : StoryScene
         {
             int n = (int)(t / StepSeconds);
             elda.pose = steps[n % steps.Length];
-            if (n / 3 > heard) { heard = n / 3; Sfx.Play(Zones.StepSound, 0.5f); }
+            if (n / 3 > heard) { heard = n / 3; Sfx.Play(Zones.StepSound, StepLoudness()); }
             Her.position = Vector2.MoveTowards(Her.position, to, Stride * Her.localScale.y / (6f * StepSeconds) * Time.unscaledDeltaTime);
             if (lensToo) lensSpot.position = Her.position + Vector3.up * LensOver;
             yield return null;
@@ -137,10 +140,37 @@ public class AfterBossScene : StoryScene
         elda.pose = null;
     }
 
+    // Quieter with every step away from the door.
+    float StepLoudness()
+    {
+        float gone = Mathf.Clamp01(Vector2.Distance(inDoor, Her.position) / Vector2.Distance(inDoor, goneAt));
+        return Mathf.Pow(1f - gone, 1.5f) * 0.95f + 0.05f;
+    }
+
+    // Now and then, never in a beat.
+    IEnumerator Drips()
+    {
+        yield return new WaitForSecondsRealtime(2.5f);
+        while (true)
+        {
+            Sfx.Play(Sound.Drip);
+            yield return new WaitForSecondsRealtime(Random.Range(2.2f, 5.5f));
+        }
+    }
+
+    void Hush(float seconds)
+    {
+        if (drips != null) StopCoroutine(drips);
+        drips = null;
+        Sfx.AirOff(seconds);
+    }
+
     // Whatever happened before: she is gone, the door is open, he has control in the room.
     IEnumerator Finish()
     {
+        Hush(1.2f);
         yield return ScreenFade.To(1f, 1.2f);
+        Sfx.Stop(Sound.Drip);
         screenBox.Hide();
         Her.gameObject.SetActive(false);
         room.HoldDoor(false);
@@ -179,6 +209,9 @@ public class AfterBossScene : StoryScene
     void OnDestroy()
     {
         room.Beaten -= OnBeaten;
-        if (playing) GiveBack();
+        if (!playing) return;
+        Hush(0.3f); // left in the middle
+        Sfx.Stop(Sound.Drip);
+        GiveBack();
     }
 }
