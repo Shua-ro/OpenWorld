@@ -4,12 +4,12 @@ using UnityEngine;
 
 /// <summary>
 /// Small Elda, standing in the world, wears the face her portrait shows (Tools/Redesign/Elda_Chibi_Faces/BRIEF.md).
-/// Works in every talk by itself. Only her plain standing pictures are swapped: walking, the sword, sitting and every
+/// Works in every talk by itself. A portrait only changes her face, never which way she stands. Only her plain standing pictures are swapped: walking, the sword, sitting and every
 /// other pose keep their own faces. The sprites are cut by Tools > OpenWorld > Build Elda Small Faces.
 /// </summary>
 public static class SmallFaces
 {
-    const string Who = "Elda", TurnedAway = "hidden_back";
+    const string Who = "Elda", Tears = "hidden_tears";
 
     // The one table: portrait → small face. A portrait that isn't here leaves her as she is.
     static readonly Dictionary<string, string> Table = new()
@@ -23,6 +23,7 @@ public static class SmallFaces
         { "upset", "upset" },
         { "hidden_turned", "shadow" }, { "hidden_shadow", "shadow" },
         { "hidden_tears", "tears" },
+        { "hidden_back", "shadow" }, // seen from behind there is no face, and those pictures stay
     };
 
     static Dictionary<string, Sprite> sprites;
@@ -46,22 +47,19 @@ public static class SmallFaces
         return face != null ? face.name.Substring(Who.Length + 1) : null;
     }
 
-    /// <summary>What to show in place of this standing picture. kept: a face a story scene holds on to, whatever the portrait says.
-    /// back: her three pictures from behind, for when nobody turns her.</summary>
-    public static Sprite Over(Sprite usual, string kept, bool turnedByScene, Sprite[] back, int frame, ref bool flip)
+    /// <summary>What to show in place of this standing picture. kept: a face a story scene holds on to until it lets go, whatever the
+    /// portrait says and whether a talk is open. Only her tears still show, while their line is up.</summary>
+    public static Sprite Over(Sprite usual, string kept)
     {
-        string portrait = usual != null && kept == null ? Portrait() : null;
-        if (usual == null || kept == null && portrait == null || !Standing(usual.name, out string view, out int i)) return usual;
-        if (kept == null && portrait == TurnedAway)
-        {
-            // Where a scene has turned her, she stays turned.
-            if (turnedByScene || back == null || frame >= back.Length) return usual;
-            flip = false;
-            return back[frame];
-        }
+        if (usual == null) return null;
         string face = kept;
-        if (face == null && !Table.TryGetValue(portrait, out face)) return usual;
-        return Find($"Elda_{face}_{view}_{i}") ?? usual;
+        if (face == null)
+        {
+            string portrait = Portrait();
+            if (portrait == null || !Table.TryGetValue(portrait, out face)) return usual;
+        }
+        else if (DialogueSystem.Instance != null && DialogueSystem.Instance.IsOpen && Portrait() == Tears) face = "tears";
+        return Standing(usual.name, out string view, out int i) ? Find($"Elda_{face}_{view}_{i}") ?? usual : usual;
     }
 
     // "Elda_front_0" and "Elda_side_2" of Elda.png, or the standing cells of Elda_Walk.png (rows of 9: down, left, right, up).

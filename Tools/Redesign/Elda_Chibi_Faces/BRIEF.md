@@ -1,6 +1,6 @@
 # Elda's small faces: build brief
 
-**Approved by the user 2026-12-27**, with one fix: the mouth of "upset", redrawn the same day (`Upset_Old_New.png`). In the game since 2026-12-27 (`Scripts/Dialogue/SmallFaces.cs`, Tools > OpenWorld > Build Elda Small Faces). Where a story scene turns her, `hidden_back` leaves her turned as she is.
+**Approved by the user 2026-12-27**, with one fix: the mouth of "upset", redrawn the same day (`Upset_Old_New.png`). In the game since 2026-12-27 (`Scripts/Dialogue/SmallFaces.cs`, Tools > OpenWorld > Build Elda Small Faces). A portrait only changes her face, never which way she stands.
 Goal: while a portrait shows, the small Elda standing in the world wears the matching face.
 
 ## File

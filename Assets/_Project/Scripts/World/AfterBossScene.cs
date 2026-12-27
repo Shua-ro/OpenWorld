@@ -99,10 +99,14 @@ public class AfterBossScene : StoryScene
         Hero.Movement.Face(Vector2.down);
         yield return Wait(0.6f);
 
-        yield return Say("Ashford_11_Door", mark => { if (mark == "turn") elda.look = Vector2.right; });
+        yield return Say("Ashford_11_Door", mark =>
+        {
+            if (mark != "turn") return;
+            elda.look = Vector2.right;
+            elda.keepsFace = "shadow"; // from here her eyes stay hidden until she is gone, also as she walks
+        });
         yield return Silence(2.5f);
         yield return Say("Ashford_11_Answer");
-        elda.keepsFace = "shadow"; // after the tears her eyes stay hidden until she is gone, also as she walks
         yield return Wait(0.5f);
         yield return SheWalks(stopsAt, lensToo: true);
         yield return Wait(0.5f);

@@ -333,3 +333,6 @@ Played by script in the editor on 2026-12-27: once from the win to control, once
 - [ ] Standing on loot when the scene begins or ends: it is picked up once, after the fade
 - [ ] After the fade: "New title", then Elda's affinity; the sub quest is gone from the list
 - [ ] The popup and the blue screen at other window sizes
+- [ ] Sounds, by ear: cave air and drips from the opening door to the black, her steps fade as she leaves, the chime with the card; all follow the volume setting and stop if the scene is left
+- [ ] Elda's eyes stay in shadow from "And if I had?" until she is gone (tears at "I know that."), also while clicking fast through the talks
+- [ ] Small faces in her other talks (village, shop, gate, dungeon): they match the portrait and are gone when the talk is over
