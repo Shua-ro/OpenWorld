@@ -19,7 +19,7 @@ public class PlayerInteractor : MonoBehaviour
 
     Collider2D area;
     Collider2D nearbyNpc;
-    readonly List<ItemPickup> waiting = new(); // in reach, but they need F
+    readonly List<ItemPickup> waiting = new(); // in reach, but they need F, or a scene plays
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() { KeyTarget = null; instance = null; }
@@ -37,7 +37,7 @@ public class PlayerInteractor : MonoBehaviour
 
         ItemPickup pickup = other.GetComponent<ItemPickup>();
         if (pickup == null || pickup.IsTaken || HotbarManager.Instance == null) return;
-        if (!pickup.NeedsKey) PickUp(pickup);
+        if (!pickup.NeedsKey && !StoryScene.Running) PickUp(pickup); // in a scene he only walks past it
         else if (!waiting.Contains(pickup)) waiting.Add(pickup);
     }
 
@@ -95,6 +95,7 @@ public class PlayerInteractor : MonoBehaviour
         if (waiting.Count == 0 || HotbarManager.Instance == null || Chest.HeroIsAtOne || Waypoint.HeroIsOnOne) return; // F is theirs
 
         waiting.RemoveAll(p => p == null || p.IsTaken);
+        if (waiting.Find(p => !p.NeedsKey) is { } passed) { waiting.Remove(passed); PickUp(passed); } // he still stands on it after a scene
         float nearest = float.MaxValue;
         foreach (var pickup in waiting)
         {

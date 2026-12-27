@@ -43,7 +43,7 @@ public static class AshfordStoryBuilder
         Debug.Log("[Ashford] Story built.");
     }
 
-    /// <summary>Parts 9 and 10. Of its own in the scene, so building the dungeon again keeps it; if the rooms move, change the places here.</summary>
+    /// <summary>Parts 9 to 11. Of its own in the scene, so building the dungeon again keeps it; if the rooms move, change the places here.</summary>
     [MenuItem("Tools/OpenWorld/Ashford/Build Dungeon Story")]
     static void BuildInDungeon()
     {
@@ -63,9 +63,52 @@ public static class AshfordStoryBuilder
             EldaShopBuilder.Shadow(elda, "Shadow_Elda", Vector2.zero, 2);
             s.elda = elda.Find("Sprite").gameObject.AddComponent<NpcSprite>();
             s.elda.front = idle;
+            PlaceAfterBoss(root, s.room);
         });
         AssetDatabase.SaveAssets();
         Debug.Log("[Ashford] Dungeon story built.");
+    }
+
+    /// <summary>Part 11: she stands in the open door of the boss room.</summary>
+    static void PlaceAfterBoss(Transform story, BossRoom room)
+    {
+        var root = TownBuilder.Group(story, "AfterBoss");
+        var s = root.gameObject.AddComponent<AfterBossScene>();
+        s.room = room;
+        float x = room.door.transform.position.x, floor = room.floor.yMin;
+        s.inDoor = new Vector2(x, floor - 2.3f); // under the arch, or it hides her
+        s.stopsAt = new Vector2(x, floor - 2.8f);
+        s.goneAt = new Vector2(x, floor - 8.5f);
+        s.heStands = new Vector2(x, floor + 1f);
+        s.heStarts = room.floor.center;
+
+        Sprite[] walk = EldaShopBuilder.Grid(HerArt + "Elda_Walk.png", 9, 4, new Vector2(0.5f, 20f / 96f)); // her shadow is in it
+        Sprite[] Row(int row, int from, int count) => walk.Skip(row * 9 + from).Take(count).ToArray(); // down, left, right, up
+        var elda = TownBuilder.Stand(root, "Elda", walk[27], s.inDoor, default);
+        elda.Find("Sprite").tag = "Item"; // as above, for the minimap
+        s.elda = elda.Find("Sprite").gameObject.AddComponent<NpcSprite>();
+        s.elda.front = Row(0, 0, 3);
+        s.elda.left = Row(1, 0, 3);
+        s.elda.side = Row(2, 0, 3);
+        s.elda.back = Row(3, 0, 3);
+        s.steps = Row(0, 3, 6);
+        elda.gameObject.SetActive(false);
+
+        s.screenBox = BlueBox(root);
+        s.screenBox.closesAfter = 3.5f;
+        s.screenBox.lift = 105f; // over his head: he and she stay in sight
+        s.questTitle = "SUB QUEST COMPLETE";
+        s.questLines = new[] { "#THE ONE THAT SWALLOWS", "Old Gulper has been defeated.", "", "Reward:\t???" };
+    }
+
+    static ScreenBox BlueBox(Transform on)
+    {
+        var box = on.gameObject.AddComponent<ScreenBox>();
+        box.box = AssetDatabase.LoadAssetAtPath<Sprite>(ScreenArt + "Screen_Box.png");
+        box.divider = AssetDatabase.LoadAssetAtPath<Sprite>(ScreenArt + "Screen_Divider.png");
+        box.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(PixelFont);
+        box.plateSize = new Vector2(320f, 96f); // it grows with its lines
+        return box;
     }
 
     /// <summary>Replaces "Story" under the town. The town's people must stand already.</summary>
@@ -162,11 +205,7 @@ public static class AshfordStoryBuilder
         s.levelScreen = root.gameObject.AddComponent<LevelScreen>();
         s.levelScreen.screen = Enumerable.Range(0, 24).Select(i => Named(ScreenArt + "Screen_World.png", "Screen_World_" + i)).ToArray();
         s.levelScreen.unlit = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
-        s.screenBox = root.gameObject.AddComponent<ScreenBox>();
-        s.screenBox.box = AssetDatabase.LoadAssetAtPath<Sprite>(ScreenArt + "Screen_Box.png");
-        s.screenBox.divider = AssetDatabase.LoadAssetAtPath<Sprite>(ScreenArt + "Screen_Divider.png");
-        s.screenBox.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(PixelFont);
-        s.screenBox.plateSize = new Vector2(320f, 96f); // it grows with its lines
+        s.screenBox = BlueBox(root);
         s.questTitle = "SUB QUEST ISSUED";
         s.questLines = new[] // the marks are explained in ScreenBox
         {

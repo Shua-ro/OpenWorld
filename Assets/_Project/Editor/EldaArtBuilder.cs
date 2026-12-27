@@ -35,6 +35,9 @@ public static class EldaArtBuilder
     const string Elda12 = Art + "Elda_Expressions.png", Hero12 = "Assets/_Project/Art/Character/Portraits/Swordsman_Expressions.png";
     static readonly string[] EldaFaces12 = { "polite_smile", "sweet_smile", "cold", "stunned", "unimpressed", "commanding", "sad", "determined", "embarrassed", "teasing", "anxious", "upset" };
     static readonly string[] HeroFaces12 = { "tired", "puzzled", "deadpan", "stunned", "disgust", "half_smile", "awkward", "sorrow", "wonder", "focus", "uneasy", "smile" };
+    // Four where her eyes can't be seen, in one row (Tools/Redesign/rig/faces_hidden.py), for after the boss.
+    const string EldaHidden = Art + "Elda_Hidden.png";
+    static readonly string[] EldaFacesHidden = { "hidden_turned", "hidden_shadow", "hidden_tears", "hidden_back" };
     const string PrefabPath = "Assets/_Project/Prefabs/Npc.prefab";
     const string TalkFacesFolder = "Assets/_Project/Dialogue/Resources/Talks/Faces/";
 
@@ -82,17 +85,19 @@ public static class EldaArtBuilder
 
     /// <summary>Every face for the conversation box: "Elda_scared", "Swordsman_shocked".</summary>
     internal static Dictionary<string, Sprite> AllFaces() =>
-        new[] { PortraitPath, HeroPath, Elda12, Hero12 }.SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToDictionary(s => s.name);
+        new[] { PortraitPath, HeroPath, Elda12, Hero12, EldaHidden }.SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToDictionary(s => s.name);
 
     [MenuItem("Tools/OpenWorld/Build Story Faces")]
     static void BuildStoryFaces()
     {
         Slice(Elda12, EldaFaces12.Select((f, i) => ("Elda_" + f, new Rect(i % 6 * 500 + FaceCut.x, (i < 6 ? 500 : 0) + FaceCut.y, FaceCut.width, FaceCut.height))).ToList(),
               SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true);
+        Slice(EldaHidden, EldaFacesHidden.Select((f, i) => ("Elda_" + f, new Rect(i * 500 + FaceCut.x, FaceCut.y, FaceCut.width, FaceCut.height))).ToList(),
+              SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true);
         Slice(Hero12, HeroFaces12.Select((f, i) => ("Swordsman_" + f, new Rect(i % 6 * 448, i < 6 ? 448 : 0, 448, 448))).ToList(),
               SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true);
         RefreshTalkFaces();
-        Debug.Log("[Faces] The 12 faces of Elda and of the hero are cut.");
+        Debug.Log("[Faces] The 12 faces of Elda and of the hero and her 4 hidden ones are cut.");
     }
 
     [MenuItem("Tools/OpenWorld/Build Hero Faces")]

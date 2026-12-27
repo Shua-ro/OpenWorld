@@ -42,6 +42,8 @@ public class TalkLine
     public Person person;
     public bool unknown;                // still "???", a dark shape
     public string face = "", text;      // as written: {name} is not filled in yet
+    public string before = "";          // this face first, without words,
+    public float beat;                  // for so many seconds
     public bool askName;                // the player types the hero's name after this line
     public readonly List<TalkChoice> choices = new();
     public int source;

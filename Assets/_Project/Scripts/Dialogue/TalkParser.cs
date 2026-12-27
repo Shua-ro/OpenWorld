@@ -169,6 +169,9 @@ public static class TalkParser
             case "mark" when Word.IsMatch(value): Step(TalkStep.Kind.Mark, value); break;
             case "set" when Word.IsMatch(value): Step(TalkStep.Kind.Set, value); break;
             case "end" when value == "": Step(TalkStep.Kind.End); break;
+            case "before" when last != null && gap > 0 && value.Split(' ') is { Length: 2 } two && float.TryParse(two[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float beat) && beat > 0f:
+                (last.before, last.beat) = (two[0], beat);
+                break;
             case "askname" when last != null && value == "": last.askName = true; break;
             case "label" when Word.IsMatch(value) && value != End:
                 if (!talk.labels.TryAdd(value, talk.steps.Count)) bad($"label {value} is there twice", 0);

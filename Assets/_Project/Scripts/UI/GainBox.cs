@@ -36,7 +36,10 @@ public class GainBox : MonoBehaviour
     TMP_Text title, amount, words;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetOnPlay() => instance = null;
+    static void ResetOnPlay() { instance = null; Hold = false; }
+
+    /// <summary>A scene keeps them back until it is over. None is lost.</summary>
+    public static bool Hold;
 
     /// <summary>What it shows now, or null.</summary>
     public static string Current => instance != null && instance.now != null ? instance.now.name + " " + instance.now.amount + " " + instance.now.words : null;
@@ -71,7 +74,7 @@ public class GainBox : MonoBehaviour
     void Update()
     {
         scaler.scaleFactor = Mathf.Max(1, Mathf.Min(Screen.width / 640, Screen.height / 360));
-        if (ScreenFade.IsDark || RespawnManager.IsDying || SkipBox.IsOpen) { group.alpha = 0f; return; }
+        if (Hold || ScreenFade.IsDark || RespawnManager.IsDying || SkipBox.IsOpen) { group.alpha = 0f; return; }
         float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
         if (now == null)
         {

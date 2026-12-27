@@ -20,4 +20,5 @@ Ashford_Morning | It is day. She takes the sword and goes to the gate | EldaShop
 Ashford_Gate | She waits at the gate. The guards, the quest on the blue screen | Village, by the clock | GateScene | - | Ashford_AtTheGate | Ashford_Inside
 Ashford_Inside | Inside the gate they talk while he walks | DGrade, by the clock | DungeonStory | - | Ashford_InsideTalk | Ashford_BossDoor
 Ashford_BossDoor | She waits at the boss door. The video, he is inside alone | DGrade, by the clock | DungeonStory | - | Ashford_BossVideo | Ashford_Boss
-Ashford_Boss | The fight with Old Gulper | DGrade, by the clock | the player | - | Boss_OldGulper | (end)
+Ashford_Boss | The fight with Old Gulper | DGrade, by the clock | the player | - | Boss_OldGulper | Ashford_After
+Ashford_After | Elda at the open door. The quest is over, and he wonders | DGrade, by the clock | AfterBossScene | - | Ashford_AfterFight | (end)

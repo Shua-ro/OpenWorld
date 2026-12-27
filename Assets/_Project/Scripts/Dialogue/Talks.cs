@@ -79,19 +79,22 @@ public static class Talks
     {
         foreach (var name in names)
             foreach (var line in FileOf(name)?.talks.SelectMany(t => t.lines) ?? Enumerable.Empty<TalkLine>())
-                if (line.face != "") FaceOf(line);
+                { FaceOf(line); FaceOf(line, line.before); }
     }
 
     /// <summary>The picture of a line, or null.</summary>
-    public static Sprite FaceOf(TalkLine line)
+    public static Sprite FaceOf(TalkLine line) => FaceOf(line, line.face);
+
+    /// <summary>Another face of the one who says it, or null.</summary>
+    public static Sprite FaceOf(TalkLine line, string name)
     {
         string whose = line.person.faces;
-        if (line.face == "" || string.IsNullOrEmpty(whose)) return null;
+        if (name == "" || string.IsNullOrEmpty(whose)) return null;
         if (!faces.TryGetValue(whose, out var all))
         {
             var file = Resources.Load<TalkFaces>("Talks/Faces/" + whose);
             faces[whose] = all = file == null ? new Dictionary<string, Sprite>() : file.faces.Where(f => f != null).ToDictionary(f => f.name);
         }
-        return all.TryGetValue(whose + "_" + line.face, out var face) ? face : null;
+        return all.TryGetValue(whose + "_" + name, out var face) ? face : null;
     }
 }

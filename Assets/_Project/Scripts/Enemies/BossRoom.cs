@@ -71,6 +71,11 @@ public class BossRoom : MonoBehaviour
     /// <summary>The boss is awake and he is in the room.</summary>
     public bool Fighting => state == State.Fighting;
 
+    /// <summary>He was just beaten: rewards, loot and flags are there already. The door opens by itself unless somebody holds it (<see cref="HoldDoor"/>).</summary>
+    public event System.Action Beaten;
+    /// <summary>Beaten in this visit, also when the game was closed since.</summary>
+    public bool IsBeaten => StoryFlags.Has(StillBeatenFlag);
+
     GameObject run;        // the boss and everything it makes; a new one for every try
     GiantSlime boss;
     Health bossHealth;
@@ -79,7 +84,7 @@ public class BossRoom : MonoBehaviour
     readonly List<Item> drunk = new List<Item>(); // potions, in this fight
     Transform cameraSpot;
     Coroutine doorMove;
-    bool held;             // the door stays shut until DungeonStory opens it
+    bool held;             // the door stays shut until DungeonStory or AfterBossScene opens it
     bool cameInside;       // through the door, not by loading a game in here
 
     const float NetDepth = 2.5f; // tiles outside the floor. Farther away he left some other way
@@ -248,6 +253,7 @@ public class BossRoom : MonoBehaviour
             if (!other.IsDead) other.TakeDamage(other.CurrentHealth); // the small slimes go with it
         StartCoroutine(Burst(boss.Leftover(transform), DropLoot()));
         Destroy(run);
+        Beaten?.Invoke();
     }
 
     // Rolled and saved at once, but unseen until the body bursts: leaving or quitting in between loses nothing.

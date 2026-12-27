@@ -36,6 +36,7 @@ Write `{name}` for the hero's name. The first colon ends the name part; colons i
 | `@mark turn` | tells the scene "turn" together with the next line |
 | `@set Flag` | sets a story flag |
 | `@askname` | under a line: the player types his name |
+| `@before hidden_turned 1.4` | under a line: first this face of the speaker, without words, for 1.4 s |
 | `- Words. -> Label; set Flag; when CONDITION` | a choice, 2 to 4 right under a line. `set` and `when` only if needed. `-> end` closes |
 | `@label Yes`, `@goto Yes`, `@goto Yes when CONDITION`, `@end` | jumps inside the talk |
 

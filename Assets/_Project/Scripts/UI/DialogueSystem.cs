@@ -60,6 +60,7 @@ public class DialogueSystem : MonoBehaviour
     bool recorded;           // this line is spoken: no blips
     float pace = 1f;         // of the letters: a spoken line ends together with its text
     bool typing;
+    float beat;              // seconds left of the face before the words (@before)
     Vector2 arrowHome, thoughtArrowHome;
 
     float read;               // seconds since the line was complete, when it goes on by itself
@@ -204,7 +205,8 @@ public class DialogueSystem : MonoBehaviour
         thinking = l.IsThought;
         if (first && shown <= 0f) mix = thinking ? 1f : 0f;
 
-        var picture = Talks.FaceOf(l);
+        beat = thinking ? 0f : l.beat;
+        var picture = beat > 0f ? Talks.FaceOf(l, l.before) : Talks.FaceOf(l);
         bool hasFace = SpeakerFace.Fits(picture);
         if (hasFace && playerTalks) heroPicture = picture;
         else if (hasFace) { otherPicture = picture; other = l.person; otherHere = true; otherHidden = l.unknown; }
@@ -225,7 +227,7 @@ public class DialogueSystem : MonoBehaviour
         voice = l.person.sound;
         voiceVolume = l.person.silent ? 0f : thinking ? 0.65f : 1f; // nobody is talking
         sinceBlip = LettersPerBlip;
-        SpeakLine();
+        if (beat > 0f) recorded = false; else SpeakLine();
         visible = 0; typing = true; read = 0f;
         typeTimer = shown < 1f ? -0.25f : thinking != wasThinking ? -0.15f : 0f; // the box first, then the words
         SetChoices(false);
@@ -233,6 +235,20 @@ public class DialogueSystem : MonoBehaviour
         thoughtArrow.gameObject.SetActive(false);
         if (recorded) typeTimer = Mathf.Max(typeTimer, -0.1f);
         if (l.askName && HeroName.Known) FinishTyping(); // "No, wait.": straight back to typing
+    }
+
+    // Now his own face, and the words.
+    void EndBeat()
+    {
+        beat = 0f;
+        var picture = Talks.FaceOf(line);
+        if (SpeakerFace.Fits(picture))
+        {
+            if (line.person.IsHero) heroFace.Show(heroPicture = picture, true, HisTint);
+            else otherFace.Show(otherPicture = picture, true, HerTint);
+        }
+        SpeakLine();
+        typeTimer = -0.15f;
     }
 
     Color HisTint => data.dark ? SpeakerFace.VeryDark : Color.white;
@@ -431,6 +447,12 @@ public class DialogueSystem : MonoBehaviour
         if (!IsOpen || Time.frameCount == openedFrame || SkipBox.HasKeys) return;
 
         if (GameInput.CancelPressed && data.canLeave && !ByItself) { Finished(); return; }
+
+        if (beat > 0f)
+        {
+            if ((beat -= Time.unscaledDeltaTime) <= 0f || GameInput.AdvancePressed || GameInput.ClickPressed) EndBeat();
+            return;
+        }
 
         if (typing)
         {

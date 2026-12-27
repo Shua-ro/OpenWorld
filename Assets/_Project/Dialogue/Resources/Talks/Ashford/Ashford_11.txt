@@ -1,0 +1,29 @@
+place: The boss room, at its open door
+time: Right after the first win
+
+== Door
+Elda unimpressed: "One look. Then you leave." You did not mention yourself.
+You uneasy: ...
+Elda sad: Why did you stay?
+You sorrow: If I'd told you I was staying, you'd have stayed too.
+@mark turn
+Elda hidden_shadow: And if I had?
+@before hidden_turned 1.6
+
+== Answer
+You sorrow: It wouldn't bring them back.
+Elda hidden_tears: I know that.
+
+== Leave
+Elda hidden_back: You could have asked me to fight.
+You sorrow: I couldn't.
+Elda hidden_back: ...Then keep your reasons.
+
+== Glad
+Elda hidden_back: I am glad you are alive.
+
+== Npc
+You deadpan: (She's an NPC.)
+
+== Right
+You uneasy: (...Right?)

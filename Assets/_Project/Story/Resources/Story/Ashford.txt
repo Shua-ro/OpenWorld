@@ -69,3 +69,10 @@ flags: Ashford_BossRoomDoor
 place: DGrade 34.9 26
 time: clock
 done: Boss_OldGulper
+flags: Boss_OldGulper_StillBeaten
+
+== Ashford_After: Elda at the open door. The quest is over, and he wonders
+place: DGrade 36 33.3
+time: clock
+plays: AfterBossScene
+done: Ashford_AfterFight

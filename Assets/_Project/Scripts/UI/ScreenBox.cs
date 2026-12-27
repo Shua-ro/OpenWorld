@@ -24,6 +24,11 @@ public class ScreenBox : MonoBehaviour
     [Tooltip("The least it is. It grows by itself with the number of lines: two are 96 high.")]
     public Vector2 plateSize = new Vector2(208f, 96f);
 
+    [Tooltip("Above 0 it closes by itself, this many seconds after its last line, and no key does anything.")]
+    public float closesAfter;
+    [Tooltip("So far above the middle, in its own pixels: when he must stay visible.")]
+    public float lift;
+
     const float DividerWidth = 136f, DividerTop = 35f, LinePause = 0.35f;
     const float Rest = 1f; // seconds without keys after it opens, and again once all lines are there: quick presses must not close it unread
     const float TitleFoot = 27f, FirstFoot = 53f, LineStep = 18f, LastFoot = 25f; // where the letters stand, from the top of the box; the last from its bottom
@@ -63,11 +68,12 @@ public class ScreenBox : MonoBehaviour
         {
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
             rest -= dt;
-            bool pressed = rest <= 0f && (GameInput.AdvancePressed || GameInput.ClickPressed);
+            bool pressed = closesAfter <= 0f && rest <= 0f && (GameInput.AdvancePressed || GameInput.ClickPressed);
             if (shown == rows.Count)
             {
                 if (pressed) break;
-                if (rest <= 0f) hint.SetActive(true);
+                if (closesAfter > 0f) { if (rest <= 0f) break; }
+                else if (rest <= 0f) hint.SetActive(true);
             }
             else
             {
@@ -77,10 +83,11 @@ public class ScreenBox : MonoBehaviour
                     wait -= LinePause;
                     rows[shown++].SetActive(true);
                 }
-                if (shown == rows.Count) rest = Rest;
+                if (shown == rows.Count) rest = closesAfter > 0f ? closesAfter : Rest;
             }
             yield return null;
         }
+        if (closesAfter > 0f) Sfx.Play(Sound.WindowClose);
         Hide();
     }
 
@@ -146,7 +153,7 @@ public class ScreenBox : MonoBehaviour
         int scale = Mathf.Max(1, Mathf.Min(Screen.width / 640, Screen.height / 360));
         scaler.scaleFactor = scale;
         Vector2 left = new Vector2(Screen.width, Screen.height) - size * scale;
-        plate.anchoredPosition = new Vector2(Mathf.Floor(left.x / 2f), Mathf.Floor(left.y / 2f)) / scale;
+        plate.anchoredPosition = new Vector2(Mathf.Floor(left.x / 2f), Mathf.Floor(left.y / 2f) + lift * scale) / scale;
     }
 
     void Build(bool dense)

@@ -92,8 +92,9 @@ public class TalkCheck : AssetPostprocessor
         {
             foreach (var line in talk.lines)
             {
-                if (line.face != "" && !(line.person.faces != null && faces.TryGetValue(line.person.faces, out var known) && known.Contains(line.person.faces + "_" + line.face)))
-                    Errors.Add(At(talk.file, line.source) + $"no face \"{line.face}\" for {line.person.id}");
+                foreach (string face in new[] { line.face, line.before })
+                    if (face != "" && !(line.person.faces != null && faces.TryGetValue(line.person.faces, out var known) && known.Contains(line.person.faces + "_" + face)))
+                        Errors.Add(At(talk.file, line.source) + $"no face \"{face}\" for {line.person.id}");
                 if (line.text.Length > Long && !talk.summary) Warnings.Add(At(talk.file, line.source) + $"{line.text.Length} letters: the font gets smaller");
             }
             foreach (var (when, at) in Conditions(talk).Where(c => c.when.person != null))

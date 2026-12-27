@@ -37,7 +37,7 @@ public static class QuestBuilder
             new[] { GateScene.Over }, new string[0],
             Step("Enter the gate", (ClosedGate.Entered, "Gate", "Village")),
             Step("Find the boss room", (BossRoom.Found, "", "")),
-            Step("Defeat Old Gulper alone", ("Boss_OldGulper", "", "")));
+            Step("Defeat Old Gulper alone", (AfterBossScene.Over, "", "")));
 
         AssetDatabase.SaveAssets();
         Check();

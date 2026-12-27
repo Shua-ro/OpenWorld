@@ -332,7 +332,70 @@ A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/
 | The player | Fights the boss |
 | Goes on when | Old Gulper is dead |
 
-*The locked part ends here. Next: what happens after the boss.*
+**11. After the fight** (LOCKED by the user 2026-12-27, their scene; built 2026-12-27).
+
+*Old Gulper collapses. The room goes quiet. The doors grind open.*
+
+*Elda is standing there. He walks toward her.*
+
+> **Elda:** "One look. Then you leave." You did not mention yourself.
+> **[Name]:** ...
+> **Elda:** Why did you stay?
+> **[Name]:** If I'd told you I was staying, you'd have stayed too.
+
+*She turns away. Her face is hidden.* (Picture 1.)
+
+> **Elda:** And if I had?
+
+(Picture 2, eyes in shadow, user's choice.)
+
+*A long silence.*
+
+> **[Name]:** It wouldn't bring them back.
+
+*Drops fall from her chin. Her voice is steady.* (Picture 3.)
+
+> **Elda:** I know that.
+
+*She starts to walk, then stops. Her back is to him.* (Picture 4.)
+
+> **Elda:** You could have asked me to fight.
+> **[Name]:** I couldn't.
+> **Elda:** ...Then keep your reasons.
+
+*A short pause.*
+
+> **Elda:** I am glad you are alive.
+
+*She walks on. He doesn't answer.*
+
+Pictures: `Tools/Redesign/Elda_Hidden_v1_source.webp`, left to right. Where 1, 3 and 4 go was suggested by the story chat.
+
+**How it ends** (LOCKED by the user 2026-12-27, their script; built 2026-12-27).
+
+*She walks on. He doesn't answer. A few seconds of quiet.*
+
+**Achievement popup** (for the real player, not the hero)
+> **Achievement Unlocked: Tutorial Completed**
+
+*The blue screen appears. He doesn't look at it. He's watching her go.*
+
+> **SUB QUEST COMPLETE**
+> **THE ONE THAT SWALLOWS**
+> Old Gulper has been defeated.
+> **Reward:** ???
+
+*The screen closes on its own.*
+
+> **[Name]:** (She's an NPC.)
+
+*(A short pause.)*
+
+> **[Name]:** (...Right?)
+
+*Hold on him for a moment. Fade out.*
+
+For the builder: the win's other popups (title, tome, items) wait until after the fade, so they don't cover his thought (story chat's note).
 
 ## For the builder: the player control points
 
@@ -346,7 +409,6 @@ A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/
 
 - A teapot and a cup; pouring, sliding the cup and drinking.
 - Eight loaves on a tray by the bakery door.
-- The quest's reward text "An answer" instead of "???".
 - Elda walking ahead to her shop and to the gate.
 
 ## For the builder: part by part
@@ -404,8 +466,8 @@ A cutscene video, then the fight. **Locked version:** `Tools/Redesign/Boss_Room/
 
 ## Open
 **Next, in this order (2026-12-24):**
-1. What happens after the boss, and how the Old Gulper sub quest ends. Ideas, not chosen: `Story_Director_Handoff.md`, Open, 3.
-2. What affinity does, and what the reward "An answer" is. Before the change it was suggested as what the first win already gives: Sword Level 3, Health Potion, bonus XP.
+1. The scene after the boss is locked (part 11). How the sub quest ends is locked too. After the fade he is still in the boss room, with control (user, 2026-12-27).
+2. What affinity does. The quest reward stays "???" (user, 2026-12-27: "An answer" is too early).
 3. Where later portals can open (suggested: the north-west corner).
 
 4. What the real main quest is, and when it is issued. Not decided.

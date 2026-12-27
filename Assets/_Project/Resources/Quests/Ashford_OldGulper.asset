@@ -33,6 +33,6 @@ MonoBehaviour:
       scene: 
   - text: Defeat Old Gulper alone
     goals:
-    - flag: Boss_OldGulper
+    - flag: Ashford_AfterFight
       target: 
       scene: 
