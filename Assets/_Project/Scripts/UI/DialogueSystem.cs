@@ -72,6 +72,9 @@ public class DialogueSystem : MonoBehaviour
     Vector2 middle;           // of the light, in canvas units
     // Faces seen since the zone was loaded: whoever takes part again is there from the first line on.
     Person other;
+    // The portrait each one has shown last in this talk (by Person.faces), for the small figure in the world.
+    readonly System.Collections.Generic.Dictionary<string, Sprite> worn = new();
+    const float Pause = 4f; // seconds a story scene may be quiet between two pieces of one talk
     Sprite otherPicture, heroPicture;
     bool otherHere, heroHere, otherHidden; // hidden: a dark shape while the name is still "???"
     float closedAt = float.NegativeInfinity;
@@ -89,7 +92,18 @@ public class DialogueSystem : MonoBehaviour
 
     void OnDestroy() => SceneManager.sceneLoaded -= ForgetFaces;
 
-    void ForgetFaces(Scene scene, LoadSceneMode mode) { other = null; otherPicture = heroPicture = null; closedAt = float.NegativeInfinity; }
+    void ForgetFaces(Scene scene, LoadSceneMode mode) { other = null; otherPicture = heroPicture = null; closedAt = float.NegativeInfinity; worn.Clear(); }
+
+    bool SceneGoesOn => StoryScene.Running && Time.unscaledTime - closedAt < Pause;
+
+    /// <summary>The portrait this one is wearing right now, or null: no talk, or no face.</summary>
+    public Sprite Wearing(string whose) => (IsOpen || SceneGoesOn) && worn.TryGetValue(whose, out var face) ? face : null;
+
+    void Wear(TalkLine l, Sprite picture)
+    {
+        if (!l.person.IsHero && !string.IsNullOrEmpty(l.person.faces))
+            worn[l.person.faces] = !l.unknown && SpeakerFace.Fits(picture) ? picture : null;
+    }
 
     void Start()
     {
@@ -117,6 +131,7 @@ public class DialogueSystem : MonoBehaviour
         data = talk;
         endFlag = flagAtEnd;
         line = talk.lines[0];
+        if (!SceneGoesOn) worn.Clear();
         IsOpen = true;
         openedFrame = Time.frameCount;
         figure = who;
@@ -208,6 +223,7 @@ public class DialogueSystem : MonoBehaviour
         beat = thinking ? 0f : l.beat;
         var picture = beat > 0f ? Talks.FaceOf(l, l.before) : Talks.FaceOf(l);
         bool hasFace = SpeakerFace.Fits(picture);
+        Wear(l, picture);
         if (hasFace && playerTalks) heroPicture = picture;
         else if (hasFace) { otherPicture = picture; other = l.person; otherHere = true; otherHidden = l.unknown; }
         if (thinking) { if (hasFace) thinkFace.Show(picture, true, playerTalks ? HisTint : HerTint); else thinkFace.Hide(); PlaceChoices(96); }
@@ -242,6 +258,7 @@ public class DialogueSystem : MonoBehaviour
     {
         beat = 0f;
         var picture = Talks.FaceOf(line);
+        Wear(line, picture);
         if (SpeakerFace.Fits(picture))
         {
             if (line.person.IsHero) heroFace.Show(heroPicture = picture, true, HisTint);

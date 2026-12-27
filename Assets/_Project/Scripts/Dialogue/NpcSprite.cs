@@ -75,6 +75,7 @@ public class NpcSprite : MonoBehaviour
 
         int i = blinkLeft > 0f ? 2 : breathing ? 1 : 0;
         Sprite sprite = pose != null ? pose : frames[i < frames.Length ? i : 0];
+        if (pose == null) sprite = SmallFaces.Over(sprite, look != Vector2.zero, back, i, ref flip);
         if (sprite != null && body.sprite != sprite) body.sprite = sprite;
         if (body.flipX != flip) body.flipX = flip;
     }

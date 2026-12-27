@@ -87,6 +87,60 @@ public static class EldaArtBuilder
     internal static Dictionary<string, Sprite> AllFaces() =>
         new[] { PortraitPath, HeroPath, Elda12, Hero12, EldaHidden }.SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToDictionary(s => s.name);
 
+    // Her small faces (Tools/Redesign/Elda_Chibi_Faces): the sheet is 3x3 blocks of 144x96, upper row front, lower row side.
+    static readonly string[] Small = { "smile", "happy", "cold", "shocked", "sad", "shy", "upset", "shadow", "tears" };
+    const string SmallSource = "Tools/Redesign/Elda_Chibi_Faces/Elda_Faces.png";
+    const string SmallFolder = Art + "Resources/SmallFaces/", SmallPath = SmallFolder + "Elda_Faces.png", SmallLeft = SmallFolder + "Elda_Faces_Left.png";
+    // The standing cells of Elda_Walk.png are Elda.png pasted 24 from the left and 16 from below into 96x96 with its pivot
+    // at the feet (48, 20), so a face takes this pivot to stand exactly where they stood.
+    static readonly Vector2 WalkPivot = new Vector2(24f / 48f, 4f / 48f);
+
+    /// <summary>For <see cref="SmallFaces"/>: the sheet cut twice, for the two pivots she stands with, and a left side made from it,
+    /// because her left walk pictures are no mirror image (the hat).</summary>
+    [MenuItem("Tools/OpenWorld/Build Elda Small Faces")]
+    static void BuildSmallFaces()
+    {
+        Directory.CreateDirectory(SmallFolder);
+        File.Copy(SmallSource, SmallPath, true);
+        Texture2D Read(string path) { var t = new Texture2D(2, 2); t.LoadImage(File.ReadAllBytes(path)); return t; }
+        Texture2D faces = Read(SmallPath), sheet = Read(SheetPath), walk = Read(Art + "Elda_Walk.png");
+
+        // Left: her left walk picture, with every pixel the face changes on the right side put in mirrored. y is from below.
+        var left = new Texture2D(faces.width, 3 * 48, TextureFormat.RGBA32, false);
+        for (int f = 0; f < Small.Length; f++)
+            for (int i = 0; i < 3; i++)
+            {
+                var cell = walk.GetPixels(i * 96 + 24, walk.height - 2 * 96 + 16, 48, 48);
+                var usual = sheet.GetPixels(i * 48, 48, 48, 48);
+                var face = faces.GetPixels(f % 3 * 144 + i * 48, (2 - f / 3) * 96, 48, 48);
+                for (int y = 0; y < 48; y++)
+                    for (int x = 0; x < 48; x++)
+                        if (face[y * 48 + x] != usual[y * 48 + x]) cell[y * 48 + 47 - x] = face[y * 48 + x];
+                left.SetPixels(f % 3 * 144 + i * 48, (2 - f / 3) * 48, 48, 48, cell);
+            }
+        File.WriteAllBytes(SmallLeft, left.EncodeToPNG());
+        foreach (var t in new[] { faces, sheet, walk, left }) Object.DestroyImmediate(t);
+
+        var frames = new List<(string, Rect)>();
+        var walkFrames = new List<(string, Rect)>();
+        var leftFrames = new List<(string, Rect)>();
+        for (int f = 0; f < Small.Length; f++)
+            for (int i = 0; i < 3; i++)
+            {
+                float x = f % 3 * 144 + i * 48, y = (2 - f / 3) * 96;
+                frames.Add(($"Elda_{Small[f]}_front_{i}", new Rect(x, y + 48, 48, 48)));
+                frames.Add(($"Elda_{Small[f]}_side_{i}", new Rect(x, y, 48, 48)));
+                walkFrames.Add(($"Elda_{Small[f]}_walkfront_{i}", new Rect(x, y + 48, 48, 48)));
+                walkFrames.Add(($"Elda_{Small[f]}_walkside_{i}", new Rect(x, y, 48, 48)));
+                leftFrames.Add(($"Elda_{Small[f]}_walkleft_{i}", new Rect(x, (2 - f / 3) * 48, 48, 48)));
+            }
+        // One cut, then each sprite its own pivot: Slice gives all of a picture the same.
+        Slice(SmallPath, frames.Concat(walkFrames).ToList(), SpriteAlignment.Custom, new Vector2(0.5f, Pivot), ppu: 48,
+              other: n => n.Contains("_walk") ? WalkPivot : (Vector2?)null);
+        Slice(SmallLeft, leftFrames, SpriteAlignment.Custom, WalkPivot, ppu: 48);
+        Debug.Log("[Faces] Elda's small faces are cut.");
+    }
+
     [MenuItem("Tools/OpenWorld/Build Story Faces")]
     static void BuildStoryFaces()
     {
@@ -128,7 +182,8 @@ public static class EldaArtBuilder
         Talks.Forget();
     }
 
-    internal static void Slice(string path, List<(string name, Rect rect)> frames, SpriteAlignment alignment, Vector2 pivot, bool smooth = false, int ppu = 32, int maxSize = 4096)
+    internal static void Slice(string path, List<(string name, Rect rect)> frames, SpriteAlignment alignment, Vector2 pivot, bool smooth = false, int ppu = 32, int maxSize = 4096,
+                               System.Func<string, Vector2?> other = null)
     {
         AssetDatabase.ImportAsset(path);
         var ti = (TextureImporter)AssetImporter.GetAtPath(path);
@@ -159,7 +214,7 @@ public static class EldaArtBuilder
             var before = old.FirstOrDefault(r => r.name == f.name);
             return new SpriteRect
             {
-                name = f.name, rect = f.rect, alignment = alignment, pivot = pivot,
+                name = f.name, rect = f.rect, alignment = alignment, pivot = other?.Invoke(f.name) ?? pivot,
                 spriteID = before != null ? before.spriteID : GUID.Generate()
             };
         }).ToArray();
