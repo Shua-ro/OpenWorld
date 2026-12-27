@@ -71,7 +71,7 @@ Added by the user on 2026-12-27. Not started.
 | 36 | `Ashford_Script.md` still has the old entrance lines, rank words and Old Gulper story | The script says the same as the game | Done 2026-12-28: every spoken line of parts 1 to 11 compared with the talk files; only the thoughts in part 1 were old |
 | 37 | High graphics are slow (the user saw about 40 fps) | Measured what costs the most; High is faster and looks the same (aim 60 fps, not promised) | Backlog, on hold until the word to start |
 | 38 | Armour and weapon shop in Ashford: buy and sell both, no separate blacksmith | Designed, approved by the user, built | To do, not designed yet |
-| 39 | Elda's trade window | The player can trade with Elda | To do, waits on the user: what she sells |
+| 39 | Elda's trade window | The player can trade with Elda | To do, next in line (moved 2026-12-28). Open: what she sells |
 | 40 | The story after Old Gulper | Written and locked with the user | Written and locked 2026-12-27 (`Ashford_Script.md` part 11). Built with card 41 |
 | 41 | Build part 11: Elda at the open doors, 4 hidden-face pictures, achievement popup, blue screen SUB QUEST COMPLETE, his thought, fade out | It plays once, after the first win, as written in `Ashford_Script.md` part 11 | Check: beat Old Gulper for the first time (or Tools > OpenWorld > Story > Start From... > Boss): Elda at the open door, her four hidden faces, both popups, and after the fade you stand in the boss room with the loot. Sounds (cave air and drips from the opening door to the black, her steps getting quieter, the chime with the card; they follow the volume setting and stop if you leave) and her small faces (they match her portrait in every talk) |
 
