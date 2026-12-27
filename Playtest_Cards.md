@@ -7,6 +7,9 @@ Status: To do, Doing, Check (fixed, the user has not seen it yet), Done (the use
 
 | # | Card | Done when | Status |
 |---|---|---|---|
+| 33 | Items left on the dungeon floor are still there on the next visit | A new visit starts with none; a portal trip and save/load keep them; opened chests stay opened | Check: drop something, leave by the altar, come back: it is gone |
+| 34 | The two health potions lying in the dungeon come back every visit | Once picked up, each is gone for good in that save | Check: take one potion, leave and come back: only the other is there |
+| 35 | The half-life checkpoint and the retry in the boss room are also there when grinding | Story only; after the first win any death in the dungeon brings him to Ashford with full life, and the dungeon is fresh | Check: after beating Old Gulper, die to a slime and to him: both end at the warp stone |
 | 27 | "Don't show this again" in the skip box also hides the warning in other new games | The tick belongs to one save; every new game shows the warning again | Check: tick the box, then start a new game: the warning is there again (the Settings row says "In game" on the title screen) |
 | 28 | Elda stands frozen in the middle of a step, sword out, at the Ashford gate, at the dungeon entrance and at the boss door | She stands still with both feet down, sword in hand, breathes and blinks | Check: gate, dungeon entrance and boss door: feet together, sword in hand, she breathes and blinks |
 | 29 | Leaving the dungeon puts him on the closed side road in the forest, not at the warp stone (leftover from when the dungeon opened there) | He arrives beside the warp stone in the clearing | Check: leave the dungeon by its altar: you stand at the warp stone in the clearing |
