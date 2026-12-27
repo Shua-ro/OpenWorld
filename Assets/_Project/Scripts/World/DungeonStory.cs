@@ -18,7 +18,6 @@ public class DungeonStory : StoryScene
 
     public BossRoom room;
     public NpcSprite elda;
-    public Sprite withSword;
     [Tooltip("Her feet: just inside the gate, and beside the door of the boss room.")]
     public Vector2 atEntrance, atDoor;
     [Tooltip("So near to her at the door, and the talk begins.")]
@@ -37,8 +36,6 @@ public class DungeonStory : StoryScene
 
     void Awake()
     {
-        elda.look = Vector2.right; // never mirrored
-        elda.pose = withSword;
         ahead = Story.IsDone("Ashford_Inside");
         Her.position = ahead ? atDoor : atEntrance;
         Her.gameObject.SetActive(Due);

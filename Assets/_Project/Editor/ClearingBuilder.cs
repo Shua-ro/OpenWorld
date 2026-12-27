@@ -266,32 +266,39 @@ public static class ClearingBuilder
         return r.gameObject;
     }
 
-    // Slimes to farm once he has been to Ashford (FarmPacks.cs), in packs with open ground between: one pack at a time
-    // notices him. Their own root object, so the tutorial never counts them.
+    // Slimes to farm once he has been to Ashford (FarmPacks.cs), in tight packs with open ground between: one pack at a time
+    // notices him. Their own root object, so the tutorial never counts them. In a pack marked big the first one is large.
     static void Packs()
     {
+        const string folder = "Assets/_Project/Prefabs/Enemy/";
         var root = new GameObject("FarmPacks").AddComponent<FarmPacks>().transform;
-        var colours = new[] { "slime", "slime_green", "slime_red" }
-            .Select(n => AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Enemy/" + n + ".prefab")).ToArray();
-        int number = 0;
-        void Pack(string name, float x, float y, params (float x, float y)[] slimes)
+        GameObject[] Prefabs(params string[] names) => names.Select(n => AssetDatabase.LoadAssetAtPath<GameObject>(folder + n + ".prefab")).ToArray();
+        var colours = Prefabs("slime_farm", "slime_farm_green", "slime_farm_red"); // less EXP than the first visit's slimes
+        var large = Prefabs("slime_large", "slime_large_green", "slime_large_red");
+        int number = 0, larges = 0;
+        void Pack(string name, float x, float y, bool big, params (float x, float y)[] slimes)
         {
             var pack = new GameObject(name).transform;
             pack.SetParent(root, false);
             pack.position = Place(name, new Vector3(x, y));
-            foreach (var at in slimes)
+            for (int i = 0; i < slimes.Length; i++)
             {
-                var one = (GameObject)PrefabUtility.InstantiatePrefab(colours[number % colours.Length], pack);
+                bool isLarge = big && i == 0;
+                var one = (GameObject)PrefabUtility.InstantiatePrefab(isLarge ? large[larges++ % large.Length] : colours[number % colours.Length], pack);
                 one.name = "Farm_Slime" + ++number;
-                one.transform.position = Place(one.name, new Vector3(at.x, at.y));
+                one.transform.position = Place(one.name, new Vector3(slimes[i].x, slimes[i].y));
             }
         }
-        Pack("Pack_FieldWest", 8f, -96.5f, (9.5f, -96.1f), (7.5f, -95f), (8.6f, -97.9f), (6.5f, -96.8f));
-        Pack("Pack_FieldEast", 32.5f, -96.5f, (32.5f, -96.5f), (34f, -96.1f), (32f, -95f), (33.1f, -97.9f));
-        Pack("Pack_Camp", 17f, -54f, (17f, -54f), (18.5f, -53.6f), (16.5f, -52.5f), (17.6f, -55.4f));
-        Pack("Pack_Bridge", 19f, -22f, (20.5f, -21.6f), (19.6f, -23.4f), (20.3f, -20.3f));
-        Pack("Pack_Road", 16f, -4f, (16f, -4f), (17.5f, -3.6f), (15.5f, -2.5f));
-        Pack("Pack_Top", 20.5f, 23f, (20.5f, 23f), (22f, 23.4f), (20f, 24.5f), (21.1f, 21.6f), (19f, 22.7f));
+        Pack("Pack_FieldWest", 7.7f, -95.9f, true, (7.9f, -96f), (7.1f, -98f), (9.1f, -98.1f), (10f, -95.9f), (6.1f, -95f), (7.2f, -94.2f), (8.9f, -94.1f), (5f, -96f));
+        Pack("Pack_FieldEast", 31.7f, -96.5f, true, (31.9f, -96f), (34.1f, -96.1f), (32.8f, -97.9f), (31.1f, -98.2f), (32.1f, -94.1f), (30f, -95.8f), (30f, -97.2f));
+        Pack("Pack_FieldSouth", 32f, -107.6f, false, (31.9f, -108f), (31f, -107f), (33.1f, -107f), (31f, -109f), (33.2f, -109f), (32f, -105.9f));
+        Pack("Pack_Glade", 10.8f, -71.7f, false, (9.9f, -73.1f), (11.2f, -71f), (7.8f, -73f), (13.1f, -72f), (11.8f, -69.2f));
+        Pack("Pack_Camp", 17.7f, -55.2f, true, (18.1f, -54.8f), (16.1f, -55.1f), (17.9f, -57f), (20.1f, -56.1f), (15.9f, -53.2f), (17.1f, -51.9f), (18.9f, -58.1f));
+        Pack("Pack_Bend", 11.6f, -40.4f, true, (12.1f, -40.1f), (12.1f, -38f), (11.9f, -42.1f), (10.1f, -39.2f), (10.2f, -40.9f), (13.2f, -42f));
+        Pack("Pack_Bridge", 20.4f, -22.7f, false, (19.8f, -22.9f), (20.9f, -22.1f), (19.1f, -24f), (21f, -20.8f), (21f, -23.9f));
+        Pack("Pack_Road", 16.4f, -3.4f, true, (15.9f, -4.1f), (15.8f, -2.1f), (17.9f, -4f), (17.1f, -2.2f), (14.2f, -1.9f), (17.8f, -6f));
+        Pack("Pack_Branch", 28.3f, 8.7f, false, (27.9f, 8.9f), (28.8f, 10f), (28.8f, 7.9f), (29.9f, 9f), (26f, 7.9f));
+        Pack("Pack_Top", 20.2f, 21.3f, true, (20f, 21.1f), (21.8f, 20.1f), (20.1f, 23.2f), (20.1f, 19f), (18.8f, 22.9f));
     }
 
     static EnemyGroup Slimes(Transform parent, string name, string flag, params (string name, Vector3 at)[] slimes)

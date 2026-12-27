@@ -211,7 +211,10 @@ public class GameMenu : MonoBehaviour
         }
         else if (chooser.Selected == 1 && (step != 0 || confirmed)) { GameSettings.ToggleFullscreen(); Sfx.Play(Sound.Click); }
         else if (chooser.Selected == 2 && (step != 0 || confirmed)) { GameSettings.HighGraphics = !GameSettings.HighGraphics; Sfx.Play(Sound.Click); }
-        else if (chooser.Selected == 3 && (step != 0 || confirmed)) { GameSettings.AffinityWarning = !GameSettings.AffinityWarning; Sfx.Play(Sound.Click); }
+        else if (chooser.Selected == 3 && (step != 0 || confirmed)) {
+            if (OnTitle) Sfx.Play(Sound.Refused); // it belongs to a save, and none is loaded here
+            else { GameSettings.AffinityWarning = !GameSettings.AffinityWarning; Sfx.Play(Sound.Click); }
+        }
         else if (chooser.Selected == 4 && confirmed) { CloseSettings(); return; }
 
         DrawSettings(); // every frame: the screen changes a frame later, and Alt+Enter does it too
@@ -230,7 +233,7 @@ public class GameMenu : MonoBehaviour
         settingsRows[0].action.text = volume == 0 ? "Off" : volume.ToString();
         settingsRows[1].action.text = GameSettings.Fullscreen ? "Fullscreen" : "Window";
         settingsRows[2].action.text = GameSettings.HighGraphics ? "High" : "Low";
-        settingsRows[3].action.text = GameSettings.AffinityWarning ? "On" : "Off";
+        settingsRows[3].action.text = OnTitle ? "In game" : GameSettings.AffinityWarning ? "On" : "Off";
     }
 
     // ------------------------------------------------------------ all

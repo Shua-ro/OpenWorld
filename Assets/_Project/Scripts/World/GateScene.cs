@@ -23,7 +23,6 @@ public class GateScene : StoryScene
 
     [Header("Elda beside the gate")]
     public NpcSprite elda;
-    public Sprite withSword;
     [Tooltip("So near to her, his feet from hers, and the talk begins.")]
     public float near = 1.7f;
     public Vector2 heStands; // his root
@@ -54,8 +53,6 @@ public class GateScene : StoryScene
 
     void Awake()
     {
-        elda.look = Vector2.right; // never mirrored
-        elda.pose = withSword;
         Her.SetActive(Story.IsDone("Ashford_Morning"));
         if (Due) Talks.Prepare("Ashford_8");
         if (Due && StoryFlags.Has(Reached)) Running = playing = true; // before the screen fades in

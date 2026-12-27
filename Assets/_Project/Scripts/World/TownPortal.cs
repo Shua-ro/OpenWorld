@@ -18,9 +18,10 @@ public class TownPortal : MonoBehaviour
     const string Unlock = "Ashford_Gate", Known = "Tip_TownPortal";
 
     public const float CastTime = 1.5f;
-    static readonly Vector2 InTown = new(12.4f, 11f);  // left of the well, clear of every way of the townspeople
+    static readonly Vector2 InTown = new(12.6f, 19.1f); // behind the warp stone, on the round paving at the top of its garden
     static readonly Vector2 Reach = new(1.7f, 1.2f);   // his feet from the portal's foot
-    const float Beside = 1.4f, Below = 0.9f;          // tiles: from his feet to a new portal; how far under the one in town he appears
+    const float Beside = 1.4f;                        // tiles: from his feet to a new portal
+    static readonly Vector2 BesideInTown = new(1.25f, -0.1f); // from the one in town to where his feet appear, clear of the stone's own F
     const float SafeTime = 1.5f, LetGo = 0.15f;        // letGo: time to take the finger off a walking key
     const float MessageTime = 2f, TipTime = 10f;
 
@@ -242,7 +243,7 @@ public class TownPortal : MonoBehaviour
         trip.gone.AddRange(here.Where(h => IsGone(h.Value)).Select(h => h.Key));
         if (DungeonMap.Current != null) trip.seen = DungeonMap.Current.Seen();
         Trip = trip;
-        if (Zones.Travel(Town, at: InTown + new Vector2(0f, FeetUnder - Below))) Sfx.Play(Sound.Travel);
+        if (Zones.Travel(Town, at: InTown + BesideInTown + new Vector2(0f, FeetUnder))) Sfx.Play(Sound.Travel);
         else Trip = null;
     }
 

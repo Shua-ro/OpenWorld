@@ -3,6 +3,16 @@
 Solo Kanban: one card at a time. "Fix now" comes first, ideas wait in the Backlog.
 Status: To do, Doing, Check (fixed, the user has not seen it yet), Done (the user has seen it).
 
+## Fix now: playtest of 2026-12-27
+
+| # | Card | Done when | Status |
+|---|---|---|---|
+| 27 | "Don't show this again" in the skip box also hides the warning in other new games | The tick belongs to one save; every new game shows the warning again | Check: tick the box, then start a new game: the warning is there again (the Settings row says "In game" on the title screen) |
+| 28 | Elda stands frozen in the middle of a step, sword out, at the Ashford gate, at the dungeon entrance and at the boss door | She stands still with both feet down, sword in hand, breathes and blinks | Check: gate, dungeon entrance and boss door: feet together, sword in hand, she breathes and blinks |
+| 29 | Leaving the dungeon puts him on the closed side road in the forest, not at the warp stone (leftover from when the dungeon opened there) | He arrives beside the warp stone in the clearing | Check: leave the dungeon by its altar: you stand at the warp stone in the clearing |
+| 30 | The town portal in Ashford stands by the well | It stands behind the warp stone, on the round paving at the very top; he arrives there and goes back from there | Check: T, then F: you arrive right of the portal behind the stone; walk down past the stone; F at the portal takes you back |
+| 31 | Too few slimes to farm; no large ones (replaces the amount in card 24) | Dense packs like Path of Exile, with a few large slimes that have more life and damage; the first visit stays unchanged | Check: 60 slimes in 10 packs, 6 large ones; one clear is about 1,700 EXP |
+
 ## Fix now: playtest of 2026-12-26, evening
 
 | # | Card | Done when | Status |
@@ -40,9 +50,9 @@ Status: To do, Doing, Check (fixed, the user has not seen it yet), Done (the use
 
 | # | Card | Done when | Status |
 |---|---|---|---|
-| 24 | More slimes in the clearing area | Many to farm when he comes back, in packs, blue, green and red; the first visit is unchanged | Check: play the tutorial (no extra slimes), reach Ashford, come back: 23 slimes in 6 packs. Leave and return to fill them again; load beside a pack and that pack is left out |
+| 24 | More slimes in the clearing area | Many to farm when he comes back, in packs, blue, green and red; the first visit is unchanged | Replaced by card 31 |
 | 25 | An item dropped with G beside a warp stone lands on the stone | It lands on free ground beside it and can be taken from every side | Check: drop beside the stone from each side; from above it, the item lands partly behind the tall stone |
-| 26 | Town portal like in PoE 2 | A button opens a portal where he stands; it leads to Ashford and back | Check: T outside Ashford, stand still, F; F in the square brings you back to the same spot and killed slimes stay dead. Not in the boss fight |
+| 26 | Town portal like in PoE 2 | A button opens a portal where he stands; it leads to Ashford and back | Check: T outside Ashford, stand still, F; F in the square brings you back to the same spot and killed slimes stay dead. Not in the boss fight. Where it stands in Ashford: card 30 |
 
 ## Backlog
 

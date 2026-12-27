@@ -12843,11 +12843,13 @@ MonoBehaviour:
   beatenFlag: Boss_OldGulper
   firstExp: 3600
   laterExp: 150
-  mob: 1
   firstLoot:
   - {fileID: 7269754460090501036, guid: dcad8007d553e3d4b96986f8e7e69f26, type: 3}
   - {fileID: 1296390950051387125, guid: 2846fce4744029c44a3b9a9303db23e9, type: 3}
   - {fileID: 7015502345128410882, guid: caff755fd6de1574ca287b16d15dd5fc, type: 3}
+  lore:
+  - 70% of players got stuck here.
+  - In the old game, dying here meant starting over from the very beginning.
   door: {fileID: 574097048}
   doorBlock: {fileID: 668097732}
   doorOpen: {fileID: -536030874, guid: a399fa85f997f6447a1226beb7b7f4a0, type: 3}
@@ -31937,7 +31939,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4e0cace080acee4eaf747f342e8de56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcSprite
-  front: []
+  front:
+  - {fileID: -1748712843, guid: 0605aad7141ae9d40963c7f01fc7e712, type: 3}
+  - {fileID: 1159769873, guid: 0605aad7141ae9d40963c7f01fc7e712, type: 3}
+  - {fileID: 229072376, guid: 0605aad7141ae9d40963c7f01fc7e712, type: 3}
   side: []
   back: []
   left: []
@@ -31992,7 +31997,7 @@ SpriteRenderer:
   m_SortingLayer: 7
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 341867773, guid: 4806112732bed5b4e874bf778a36cd81, type: 3}
+  m_Sprite: {fileID: -1748712843, guid: 0605aad7141ae9d40963c7f01fc7e712, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -39384,7 +39389,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DungeonStory
   room: {fileID: 607864502}
   elda: {fileID: 990475801}
-  withSword: {fileID: 341867773, guid: 4806112732bed5b4e874bf778a36cd81, type: 3}
   atEntrance: {x: 2.7, y: 3.3}
   atDoor: {x: 34.9, y: 28.2}
   near: 3.5
@@ -58614,7 +58618,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3989970022290568860, guid: 67d7027e32f234244a63c92ef38279ef, type: 3}
       propertyPath: arriveAt
-      value: Waypoint_ToDungeon
+      value: Waypoint_ToVillage
       objectReference: {fileID: 0}
     - target: {fileID: 3989970022290568860, guid: 67d7027e32f234244a63c92ef38279ef, type: 3}
       propertyPath: destinationName
@@ -58627,10 +58631,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7543202408703652238, guid: 67d7027e32f234244a63c92ef38279ef, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 67d7027e32f234244a63c92ef38279ef, type: 3}
 --- !u!4 &1792338893 stripped
 Transform:

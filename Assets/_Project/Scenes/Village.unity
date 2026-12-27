@@ -4486,7 +4486,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GateScene
   elda: {fileID: 1362972771}
-  withSword: {fileID: 341867773, guid: 4806112732bed5b4e874bf778a36cd81, type: 3}
   near: 1.7
   heStands: {x: 3.4, y: 9.35625}
   town: {fileID: 2112318499}
@@ -14372,7 +14371,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4e0cace080acee4eaf747f342e8de56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcSprite
-  front: []
+  front:
+  - {fileID: -1748712843, guid: 0605aad7141ae9d40963c7f01fc7e712, type: 3}
+  - {fileID: 1159769873, guid: 0605aad7141ae9d40963c7f01fc7e712, type: 3}
+  - {fileID: 229072376, guid: 0605aad7141ae9d40963c7f01fc7e712, type: 3}
   side: []
   back: []
   left: []
@@ -14427,7 +14429,7 @@ SpriteRenderer:
   m_SortingLayer: 7
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 341867773, guid: 4806112732bed5b4e874bf778a36cd81, type: 3}
+  m_Sprite: {fileID: -1748712843, guid: 0605aad7141ae9d40963c7f01fc7e712, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

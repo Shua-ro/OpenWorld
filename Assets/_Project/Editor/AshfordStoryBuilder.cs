@@ -57,11 +57,12 @@ public static class AshfordStoryBuilder
             s.atEntrance = new Vector2(2.7f, 3.3f);
             s.atDoor = new Vector2(34.9f, 28.2f);
             s.insideRoom = new Vector2(s.room.floor.center.x, s.room.floor.yMin + 2.2f);
-            s.withSword = Sword()[4];
-            var elda = TownBuilder.Stand(root, "Elda", s.withSword, s.atEntrance, new Vector4(-0.25f, -0.25f, 0.25f, 0f));
+            Sprite[] idle = SwordIdle();
+            var elda = TownBuilder.Stand(root, "Elda", idle[0], s.atEntrance, new Vector4(-0.25f, -0.25f, 0.25f, 0f));
             elda.Find("Sprite").tag = "Item"; // only the picture: MinimapBaker leaves items out, or she is baked in as a wall. "Npc" would give her a dot that shows the way
             EldaShopBuilder.Shadow(elda, "Shadow_Elda", Vector2.zero, 2);
             s.elda = elda.Find("Sprite").gameObject.AddComponent<NpcSprite>();
+            s.elda.front = idle;
         });
         AssetDatabase.SaveAssets();
         Debug.Log("[Ashford] Dungeon story built.");
@@ -133,11 +134,12 @@ public static class AshfordStoryBuilder
         var s = root.gameObject.AddComponent<GateScene>();
         s.crowd = crowd;
         s.heStands = Feet(3.4f, 13.3f);
-        s.withSword = Sword()[4];
-        var elda = TownBuilder.Stand(root, "Elda", s.withSword, TownBuilder.At(2f, 13.3f), new Vector4(-0.25f, -0.25f, 0.25f, 0f));
+        Sprite[] idle = SwordIdle();
+        var elda = TownBuilder.Stand(root, "Elda", idle[0], TownBuilder.At(2f, 13.3f), new Vector4(-0.25f, -0.25f, 0.25f, 0f));
         Grow(elda);
         EldaShopBuilder.Shadow(elda, "Shadow_Elda", Vector2.zero, 2);
         s.elda = elda.Find("Sprite").gameObject.AddComponent<NpcSprite>();
+        s.elda.front = idle;
         QuestTargetOn(elda.gameObject, "EldaAtGate", 1.15f * EldaShopBuilder.People);
         elda.gameObject.SetActive(false);
 
@@ -183,6 +185,9 @@ public static class AshfordStoryBuilder
     static void Grow(Transform her) => her.localScale = new Vector3(EldaShopBuilder.People, EldaShopBuilder.People, 1f);
 
     static Sprite Named(string path, string name) => AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().First(s => s.name == name);
+
+    /// <summary>Standing with the sword: idle, breathe, blink.</summary>
+    static Sprite[] SwordIdle() => EldaShopBuilder.Grid(HerArt + "Elda_Sword_Idle.png", 3, 1, new Vector2(0.5f, 20f / 96f));
 
     static Sprite[] Sword() => EldaShopBuilder.Grid(HerArt + "Elda_Sword.png", 6, 1, new Vector2(0.5f, 20f / 96f));
 

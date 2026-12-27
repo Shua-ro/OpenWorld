@@ -322,7 +322,7 @@ public static class DungeonBuilder
 
     static void BuildThings(Transform parent)
     {
-        WaypointBuilder.Place(parent, "Waypoint_ToRoad", Altar, "the forest road", "WorldMap", "Waypoint_ToDungeon");
+        WaypointBuilder.Place(parent, "Waypoint_ToRoad", Altar, "the forest road", "WorldMap", "Waypoint_ToVillage"); // beside the warp stone in the clearing
         PlaceChest(parent, new Vector2(13.5f, 23.8f), "Dungeon1", "Assets/_Project/Resources/Items/Weapons/sword_lvl2.prefab");
         foreach (var at in new Vector2[] { new(-5.5f, 20.5f), new(38.5f, 22.5f) }) Put(parent, PotionPath, at);
         // Corners to clear: their slimes, the floor before their bars, and bars on EVERY way ahead, so they don't show the right one.
@@ -577,17 +577,11 @@ public static class DungeonBuilder
 
     // ------------------------------------------------------------ the forest road
 
-    /// <summary>Where the hero stands after leaving the dungeon: the side road, before the rockslide. The altar that stood here
-    /// was removed; the dungeon will open from Ashford later. The spot stays for leaving the dungeon and for older saves.</summary>
-    internal static void RoadArrival(Transform parent) =>
-        WaypointBuilder.Place(parent, "Waypoint_ToDungeon", new Vector3(28f, -30f), "the dungeon", "DGrade", "Waypoint_ToRoad", arrivalOnly: true);
-
-    /// <summary>The spot to arrive on from the dungeon, and the camp's chest, which was only decoration.
+    /// <summary>The camp's chest, which was only decoration.
     /// parent = WorldProps/Route. RouteBuilder calls this too, so rebuilding the road keeps them.</summary>
     internal static void AddToForest(Transform parent)
     {
         if (AssetDatabase.LoadAssetAtPath<GameObject>(ChestPath) == null) BuildPrefabs();
-        RoadArrival(parent);
 
         foreach (string name in new[] { "TX Props_1", "Chest_Camp" })
         {

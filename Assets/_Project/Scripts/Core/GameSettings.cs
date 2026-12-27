@@ -37,13 +37,13 @@ public static class GameSettings
         }
     }
 
-    const string WarningKey = "AffinityWarning";
+    const string WarningOff = "SkipWarningOff";
 
-    /// <summary>The skip question says what skipping costs. On until the player ticks "Don't show this again" there.</summary>
+    /// <summary>The skip question says what skipping costs. On until the player ticks "Don't show this again" there. Kept in the save, so a new game asks again.</summary>
     public static bool AffinityWarning
     {
-        get => PlayerPrefs.GetInt(WarningKey, 1) != 0;
-        set { PlayerPrefs.SetInt(WarningKey, value ? 1 : 0); PlayerPrefs.Save(); }
+        get => !StoryFlags.Has(WarningOff);
+        set { if (value) StoryFlags.Clear(WarningOff); else StoryFlags.Set(WarningOff); }
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
