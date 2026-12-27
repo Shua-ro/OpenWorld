@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The boss's name and life above the hotbar. A pale strip behind the life
+/// The boss's name and life at the bottom centre. A pale strip behind the life
 /// shows what the last hits took, then drains away.
 /// </summary>
 public class BossBar : MonoBehaviour

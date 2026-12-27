@@ -7,13 +7,14 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// Tools > OpenWorld > Build Controls HUD: makes the hotbar small, with the potion slots as a bar of their own left of it and the town portal button right of it, and the basic attack spot over the
+/// Tools > OpenWorld > Build Controls HUD: makes the hotbar small, in the bottom right corner with the town portal button left of it, the potion slots in the bottom left corner, and the basic attack spot over the
 /// weapon in the bag. Replaces only these; building the whole inventory UI makes them too.
 /// </summary>
 public static partial class InventoryUIBuilder
 {
     const float HudSize = 2f / 3f; // the bars at the bottom next to the slots in the bag. The art stays sharp only at thirds of its size.
-    const float Apart = 20f;       // between the potions, the hotbar and the portal
+    const float Edge = 8f;         // to the edges of the screen. The bottom centre stays free: in Mouse mode he walks by clicking there
+    const float Apart = 10f;       // between the hotbar and the portal
     const int PotionSlots = 2; // more: also a key in KeyBinds and GameInput.PotionSlot
 
     [MenuItem("Tools/OpenWorld/Build Controls HUD")]
@@ -53,14 +54,14 @@ public static partial class InventoryUIBuilder
 
         // ---- potions
         Small(bar);
+        InCorner(bar, 1f, Edge);
         var potions = Beside("PotionBar", root, bar, PotionSlots * 38 - 2);
-        potions.anchoredPosition = bar.anchoredPosition + Vector2.left * ((bar.sizeDelta.x + potions.sizeDelta.x) / 2f * HudSize + Apart);
         for (int i = 0; i < PotionSlots; i++) Corner(Slot("Potion" + i, potions, i * 38, 0, "potion"));
         Small(potions);
+        InCorner(potions, 0f, Edge);
 
         // ---- portal
         var holder = Beside("PortalButton", root, bar, 36);
-        holder.anchoredPosition = bar.anchoredPosition + Vector2.right * ((bar.sizeDelta.x + 36f) / 2f * HudSize + Apart);
         var slot = Slot("Button", holder, 0, 0, null);
         slot.GetComponent<Button>().navigation = new Navigation { mode = Navigation.Mode.None };
         var portal = holder.gameObject.AddComponent<PortalButton>();
@@ -70,6 +71,7 @@ public static partial class InventoryUIBuilder
         portal.picture.enabled = true;
         portal.key = Corner(slot);
         Small(holder);
+        InCorner(holder, 1f, Edge + bar.sizeDelta.x * HudSize + Apart); // not in the corner itself: it is hidden until he can open one
 
         // ---- the basic attack
         var spot = NewRect("BasicAttack", equip);
@@ -106,7 +108,14 @@ public static partial class InventoryUIBuilder
         }
     }
 
-    // At the bottom of the screen, and drawn right after the hotbar, so windows and the tooltip lie over it.
+    // side: 0 = left, 1 = right.
+    static void InCorner(RectTransform r, float side, float fromEdge)
+    {
+        r.anchorMin = r.anchorMax = r.pivot = new Vector2(side, 0f);
+        r.anchoredPosition = new Vector2(side > 0f ? -fromEdge : fromEdge, Edge);
+    }
+
+    // Drawn right after the hotbar, so windows and the tooltip lie over it.
     static RectTransform Beside(string name, RectTransform root, RectTransform bar, float width)
     {
         var r = NewRect(name, root);

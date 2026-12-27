@@ -195,7 +195,7 @@ public static partial class InventoryUIBuilder
         craftPage.SetActive(false);
         bondsPage.SetActive(false);
 
-        // ---- hotbar (bottom centre, always visible)
+        // ---- hotbar (always visible; BuildControlsHud makes it small and puts it in the corner)
         var bar = NewRect("Hotbar", rootRect);
         bar.anchorMin = bar.anchorMax = new Vector2(0.5f, 0f);
         bar.pivot = new Vector2(0.5f, 0f);
@@ -744,7 +744,7 @@ public static partial class InventoryUIBuilder
         if (openedHere) EditorSceneManager.CloseScene(scene, true);
     }
 
-    /// <summary>Name and life bar just above the hotbar. Replaces an earlier one.</summary>
+    /// <summary>Name and life bar at the bottom centre. Replaces an earlier one.</summary>
     internal static void BuildBossBar(RectTransform hud)
     {
         Transform old = hud.Find("BossBar");
@@ -754,11 +754,11 @@ public static partial class InventoryUIBuilder
         Stretch(holder);
         var bar = holder.gameObject.AddComponent<BossBar>();
 
-        // Its bottom (318 of 360) meets the top of the hotbar.
+        // At the bottom centre, between the potions and the hotbar.
         var box = NewRect("Box", holder);
         box.anchorMin = box.anchorMax = box.pivot = new Vector2(0.5f, 0f);
         box.sizeDelta = new Vector2(240, 33);
-        box.anchoredPosition = new Vector2(0, 42);
+        box.anchoredPosition = new Vector2(0, 10);
         bar.box = box.gameObject;
 
         // Plain text on a dark plate: easier to read over the floor than outlined text.
