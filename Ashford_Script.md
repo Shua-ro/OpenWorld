@@ -213,7 +213,7 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 *The crowd moves aside. The guards line up in front of the gate. He stops next to her, still in his socks.*
 > **[Name]:** Are you sure you want us to go in there?
 > **Elda:** I do not need to defeat it. I need to see it.
-> **Elda:** And if it is E Rank, I will make you another cup.
+> **Elda:** And if it is E Rank, you may go wherever you like.
 > **[Name]:** And if it's D Rank?
 > **Elda:** ...
 
