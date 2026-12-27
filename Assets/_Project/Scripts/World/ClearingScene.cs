@@ -423,7 +423,7 @@ public class ClearingScene : StoryScene, IClickable
         {
             if (StoneFirst && AtStone() && !GamePause.IsPaused)
             {
-                TipBox.Show(new[] { GameInput.InteractKey }, "Read the stone");
+                TipBox.Show(GameInput.LessonKeys, "Read the stone");
                 if (GameInput.InteractPressed && DialogueSystem.Instance.ClosedFrame != Time.frameCount) StartCoroutine(UseStone());
             }
             else TipBox.Hide();

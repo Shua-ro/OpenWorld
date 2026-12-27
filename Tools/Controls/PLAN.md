@@ -43,7 +43,7 @@ The HUD bars were too big. Now 2/3 of the size, in three groups: potions left, h
 
 - He faces the way he moves most, in both modes; on a diagonal he keeps facing as he does.
 - The bars are in the corners: potions bottom left, hotbar and portal bottom right, so the bottom centre takes walking clicks. The boss bar moved down into the free place.
-- Mouse mode has no F any more: things and talks go by left click, menus also by Enter. "Use what is near" is off its Keys page. WASD keeps F.
+- F uses things in Mouse mode too, beside the left click. Usual prompts show only the Use key; tips that teach or lead the story (the stone in the clearing, the shop notice) say "F or Left click" there. WASD shows only F.
 - A hit doesn't push him or stop a skill while one runs. A tome pressed while he is pushed starts right after.
 
 These replace what the sections above say about them.

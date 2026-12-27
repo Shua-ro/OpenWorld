@@ -315,7 +315,7 @@ public class TitleScreen : MonoBehaviour
         if (name == "") name = entry != null ? entry.title : "Hero";
         slot.top.Set(save != null ? $"{name}  Level {save.level}" : "", on ? White : Light);
         slot.bottom.Set(asking ? "Delete for good?" : save != null ? $"{Zones.NameOf(save.zone)}  {Played(save.seconds)}" : "", asking ? Red : Dim);
-        slot.action.Set(asking ? "Del  Yes, delete" : save != null && on ? GameInput.MenuKey + "  Continue" : "", White);
+        slot.action.Set(asking ? "Del  Yes, delete" : save != null && on ? "F  Continue" : "", White);
         slot.delete.Set(asking ? "Keep" : filled && on ? "Delete" : "", asking ? White : Dim);
         slot.middle.Set(asking || save != null ? "" : states[i] == SaveFiles.State.Newer ? "Save from a newer version"
                       : filled ? "This save can't be read" : "Empty", on ? White : Empty);

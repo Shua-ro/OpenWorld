@@ -154,7 +154,7 @@ public class GroundLook : MonoBehaviour
         if (text != shown || f != withKey || needsUpdate || keyVersion != KeyBinds.Version)
         {
             keyVersion = KeyBinds.Version;
-            keyWords.text = GameInput.ShortName(GameSettings.MouseMode ? GameKey.Walk : GameKey.Use);
+            keyWords.text = GameInput.ShortName(GameKey.Use);
             keyWide = Mathf.Max(KeySize, Mathf.Ceil((keyWords.GetPreferredValues(keyWords.text).x + 4f / PPU) * PPU / 2f) * 2f / PPU);
             key.size = new Vector2(keyWide, KeySize);
             shown = text;

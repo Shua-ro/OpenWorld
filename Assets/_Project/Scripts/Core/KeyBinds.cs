@@ -48,7 +48,7 @@ public static class KeyBinds
         new(GameKey.Slot1, Key.Q, "Bar 1"), new(GameKey.Slot2, Key.W, "Bar 2"), new(GameKey.Slot3, Key.E, "Bar 3"),
         new(GameKey.Slot4, Key.R, "Bar 4"), new(GameKey.Slot5, Key.T, "Bar 5"),
         new(GameKey.Potion1, Key.Digit1, "Potion 1"), new(GameKey.Potion2, Key.Digit2, "Potion 2"),
-        new(GameKey.TownPortal, Key.V, "Town portal"), new(GameKey.Drop, Key.G, "Drop an item"),
+        new(GameKey.TownPortal, Key.V, "Town portal"), new(GameKey.Use, Key.F, "Use what is near"), new(GameKey.Drop, Key.G, "Drop an item"),
         new(GameKey.Bag, Key.B, "Bag"), new(GameKey.Stats, Key.C, "Stats"), new(GameKey.Skills, Key.K, "Skill tree"),
         new(GameKey.MoveStack, Key.LeftCtrl, "Move a whole stack"), new(GameKey.Details, Key.LeftAlt, "Item details"),
     };

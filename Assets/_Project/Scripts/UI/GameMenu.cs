@@ -63,7 +63,6 @@ public class GameMenu : MonoBehaviour
         AddRow("Keys", "Keys");
         PlaceSettings();
         Controls = ControlsScreen.Make(transform, settingsRows[0].middle);
-        foreach (var t in GetComponentsInChildren<TMP_Text>(true)) if (t.text.Contains("Choose") && t.text.Contains(" F  ")) hints.Add((t, t.text));
         pauseBoxes = Boxes(pauseRows);
         settingsBoxes = Boxes(settingsRows);
     }
@@ -99,17 +98,7 @@ public class GameMenu : MonoBehaviour
     // By something that Esc must not interrupt. The wave lesson waits as long as he likes, so there the menu opens.
     static bool Paused => GamePause.IsPaused && !WaveLesson.Frozen;
 
-    void LateUpdate()
-    {
-        busyBefore = open || Paused || Zones.Travelling || RespawnManager.IsDying;
-        if (hintVersion == KeyBinds.Version) return;
-        hintVersion = KeyBinds.Version;
-        foreach (var (text, built) in hints) text.text = built.Replace(" F  ", $" {GameInput.MenuKey}  ");
-    }
-
-    // The built hints say F, which is not a key of the Mouse mode.
-    readonly System.Collections.Generic.List<(TMP_Text, string)> hints = new();
-    int hintVersion;
+    void LateUpdate() => busyBefore = open || Paused || Zones.Travelling || RespawnManager.IsDying;
 
     // ------------------------------------------------------------ title
 

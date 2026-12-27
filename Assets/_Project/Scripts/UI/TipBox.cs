@@ -16,6 +16,9 @@ public class TipBox : MonoBehaviour
     static readonly Color32 Plate = new(28, 30, 38, 235), Edge = new(150, 146, 150, 255), KeyColor = new(245, 236, 226, 255),
         KeyInk = new(38, 40, 52, 255), Ink = new(245, 236, 226, 255);
 
+    /// <summary>Between two key names: a plain word, not a key.</summary>
+    public const string Or = "or";
+
     static TipBox instance;
 
     CanvasScaler scaler;
@@ -90,7 +93,10 @@ public class TipBox : MonoBehaviour
             plate.gameObject.SetActive(i < names.Length);
             if (i >= names.Length) continue;
             label.text = names[i];
-            float width = Mathf.Max(KeyHeight, Mathf.Ceil(label.GetPreferredValues(names[i]).x) + 8f);
+            bool or = names[i] == Or;
+            plate.GetComponent<Image>().enabled = !or;
+            label.color = or ? Ink : KeyInk;
+            float width = Mathf.Max(KeyHeight, Mathf.Ceil(label.GetPreferredValues(names[i]).x) + (or ? 4f : 8f));
             Place(plate, x, width, KeyHeight);
             Place(label.rectTransform, 0f, width, KeyHeight);
             x += width + Gap;

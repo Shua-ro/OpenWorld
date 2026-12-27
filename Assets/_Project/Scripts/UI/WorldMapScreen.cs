@@ -176,7 +176,7 @@ public class WorldMapScreen : MonoBehaviour
     {
         foreach (var p in places) p.Draw(p.Place.Scene == Zones.Current, p == chosen && overLocked == null);
         chooseHint.enabled = goals.Count > 1;
-        action.text = overLocked != null ? "Not found yet" : GameInput.MenuKey + "  Travel to " + chosen.Place.label;
+        action.text = overLocked != null ? "Not found yet" : "F  Travel to " + chosen.Place.label;
         action.color = overLocked != null ? Dim : Hot;
     }
 

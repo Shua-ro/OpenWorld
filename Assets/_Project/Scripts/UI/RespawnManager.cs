@@ -143,7 +143,7 @@ public class RespawnManager : MonoBehaviour
         prompt.SetActive(false);
         firstDeathNote.SetActive(false);
 
-        // Fall, then wait for a new key press or a click on the plate (Mouse mode: a click anywhere).
+        // Fall, then wait for a new F press or a click on the plate.
         float t = 0f;
         while (!accepted)
         {
@@ -151,7 +151,7 @@ public class RespawnManager : MonoBehaviour
             scaler.scaleFactor = Mathf.Max(1, Mathf.Min(Screen.width / 640, Screen.height / 360));
             stage.Animate(t);
             if (t >= TitleAt) { title.SetActive(true); subtitle.SetActive(true); }
-            if (prompt.activeSelf && (GameInput.ConfirmPressed || GameSettings.MouseMode && GameInput.ClickPressed)) break;
+            if (prompt.activeSelf && GameInput.ConfirmPressed) break;
             if (t >= PromptAt) { prompt.SetActive(true); firstDeathNote.SetActive(first || room != null); }
             yield return null;
             t += Time.unscaledDeltaTime;

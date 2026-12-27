@@ -250,7 +250,7 @@ public class ControlsScreen : MonoBehaviour
         };
         modeBoxes = new[] { modes[0].rect, modes[1].rect };
         Text(mode, "You can change this and every key in the settings", 60, 276, 520, 16, 16, Dim, TextAlignmentOptions.Center);
-        Text(mode, "A D  Choose      Enter  Start      Esc  Back", 60, 300, 520, 16, 16, Dim, TextAlignmentOptions.Center);
+        Text(mode, "A D  Choose      F  Start      Esc  Back", 60, 300, 520, 16, 16, Dim, TextAlignmentOptions.Center);
         gameObject.SetActive(false);
     }
 

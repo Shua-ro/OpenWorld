@@ -601,7 +601,7 @@ public class EldaShopScene : StoryScene, IClickable
 
     void Tip(bool on)
     {
-        if (on) TipBox.Show(new[] { GameInput.InteractKey }, noticePrompt);
+        if (on) TipBox.Show(GameInput.LessonKeys, noticePrompt);
         else if (tipOn) TipBox.Hide();
         tipOn = on;
     }
