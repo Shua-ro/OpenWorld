@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Everything about how the player moves (his sword swing is in <see cref="SwordAttack"/>, called from here):
-///   - 8-way walking with quick acceleration/deceleration, sprint on Shift
+///   - 8-way walking with quick acceleration/deceleration, one speed (no sprint)
 ///   - dash on Space with i-frames and a cooldown
 ///   - when a swing may start; it slows you down and locks your facing, and a dash cancels it at any time
 ///   - knockback when hit
@@ -20,13 +20,12 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Walking")]
     public float walkSpeed = 3.6f;
-    public float sprintSpeed = 5f;
     [Tooltip("Seconds to reach full speed")] public float accelerationTime = 0.1f;
     [Tooltip("Seconds to stop")] public float decelerationTime = 0.06f;
 
     [Tooltip("Units walked between two footstep sounds")] public float stepLength = 1.1f;
     [Tooltip("Seconds for two steps of the legs at walking speed")] public float legLoop = 0.467f;
-    [Tooltip("The legs go faster in a sprint and slower on a stroll")] public bool legsFollowSpeed = true;
+    [Tooltip("The legs follow his real speed: slower on a stroll")] public bool legsFollowSpeed = true;
 
     [Header("Dash (Space)")]
     public float dashDistance = 2.4f;
@@ -165,7 +164,7 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        float speed = GameInput.Sprint && !IsSwinging ? sprintSpeed : walkSpeed;
+        float speed = walkSpeed;
         if (IsSwinging) speed *= sword.swingMoveMultiplier;
         speed *= SkillSpeed;
         if (PlayerStats.Instance != null) speed *= PlayerStats.Instance.MoveSpeed;
@@ -176,7 +175,7 @@ public class PlayerMovement : MonoBehaviour
         Vector2 current = rb.linearVelocity - pulled;
         pulled = Pull;
 
-        // Speed up quickly, stop even quicker (also brakes out of a dash or sprint).
+        // Speed up quickly, stop even quicker (also brakes out of a dash).
         bool stopping = target.sqrMagnitude < current.sqrMagnitude;
         float time = Mathf.Max(stopping ? decelerationTime : accelerationTime, 0.0001f);
         float rate = Mathf.Max(walkSpeed, current.magnitude, target.magnitude) / time;
@@ -187,7 +186,7 @@ public class PlayerMovement : MonoBehaviour
         if (sword.StepsForward(dt, out Vector2 forward)) rb.linearVelocity = target + pulled + forward;
     }
 
-    // By the distance really covered, so walking against a wall is silent and sprinting is quicker.
+    // By the distance really covered, so walking against a wall is silent and a stroll is slower.
     void Footsteps()
     {
         float moved = Vector2.Distance(rb.position, lastSpot);

@@ -18,7 +18,6 @@ public static class GameInput
     public static bool Down => Keys != null && Keys.sKey.isPressed;
     public static bool Left => Keys != null && Keys.aKey.isPressed;
     public static bool Right => Keys != null && Keys.dKey.isPressed;
-    public static bool Sprint => Keys != null && Keys.shiftKey.isPressed;
 
     // --- Combat -------------------------------------------------------------
     public static bool AttackPressed => MouseDevice != null && MouseDevice.leftButton.wasPressedThisFrame;

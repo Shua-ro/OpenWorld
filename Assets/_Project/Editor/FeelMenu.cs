@@ -42,7 +42,6 @@ public static class FeelMenu
     {
         float P(float now, float soft, float medium, float strong) => Pick(set, now, soft, medium, strong);
         m.walkSpeed = P(5f, 4.3f, 3.6f, 3.2f);
-        m.sprintSpeed = P(7f, 6f, 5f, 4.4f);
         m.accelerationTime = P(0.06f, 0.08f, 0.1f, 0.13f);
         m.decelerationTime = P(0.04f, 0.05f, 0.06f, 0.08f);
         m.stepLength = P(1.5f, 1.3f, 1.1f, 1f);
