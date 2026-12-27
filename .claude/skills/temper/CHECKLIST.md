@@ -323,3 +323,13 @@ Tested by script in the editor on 2026-12-27 (plan and pictures in `Tools/Contro
 - [ ] Dragging fast between bag, hotbar, potion slots and worn gear; closing the bag in the middle of it
 - [ ] The smaller hotbar is easy to read and click at other window sizes
 - [ ] Alt+Tab with the walk or attack button held
+
+## After Old Gulper (Ashford part 11, `World/AfterBossScene`)
+Played by script in the editor on 2026-12-27: once from the win to control, once from a save that begins with the scene.
+- [ ] By hand: a real first win, also at the far wall, in a dash, and during a wave
+- [ ] Closing the game at the burst, in the talk, at the blue screen and in the fade: loot, level and title are there, the scene starts again, he is never locked in
+- [ ] A second win: no scene, the door opens by itself as before
+- [ ] Mashing F and clicking through everything: nothing is stuck, the blue screen still closes by itself
+- [ ] Standing on loot when the scene begins or ends: it is picked up once, after the fade
+- [ ] After the fade: "New title", then Elda's affinity; the sub quest is gone from the list
+- [ ] The popup and the blue screen at other window sizes
