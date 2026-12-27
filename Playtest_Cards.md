@@ -60,4 +60,14 @@ Status: To do, Doing, Check (fixed, the user has not seen it yet), Done (the use
 
 ## Backlog
 
-Nothing waiting. Decided by the user on 2026-12-27: closing the game in the middle of the Old Gulper fight does NOT count as a loss (as it is today).
+Added by the user on 2026-12-27. Not started.
+
+| # | Card | Done when | Status |
+|---|---|---|---|
+| 36 | `Ashford_Script.md` still has the old entrance lines, rank words and Old Gulper story | The script says the same as the game | To do, after the user's dialogue edits ("dialogue done"). No Unity |
+| 37 | High graphics are slow (the user saw about 40 fps) | Measured what costs the most; High is faster and looks the same (aim 60 fps, not promised) | To do |
+| 38 | Armour and weapon shop in Ashford: buy and sell both, no separate blacksmith | Designed, approved by the user, built | To do, not designed yet |
+| 39 | Elda's trade window | The player can trade with Elda | To do, waits on the user: what she sells |
+| 40 | The story after Old Gulper | Written and locked with the user | To do, in a new story chat |
+
+Decided by the user on 2026-12-27: closing the game in the middle of the Old Gulper fight does NOT count as a loss (as it is today).
