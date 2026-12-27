@@ -21,6 +21,8 @@ public static class GameInput
 
     // --- Combat -------------------------------------------------------------
     public static bool AttackPressed => MouseDevice != null && MouseDevice.leftButton.wasPressedThisFrame;
+    /// <summary>Held on after a dash he sprints.</summary>
+    public static bool DashHeld => Keys != null && Keys.spaceKey.isPressed;
     public static bool DashPressed => Keys != null && Keys.spaceKey.wasPressedThisFrame;
 
     // --- Interaction --------------------------------------------------------

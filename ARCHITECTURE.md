@@ -152,7 +152,7 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 | Script | Job |
 |---|---|
 | `Player` | Front door. Finds the other player components. |
-| `PlayerMovement` | Walk, dash, facing, knockback (`ApplyKnockback`), and when he may swing. |
+| `PlayerMovement` | Walk, sprint, dash, facing, knockback (`ApplyKnockback`), and when he may swing. |
 | `SwordAttack` | The sword swing itself, with its numbers. `PlayerMovement.sword`, called at fixed places of its frame. |
 | `Experience` | XP and level. Raises `Changed`. |
 | `SwordHitbox` | On hit, damages an "Enemy" using `PlayerCombatStats.TotalDamage`. |
@@ -283,7 +283,7 @@ The first minutes of a new game, all in `WorldMap`. The story words are locked i
 - **`Story`** (`Scripts/Story`) reads the list and answers `Story.IsDue("Ashford_Tea")`, `Story.IsDone(...)` and `Story.Night` from the flags. It sets none and saves nothing. No scene checks flags for its turn.
 - **What every scene repeats** is in `StoryScene`: `Arrival` (wait until he is there), `NothingElse` (may something begin now?), `GiveControl` (the last thing of a scene).
 - **`StoryScene.Running`** (`World/StoryScene.cs`, the base of every scene that plays by itself) is true meanwhile. It blocks walking, attacking, pickups, altars and the pause menu. The base also has `Say`, `Careful`, the hidden HUD and the camera moving in.
-- **`StoryScene.Stroll`** above 0: the player walks him, at that speed, and can do nothing else (no dash, sword, bag, altar). The pause menu works. Ask `StoryScene.HandsOff` for "running or strolling".
+- **`StoryScene.Stroll`** above 0: the player walks him, at that speed, and can do nothing else (no sprint, dash, sword, bag, altar). The pause menu works. Ask `StoryScene.HandsOff` for "running or strolling".
 - **Tips:** `UI/TipBox` draws one tip at the top of the screen and never stops the game. `TipBox.Show` every frame it is needed, `TipBox.Hide` after. Key names come from `GameInput`.
 - **Blue screen:** `World/LevelScreen` is only the picture and his jump back. `UI/ScreenBox` is the blue text box, always in the exact middle of the view on whole pixels (also for the sub quest at the gate): it knows no words and can be reused (`yield return box.Play("TITLE", "line", "line")`, the caller holds the pause). It grows with its lines, and marks in a line make longer screens: `""` a gap between groups, `"#NAME"` a bright name, `"Label:\tvalue"` two columns with the label dimmer, `"*word*"` a word that stands out. `ClearingScene.BlueScreen` sets the order. It plays once (`Clearing_Screen`); a game closed in the middle plays it again.
 
@@ -426,8 +426,8 @@ An item, an enemy, a skill, a tome: see "How to add" at the top.
 
 ## 9. Movement and controls (feature/movement)
 
-- WASD move (8 directions, quick acceleration/deceleration) at one speed, no sprint (user, 2026-12-27), Space dash (i-frames at its start), left click swing.
-- **The numbers are the set "Medium"** (user's choice, 2026-12-24; research and reasons: `Tools/GameFeel/PROPOSAL.md`): walk 3.6 tiles a second, 2.5 swings a second, dash 2.4 tiles every 0.8 s. **Tools > OpenWorld > Feel > Now / Soft / Medium / Strong** (`Editor/FeelMenu.cs`) changes the running hero in Play to compare; "Now" is the game before that day. It lasts until Play stops or the title screen. The game starts with what is on the Player in Bootstrap; to make another set the real one, change it there, in the defaults of `PlayerMovement` and `SwordAttack` and the text of Cutting Dash in `SkillTreeSwordsman`.
+- WASD move (8 directions, quick acceleration/deceleration), Space dash (i-frames at its start), Space held on: sprint until he lets go, swings, uses a skill or is hit (user, 2026-12-27), left click swing.
+- **The numbers are the set "Medium"** (user's choice, 2026-12-24; research and reasons: `Tools/GameFeel/PROPOSAL.md`): walk 3.6 and sprint 5 tiles a second, 2.5 swings a second, dash 2 tiles every 0.8 s. **Tools > OpenWorld > Feel > Now / Soft / Medium / Strong** (`Editor/FeelMenu.cs`) changes the running hero in Play to compare; "Now" is the game before that day. It lasts until Play stops or the title screen. The game starts with what is on the Player in Bootstrap; to make another set the real one, change it there, in the defaults of `PlayerMovement` and `SwordAttack` and the text of Cutting Dash in `SkillTreeSwordsman`.
 - **A swing has three parts**, fields of `SwordAttack` ("Sword" on the PlayerMovement component): wind-up (`swingWindUp`: nothing can be hit yet), the cut (`swingHit`: hitbox, slash, sound and the step forward `swingStep`), follow-through (`swingFollowThrough`), then `swingRecovery`. Attack speed shortens all of them. The code shows the 8 pictures of the `Sword_Swing_*` clips by these times (`Show`, which picture belongs to which part: `SidePictures`...); the times and events in the clips are not used any more. A dash cancels a swing at any time, also in the wind-up: then nothing is hit.
 - The step forward stops 0.3 tiles before an enemy (touching a slime hurts) and at walls.
 - **Slow swings hit harder:** every swing deals `swingPower` (x2.4) times the damage, so damage a second stayed as it was. It is in `PlayerStats.Sheet.damage`, so the stats page and tooltips show it. Cutting Dash (`cuttingDashDamage`, 200%), Riposte and the weapons' own numbers don't have it.

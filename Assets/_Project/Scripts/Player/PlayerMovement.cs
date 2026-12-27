@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Everything about how the player moves (his sword swing is in <see cref="SwordAttack"/>, called from here):
-///   - 8-way walking with quick acceleration/deceleration, one speed (no sprint)
+///   - 8-way walking with quick acceleration/deceleration, sprint while the dash key is held on
 ///   - dash on Space with i-frames and a cooldown
 ///   - when a swing may start; it slows you down and locks your facing, and a dash cancels it at any time
 ///   - knockback when hit
@@ -20,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Walking")]
     public float walkSpeed = 3.6f;
+    [Tooltip("While the dash key is held on after the dash")] public float sprintSpeed = 5f;
     [Tooltip("Seconds to reach full speed")] public float accelerationTime = 0.1f;
     [Tooltip("Seconds to stop")] public float decelerationTime = 0.06f;
 
@@ -28,7 +29,7 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("The legs follow his real speed: slower on a stroll")] public bool legsFollowSpeed = true;
 
     [Header("Dash (Space)")]
-    public float dashDistance = 2.4f;
+    public float dashDistance = 2f;
     public float dashDuration = 0.22f;
     public float dashCooldown = 0.8f;
     [Tooltip("He stands after exactly this distance. Off = he slides on for more than half a tile, as before 2026-12-24")] public bool dashStopsExactly = true;
@@ -64,6 +65,7 @@ public class PlayerMovement : MonoBehaviour
     float dashTimer, dashCooldownTimer;
     Vector2 dashVelocity;
     float dashLeft;          // tiles still to go
+    bool sprinting;          // from pressing the dash key until he lets go, swings, uses a skill or is hit; then only a new press starts it
     bool facesDash;          // he looks where he dashes, not where the keys say
     float normalAnimSpeed = 1f;
     string currentState;
@@ -122,6 +124,7 @@ public class PlayerMovement : MonoBehaviour
         ReadInput();
         TickTimers(Time.deltaTime);
         UpdateWeaponController();
+        if (!GameInput.DashHeld || IsSwinging || IsKnockedBack || SkillSpeed != 1f || Spinning || StoryScene.HandsOff) sprinting = false;
 
         if (dashBufferTimer > 0f && CanDash()) StartDash();
         if (attackBufferTimer > 0f && CanSwing()) StartSwing();
@@ -130,6 +133,8 @@ public class PlayerMovement : MonoBehaviour
         UpdateAnimator();
         sword.TickSlash(Time.deltaTime);
     }
+
+    float Pace => sprinting ? sprintSpeed : walkSpeed;
 
     /// <summary>Something drags him, in tiles a second (a boss breathing in). A dash ignores it. Whoever sets it takes it back.</summary>
     public Vector2 Pull { get; set; }
@@ -164,7 +169,7 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        float speed = walkSpeed;
+        float speed = Pace;
         if (IsSwinging) speed *= sword.swingMoveMultiplier;
         speed *= SkillSpeed;
         if (PlayerStats.Instance != null) speed *= PlayerStats.Instance.MoveSpeed;
@@ -175,7 +180,7 @@ public class PlayerMovement : MonoBehaviour
         Vector2 current = rb.linearVelocity - pulled;
         pulled = Pull;
 
-        // Speed up quickly, stop even quicker (also brakes out of a dash).
+        // Speed up quickly, stop even quicker (also brakes out of a dash or sprint).
         bool stopping = target.sqrMagnitude < current.sqrMagnitude;
         float time = Mathf.Max(stopping ? decelerationTime : accelerationTime, 0.0001f);
         float rate = Mathf.Max(walkSpeed, current.magnitude, target.magnitude) / time;
@@ -217,7 +222,11 @@ public class PlayerMovement : MonoBehaviour
         if (StoryScene.HandsOff) return;
 
         if (GameInput.AttackPressed && !Waypoint.TakesClick) attackBufferTimer = inputBufferTime;
-        if (GameInput.DashPressed) dashBufferTimer = inputBufferTime;
+        if (GameInput.DashPressed)
+        {
+            dashBufferTimer = inputBufferTime;
+            sprinting = true; // also when the dash is not ready yet
+        }
     }
 
     void TickTimers(float dt)
@@ -233,7 +242,7 @@ public class PlayerMovement : MonoBehaviour
             if (dashStopsExactly && dashTimer <= 0f)
             {
                 if (dashLeft > 0f) dashTimer = 0.0001f;
-                else rb.linearVelocity = Vector2.ClampMagnitude(rb.linearVelocity, moveInput == Vector2.zero ? 0f : walkSpeed);
+                else rb.linearVelocity = Vector2.ClampMagnitude(rb.linearVelocity, moveInput == Vector2.zero ? 0f : Pace);
             }
         }
 
@@ -465,7 +474,7 @@ public class PlayerMovement : MonoBehaviour
         sword.Rest();
         attackBufferTimer = dashBufferTimer = 0f;
         dashesUsed = 0;
-        cutting = false;
+        sprinting = cutting = false;
         if (PlayerSkills.Instance != null) PlayerSkills.Instance.StopEffects();
         moveInput = Vector2.zero;
         rb.linearVelocity = Vector2.zero;

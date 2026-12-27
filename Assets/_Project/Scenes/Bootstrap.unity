@@ -12082,7 +12082,7 @@ MonoBehaviour:
   stepLength: 1.1
   legLoop: 0.467
   legsFollowSpeed: 1
-  dashDistance: 2.4
+  dashDistance: 2
   dashDuration: 0.22
   dashCooldown: 0.8
   dashStopsExactly: 1

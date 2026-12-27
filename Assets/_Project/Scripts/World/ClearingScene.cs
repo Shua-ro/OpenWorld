@@ -434,7 +434,7 @@ public class ClearingScene : StoryScene
         else if (!SwordTaken)
         {
             bool near = Vector2.Distance(Hero.transform.position, rock.transform.position) < 3f;
-            if (!Has(Dashed) && !near && !tried) TipBox.Show(new[] { GameInput.DashKey }, "Dash");
+            if (!Has(Dashed) && !near && !tried) TipBox.Show(new[] { GameInput.DashKey }, "Dash, hold to run");
             else TipBox.Show(null, "Walk up to the sword to pick it up");
         }
         else if (!HasSword && !Has(Slimes))
@@ -446,7 +446,7 @@ public class ClearingScene : StoryScene
         {
             if (bag) TipBox.Show(new[] { GameInput.BagKey }, "Close the bag");
             else if (!Has(Attacked)) TipBox.Show(new[] { GameInput.AttackKey }, "Attack");
-            else if (!Has(Dashed)) TipBox.Show(new[] { GameInput.DashKey }, "Dash");
+            else if (!Has(Dashed)) TipBox.Show(new[] { GameInput.DashKey }, "Dash, hold to run");
             else TipBox.Hide();
         }
         else if (!Has(Levelled))
