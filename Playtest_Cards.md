@@ -7,6 +7,8 @@ Status: To do, Doing, Check (fixed, the user has not seen it yet), Done (the use
 
 | # | Card | Done when | Status |
 |---|---|---|---|
+| 42 | After Old Gulper, Elda is not back in her shop, and the blanket and tea of the story still lie there | From the first return to Ashford on she stands behind her counter for good and can be clicked (F too); no trade window yet, nothing opens; blanket, cups and tea are gone | Doing |
+| 43 | Old Gulper's jump: the wave starts the moment he lands, no time to dodge | The wave starts 0.5 seconds after the landing, at every jump that makes one, also in the wave lesson | Doing |
 | 33 | Items left on the dungeon floor are still there on the next visit | A new visit starts with none; a portal trip and save/load keep them; opened chests stay opened | Check: drop something, leave by the altar, come back: it is gone |
 | 34 | The two health potions lying in the dungeon come back every visit | Once picked up, each is gone for good in that save | Check: take one potion, leave and come back: only the other is there |
 | 35 | The half-life checkpoint and the retry in the boss room are also there when grinding | Story only; after the first win any death in the dungeon brings him to Ashford with full life, and the dungeon is fresh | Check: after beating Old Gulper, die to a slime and to him: both end at the warp stone |
