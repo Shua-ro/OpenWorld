@@ -393,10 +393,13 @@ For the builder: the win's other popups (title, tome, items) wait until after th
 - The people stay gone while the two of them talk and are back when the scene ends.
 - His shock shows in the normal portrait. Never a close-up.
 
-**Parts 5 to 7**
-- The locked door's reaction plays only while the quest for the notice is open.
-- The notice on the wall can be clicked and shows its text. In part 7 she takes it down: it is gone from the wall from then on and can no longer be clicked.
-- Narrator lines without a speaker name: 5b and 7b.
+**Parts 2 to 6** (built 2026-12-27)
+- Part 2 has no guard. She walks ahead to her shop and waits beside the door.
+- Part 3: the key turns without a sound behind his back. The ledger close-up is 16 frames (`Tools/Redesign/Ledger_Closeup`), **not approved yet**; until then only her writing at the counter is seen.
+- Part 4: the door says "It sticks. Leave it." only while the quest for the notice is open.
+- Part 5: the notice on the wall can be clicked and shows its text. She takes it down: it is gone from the wall from then on. The view of the gate past the dark lamp is kept from before.
+- Narrator lines without a speaker name: the notice and "An hour passes."
+- Talks: `Ashford_2` to `Ashford_6` and `Ashford_8`, numbered like the parts.
 
 **Part 8**
 - The time limit is story only: no timer, no mechanic, not in the quest system. ALONE is why he shoves Elda out in part 10; he only thinks it, he does not tell her.

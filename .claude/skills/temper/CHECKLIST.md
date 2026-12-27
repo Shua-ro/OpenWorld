@@ -54,7 +54,7 @@ Forge adds what it did not test. Temper ticks what it saw working.
 
 ## First-try rewards, affinity, titles
 - Real playthrough: watch all talks in the shop, sleep: +50 box in the morning. Skip one: no box, no heart in the talks after it, Bonds shows 0.
-- Warning only once per saved game, also after loading; heart on the four shop talks, none at the gate.
+- Warning only once per saved game, also after loading; heart on the four shop parts, none at the gate.
 - Beat Old Gulper for real on the first try; also die in phase 3, die together with him, quit in the middle.
 - Save and load after winning: title, speed, points stay and no box comes again.
 - Bonds page before meeting Elda; box over a talk, over the bag and in a small window.
@@ -93,7 +93,15 @@ Forge adds what it did not test. Temper ticks what it saw working.
 
 ## Skipping story talks (Esc)
 Seen working 2026-12-25: all five parts skipped once near their beginning; Keep watching with F.
-- [x] Skip in the middle: while she pours, he drinks, the window view, she walks, she takes the notice down, he lies down (2026-12-26)
+- [ ] Skip in the middle of the new parts 3 to 6: while she turns the key, writes in the ledger, the lamp flickers, the gate view, she takes the notice down, he lies down
+
+## Ashford parts 2 to 8, the quiet Elda (built 2026-12-27)
+Seen by script: one full run from Start From, all five skips near their beginning, closed in the night and loaded again, the boss door talk.
+- [ ] By hand at a normal reading speed: the faces, the beat after "Elda...?", the pauses in the dark
+- [ ] By ear: no sound when she turns the key; the unlock and the door in the morning
+- [ ] A real click on the notice and on the shop door; the game closed in parts 3, 4 and 5
+- [ ] After Old Gulper: she is behind her counter, no notice, tea, blanket or ledger left
+- [ ] With the ledger close-up once it is approved: all frames and their times, skip during it
 - [ ] A recorded voice stops during the question and goes on after Keep watching; it is silent after a skip
 - [x] By mouse: both buttons, and a click beside the box does nothing (2026-12-26)
 - [x] Esc twice quickly; Esc closes the question; quit with Alt+F4 while it is open, then load (2026-12-26; quitting tested as save-on-quit, not a real Alt+F4)
