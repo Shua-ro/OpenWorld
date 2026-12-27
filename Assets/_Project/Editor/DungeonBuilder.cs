@@ -324,7 +324,13 @@ public static class DungeonBuilder
     {
         WaypointBuilder.Place(parent, "Waypoint_ToRoad", Altar, "the forest road", "WorldMap", "Waypoint_ToVillage"); // beside the warp stone in the clearing
         PlaceChest(parent, new Vector2(13.5f, 23.8f), "Dungeon1", "Assets/_Project/Resources/Items/Weapons/sword_lvl2.prefab");
-        foreach (var at in new Vector2[] { new(-5.5f, 20.5f), new(38.5f, 22.5f) }) Put(parent, PotionPath, at);
+        int potion = 0; // for the story: once picked up, each is gone for good
+        foreach (var at in new Vector2[] { new(-5.5f, 20.5f), new(38.5f, 22.5f) })
+        {
+            var pickup = Put(parent, PotionPath, at).GetComponent<ItemPickup>();
+            pickup.onceId = "Dungeon1_Potion" + ++potion;
+            PrefabUtility.RecordPrefabInstancePropertyModifications(pickup);
+        }
         // Corners to clear: their slimes, the floor before their bars, and bars on EVERY way ahead, so they don't show the right one.
         RectInt[] first = { Entrance, ToCorner1, Corner1 },
                   second = { Entrance, ToCorner1, Corner1, West1, West2, SideWest, ToHall, Hall },

@@ -132,6 +132,13 @@ public class SaveGame : MonoBehaviour
             if (BossRoom.Fight != null) data.position = BossRoom.Fight.Entry;
             else if (spawn != null) data.position = spawn.transform.position;
             data.life = player.Health.maxHealth;
+            if (RespawnManager.SendsHome) // that is in Ashford, and the visit is over
+            {
+                data.zone = TownPortal.Town;
+                data.position = TownPortal.BesideStone;
+                data.drops.RemoveAll(d => d.zone == Zones.Dungeon);
+                data.flags.Remove(BossRoom.FirstBoss + BossRoom.StillBeaten);
+            }
         }
 
         Copy(bag.Slots, data.bag);

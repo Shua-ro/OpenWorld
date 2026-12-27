@@ -25,6 +25,9 @@ public class TownPortal : MonoBehaviour
     const float SafeTime = 1.5f, LetGo = 0.15f;        // letGo: time to take the finger off a walking key
     const float MessageTime = 2f, TipTime = 10f;
 
+    /// <summary>Where he appears in town: beside the warp stone.</summary>
+    public static Vector2 BesideStone => InTown + BesideInTown + new Vector2(0f, FeetUnder);
+
     /// <summary>The open way back, while he is in town. Null = none.</summary>
     public static PortalTrip Trip { get; private set; }
     /// <summary>He came to this zone back through his portal.</summary>
@@ -244,7 +247,7 @@ public class TownPortal : MonoBehaviour
         trip.gone.AddRange(here.Where(h => IsGone(h.Value)).Select(h => h.Key));
         if (DungeonMap.Current != null) trip.seen = DungeonMap.Current.Seen();
         Trip = trip;
-        if (Zones.Travel(Town, at: InTown + BesideInTown + new Vector2(0f, FeetUnder))) Sfx.Play(Sound.Travel);
+        if (Zones.Travel(Town, at: BesideStone)) Sfx.Play(Sound.Travel);
         else Trip = null;
     }
 

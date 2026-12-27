@@ -7,13 +7,17 @@ using UnityEngine.UI;
 
 /// <summary>
 /// The player's death: freeze, fall, "NOT YET", then F (or a click on the plate) returns
-/// them to the RespawnPoint, or into the boss room if a boss did it (<see cref="BossRoom"/>). The world is paused throughout, so all timing is unscaled.
+/// them to the RespawnPoint, or into the boss room if a boss did it (<see cref="BossRoom"/>). In the dungeon, once Old Gulper was
+/// beaten, any death brings them to the warp stone in Ashford instead (<see cref="SendsHome"/>). The world is paused throughout, so all timing is unscaled.
 /// The screen is built by Tools > OpenWorld > Build Death Screen.
 /// </summary>
 public class RespawnManager : MonoBehaviour
 {
     /// <summary>True from the killing hit until the player has control again.</summary>
     public static bool IsDying { get; private set; }
+
+    /// <summary>A death here ends the visit: the boss room's retry is for the story only.</summary>
+    public static bool SendsHome => Zones.Current == Zones.Dungeon && StoryFlags.Has(BossRoom.FirstBoss);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => IsDying = false;
@@ -123,7 +127,8 @@ public class RespawnManager : MonoBehaviour
 
         bool first = !StoryFlags.Has(DiedFlag);
         StoryFlags.Set(DiedFlag);
-        BossRoom room = BossRoom.Fight;
+        bool sendsHome = SendsHome;
+        BossRoom room = sendsHome ? null : BossRoom.Fight;
         promptText.text = room != null ? GameInput.InteractKey + "  Try again" : usualPrompt;
         note.text = room != null ? room.NextLore() : usualNote;
 
@@ -169,6 +174,18 @@ public class RespawnManager : MonoBehaviour
         stage.Destroy();
         respawnScreen.SetActive(false);
         ShowHud(true);
+        if (sendsHome && player.Movement != null) player.Movement.Halt(true);
+        var carried = new List<SpriteRenderer>(hidden); // the altar there shows him again
+        if (sendsHome && Zones.Travel(TownPortal.Town, "Waypoint_ToRoad", carried))
+        {
+            hidden.Clear();
+            stage = null;
+            health.ResetToFull();
+            IsDying = false;
+            health.MakeInvulnerable(SafeTime);
+            GamePause.Release(this);
+            yield break;
+        }
         GameObject point = GameObject.FindWithTag("RespawnPoint");
         Vector3 home = point != null ? point.transform.position : player.transform.position;
         if (room != null)

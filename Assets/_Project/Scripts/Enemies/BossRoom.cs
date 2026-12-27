@@ -22,9 +22,11 @@ public class BossRoom : MonoBehaviour
     public const string FirstBoss = "Boss_OldGulper";
 
     // Beaten and he hasn't left the dungeon since: also after closing the game in here the boss stays dead. Leaving brings a new one.
-    string StillBeatenFlag => beatenFlag + "_StillBeaten";
+    string StillBeatenFlag => beatenFlag + StillBeaten;
+    public const string StillBeaten = "_StillBeaten";
 
     // Brought to half life: so the next try begins, until he is beaten or the hero leaves the dungeon. Kept like StillBeatenFlag.
+    // For the story only: once he was beaten, every fight starts at full life.
     string HalfFlag => beatenFlag + "_Half";
     const float Half = 0.5f;
 
@@ -108,7 +110,7 @@ public class BossRoom : MonoBehaviour
         run.transform.SetParent(transform, false);
         boss = Instantiate(bossPrefab, bossSpot, Quaternion.identity, run.transform);
         boss.name = bossName; // shown if it kills the hero
-        boss.Setup(this, run.transform, !StoryFlags.Has(beatenFlag), StoryFlags.Has(HalfFlag) ? Half : 1f);
+        boss.Setup(this, run.transform, !StoryFlags.Has(beatenFlag), !StoryFlags.Has(beatenFlag) && StoryFlags.Has(HalfFlag) ? Half : 1f);
         bossHealth = boss.GetComponent<Health>();
         lifeAtStart = bossHealth.CurrentHealth;
         bossHealth.Died += OnBossDied;
@@ -142,7 +144,7 @@ public class BossRoom : MonoBehaviour
         }
         else if (state == State.Fighting)
         {
-            if (!StoryFlags.Has(HalfFlag) && bossHealth.CurrentHealth <= bossHealth.maxHealth * Half) StoryFlags.Set(HalfFlag);
+            if (!StoryFlags.Has(beatenFlag) && !StoryFlags.Has(HalfFlag) && bossHealth.CurrentHealth <= bossHealth.maxHealth * Half) StoryFlags.Set(HalfFlag);
             if (!inside && hero.y < floor.yMin - 0.3f)
             {
                 EndFight();

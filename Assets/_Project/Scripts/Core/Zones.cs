@@ -34,7 +34,10 @@ public class Zones : MonoBehaviour
 
     const float SafeTime = 1.5f; // nothing can hurt you right after loading a game
 
-    // Dropped items per zone: they're still lying there when you come back.
+    /// <summary>The dungeon to grind: every new visit to it is fresh.</summary>
+    public const string Dungeon = "DGrade";
+
+    // Dropped items per zone: they're still lying there when you come back. In the Dungeon only for the same visit.
     static readonly Dictionary<string, List<SaveData.Drop>> leftBehind = new();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -143,6 +146,7 @@ public class Zones : MonoBehaviour
 
         Scene old = SceneManager.GetSceneByName(Current);
         foreach (var drop in OnTheGround(old)) AddDrop(drop);
+        if (TownPortal.Trip?.zone != Dungeon) leftBehind.Remove(Dungeon); // the visit is over: only his portal leads back into it
         Current = null;
         SceneManager.SetActiveScene(gameObject.scene);
         if (old.isLoaded) yield return SceneManager.UnloadSceneAsync(old);

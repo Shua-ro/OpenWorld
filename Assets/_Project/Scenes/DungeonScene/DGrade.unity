@@ -3706,6 +3706,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 449290719}
     m_Modifications:
+    - target: {fileID: 1228015835962791703, guid: 2846fce4744029c44a3b9a9303db23e9, type: 3}
+      propertyPath: onceId
+      value: Dungeon1_Potion1
+      objectReference: {fileID: 0}
     - target: {fileID: 1296390950051387125, guid: 2846fce4744029c44a3b9a9303db23e9, type: 3}
       propertyPath: m_Name
       value: HealthPotion
@@ -57795,6 +57799,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 449290719}
     m_Modifications:
+    - target: {fileID: 1228015835962791703, guid: 2846fce4744029c44a3b9a9303db23e9, type: 3}
+      propertyPath: onceId
+      value: Dungeon1_Potion2
+      objectReference: {fileID: 0}
     - target: {fileID: 1296390950051387125, guid: 2846fce4744029c44a3b9a9303db23e9, type: 3}
       propertyPath: m_Name
       value: HealthPotion
