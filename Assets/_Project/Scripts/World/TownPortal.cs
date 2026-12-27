@@ -232,7 +232,8 @@ public class TownPortal : MonoBehaviour
     {
         if (Trip != null)
         {
-            if (!Zones.CanTravelTo(Trip.zone)) { Trip = null; Close(false); return; }
+            // Until Old Gulper is beaten the only way back is into the dungeon.
+            if (!Zones.CanTravelTo(Trip.zone) || Trip.zone != "DGrade" && !StoryFlags.Has(BossRoom.FirstBoss)) { Trip = null; Close(false); return; }
             goingBack = true;
             if (Zones.Travel(Trip.zone, at: Trip.at)) Sfx.Play(Sound.Travel);
             else goingBack = false;

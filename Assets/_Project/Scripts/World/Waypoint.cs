@@ -65,12 +65,20 @@ public class Waypoint : MonoBehaviour
     static void ResetOnPlay() => under = null;
 
     bool prompting;
+    float refusedUntil;
+
+    // Until Old Gulper is beaten Ashford is not left by warping: its stone does not answer, and the dungeon's altar leads back there.
+    static bool Locked => !StoryFlags.Has(BossRoom.FirstBoss);
+    bool Sealed => destination == null && Locked && Zones.Current == TownPortal.Town;
+    bool Homeward => destination == null && Locked && Zones.Current == "DGrade";
 
     // In LateUpdate, so a scene that puts its own tips away in Update can't hide it.
     void LateUpdate()
     {
         bool show = !busy && under == this && !GamePause.IsPaused && !RespawnManager.IsDying && !Zones.Travelling;
-        if (show) TipBox.Show(new[] { GameInput.InteractKey }, destination == null ? "World map" : "Travel to " + destinationName);
+        if (show && Time.unscaledTime < refusedUntil) TipBox.Show(null, "The stone does not answer yet");
+        else if (show) TipBox.Show(new[] { GameInput.InteractKey }, Homeward ? "Travel to " + Zones.NameOf(TownPortal.Town)
+            : destination == null ? "World map" : "Travel to " + destinationName);
         else if (prompting) TipBox.Hide();
         prompting = show;
     }
@@ -94,11 +102,13 @@ public class Waypoint : MonoBehaviour
         air.sprite = airFrames[(int)(Time.time * 8f) % 8];
 
         if (!near || GamePause.IsPaused) return;
-        if (destination == null && WorldPlaces.MarkFound(destinationScene))
+        if (destination == null && !Locked && WorldPlaces.MarkFound(destinationScene))
             FloatingText.Show(Player.Instance.transform.position + new Vector3(0f, 1.1f), WorldPlaces.NameOf(destinationScene) + " found", new Color32(214, 250, 255, 255));
         if (!GameInput.InteractPressed && !(GameInput.ClickPressed && TakesClick)) return;
         var dialogue = DialogueSystem.Instance;
         if (dialogue != null && dialogue.ClosedFrame == Time.frameCount) return; // the F that closed it
+        if (Sealed) { refusedUntil = Time.unscaledTime + 2f; Sfx.Play(Sound.Refused); return; }
+        if (Homeward) { StartCoroutine(Travel(TownPortal.Town, "Waypoint_ToRoad")); return; } // beside Ashford's warp stone
         if (destination == null && !Zones.CanTravelTo(destinationScene))
         {
             Debug.LogError($"[Waypoint] '{destinationScene}' isn't in the build's scene list.", this);

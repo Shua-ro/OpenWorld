@@ -17,7 +17,9 @@ public class BossRoom : MonoBehaviour
     [Tooltip("The room's floor, in world units.")]
     public Rect floor = new Rect(11f, 27f, 18f, 10f);
     [Tooltip("Remembered once beaten: the first win gives more. The flag also gives the title (Titles) and affinity with Elda (Resources/Affinity).")]
-    public string beatenFlag = "Boss_OldGulper";
+    public string beatenFlag = FirstBoss;
+    /// <summary>Old Gulper is beaten. Until then there is no warp out of Ashford (<see cref="Waypoint"/>, <see cref="TownPortal"/>).</summary>
+    public const string FirstBoss = "Boss_OldGulper";
 
     // Beaten and he hasn't left the dungeon since: also after closing the game in here the boss stays dead. Leaving brings a new one.
     string StillBeatenFlag => beatenFlag + "_StillBeaten";

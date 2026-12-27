@@ -12,6 +12,7 @@ Status: To do, Doing, Check (fixed, the user has not seen it yet), Done (the use
 | 29 | Leaving the dungeon puts him on the closed side road in the forest, not at the warp stone (leftover from when the dungeon opened there) | He arrives beside the warp stone in the clearing | Check: leave the dungeon by its altar: you stand at the warp stone in the clearing |
 | 30 | The town portal in Ashford stands by the well | It stands behind the warp stone, on the round paving at the very top; he arrives there and goes back from there | Check: T, then F: the portal is centred above the stone; you arrive right of the stone; walk up and a little left for F back |
 | 31 | Too few slimes to farm; no large ones (replaces the amount in card 24) | Dense packs like Path of Exile, with a few large slimes that have more life and damage; the first visit stays unchanged | Check: 60 slimes in 10 packs, 6 large ones; one clear is about 1,700 EXP |
+| 32 | He can warp out of Ashford as soon as he has entered it | No warping out of Ashford until Old Gulper is beaten; the gate and a portal back into the dungeon still work | Check: before the boss the stone says it does not answer and the dungeon altar leads to Ashford; after it both work as before |
 
 ## Fix now: playtest of 2026-12-26, evening
 
