@@ -19,7 +19,7 @@ public class PlayerMovement : MonoBehaviour
     public enum Facing { Down, Up, Left, Right }
 
     [Header("Walking")]
-    public float walkSpeed = 3.6f;
+    public float walkSpeed = 3.8f;
     [Tooltip("While the dash key is held on after the dash")] public float sprintSpeed = 5f;
     [Tooltip("Seconds to reach full speed")] public float accelerationTime = 0.1f;
     [Tooltip("Seconds to stop")] public float decelerationTime = 0.06f;

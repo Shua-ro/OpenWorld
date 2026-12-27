@@ -12075,7 +12075,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97c3b4383a9df6243b49f6cc0b5fa245, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  walkSpeed: 3.6
+  walkSpeed: 3.8
   sprintSpeed: 5
   accelerationTime: 0.1
   decelerationTime: 0.06

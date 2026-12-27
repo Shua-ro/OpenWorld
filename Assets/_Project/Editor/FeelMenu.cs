@@ -34,14 +34,14 @@ public static class FeelMenu
         Debug.Log("[Feel] " + Names[set]);
     }
 
-    static bool Matches(PlayerMovement m, int set) => Mathf.Approximately(m.walkSpeed, Pick(set, 5f, 4.3f, 3.6f, 3.2f));
+    static bool Matches(PlayerMovement m, int set) => Mathf.Approximately(m.walkSpeed, Pick(set, 5f, 4.3f, 3.8f, 3.2f));
 
     static T Pick<T>(int set, T now, T soft, T medium, T strong) => set == 0 ? now : set == 1 ? soft : set == 2 ? medium : strong;
 
     public static void Apply(PlayerMovement m, int set)
     {
         float P(float now, float soft, float medium, float strong) => Pick(set, now, soft, medium, strong);
-        m.walkSpeed = P(5f, 4.3f, 3.6f, 3.2f);
+        m.walkSpeed = P(5f, 4.3f, 3.8f, 3.2f);
         m.sprintSpeed = P(7f, 6f, 5f, 4.4f);
         m.accelerationTime = P(0.06f, 0.08f, 0.1f, 0.13f);
         m.decelerationTime = P(0.04f, 0.05f, 0.06f, 0.08f);
