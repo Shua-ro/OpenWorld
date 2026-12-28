@@ -10,9 +10,9 @@
 
 > **Innkeeper:** Evening. You look like you've had a long day.
 > **[Name]:** Do you have a room?
-> **Innkeeper:** Five silver a night.
+> **Innkeeper:** Five bronze a night.
 
-**▶ Pay 5 silver**
+**▶ Pay 5 bronze**
 
 > **[Name]:** Here.
 > **Innkeeper:** You're him, aren't you? Walked in with a dead man's cap.
@@ -32,5 +32,5 @@
 
 ## For the builder
 
-- The shop must not let him drop below 5 silver until the room is paid.
+- The shop must not let him drop below 5 bronze until the room is paid.
 - The save point thought only works if the old game saved at inns. Cut it if not.
