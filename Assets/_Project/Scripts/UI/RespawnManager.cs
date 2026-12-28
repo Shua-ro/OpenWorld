@@ -105,6 +105,7 @@ public class RespawnManager : MonoBehaviour
     void CancelEverything()
     {
         if (InventoryManager.Instance != null && InventoryManager.Instance.IsOpen) InventoryManager.Instance.CloseInventory();
+        if (TradeWindow.Instance != null) TradeWindow.Instance.Close();
         if (SkillTreeScreen.Instance != null) SkillTreeScreen.Instance.Close();
         if (WorldMapScreen.Instance != null) WorldMapScreen.Instance.Close();
         if (DialogueSystem.Instance != null) DialogueSystem.Instance.CloseNow();

@@ -62,7 +62,11 @@ public class InventoryManager : MonoBehaviour
         if (RespawnManager.IsDying || Zones.Travelling || GameMenu.IsOpen || WorldMapScreen.IsOpen || StoryScene.HandsOff) return;
 
         bool talking = DialogueSystem.Instance != null && DialogueSystem.Instance.IsOpen;
-        if (!talking)
+        if (TradeWindow.IsOpen)
+        {
+            if (GameInput.ToggleInventoryPressed) TradeWindow.Instance.Close(); // it shows the bag: the same key closes it
+        }
+        else if (!talking)
         {
             var tree = SkillTreeScreen.Instance;
             if (GameInput.ToggleInventoryPressed) { if (tree != null) tree.Close(); ToggleBag(); }

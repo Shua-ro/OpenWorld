@@ -43,6 +43,7 @@ public class SaveData
     public List<Drop> drops = new();
     public float dayClock = DayClock.Morning; // see DayClock.Seconds; older saves start by day
     public int winsWithoutTooth;        // see SaveGame.WinsWithoutTooth
+    public long gold;                   // see Gold; older saves have none
 }
 
 /// <summary>What the town portal remembers of the place he left through it.</summary>

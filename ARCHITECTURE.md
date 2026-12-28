@@ -343,7 +343,7 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
 - **Trying a part again:** **Tools > OpenWorld > Story > Start From...**, a button for every part of the story, with a save of its own (`Library/StoryTestGame`); then Load game in the title. The real saves are not touched.
 - **Words:** the talks `Ashford_3` to `Ashford_8`, one talk per beat.
 - Rooms like this one have a file in `Resources/Places` with `Is Room` on: only its name and floor count, it is not on the world map.
-- There is no trade window yet: prices are not decided.
+- **Trading** (after Old Gulper): `EldaMerchant` opens `UI/TradeWindow.cs`: her wares left, his real bag right, the deal in the middle; stacks in the hotbar can be sold too. Prices, buying and selling are in `Items/Trade.cs`: a new ware or price is one row in `Trade.Prices` (pays 0 = she doesn't buy it, asks 0 = she doesn't sell it). Gold is `Gold` in the same file: whole pieces, only from selling, saved in `SaveData.gold`, set back to 0 on the way to the title; `GoldLabel` shows it. Built by **Tools > OpenWorld > Build Trade Window** (also part of Build Inventory UI). Tests: `TradeTests`.
 
 ### Map look and draw order
 - **Draw order** is y + z of a thing's root, so what stands lower on the screen is in front. A root that isn't at the feet carries the difference as z: `SortAtFeet` on characters, `Editor/MapSorting.cs` for trees and props. Pebbles lie flat under everybody.

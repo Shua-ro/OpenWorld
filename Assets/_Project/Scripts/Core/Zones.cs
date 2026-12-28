@@ -100,6 +100,7 @@ public class Zones : MonoBehaviour
         // Statics outlive the scenes.
         StoryFlags.Load(null);
         HeroName.Set(null);
+        Gold.Set(0);
         TownPortal.Load(null);
         leftBehind.Clear();
         GamePause.ReleaseAll();
@@ -132,6 +133,7 @@ public class Zones : MonoBehaviour
         TownPortal.Leaving(zone);
         // Anything open closes and gives back its own pause; what's left belongs to the zone we leave.
         if (InventoryManager.Instance != null && InventoryManager.Instance.IsOpen) InventoryManager.Instance.CloseInventory();
+        if (TradeWindow.Instance != null) TradeWindow.Instance.Close();
         if (SkillTreeScreen.Instance != null) SkillTreeScreen.Instance.Close();
         if (WorldMapScreen.Instance != null) WorldMapScreen.Instance.Close();
         if (DialogueSystem.Instance != null) DialogueSystem.Instance.CloseNow();

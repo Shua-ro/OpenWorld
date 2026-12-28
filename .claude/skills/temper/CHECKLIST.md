@@ -369,3 +369,12 @@ Checked by script when built, unless a line says otherwise; details in `Playtest
 - [ ] After a real part 11: walk back to Ashford, she is in her shop and not at the gate; still so after save and load
 - [ ] The boss or the hero dies in the half second between landing and wave: no wave appears
 - [ ] Later phases: the waves of two or three jumps still come in order and can be dashed through
+
+## Elda's trade window (card 39, `UI/TradeWindow`)
+Checked by script when built (WASD and Mouse mode, 1920x1080): sell 1, some, all from bag and hotbar; buy E and D; too little gold; full bag; refused things; all four ways to close; save and load; travel with it open. By hand:
+- [ ] Look and text at other window sizes, also a narrow one
+- [ ] Sounds, by ear: open, close, choose, sell, buy, refused
+- [ ] Items with long names (rare and unique gear) in the middle box
+- [ ] With changed keys: the new Use and Bag keys close it
+- [ ] Play it for real: is the gold from one dungeon run worth the walk to the shop?
+- [ ] A new game after playing another save starts with 0 gold

@@ -232,6 +232,9 @@ public static partial class InventoryUIBuilder
         // ---- skill tree (covers everything else)
         BuildSkillTree(rootRect);
 
+        // ---- Elda's trade window, and the gold in the bag
+        BuildTrade(rootRect, window);
+
         // ---- potion slots, portal button, basic attack spot
         BuildControlsHud(rootRect, inventory, hotbar);
 

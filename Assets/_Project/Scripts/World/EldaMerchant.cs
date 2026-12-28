@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Elda as a merchant: behind her counter for good once Old Gulper is gone (<see cref="EldaShopScene"/> adds it to her).
-/// F within reach, or a click in Mouse mode. The trade window comes later: <see cref="OpenTradeWindow"/>.
+/// F within reach, or a click in Mouse mode. Opens <see cref="TradeWindow"/>.
 /// </summary>
 public class EldaMerchant : MonoBehaviour, IClickable
 {
@@ -31,10 +31,13 @@ public class EldaMerchant : MonoBehaviour, IClickable
 
     void Update()
     {
-        if (GamePause.IsPaused || StoryScene.Running || !GameInput.InteractPressed || PlayerInteractor.KeyTarget != null || !InReach) return;
+        if (GamePause.IsPaused || GamePause.JustEnded || StoryScene.Running || !GameInput.InteractPressed || PlayerInteractor.KeyTarget != null || !InReach) return;
         OpenTradeWindow();
     }
 
-    /// <summary>Her wares, later: a window like those of the merchants in Path of Exile. For now nothing opens.</summary>
-    void OpenTradeWindow() { }
+    void OpenTradeWindow()
+    {
+        if (TradeWindow.Instance != null) TradeWindow.Instance.Open();
+        else Debug.LogError("[Trade] No trade window: run Tools > OpenWorld > Build Trade Window.", this);
+    }
 }

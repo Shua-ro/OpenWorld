@@ -95,7 +95,7 @@ public class HotbarManager : MonoBehaviour
             Sfx.Play(Sound.MenuMove);
         }
 
-        bool hidden = SkillTreeScreen.Instance != null && SkillTreeScreen.Instance.IsOpen;
+        bool hidden = TradeWindow.IsOpen || SkillTreeScreen.Instance != null && SkillTreeScreen.Instance.IsOpen;
         if (GameInput.DropItemPressed && !hidden && !Zones.Travelling)
             DropOne(currentSelected);
 
@@ -259,6 +259,7 @@ public class HotbarManager : MonoBehaviour
     void OnSlotClicked(int index)
     {
         Select(index);
+        if (TradeWindow.IsOpen) { TradeWindow.Instance.ChooseHotbar(index); return; }
 
         // Ctrl + click moves the whole stack to the bag.
         if (GameInput.MoveStackModifier)
