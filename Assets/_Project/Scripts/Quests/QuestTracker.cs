@@ -32,6 +32,7 @@ public class QuestTracker : MonoBehaviour
         public float shown, textShown = 1f; // 0 to 1
         public float lit, pulse;            // seconds left
         public bool leaving, placed;
+        public string portalKey; // written beside the step, or null
     }
 
     readonly List<Entry> entries = new List<Entry>();
@@ -152,6 +153,7 @@ public class QuestTracker : MonoBehaviour
         }
         else if (now.step != e.step) Light(e);
         else if (now.done != e.done) { Write(e, now.step, now.done); e.pulse = PulseTime; }
+        else if (e.portalKey != PortalKey(e.quest.steps[e.step])) Write(e, e.step, e.done);
 
         e.text.color = Faded(e.lit > 0f ? Color.Lerp(Done, Bright, (e.lit / DoneTime - 0.6f) / 0.4f) : Color.Lerp(Ink, Bright, e.pulse / PulseTime), e.textShown);
     }
@@ -195,7 +197,8 @@ public class QuestTracker : MonoBehaviour
         e.step = step;
         e.done = done;
         var s = e.quest.steps[step];
-        e.text.text = s.goals.Length > 1 ? $"{s.text} <nobr>{done}/{s.goals.Length}</nobr>" : s.text;
+        e.portalKey = PortalKey(s);
+        e.text.text = StepText(s, done, e.portalKey);
         e.reward.text = string.IsNullOrEmpty(e.quest.reward) ? "" : "Reward: " + e.quest.reward;
         float y = 0f;
         foreach (var t in new[] { e.title, e.text, e.reward })
@@ -208,6 +211,16 @@ public class QuestTracker : MonoBehaviour
             y += height;
         }
         e.height = y;
+    }
+
+    /// <summary>With the cap in his hands the way back is the news (<see cref="TownPortal.HomeTip"/>): this step names the portal's key too.</summary>
+    static string PortalKey(QuestData.Step step) =>
+        TownPortal.HomeTip && step.goals.Any(g => g.flag == CapGuardScene.Over) ? GameInput.TownPortalKey : null;
+
+    public static string StepText(QuestData.Step step, int done, string portalKey)
+    {
+        string text = step.goals.Length > 1 ? $"{step.text} <nobr>{done}/{step.goals.Length}</nobr>" : step.text;
+        return portalKey == null ? text : $"{text} <nobr>([{portalKey}] portal)</nobr>";
     }
 
     // ------------------------------------------------------------ where everything stands

@@ -16,6 +16,8 @@ public class TownPortal : MonoBehaviour, IClickable
 {
     public const string Town = "Village";
     const string Unlock = "Ashford_Gate", Known = "Tip_TownPortal";
+    /// <summary>He has left the dungeon with the purple cap: the big tip is over for good.</summary>
+    const string WentHome = "Tip_PortalHome";
 
     public const float CastTime = 1.5f;
     static readonly Vector2 InTown = new(12.6f, 19.8f); // behind the warp stone, on the round paving at the top of its garden
@@ -24,6 +26,7 @@ public class TownPortal : MonoBehaviour, IClickable
     static readonly Vector2 BesideInTown = new(1.2f, -1.3f); // from the one in town to where his feet appear, clear of the stone's own F
     const float SafeTime = 1.5f, LetGo = 0.15f;        // letGo: time to take the finger off a walking key
     const float MessageTime = 2f, TipTime = 10f;
+    const float OverHead = 1.6f; // tiles above his root: where the big tip stands
 
     /// <summary>Where he appears in town: beside the warp stone.</summary>
     public static Vector2 BesideStone => InTown + BesideInTown + new Vector2(0f, FeetUnder);
@@ -56,7 +59,8 @@ public class TownPortal : MonoBehaviour, IClickable
         goingBack = false;
     }
 
-    static bool IsTown(string zone) => zone == Town || WorldPlaces.Find(zone)?.isRoom == true;
+    /// <summary>The square of Ashford or one of its rooms.</summary>
+    public static bool IsTown(string zone) => zone == Town || WorldPlaces.Find(zone)?.isRoom == true;
     static float FeetUnder => 0.4375f * Player.Instance.transform.localScale.y; // as in ClosedGate
     static Vector2 Feet => Player.Instance.transform.position + Vector3.down * FeetUnder;
 
@@ -159,6 +163,21 @@ public class TownPortal : MonoBehaviour, IClickable
     /// <summary>It would open here and now. If not, <see cref="Open"/> says why.</summary>
     public static bool Works => Refusal() == null;
 
+    /// <summary>
+    /// After Old Gulper the walk back is long, so from the purple cap on he is told loudly: a big tip over his head, the button on the HUD
+    /// glows and the quest line names the key. Until he has opened a portal once or left the dungeon. Only flags, so it outlives a save.
+    /// </summary>
+    public static bool HomeTip => HomeTipIn(Zones.Current);
+
+    public static bool HomeTipIn(string zone) =>
+        zone == Zones.Dungeon && StoryFlags.Has(GuardCap.Taken) && !StoryFlags.Has(Known) && !StoryFlags.Has(WentHome);
+
+    /// <summary>He is in this zone now.</summary>
+    public static void NoteWhereHeIs(string zone)
+    {
+        if (zone != Zones.Dungeon && StoryFlags.Has(GuardCap.Taken)) StoryFlags.Set(WentHome);
+    }
+
     /// <summary>The key, or the button on the HUD.</summary>
     public void Open()
     {
@@ -178,6 +197,7 @@ public class TownPortal : MonoBehaviour, IClickable
         cast = -1f;
         message = null;
         tipLeft = TipTime;
+        NoteWhereHeIs(Zones.Current);
         if (CameBack)
         {
             Player.Instance.Health.MakeInvulnerable(SafeTime);
@@ -296,18 +316,22 @@ public class TownPortal : MonoBehaviour, IClickable
         return true;
     }
 
-    // ------------------------------------------------------------ words at the top of the screen
+    // ------------------------------------------------------------ words on the screen
 
     // In LateUpdate like the altars, which come first.
     void LateUpdate()
     {
+        if (Player.Instance != null && HomeTip && Free && cast < 0f && BossRoom.Fight == null)
+            TipBox.ShowNear(new[] { GameInput.TownPortalKey }, "Portal to " + Zones.NameOf(Town), Player.Instance.transform.position + Vector3.up * OverHead);
+        else TipBox.HideNear();
+
         string[] key = null;
         string words = null;
         if (Player.Instance != null && Zones.Current != null && Free)
         {
             if (message != null && Time.unscaledTime < messageUntil) words = message;
             else if (CanEnter) (key, words) = (new[] { GameInput.InteractKey }, Trip != null ? "Back to " + Zones.NameOf(Trip.zone) : "Go to " + Zones.NameOf(Town));
-            else if (cast < 0f && tipLeft > 0f && !StoryFlags.Has(Known) && !Waypoint.HeroIsOnOne && !GuardCap.HeroIsAtIt && Story.IsDone(Unlock) && Refusal() == null)
+            else if (cast < 0f && tipLeft > 0f && !StoryFlags.Has(Known) && !HomeTip && !Waypoint.HeroIsOnOne && !GuardCap.HeroIsAtIt && Story.IsDone(Unlock) && Refusal() == null)
             {
                 tipLeft -= Time.deltaTime;
                 (key, words) = (new[] { GameInput.TownPortalKey }, "Open a town portal");

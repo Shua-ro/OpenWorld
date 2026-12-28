@@ -34,10 +34,13 @@ public class Zones : MonoBehaviour
 
     const float SafeTime = 1.5f; // nothing can hurt you right after loading a game
 
-    /// <summary>The dungeon to grind: every new visit to it is fresh.</summary>
+    /// <summary>The dungeon to grind. Its visit also ends when he dies in there after Old Gulper.</summary>
     public const string Dungeon = "DGrade";
 
-    // Dropped items per zone: they're still lying there when you come back. In the Dungeon only for the same visit.
+    /// <summary>The Rusty Sword, his first one: see <see cref="ForgetEndedVisits"/>.</summary>
+    public const string FirstSword = "Sword Level 1";
+
+    // Dropped items per zone, of the visits that are not over (see VisitGoesOn) and the zone's own while the game is saved and closed.
     static readonly Dictionary<string, List<SaveData.Drop>> leftBehind = new();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -148,7 +151,7 @@ public class Zones : MonoBehaviour
 
         Scene old = SceneManager.GetSceneByName(Current);
         foreach (var drop in OnTheGround(old)) AddDrop(drop);
-        if (TownPortal.Trip?.zone != Dungeon) leftBehind.Remove(Dungeon); // the visit is over: only his portal leads back into it
+        ForgetEndedVisits(zone);
         Current = null;
         SceneManager.SetActiveScene(gameObject.scene);
         if (old.isLoaded) yield return SceneManager.UnloadSceneAsync(old);
@@ -216,6 +219,36 @@ public class Zones : MonoBehaviour
     public static bool IsSolid(Collider2D c) => !c.isTrigger && !c.CompareTag("Enemy") && c.GetComponentInParent<Player>() == null;
 
     // ------------------------------------------------------------ dropped items
+
+    /// <summary>
+    /// Does <paramref name="zone"/>'s loot wait for him while he goes to <paramref name="heading"/>? Leaving an area ends the visit. It goes on
+    /// only where his town portal leads back to, and between Ashford's square and its rooms, which are all Ashford.
+    /// </summary>
+    public static bool VisitGoesOn(string zone, string heading, string portalZone) =>
+        zone == portalZone || TownPortal.IsTown(zone) && TownPortal.IsTown(heading);
+
+    // What lay in the other areas is gone, also what he put down himself. One thing is never lost: with no weapon at all, his first sword.
+    static void ForgetEndedVisits(string heading)
+    {
+        bool unarmed = !HasAWeapon();
+        foreach (string zone in leftBehind.Keys.Where(z => !VisitGoesOn(z, heading, TownPortal.Trip?.zone)).ToList())
+        {
+            int sword = unarmed ? leftBehind[zone].FindIndex(d => d.item == FirstSword) : -1;
+            if (sword < 0) { leftBehind.Remove(zone); continue; }
+            leftBehind[zone] = new List<SaveData.Drop> { leftBehind[zone][sword] };
+            unarmed = false;
+        }
+    }
+
+    static bool HasAWeapon()
+    {
+        if (PlayerCombatStats.Instance != null && PlayerCombatStats.Instance.HasWeapon) return true;
+        var bag = InventoryManager.Instance != null ? InventoryManager.Instance.Slots : null;
+        if (bag != null)
+            for (int i = 0; i < bag.Count; i++)
+                if (!bag.IsEmpty(i) && bag.GetItem(i).equipSlot == EquipSlot.Weapon) return true;
+        return false;
+    }
 
     /// <summary>Everything lying around in every zone, for the save file.</summary>
     public static List<SaveData.Drop> AllDrops()
