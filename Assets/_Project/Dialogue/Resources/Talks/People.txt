@@ -3,6 +3,7 @@
 # silent = no letter sounds, colour = the name in a subtitle. Only the first is needed.
 You | faces Swordsman | sound Hero | colour 96C8F0
 Elda | faces Elda | sound Elda | colour F6A0B0
+Bertram | faces Bertram | sound Other | colour D8B48C
 Guard
 Stone | silent
 Narrator | shows nothing | silent

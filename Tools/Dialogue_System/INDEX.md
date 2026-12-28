@@ -68,6 +68,9 @@ Ashford_11_Glad | Elda | 1 |
 Ashford_11_Npc | You | 1 |
 Ashford_11_Right | You | 1 |
 
+## Bertram_1: The armour shop. The first time he talks to Bertram, after Old Gulper. Then the trade window opens (TownMerchant)
+Bertram_1_Hello | Bertram, You | 4 |
+
 ## Clearing: The clearing. The first night: he wakes up, the blue screen, the warp stone
 Clearing_Wake | You | 1 |
 Clearing_Look | You | 1 |

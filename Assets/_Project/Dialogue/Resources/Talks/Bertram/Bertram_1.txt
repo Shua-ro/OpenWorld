@@ -1,0 +1,8 @@
+place: The armour shop
+time: The first time he talks to Bertram, after Old Gulper. Then the trade window opens (TownMerchant)
+
+== Hello
+Bertram calm: Name's Bertram. Armour and swords. Nothing fancy.
+Bertram calm: That's cloth you're wearing.
+You deadpan: It's a hoodie.
+Bertram calm: It's a hole waiting to happen. Have a look around.

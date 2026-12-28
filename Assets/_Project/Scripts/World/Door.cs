@@ -18,7 +18,7 @@ public class Door : MonoBehaviour, IClickable
     [Tooltip("Story flag. Empty = always open.")]
     public string opensWith;
     [Tooltip("Seen from inside (may be empty).")]
-    public ShopRoom room;
+    public TownRoom room;
 
     const float Feet = 0.4375f; // under his root, at size 1
 

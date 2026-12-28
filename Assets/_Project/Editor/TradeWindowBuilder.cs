@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// Tools > OpenWorld > Build Trade Window: Elda's trade window (TradeWindow) and the gold in the bag, in the UI scene.
+/// Tools > OpenWorld > Build Trade Window: the trade window of Elda and Bertram (TradeWindow) and the gold in the bag, in the UI scene.
 /// Build Inventory UI uses it too. The places are version A of Tools/Redesign/Elda_Trade/BRIEF.md.
 /// </summary>
 public static partial class InventoryUIBuilder
@@ -57,7 +57,7 @@ public static partial class InventoryUIBuilder
         screen.anchorMin = screen.anchorMax = screen.pivot = new Vector2(0.5f, 0.5f);
         screen.sizeDelta = new Vector2(640, 360);
 
-        // ---- hers
+        // ---- hers, or Bertram's: TradeWindow puts in the face, the name and the wares
         Img("HerWindow", screen, "Panel", 8, 128, 254, 190, true);
         var face = NewRect("Portrait", screen);
         Place(face, 162, 34, 96, 96);
@@ -65,7 +65,13 @@ public static partial class InventoryUIBuilder
         if (EldaArtBuilder.AllFaces().TryGetValue("Elda_polite_smile", out Sprite smile)) faceImage.sprite = smile;
         else Debug.LogError("[Trade] No face Elda_polite_smile.");
         faceImage.raycastTarget = false;
-        Plate(screen, "HerPlate", "ELDA", 22);
+        view.portrait = faceImage;
+        view.faces = new[]
+        {
+            new TradeWindow.Face { merchant = Trade.Elda.name, portrait = faceImage.sprite },
+            new TradeWindow.Face { merchant = Trade.Bertram.name, portrait = ArmourShopBuilder.Portrait() },
+        };
+        view.plate = Plate(screen, "HerPlate", "ELDA", 22);
         var wares = Grid("Wares", screen, 22, 156, 6, 4);
         for (int i = 0; i < 24; i++) Slot("Slot" + i, wares, 0, 0, null);
         view.wares = wares;
@@ -106,17 +112,25 @@ public static partial class InventoryUIBuilder
         view.total = CraftText("Total", controls, 0, 141, 110, Ink, TextAlignmentOptions.Center);
         view.confirm = Flat("Confirm", controls, 10, 157, 90, Gold, GoldEdge, Ink, "Sell");
 
+        // "Keep it" lies where "Sell" was: a fast second click keeps it.
+        var question = Group("Question", deal);
+        view.question = question.gameObject;
+        view.questionText = Label("Text", question, "", 0, 90, 110, 32, SmallText, Ink, TextAlignmentOptions.Center);
+        view.sellIt = Flat("SellIt", question, 10, 129, 90, CraftRed, new Color32(132, 42, 44, 255), Cream, "Sell it").button;
+        view.keepIt = Flat("KeepIt", question, 10, 157, 90, Quiet, QuietStrip, Ink, "Keep it").button;
+        question.gameObject.SetActive(false);
+
         deal.gameObject.SetActive(false);
         panel.gameObject.SetActive(false);
     }
 
     static readonly Color GoldEdge = new Color32(184, 128, 52, 255);
 
-    static void Plate(Transform screen, string name, string words, float x)
+    static TMP_Text Plate(Transform screen, string name, string words, float x)
     {
         var plate = Img(name, screen, "Title_Panel_1", x, 116, 100, 34, true);
         plate.GetComponent<Image>().raycastTarget = false;
-        Label("Text", plate, words, 0, 9, 100, 14, TitleText, Cream, TextAlignmentOptions.Center);
+        return Label("Text", plate, words, 0, 9, 100, 14, TitleText, Cream, TextAlignmentOptions.Center);
     }
 
     /// <summary>A coin and the number after it.</summary>

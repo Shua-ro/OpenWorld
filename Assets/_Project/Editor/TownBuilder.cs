@@ -280,21 +280,29 @@ public static class TownBuilder
         spawn.position = At(Arrival);
     }
 
-    /// <summary>The way into Elda's shop (<see cref="EldaShopBuilder"/>), shut until she has told him to come.</summary>
+    /// <summary>The ways into the shops: Elda's (<see cref="EldaShopBuilder"/>), shut until she has told him to come, and the armour shop
+    /// (<see cref="ArmourShopBuilder"/>), shut until Old Gulper is beaten, when Elda begins to trade too.</summary>
     internal static void ShopDoor(Transform root)
     {
-        var old = root.Find("Door_EldaShop");
+        DoorTo(root, Town.Shop, 23.62f, 8.9f, AshfordScene.Met);
+        DoorTo(root, Town.ArmourShop, 17.62f, 7.9f, AfterBossScene.Over);
+    }
+
+    // x, y: the foot of the house, in the middle of its door.
+    static void DoorTo(Transform root, string zone, float x, float y, string opensWith)
+    {
+        var old = root.Find("Door_" + zone);
         if (old != null) Object.DestroyImmediate(old.gameObject);
-        var door = Group(root, "Door_EldaShop").gameObject.AddComponent<Door>();
-        door.transform.position = At(23.62f, 8.9f);
-        door.zone = Town.Shop;
+        var door = Group(root, "Door_" + zone).gameObject.AddComponent<Door>();
+        door.transform.position = At(x, y);
+        door.zone = zone;
         door.arriveAt = "Door_Street";
-        // His collider reaches three quarters of a tile over his feet: against the wall they are at about 9.65.
-        Vector2 corner = At(23.22f, 9.95f);
+        // His collider reaches three quarters of a tile over his feet: against the wall they are about 0.75 below it.
+        Vector2 corner = At(x - 0.4f, y + 1.05f);
         door.step = new Rect(corner, new Vector2(0.8f, 1.05f));
         door.way = Vector2.up;
-        door.arriveSpot = At(23.62f, 10.1f - HeroRoot * People);
-        door.opensWith = AshfordScene.Met;
+        door.arriveSpot = At(x, y + 1.2f - HeroRoot * People);
+        door.opensWith = opensWith;
     }
 
     // ------------------------------------------------------------ the gate (closed to the player: it leads nowhere yet)

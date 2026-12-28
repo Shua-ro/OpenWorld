@@ -388,3 +388,14 @@ Checked by script when built (WASD and Mouse mode): drop by drag and by click, n
 - [ ] Quit and load with a dropped item on the ground: it still lies there, and is not picked up by itself
 - [ ] The small slimes Old Gulper spits drop nothing in the real fight
 - [ ] A hero with stone find: fewer empty kills than 1 in 5
+
+## Bertram's armour shop (card 38, zone `ArmourShop`)
+Checked by script when built (Mouse mode, 1920x1080): door shut before and open after Old Gulper, entering, buying, too little gold, selling Common, Magic and Rare, the question (keep, Esc, sell), stones and the Unique refused, ways to close, leaving, save and load. By hand:
+- [ ] The same in WASD mode, and with changed keys
+- [ ] After a real fight with Old Gulper: the door opens, also after loading
+- [ ] Walk everywhere in the room, also behind the counter: never stuck, never hidden
+- [ ] Day turning to evening while he is inside; other window sizes
+- [ ] Leaving while a townsperson passes the door outside
+- [ ] Full bag, and Max on a cheap ware; bought armour can be worn, crafted and broken down
+- [ ] Sounds, by ear; the greeting's letter sounds
+- [ ] Quit in the middle of the greeting, load: he says it again from the start

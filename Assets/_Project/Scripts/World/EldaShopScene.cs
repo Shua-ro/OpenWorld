@@ -262,7 +262,7 @@ public class EldaShopScene : StoryScene, IClickable
     {
         Vector2 down = Vector2.down * (0.4375f * people);
         Vector2 hers = counterSpot + down, his = heTalks + down; // feet
-        elda.gameObject.AddComponent<EldaMerchant>().Set(Rect.MinMaxRect(hers.x - 1.2f, his.y - 0.3f, hers.x + 1.2f, hers.y + 1f), his, hers, people);
+        elda.gameObject.AddComponent<TownMerchant>().Set(Rect.MinMaxRect(hers.x - 1.2f, his.y - 0.3f, hers.x + 1.2f, hers.y + 1f), his, hers, people);
     }
 
     // As the room is when nothing happens: she stands behind the counter and looks at him. Gone from the morning until the fight is over.

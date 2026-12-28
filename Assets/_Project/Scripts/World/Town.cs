@@ -13,6 +13,8 @@ public class Town : MonoBehaviour
     public const string Evening = "Ashford_FirstEvening", Day = "Ashford_Day";
     /// <summary>The scene of Elda's shop.</summary>
     public const string Shop = "EldaShop";
+    /// <summary>The scene of Bertram's shop (<see cref="ArmourShop"/>).</summary>
+    public const string ArmourShop = "ArmourShop";
     const string Found = "Place_Village";
 
     public Light2D sky;
@@ -58,6 +60,6 @@ public class Town : MonoBehaviour
         // On the way to another zone. Going back to the title clears Current first, so that doesn't count.
         arrived |= !Zones.Travelling;
         if (!storyNight) Show(DayClock.Dark);
-        else if (arrived && Zones.Travelling && Zones.Current == gameObject.scene.name && Zones.Heading != Shop) StoryFlags.Set(Day);
+        else if (arrived && Zones.Travelling && Zones.Current == gameObject.scene.name && Zones.Heading != Shop && Zones.Heading != ArmourShop) StoryFlags.Set(Day);
     }
 }

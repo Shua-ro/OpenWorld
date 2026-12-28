@@ -6,9 +6,9 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// Elda's trade window, laid out like the merchants of Path of Exile: her wares on the left, his real bag on the right, and between them
-/// what was clicked, how many, and the total. What things cost is in <see cref="Trade"/>.
-/// Built by Tools > OpenWorld > Build Trade Window; <see cref="EldaMerchant"/> opens it.
+/// The trade window of Elda and Bertram, laid out like the merchants of Path of Exile: the wares on the left, his real bag on the right, and
+/// between them what was clicked, how many, and the total. Who sells what for how much is in <see cref="Trade"/>.
+/// Built by Tools > OpenWorld > Build Trade Window; <see cref="TownMerchant"/> opens it.
 /// </summary>
 public class TradeWindow : MonoBehaviour
 {
@@ -19,6 +19,18 @@ public class TradeWindow : MonoBehaviour
     public Transform wares, bag;
     public Button close;
 
+    [Serializable]
+    public struct Face
+    {
+        public string merchant;
+        public Sprite portrait;
+    }
+
+    [Header("Who trades")]
+    public Image portrait;
+    public TMP_Text plate;
+    public Face[] faces;
+
     [Header("The deal, in the middle")]
     public GameObject deal;
     public Image icon;
@@ -26,17 +38,23 @@ public class TradeWindow : MonoBehaviour
     public GameObject controls;
     public CraftScreen.FlatButton less, more, one, all, confirm;
 
+    [Header("Asked before a Magic or Rare piece is sold")]
+    public GameObject question;
+    public TMP_Text questionText;
+    public Button sellIt, keepIt;
+
     static readonly Color32 Ink = new(62, 46, 38, 255), Red = new(170, 60, 60, 255), Off = new(150, 136, 126, 255), Picked = new(232, 184, 88, 255),
         PriceColor = new(255, 216, 110, 255), GoldFace = new(228, 174, 81, 255), GoldStrip = new(184, 128, 52, 255), OffFace = new(176, 160, 146, 255), OffStrip = new(150, 134, 122, 255);
 
     enum Side { None, Wares, Bag }
 
+    Merchant merchant = Trade.Elda;
     List<Item> stock;
     SlotGridView wareView, bagView;
     List<Transform> wareSlots, bagSlots;
     Side side;
     int slot, count;
-    bool open;
+    bool open, asking;
     int openedFrame;
 
     static ItemSlots Bag => InventoryManager.Instance.Slots;
@@ -51,7 +69,6 @@ public class TradeWindow : MonoBehaviour
 
     void Start()
     {
-        stock = Trade.Wares();
         wareSlots = SlotGridView.ChildrenOf(wares);
         bagSlots = SlotGridView.ChildrenOf(bag);
         wareView = new SlotGridView(wareSlots, i => { if (i < stock.Count) Choose(Side.Wares, i); });
@@ -62,13 +79,20 @@ public class TradeWindow : MonoBehaviour
         one.button.onClick.AddListener(() => SetCount(1));
         all.button.onClick.AddListener(() => SetCount(Most));
         confirm.button.onClick.AddListener(Confirm);
+        sellIt.onClick.AddListener(Deal);
+        keepIt.onClick.AddListener(() => CancelQuestion());
         Bag.SlotChanged += _ => Draw();
     }
 
-    public void Open()
+    public void Open(Merchant who)
     {
         if (open || GamePause.IsPaused) return;
+        merchant = who;
+        stock = who.Wares();
+        portrait.sprite = Array.Find(faces, f => f.merchant == who.name).portrait;
+        plate.text = who.name.ToUpperInvariant();
         open = true;
+        asking = false;
         openedFrame = Time.frameCount;
         side = Side.None;
         GamePause.Request(this);
@@ -86,6 +110,16 @@ public class TradeWindow : MonoBehaviour
         GamePause.Release(this);
     }
 
+    /// <summary>Esc while it asks means "keep it", and doesn't close the window. False = it asks nothing.</summary>
+    public bool CancelQuestion()
+    {
+        if (!asking) return false;
+        asking = false;
+        Sfx.Play(Sound.Click);
+        Draw();
+        return true;
+    }
+
     // The bag key and Esc are heard by InventoryManager and GameMenu, as for the bag.
     void Update()
     {
@@ -95,6 +129,7 @@ public class TradeWindow : MonoBehaviour
     void Choose(Side where, int index)
     {
         (side, slot, count) = (where, index, 1);
+        asking = false;
         if (Chosen == null) side = Side.None;
         else Sfx.Play(Sound.Click);
         Draw();
@@ -105,10 +140,10 @@ public class TradeWindow : MonoBehaviour
     /// <summary>Where a bought one goes: potions to the potion slots first, as when he picks one up.</summary>
     static ItemSlots Into(Item item) => IsPotion(item) && HotbarManager.Instance.PotionSlots.RoomFor(item) > 0 ? HotbarManager.Instance.PotionSlots : Bag;
 
-    int MostToBuy(Item item) => Mathf.Min(Trade.MostOf(item, Into(item)), IsPotion(item) ? HotbarManager.Instance.PotionsLeft : int.MaxValue);
+    int MostToBuy(Item item) => Mathf.Min(merchant.MostOf(item, Into(item)), IsPotion(item) ? HotbarManager.Instance.PotionsLeft : int.MaxValue);
 
     /// <summary>How many he could sell or buy at most.</summary>
-    int Most => Chosen == null ? 0 : Buying ? MostToBuy(Chosen) : Trade.Pays(Chosen) > 0 ? Bag.GetCount(slot) : 0;
+    int Most => Chosen == null ? 0 : Buying ? MostToBuy(Chosen) : merchant.Pays(Chosen) > 0 ? Bag.GetCount(slot) : 0;
 
     void SetCount(int to)
     {
@@ -120,8 +155,19 @@ public class TradeWindow : MonoBehaviour
 
     void Confirm()
     {
-        bool buying = Buying;
-        if (Most == 0 || !(buying ? Trade.Buy(Chosen, count, Into(Chosen)) : Trade.Sell(Bag, slot, count))) { Sfx.Play(Sound.Refused); return; }
+        if (!Buying && Most > 0 && Chosen.IsGear && Chosen.Rarity != Rarity.Common) // rolled: there is no second one like it, and no buying back
+        {
+            asking = true;
+            Sfx.Play(Sound.Click);
+            Draw();
+        }
+        else Deal();
+    }
+
+    void Deal()
+    {
+        asking = false;
+        if (Most == 0 || !(Buying ? merchant.Buy(Chosen, count, Into(Chosen)) : merchant.Sell(Bag, slot, count))) { Sfx.Play(Sound.Refused); return; }
         Sfx.Play(Sound.Pickup);
         count = 1;
         SaveGame.Instance.Soon();
@@ -139,14 +185,14 @@ public class TradeWindow : MonoBehaviour
             Item item = i < stock.Count ? stock[i] : null;
             wareView.Refresh(i, item, 1);
             var price = wareSlots[i].Find("slot_count").GetComponent<TMP_Text>();
-            price.text = item != null ? Gold.Words(Trade.Asks(item)) : ""; // she never runs out: the number is what one costs
+            price.text = item != null ? Gold.Words(merchant.Asks(item)) : ""; // never sold out: the number is what one costs
             price.color = PriceColor;
             Mark(wareSlots[i], side == Side.Wares && slot == i);
         }
         bagView.RefreshAll(Bag);
         for (int i = 0; i < bagSlots.Count; i++)
         {
-            bool wanted = Trade.Pays(Bag.GetItem(i)) > 0;
+            bool wanted = merchant.Pays(Bag.GetItem(i)) > 0;
             bagSlots[i].Find("slot_icon").GetComponent<Image>().color = new Color(1f, 1f, 1f, wanted ? 1f : 0.35f);
             Mark(bagSlots[i], side == Side.Bag && slot == i);
         }
@@ -161,13 +207,15 @@ public class TradeWindow : MonoBehaviour
         deal.SetActive(item != null);
         if (item == null) return;
 
-        int price = Buying ? Trade.Asks(item) : Trade.Pays(item), most = Most;
+        int price = Buying ? merchant.Asks(item) : merchant.Pays(item), most = Most;
         count = Mathf.Clamp(count, 1, Mathf.Max(1, most));
         icon.sprite = item.icon;
         itemName.text = item.Label;
-        controls.SetActive(price > 0);
+        controls.SetActive(price > 0 && !asking);
+        question.SetActive(price > 0 && asking);
+        if (asking) questionText.text = $"This is {item.Rarity}.\nReally sell?";
         each.text = price > 0 ? $"{Gold.Words(price)} gold each" : "";
-        note.text = price <= 0 ? "Elda doesn't\nbuy this" : "";
+        note.text = price <= 0 ? $"{merchant.name} doesn't\nbuy this" : "";
         if (price <= 0) return;
 
         amount.text = count.ToString();
