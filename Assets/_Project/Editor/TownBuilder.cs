@@ -11,12 +11,14 @@ using UnityEngine.SceneManagement;
 /// Tools > OpenWorld > Ashford > Build Town: the outside of Ashford (scene Village) from the locked art in Art/World/Ashford.
 /// Safe to run again: it replaces everything under "Ashford". All positions are those of Tools/Redesign/Ashford_Town/LAYOUT.md,
 /// in tiles, x right and y DOWN from the top left; At() turns them into the world. A position is the foot of the piece.
-/// The gate's numbers come from Tools/Redesign/Portals/aura/BRIEF.md.
+/// The gate's numbers come from Tools/Redesign/Portals/aura/BRIEF.md. The part south of the canal (inn, guild, castle wall) is
+/// Tools/Redesign/Ashford_South: positions from south.py, art baked by bake.py.
 /// </summary>
 public static class TownBuilder
 {
     const string ScenePath = "Assets/_Project/Scenes/Village.unity", Art = "Assets/_Project/Art/World/Ashford/", RootName = "Ashford";
     const string StoneArt = "Assets/_Project/Art/World/Clearing/WarpStone.png";
+    const float Bottom = 33.75f; // the south edge of the map on the layout; H stays where the layout's y turns into the world's
     internal const float W = 28f, H = 22f, HeroRoot = 0.4375f; // his root is this far over his feet, at size 1
     const float People = EldaShopBuilder.People; // he and everybody in town: as big as everywhere else
     const string Standing = "Players", Under = "FrontObjects";
@@ -26,33 +28,50 @@ public static class TownBuilder
     static readonly Vector4[] Walk =
     {
         new(6, 8.4f, 20.6f, 15.5f), new(10.4f, 7.6f, 15, 8.4f), new(15, 7.9f, 20.3f, 8.4f), new(20, 8.9f, 28, 11.7f), new(0.4f, 9.2f, 6.4f, 14.7f),
-        new(11.9f, 6.2f, 13.3f, 7.7f), new(10.7f, 1.6f, 14.9f, 6.6f), new(8, 15.4f, 11, 18.6f), new(8, 18.4f, 11, 22),
+        new(11.9f, 6.2f, 13.3f, 7.7f), new(10.7f, 1.6f, 14.9f, 6.6f), new(8, 15.4f, 11, 18.6f), new(8, 18.4f, 11, 23.3f),
+        new(0, 23.2f, 28, 30.25f), // south: the cross street, the gate yard and the green, down to the top of the castle wall
+    };
+    // What stands in the south and takes a piece out of Walk: the guild, the gate with its two towers, the small wall towers.
+    static readonly Vector4[] SouthSolid =
+    {
+        new(17.05f, 18.4f, 27.65f, 23.45f),
+        new(5.05f, 27.5f, 7.6f, 34), new(7.6f, 28.75f, 11.4f, 34), new(11.4f, 27.5f, 13.95f, 34),
+        new(-0.4f, 29.45f, 2.17f, 34), new(21.13f, 29.45f, 23.67f, 34),
     };
     static readonly Vector4[] ShopWalls = { new(5, 4.4f, 10.25f, 8.4f), new(15, 3.9f, 20.25f, 7.9f), new(21, 4.9f, 26.25f, 8.9f) };
 
     static readonly (string name, float x, float y)[] Shops = { ("Bakery", 7.62f, 8.4f), ("Armour_Shop", 17.62f, 7.9f), ("Elda_Shop", 23.62f, 8.9f) };
 
+    static readonly (string name, float x, float y, bool lit)[] South =
+    {
+        ("House_Tall_South", 1.55f, 23.1f, true), ("House_Brick_South", 4.9f, 23.15f, true), ("Inn", 14.45f, 23.1f, true), ("Adventurers_Guild", 22.35f, 23.4f, true),
+        ("Castle_Wall_West", 2.7f, 32.88f, false), ("Castle_Wall_East", 20.8f, 32.88f, false), ("Castle_Tower", 0.9f, 32.98f, false), ("Castle_Tower", 22.4f, 32.98f, false),
+        ("Castle_Gate_Closed", 9.5f, 33.12f, false), // always closed
+    };
+
     // Picture, solid part from the foot, feet.
     static readonly (string name, Vector4 solid, float[] feet)[] Props =
     {
         ("Well", new(-0.79f, -0.86f, 0.79f, 0), new[] { 14.2f, 11.9f }),
-        ("Tree_Small", new(-0.3f, -0.38f, 0.3f, 0), new[] { 11.7f, 3.8f, 20.6f, 15.3f, 20.72f, 8.6f }),
-        ("Bush", new(-0.6f, -0.45f, 0.6f, 0), new[] { 13.8f, 2.6f, 10.95f, 6.75f, 14.35f, 6.75f, 0.55f, 9.6f }),
-        ("Tree_Large", new(-0.45f, -0.45f, 0.45f, 0), new[] { 6.9f, 15.3f }),
-        ("Bench", new(-0.64f, -0.38f, 0.64f, 0), new[] { 25.35f, 9.3f, 14f, 15.25f }),
-        ("Flower_Box", new(-0.64f, -0.3f, 0.64f, 0), new[] { 12.75f, 15.25f, 15.25f, 15.25f, 6.25f, 8.7f }),
+        ("Tree_Small", new(-0.3f, -0.38f, 0.3f, 0), new[] { 11.7f, 3.8f, 20.6f, 15.3f, 20.72f, 8.6f, 7f, 20.3f, 12f, 20.4f, 17.9f, 29.4f }),
+        ("Bush", new(-0.6f, -0.45f, 0.6f, 0), new[] { 13.8f, 2.6f, 10.95f, 6.75f, 14.35f, 6.75f, 0.55f, 9.6f, 3.2f, 19.8f, 1f, 19.4f, 2.2f, 29f, 25f, 28.9f, 17f, 28.8f }),
+        ("Tree_Large", new(-0.45f, -0.45f, 0.45f, 0), new[] { 6.9f, 15.3f, 0.9f, 28.2f, 19.7f, 27.6f, 26.7f, 27.6f }),
+        ("Bench", new(-0.64f, -0.38f, 0.64f, 0), new[] { 25.35f, 9.3f, 14f, 15.25f, 3.7f, 26.6f }),
+        ("Flower_Box", new(-0.64f, -0.3f, 0.64f, 0), new[] { 12.75f, 15.25f, 15.25f, 15.25f, 6.25f, 8.7f, 2.35f, 26.6f, 20f, 23.75f, 24.7f, 23.75f, 6.75f, 23.4f }),
         ("Bread_Table", new(-0.64f, -0.3f, 0.64f, 0), new[] { 8.95f, 8.6f }), // eight loaves for the eight who are in the gate
-        ("Crates", new(-0.56f, -0.52f, 0.56f, 0), new[] { 15.6f, 13.8f, 14.95f, 8.2f }),
-        ("Sacks", new(-0.49f, -0.38f, 0.49f, 0), new[] { 14.8f, 14.15f }),
-        ("Handcart", new(-0.56f, -0.38f, 0.56f, 0), new[] { 13.85f, 14.3f }),
+        ("Crates", new(-0.56f, -0.52f, 0.56f, 0), new[] { 15.6f, 13.8f, 14.95f, 8.2f, 3.1f, 30f }),
+        ("Sacks", new(-0.49f, -0.38f, 0.49f, 0), new[] { 14.8f, 14.15f, 4.3f, 30.05f }),
+        ("Handcart", new(-0.56f, -0.38f, 0.56f, 0), new[] { 13.85f, 14.3f, 3.6f, 28.8f }),
         ("Crate_Small", new(-0.25f, -0.25f, 0.25f, 0), new[] { 20.3f, 13.28f }),
-        ("Barrels", new(-0.49f, -0.45f, 0.49f, 0), new[] { 19.65f, 8.3f }),
-        ("Signpost", new(-0.11f, -0.15f, 0.11f, 0), new[] { 11.4f, 14.75f, 27.4f, 9.5f }),
+        ("Barrels", new(-0.49f, -0.45f, 0.49f, 0), new[] { 19.65f, 8.3f, 15f, 29.2f, 12.6f, 23.55f }),
+        ("Signpost", new(-0.11f, -0.15f, 0.11f, 0), new[] { 11.4f, 14.75f, 27.4f, 9.5f, 4.75f, 25.75f }),
         ("Pillar", new(-0.38f, -0.38f, 0.38f, 0), new[] { 7.8f, 16.3f, 11.2f, 16.3f, 7.8f, 18.9f, 11.2f, 18.9f }),
-        ("Shrub", new(-0.43f, -0.52f, 0.43f, 0), new[] { 10.72f, 2.5f, 10.72f, 3.3f, 10.72f, 4.1f, 10.72f, 4.9f, 10.72f, 5.7f, 14.88f, 2.5f, 14.88f, 3.3f, 14.88f, 4.1f, 14.88f, 4.9f, 14.88f, 5.7f }),
+        ("Shrub", new(-0.43f, -0.52f, 0.43f, 0), new[] { 10.72f, 2.5f, 10.72f, 3.3f, 10.72f, 4.1f, 10.72f, 4.9f, 10.72f, 5.7f, 14.88f, 2.5f, 14.88f, 3.3f, 14.88f, 4.1f, 14.88f, 4.9f, 14.88f, 5.7f, 3.2f, 23.35f, 16.75f, 23.35f, 22.6f, 28.9f }),
+        ("Flower_Bed", new(-0.94f, -0.38f, 0.94f, 0), new[] { 5.9f, 19.5f }),
+        ("Vegetable_Bed", new(-0.94f, -0.38f, 0.94f, 0), new[] { 21.4f, 26.9f, 23.6f, 26.9f }),
     };
 
-    static readonly (float x, float y)[] Lamps = { (5.5f, 9.2f), (12.05f, 15.35f), (16.5f, 15.3f), (26.5f, 9.3f) }; // the first is the gate's
+    static readonly (float x, float y)[] Lamps = { (5.5f, 9.2f), (12.05f, 15.35f), (16.5f, 15.3f), (26.5f, 9.3f), (5.65f, 26.7f), (13.35f, 26.3f), (11.75f, 23.6f) }; // the first is the gate's
 
     // The townspeople, two of each and far apart: from stop to stop in straight lines, and the same way back. x, y, where they look (v < > ^), about
     // how many seconds they stay (0 = only a corner). The first stop is where they stand when the town loads.
@@ -124,7 +143,7 @@ public static class TownBuilder
 
             var town = root.gameObject.AddComponent<Town>();
             var edges = root.gameObject.AddComponent<ZoneLimits>();
-            edges.area = new Rect(0f, 0f, W, H);
+            edges.area = new Rect(0f, H - Bottom, W, Bottom);
             edges.lostThings = At(12.6f, 9.6f);
             edges.heroSize = People;
 
@@ -185,6 +204,17 @@ public static class TownBuilder
         Lamp(lights, "BakeryLight", At(7.62f, 8.7f), 2.9f, 0.7f);
         Lamp(lights, "ArmourLight", At(17.62f, 8.35f), 2.6f, 0.55f);
         Lamp(lights, "EldaLight", At(23.62f, 9.15f), 2.5f, 0.5f);
+
+        // South: the inn and the guild keep their doors shut.
+        foreach (var (name, x, y, lit) in South)
+        {
+            var thing = Stand(parent, name, Pic(name), At(x, y), default);
+            if (lit) Lit(thing, name);
+        }
+        Lamp(lights, "InnLight", At(14.45f, 23.4f), 2.6f, 0.55f);
+        Lamp(lights, "GuildLight", At(22.35f, 23.7f), 3.6f, 0.6f);
+        Lamp(lights, "TallLight", At(1.55f, 23.4f), 1.8f, 0.35f);
+        Lamp(lights, "BrickLight", At(4.9f, 23.45f), 2f, 0.4f);
     }
 
     static (Light2D, SpriteRenderer) Things(Transform parent, Transform lights)
@@ -393,8 +423,8 @@ public static class TownBuilder
         whole.geometryType = CompositeCollider2D.GeometryType.Polygons; // filled, so a spot inside a wall is never free
 
         float[] Lines(System.Func<Vector4, float> a, System.Func<Vector4, float> b, float end) =>
-            Walk.Concat(ShopWalls).SelectMany(v => new[] { a(v), b(v) }).Concat(new[] { -Around, 0f, end, end + Around }).Distinct().OrderBy(v => v).ToArray();
-        float[] xs = Lines(v => v.x, v => v.z, W), ys = Lines(v => v.y, v => v.w, H);
+            Walk.Concat(ShopWalls).Concat(SouthSolid).SelectMany(v => new[] { a(v), b(v) }).Concat(new[] { -Around, 0f, end, end + Around }).Distinct().OrderBy(v => v).ToArray();
+        float[] xs = Lines(v => v.x, v => v.z, W), ys = Lines(v => v.y, v => v.w, Bottom);
 
         // Runs of solid cells per row, joined with the same run of the row above.
         var open = new List<(int from, int to, int top)>();
@@ -423,22 +453,23 @@ public static class TownBuilder
     static bool IsOpen(float x, float y)
     {
         bool In(Vector4 b) => x > b.x && x < b.z && y > b.y && y < b.w;
-        return Walk.Any(In) && !ShopWalls.Any(In);
+        return Walk.Any(In) && !ShopWalls.Any(In) && !SouthSolid.Any(In);
     }
 
     // ------------------------------------------------------------ minimap: the pictures made small, darker where he can't go
 
     static void Minimap()
     {
-        const int Ppu = 2, Cell = 32 / Ppu, w = (int)W * Ppu, h = (int)H * Ppu;
-        var sum = new Color[(int)W * 32 * (int)H * 32];
-        int width = (int)W * 32, height = (int)H * 32;
+        const int Ppu = 2, Cell = 32 / Ppu, Down = 34, w = (int)W * Ppu, h = Down * Ppu; // Down: Bottom rounded up to whole tiles
+        int width = (int)W * 32, height = Down * 32;
+        var sum = new Color[width * height];
         void Add(string name, float x, float y, bool corner)
         {
             var t = new Texture2D(2, 2);
             t.LoadImage(File.ReadAllBytes(Art + name + ".png"));
             var px = t.GetPixels();
-            int left = corner ? 0 : Mathf.RoundToInt(x * 32f - t.width / 2f), low = corner ? 0 : Mathf.RoundToInt((H - y) * 32f);
+            // corner: a picture of the town from its top left
+            int left = corner ? 0 : Mathf.RoundToInt(x * 32f - t.width / 2f), low = corner ? height - t.height : Mathf.RoundToInt((Down - y) * 32f);
             for (int v = 0; v < t.height; v++) for (int u = 0; u < t.width; u++)
             {
                 int a = left + u, b = low + v;
@@ -452,6 +483,7 @@ public static class TownBuilder
         foreach (var (name, x, y) in Shops) Add(name, x, y, false);
         foreach (var (name, _, feet) in Props) for (int i = 0; i < feet.Length; i += 2) Add(name, feet[i], feet[i + 1], false);
         Add("Stall", Stall.x, Stall.y, false);
+        foreach (var (name, x, y, _) in South) Add(name, x, y, false);
         Add("Town_Front", 0f, 0f, true);
 
         const int Rim = 2; // past the edge the minimap repeats the last pixels: make them one quiet colour
@@ -461,10 +493,10 @@ public static class TownBuilder
             Color c = Color.black;
             for (int v = 0; v < Cell; v++) for (int u = 0; u < Cell; u++) c += sum[(y * Cell + v) * width + x * Cell + u] / (Cell * Cell);
             c.a = 1f;
-            float tx = (x + 0.5f) / Ppu, ty = H - (y + 0.5f) / Ppu;
+            float tx = (x + 0.5f) / Ppu, ty = Down - (y + 0.5f) / Ppu;
             map[(y + Rim) * (w + 2 * Rim) + x + Rim] = IsOpen(tx, ty) ? c * 1.12f : new Color(c.r * 0.7f, c.g * 0.7f, c.b * 0.7f, 1f);
         }
-        MinimapBaker.Save("Village", map, w + 2 * Rim, h + 2 * Rim, Vector2Int.one * (-Rim / Ppu));
+        MinimapBaker.Save("Village", map, w + 2 * Rim, h + 2 * Rim, new Vector2Int(-Rim / Ppu, (int)H - Down - Rim / Ppu));
     }
 
     // ------------------------------------------------------------ pieces
