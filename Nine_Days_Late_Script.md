@@ -1,6 +1,6 @@
 # NINE DAYS LATE
 
-**Draft, not locked.** Main quest (title suggested). It starts after the fade at the end of the Old Gulper sub quest, with the player in the boss room. It follows the alternate "quiet Elda" script.
+**LOCKED by the user 2026-12-28.** Main quest. It starts after the fade at the end of the Old Gulper sub quest, with the player in the boss room. It follows the alternate "quiet Elda" script.
 
 **▶ Search the boss room**
 
@@ -44,7 +44,7 @@
 
 *Buying and selling unlock, at Elda's and at Bertram's.*
 
-> **Elda:** Buy something or stop dripping on my floor.
+> **Elda:** Buy something, or stop standing on my floor.
 
 **Quest complete**
 
@@ -53,4 +53,4 @@
 - New items: the purple cap (quest item) and the boots. The boots are a story item only: no gear slot, no stats (user, 2026-12-28).
 - Trading at Elda's and Bertram's opens after the boots, not right after Old Gulper as today. The quest dialogue can't be skipped, so nobody misses it (user, 2026-12-28).
 - Guard lines and the shop scene need voice.
-- "Dripping" assumes he leaves the fight wet with slime. Cut it if he doesn't.
+- "Dripping" was cut on the user's word: he isn't wet after the fight.
