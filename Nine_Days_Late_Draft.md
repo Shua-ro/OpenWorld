@@ -42,7 +42,7 @@
 > **[Name]:** Thanks.
 > **Elda:** Do not grow used to it. Everything else has a price.
 
-*Buying and selling unlock.*
+*Buying and selling unlock, at Elda's and at Bertram's.*
 
 > **Elda:** Buy something or stop dripping on my floor.
 
@@ -50,6 +50,7 @@
 
 ## For the builder
 
-- New items: the purple cap (quest item) and the boots.
+- New items: the purple cap (quest item) and the boots. The boots are a story item only: no gear slot, no stats (user, 2026-12-28).
+- Trading at Elda's and Bertram's opens after the boots, not right after Old Gulper as today. The quest dialogue can't be skipped, so nobody misses it (user, 2026-12-28).
 - Guard lines and the shop scene need voice.
 - "Dripping" assumes he leaves the fight wet with slime. Cut it if he doesn't.

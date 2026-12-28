@@ -28,7 +28,7 @@
 *Elda stops tightening her glove.*
 
 > **Elda:** ...[Name].
-> **Tilly:** You didn't know? Miss Mara, he sleeps in your shop.
+> **Tilly:** You didn't know? Miss Mara, he slept in your shop.
 > **Elda:** He did not offer it.
 > **[Name]:** You never asked, El...
 
