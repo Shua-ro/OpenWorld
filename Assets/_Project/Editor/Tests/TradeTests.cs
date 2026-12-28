@@ -13,7 +13,7 @@ public class TradeTests
     public void EveryPricedItemExists()
     {
         foreach (var p in Trade.Prices) Assert.NotNull(ItemLookup.FindItem(p.item), p.item);
-        Assert.AreEqual(2, Trade.Wares().Count);
+        Assert.AreEqual(6, Trade.Wares().Count);
     }
 
     [Test]
@@ -39,7 +39,7 @@ public class TradeTests
     [Test]
     public void SheDoesNotBuyEverything()
     {
-        foreach (var item in new[] { Stone(Grade.S), Stone(Grade.C), ItemLookup.FindItem("SlimeGel") })
+        foreach (var item in new[] { Stone(Grade.S), Stone(Grade.C), ItemLookup.FindItem("SlimeGel"), ItemLookup.FindItem("Health Potion"), ItemLookup.FindItem("TomeWhirlwind") })
         {
             var bag = new ItemSlots(1, 32);
             bag.TryAdd(item);
@@ -63,7 +63,7 @@ public class TradeTests
         Assert.AreEqual(31, Trade.MostOf(e, bag));
         Assert.IsFalse(Trade.Buy(Stone(Grade.D), 1, bag), "no room");
         Assert.AreEqual(100000, Gold.Amount);
-        Assert.IsFalse(Trade.Buy(Stone(Grade.F), 1, bag), "not for sale");
+        Assert.IsFalse(Trade.Buy(ItemLookup.FindItem("SlimeCore"), 1, new ItemSlots(1, 32)), "not for sale");
     }
 
     [Test]

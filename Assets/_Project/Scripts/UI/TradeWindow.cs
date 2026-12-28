@@ -106,8 +106,15 @@ public class TradeWindow : MonoBehaviour
         Draw();
     }
 
+    static bool IsPotion(Item item) => item.heals > 0f;
+
+    /// <summary>Where a bought one goes: potions to the potion slots first, as when he picks one up.</summary>
+    static ItemSlots Into(Item item) => IsPotion(item) && HotbarManager.Instance.PotionSlots.RoomFor(item) > 0 ? HotbarManager.Instance.PotionSlots : Bag;
+
+    int MostToBuy(Item item) => Mathf.Min(Trade.MostOf(item, Into(item)), IsPotion(item) ? HotbarManager.Instance.PotionsLeft : int.MaxValue);
+
     /// <summary>How many he could sell or buy at most.</summary>
-    int Most => Chosen == null ? 0 : Buying ? Trade.MostOf(Chosen, Bag) : Trade.Pays(Chosen) > 0 ? From.GetCount(slot) : 0;
+    int Most => Chosen == null ? 0 : Buying ? MostToBuy(Chosen) : Trade.Pays(Chosen) > 0 ? From.GetCount(slot) : 0;
 
     void SetCount(int to)
     {
@@ -120,7 +127,7 @@ public class TradeWindow : MonoBehaviour
     void Confirm()
     {
         bool buying = Buying;
-        if (Most == 0 || !(buying ? Trade.Buy(Chosen, count, Bag) : Trade.Sell(From, slot, count))) { Sfx.Play(Sound.Refused); return; }
+        if (Most == 0 || !(buying ? Trade.Buy(Chosen, count, Into(Chosen)) : Trade.Sell(From, slot, count))) { Sfx.Play(Sound.Refused); return; }
         Sfx.Play(Sound.Pickup);
         count = 1;
         SaveGame.Instance.Soon();
@@ -171,7 +178,8 @@ public class TradeWindow : MonoBehaviour
 
         amount.text = count.ToString();
         bool poor = Buying && Gold.Amount < price;
-        total.text = poor ? "Not enough gold" : most == 0 ? "Bag is full" : $"Total {Gold.Words((long)price * count)}";
+        bool enough = Buying && IsPotion(item) && HotbarManager.Instance.PotionsLeft == 0;
+        total.text = enough ? $"{HotbarManager.MaxPotions} is the most" : poor ? "Not enough gold" : most == 0 ? "Bag is full" : $"Total {Gold.Words((long)price * count)}";
         total.color = most == 0 ? Red : Ink;
         confirm.text.text = Buying ? "Buy" : "Sell";
         all.text.text = Buying ? "Max" : "All";

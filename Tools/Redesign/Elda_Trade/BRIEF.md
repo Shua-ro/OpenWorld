@@ -3,16 +3,18 @@
 STATUS: BUILT 2026-12-28, version A. The user chose a "Faustus type Layout from POE". Code: `Trade.cs` (prices, gold), `TradeWindow.cs`, `TradeWindowBuilder.cs`.
 - Click a stack in the bag or hotbar, or one of her stones: a box in the middle shows the price each, - / + / 1 / All (Max when buying), the total, and Sell or Buy. What she doesn't buy is faded in the bag.
 - F, Esc, the bag key or the cross closes it. No dragging (offered, not asked for).
-- STILL OPEN, left out; each is one row in `Trade.Prices`: health potions (suggested 10 gold), the tomes Crescent Wave and Whirlwind (400 each), selling F stones (2).
+- She also sells (user, 2026-12-28): F stones 2, health potions 10 (never more than the 5 he can carry; they go to the potion slots first), the tomes Crescent Wave and Whirlwind 400 each. She buys none of the potions or tomes.
 
 ## Decided with the user, 2026-12-28 (wins over "empty" below)
 - **Whole gold ("A").** Gold comes only from selling; enemies drop none.
 
 | Thing | She pays for 1 | She sells 1 for |
 |---|---|---|
-| F stone | 1 | not decided |
+| F stone | 1 | 2 |
 | E stone | 10 | 20 |
 | D stone | 200 | 400 |
+| Health potion | no | 10 |
+| Tomes Crescent Wave, Whirlwind | no | 400 each |
 | Slime Core | 5 | no |
 | Swallowed Iron | 50 | no |
 
@@ -26,7 +28,7 @@ Shown to the user, no objection, not confirmed word for word:
 - Armour and weapons belong to the other shop (card 38).
 
 Still open, ask the user:
-1. Does she also sell health potions, and the tomes Crescent Wave and Whirlwind (players can't get those two yet)? At what price?
+1. Answered: potions and tomes, see the table.
 2. Answered: window A.
 3. Later: more stock with more affinity? Large slimes have the same drop chances as small ones with 3.5 times the life: more loot?
 

@@ -17,9 +17,12 @@ public static class Trade
     // In the order of her window. S stones are never for sale; C, B and A wait until they drop.
     public static readonly Price[] Prices =
     {
-        new(ManaStones.NameOf(Grade.F), 1, 0),
+        new(ManaStones.NameOf(Grade.F), 1, 2),
         new(ManaStones.NameOf(Grade.E), 10, 20),
         new(ManaStones.NameOf(Grade.D), 200, 400),
+        new("Health Potion", 0, 10), // no more than he may carry: see TradeWindow
+        new("TomeCrescentWave", 0, 400),
+        new("TomeWhirlwind", 0, 400),
         new("SlimeCore", 5, 0),
         new("SwallowedIron", 50, 0),
     };

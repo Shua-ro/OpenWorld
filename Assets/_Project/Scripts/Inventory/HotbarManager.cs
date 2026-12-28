@@ -202,14 +202,18 @@ public class HotbarManager : MonoBehaviour
     }
 
     /// <summary>True if picking these up would take the player over MaxPotions.</summary>
-    public bool TooManyPotions(Item item, int amount = 1)
-    {
-        if (item == null || item.heals <= 0f) return false;
+    public bool TooManyPotions(Item item, int amount = 1) => item != null && item.heals > 0f && amount > PotionsLeft;
 
-        int carried = CountPotions(Slots) + CountPotions(PotionSlots) + CountPotions(inventoryManager.Slots);
-        HeldItem hand = inventoryManager.Hand;
-        if (hand != null && !hand.IsEmpty && hand.Item.heals > 0f) carried += hand.Count;
-        return carried + amount > MaxPotions;
+    /// <summary>How many more potions he may carry.</summary>
+    public int PotionsLeft
+    {
+        get
+        {
+            int carried = CountPotions(Slots) + CountPotions(PotionSlots) + CountPotions(inventoryManager.Slots);
+            HeldItem hand = inventoryManager.Hand;
+            if (hand != null && !hand.IsEmpty && hand.Item.heals > 0f) carried += hand.Count;
+            return Mathf.Max(0, MaxPotions - carried);
+        }
     }
 
     static int CountPotions(ItemSlots slots)

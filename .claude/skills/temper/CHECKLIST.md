@@ -377,4 +377,5 @@ Checked by script when built (WASD and Mouse mode, 1920x1080): sell 1, some, all
 - [ ] Items with long names (rare and unique gear) in the middle box
 - [ ] With changed keys: the new Use and Bag keys close it
 - [ ] Play it for real: is the gold from one dungeon run worth the walk to the shop?
+- [ ] Tomes bought from her work in the hotbar and as the basic attack
 - [ ] A new game after playing another save starts with 0 gold
