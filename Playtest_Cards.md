@@ -10,7 +10,7 @@ Board: https://github.com/users/Shua-ro/projects/1/views/1 (private). It shows e
 |---|---|---|---|
 | 45 | An item taken from the bag can't be thrown away by dropping it outside the window | Drag an item out of the bag window and let go, or pick it up and click outside: it drops on the ground at the hero, the whole stack in the hand. Letting go on the window itself or on a slot never drops it | To do |
 | 46 | The hotbar is only for tomes | Items he picks up go straight to the bag, potions to the potion slots first (full: the bag). Only tomes can be put in the hotbar, also by drag and Ctrl+click. Nothing is lost if the bag is full | To do |
-| 47 | Not every enemy should drop something | An enemy drops nothing exactly 20% of the time (user, 2026-12-28), in every zone. Today it is about 33% for a slime in the dungeon, 31% in the forest, so there is a bit more loot than now. How (suggested, not confirmed): all odds stay as approved; when the roll gives nothing, an F Rank stone falls often enough that 20% is left. Old Gulper stays as he is, his small slimes too (they drop nothing) | To do |
+| 47 | Not every enemy should drop something | A normal enemy drops nothing exactly 20% of the time, in every zone; a boss always drops something, also every later boss (user, 2026-12-28). Today it is about 33% for a slime in the dungeon, 31% in the forest, so there is a bit more loot than now. How (suggested, not confirmed): all odds stay as approved; when the roll gives nothing, an F Rank stone falls often enough that 20% is left. Old Gulper already fits (stones, Swallowed Iron and gear at 100%); the small slimes he spits still drop nothing | To do |
 
 ## Fix now: playtest of 2026-12-27
 
