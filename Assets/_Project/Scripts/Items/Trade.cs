@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using UnityEngine;
 
 /// <summary>
 /// Who trades in Ashford. The prices were decided by the user: Elda's in Tools/Redesign/Elda_Trade/BRIEF.md, Bertram's in
-/// Tools/Redesign/Armour_Shop/BRIEF.md. Always the same for each one, no matter how many. What they do is in <see cref="Merchant"/>.
+/// Tools/Redesign/Armour_Shop/BRIEF.md. In bronze, always the same for each one, no matter how many. What they do is in <see cref="Merchant"/>.
 /// </summary>
 public static class Trade
 {
@@ -51,7 +50,7 @@ public static class Trade
     }
 }
 
-/// <summary>One who buys and sells: what, and for how much gold.</summary>
+/// <summary>One who buys and sells: what, and for how much, in bronze (see <see cref="Money"/>).</summary>
 public class Merchant
 {
     /// <summary>Pays: what the merchant gives for one, 0 = not wanted. Asks: what one costs, 0 = not for sale.</summary>
@@ -96,18 +95,18 @@ public class Merchant
         int each = Pays(item);
         if (each <= 0 || count <= 0 || count > from.GetCount(slot)) return false;
         from.Set(slot, item, from.GetCount(slot) - count);
-        Gold.Add((long)each * count);
+        Money.Add((long)each * count);
         return true;
     }
 
-    /// <summary>Buys this many from him into the slots. False = too little gold or room, nothing happened.</summary>
+    /// <summary>Buys this many from him into the slots. False = too little money or room, nothing happened.</summary>
     public bool Buy(Item item, int count, ItemSlots into)
     {
         long cost = (long)Asks(item) * count;
-        if (cost <= 0 || cost > Gold.Amount || into.RoomFor(item) < count) return false;
+        if (cost <= 0 || cost > Money.Amount || into.RoomFor(item) < count) return false;
         if (!item.IsGear) into.TryAdd(item, count);
         else for (int i = 0; i < count; i++) into.TryAdd(item.Copy()); // every piece of gear is its own
-        Gold.Add(-cost);
+        Money.Add(-cost);
         return true;
     }
 
@@ -115,29 +114,6 @@ public class Merchant
     public int MostOf(Item item, ItemSlots into)
     {
         int each = Asks(item);
-        return each <= 0 ? 0 : (int)Math.Min(Gold.Amount / each, into.RoomFor(item));
+        return each <= 0 ? 0 : (int)Math.Min(Money.Amount / each, into.RoomFor(item));
     }
-}
-
-/// <summary>His gold. Whole pieces only, and only from selling: enemies drop none. In the save file.</summary>
-public static class Gold
-{
-    public static long Amount { get; private set; }
-    public static event Action Changed;
-
-    public static void Add(long gold) => Set(Amount + gold);
-
-    public static void Set(long gold)
-    {
-        Amount = Math.Max(0, gold);
-        Changed?.Invoke();
-    }
-
-    /// <summary>"1,240", and from a million on "3.2M". Rounded down, so it never shows more than he has.</summary>
-    public static string Words(long gold) => gold < 1000000
-        ? gold.ToString("N0", CultureInfo.InvariantCulture)
-        : (gold / 100000 / 10m).ToString("0.#", CultureInfo.InvariantCulture) + "M";
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetOnPlay() { Amount = 0; Changed = null; }
 }

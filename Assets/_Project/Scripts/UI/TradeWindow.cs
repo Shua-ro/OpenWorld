@@ -171,7 +171,7 @@ public class TradeWindow : MonoBehaviour
         Sfx.Play(Sound.Pickup);
         count = 1;
         SaveGame.Instance.Soon();
-        Draw(); // the gold changed after the slots did
+        Draw(); // the money changed after the slots did
     }
 
     void Draw()
@@ -185,7 +185,8 @@ public class TradeWindow : MonoBehaviour
             Item item = i < stock.Count ? stock[i] : null;
             wareView.Refresh(i, item, 1);
             var price = wareSlots[i].Find("slot_count").GetComponent<TMP_Text>();
-            price.text = item != null ? Gold.Words(merchant.Asks(item)) : ""; // never sold out: the number is what one costs
+            // never sold out: the number is what one costs. The slot is narrow: silver above bronze.
+            price.text = item != null ? "<line-height=10>" + Money.Coins(merchant.Asks(item), "\n") : "";
             price.color = PriceColor;
             Mark(wareSlots[i], side == Side.Wares && slot == i);
         }
@@ -214,14 +215,14 @@ public class TradeWindow : MonoBehaviour
         controls.SetActive(price > 0 && !asking);
         question.SetActive(price > 0 && asking);
         if (asking) questionText.text = $"This is {item.Rarity}.\nReally sell?";
-        each.text = price > 0 ? $"{Gold.Words(price)} gold each" : "";
+        each.text = price > 0 ? $"{Money.Coins(price)} each" : "";
         note.text = price <= 0 ? $"{merchant.name} doesn't\nbuy this" : "";
         if (price <= 0) return;
 
         amount.text = count.ToString();
-        bool poor = Buying && Gold.Amount < price;
+        bool poor = Buying && Money.Amount < price;
         bool enough = Buying && IsPotion(item) && HotbarManager.Instance.PotionsLeft == 0;
-        total.text = enough ? $"{HotbarManager.MaxPotions} is the most" : poor ? "Not enough gold" : most == 0 ? "Bag is full" : $"Total {Gold.Words((long)price * count)}";
+        total.text = enough ? $"{HotbarManager.MaxPotions} is the most" : poor ? "Too expensive" : most == 0 ? "Bag is full" : $"Total {Money.Coins((long)price * count)}";
         total.color = most == 0 ? Red : Ink;
         confirm.text.text = Buying ? "Buy" : "Sell";
         all.text.text = Buying ? "Max" : "All";

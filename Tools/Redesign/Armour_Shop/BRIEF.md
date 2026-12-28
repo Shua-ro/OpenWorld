@@ -5,7 +5,7 @@ STATUS 2026-12-28: BUILT in Unity with the greeting, not committed, waits for th
 ## Decided by the user
 - One shop for armour AND weapons, buying and selling both. No separate blacksmith (2026-12-24, 2026-12-27).
 - Armour never drops from enemies: he can only buy it (2026-12-23).
-- Gold is the money. The window is laid out like a merchant in Path of Exile, as at Elda's (card 39).
+- The money is bronze, silver and gold (card 53); every price here is in bronze. The window is laid out like a merchant in Path of Exile, as at Elda's (card 39).
 
 ## Already there
 - The outside: `Armour_Shop.png` and `Armour_Shop_Lit.png` stand in the square of Ashford (`TownBuilder.cs`, at 17.62, 7.9), without a door that opens.
@@ -15,10 +15,10 @@ STATUS 2026-12-28: BUILT in Unity with the greeting, not committed, waits for th
 ## Decided by the user, 2026-12-28
 - It opens after Old Gulper, together with Elda's trading. Before that the door is locked.
 - PRICES CONFIRMED by the user ("i picked, and confirmed prices"): buying and selling as in the two tables.
-- Buying: the prices below. Selling: "Much less", about 6 gold per dungeon clear from ordinary gear: only for clearing the bag, stones stay the main income.
+- Buying: the prices below. Selling: "Much less", about 6 bronze per dungeon clear from ordinary gear: only for clearing the bag, stones stay the main income.
 - The merchant says a short greeting the first time (3 or 4 lines, once; the lines need the user's yes first). Afterwards the window opens directly, as with Elda.
 
-| Ware | Price in gold |
+| Ware | Price in bronze |
 |---|---|
 | Rusty Sword | 10 |
 | Worn Leather Cap | 60 |
@@ -38,7 +38,7 @@ STATUS 2026-12-28: BUILT in Unity with the greeting, not committed, waits for th
 - He walks into the shop, a small room of its own, smaller than Elda's.
 - Always the same wares, always Common, never sold out. Better gear comes from drops and crafting. The Iron Sword is not for sale: it belongs to Old Gulper.
 - Magic and Rare ask once before the sale. No buying back. Worn gear is not in the bag, so it can't be sold by mistake.
-- Breaking down gives 1 F stone (Magic, worth 1 gold) or 1 E stone (Rare, worth 10): selling never pays less than that.
+- Breaking down gives 1 F stone (Magic, worth 1 bronze) or 1 E stone (Rare, worth 10): selling never pays less than that.
 
 ## Open
 1. Answered 2026-12-28: Bertram, look A (the user: "A, Bertram"). His way of talking is only a suggestion: old soldier, honest, few words.
@@ -110,7 +110,7 @@ Feet may walk inside 5.25, 3.78, 14.75, 9.19 minus the solid boxes. Leave trigge
 All art is in neutral light, lamps are painted lit; there are no separate lit pictures, as in Elda's room. Day: room light 0.93, 0.92, 0.93, lamps 1, 0.86, 0.62. Evening: room light 0.50, 0.49, 0.66, lamps 1, 0.80, 0.50. Day only: a soft patch of sun with corners 12.75,3.25; 14.125,3.25; 13.125,7.5; 11,7.5, strength 0.2. Compare by eye with the two pictures.
 
 ### The trade window
-Same places and sizes as Elda's (`TradeWindowBuilder.cs`): only the portrait, the name plate "BERTRAM", the wares and the prices change. Portrait at 162, 34, 96x96. The note "Elda doesn't buy this" needs his name here. Mana stones are faded: he does not buy them. The gold, the bag and the health bar in the picture are examples.
+Same places and sizes as Elda's (`TradeWindowBuilder.cs`): only the portrait, the name plate "BERTRAM", the wares and the prices change. Portrait at 162, 34, 96x96. The note "Elda doesn't buy this" needs his name here. Mana stones are faded: he does not buy them. The money, the bag and the health bar in the picture are examples.
 
 ### Tested by script, not in Unity
 - Room rebuilt from `final/` only: the same as the room shown first, except one row of floor pixels under the door.

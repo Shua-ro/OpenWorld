@@ -1,12 +1,12 @@
 # Elda's trade window (card 39)
 
-STATUS: BUILT 2026-12-28, version A. The user chose a "Faustus type Layout from POE". Code: `Trade.cs` (prices, gold), `TradeWindow.cs`, `TradeWindowBuilder.cs`.
+STATUS: BUILT 2026-12-28, version A. The user chose a "Faustus type Layout from POE". Code: `Trade.cs` (prices), `Money.cs`, `TradeWindow.cs`, `TradeWindowBuilder.cs`.
 - Click a stack in the bag, or one of her stones: a box in the middle shows the price each, - / + / 1 / All (Max when buying), the total, and Sell or Buy. What she doesn't buy is faded in the bag.
 - F, Esc, the bag key or the cross closes it. No dragging (offered, not asked for).
 - She also sells (user, 2026-12-28): F stones 2, health potions 10 (never more than the 5 he can carry; they go to the potion slots first), the tomes Crescent Wave and Whirlwind 400 each. She buys none of the potions or tomes.
 
 ## Decided with the user, 2026-12-28 (wins over "empty" below)
-- **Whole gold ("A").** Gold comes only from selling; enemies drop none.
+- **Whole numbers ("A").** Money comes only from selling; enemies drop none. Since card 53 (2026-12-28) every price below is in bronze: 100 bronze = 1 silver, 100 silver = 1 gold (`Currency_Fix_Draft.md`).
 
 | Thing | She pays for 1 | She sells 1 for |
 |---|---|---|
@@ -18,7 +18,7 @@ STATUS: BUILT 2026-12-28, version A. The user chose a "Faustus type Layout from 
 | Slime Core | 5 | no |
 | Swallowed Iron | 50 | no |
 
-- No bulk selling: any number can be sold, 1 or 14, each always worth the same. The user is fine with up to 2 decimals in the gold display; whole prices don't need them.
+- No bulk selling: any number can be sold, 1 or 14, each always worth the same. The user is fine with up to 2 decimals in the money display; whole prices don't need them.
 - S stones are never for sale (`Ashford_Script.md`).
 
 Shown to the user, no objection, not confirmed word for word:
@@ -32,7 +32,7 @@ Still open, ask the user:
 2. Answered: window A.
 3. Later: more stock with more affinity? Large slimes have the same drop chances as small ones with 3.5 times the life: more loot?
 
-Facts, calculated from the enemy files: a slime drops a stone 50% of the time (F 93, E 6.5, D 0.5 of 100), worth 1.29 gold on average, about 1.6 with cores; 60 slimes give about 77 from stones, about 47 if D stones are kept; a D stone drops about once in 7 clears.
+Facts, calculated from the enemy files: a slime drops a stone 50% of the time (F 93, E 6.5, D 0.5 of 100), worth 1.29 bronze on average, about 1.6 with cores; 60 slimes give about 77 from stones, about 47 if D stones are kept; a D stone drops about once in 7 clears.
 She must never seem money hungry: fixed prices, no haggling.
 
 # The window (written while it was still empty)
@@ -98,4 +98,4 @@ The hotbar must be hidden while B is open: the box covers it.
 - Does she get tabs or a list of choices (buy, sell, exchange)? None are drawn.
 - What she sells, for what money, and how many places she needs.
 
-The mock-ups were made before the build; the built window differs only by the middle box, the goods and the gold.
+The mock-ups were made before the build; the built window differs only by the middle box, the goods and the coins.

@@ -100,7 +100,7 @@ public class Zones : MonoBehaviour
         // Statics outlive the scenes.
         StoryFlags.Load(null);
         HeroName.Set(null);
-        Gold.Set(0);
+        Money.Set(0);
         TownPortal.Load(null);
         leftBehind.Clear();
         GamePause.ReleaseAll();

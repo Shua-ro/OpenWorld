@@ -371,14 +371,14 @@ Checked by script when built, unless a line says otherwise; details in `Playtest
 - [ ] Later phases: the waves of two or three jumps still come in order and can be dashed through
 
 ## Elda's trade window (card 39, `UI/TradeWindow`)
-Checked by script when built (WASD and Mouse mode, 1920x1080): sell 1, some, all from the bag; buy E and D; too little gold; full bag; refused things; all four ways to close; save and load; travel with it open. By hand:
+Checked by script when built (WASD and Mouse mode, 1920x1080): sell 1, some, all from the bag; buy E and D; too little money; full bag; refused things; all four ways to close; save and load; travel with it open. By hand:
 - [ ] Look and text at other window sizes, also a narrow one
 - [ ] Sounds, by ear: open, close, choose, sell, buy, refused
 - [ ] Items with long names (rare and unique gear) in the middle box
 - [ ] With changed keys: the new Use and Bag keys close it
-- [ ] Play it for real: is the gold from one dungeon run worth the walk to the shop?
+- [ ] Play it for real: is the money from one dungeon run worth the walk to the shop?
 - [ ] Tomes bought from her work in the hotbar and as the basic attack
-- [ ] A new game after playing another save starts with 0 gold
+- [ ] A new game after playing another save starts with 0 bronze
 
 ## Drop outside the bag, hotbar for tomes, loot (cards 45 to 47)
 Checked by script when built (WASD and Mouse mode): drop by drag and by click, nothing dropped on window, slots and gaps; pickups to bag and potion slots; only tomes in the hotbar; 20,000 kills per zone; Old Gulper once. By hand:
@@ -390,7 +390,7 @@ Checked by script when built (WASD and Mouse mode): drop by drag and by click, n
 - [ ] A hero with stone find: fewer empty kills than 1 in 5
 
 ## Bertram's armour shop (card 38, zone `ArmourShop`)
-Checked by script when built (Mouse mode, 1920x1080): door shut before and open after Old Gulper, entering, buying, too little gold, selling Common, Magic and Rare, the question (keep, Esc, sell), stones and the Unique refused, ways to close, leaving, save and load. By hand:
+Checked by script when built (Mouse mode, 1920x1080): door shut before and open after Old Gulper, entering, buying, too little money, selling Common, Magic and Rare, the question (keep, Esc, sell), stones and the Unique refused, ways to close, leaving, save and load. By hand:
 - [ ] The same in WASD mode, and with changed keys
 - [ ] After a real fight with Old Gulper: the door opens, also after loading
 - [ ] Walk everywhere in the room, also behind the counter: never stuck, never hidden
@@ -399,3 +399,9 @@ Checked by script when built (Mouse mode, 1920x1080): door shut before and open 
 - [ ] Full bag, and Max on a cheap ware; bought armour can be worn, crafted and broken down
 - [ ] Sounds, by ear; the greeting's letter sounds
 - [ ] Quit in the middle of the greeting, load: he says it again from the start
+
+## Bronze, silver and gold (card 53)
+Checked by script when built: buying with change at Bertram, selling and buying at Elda, save and load, long amounts in their boxes. By hand:
+- [ ] The coins with real clicks and keys, walking up to both merchants
+- [ ] Other window sizes: coins sharp, no text over the edge, also 1 silver 20 bronze on a ware
+- [ ] Selling past 100 bronze: a silver coin appears; buying below it: it goes

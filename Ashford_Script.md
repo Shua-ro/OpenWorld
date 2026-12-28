@@ -12,7 +12,7 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 ## Decided by the user
 - **The look:** old but quite modern and fashionable, matching the new Elda design and inspired by "The Villain Wants to Live". Buildings and streets follow the same style.
 - **The town:** Ashford is a town of merchants, a mix of "small and rich" and "fading".
-- **What the player unlocks here:** buying armour and other goods, selling loot for gold, and buying loot with gold.
+- **What the player unlocks here:** buying armour and other goods, selling loot for money, and buying loot with money (bronze, silver and gold).
 - **Guards:** the town has them. The Graphics Director is designing their look; names, roles and lines are open.
 - **Why it is fading:** fewer mana stones come in because nobody dares to enter the dungeon. The last group that went in never came back.
 - **Shops may sell higher tiers, but at a huge price.** Lore reason: the gap between mana stone grades is massive.
@@ -440,7 +440,7 @@ For the builder: the win's other popups (title, tome, items) wait until after th
 - Rich and fading: the town grew rich on mana stones, and now the lamps are going out.
 - It is a night market: this explains the crowd and the open shops, since the clearing is at night. The square is bright, the side streets are dark.
 - People stare at the stranger in the hoodie.
-- Price draft (not simulated): each grade is worth 20 times the one below. The trader charges E 20, D 400, C 8,000 gold and pays half of that; an F stone sells for 1. From the approved stone odds, one run gives about 5.8 F, 1.2 E and 0.135 D (one D every 7 to 8 runs). Selling every F and E earns about 18 gold a run, so a D costs about 23 runs. A C takes about 180 runs if the D stones are sold too. Gold from gear is not counted.
+- Price draft (not simulated): each grade is worth 20 times the one below. The trader charges E 20, D 400, C 8,000 bronze and pays half of that; an F stone sells for 1. From the approved stone odds, one run gives about 5.8 F, 1.2 E and 0.135 D (one D every 7 to 8 runs). Selling every F and E earns about 18 bronze a run, so a D costs about 23 runs. A C takes about 180 runs if the D stones are sold too. Money from gear is not counted.
 - S stones are never for sale: no merchant in Ashford has ever held one.
 - Portals: Ashford grew rich because more of them open here than anywhere else. The gate the last group entered is still open in the square, with guards around it, and nobody dares to go in. Each new run is a new portal. Our own name and look, not a copy of Solo Leveling.
 

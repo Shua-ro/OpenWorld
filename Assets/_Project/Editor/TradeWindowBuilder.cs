@@ -3,15 +3,16 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.TextCore;
 using UnityEngine.UI;
 
 /// <summary>
-/// Tools > OpenWorld > Build Trade Window: the trade window of Elda and Bertram (TradeWindow) and the gold in the bag, in the UI scene.
+/// Tools > OpenWorld > Build Trade Window: the trade window of Elda and Bertram (TradeWindow) and the money in the bag, in the UI scene.
 /// Build Inventory UI uses it too. The places are version A of Tools/Redesign/Elda_Trade/BRIEF.md.
 /// </summary>
 public static partial class InventoryUIBuilder
 {
-    const string CoinPath = Art + "Coin.png";
+    const string CoinSheet = Art + "Coins.png", CoinAsset = "Assets/_Project/Resources/Sprite Assets/Coins.asset"; // where TMP looks for <sprite="Coins">
 
     [MenuItem("Tools/OpenWorld/Build Trade Window")]
     static void BuildTradeFromMenu()
@@ -36,10 +37,10 @@ public static partial class InventoryUIBuilder
     /// <summary>Over the bag window, under the hotbar, the tooltip and the rest.</summary>
     static void BuildTrade(RectTransform root, RectTransform window)
     {
-        MakeCoin();
+        MakeCoins();
         Transform page = window.Find("BagPage");
-        foreach (var old in new[] { root.Find("Trade"), page.Find("Gold") }) if (old != null) Object.DestroyImmediate(old.gameObject);
-        GoldAt(page, 370, 58); // the right end of the "BAG" line
+        foreach (var old in new[] { root.Find("Trade"), page.Find("Gold"), page.Find("Money") }) if (old != null) Object.DestroyImmediate(old.gameObject);
+        MoneyAt(page, 277, 58, 150, TextAlignmentOptions.Right); // the right end of the "BAG" line
 
         var trade = NewRect("Trade", root);
         Stretch(trade);
@@ -82,7 +83,7 @@ public static partial class InventoryUIBuilder
         var bag = Grid("Bag", screen, 392, 156, 6, 4);
         for (int i = 0; i < 24; i++) Slot("Slot" + i, bag, 0, 0, null);
         view.bag = bag;
-        GoldAt(screen, 394, 136);
+        MoneyAt(screen, 394, 136, 200, TextAlignmentOptions.Left);
         var close = Img("Close", screen, "Btn_Frame", 604, 131, 24, 24, true);
         view.close = close.gameObject.AddComponent<Button>();
         Img("X", close, "Cross_Icon", 4, 4, 16, 16, false).GetComponent<Image>().raycastTarget = false;
@@ -133,33 +134,55 @@ public static partial class InventoryUIBuilder
         return Label("Text", plate, words, 0, 9, 100, 14, TitleText, Cream, TextAlignmentOptions.Center);
     }
 
-    /// <summary>A coin and the number after it.</summary>
-    static void GoldAt(Transform parent, float x, float y)
+    /// <summary>What he has, as coins.</summary>
+    static void MoneyAt(Transform parent, float x, float y, float w, TextAlignmentOptions align)
     {
-        var holder = NewRect("Gold", parent);
-        Place(holder, x, y, 60, 16);
-        var coin = NewRect("Coin", holder);
-        Place(coin, 0, 4, 9, 9);
-        var image = coin.gameObject.AddComponent<Image>();
-        image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(CoinPath);
-        image.raycastTarget = false;
-        holder.gameObject.AddComponent<GoldLabel>().text = Label("Text", holder, "0", 13, 0, 47, 16, SmallText, Ink, TextAlignmentOptions.Left);
+        var text = Label("Money", parent, "", x, y, w, 16, SmallText, Ink, align);
+        text.gameObject.AddComponent<MoneyLabel>().text = text;
     }
 
-    // 9 x 9, in the colours of the gold buttons.
-    static void MakeCoin()
+    /// <summary>
+    /// The coins a text can show (Money.Coins): Coins.png, from Tools/Redesign/Coins, is bronze, silver, gold, each 9 x 9 with 1 empty between.
+    /// Kept when it exists, so what points at it stays; its measures are written anew.
+    /// </summary>
+    static void MakeCoins()
     {
-        if (System.IO.File.Exists(CoinPath)) return;
-        string[] rows = { "..ooooo..", ".ohhhggo.", "ohhgggggo", "ohggsggso", "ohggsggso", "ohggsggso", "ogggggsso", ".oggssso.", "..ooooo.." };
-        var t = new Texture2D(9, 9, TextureFormat.RGBA32, false);
-        for (int y = 0; y < 9; y++)
-            for (int x = 0; x < 9; x++)
-                t.SetPixel(x, 8 - y, rows[y][x] switch
-                {
-                    'o' => new Color32(110, 70, 30, 255), 'h' => new Color32(255, 236, 160, 255), 'g' => new Color32(238, 190, 84, 255), 's' => new Color32(190, 130, 48, 255), _ => new Color32(0, 0, 0, 0),
-                });
-        System.IO.File.WriteAllBytes(CoinPath, t.EncodeToPNG());
-        Object.DestroyImmediate(t);
-        ImportSprite(CoinPath, 0);
+        const int Size = 9;
+        ImportSprite(CoinSheet, 0);
+        var sheet = AssetDatabase.LoadAssetAtPath<Texture2D>(CoinSheet);
+        var coins = AssetDatabase.LoadAssetAtPath<TMP_SpriteAsset>(CoinAsset);
+        if (coins == null)
+        {
+            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(CoinAsset));
+            AssetDatabase.Refresh();
+            coins = ScriptableObject.CreateInstance<TMP_SpriteAsset>();
+            AssetDatabase.CreateAsset(coins, CoinAsset);
+        }
+        var data = new SerializedObject(coins); // no public way to these two
+        data.FindProperty("m_Version").stringValue = "1.1.0"; // before it gets its material, or TMP takes it for an old one and converts it
+        data.FindProperty("m_FaceInfo.m_PointSize").floatValue = 16f;
+        data.FindProperty("m_FaceInfo.m_Scale").floatValue = 1f;
+        data.ApplyModifiedPropertiesWithoutUndo();
+        if (coins.material == null)
+        {
+            var material = new Material(Shader.Find("TextMeshPro/Sprite")) { name = "Coins Material" };
+            AssetDatabase.AddObjectToAsset(material, coins);
+            coins.material = material;
+        }
+        coins.material.SetTexture("_MainTex", sheet);
+        coins.spriteSheet = sheet;
+        coins.spriteGlyphTable.Clear();
+        coins.spriteCharacterTable.Clear();
+        string[] names = { "Bronze", "Silver", "Gold" };
+        for (uint i = 0; i < names.Length; i++)
+        {
+            // One coin pixel is one pixel of the font: both are 16 to the line. It hangs one below the numbers' foot.
+            var glyph = new TMP_SpriteGlyph(i, new GlyphMetrics(Size, Size, 0, Size - 1, Size), new GlyphRect((int)i * (Size + 1), 0, Size, Size), 1f, 0);
+            coins.spriteGlyphTable.Add(glyph);
+            coins.spriteCharacterTable.Add(new TMP_SpriteCharacter(0xFFFE, glyph) { name = names[i], scale = 1f });
+        }
+        coins.UpdateLookupTables();
+        EditorUtility.SetDirty(coins);
+        AssetDatabase.SaveAssets();
     }
 }

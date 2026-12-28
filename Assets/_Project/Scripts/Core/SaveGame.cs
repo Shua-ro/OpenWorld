@@ -122,7 +122,7 @@ public class SaveGame : MonoBehaviour
             skills = PlayerSkills.Instance.TakenIds(),
             unknown = unknown,
             winsWithoutTooth = WinsWithoutTooth,
-            gold = Gold.Amount,
+            gold = Money.Amount,
             dayClock = DayClock.Seconds,
             flags = StoryFlags.All(),
             drops = Zones.AllDrops(),
@@ -177,7 +177,7 @@ public class SaveGame : MonoBehaviour
         Zones.LoadDrops(data.drops);
         TownPortal.Load(data.portal);
         WinsWithoutTooth = data.winsWithoutTooth;
-        Gold.Set(data.gold);
+        Money.Set(data.gold);
         DayClock.Seconds = data.dayClock;
 
         var player = Player.Instance;

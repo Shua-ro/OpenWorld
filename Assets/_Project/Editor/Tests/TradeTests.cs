@@ -1,11 +1,12 @@
 using NUnit.Framework;
+using UnityEngine;
 
-/// <summary>Elda's and Bertram's prices, and that no gold or item is made or lost in a trade.</summary>
+/// <summary>Elda's and Bertram's prices, and that no money or item is made or lost in a trade.</summary>
 public class TradeTests
 {
     long before;
-    [SetUp] public void Empty() { before = Gold.Amount; Gold.Set(0); }
-    [TearDown] public void PutBack() => Gold.Set(before);
+    [SetUp] public void Empty() { before = Money.Amount; Money.Set(0); }
+    [TearDown] public void PutBack() => Money.Set(before);
 
     static Item Stone(Grade g) => ItemLookup.FindItem(ManaStones.NameOf(g));
 
@@ -29,11 +30,11 @@ public class TradeTests
         bag.TryAdd(Stone(Grade.E), 14);
         Assert.IsTrue(Trade.Elda.Sell(bag, 0, 4));
         Assert.AreEqual(10, bag.GetCount(0));
-        Assert.AreEqual(40, Gold.Amount);
+        Assert.AreEqual(40, Money.Amount);
         Assert.IsFalse(Trade.Elda.Sell(bag, 0, 11), "more than there are");
         Assert.IsTrue(Trade.Elda.Sell(bag, 0, 10));
         Assert.IsTrue(bag.IsEmpty(0));
-        Assert.AreEqual(140, Gold.Amount);
+        Assert.AreEqual(140, Money.Amount);
     }
 
     [Test]
@@ -46,33 +47,64 @@ public class TradeTests
             Assert.IsFalse(Trade.Elda.Sell(bag, 0, 1), item.itemName);
             Assert.IsFalse(bag.IsEmpty(0));
         }
-        Assert.AreEqual(0, Gold.Amount);
+        Assert.AreEqual(0, Money.Amount);
     }
 
     [Test]
-    public void BuyingNeedsGoldAndRoom()
+    public void BuyingNeedsMoneyAndRoom()
     {
         var bag = new ItemSlots(1, 32);
         Item e = Stone(Grade.E);
-        Gold.Set(39);
+        Money.Set(39);
         Assert.AreEqual(1, Trade.Elda.MostOf(e, bag));
         Assert.IsFalse(Trade.Elda.Buy(e, 2, bag));
         Assert.IsTrue(Trade.Elda.Buy(e, 1, bag));
-        Assert.AreEqual(19, Gold.Amount);
-        Gold.Set(100000);
+        Assert.AreEqual(19, Money.Amount);
+        Money.Set(100000);
         Assert.AreEqual(31, Trade.Elda.MostOf(e, bag));
         Assert.IsFalse(Trade.Elda.Buy(Stone(Grade.D), 1, bag), "no room");
-        Assert.AreEqual(100000, Gold.Amount);
+        Assert.AreEqual(100000, Money.Amount);
         Assert.IsFalse(Trade.Elda.Buy(ItemLookup.FindItem("SlimeCore"), 1, new ItemSlots(1, 32)), "not for sale");
     }
 
+    [TestCase(0, 0, 0, 0)]
+    [TestCase(40, 0, 0, 40)]
+    [TestCase(100, 0, 1, 0)]
+    [TestCase(120, 0, 1, 20)]
+    [TestCase(400, 0, 4, 0)]
+    [TestCase(10000, 1, 0, 0)]
+    [TestCase(10120, 1, 1, 20)]
+    [TestCase(9999, 0, 99, 99)]
+    public void ATotalIsSplitIntoCoins(long total, long gold, int silver, int bronze) => Assert.AreEqual((gold, silver, bronze), Money.Split(total));
+
+    [TestCase(0, "0B")]
+    [TestCase(40, "40B")]
+    [TestCase(100, "1S")]
+    [TestCase(120, "1S 20B")]
+    [TestCase(400, "4S")]
+    [TestCase(10000, "1G")]
+    [TestCase(10120, "1G 1S 20B")]
+    [TestCase(10020, "1G 20B")]
+    [TestCase(12400000, "1,240G")]
+    [TestCase(19999990000, "1.9M" + "G")]
+    public void OnlyCoinsThatAreNotZeroLargestFirst(long total, string words) =>
+        Assert.AreEqual(words, System.Text.RegularExpressions.Regex.Replace(Money.Coins(total, " "), "<space=1><sprite=\"Coins\" name=\"(.)[a-z]+\">", "$1"));
+
     [Test]
-    public void GoldIsWrittenShort()
+    public void TheCoinPicturesAreThere()
     {
-        Assert.AreEqual("1,240", Gold.Words(1240));
-        Assert.AreEqual("999,999", Gold.Words(999999));
-        Assert.AreEqual("3.2M", Gold.Words(3200000));
-        Assert.AreEqual("1.9M", Gold.Words(1999999));
+        var coins = Resources.Load<TMPro.TMP_SpriteAsset>("Sprite Assets/Coins");
+        Assert.NotNull(coins);
+        foreach (string name in new[] { "Bronze", "Silver", "Gold" }) Assert.GreaterOrEqual(coins.GetSpriteIndexFromName(name), 0, name);
+    }
+
+    [Test]
+    public void ChangeIsGivenByItself()
+    {
+        Money.Set(100); // 1 silver
+        Assert.IsTrue(Trade.Bertram.Buy(ItemLookup.FindItem("Sword Level 1"), 1, new ItemSlots(1, 32)));
+        Assert.AreEqual(90, Money.Amount);
+        Assert.AreEqual((0L, 0, 90), Money.Split(Money.Amount));
     }
 
     static Item Gear(string name, Rarity rarity) => ItemLookup.FindItem(name).With(rarity, "", null);
@@ -138,7 +170,7 @@ public class TradeTests
         Assert.AreEqual(Rarity.Unique, bag.GetItem(0).Rarity);
         Assert.IsFalse(Trade.Bertram.Sell(bag, 0, 1));
         Assert.IsFalse(bag.IsEmpty(0));
-        Assert.AreEqual(0, Gold.Amount);
+        Assert.AreEqual(0, Money.Amount);
         foreach (string name in new[] { "Sword Level 1", "Sword Level 2", "Sword Level 3" }) Assert.AreEqual(0, Trade.Bertram.Pays(Gear(name, Rarity.Unique)), name);
     }
 
@@ -147,18 +179,18 @@ public class TradeTests
     {
         var bag = new ItemSlots(3, 32);
         Item rusty = ItemLookup.FindItem("Sword Level 1");
-        Gold.Set(25);
+        Money.Set(25);
         Assert.AreEqual(2, Trade.Bertram.MostOf(rusty, bag));
         Assert.IsTrue(Trade.Bertram.Buy(rusty, 2, bag));
-        Assert.AreEqual(5, Gold.Amount);
+        Assert.AreEqual(5, Money.Amount);
         Assert.AreEqual(Rarity.Common, bag.GetItem(0).Rarity);
         Assert.AreNotSame(bag.GetItem(0), bag.GetItem(1));
         Assert.AreNotSame(rusty, bag.GetItem(0));
-        Assert.IsFalse(Trade.Bertram.Buy(rusty, 1, bag), "too little gold");
-        Gold.Set(1000);
+        Assert.IsFalse(Trade.Bertram.Buy(rusty, 1, bag), "too little money");
+        Money.Set(1000);
         Assert.IsFalse(Trade.Bertram.Buy(rusty, 2, bag), "no room");
         Assert.IsTrue(bag.IsEmpty(2));
-        Assert.AreEqual(1000, Gold.Amount);
+        Assert.AreEqual(1000, Money.Amount);
         Assert.IsFalse(Trade.Bertram.Buy(ItemLookup.FindItem("Sword Level 3"), 1, bag), "the Iron Sword is not for sale");
     }
 }
