@@ -405,3 +405,18 @@ Checked by script when built: buying with change at Bertram, selling and buying 
 - [ ] The coins with real clicks and keys, walking up to both merchants
 - [ ] Other window sizes: coins sharp, no text over the edge, also 1 silver 20 bronze on a ware
 - [ ] Selling past 100 bronze: a silver coin appears; buying below it: it goes
+
+## Nine Days Late (card 49)
+Played by script when built (keys, 1920x1080), with save and load after each step. By hand:
+- [ ] The same with the mouse: click on the cap, on Elda, on Bertram's door
+- [ ] After a real fight: the cap is easy to see between the loot, also in a corner of the room
+- [ ] Leave the dungeon without the cap by stone and by town portal, and come back for it
+- [ ] Come to the guard from every side, also in the evening and with a townsperson in the way
+- [ ] Quit in the middle of each of the three scenes, load: it goes on or starts again
+- [ ] Sounds by ear; how long the silences feel
+
+## His boots (card 51)
+Checked by script when built (Mouse mode): socks before, boots after the black screen; walk, fight, dash, hurt, die, bag, load, travel; a new game in socks. By hand:
+- [ ] The same in WASD mode, in the dungeon and in a real fight, also with tomes
+- [ ] The boots in evening and night light: still to be seen
+- [ ] Quit in the middle of the boots scene, load: his feet fit what has happened
