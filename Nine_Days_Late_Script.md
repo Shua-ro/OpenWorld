@@ -1,6 +1,6 @@
 # NINE DAYS LATE
 
-**LOCKED by the user 2026-12-28.** Main quest. It starts after the fade at the end of the Old Gulper sub quest, with the player in the boss room. It follows the alternate "quiet Elda" script.
+**LOCKED by the user 2026-12-28. Built 2026-12-28 (card 49), without voices yet.** Main quest. It starts after the fade at the end of the Old Gulper sub quest, with the player in the boss room. It follows the alternate "quiet Elda" script.
 
 **▶ Search the boss room**
 

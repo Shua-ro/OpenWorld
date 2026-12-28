@@ -16,7 +16,7 @@ public class StoryTests
     public void OnTheMainWayOnePartComesAfterTheOther()
     {
         StoryFlags.Load(null);
-        foreach (var part in StoryCheck.InOrder(Story.Parts).Where(p => p.file is "Clearing" or "Ashford"))
+        foreach (var part in StoryCheck.InOrder(Story.Parts).Where(p => p.file is "Clearing" or "Ashford" or "NineDays"))
         {
             StoryFlags.Load(StoryStart.SaveBefore(part).flags);
             Assert.IsTrue(part.IsDue, part.id + " after everything before it");

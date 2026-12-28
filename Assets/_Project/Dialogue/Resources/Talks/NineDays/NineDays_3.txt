@@ -1,0 +1,21 @@
+# Nine Days Late, LOCKED: Nine_Days_Late_Script.md
+place: Elda's shop, at the counter. The boots stand before her
+time: The guard has the cap
+
+== PutOn
+Elda unimpressed: Put them on.
+You puzzled: How much?
+Elda unimpressed: I said I would not have a guest standing in his socks. It has taken me longer than I intended.
+
+== Fit
+You wonder: They fit.
+Elda polite_smile: Naturally.
+You puzzled: How did you know my size?
+Elda unimpressed: You slept on my floor. I had all night.
+
+== Thanks
+You half_smile: Thanks.
+Elda unimpressed: Do not grow used to it. Everything else has a price.
+
+== Buy
+Elda commanding: Buy something, or stop standing on my floor.

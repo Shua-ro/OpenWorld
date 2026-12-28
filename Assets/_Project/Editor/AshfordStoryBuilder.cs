@@ -64,6 +64,7 @@ public static class AshfordStoryBuilder
             s.elda = elda.Find("Sprite").gameObject.AddComponent<NpcSprite>();
             s.elda.front = idle;
             PlaceAfterBoss(root, s.room);
+            NineDaysBuilder.InDungeon(root, s.room);
         });
         AssetDatabase.SaveAssets();
         Debug.Log("[Ashford] Dungeon story built.");
@@ -163,6 +164,7 @@ public static class AshfordStoryBuilder
 
 
         PlaceAtGate(town, root, s.crowd);
+        NineDaysBuilder.InTown(town, root, s.crowd);
     }
 
     /// <summary>The end of part 8: the square, the gate, the quest.</summary>
@@ -369,6 +371,7 @@ public static class AshfordStoryBuilder
         s.heap = Lying("Blanket_Heap", Wool("Blanket_Heap"), 1);
         EldaArtBuilder.Slice(GateView, new() { ("Gate_View", new Rect(0, 0, 960, 540)) }, SpriteAlignment.Center, new Vector2(0.5f, 0.5f), ppu: 48);
         s.gateView = AssetDatabase.LoadAssetAtPath<Sprite>(GateView); // the real square, a picture from the game
+        NineDaysBuilder.InShop(s, counter);
 
     }
 

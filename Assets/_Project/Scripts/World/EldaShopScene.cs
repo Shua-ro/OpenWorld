@@ -257,7 +257,7 @@ public class EldaShopScene : StoryScene, IClickable
         GiveControl();
     }
 
-    // He uses her from in front of the counter (where they talked), or from beside her behind it.
+    // To trade, once he has the boots (BootsScene, Trade.IsOpen). He uses her from in front of the counter (where they talked), or from beside her behind it.
     void Merchant()
     {
         Vector2 down = Vector2.down * (0.4375f * people);

@@ -2,8 +2,9 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Somebody in Ashford who trades: Elda behind her counter once Old Gulper is gone (<see cref="EldaShopScene"/> adds it to her) and Bertram in
-/// the armour shop (ArmourShopBuilder). F within reach, or a click in Mouse mode. Opens <see cref="TradeWindow"/>.
+/// Somebody in Ashford who trades: Elda behind her counter (<see cref="EldaShopScene"/> adds it to her) and Bertram in
+/// the armour shop (ArmourShopBuilder). F within reach, or a click in Mouse mode. Opens <see cref="TradeWindow"/>,
+/// but only once <see cref="Trade.IsOpen"/>: before the boots nothing happens.
 /// </summary>
 public class TownMerchant : MonoBehaviour, IClickable
 {
@@ -41,7 +42,7 @@ public class TownMerchant : MonoBehaviour, IClickable
         talking = false; // the greeting went with it
     }
 
-    bool IClickable.CanClick => Player.Instance != null && !StoryScene.Running && !talking;
+    bool IClickable.CanClick => Trade.IsOpen && Player.Instance != null && !StoryScene.Running && !talking;
     bool IClickable.IsUnder(Vector2 point) => Clickables.Standing(point, feet, 0.5f * size, 1.7f * size);
     Vector2 IClickable.Spot => Clickables.OverFeet(stand);
     bool IClickable.InReach => InReach;
@@ -49,7 +50,7 @@ public class TownMerchant : MonoBehaviour, IClickable
 
     void Update()
     {
-        if (talking || GamePause.IsPaused || GamePause.JustEnded || StoryScene.Running || !GameInput.InteractPressed || PlayerInteractor.KeyTarget != null || !InReach) return;
+        if (!Trade.IsOpen || talking || GamePause.IsPaused || GamePause.JustEnded || StoryScene.Running || !GameInput.InteractPressed || PlayerInteractor.KeyTarget != null || !InReach) return;
         Serve();
     }
 

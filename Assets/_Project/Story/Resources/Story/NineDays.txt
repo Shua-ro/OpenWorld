@@ -1,0 +1,21 @@
+# The main quest "Nine Days Late", right after Old Gulper. Words: Nine_Days_Late_Script.md. How to write a part: Tools/Story_System/RULES.md
+
+== NineDays_Cap: A purple cap lies where Old Gulper fell. He picks it up
+after: Ashford_After
+place: DGrade 36 29.5
+time: clock
+plays: GuardCap
+done: NineDays_HasCap
+
+== NineDays_Guard: Outside the gate a guard takes the cap
+place: Village 6 9.5
+time: clock
+plays: CapGuardScene
+done: NineDays_GaveCap
+
+== NineDays_Shop: Elda's boots stand on the counter. He puts them on, and she and Bertram trade from then on
+place: EldaShop 10 3.2
+time: clock
+plays: BootsScene
+done: NineDays_Done
+flags: NineDays_BootsOn

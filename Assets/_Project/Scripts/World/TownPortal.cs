@@ -307,7 +307,7 @@ public class TownPortal : MonoBehaviour, IClickable
         {
             if (message != null && Time.unscaledTime < messageUntil) words = message;
             else if (CanEnter) (key, words) = (new[] { GameInput.InteractKey }, Trip != null ? "Back to " + Zones.NameOf(Trip.zone) : "Go to " + Zones.NameOf(Town));
-            else if (cast < 0f && tipLeft > 0f && !StoryFlags.Has(Known) && !Waypoint.HeroIsOnOne && Story.IsDone(Unlock) && Refusal() == null)
+            else if (cast < 0f && tipLeft > 0f && !StoryFlags.Has(Known) && !Waypoint.HeroIsOnOne && !GuardCap.HeroIsAtIt && Story.IsDone(Unlock) && Refusal() == null)
             {
                 tipLeft -= Time.deltaTime;
                 (key, words) = (new[] { GameInput.TownPortalKey }, "Open a town portal");

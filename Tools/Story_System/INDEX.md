@@ -21,4 +21,9 @@ Ashford_Gate | She waits at the gate. The guards, the quest on the blue screen |
 Ashford_Inside | Inside the gate they talk while he walks | DGrade, by the clock | DungeonStory | - | Ashford_InsideTalk | Ashford_BossDoor
 Ashford_BossDoor | She waits at the boss door. The video, he is inside alone | DGrade, by the clock | DungeonStory | - | Ashford_BossVideo | Ashford_Boss
 Ashford_Boss | The fight with Old Gulper | DGrade, by the clock | the player | - | Boss_OldGulper | Ashford_After
-Ashford_After | Elda at the open door. The quest is over, and he wonders | DGrade, by the clock | AfterBossScene | - | Ashford_AfterFight | (end)
+Ashford_After | Elda at the open door. The quest is over, and he wonders | DGrade, by the clock | AfterBossScene | - | Ashford_AfterFight | NineDays_Cap
+
+## NineDays
+NineDays_Cap | A purple cap lies where Old Gulper fell. He picks it up | DGrade, by the clock | GuardCap | - | NineDays_HasCap | NineDays_Guard
+NineDays_Guard | Outside the gate a guard takes the cap | Village, by the clock | CapGuardScene | - | NineDays_GaveCap | NineDays_Shop
+NineDays_Shop | Elda's boots stand on the counter. He puts them on, and she and Bertram trade from then on | EldaShop, by the clock | BootsScene | - | NineDays_Done | (end)

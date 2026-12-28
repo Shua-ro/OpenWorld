@@ -33,6 +33,11 @@ public static class Trade
 
     public static readonly Merchant[] All = { Elda, Bertram };
 
+    /// <summary>The story flag that opens both shops: he has put on the boots from Elda ("Nine Days Late").</summary>
+    public const string OpensWith = BootsScene.BootsOn;
+    /// <summary>Elda and Bertram trade with him.</summary>
+    public static bool IsOpen => StoryFlags.Has(OpensWith);
+
     public static Merchant Find(string name) => Array.Find(All, m => m.name == name);
 
     // Common, Magic, Rare. Uniques never; grades above D wait until they drop.

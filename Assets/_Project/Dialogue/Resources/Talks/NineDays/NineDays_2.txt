@@ -1,0 +1,11 @@
+# Nine Days Late, LOCKED: Nine_Days_Late_Script.md
+place: Outside the gate of Ashford
+time: He comes back with the cap
+
+== Ask
+Guard: Where did you get that?
+You serious: Inside.
+Guard: And the others?
+
+== Thanks
+Guard: ...Thank you for bringing it out.

@@ -54,12 +54,13 @@ public class StoryStart : EditorWindow
     {
         var flags = StoryCheck.WayTo(part).Append(part).SelectMany(p => p.when.Where(w => w.flag != null && !w.not).Select(w => w.flag).Concat(p == part ? new string[0] : p.flags.Append(p.done).ToArray())).Distinct().ToList();
         // What he has by then goes by the flags of the clearing.
-        bool armed = flags.Contains("Taken_" + ClearingScene.SwordId), grown = flags.Contains(ClearingScene.Slimes);
+        bool armed = flags.Contains("Taken_" + ClearingScene.SwordId), grown = flags.Contains(ClearingScene.Slimes), won = flags.Contains(BossRoom.FirstBoss);
         var plain = new SaveData.Roll { title = "", lines = new List<ItemLine>() };
         return new SaveData
         {
             savedAt = System.DateTime.Now.ToString("s"), seconds = 60f, heroName = flags.Contains(ClearingScene.Done) ? "Tester" : "", zone = part.fromZone ?? part.zone, position = part.fromZone != null ? part.from : part.at,
-            level = grown ? 2 : 1, exp = 0f, life = 9999f, strength = flags.Contains("Tip_Level") ? 1 : 0,
+            level = won ? 8 : grown ? 2 : 1, gold = won ? 200 : 0, // what the first win brings; something to spend at the shops
+            exp = 0f, life = 9999f, strength = flags.Contains("Tip_Level") ? 1 : 0,
             skills = flags.Contains("Tip_Skill") ? new List<string> { "KB0" } : new List<string>(),
             worn = armed ? new List<SaveData.Stack> { new() { item = "Sword Level 1", slot = 4, count = 1, roll = plain } } : new List<SaveData.Stack>(),
             potions = new List<SaveData.Stack> { new() { item = "Health Potion", slot = 0, count = 3, roll = plain } },

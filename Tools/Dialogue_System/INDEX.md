@@ -81,3 +81,16 @@ Clearing_Level | You | 1 |
 Clearing_AfterScreen | You | 2 | subtitle, voiced
 Clearing_Stone | You, Stone | 3 | asks the name
 Clearing_Ashford | You | 1 |
+
+## NineDays_1: The boss room, where Old Gulper fell. After the fade of part 11
+NineDays_1_Cap | You | 1 |
+
+## NineDays_2: Outside the gate of Ashford. He comes back with the cap
+NineDays_2_Ask | Guard, You | 3 |
+NineDays_2_Thanks | Guard | 1 |
+
+## NineDays_3: Elda's shop, at the counter. The boots stand before her. The guard has the cap
+NineDays_3_PutOn | Elda, You | 3 |
+NineDays_3_Fit | You, Elda | 4 |
+NineDays_3_Thanks | You, Elda | 2 |
+NineDays_3_Buy | Elda | 1 |

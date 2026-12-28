@@ -34,7 +34,10 @@ public class BossRoom : MonoBehaviour
     public static BossRoom Fight { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetOnPlay() => Fight = null;
+    static void ResetOnPlay() { Fight = null; Fell = default; }
+
+    /// <summary>Free floor beside where the last boss fell, clear of its loot: the guard's cap lies there (<see cref="GuardCap"/>). Saved with the game.</summary>
+    public static Vector2 Fell { get; internal set; }
 
     /// <summary>He has stood at its door once (the quest step "Find the boss room").</summary>
     public const string Found = "Ashford_BossRoomDoor";
@@ -273,7 +276,9 @@ public class BossRoom : MonoBehaviour
         save.Soon(); // the flag only saves the first time
 
         var inside = new Rect(floor.x + 1f, floor.y + 1f, floor.width - 2f, floor.height - 2f);
-        return ItemDropper.Scatter(loot, boss.transform.position, ItemDropper.Wide, inside, hidden: true);
+        var lies = ItemDropper.Scatter(loot, boss.transform.position, ItemDropper.Wide, inside, hidden: true);
+        Fell = ItemDropper.ClearSpot(boss.transform.position, inside, 1.4f);
+        return lies;
     }
 
     // The body shivers, bursts, and what it had swallowed flies out.

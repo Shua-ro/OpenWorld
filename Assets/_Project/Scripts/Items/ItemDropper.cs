@@ -55,6 +55,16 @@ public static class ItemDropper
         return made;
     }
 
+    /// <summary>The nearest free floor to there that is this far from everything that lies about, also from hidden loot.</summary>
+    public static Vector2 ClearSpot(Vector2 from, Rect inside, float clear)
+    {
+        var taken = Object.FindObjectsByType<ItemPickup>(FindObjectsInactive.Include).Where(p => !p.IsTaken).Select(p => (Vector2)p.Home).ToList();
+        Vector2 middle = FreeNear(from, inside);
+        foreach (Vector2 spot in SpotsAround(middle, new Vector2(0.8f, 0.7f)))
+            if (inside.Contains(spot) && CanLieAt(middle, spot) && taken.All(t => Vector2.Distance(t, spot) >= clear)) return spot;
+        return middle;
+    }
+
     /// <summary>Hidden loot flies out now.</summary>
     public static void Show(List<ItemPickup> loot, Vector2 from)
     {

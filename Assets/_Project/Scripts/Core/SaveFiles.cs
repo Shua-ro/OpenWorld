@@ -43,6 +43,7 @@ public class SaveData
     public List<Drop> drops = new();
     public float dayClock = DayClock.Morning; // see DayClock.Seconds; older saves start by day
     public int winsWithoutTooth;        // see SaveGame.WinsWithoutTooth
+    public Vector2 bossFell;            // see BossRoom.Fell
     public long gold;                   // all his money, in bronze: see Money
 }
 

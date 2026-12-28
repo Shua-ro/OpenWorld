@@ -281,11 +281,11 @@ public static class TownBuilder
     }
 
     /// <summary>The ways into the shops: Elda's (<see cref="EldaShopBuilder"/>), shut until she has told him to come, and the armour shop
-    /// (<see cref="ArmourShopBuilder"/>), shut until Old Gulper is beaten, when Elda begins to trade too.</summary>
+    /// (<see cref="ArmourShopBuilder"/>), shut until Elda begins to trade too (<see cref="Trade.IsOpen"/>).</summary>
     internal static void ShopDoor(Transform root)
     {
         DoorTo(root, Town.Shop, 23.62f, 8.9f, AshfordScene.Met);
-        DoorTo(root, Town.ArmourShop, 17.62f, 7.9f, AfterBossScene.Over);
+        DoorTo(root, Town.ArmourShop, 17.62f, 7.9f, Trade.OpensWith);
     }
 
     // x, y: the foot of the house, in the middle of its door.

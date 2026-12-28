@@ -39,6 +39,13 @@ public static class QuestBuilder
             Step("Find the boss room", (BossRoom.Found, "", "")),
             Step("Defeat Old Gulper alone", (AfterBossScene.Over, "", "")));
 
+        // Words: Nine_Days_Late_Script.md. No arrow from the dungeon to the guard: no door leads there.
+        Make("NineDaysLate", "Nine Days Late", QuestData.Kind.Main, 30, "",
+            new[] { AfterBossScene.Over }, new string[0],
+            Step("Search the boss room", (GuardCap.Taken, "GuardCap", "DGrade")),
+            Step("Return the cap to the guards", (CapGuardScene.Over, "CapGuard", "Village")),
+            Step("Visit the shop", (BootsScene.Over, "Elda", Town.Shop)));
+
         AssetDatabase.SaveAssets();
         Check();
     }
