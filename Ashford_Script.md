@@ -11,7 +11,7 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 
 ## Decided by the user
 - **The look:** old but quite modern and fashionable, matching the new Elda design and inspired by "The Villain Wants to Live". Buildings and streets follow the same style.
-- **The town:** Ashford is a town of merchants, a mix of "small and rich" and "fading".
+- **The town:** Ashford is an ordinary town in the north of the Caldmere Empire, not a merchant town (changed by the user, 2026-12-28; see `World_Map_Lore.md`), a mix of "small and rich" and "fading".
 - **What the player unlocks here:** buying armour and other goods, selling loot for money, and buying loot with money (bronze, silver and gold).
 - **Guards:** the town has them. The Graphics Director is designing their look; names, roles and lines are open.
 - **Why it is fading:** fewer mana stones come in because nobody dares to enter the dungeon. The last group that went in never came back.
