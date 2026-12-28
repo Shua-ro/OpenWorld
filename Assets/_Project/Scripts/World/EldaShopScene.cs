@@ -240,7 +240,7 @@ public class EldaShopScene : StoryScene, IClickable
     {
         if (held == null) return;
         if (drinking == null) beforeDrink = held.body.sprite;
-        drinking = drink[frame];
+        drinking = HeroOutfits.Dress(drink[frame]);
         Hands();
     }
 

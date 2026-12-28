@@ -108,6 +108,8 @@ public class PlayerMovement : MonoBehaviour
         dashTrail = GetComponent<AfterimageTrail>();
         if (dashTrail == null) dashTrail = gameObject.AddComponent<AfterimageTrail>();
 
+        if (!TryGetComponent(out HeroDressed _)) gameObject.AddComponent<HeroDressed>(); // his clothes
+
         // Red flash when hurt. Flash only: knockback is handled here already.
         if (health != null && GetComponent<HitFeedback>() == null)
         {

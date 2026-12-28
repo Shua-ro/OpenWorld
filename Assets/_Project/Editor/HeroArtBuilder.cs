@@ -165,7 +165,7 @@ public static class HeroArtBuilder
     }
 
     // Only the picture is changed: rebuilding the inventory would replace the whole window.
-    static void PlaceInventoryPicture()
+    internal static void PlaceInventoryPicture()
     {
         var scene = Open(UI, out bool opened);
         var images = All<Image>(scene).Where(i => i.name == "Portrait" && i.transform.parent.name == "EquipmentPanel").ToArray();
@@ -179,6 +179,7 @@ public static class HeroArtBuilder
     {
         image.sprite = Picture();
         image.enabled = image.sprite != null;
+        if (!image.TryGetComponent(out HeroDressed _)) image.gameObject.AddComponent<HeroDressed>();
         var r = image.rectTransform;
         r.anchorMin = r.anchorMax = r.pivot = new Vector2(0f, 1f);
         r.anchoredPosition = new Vector2(64f, -58f);
