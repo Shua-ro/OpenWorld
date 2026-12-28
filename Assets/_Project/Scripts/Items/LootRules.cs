@@ -16,6 +16,10 @@ public static class LootRules
 
     // ------------------------------------------------------------ what falls. What each enemy drops is in its EnemyData
 
+    /// <summary>How often an ordinary enemy drops nothing at all, whatever its table and the place: <see cref="Loot"/> fills up with F stones
+    /// to get there. A boss always drops something.</summary>
+    public const float Nothing = 20f;
+
     // Which stone, when an enemy drops one.
     public static readonly (Grade grade, float share)[] Stones =
     {

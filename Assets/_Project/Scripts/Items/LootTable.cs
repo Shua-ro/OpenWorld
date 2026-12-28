@@ -35,6 +35,19 @@ public class LootTable
     [Tooltip("Bosses: certain at this win at the latest, if it hasn't dropped since the last one.")]
     public int uniqueBy;
 
+    /// <summary>This row's chance here. <paramref name="stoneFind"/>: see <see cref="Loot.Roll"/>.</summary>
+    public static float ChanceOf(Drop drop, string zone, float stoneFind = 0f) =>
+        !string.IsNullOrEmpty(drop.onlyIn) && drop.onlyIn != zone ? 0f : ManaStones.GradeOf(drop.item) != null ? drop.chance * (1f + stoneFind) : drop.chance;
+
+    /// <summary>How often all rows together give nothing in this place, in percent, before <see cref="Loot"/> fills up.</summary>
+    public float EmptyIn(string zone)
+    {
+        static float Not(float percent) => 1f - Mathf.Clamp01(percent / 100f);
+        float empty = 100f * Not(stone) * Not(gear) * (HasUnique ? Not(uniqueChance) : 1f);
+        foreach (var drop in items) empty *= Not(ChanceOf(drop, zone));
+        return empty;
+    }
+
     public bool HasUnique => !string.IsNullOrEmpty(unique);
     public Grade GradeIn(string zone) => ownGrade ? grade : WorldPlaces.GradeOf(zone);
 }

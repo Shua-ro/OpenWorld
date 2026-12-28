@@ -48,6 +48,44 @@ public class LootTests
     static void Near(float percent, int got, int of, string what) =>
         Assert.That(100f * got / of, Is.EqualTo(percent).Within(5f * UnityEngine.Mathf.Sqrt(percent * UnityEngine.Mathf.Max(1f, 100f - percent) / of) + 0.05f), what);
 
+    static IEnumerable<EnemyData> Ordinary => Enemies.Where(e => !e.isBoss);
+    static IEnumerable<string> Zones => new[] { "WorldMap", "DGrade", "nowhere" };
+
+    [Test]
+    public void AnOrdinaryEnemyDropsNothingAFifthOfTheTime([ValueSource(nameof(Ordinary))] EnemyData enemy, [ValueSource(nameof(Zones))] string zone)
+    {
+        int empty = Enumerable.Range(0, Kills).Count(_ => Loot.Roll(enemy.loot, zone).Count == 0);
+        Assert.AreEqual(20f, LootRules.Nothing);
+        Near(20f, empty, Kills, "nothing");
+        // With stone find fewer stay empty, never more.
+        Assert.Less(Enumerable.Range(0, Kills).Count(_ => Loot.Roll(enemy.loot, zone, stoneFind: 0.5f).Count == 0), empty);
+    }
+
+    [Test]
+    public void OnlyFStonesFillUpTheRest([ValueSource(nameof(Enemies))] EnemyData enemy)
+    {
+        int f = 0, better = 0;
+        for (int i = 0; i < Kills; i++)
+            foreach (var one in Loot.Roll(enemy.loot, "DGrade"))
+                if (ManaStones.GradeOf(one.item) is { } grade) { if (grade == Grade.F) f += one.count; else better += one.count; }
+        float all = LootRules.Stones.Sum(s => s.share), fShare = LootRules.Stones.First(s => s.grade == Grade.F).share;
+        float Rows(bool ofF) => enemy.loot.items.Where(d => ManaStones.GradeOf(d.item) is { } g && g == Grade.F == ofF).Sum(d => LootTable.ChanceOf(d, "DGrade") * d.count);
+        Near(enemy.loot.stone * (1f - fShare / all) + Rows(false), better, Kills, "E stones and better");
+        Near(enemy.loot.stone * fShare / all + Rows(true) + enemy.loot.EmptyIn("DGrade") * Loot.FillChance(enemy.loot, "DGrade") / 100f, f, Kills, "F stones");
+    }
+
+    [Test]
+    public void ABossAlwaysDropsSomething()
+    {
+        // Also one whose table would give nothing.
+        foreach (var table in Enemies.Where(e => e.isBoss).Select(e => e.loot).Append(new LootTable()).Append(new LootTable { stone = 10f, gear = 5f }))
+            for (int i = 0; i < 2000; i++) Assert.IsNotEmpty(Loot.Roll(table, "DGrade", boss: true));
+    }
+
+    [Test]
+    public void OldGulpersSmallSlimesDropNothing() =>
+        Assert.IsTrue(AssetDatabase.LoadAssetAtPath<EnemyData>("Assets/_Project/Prefabs/Enemy/slime_gulper.asset").dropsNothing);
+
     [Test]
     public void TheCertainUniqueIsCertain()
     {
@@ -65,6 +103,9 @@ public class LootTests
             Random.InitState(1);
             return Enumerable.Range(0, Kills).Sum(_ => Loot.Roll(table, "DGrade", stoneFind: find).Count(f => ManaStones.GradeOf(f.item) != null));
         }
-        Assert.That(Stones(0.5f) / (float)Stones(0f), Is.EqualTo(1.5f).Within(0.05f));
+        // The filling stones have the higher chance too, but fewer rolls are left empty for them.
+        float find = 1.5f, left = table.EmptyIn("DGrade") / (100f - table.stone), fill = Loot.FillChance(table, "DGrade") / 100f;
+        float Expected(float by) => table.stone * by + left * (100f - table.stone * by) * fill * by;
+        Assert.That(Stones(0.5f) / (float)Stones(0f), Is.EqualTo(Expected(find) / Expected(1f)).Within(0.05f));
     }
 }

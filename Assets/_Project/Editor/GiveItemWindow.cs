@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-/// <summary>For trying things out in Play: puts any item, or a random one, in the hotbar or bag, and lets enemies' loot fall. Not in the real game.</summary>
+/// <summary>For trying things out in Play: puts any item, or a random one, in the bag, and lets enemies' loot fall. Not in the real game.</summary>
 public class GiveItemWindow : EditorWindow
 {
     int picked;
@@ -61,8 +61,8 @@ public class GiveItemWindow : EditorWindow
         EditorGUILayout.LabelField("Let it fall here, with the real chances", EditorStyles.boldLabel);
         enemy = EditorGUILayout.Popup("Enemy", enemy, enemies.Select(e => e.name).ToArray());
         Vector2 apart = data.isBoss ? ItemDropper.Wide : ItemDropper.Close;
-        if (GUILayout.Button("Its loot")) Fall(Loot.Roll(data.loot, Zones.Current), apart);
-        if (data.loot.HasUnique && GUILayout.Button("Its loot with the Unique")) Fall(Loot.Roll(data.loot, Zones.Current, uniqueNow: true), apart);
+        if (GUILayout.Button("Its loot")) Fall(Loot.Roll(data.loot, Zones.Current, boss: data.isBoss), apart);
+        if (data.loot.HasUnique && GUILayout.Button("Its loot with the Unique")) Fall(Loot.Roll(data.loot, Zones.Current, uniqueNow: true, boss: data.isBoss), apart);
         if (GUILayout.Button("A Rare sword")) Fall(new List<Loot.Found> { new Loot.Found { item = Gear.Roll(ItemLookup.FindItem("Sword Level 3"), Rarity.Rare), count = 1 } }, ItemDropper.Close);
         if (GUILayout.Button("Check the chances (writes to the Console)")) Simulate();
     }
@@ -93,6 +93,6 @@ public class GiveItemWindow : EditorWindow
     void Give(Item item)
     {
         bool fits = HotbarManager.Instance.AddItem(item);
-        given = !fits ? "The hotbar and bag are full." : $"{item.Label}: {item.Rarity}, {item.Element}, {string.Join(", ", item.Lines.Select(Gear.Words))}";
+        given = !fits ? "The bag is full." : $"{item.Label}: {item.Rarity}, {item.Element}, {string.Join(", ", item.Lines.Select(Gear.Words))}";
     }
 }

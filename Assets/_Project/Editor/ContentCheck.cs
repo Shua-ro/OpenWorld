@@ -87,6 +87,9 @@ public static class ContentCheck
                 if (drop.chance <= 0f || drop.count <= 0) wrong(at + $"'{drop.item}' never drops: its Chance or Count is 0", data);
                 if (!string.IsNullOrEmpty(drop.onlyIn) && WorldPlaces.Find(drop.onlyIn) == null) wrong(at + $"'{drop.item}' only drops in '{drop.onlyIn}', and there is no such place", data);
             }
+            if (!data.isBoss)
+                foreach (var place in WorldPlaces.Files)
+                    if (loot.EmptyIn(place.Scene) < LootRules.Nothing - 0.01f) wrong(at + $"drops something too often in '{place.Scene}': {LootRules.Nothing}% of kills must give nothing, and its own chances leave only {loot.EmptyIn(place.Scene):0.0}%", data);
             if (loot.gear > 0f && loot.ownGrade && ItemLookup.GearOf(loot.grade).Count == 0) wrong(at + "there is no gear of grade " + loot.grade, data);
             if (loot.HasUnique && ItemLookup.FindItem(loot.unique) is not { Rarity: Rarity.Unique }) wrong(at + $"there is no Unique '{loot.unique}'", data);
         }

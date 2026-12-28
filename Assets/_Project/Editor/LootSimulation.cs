@@ -41,12 +41,17 @@ public static class LootSimulation
     {
         var count = new SortedDictionary<string, int>();
         void Add(string what, int n = 1) => count[what] = (count.TryGetValue(what, out int had) ? had : 0) + n;
-        int gear = 0;
+        int gear = 0, nothing = 0;
         for (int i = 0; i < kills; i++)
-            foreach (var found in Loot.Roll(table, zone))
+        {
+            var all = Loot.Roll(table, zone, boss: table == OldGulper);
+            if (all.Count == 0) nothing++;
+            foreach (var found in all)
                 if (!found.item.IsGear) Add(found.item.itemName, found.count);
                 else { gear++; Add($"gear {found.item.grade} {found.item.Rarity}"); }
+        }
         text.AppendLine($"{who}, {kills} kills (per 100 kills):");
+        text.AppendLine($"  {"nothing",-24}{100f * nothing / kills,8:0.00}");
         foreach (var row in count) text.AppendLine($"  {row.Key,-24}{100f * row.Value / kills,8:0.00}" + (row.Key.StartsWith("gear") ? $"   = {100f * row.Value / gear:0.0}% of the gear" : ""));
     }
 
@@ -62,7 +67,7 @@ public static class LootSimulation
             {
                 runs[p]++;
                 for (int s = 0; s < 6; s++) done |= Loot.Roll(slime, "DGrade").Exists(f => wanted(f.item));
-                var boss = Loot.Roll(gulper, "DGrade", without + 1 >= gulper.uniqueBy);
+                var boss = Loot.Roll(gulper, "DGrade", without + 1 >= gulper.uniqueBy, boss: true);
                 without = boss.Exists(f => f.item.Rarity == Rarity.Unique) ? 0 : without + 1;
                 done |= boss.Exists(f => wanted(f.item));
             }
@@ -104,7 +109,7 @@ public static class LootSimulation
             while (!Done())
             {
                 runs[p]++;
-                var found = Enumerable.Range(0, 6).SelectMany(_ => Loot.Roll(slime, "DGrade")).Concat(Loot.Roll(gulper, "DGrade"));
+                var found = Enumerable.Range(0, 6).SelectMany(_ => Loot.Roll(slime, "DGrade")).Concat(Loot.Roll(gulper, "DGrade", boss: true));
                 foreach (var one in found)
                     if (one.item.IsGear) Keep(one.item);
                     else if (have.ContainsKey(one.item.itemName)) have[one.item.itemName] += one.count;
