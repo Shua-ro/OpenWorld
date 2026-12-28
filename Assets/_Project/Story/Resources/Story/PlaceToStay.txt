@@ -1,0 +1,20 @@
+# The side step "A Place to Stay", after Nine Days Late. Words: A_Place_to_Stay_Draft.md. How to write a part: Tools/Story_System/RULES.md
+
+== PlaceToStay_Out: He steps out of Elda's shop into the evening, and looks for a place to stay
+after: NineDays_Shop
+place: EldaShop 10 3.2
+time: clock
+done: PlaceToStay_Out
+
+== PlaceToStay_Room: At the inn he asks for a room and pays 5 bronze
+place: Inn 10 3.4
+time: night
+plays: InnCounterScene
+done: PlaceToStay_Paid
+flags: PlaceToStay_Found, PlaceToStay_Asked, PlaceToStay_Taken
+
+== PlaceToStay_Bed: He sleeps in his room. The next morning
+place: InnUpstairs 11.7 1.6
+time: night
+plays: InnBedScene
+done: PlaceToStay_Slept

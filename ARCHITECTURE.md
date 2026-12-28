@@ -361,6 +361,14 @@ A zone of its own like Elda's, one camera view. **Tools > OpenWorld > Ashford > 
 - **Light** (`World/ArmourShop.cs`): real lights, not pictures of light: one for the whole room, two lamps, three soft fills and a patch of sun, each with a colour by day and in the evening. The numbers were fitted to the approved pictures. `TownRoom` is what it shares with Elda's `ShopRoom`: the door pictures and how dark it is.
 - **His greeting** is the talk `Bertram_1_Hello`, said once (flag `Bertram_Greeted`). He has one face, `calm`, the same picture as in the trade window.
 
+### The inn and "A Place to Stay" (`Inn`, `InnUpstairs`)
+Two zones, one camera view each, built like Bertram's shop by **Tools > OpenWorld > Ashford > Build Inn** (`Editor/InnBuilder.cs`, numbers from `Tools/Redesign/Inn/BRIEF.md`; it copies the art from `final/`, builds both scenes and the door in town, and replaces everything in them). Words: `A_Place_to_Stay_Draft.md`, talks `PlaceToStay_1`, story file `PlaceToStay.txt`, quest asset `APlaceToStay`. The rules and flags are in `World/InnStay.cs`.
+- **The evening:** the first time the town loads after `NineDays_Done`, `Town` sets `PlaceToStay_Out`: the quest is up, the inn's door opens for good and the story holds the night until he has slept.
+- **Money:** from the boots until the room is paid, `InnStay.Spendable` keeps 5 bronze back from every purchase. With less than that, a tip at the counter sends him to sell something.
+- **Counter** (`World/InnCounterScene.cs`): the talk begins by itself; then "Pay 5 bronze" with F or a click. The stairs up (a `quiet` `Door`) open with `PlaceToStay_Paid`.
+- **Bed** (`World/InnBedScene.cs`): "Sleep". He is a picture in the bed (the real hero hidden beside it), black, `DayClock.Morning`, `PlaceToStay_Slept`. **Card 50 begins here: `after: PlaceToStay_Bed`.** Later the inn is just open; the innkeeper says nothing.
+- **Room:** `World/InnRoom.cs` (lamps by day and evening, night window, candle), `World/InnRoomDoor.cs` (his door opens as he comes). The bed's creak has no sound yet.
+
 ### Map look and draw order
 - **Draw order** is y + z of a thing's root, so what stands lower on the screen is in front. A root that isn't at the feet carries the difference as z: `SortAtFeet` on characters, `Editor/MapSorting.cs` for trees and props. Pebbles lie flat under everybody.
 - **Solid stones:** stones from about knee height up have a base about 70% as deep as they look. Pebbles are walkable.

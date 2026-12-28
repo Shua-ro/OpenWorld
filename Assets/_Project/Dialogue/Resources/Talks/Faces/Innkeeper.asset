@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7581d1b104ea58742bdff2f83f8d84fa, type: 3}
+  m_Name: Innkeeper
+  m_EditorClassIdentifier: Assembly-CSharp::TalkFaces
+  faces:
+  - {fileID: -976656813, guid: 7676ad29af65b254c8706f4de4080061, type: 3}
+  - {fileID: 1135405378, guid: ab6aa929f7b342341901357cac5c8f17, type: 3}
+  - {fileID: -640484946, guid: 9e86526982e5aeb45a3b39e364fea9e2, type: 3}

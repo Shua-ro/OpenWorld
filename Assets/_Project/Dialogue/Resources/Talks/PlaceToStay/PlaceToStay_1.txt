@@ -1,0 +1,20 @@
+# A Place to Stay: A_Place_to_Stay_Draft.md
+place: The inn
+time: The evening after Nine Days Late
+
+== Ask
+Innkeeper calm: Evening. You look like you've had a long day.
+You tired: Do you have a room?
+Innkeeper calm: Five bronze a night.
+
+== Pay
+You tired: Here.
+Innkeeper curious: You're him, aren't you? Walked in with a dead man's cap.
+You deadpan: News travels fast.
+Innkeeper smile: It's a small square. They say Miss Mara's writing a new notice. Tore up three already.
+You sorrow: ...
+Innkeeper calm: Upstairs, last door. The bed creaks.
+You wonder: (A bed.)
+
+== Sleep
+You tired: (In the game, this was the save point.)

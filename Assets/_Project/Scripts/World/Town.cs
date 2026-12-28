@@ -15,6 +15,8 @@ public class Town : MonoBehaviour
     public const string Shop = "EldaShop";
     /// <summary>The scene of Bertram's shop (<see cref="ArmourShop"/>).</summary>
     public const string ArmourShop = "ArmourShop";
+    /// <summary>The two floors of the inn (<see cref="InnRoom"/>).</summary>
+    public const string Inn = "Inn", InnUpstairs = "InnUpstairs";
     const string Found = "Place_Village";
 
     public Light2D sky;
@@ -37,6 +39,7 @@ public class Town : MonoBehaviour
     void Awake()
     {
         if (!StoryFlags.Has(Found)) StoryFlags.Set(Evening); // Zones marks it as found right after loading it
+        if (StoryFlags.Has(BootsScene.Over)) StoryFlags.Set(InnStay.Out); // out of her shop: it is getting dark
         lamps = new NightFade(nightLights);
         storyNight = Story.Night;
         Show(storyNight ? 1f : DayClock.Dark);
@@ -60,6 +63,6 @@ public class Town : MonoBehaviour
         // On the way to another zone. Going back to the title clears Current first, so that doesn't count.
         arrived |= !Zones.Travelling;
         if (!storyNight) Show(DayClock.Dark);
-        else if (arrived && Zones.Travelling && Zones.Current == gameObject.scene.name && Zones.Heading != Shop && Zones.Heading != ArmourShop) StoryFlags.Set(Day);
+        else if (arrived && Zones.Travelling && Zones.Current == gameObject.scene.name && Zones.Heading != Shop && Zones.Heading != ArmourShop && Zones.Heading != Inn) StoryFlags.Set(Day);
     }
 }

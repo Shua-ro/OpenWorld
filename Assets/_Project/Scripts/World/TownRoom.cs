@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>The inside of a house in Ashford: its door, and as light or dark as the town outside. <see cref="ShopRoom"/> is Elda's, <see cref="ArmourShop"/> Bertram's.</summary>
+/// <summary>The inside of a house in Ashford: its door, and as light or dark as the town outside. <see cref="ShopRoom"/> is Elda's, <see cref="ArmourShop"/> Bertram's, <see cref="InnRoom"/> the inn.</summary>
 public abstract class TownRoom : MonoBehaviour
 {
     public GameObject doorOpen, doorClosed;

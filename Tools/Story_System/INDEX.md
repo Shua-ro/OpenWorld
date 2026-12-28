@@ -26,4 +26,9 @@ Ashford_After | Elda at the open door. The quest is over, and he wonders | DGrad
 ## NineDays
 NineDays_Cap | A purple cap lies where Old Gulper fell. He picks it up | DGrade, by the clock | GuardCap | - | NineDays_HasCap | NineDays_Guard
 NineDays_Guard | Outside the gate a guard takes the cap | Village, by the clock | CapGuardScene | - | NineDays_GaveCap | NineDays_Shop
-NineDays_Shop | Elda's boots stand on the counter. He puts them on, and she and Bertram trade from then on | EldaShop, by the clock | BootsScene | - | NineDays_Done | (end)
+NineDays_Shop | Elda's boots stand on the counter. He puts them on, and she and Bertram trade from then on | EldaShop, by the clock | BootsScene | - | NineDays_Done | PlaceToStay_Out
+
+## PlaceToStay
+PlaceToStay_Out | He steps out of Elda's shop into the evening, and looks for a place to stay | EldaShop, by the clock | the player | - | PlaceToStay_Out | PlaceToStay_Room
+PlaceToStay_Room | At the inn he asks for a room and pays 5 bronze | Inn, night | InnCounterScene | - | PlaceToStay_Paid | PlaceToStay_Bed
+PlaceToStay_Bed | He sleeps in his room. The next morning | InnUpstairs, night | InnBedScene | - | PlaceToStay_Slept | (end)

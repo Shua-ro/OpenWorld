@@ -19,6 +19,8 @@ public class Door : MonoBehaviour, IClickable
     public string opensWith;
     [Tooltip("Seen from inside (may be empty).")]
     public TownRoom room;
+    [Tooltip("No sound of a door: stairs.")]
+    public bool quiet;
 
     const float Feet = 0.4375f; // under his root, at size 1
 
@@ -47,7 +49,7 @@ public class Door : MonoBehaviour, IClickable
     {
         if (Zones.Travelling || GamePause.IsPaused || StoryScene.Running || RespawnManager.IsDying || IsShut || !HeroIsAtIt) return;
         if (room != null) room.DoorIsOpen = true;
-        Sfx.Play(Sound.Door);
+        if (!quiet) Sfx.Play(Sound.Door);
         enabled = false; // this zone is on its way out
         Zones.Travel(zone, arriveAt);
     }

@@ -26,6 +26,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/ArmourShop.unity
     guid: d470430ee9ef9564bbc8734d1dcd661b
+  - enabled: 1
+    path: Assets/_Project/Scenes/Inn.unity
+    guid: 133fa058394c7f64da6899900bd3a1cc
+  - enabled: 1
+    path: Assets/_Project/Scenes/InnUpstairs.unity
+    guid: 944020536cefc9b4fb55146808c5b3a1
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

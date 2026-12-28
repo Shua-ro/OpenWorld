@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3666559e70acde41909fbe633e6ca47, type: 3}
+  m_Name: APlaceToStay
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  id: APlaceToStay
+  title: A Place to Stay
+  kind: 0
+  order: 35
+  startsWith:
+  - PlaceToStay_Out
+  endsWith: []
+  reward: 
+  steps:
+  - text: Find a place to stay
+    goals:
+    - flag: PlaceToStay_Found
+      target: Innkeeper
+      scene: Inn
+  - text: Pay 5 bronze
+    goals:
+    - flag: PlaceToStay_Paid
+      target: Innkeeper
+      scene: Inn
+  - text: Sleep
+    goals:
+    - flag: PlaceToStay_Slept
+      target: InnBed
+      scene: InnUpstairs

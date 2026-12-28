@@ -46,6 +46,13 @@ public static class QuestBuilder
             Step("Return the cap to the guards", (CapGuardScene.Over, "CapGuard", "Village")),
             Step("Visit the shop", (BootsScene.Over, "Elda", Town.Shop)));
 
+        // Words: A_Place_to_Stay_Draft.md.
+        Make("APlaceToStay", "A Place to Stay", QuestData.Kind.Main, 35, "",
+            new[] { InnStay.Out }, new string[0],
+            Step("Find a place to stay", (InnStay.Found, "Innkeeper", Town.Inn)),
+            Step("Pay 5 bronze", (InnStay.Paid, "Innkeeper", Town.Inn)),
+            Step("Sleep", (InnStay.Slept, "InnBed", Town.InnUpstairs)));
+
         AssetDatabase.SaveAssets();
         Check();
     }
