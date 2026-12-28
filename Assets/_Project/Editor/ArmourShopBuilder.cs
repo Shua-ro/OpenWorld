@@ -184,7 +184,7 @@ public static class ArmourShopBuilder
     /// <summary>His face in the trade window and in his talk. He has only this one.</summary>
     internal static Sprite Portrait()
     {
-        EldaArtBuilder.Slice(Face, new() { ("Bertram_calm", new Rect(0, 0, 500, 500)) }, SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true, maxSize: 2048);
+        EldaArtBuilder.Slice(Face, new() { ("Bertram_calm", new Rect(0, 0, 576, 576)) }, SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true, maxSize: 2048);
         return Load(Man + "Bertram_Portrait");
     }
 

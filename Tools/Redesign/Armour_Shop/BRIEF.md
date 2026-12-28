@@ -59,7 +59,7 @@ Odette (idea B) is Bertram's wife (user, 2026-12-28: "save oddette design, that 
 |---|---|
 | All room pieces | Sprite, 32 PPU, Point, no compression, no mipmaps. Pivot bottom centre; `Room_Back`, `Shadows_Room`, `Room_Front` (640x360) top left at 0,0 |
 | `Bertram.png` | 288x96, three cells of 96x96, 48 PPU, Point, no compression. Pivot at the feet: x 0.5, y 0.2083 (20 pixels from the bottom), as for the townspeople. Figure 32x46 |
-| `Bertram_Portrait.png` | 500x500, Bilinear, mipmaps on, no compression, max size 2048, like Elda's faces. The WHOLE picture goes into the 96x96 place, no cut |
+| `Bertram_Portrait.png` | NEW semi-anime version, approved and in the game since 2026-12-28 (old one: `old/Bertram_Portrait_Realistic.png`). 576x576 = 96x96 drawn pixels: the cut in `ArmourShopBuilder.Portrait()` is 576x576, Bilinear, mipmaps on, no compression, max size 2048, like Elda's faces. The WHOLE picture goes into the 96x96 place, no cut |
 
 `Bertram.png` cells: 0 standing, 1 breathing, 2 eyes closed. Suggested: cell 0 and 1 change every 0.6 s, cell 2 for 0.12 s every 3 to 5 s. Front view only.
 
@@ -120,5 +120,5 @@ Same places and sizes as Elda's (`TradeWindowBuilder.cs`): only the portrait, th
 - The steel armour, shield, spears and dagger are decoration, not wares.
 - Shop front in town: unchanged, its door has no open picture.
 - Google Flow, 5 pictures, none rejected, no download. 250 credits before and after the first four, not read after the fifth.
-- Make it again: `guides.py`, `cut_shop.py` (`pieces/`), `bertram.py`, `portraits.py`, `final.py` (positions are in `shop_room.py`), `trade_mock.py`.
+- Make it again: `guides.py`, `cut_shop.py` (`pieces/`), `bertram.py`, `new_portrait/bertram_anime.py` (his portrait; `portraits.py` would write the OLD one over it), `final.py` (positions are in `shop_room.py`), `trade_mock.py`.
 - Missing: sounds, his spoken lines, side and back views.
