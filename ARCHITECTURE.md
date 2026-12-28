@@ -102,7 +102,7 @@ You can't drag something from the UI scene onto an object in WorldMap. Unity onl
 |---|---|
 | `Player.Instance` | `.Health`, `.Movement`, `.Experience` |
 | `InventoryManager.Instance` | The bag and the cursor item (`.Hand`) |
-| `HotbarManager.Instance` | Picking up items, the hotbar and the potion slots |
+| `HotbarManager.Instance` | Where picked up items go, the hotbar (only tomes) and the potion slots |
 | `PlayerCombatStats.Instance` | Current weapon damage |
 | `DialogueSystem.Instance` | Opening an NPC dialogue |
 
@@ -191,7 +191,7 @@ The old way was to check in `FixedUpdate`, many times a second: "did health chan
 | `SlotGridView` | **The drawing.** Updates slot buttons. Each slot needs children named exactly `slot_icon` and `slot_count`. |
 | `HeldItem` | The stack on the mouse cursor. Shared by all panels via `InventoryManager.Hand`. |
 | `InventoryManager` | The bag, opening and closing (B), the cursor icon. |
-| `HotbarManager` | The 5 hotbar slots and the potion slots beside them (`PotionSlots`), their keys, drop, drinking. |
+| `HotbarManager` | The 5 hotbar slots, only for tomes, and the potion slots beside them (`PotionSlots`), their keys, drop, drinking. `AddItem` is where every pickup goes: the bag, potions to their slots first, a tome to the hotbar only if the bag is full. What a set of slots takes is the last argument of `ItemSlots`. |
 | `BasicAttack` | The spot over the weapon. A tome in it is what the basic attack button does. **The one place that answers this:** `BasicAttack.ReadyTome` (null = the sword, also while the tome isn't ready). |
 | `SlotDrag` | Drag and drop on every slot. Added by `SlotGridView`; a plain click still picks up and puts down. |
 | `EquipmentManager` | Equipment slots. Tells `PlayerCombatStats` when the weapon changes, and `PlayerStats.SetGear` what all worn lines add up to. `Replace` swaps a worn item for crafting: stats follow at once, it never heals. |
@@ -205,7 +205,7 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 - Every piece of gear is its own `Item` with a `Rarity` and `Lines`, and never stacks. Potions and stones are shared and do. The `grade` (F to S) belongs to the base item and is set on its prefab.
 - **An item is never changed after it is made.** To change one (crafting), make a new one with `item.With(rarity, title, lines)` and put that in the slot. `ItemLookup.FindItem` gives the prefab's own item: never put that in a slot if it is gear.
 - **Making gear:** `Gear.Roll(item, Rarity.Rare)` or `Gear.Roll(item, enemyData.loot.rarity)`. `Gear.AddLines` picks kinds by `weight` in `LootRules.Lines`. Nothing else rolls. **All numbers are in `Items/LootRules.cs`**; items that exist keep what they rolled.
-- **What enemies drop:** the `LootTable` in the enemy's `EnemyData`. `Loot.Roll(table, zone)` rolls it; `WorldPlaces.GradeOf(zone)` gives the gear's grade, unless the table has its own. **After changing a number**, press "Check the chances" in Give Item: `LootSimulation` plays thousands of runs with the real tables.
+- **What enemies drop:** the `LootTable` in the enemy's `EnemyData`. `Loot.Roll(table, zone)` rolls it; `WorldPlaces.GradeOf(zone)` gives the gear's grade, unless the table has its own. **After changing a number**, press "Check the chances" in Give Item: `LootSimulation` plays thousands of runs with the real tables. An ordinary enemy drops nothing `LootRules.Nothing` (20%) of the time in every zone: an empty roll gets an F stone just often enough (`Loot.FillChance`), and stone find raises that chance too. A boss (`boss: true`) never comes out empty.
 - **Into the world:** `ItemDropper.Spawn(item, place, count)`, never `Instantiate` alone, or the lines are lost. `ItemDropper.Scatter` lets a whole roll fly out onto free floor.
 - **On the ground:** every `ItemPickup` makes its own `GroundLook` (name, count, shadow, light rays), drawn in code. Use `pickup.Home` for its place, not `transform.position`, which bobs.
 - **Uniques** are made by hand like any item, with the rarity Unique: `effect` and `flavour` are the tooltip's words, the effect itself is in `WeaponData` (`burstEvery`) and `PlayerSkills.Hit`. `SaveGame.WinsWithoutTooth` counts wins for the guarantee.
@@ -216,8 +216,8 @@ The split: `ItemSlots` is the data, `SlotGridView` draws it, and the `*Manager` 
 - **Armour never drops:** `ItemLookup.GearOf` leaves it out, because merchants will sell it later. The pictures (36 x 36) are in `Art/Items/Armour`. Slots show them at 36 instead of 32, so the pixels stay whole.
 - **Element icons** (20 x 20) are in `Art/UI/LiteUI/Elements`, set on `ItemTooltip.elementIcons` in the order of the `Element` enum.
 - **Crafting** (`Crafting.cs`, no UI in it): `PlanFor` says what would happen, the cost, stones owned, the risk, and `why` if it can't. `Craft` takes the stones from the given slots, hands the new item to `put` (which places it where the old one was) and saves at once; its `Result` lists the lines kept, added and lost. `BreakDown` destroys the gear, so ask the player first. Costs and the risk are in `LootRules`.
-- **Craft tab** (`UI/CraftScreen.cs`, the Stone Circle; plan in `Tools/Redesign/Crafting_Tab/BRIEF.md`): only shows and calls `Crafting`. Gear stays in the bag, hotbar or worn slot and is swapped there; stones are counted in bag and hotbar together, so closing the tab has nothing to give back. Layout: `Editor/CraftTabBuilder.cs`, **Tools > OpenWorld > Build Craft Tab** rebuilds only this page. Its art is in `Art/UI/Crafting`, 1 pixel = 1 canvas unit (LiteUI is 2). A stone unlocks by itself once `Crafting.PlanFor` knows an action for it.
-- **Old saves** could hold items in a 3x3 crafting grid (`SaveData.craft`, no longer written). `SaveGame.Restore` puts them in the hotbar or bag, or at the hero's feet if both are full.
+- **Craft tab** (`UI/CraftScreen.cs`, the Stone Circle; plan in `Tools/Redesign/Crafting_Tab/BRIEF.md`): only shows and calls `Crafting`. Gear stays in the bag or worn slot and is swapped there; stones are counted in the bag, so closing the tab has nothing to give back. Layout: `Editor/CraftTabBuilder.cs`, **Tools > OpenWorld > Build Craft Tab** rebuilds only this page. Its art is in `Art/UI/Crafting`, 1 pixel = 1 canvas unit (LiteUI is 2). A stone unlocks by itself once `Crafting.PlanFor` knows an action for it.
+- **Old saves** could hold items in a 3x3 crafting grid (`SaveData.craft`, no longer written). `SaveGame.Restore` puts them in the bag, or at the hero's feet if it is full.
 - Life from gear never heals: putting it on only raises the maximum, taking it off cuts life down to the new one.
 - **Item details** (`UI/ItemTooltip.cs`): holding the details key (left Alt at first, `GameInput.DetailsHeld`) shows the long version. It reads every number from the rules: `Gear.StrengthWords` for a line's range, `Crafting.Uses` for what a stone works on and costs. What a line does is `LootRules.Line.does` (a new kind of line needs one, without numbers). Something that shows an item but isn't a `SlotGridView` slot calls `SlotGridView.SetShownAt`, as the stones in the circle do. `GameInput` resets the keyboard when the window loses or regains focus: without that, Alt+Tab left Alt down. Anything that isn't gear, a stone or a potion says "No use yet": change that in `ItemTooltip.Fill` once materials have a use.
 - Colours and the slot frame are in `UI/RarityLook.cs`. The tooltip's "If equipped" is `PlayerStats.CalculateWith`, so caps and skills count.
@@ -343,7 +343,7 @@ A zone of its own: one room, exactly one camera view. **Tools > OpenWorld > Ashf
 - **Trying a part again:** **Tools > OpenWorld > Story > Start From...**, a button for every part of the story, with a save of its own (`Library/StoryTestGame`); then Load game in the title. The real saves are not touched.
 - **Words:** the talks `Ashford_3` to `Ashford_8`, one talk per beat.
 - Rooms like this one have a file in `Resources/Places` with `Is Room` on: only its name and floor count, it is not on the world map.
-- **Trading** (after Old Gulper): `EldaMerchant` opens `UI/TradeWindow.cs`: her wares left, his real bag right, the deal in the middle; stacks in the hotbar can be sold too. Prices, buying and selling are in `Items/Trade.cs`: a new ware or price is one row in `Trade.Prices` (pays 0 = she doesn't buy it, asks 0 = she doesn't sell it). Gold is `Gold` in the same file: whole pieces, only from selling, saved in `SaveData.gold`, set back to 0 on the way to the title; `GoldLabel` shows it. Built by **Tools > OpenWorld > Build Trade Window** (also part of Build Inventory UI). Tests: `TradeTests`.
+- **Trading** (after Old Gulper): `EldaMerchant` opens `UI/TradeWindow.cs`: her wares left, his real bag right, the deal in the middle; he sells only from the bag. Prices, buying and selling are in `Items/Trade.cs`: a new ware or price is one row in `Trade.Prices` (pays 0 = she doesn't buy it, asks 0 = she doesn't sell it). Gold is `Gold` in the same file: whole pieces, only from selling, saved in `SaveData.gold`, set back to 0 on the way to the title; `GoldLabel` shows it. Built by **Tools > OpenWorld > Build Trade Window** (also part of Build Inventory UI). Tests: `TradeTests`.
 
 ### Map look and draw order
 - **Draw order** is y + z of a thing's root, so what stands lower on the screen is in front. A root that isn't at the feet carries the difference as z: `SortAtFeet` on characters, `Editor/MapSorting.cs` for trees and props. Pebbles lie flat under everybody.
@@ -428,7 +428,8 @@ An item, an enemy, a skill, a tome: see "How to add" at the top.
 
 - Respawn now restores health to the player's max (200 in the scene) instead of 500.
 - Leftover XP now carries over when you level up.
-- Closing the inventory puts the cursor item back into the bag (or hotbar).
+- Closing the inventory puts the cursor item back into the bag (full: a tome to the hotbar, potions to their slots).
+- Dragging an item out of the bag window, or clicking outside with it on the mouse, drops the whole stack at the hero's feet (`DropOutside`, `SlotDrag`). Until he has walked away from it, only F takes it back (`ItemPickup.PutDown`).
 - Pressing G on an item with no prefab in `Resources/Items` no longer deletes it.
 - G is refused when a wall is in the way: the item could never be picked up again.
 - Closing the bag with everything full puts the cursor item at the hero's feet.
@@ -439,7 +440,7 @@ An item, an enemy, a skill, a tome: see "How to add" at the top.
 ### Two control modes
 
 - `GameSettings.MouseMode`, chosen in the settings and asked at every new game. It and the keys are in PlayerPrefs (`MouseMode`, `Keys_Wasd`, `Keys_Mouse`): they belong to the computer, not to a save. Esc is fixed.
-- **WASD:** W A S D walk, F uses things, left click attacks, 1-5 hotbar, Q drinks (potion slots, then hotbar, then bag), T portal, Space dashes where he walks.
+- **WASD:** W A S D walk, F uses things, left click attacks, 1-5 hotbar, Q drinks (potion slots, then bag), T portal, Space dashes where he walks.
 - **Mouse:** left click only walks, or goes to a thing and uses it; it never attacks. F uses what he stands at. Right click attacks toward the mouse, Q W E R T hotbar, 1 and 2 potion slots, V portal, Space dashes toward the mouse.
 - Items on the hotbar, potion slots and basic spot are the same in both modes and are saved (`SaveData.potions`, `basic`).
 - **Ways round walls:** `Core/PathFinder.cs` asks the physics whether his body fits, so there is nothing to bake for a new zone. Half-tile spots first, a quarter apart if that finds no way. Where there is no way he goes as near as he can. `MouseWalk` forgets the walk in a story scene, talk, pause, death, zone change and the wave lesson.

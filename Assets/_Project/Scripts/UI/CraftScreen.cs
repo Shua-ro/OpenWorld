@@ -8,8 +8,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// The Craft tab: pick gear in the bottom row, a mana stone in the circle, then the gold button.
-/// Gear never leaves its place (bag, hotbar or worn): the craft swaps it there. Stones are counted and taken
-/// from the bag and the hotbar together. What the stones do is in <see cref="Crafting"/>; this only shows it.
+/// Gear never leaves its place (bag or worn): the craft swaps it there. Stones are counted in the bag and taken from it. What the stones do is in <see cref="Crafting"/>; this only shows it.
 /// Built by Tools > OpenWorld > Build Craft Tab. The game is paused here, so it uses unscaled time.
 /// </summary>
 public class CraftScreen : MonoBehaviour, IScrollHandler
@@ -88,7 +87,7 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
     const int LettersPerRow = 31; // of 6 units, in the card's 188
     const float FlashTime = 0.15f, PerfectPause = 0.8f;
 
-    enum Where { Nowhere, Worn, Hotbar, Bag }
+    enum Where { Nowhere, Worn, Bag }
 
     static CraftScreen asking; // the open one, while it asks about breaking down
 
@@ -108,7 +107,6 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
     bool changed;
 
     static ItemSlots Bag => InventoryManager.Instance.Slots;
-    static ItemSlots Hotbar => HotbarManager.Instance.Slots;
 
     /// <summary>Esc while it asks about breaking down means "keep it", and doesn't close the window.</summary>
     public static bool CancelQuestion()
@@ -140,14 +138,13 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
 
     void OnEnable()
     {
-        if (InventoryManager.Instance == null || HotbarManager.Instance == null) return;
+        if (InventoryManager.Instance == null) return;
         for (int i = 0; i < stoneItems.Length; i++)
         {
             stoneItems[i] = ItemLookup.FindItem(ManaStones.NameOf((Grade)i));
             SlotGridView.SetShownAt(stoneButtons[i].transform, stoneItems[i]); // for the tooltip
         }
         Bag.SlotChanged += OnSlotChanged;
-        Hotbar.SlotChanged += OnSlotChanged;
         gear.Clear();
         first = 0;
         waitUntil = flashLeft = 0f;
@@ -159,12 +156,10 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
     void OnDisable()
     {
         if (asking == this) asking = null;
-        if (InventoryManager.Instance == null || HotbarManager.Instance == null) return;
+        if (InventoryManager.Instance == null) return;
         Bag.SlotChanged -= OnSlotChanged;
-        Hotbar.SlotChanged -= OnSlotChanged;
     }
 
-    // The hotbar stays usable below the window: things can be moved or dropped (G) at any time.
     void OnSlotChanged(int index) => changed = true;
 
     void Update()
@@ -187,7 +182,6 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
         gear.RemoveAll(item => Find(item).where == Where.Nowhere);
         foreach (EquipSlot slot in Enum.GetValues(typeof(EquipSlot)))
             if (slot != EquipSlot.None) Add(equipment.GetEquipped(slot));
-        for (int i = 0; i < Hotbar.Count; i++) Add(Hotbar.GetItem(i));
         for (int i = 0; i < Bag.Count; i++) Add(Bag.GetItem(i));
         if (picked != null && !gear.Contains(picked)) Unpick();
         first = Mathf.Clamp(first, 0, Mathf.Max(0, gear.Count - rowView.Count));
@@ -202,7 +196,6 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
     {
         if (item == null) return (Where.Nowhere, -1);
         if (equipment.GetEquipped(item.equipSlot) == item) return (Where.Worn, (int)item.equipSlot);
-        for (int i = 0; i < Hotbar.Count; i++) if (Hotbar.GetItem(i) == item) return (Where.Hotbar, i);
         for (int i = 0; i < Bag.Count; i++) if (Bag.GetItem(i) == item) return (Where.Bag, i);
         return (Where.Nowhere, -1);
     }
@@ -210,7 +203,7 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
     void Put((Where where, int index) place, Item item)
     {
         if (place.where == Where.Worn) equipment.Replace((EquipSlot)place.index, item);
-        else (place.where == Where.Hotbar ? Hotbar : Bag).Set(place.index, item, item != null ? 1 : 0);
+        else Bag.Set(place.index, item, item != null ? 1 : 0);
     }
 
     void Unpick()
@@ -270,7 +263,7 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
         if (place.where == Where.Nowhere || stone < 0) { Refuse(null); return; }
 
         CraftAction action = Plan().action;
-        Crafting.Result result = Crafting.Craft(picked, stoneItems[stone], item => Put(place, item), Bag, Hotbar);
+        Crafting.Result result = Crafting.Craft(picked, stoneItems[stone], item => Put(place, item), Bag);
         if (result.made == null) { Refuse(null); return; }
 
         gear[gear.IndexOf(picked)] = result.made;
@@ -300,10 +293,7 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
         var place = Find(picked);
         if (asking != this || place.where == Where.Nowhere || place.where == Where.Worn) return;
         asking = null;
-        // Next to stones of the same kind, else in the bag.
-        Item into = Crafting.BreaksInto(picked, out _);
-        bool hotbarFirst = Crafting.Count(into, Bag) == 0 && Crafting.Count(into, Hotbar) > 0;
-        Item got = Crafting.BreakDown(picked, item => Put(place, item), out string why, hotbarFirst ? Hotbar : Bag, hotbarFirst ? Bag : Hotbar);
+        Item got = Crafting.BreakDown(picked, item => Put(place, item), out string why, Bag);
         if (got == null) { Refuse(why + "."); return; }
 
         Unpick();
@@ -343,7 +333,7 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
 
     // ------------------------------------------------------------ what it shows
 
-    Crafting.Plan Plan() => Crafting.PlanFor(picked, stone >= 0 ? stoneItems[stone] : null, Bag, Hotbar);
+    Crafting.Plan Plan() => Crafting.PlanFor(picked, stone >= 0 ? stoneItems[stone] : null, Bag);
 
     static string Letter(Item manaStone) => ManaStones.GradeOf(manaStone).ToString();
 
@@ -386,7 +376,7 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
         for (int i = 0; i < nodes.Length; i++)
         {
             bool locked = Locked(i);
-            int count = locked ? 0 : Crafting.Count(stoneItems[i], Bag, Hotbar);
+            int count = locked ? 0 : Crafting.Count(stoneItems[i], Bag);
             nodes[i].sprite = locked ? nodeOff : i == lit ? nodeGlows[i] : nodeOn;
             stoneIcons[i].sprite = count > 0 ? stones[i] : dimStones[i];
             locks[i].SetActive(locked);

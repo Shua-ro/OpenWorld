@@ -3,9 +3,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The 5-slot hotbar and the potion slots beside it: picking items up, choosing a slot, dropping, drinking potions,
-/// and moving items between them and the bag. The slots are the same in both control modes, only their keys differ:
-/// WASD 1-5 and Q for the first potion there is, Mouse Q W E R T (a potion there is drunk) and 1, 2 for the potion slots.
+/// The 5-slot hotbar, only for skill tomes, and the potion slots beside it: where picked up items go, choosing a slot, dropping,
+/// drinking potions, and moving items between them and the bag. The slots are the same in both control modes, only their keys differ:
+/// WASD 1-5 and Q for the first potion there is, Mouse Q W E R T and 1, 2 for the potion slots.
 /// </summary>
 public class HotbarManager : MonoBehaviour
 {
@@ -24,6 +24,7 @@ public class HotbarManager : MonoBehaviour
     [Header("Other slot panels")]
     public InventoryManager inventoryManager;
 
+    /// <summary>Only for skill tomes.</summary>
     public ItemSlots Slots { get; private set; }
     /// <summary>Only for potions. Those he picks up go here first.</summary>
     public ItemSlots PotionSlots { get; private set; }
@@ -45,8 +46,8 @@ public class HotbarManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        Slots = new ItemSlots(slotRow.childCount, inventoryManager.maxStack);
-        PotionSlots = new ItemSlots(potionRow != null ? potionRow.childCount : 0, inventoryManager.maxStack);
+        Slots = new ItemSlots(slotRow.childCount, inventoryManager.maxStack, item => item.isTome);
+        PotionSlots = new ItemSlots(potionRow != null ? potionRow.childCount : 0, inventoryManager.maxStack, item => item.heals > 0f);
         if (potionRow == null) Debug.LogError("[Hotbar] No potion slots: run Tools > OpenWorld > Build Controls HUD.", this);
     }
 
@@ -56,7 +57,7 @@ public class HotbarManager : MonoBehaviour
         potionView = new SlotGridView(SlotGridView.ChildrenOf(potionRow), OnPotionClicked, hand: inventoryManager.Hand);
         MakePotionHint();
         gameObject.AddComponent<TomeCooldowns>().Begin(this);
-        Slots.SlotChanged += index => { view.Refresh(Slots, index); ShowPotionHint(); };
+        Slots.SlotChanged += index => view.Refresh(Slots, index);
         view.RefreshAll(Slots);
         PotionSlots.SlotChanged += index => { potionView.Refresh(PotionSlots, index); ShowPotionHint(); };
         potionView.RefreshAll(PotionSlots);
@@ -102,23 +103,21 @@ public class HotbarManager : MonoBehaviour
         if (GamePause.IsPaused || Zones.Travelling) return;
         if (GameInput.DrinkPotionPressed) DrinkPotion();
         for (int i = 0; i < PotionSlots.Count; i++) if (GameInput.PotionSlotPressed(i)) DrinkFrom(PotionSlots, i);
-        if (!GameSettings.MouseMode) return; // there a number only chooses
-        for (int i = 0; i < Slots.Count; i++) if (IsPotion(Slots, i) && GameInput.HotbarSlotDown(i)) DrinkFrom(Slots, i);
     }
 
     static bool IsPotion(ItemSlots slots, int slot) => !slots.IsEmpty(slot) && slots.GetItem(slot).heals > 0f;
 
-    /// <summary>Drinks the first potion found: potion slots, then the hotbar, then the bag.</summary>
+    /// <summary>Drinks the first potion found: potion slots, then the bag.</summary>
     void DrinkPotion()
     {
-        foreach (var from in new[] { PotionSlots, Slots, inventoryManager.Slots })
+        foreach (var from in new[] { PotionSlots, inventoryManager.Slots })
         {
             int slot = FindPotion(from);
             if (slot < 0) continue;
             DrinkFrom(from, slot);
             return;
         }
-        DrinkFrom(Slots, -1);
+        DrinkFrom(PotionSlots, -1);
     }
 
     /// <summary>Drinks the potion in this slot, or says why not.</summary>
@@ -180,26 +179,24 @@ public class HotbarManager : MonoBehaviour
         if (potionHint == null) return;
         // Where the next one comes from. In Mouse mode every slot has a key of its own.
         potionHint.text = GameInput.ShortName(GameKey.Potion);
-        int first = FindPotion(PotionSlots), slot = first >= 0 ? first : FindPotion(Slots);
+        int slot = FindPotion(PotionSlots);
         potionHint.gameObject.SetActive(slot >= 0 && potionHint.text != "");
         if (slot < 0) return;
-        potionHint.transform.SetParent((first >= 0 ? potionRow : slotRow).GetChild(slot), false);
+        potionHint.transform.SetParent(potionRow.GetChild(slot), false);
         potionHint.transform.SetAsLastSibling(); // over the icon
     }
 
     /// <summary>
-    /// Adds items to the hotbar, potions to the potion slots first. If they don't all fit, they go to the bag instead
-    /// (unless allowOverflowToInventory is false).
+    /// Where picked up items go: the bag, potions to the potion slots first. A tome that finds the bag full goes to the hotbar.
+    /// All of them or none: false if there is no room.
     /// No potion limit here on purpose: loading a save and moving stacks between panels
     /// use it and must never refuse or lose potions. Ask TooManyPotions before a pickup.
     /// </summary>
-    public bool AddItem(Item item, int amount = 1, bool allowOverflowToInventory = true)
-    {
-        if (item != null && item.heals > 0f && PotionSlots.TryAdd(item, amount)) return true;
-        if (Slots.TryAdd(item, amount)) return true;
+    public bool AddItem(Item item, int amount = 1) =>
+        PotionSlots.TryAdd(item, amount) || inventoryManager.AddItem(item, amount) || Slots.TryAdd(item, amount);
 
-        return allowOverflowToInventory && inventoryManager.AddItem(item, amount);
-    }
+    /// <summary>From the bag to its own place down here: a tome to the hotbar, potions to the potion slots. False for anything else, or if it is full.</summary>
+    public bool TakeFromBag(Item item, int amount) => PotionSlots.TryAdd(item, amount) || Slots.TryAdd(item, amount);
 
     /// <summary>True if picking these up would take the player over MaxPotions.</summary>
     public bool TooManyPotions(Item item, int amount = 1) => item != null && item.heals > 0f && amount > PotionsLeft;
@@ -209,7 +206,7 @@ public class HotbarManager : MonoBehaviour
     {
         get
         {
-            int carried = CountPotions(Slots) + CountPotions(PotionSlots) + CountPotions(inventoryManager.Slots);
+            int carried = CountPotions(PotionSlots) + CountPotions(inventoryManager.Slots);
             HeldItem hand = inventoryManager.Hand;
             if (hand != null && !hand.IsEmpty && hand.Item.heals > 0f) carried += hand.Count;
             return Mathf.Max(0, MaxPotions - carried);
@@ -256,14 +253,13 @@ public class HotbarManager : MonoBehaviour
         var hand = inventoryManager.Hand;
         if (!inventoryManager.IsOpen) { if (!GamePause.IsPaused && !Zones.Travelling && !StoryScene.HandsOff) DrinkFrom(PotionSlots, index); }
         else if (GameInput.MoveStackModifier) PotionSlots.MoveStackTo(index, inventoryManager.AddItem);
-        else if (!hand.IsEmpty && hand.Item.heals <= 0f) Sfx.Play(Sound.Refused);
-        else PotionSlots.ClickWithHand(index, hand);
+        else if (!PotionSlots.ClickWithHand(index, hand)) Sfx.Play(Sound.Refused);
     }
 
     void OnSlotClicked(int index)
     {
         Select(index);
-        if (TradeWindow.IsOpen) { TradeWindow.Instance.ChooseHotbar(index); return; }
+        if (TradeWindow.IsOpen) return;
 
         // Ctrl + click moves the whole stack to the bag.
         if (GameInput.MoveStackModifier)
@@ -273,7 +269,6 @@ public class HotbarManager : MonoBehaviour
         }
 
         // Normal click only moves items while the bag is open.
-        if (inventoryManager.IsOpen)
-            Slots.ClickWithHand(index, inventoryManager.Hand);
+        if (inventoryManager.IsOpen && !Slots.ClickWithHand(index, inventoryManager.Hand)) Sfx.Play(Sound.Refused);
     }
 }

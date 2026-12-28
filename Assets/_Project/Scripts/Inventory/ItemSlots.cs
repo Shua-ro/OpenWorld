@@ -9,6 +9,7 @@ public class ItemSlots
 {
     readonly Item[] items;
     readonly int[] counts;
+    readonly Func<Item, bool> takes;
 
     public int MaxStack { get; }
     public int Count => items.Length;
@@ -16,8 +17,10 @@ public class ItemSlots
     /// <summary>Raised with the slot index whenever a slot's item or count changes.</summary>
     public event Action<int> SlotChanged;
 
-    public ItemSlots(int slotCount, int maxStack)
+    /// <param name="takes">What may lie here (the hotbar: only tomes). Null = everything.</param>
+    public ItemSlots(int slotCount, int maxStack, Func<Item, bool> takes = null)
     {
+        this.takes = takes;
         items = new Item[slotCount];
         counts = new int[slotCount];
         MaxStack = maxStack;
@@ -26,6 +29,8 @@ public class ItemSlots
     public Item GetItem(int index) => items[index];
     public int GetCount(int index) => counts[index];
     public bool IsEmpty(int index) => items[index] == null;
+
+    public bool Takes(Item item) => item != null && (takes == null || takes(item));
 
     /// <summary>True if they can share a stack. Gear never can: every piece is its own. Nor can tomes.</summary>
     public static bool SameItem(Item a, Item b) => a != null && b != null && !a.IsGear && !b.IsGear && !a.isTome && a.itemName == b.itemName;
@@ -43,6 +48,7 @@ public class ItemSlots
     /// <summary>How many of this item would still fit (in matching stacks and empty slots).</summary>
     public int RoomFor(Item item)
     {
+        if (!Takes(item)) return 0;
         int room = 0;
         for (int i = 0; i < items.Length; i++)
         {
@@ -128,9 +134,11 @@ public class ItemSlots
     /// What a normal click on a slot does while something may be held on the cursor:
     /// same item: put as much of the hand's stack as fits into the slot.
     /// otherwise: swap the slot and the hand (this also covers picking up and putting down).
+    /// False, and nothing moves, if what he holds may not lie here.
     /// </summary>
-    public void ClickWithHand(int index, HeldItem hand)
+    public bool ClickWithHand(int index, HeldItem hand)
     {
+        if (!hand.IsEmpty && !Takes(hand.Item)) return false;
         Item slotItem = items[index];
 
         if (!hand.IsEmpty && SameItem(slotItem, hand.Item))
@@ -138,12 +146,13 @@ public class ItemSlots
             int moved = Math.Min(MaxStack - counts[index], hand.Count);
             Set(index, slotItem, counts[index] + moved);
             hand.Set(hand.Item, hand.Count - moved);
-            return;
+            return true;
         }
 
         int slotCount = counts[index];
         Set(index, hand.Item, hand.Count);
         hand.Set(slotItem, slotCount);
+        return true;
     }
 }
 

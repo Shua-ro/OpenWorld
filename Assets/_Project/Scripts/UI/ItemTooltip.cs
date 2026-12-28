@@ -151,8 +151,7 @@ public class ItemTooltip : MonoBehaviour
     }
 
     static int Have(Item stone) =>
-        InventoryManager.Instance != null && HotbarManager.Instance != null
-            ? Crafting.Count(stone, InventoryManager.Instance.Slots, HotbarManager.Instance.Slots) : 0;
+        InventoryManager.Instance != null ? Crafting.Count(stone, InventoryManager.Instance.Slots) : 0;
 
     void FillStone(Item stone)
     {

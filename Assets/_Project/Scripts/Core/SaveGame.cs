@@ -199,7 +199,7 @@ public class SaveGame : MonoBehaviour
         Put(data.potions, HotbarManager.Instance.PotionSlots, left);
         Put(data.basic, BasicAttack.Instance != null ? BasicAttack.Instance.Slots : null, left);
         Put(data.bag, InventoryManager.Instance.Slots, left);
-        Put(data.craft, null, left); // older saves had a grid of nine slots: now hotbar, bag or at the hero's feet
+        Put(data.craft, null, left); // older saves had a grid of nine slots: now the bag or at the hero's feet
         Put(data.unknown, null, left); // maybe they exist again
 
         homeless.Clear();
@@ -225,7 +225,7 @@ public class SaveGame : MonoBehaviour
             if (item == null) { Unknown(stack); continue; }
 
             int placed = 0;
-            if (slots != null && stack.slot >= 0 && stack.slot < slots.Count && slots.IsEmpty(stack.slot))
+            if (slots != null && slots.Takes(item) && stack.slot >= 0 && stack.slot < slots.Count && slots.IsEmpty(stack.slot))
             {
                 placed = Mathf.Min(stack.count, slots.StackLimit(item)); // swords from a version 1 save may be in stacks
                 slots.Set(stack.slot, item, placed);

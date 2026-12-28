@@ -117,7 +117,7 @@ public static class Crafting
     public static Plan PlanFor(Item gear, Item stone, params ItemSlots[] stones) => PlanFor(gear, stone, Count(stone, stones));
 
     /// <summary>Does what the plan says, or nothing at all. The stones are taken and the item changed in the same step, then the game is saved.</summary>
-    /// <param name="put">Puts the new item where the old one is: a bag slot, a hotbar slot or worn.</param>
+    /// <param name="put">Puts the new item where the old one is: a bag slot or worn.</param>
     /// <param name="stones">Where stones are taken from, in this order.</param>
     public static Result Craft(Item gear, Item stone, System.Action<Item> put, params ItemSlots[] stones)
     {

@@ -1,7 +1,7 @@
 # Elda's trade window (card 39)
 
 STATUS: BUILT 2026-12-28, version A. The user chose a "Faustus type Layout from POE". Code: `Trade.cs` (prices, gold), `TradeWindow.cs`, `TradeWindowBuilder.cs`.
-- Click a stack in the bag or hotbar, or one of her stones: a box in the middle shows the price each, - / + / 1 / All (Max when buying), the total, and Sell or Buy. What she doesn't buy is faded in the bag.
+- Click a stack in the bag, or one of her stones: a box in the middle shows the price each, - / + / 1 / All (Max when buying), the total, and Sell or Buy. What she doesn't buy is faded in the bag.
 - F, Esc, the bag key or the cross closes it. No dragging (offered, not asked for).
 - She also sells (user, 2026-12-28): F stones 2, health potions 10 (never more than the 5 he can carry; they go to the potion slots first), the tomes Crescent Wave and Whirlwind 400 each. She buys none of the potions or tomes.
 

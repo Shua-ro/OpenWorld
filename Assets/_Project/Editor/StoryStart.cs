@@ -62,7 +62,7 @@ public class StoryStart : EditorWindow
             level = grown ? 2 : 1, exp = 0f, life = 9999f, strength = flags.Contains("Tip_Level") ? 1 : 0,
             skills = flags.Contains("Tip_Skill") ? new List<string> { "KB0" } : new List<string>(),
             worn = armed ? new List<SaveData.Stack> { new() { item = "Sword Level 1", slot = 4, count = 1, roll = plain } } : new List<SaveData.Stack>(),
-            hotbar = new List<SaveData.Stack> { new() { item = "Health Potion", slot = 4, count = 3, roll = plain } },
+            potions = new List<SaveData.Stack> { new() { item = "Health Potion", slot = 0, count = 3, roll = plain } },
             flags = flags,
         };
     }

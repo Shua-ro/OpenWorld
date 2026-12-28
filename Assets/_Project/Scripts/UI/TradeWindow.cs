@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Elda's trade window, laid out like the merchants of Path of Exile: her wares on the left, his real bag on the right, and between them
-/// what was clicked, how many, and the total. Stacks in the hotbar can be sold too. What things cost is in <see cref="Trade"/>.
+/// what was clicked, how many, and the total. What things cost is in <see cref="Trade"/>.
 /// Built by Tools > OpenWorld > Build Trade Window; <see cref="EldaMerchant"/> opens it.
 /// </summary>
 public class TradeWindow : MonoBehaviour
@@ -29,7 +29,7 @@ public class TradeWindow : MonoBehaviour
     static readonly Color32 Ink = new(62, 46, 38, 255), Red = new(170, 60, 60, 255), Off = new(150, 136, 126, 255), Picked = new(232, 184, 88, 255),
         PriceColor = new(255, 216, 110, 255), GoldFace = new(228, 174, 81, 255), GoldStrip = new(184, 128, 52, 255), OffFace = new(176, 160, 146, 255), OffStrip = new(150, 134, 122, 255);
 
-    enum Side { None, Wares, Bag, Hotbar }
+    enum Side { None, Wares, Bag }
 
     List<Item> stock;
     SlotGridView wareView, bagView;
@@ -40,9 +40,7 @@ public class TradeWindow : MonoBehaviour
     int openedFrame;
 
     static ItemSlots Bag => InventoryManager.Instance.Slots;
-    static ItemSlots Hotbar => HotbarManager.Instance.Slots;
-    ItemSlots From => side == Side.Bag ? Bag : Hotbar;
-    Item Chosen => side == Side.None ? null : side == Side.Wares ? stock[slot] : From.GetItem(slot);
+    Item Chosen => side == Side.None ? null : side == Side.Wares ? stock[slot] : Bag.GetItem(slot);
     bool Buying => side == Side.Wares;
 
     void Awake()
@@ -65,7 +63,6 @@ public class TradeWindow : MonoBehaviour
         all.button.onClick.AddListener(() => SetCount(Most));
         confirm.button.onClick.AddListener(Confirm);
         Bag.SlotChanged += _ => Draw();
-        Hotbar.SlotChanged += _ => Draw();
     }
 
     public void Open()
@@ -95,9 +92,6 @@ public class TradeWindow : MonoBehaviour
         if (open && Time.frameCount != openedFrame && GameInput.InteractPressed) Close();
     }
 
-    /// <summary>A click on the hotbar while this is open.</summary>
-    public void ChooseHotbar(int index) => Choose(Side.Hotbar, index);
-
     void Choose(Side where, int index)
     {
         (side, slot, count) = (where, index, 1);
@@ -114,7 +108,7 @@ public class TradeWindow : MonoBehaviour
     int MostToBuy(Item item) => Mathf.Min(Trade.MostOf(item, Into(item)), IsPotion(item) ? HotbarManager.Instance.PotionsLeft : int.MaxValue);
 
     /// <summary>How many he could sell or buy at most.</summary>
-    int Most => Chosen == null ? 0 : Buying ? MostToBuy(Chosen) : Trade.Pays(Chosen) > 0 ? From.GetCount(slot) : 0;
+    int Most => Chosen == null ? 0 : Buying ? MostToBuy(Chosen) : Trade.Pays(Chosen) > 0 ? Bag.GetCount(slot) : 0;
 
     void SetCount(int to)
     {
@@ -127,7 +121,7 @@ public class TradeWindow : MonoBehaviour
     void Confirm()
     {
         bool buying = Buying;
-        if (Most == 0 || !(buying ? Trade.Buy(Chosen, count, Into(Chosen)) : Trade.Sell(From, slot, count))) { Sfx.Play(Sound.Refused); return; }
+        if (Most == 0 || !(buying ? Trade.Buy(Chosen, count, Into(Chosen)) : Trade.Sell(Bag, slot, count))) { Sfx.Play(Sound.Refused); return; }
         Sfx.Play(Sound.Pickup);
         count = 1;
         SaveGame.Instance.Soon();

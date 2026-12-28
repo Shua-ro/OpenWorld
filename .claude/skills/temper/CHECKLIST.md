@@ -371,7 +371,7 @@ Checked by script when built, unless a line says otherwise; details in `Playtest
 - [ ] Later phases: the waves of two or three jumps still come in order and can be dashed through
 
 ## Elda's trade window (card 39, `UI/TradeWindow`)
-Checked by script when built (WASD and Mouse mode, 1920x1080): sell 1, some, all from bag and hotbar; buy E and D; too little gold; full bag; refused things; all four ways to close; save and load; travel with it open. By hand:
+Checked by script when built (WASD and Mouse mode, 1920x1080): sell 1, some, all from the bag; buy E and D; too little gold; full bag; refused things; all four ways to close; save and load; travel with it open. By hand:
 - [ ] Look and text at other window sizes, also a narrow one
 - [ ] Sounds, by ear: open, close, choose, sell, buy, refused
 - [ ] Items with long names (rare and unique gear) in the middle box
@@ -379,3 +379,12 @@ Checked by script when built (WASD and Mouse mode, 1920x1080): sell 1, some, all
 - [ ] Play it for real: is the gold from one dungeon run worth the walk to the shop?
 - [ ] Tomes bought from her work in the hotbar and as the basic attack
 - [ ] A new game after playing another save starts with 0 gold
+
+## Drop outside the bag, hotbar for tomes, loot (cards 45 to 47)
+Checked by script when built (WASD and Mouse mode): drop by drag and by click, nothing dropped on window, slots and gaps; pickups to bag and potion slots; only tomes in the hotbar; 20,000 kills per zone; Old Gulper once. By hand:
+- [ ] Drag and drop with a real mouse; other window sizes; sounds by ear
+- [ ] A chest opened with a full bag stays closed and says so
+- [ ] Potions given back after dying to Old Gulper
+- [ ] Quit and load with a dropped item on the ground: it still lies there, and is not picked up by itself
+- [ ] The small slimes Old Gulper spits drop nothing in the real fight
+- [ ] A hero with stone find: fewer empty kills than 1 in 5

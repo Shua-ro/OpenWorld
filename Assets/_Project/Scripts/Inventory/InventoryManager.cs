@@ -132,13 +132,13 @@ public class InventoryManager : MonoBehaviour
         if (bgTransparent != null) bgTransparent.SetActive(open);
     }
 
-    /// <summary>Put whatever is on the cursor back into the bag (or hotbar) when closing. Both full: at the hero's feet.</summary>
+    /// <summary>Put whatever is on the cursor back into the bag when closing. Full: a tome to the hotbar, potions to their slots, else at the hero's feet.</summary>
     void ReturnHeldItem()
     {
         if (Hand == null || Hand.IsEmpty) return;
 
         if (Slots.TryAdd(Hand.Item, Hand.Count) ||
-            (hotbarManager != null && hotbarManager.AddItem(Hand.Item, Hand.Count, allowOverflowToInventory: false)))
+            (hotbarManager != null && hotbarManager.TakeFromBag(Hand.Item, Hand.Count)))
         {
             Hand.Clear();
             return;
@@ -157,11 +157,10 @@ public class InventoryManager : MonoBehaviour
 
     void OnSlotClicked(int index)
     {
-        // Ctrl + click moves the whole stack to the hotbar.
+        // Ctrl + click: a tome to the hotbar, potions to the potion slots.
         if (GameInput.MoveStackModifier)
         {
-            if (hotbarManager != null)
-                Slots.MoveStackTo(index, (item, count) => hotbarManager.AddItem(item, count, allowOverflowToInventory: false));
+            if (hotbarManager != null && !Slots.IsEmpty(index) && !Slots.MoveStackTo(index, hotbarManager.TakeFromBag)) Sfx.Play(Sound.Refused);
             return;
         }
 
