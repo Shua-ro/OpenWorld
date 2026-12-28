@@ -113,7 +113,7 @@ public static class ItemDropper
         return Spawn(item, new Vector3(to.x, to.y, player.transform.position.z));
     }
 
-    /// <summary>What the bag can't take back: at the hero's feet, or beside the warp stone he stands on.</summary>
+    /// <summary>Thrown out of the bag, or what it can't take back: at the hero's feet, or beside the warp stone he stands on.</summary>
     public static ItemPickup DropAtFeet(Item item, int count)
     {
         Vector3 at = Player.Instance.transform.position;
@@ -122,7 +122,9 @@ public static class ItemDropper
             Vector2 beside = BesideStone(at, Player.Instance.Movement.lastDirection);
             at = new Vector3(beside.x, beside.y, at.z);
         }
-        return Spawn(item, at, count);
+        ItemPickup pickup = Spawn(item, at, count);
+        if (pickup != null) pickup.PutDown = true;
+        return pickup;
     }
 
     // On a stone an item could only be taken from outside it (F is the stone's). The nearest ground he can walk to

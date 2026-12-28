@@ -21,7 +21,7 @@ public class SaveData
     }
 
     [Serializable] public struct Stack { public int slot; public string item; public int count; public Roll roll; }
-    [Serializable] public struct Drop { public string zone, item; public Vector3 at; public Roll roll; public int count; } // count 0 (older files) = 1
+    [Serializable] public struct Drop { public string zone, item; public Vector3 at; public Roll roll; public int count; public bool putDown; } // count 0 (older files) = 1
 
     public int version = CurrentVersion;
     public string savedAt;              // sortable date, to find the newest slot

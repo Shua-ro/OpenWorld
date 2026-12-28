@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Put on an item lying in the world (tag "Item"). PlayerInteractor picks it up
-/// and adds <see cref="item"/> to the hotbar. How it looks on the ground (name, light) is GroundLook.
+/// and adds <see cref="item"/> to the bag, potions to the potion slots first. How it looks on the ground (name, light) is GroundLook.
 /// </summary>
 public class ItemPickup : MonoBehaviour, IClickable
 {
@@ -12,7 +12,7 @@ public class ItemPickup : MonoBehaviour, IClickable
     [Tooltip("For something there is only one of: any unique name. Once picked up it never comes back, also after leaving the zone. Empty = it returns with its zone.")]
     public string onceId;
 
-    const float HopTime = 0.4f, HopHeight = 1.1f;
+    const float HopTime = 0.4f, HopHeight = 1.1f, FarAway = 2f;
 
     string TakenFlag => "Taken_" + onceId;
 
@@ -22,8 +22,10 @@ public class ItemPickup : MonoBehaviour, IClickable
     public bool Dropped { get; set; }
     /// <summary>False while it still flies out of an enemy. It can't be picked up then.</summary>
     public bool Landed => hopAge < 0f;
+    /// <summary>He put it at his own feet: until he has walked away from it he only takes it with F, or it would be back in the bag at once.</summary>
+    public bool PutDown { get; set; }
     /// <summary>Plain gear that was dropped is only taken with F, so it never fills the bag by itself.</summary>
-    public bool NeedsKey => Dropped && item.IsGear && item.Rarity == Rarity.Common;
+    public bool NeedsKey => PutDown || Dropped && item.IsGear && item.Rarity == Rarity.Common;
     /// <summary>Picked up already: the object itself only goes at the end of the frame.</summary>
     public bool IsTaken { get; private set; }
 
@@ -76,6 +78,7 @@ public class ItemPickup : MonoBehaviour, IClickable
 
     void Update()
     {
+        if (PutDown && Player.Instance != null && Vector2.Distance(Player.Instance.transform.position, Home) > FarAway) PutDown = false;
         if (Landed) return;
         hopAge += Time.deltaTime;
         float t = hopAge / HopTime;

@@ -5,7 +5,8 @@ using UnityEngine.EventSystems;
 
 /// <summary>
 /// Dragging from slot to slot: the button goes down on one, up on another. Each half is the same as a click there, so what may go where is only
-/// decided in one place. Let go over nothing, the item goes back. <see cref="SlotGridView"/> puts it on its slots.
+/// decided in one place. Let go outside the window it falls on the ground (<see cref="DropOutside"/>), anywhere else it goes back.
+/// <see cref="SlotGridView"/> puts it on its slots.
 /// </summary>
 public class SlotDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
@@ -40,6 +41,11 @@ public class SlotDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
             to.click();
             if (hand.IsEmpty) return;
             // It doesn't go there, or something lay there: that comes here. If it doesn't go here, it stays on the mouse.
+        }
+        else if (under.Count > 0 && under[0].gameObject.TryGetComponent(out DropOutside _) && !DropOutside.AtSlots(e.position))
+        {
+            InventoryManager.Instance.DropHeldItem(); // if it can't, it stays on the mouse
+            return;
         }
         click();
     }

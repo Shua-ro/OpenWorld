@@ -53,6 +53,7 @@ public class InventoryManager : MonoBehaviour
 
         if (closeButton != null)
             closeButton.onClick.AddListener(CloseInventory);
+        if (bgTransparent != null) bgTransparent.AddComponent<DropOutside>();
 
         SetOpen(false);
     }
@@ -142,8 +143,16 @@ public class InventoryManager : MonoBehaviour
             Hand.Clear();
             return;
         }
-        if (Player.Instance == null || Zones.Current == null) return;
-        if (ItemDropper.DropAtFeet(Hand.Item, Hand.Count)) Hand.Clear();
+        DropHeldItem();
+    }
+
+    /// <summary>The whole stack on the mouse falls at the hero's feet. False if it can't: then it stays on the mouse.</summary>
+    public bool DropHeldItem()
+    {
+        if (Hand.IsEmpty || Player.Instance == null || Zones.Current == null || Zones.Travelling) return false;
+        if (!ItemDropper.DropAtFeet(Hand.Item, Hand.Count)) return false;
+        Hand.Clear();
+        return true;
     }
 
     void OnSlotClicked(int index)

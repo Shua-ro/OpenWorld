@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// The area around the player that picks up items and lets you talk to NPCs (F).
-/// Most things are picked up by walking over them; plain gear that was dropped waits for F.
+/// Most things are picked up by walking over them; plain gear that was dropped waits for F, and so does what he just put down.
 /// (This used to be "InteractablePlayerAreaCollider".)
 /// </summary>
 public class PlayerInteractor : MonoBehaviour
@@ -44,7 +44,7 @@ public class PlayerInteractor : MonoBehaviour
     void OnTriggerExit2D(Collider2D other)
     {
         if (other == nearbyNpc) nearbyNpc = null;
-        else if (other.TryGetComponent(out ItemPickup pickup)) waiting.Remove(pickup);
+        else if (other.TryGetComponent(out ItemPickup pickup)) { waiting.Remove(pickup); pickup.PutDown = false; }
     }
 
     // As many as fit; the rest stays on the ground.
