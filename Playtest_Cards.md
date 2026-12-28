@@ -4,6 +4,14 @@ Solo Kanban: one card at a time. "Fix now" comes first, ideas wait in the Backlo
 Status: Backlog, To do, Doing (one card only), Check (fixed, not seen yet), Done (seen, and right).
 Board: https://github.com/users/Shua-ro/projects/1/views/1 (private). It shows each card's title and column; the full text stays here. Change both when a card moves.
 
+## Fix now: added 2026-12-28
+
+| # | Card | Done when | Status |
+|---|---|---|---|
+| 45 | An item taken from the bag can't be thrown away by dropping it outside the window | Drag an item out of the bag window and let go, or pick it up and click outside: it drops on the ground at the hero, the whole stack in the hand. Letting go on the window itself or on a slot never drops it | To do |
+| 46 | The hotbar is only for tomes | Items he picks up go straight to the bag, potions to the potion slots first (full: the bag). Only tomes can be put in the hotbar, also by drag and Ctrl+click. Nothing is lost if the bag is full | To do |
+| 47 | Not every enemy should drop something | An enemy drops nothing 20% of the time. Open: today a slime in the dungeon already drops nothing about 33% of the time (31% in the forest). Exactly 20% in total means more loot, 20% on top means about 47% with nothing. Old Gulper's own loot stays as it is, unless decided otherwise | To do, one question open |
+
 ## Fix now: playtest of 2026-12-27
 
 | # | Card | Done when | Status |
