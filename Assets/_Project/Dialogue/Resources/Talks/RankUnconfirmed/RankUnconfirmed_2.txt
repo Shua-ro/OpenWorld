@@ -11,7 +11,7 @@ Elda armour_quiet: ...{name}.
 Tilly surprised: You didn't know? Miss Mara, he slept in your shop.
 Elda armour_dry: He did not offer it.
 You deadpan: You never asked, El...
-@listener armour_glare 1
+Elda armour_glare: ...
 You frozen_smile: ...Everyone ready?
 @listener armour_smile
 Bram puzzled: Who's El?

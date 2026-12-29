@@ -104,4 +104,4 @@ PlaceToStay_1_Sleep | You | 1 |
 RankUnconfirmed_1_Notice | You, Elda | 3 | choices, sets RankUnconfirmed_Accepted
 
 ## RankUnconfirmed_2: Before the Castle Gate. The morning after the inn
-RankUnconfirmed_2_Meet | BramGuard, Tilly, Bram, You, Elda | 11 |
+RankUnconfirmed_2_Meet | BramGuard, Tilly, Bram, You, Elda | 12 |

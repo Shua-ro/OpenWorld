@@ -34,6 +34,7 @@
 
 *Glare. Her smile stays. A dark shadow drops over the upper half of her face, her eyes narrow to sharp lids with a hard glint. Only he sees it.*
 
+> **Elda:** ...
 > **[Name]:** ...Everyone ready?
 
 *Her face is normal again at once.*

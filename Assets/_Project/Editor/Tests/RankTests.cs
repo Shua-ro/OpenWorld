@@ -43,14 +43,13 @@ public class RankTests
     }
 
     [Test]
-    public void TheGlareIsOnHisLineAndGoneWithTheNext()
+    public void TheGlareIsHerSilenceAndGoneWithTheNext()
     {
         var lines = Talks.Get("RankUnconfirmed_2_Meet").lines;
-        int at = lines.FindIndex(l => l.glare > 0f);
-        Assert.AreEqual("You never asked, El...", lines[at].text);
-        Assert.AreEqual("armour_glare", lines[at].listens);
+        int at = lines.FindIndex(l => l.face == "armour_glare");
+        Assert.AreEqual("You never asked, El...", lines[at - 1].text);
+        Assert.AreEqual("...", lines[at].text);
         Assert.AreEqual("armour_smile", lines[at + 1].listens);
-        Assert.AreEqual(0f, lines[at + 1].glare);
         var elda = lines.First(l => l.person.faces == "Elda").person;
         foreach (var face in new[] { "armour_glare", "armour_smile", "armour_quiet", "armour_dry" }) Assert.IsNotNull(Talks.FaceOf(elda, face), face);
     }
