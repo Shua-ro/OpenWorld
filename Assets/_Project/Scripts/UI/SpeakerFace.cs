@@ -19,6 +19,7 @@ public class SpeakerFace : MonoBehaviour
     const float ListenerShade = 0.55f, FadeTime = 0.2f;
 
     float shadeGoal;
+    FaceStars stars; // beside the hero's proud face, while he speaks
 
     public static bool Fits(Sprite picture) =>
         picture != null && (Mathf.Approximately(picture.rect.height, Size) || picture.rect.height >= MinPixels);
@@ -41,6 +42,7 @@ public class SpeakerFace : MonoBehaviour
         else if (face.sprite != picture || face.color != tint) { Put(old, face.sprite); old.color = face.color; Alpha(old, 1f); }
         Put(face, picture);
         face.color = tint;
+        Twinkle(speaks && tint == Color.white && picture != null && picture.name == FaceStars.Face);
         shadeGoal = speaks ? 0f : ListenerShade;
         if (fresh && shade != null) Alpha(shade, shadeGoal);
     }
@@ -52,12 +54,26 @@ public class SpeakerFace : MonoBehaviour
         Alpha(old, 0f);
         Put(face, picture);
         face.color = Color.white;
+        Twinkle(false); // it listens
         shadeGoal = bright ? 0f : ListenerShade;
         if (shade != null) Alpha(shade, shadeGoal);
     }
 
+    // Made the first time they are needed, over the pictures and under the listener's shade.
+    void Twinkle(bool on)
+    {
+        if (stars == null)
+        {
+            if (!on) return;
+            stars = FaceStars.In((RectTransform)face.transform.parent);
+            stars.transform.SetSiblingIndex(Mathf.Max(face.transform.GetSiblingIndex(), old.transform.GetSiblingIndex()) + 1);
+        }
+        stars.Show(on);
+    }
+
     public void Tick(float dt)
     {
+        stars?.Tick(dt);
         if (old.color.a > 0f) Alpha(old, Mathf.MoveTowards(old.color.a, 0f, dt / FadeTime));
         if (shade != null) Alpha(shade, Mathf.MoveTowards(shade.color.a, shadeGoal, dt / FadeTime * ListenerShade));
     }

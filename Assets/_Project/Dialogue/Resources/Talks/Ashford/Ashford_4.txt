@@ -9,7 +9,7 @@ You half_smile: It's not bad. Watch the crooked lamp outside. Two flickers, then
 Elda unimpressed: That lamp has burned every night since I came h--
 
 == Cool
-You half_smile: Cool, right?
+You proud: Cool, right?
 Elda unimpressed: ...Delightful.
 
 == Touch

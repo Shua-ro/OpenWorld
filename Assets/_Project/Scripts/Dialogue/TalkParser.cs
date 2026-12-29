@@ -177,6 +177,7 @@ public static class TalkParser
                 if (face.Length == 2 && !(float.TryParse(face[1], NumberStyles.Float, CultureInfo.InvariantCulture, out shows) && shows > 0f)) goto default;
                 (last.listens, last.glare) = (face[0], shows);
                 break;
+            case "lit" when last != null && gap < 0 && last.person.IsHero && talk.dark: last.lit = true; break;
             case "askname" when last != null && value == "": last.askName = true; break;
             case "label" when Word.IsMatch(value) && value != End:
                 if (!talk.labels.TryAdd(value, talk.steps.Count)) bad($"label {value} is there twice", 0);

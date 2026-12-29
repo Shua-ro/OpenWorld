@@ -278,7 +278,7 @@ public class DialogueSystem : MonoBehaviour
         typeTimer = -0.15f;
     }
 
-    Color HisTint => data.dark ? SpeakerFace.VeryDark : Color.white;
+    Color HisTint => data.dark && !line.lit ? SpeakerFace.VeryDark : Color.white;
     Color HerTint => otherHidden || data.dark ? SpeakerFace.Shape : Color.white;
 
     // Who is there from the first line on: he always, someone else only if he has shown his face here before.

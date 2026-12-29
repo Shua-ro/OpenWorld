@@ -35,6 +35,7 @@ Write `{name}` for the hero's name. The first colon ends the name part; colons i
 |---|---|
 | `@mark turn` | tells the scene "turn" together with the next line |
 | `@set Flag` | sets a story flag |
+| `@lit` | under a line of the hero in a `@dark` talk: his face is clearly seen for that one line |
 | `@askname` | under a line: the player types his name |
 | `@before hidden_turned 1.4` | under a line: first this face of the speaker, without words, for 1.4 s |
 | `@listener armour_glare 1` | under a line of the hero: while he says it, the other one wears this face, changed in one frame. With seconds: not dimmed, and the line stays at least that long |

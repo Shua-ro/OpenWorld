@@ -16,6 +16,7 @@ using UnityEngine;
 /// part of a cell that shows in the frame, chosen so her face is as big as the hero's.
 /// The hero's faces are the user's original pictures, 8 cells of 400x400 (HeroFaces below), copied as they are from
 /// Tools/Redesign/Swordsman_Game/Portraits_Original.png (Build Hero Faces does only these): replace that file and run this again to swap them.
+/// His scared and proud faces are one picture each, with the stars beside the proud one (Tools/Redesign/Hero_Faces), installed by Build Hero Faces too.
 /// Which face each line of a conversation gets is in Faces below.
 /// Safe to run again: sprite names and IDs stay the same.
 /// </summary>
@@ -29,6 +30,11 @@ public static class EldaArtBuilder
     static readonly Rect FaceCut = new Rect(40, 60, 420, 420); // from the lower left of a cell: hat whole, the lowest part of the coat hidden
     const string HeroSource = "Tools/Redesign/Swordsman_Game/Portraits_Original.png";
     const string HeroPath = "Assets/_Project/Art/Character/Portraits/Swordsman_Faces.png";
+    // Scared (the strong, comic one, not "afraid") and proud, one picture each, and the proud one's stars.
+    const string HeroOneSource = "Tools/Redesign/Hero_Faces/final/", HeroArt = "Assets/_Project/Art/Character/Portraits/";
+    static readonly string[] HeroOnes = { "scared", "proud" };
+    const string StarsPath = HeroArt + "Resources/Proud_Stars.png";
+    static string HeroOne(string face) => HeroArt + "Swordsman_" + face + ".png";
     // In the sheet's order: four on top, four below.
     static readonly string[] HeroFaces = { "serious", "shocked", "confused", "awkward_laugh", "frozen_smile", "resolute", "soft_smile", "afraid" };
     // The 12 of the calm Elda and his (Tools/Redesign/rig/faces_12.py), six and six; the names go by the tables in Elda_Portrait_Handoff.md.
@@ -85,7 +91,7 @@ public static class EldaArtBuilder
 
     /// <summary>Every face for the conversation box: "Elda_scared", "Swordsman_shocked".</summary>
     internal static Dictionary<string, Sprite> AllFaces() =>
-        new[] { PortraitPath, HeroPath, Elda12, Hero12, EldaHidden, ArmourShopBuilder.Face }.Concat(InnBuilder.Faces).Concat(RankBuilder.Faces).SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToDictionary(s => s.name);
+        new[] { PortraitPath, HeroPath, Elda12, Hero12, EldaHidden, ArmourShopBuilder.Face }.Concat(HeroOnes.Select(HeroOne)).Concat(InnBuilder.Faces).Concat(RankBuilder.Faces).SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToDictionary(s => s.name);
 
     // Her small faces (Tools/Redesign/Elda_Chibi_Faces): the sheet is 3x3 blocks of 144x96, upper row front, lower row side.
     static readonly string[] Small = { "smile", "happy", "cold", "shocked", "sad", "shy", "upset", "shadow", "tears" };
@@ -164,6 +170,14 @@ public static class EldaArtBuilder
         File.Copy(HeroSource, HeroPath, true);
         Slice(HeroPath, HeroFaces.Select((f, i) => ("Swordsman_" + f, new Rect(i % 4 * 400, i < 4 ? 400 : 0, 400, 400))).ToList(),
               SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true, maxSize: 2048);
+        foreach (var face in HeroOnes)
+        {
+            File.Copy(HeroOneSource + "Hero_" + char.ToUpper(face[0]) + face.Substring(1) + "_A.png", HeroOne(face), true);
+            Slice(HeroOne(face), new() { ("Swordsman_" + face, new Rect(0, 0, 400, 400)) }, SpriteAlignment.Center, new Vector2(0.5f, 0.5f), smooth: true, maxSize: 2048);
+        }
+        Directory.CreateDirectory(Path.GetDirectoryName(StarsPath));
+        File.Copy(HeroOneSource + "Proud_Stars.png", StarsPath, true);
+        Slice(StarsPath, Enumerable.Range(0, 5).Select(i => ("Proud_Stars_" + i, new Rect(i * 17, 0, 17, 17))).ToList(), SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
         RefreshTalkFaces();
         Debug.Log("[Faces] Hero faces installed.");
     }
