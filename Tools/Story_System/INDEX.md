@@ -31,4 +31,8 @@ NineDays_Shop | Elda's boots stand on the counter. He puts them on, and she and 
 ## PlaceToStay
 PlaceToStay_Out | He steps out of Elda's shop into the evening, and looks for a place to stay | EldaShop, by the clock | the player | - | PlaceToStay_Out | PlaceToStay_Room
 PlaceToStay_Room | At the inn he asks for a room and pays 5 bronze | Inn, night | InnCounterScene | - | PlaceToStay_Paid | PlaceToStay_Bed
-PlaceToStay_Bed | He sleeps in his room. The next morning | InnUpstairs, night | InnBedScene | - | PlaceToStay_Slept | (end)
+PlaceToStay_Bed | He sleeps in his room. The next morning | InnUpstairs, night | InnBedScene | - | PlaceToStay_Slept | RankUnconfirmed_Notice
+
+## RankUnconfirmed
+RankUnconfirmed_Notice | A new notice hangs in Elda's shop. He reads it and accepts | EldaShop, by the clock | RankNoticeScene | - | RankUnconfirmed_Accepted | RankUnconfirmed_Meet
+RankUnconfirmed_Meet | Elda, Bram and Tilly wait before the Castle Gate; then they stand before the magic gate | Village, by the clock | RankMeetScene | - | RankUnconfirmed_Met | (end)

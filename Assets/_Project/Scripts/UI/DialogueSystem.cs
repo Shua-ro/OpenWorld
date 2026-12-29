@@ -61,6 +61,7 @@ public class DialogueSystem : MonoBehaviour
     float pace = 1f;         // of the letters: a spoken line ends together with its text
     bool typing;
     float beat;              // seconds left of the face before the words (@before)
+    float hold;              // seconds the line stays at least (a glare, @listener)
     Vector2 arrowHome, thoughtArrowHome;
 
     float read;               // seconds since the line was complete, when it goes on by itself
@@ -235,10 +236,19 @@ public class DialogueSystem : MonoBehaviour
             if (left) heroFace.Show(heroPicture, playerTalks, HisTint); else heroFace.Hide();
             if (right) otherFace.Show(otherPicture, !playerTalks, HerTint); else otherFace.Hide();
             Arrange(left, right, hasFace && !playerTalks);
+            // Her face beside his words, changed at once: a glare only he sees.
+            if (l.listens != "" && right && other != null && SpeakerFace.Fits(Talks.FaceOf(other, l.listens)))
+            {
+                var listening = Talks.FaceOf(other, l.listens);
+                otherFace.Snap(listening, l.glare > 0f);
+                if (l.glare <= 0f) otherPicture = listening; // a glare is gone with the next line
+                else hold = l.glare;
+            }
             nameTab.gameObject.SetActive(nameText.text != ""); // no name: the narrator, or something written
         }
         bubble.gameObject.SetActive(!thinking && !hasFace && !playerTalks && !l.person.silent && figureLook != null);
 
+        if (l.glare <= 0f) hold = 0f;
         FitWords(words);
         voice = l.person.sound;
         voiceVolume = l.person.silent ? 0f : thinking ? 0.65f : 1f; // nobody is talking
@@ -465,6 +475,8 @@ public class DialogueSystem : MonoBehaviour
 
         if (GameInput.CancelPressed && data.canLeave && !ByItself) { Finished(); return; }
 
+        if (hold > 0f) hold -= Time.unscaledDeltaTime;
+
         if (beat > 0f)
         {
             if ((beat -= Time.unscaledDeltaTime) <= 0f || GameInput.AdvancePressed || GameInput.ClickPressed) EndBeat();
@@ -504,7 +516,7 @@ public class DialogueSystem : MonoBehaviour
             if (GameInput.MenuDownPressed) { selected = (selected + 1) % count; Highlight(); Sfx.Play(Sound.MenuMove); }
             if (GameInput.AdvancePressed) Choose(selected); // mouse uses the row buttons
         }
-        else if (GameInput.AdvancePressed || GameInput.ClickPressed) Continue();
+        else if (hold <= 0f && (GameInput.AdvancePressed || GameInput.ClickPressed)) Continue();
 
         Arrow.anchoredPosition = (thinking ? thoughtArrowHome : arrowHome) + Vector2.down * (Mathf.Repeat(Time.unscaledTime, 0.6f) < 0.3f ? 0f : 2f);
     }

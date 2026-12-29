@@ -367,6 +367,12 @@ Two zones, one camera view each, built like Bertram's shop by **Tools > OpenWorl
 - **Money:** from the boots until the room is paid, `InnStay.Spendable` keeps 5 bronze back from every purchase. With less than that, a tip at the counter sends him to sell something.
 - **Counter** (`World/InnCounterScene.cs`): the talk begins by itself; then "Pay 5 bronze" with F or a click. The stairs up (a `quiet` `Door`) open with `PlaceToStay_Paid`.
 - **Bed** (`World/InnBedScene.cs`): "Sleep". He is a picture in the bed (the real hero hidden beside it), black, `DayClock.Morning`, `PlaceToStay_Slept`. **Card 50 begins here: `after: PlaceToStay_Bed`.** Later the inn is just open; the innkeeper says nothing.
+
+### Rank Unconfirmed and the gate place (`AshfordGate`)
+Built by **Tools > OpenWorld > Ashford > Build Rank Unconfirmed** (`Editor/RankBuilder.cs`, numbers from `Tools/Redesign/Rank_Unconfirmed/BRIEF.md`; Build Town and Build Elda Shop call its two halves). Words: `Rank_Unconfirmed_Draft.md`, talks `RankUnconfirmed_1` and `_2`, story file `RankUnconfirmed.txt`, quest asset `RankUnconfirmed` (made by the builder). Flags and who stands where: `World/RankStory.cs`.
+- **Notice** (`World/RankNoticeScene.cs`, Elda's shop): large on the screen, then the talk with "Accept". **Yard** (`World/RankMeetScene.cs`): the three before the Castle Gate; the old guard of the square is Bram and is gone from the square from then on.
+- **Gate place** (`World/RankGatePlace.cs`): the gate is `TownBuilder.Aura`, as in Ashford. It is a room, so it is not on the map and safe like town. Back by the road; afterwards walking down against the Castle Gate leads there again. Elda is back in her shop after the first return.
+- The next part begins `after: RankUnconfirmed_Meet` and sets `RankUnconfirmed_Entered`, the quest's last step.
 - **Room:** `World/InnRoom.cs` (lamps by day and evening, night window, candle), `World/InnRoomDoor.cs` (his door opens as he comes). The bed's creak has no sound yet.
 
 ### Map look and draw order

@@ -86,9 +86,12 @@ public static class Talks
     public static Sprite FaceOf(TalkLine line) => FaceOf(line, line.face);
 
     /// <summary>Another face of the one who says it, or null.</summary>
-    public static Sprite FaceOf(TalkLine line, string name)
+    public static Sprite FaceOf(TalkLine line, string name) => FaceOf(line.person, name);
+
+    /// <summary>A face of this person, or null.</summary>
+    public static Sprite FaceOf(Person person, string name)
     {
-        string whose = line.person.faces;
+        string whose = person.faces;
         if (name == "" || string.IsNullOrEmpty(whose)) return null;
         if (!faces.TryGetValue(whose, out var all))
         {

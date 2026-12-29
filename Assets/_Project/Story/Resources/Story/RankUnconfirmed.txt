@@ -1,0 +1,16 @@
+# The quest "Rank Unconfirmed" (card 50), the morning after the inn. Words: Rank_Unconfirmed_Draft.md. How to write a part: Tools/Story_System/RULES.md
+
+== RankUnconfirmed_Notice: A new notice hangs in Elda's shop. He reads it and accepts
+after: PlaceToStay_Bed
+place: EldaShop 10 3.2
+from: InnUpstairs 15.06 5.47
+time: clock
+plays: RankNoticeScene
+done: RankUnconfirmed_Accepted
+flags: RankUnconfirmed_Read
+
+== RankUnconfirmed_Meet: Elda, Bram and Tilly wait before the Castle Gate; then they stand before the magic gate
+place: Village 9.5 -1.5
+time: clock
+plays: RankMeetScene
+done: RankUnconfirmed_Met

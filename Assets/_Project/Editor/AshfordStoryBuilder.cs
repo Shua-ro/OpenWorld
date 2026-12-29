@@ -165,6 +165,7 @@ public static class AshfordStoryBuilder
 
         PlaceAtGate(town, root, s.crowd);
         NineDaysBuilder.InTown(town, root, s.crowd);
+        RankBuilder.InTown(town);
     }
 
     /// <summary>The end of part 8: the square, the gate, the quest.</summary>
@@ -373,6 +374,7 @@ public static class AshfordStoryBuilder
         s.gateView = AssetDatabase.LoadAssetAtPath<Sprite>(GateView); // the real square, a picture from the game
         NineDaysBuilder.InShop(s, counter);
 
+        RankBuilder.InShop(shop);
     }
 
     // The 16 frames "Ledger_00_before.png" and on, in the folder LedgerCloseup. None there yet: an empty slot, and the scene leaves it out.

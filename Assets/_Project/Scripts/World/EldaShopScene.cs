@@ -116,7 +116,7 @@ public class EldaShopScene : StoryScene, IClickable
     Transform Her => elda.transform;
 
     static bool Back => Story.IsDone("Ashford_After"); // Old Gulper has walked away: she is in her shop again, for good
-    static bool Gone => Story.IsDone("Ashford_Morning") && !Back;
+    static bool Gone => Story.IsDone("Ashford_Morning") && !Back || RankStory.EldaWaits;
     static bool TalkDue => Story.IsDue("Ashford_Tea") || NoticeDue || Story.IsDue("Ashford_Talk");
     static bool NoticeDue => Story.IsDue("Ashford_Notice");
     static bool NightDue => Story.IsDue("Ashford_Night");

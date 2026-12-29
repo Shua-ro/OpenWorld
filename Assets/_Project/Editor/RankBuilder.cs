@@ -1,0 +1,362 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
+
+/// <summary>
+/// Tools > OpenWorld > Ashford > Build Rank Unconfirmed: the art of card 50 from Tools/Redesign/Rank_Unconfirmed/final, the new notice in Elda's
+/// shop, the three who wait in the yard, the gate place (zone AshfordGate) and the quest. Safe to run again. All numbers are those of
+/// Tools/Redesign/Rank_Unconfirmed/BRIEF.md: tiles, x right and y DOWN from the top left, a position is the foot.
+/// </summary>
+public static class RankBuilder
+{
+    const string Scenes = "Assets/_Project/Scenes/", From = "Tools/Redesign/Rank_Unconfirmed/final/",
+        Party = "Assets/_Project/Art/Npc/Party/", Art = "Assets/_Project/Art/World/GatePlace/", Town_ = "Assets/_Project/Art/World/Ashford/",
+        LargeNotice = "Assets/_Project/Art/World/EldaShop/Notice_Large.png", Places = "Assets/_Project/Resources/Places/",
+        QuestPath = "Assets/_Project/Resources/Quests/RankUnconfirmed.asset";
+    public const string Zone = "AshfordGate";
+    const string HisRim = "Gate_Rim_His";
+    const float H = 20f, People = EldaShopBuilder.People, Root = TownBuilder.HeroRoot;
+    const string Standing = "Players", Under = "FrontObjects";
+
+    static readonly string[] FaceFiles =
+    {
+        "Elda_Armour_Dry", "Elda_Armour_Glare", "Elda_Armour_Quiet", "Elda_Armour_Smile", "Bram_Calm", "Bram_Firm", "Bram_Puzzled",
+        "Tilly_Calm", "Tilly_Proud", "Tilly_Surprised",
+    };
+    /// <summary>The faces of the talks (EldaArtBuilder.AllFaces). Once they are imported.</summary>
+    internal static string[] Faces => FaceFiles.Select(f => Party + f + ".png").Where(File.Exists).ToArray();
+
+    // The pieces of the gate place: picture, half width and depth of the solid part, then feet; a third number of 1 = mirrored.
+    static readonly (string picture, float half, float up, string feet)[] Pieces =
+    {
+        ("Tree_Large", 0.45f, 0.45f, "7.02,2.04,m;4.77,2.2;0.98,2.22;17.16,2.25,m;15.02,2.39;19.98,3.63,m;1.99,3.68;4.01,3.76,m;18.4,3.9;0.82,5.43;17.68,5.74,m;" +
+            "19.28,5.76,m;20,7.45,m;0.29,7.56,m;1.85,7.71,m;2.47,9.62,m;17.48,9.69,m;16.46,11.44;-0.01,11.51;19.83,11.52,m;3.88,11.56;15.75,13.47,m;2.94,13.55,m;" +
+            "0.74,13.63,m;17.76,13.73,m;18.69,15.53,m;16.74,15.62,m;2.04,15.67,m;3.92,15.89,m;19.21,17.61;13.63,17.65,m;5.02,17.67,m;17.68,17.83,m;0.81,17.97,m;" +
+            "14.97,20.14;6.02,20.29;16.96,20.35,m;0.18,20.39,m;4.13,20.4,m"),
+        ("Tree_Small", 0.3f, 0.38f, "2.89,2.2;18.91,2.21,m;13.14,2.32;0.08,3.6,m;16.26,3.68,m;2.66,5.74,m;18.23,7.53;0.74,9.42;19.36,9.45,m;18.19,11.5;2.02,11.52;" +
+            "5.18,13.59;19.18,13.7;14.68,15.6;19.92,15.84;-0.02,15.88;2.81,17.71,m;15.76,17.99;2.15,20.19;12.89,20.28;18.92,20.35"),
+        ("Dead_Small", 0.32f, 0.35f, "11.5,2.4;8.6,2.5,m;4.4,8,m"),
+        ("Dead_Tall", 0.42f, 0.4f, "5.9,5;14.2,5.1,m"),
+        ("Stump", 0.36f, 0.4f, "15.9,8.3;14.7,10.9,m"),
+        ("Bush", 0.6f, 0.45f, "3.9,9.9;16.2,10.4;6.4,12.9;14,13;6.6,16.2;12.3,16.9"),
+        ("Log", 0.62f, 0.42f, "5.2,10.4"),
+        ("Signpost", 0.11f, 0.15f, "11.6,18.3"),
+    };
+
+    // The edge of the walking space, one closed line.
+    static readonly float[] Edge =
+    {
+        7.3f, 3.2f, 5f, 4.2f, 3.6f, 6f, 3.3f, 8f, 3.6f, 9.9f, 4.8f, 11.8f, 5.7f, 13.8f, 5.3f, 15.7f, 6f, 17.8f, 7.4f, 18.9f, 7.7f, 20f,
+        10.7f, 20f, 10.9f, 18.9f, 12.9f, 17.8f, 13.9f, 15.7f, 14.9f, 13.8f, 15.6f, 11.8f, 16.7f, 9.9f, 17.1f, 8f, 16.7f, 6f, 15.4f, 4.2f, 12.9f, 3.2f,
+    };
+
+    static Vector3 At(float x, float y) => new(x, H - y);
+    /// <summary>His root when his feet are here.</summary>
+    static Vector2 His(Vector2 foot) => foot + Vector2.up * (Root * People);
+
+    [MenuItem("Tools/OpenWorld/Ashford/Build Rank Unconfirmed")]
+    static void Build()
+    {
+        Import();
+        EldaArtBuilder.RefreshTalkFaces();
+        TownBuilder.Materials();
+        Place();
+        Quest();
+        GateZone();
+        MapSorting.InScene(Scenes + "Village.unity", scene => InTown(scene.GetRootGameObjects().First(g => g.name == "Ashford").transform));
+        MapSorting.InScene(Scenes + "EldaShop.unity", scene =>
+            InShop(scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<EldaShopScene>(true)).First().transform.parent));
+        AssetDatabase.SaveAssets();
+        Debug.Log("[Ashford] Rank Unconfirmed built.");
+    }
+
+    // ------------------------------------------------------------ art
+
+    static void Import()
+    {
+        Directory.CreateDirectory(Party);
+        Directory.CreateDirectory(Art);
+        var people = FaceFiles.Concat(new[] { "Elda_Armour", "Tilly", "Elda_Gate_Rim", "Tilly_Gate_Rim", "Bram_Gate_Rim" }).ToArray();
+        var world = new[]
+        {
+            "Gate_Place_Ground", "Gate_Place_Shadows", "Gate_Ground", "Gate_Crack_Light_1", "Gate_Crack_Light_2", "Gate_Crack_Light_3",
+            "Dead_Tall", "Dead_Small", "Stump", "Log",
+        };
+        foreach (var name in people) File.Copy(From + name + ".png", Party + name + ".png", true);
+        foreach (var name in world) File.Copy(From + name + ".png", Art + name + ".png", true);
+        File.Copy(From + "Notice_Large.png", LargeNotice, true);
+        // Not "Hero_..." here: that is what a sheet of his body is called (HeroOutfits).
+        File.Copy(From + "Hero_Gate_Rim.png", Party + HisRim + ".png", true);
+        AssetDatabase.Refresh();
+
+        var waist = new Vector2(0.5f, 41f / 96f);
+        foreach (var name in new[] { "Elda_Armour", "Tilly" })
+            EldaArtBuilder.Slice(Party + name + ".png", Enumerable.Range(0, 12).Select(i => ($"{name}_{i:00}", new Rect(i % 3 * 96, 384 - (i / 3 + 1) * 96, 96, 96))).ToList(),
+                SpriteAlignment.Custom, waist, ppu: 48);
+        foreach (var name in new[] { "Elda_Gate_Rim", "Tilly_Gate_Rim", "Bram_Gate_Rim", HisRim })
+            Whole(Party + name + ".png", name, SpriteAlignment.Custom, waist, 48);
+        foreach (var file in FaceFiles)
+        {
+            // Elda_Armour_Dry is Elda's face "armour_dry", Bram_Firm is Bram's "firm".
+            int cut = file.IndexOf('_');
+            Whole(Party + file + ".png", file[..cut] + file[cut..].ToLower(), SpriteAlignment.Center, new Vector2(0.5f, 0.5f), 32, true);
+        }
+        var corner = new Vector2(0f, 1f);
+        Whole(Art + "Gate_Place_Ground.png", "Gate_Place_Ground", SpriteAlignment.TopLeft, corner, 32);
+        Whole(Art + "Gate_Place_Shadows.png", "Gate_Place_Shadows", SpriteAlignment.TopLeft, corner, 32);
+        foreach (var name in new[] { "Dead_Tall", "Dead_Small", "Stump", "Log" })
+            Whole(Art + name + ".png", name, SpriteAlignment.BottomCenter, new Vector2(0.5f, 0f), 32);
+        foreach (var name in new[] { "Gate_Ground", "Gate_Crack_Light_1", "Gate_Crack_Light_2", "Gate_Crack_Light_3" })
+        {
+            Whole(Art + name + ".png", name, SpriteAlignment.Center, new Vector2(0.5f, 0.5f), 32);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(Art + name + ".png");
+            importer.spritePixelsPerUnit = 64f / 3f; // drawn 1.5 times bigger than the ground
+            importer.SaveAndReimport();
+        }
+        Whole(LargeNotice, "Notice_Large", SpriteAlignment.Center, new Vector2(0.5f, 0.5f), 32);
+    }
+
+    static void Whole(string path, string name, SpriteAlignment alignment, Vector2 pivot, int ppu, bool smooth = false)
+    {
+        var t = new Texture2D(2, 2);
+        t.LoadImage(File.ReadAllBytes(path));
+        var rect = new Rect(0, 0, t.width, t.height);
+        Object.DestroyImmediate(t);
+        EldaArtBuilder.Slice(path, new() { (name, rect) }, alignment, pivot, smooth: smooth, ppu: ppu, maxSize: smooth ? 2048 : 4096);
+    }
+
+    static Sprite One(string path) => AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().First();
+    static Sprite[] Sheet(string path) => AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().OrderBy(s => s.name, System.StringComparer.Ordinal).ToArray();
+
+    // ------------------------------------------------------------ the place and the quest
+
+    static void Place()
+    {
+        string path = Places + Zone + ".asset";
+        var place = AssetDatabase.LoadAssetAtPath<PlaceData>(path);
+        bool fresh = place == null;
+        if (fresh) place = ScriptableObject.CreateInstance<PlaceData>();
+        // Not on the map and as safe as the town: it lies right before it.
+        (place.label, place.isRoom, place.stoneFloor) = ("Ashford", true, false);
+        if (fresh) AssetDatabase.CreateAsset(place, path);
+        else EditorUtility.SetDirty(place);
+    }
+
+    static void Quest()
+    {
+        var quest = AssetDatabase.LoadAssetAtPath<QuestData>(QuestPath);
+        bool fresh = quest == null;
+        if (fresh) quest = ScriptableObject.CreateInstance<QuestData>();
+        QuestData.Step Step(string text, string flag, string target, string scene)
+            => new() { text = text, goals = new[] { new QuestData.Goal { flag = flag, target = target, scene = scene } } };
+        (quest.id, quest.title, quest.kind, quest.order) = ("RankUnconfirmed", "Rank Unconfirmed", QuestData.Kind.Main, 40);
+        quest.startsWith = new[] { InnStay.Slept };
+        quest.steps = new[]
+        {
+            Step("Read the notice", RankStory.Read, "RankNotice", "EldaShop"),
+            Step("Meet Elda at the gate", RankStory.Met, "PartyElda", "Village"),
+            Step("Enter the gate", "RankUnconfirmed_Entered", "MagicGate", Zone), // the next part sets it
+        };
+        if (fresh) AssetDatabase.CreateAsset(quest, QuestPath);
+        else EditorUtility.SetDirty(quest);
+    }
+
+    // ------------------------------------------------------------ one of the three
+
+    /// <summary>Standing, breathing, blinking, as the guards. row: down, left, right, up. rim: the gate's light on the edge, may be null.</summary>
+    static Transform Person(Transform parent, string name, Sprite[] cells, int row, Vector2 foot, Sprite rim = null)
+    {
+        // Cut like the hero: the root is at the waist, z makes them count from their feet.
+        var at = (Vector3)foot + new Vector3(0f, Root, -Root) * People;
+        var who = TownBuilder.Stand(parent, name, cells[row * 3], at, new(-0.2f, -0.2f + Root, 0.2f, Root));
+        var idle = who.gameObject.AddComponent<GuardIdle>();
+        idle.body = who.Find("Sprite").GetComponent<SpriteRenderer>();
+        (idle.stand, idle.breath, idle.blink) = (cells[row * 3], cells[row * 3 + 1], cells[row * 3 + 2]);
+        if (rim != null) TownBuilder.Picture(who, "Rim", rim, at, Standing, 1);
+        who.localScale = new Vector3(People, People, 1f);
+        return who;
+    }
+
+    static Sprite[] Bram => TownBuilder.Cells("People/Guard3_Old");
+
+    static void Target(Transform on, string id, float over)
+    {
+        var t = on.gameObject.AddComponent<QuestTarget>();
+        t.id = id;
+        t.offset = new Vector2(0f, over);
+    }
+
+    // ------------------------------------------------------------ in town: the yard and the ways
+
+    internal static void InTown(Transform town)
+    {
+        if (!File.Exists(Party + "Tilly.png")) return;
+        foreach (var name in new[] { "RankUnconfirmed", "Door_Gate" })
+        {
+            var old = town.Find(name);
+            if (old != null) Object.DestroyImmediate(old.gameObject);
+        }
+        Vector2 Yard(float x, float y) => new(x, TownBuilder.H - y);
+        var root = TownBuilder.Group(town, "RankUnconfirmed");
+        var scene = root.gameObject.AddComponent<RankMeetScene>();
+        var party = TownBuilder.Group(root, "Party");
+        var elda = Person(party, "Elda", Sheet(Party + "Elda_Armour.png"), 0, Yard(9.6f, 26.4f));
+        Target(elda, "PartyElda", 1.9f);
+        Person(party, "Tilly", Sheet(Party + "Tilly.png"), 1, Yard(10.95f, 27.1f));
+        Person(party, "Bram", Bram, 1, Yard(9.75f, 28.05f));
+        var lantern = TownBuilder.Lamp(party.Find("Bram"), "Lantern", party.Find("Bram").position + new Vector3(-0.09f, -0.24f) * People, 0.9f, 0.5f);
+        var lit = town.GetComponent<Town>();
+        lit.nightLights = lit.nightLights.Where(g => g != null).Append(lantern.gameObject).ToArray(); // the old one of an earlier run is gone
+        lantern.gameObject.SetActive(false);
+        EditorUtility.SetDirty(lit);
+        scene.party = party.gameObject;
+        scene.guard = town.Find("People/Guard3_Old").gameObject;
+        scene.heStands = His(Yard(8.25f, 27.15f));
+        scene.around = His(Yard(8.25f, 25.2f));
+        scene.near = Rect.MinMaxRect(5f, TownBuilder.H - 30f, 14f, TownBuilder.H - 23.8f);
+
+        // Down against the closed gate: the way to the gate place once he has been there.
+        var door = TownBuilder.Group(town, "Door_Gate").gameObject.AddComponent<Door>();
+        door.transform.position = Yard(9.5f, 28.4f);
+        door.zone = Zone;
+        door.arriveAt = "Door_Road";
+        door.step = new Rect(Yard(8.6f, 28.8f), new Vector2(1.8f, 0.8f));
+        door.way = Vector2.down;
+        door.arriveSpot = His(Yard(9.6f, 27.2f));
+        door.opensWith = RankStory.Met;
+        door.quiet = true;
+    }
+
+    // ------------------------------------------------------------ Elda's shop: the notice
+
+    internal static void InShop(Transform shop)
+    {
+        if (!File.Exists(LargeNotice)) return;
+        var old = shop.Find("RankNotice");
+        if (old != null) Object.DestroyImmediate(old.gameObject);
+        var story = shop.GetComponentInChildren<EldaShopScene>(true);
+        var root = TownBuilder.Group(shop, "RankNotice");
+        var scene = root.gameObject.AddComponent<RankNoticeScene>();
+        // Where the old notice hung.
+        scene.notice = TownBuilder.Picture(root, "Paper", story.notice.sprite, story.notice.transform.position, Under, 1);
+        Target(scene.notice.transform, "RankNotice", 0.75f);
+        scene.reach = story.noticeReach;
+        scene.elda = story.elda.gameObject;
+        scene.large = One(LargeNotice);
+    }
+
+    // ------------------------------------------------------------ the gate place
+
+    static void GateZone()
+    {
+        string path = Scenes + Zone + ".unity";
+        if (!File.Exists(path))
+        {
+            var fresh = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            EditorSceneManager.SaveScene(fresh, path);
+            EditorSceneManager.CloseScene(fresh, true);
+        }
+        if (EditorBuildSettings.scenes.All(s => s.path != path))
+            EditorBuildSettings.scenes = EditorBuildSettings.scenes.Append(new EditorBuildSettingsScene(path, true)).ToArray();
+        MapSorting.InScene(path, scene =>
+        {
+            foreach (var old in scene.GetRootGameObjects()) Object.DestroyImmediate(old);
+            var root = new GameObject(Zone).transform;
+            SceneManager.MoveGameObjectToScene(root.gameObject, scene);
+            Fill(scene, root);
+        });
+    }
+
+    static void Fill(Scene scene, Transform root)
+    {
+        var edges = root.gameObject.AddComponent<ZoneLimits>();
+        edges.area = new Rect(0f, 0f, 20f, H);
+        edges.lostThings = At(10f, 9f);
+        edges.heroSize = People;
+
+        var town = root.gameObject.AddComponent<Town>();
+        town.sky = DungeonBuilder.NewLight(root, "Sun", Vector2.zero, MapLook.SunColor, 1f, Light2D.LightType.Global);
+        DungeonBuilder.SetLayers(town.sky, SortingLayer.layers);
+        town.dayColor = MapLook.SunColor;
+        var (day, night) = MapLook.Filters();
+        town.look = MapLook.Look(scene, day, night);
+        MapLook.ThingsForTown(town.look);
+
+        var flat = TownBuilder.Group(root, "Pictures");
+        TownBuilder.Picture(flat, "Ground", One(Art + "Gate_Place_Ground.png"), At(0f, 0f), "Default", -100);
+        TownBuilder.Picture(flat, "Cracks", One(Art + "Gate_Ground.png"), At(10f, 6.35f), "Default", -95);
+        town.shadows = TownBuilder.Picture(flat, "Shadows", One(Art + "Gate_Place_Shadows.png"), At(0f, 0f), "Default", -90);
+
+        var line = TownBuilder.Group(root, "Edge").gameObject.AddComponent<EdgeCollider2D>();
+        var points = Enumerable.Range(0, Edge.Length / 2).Select(i => (Vector2)At(Edge[i * 2], Edge[i * 2 + 1])).ToList();
+        points.Add(points[0]);
+        line.points = points.ToArray();
+        line.edgeRadius = 0.05f;
+
+        var things = TownBuilder.Group(root, "Things");
+        foreach (var (picture, half, up, feet) in Pieces)
+        {
+            var sprite = One((File.Exists(Art + picture + ".png") ? Art : Town_) + picture + ".png");
+            foreach (var foot in feet.Split(';').Select(f => f.Split(',')))
+            {
+                float Number(int i) => float.Parse(foot[i], System.Globalization.CultureInfo.InvariantCulture);
+                var thing = TownBuilder.Stand(things, picture, sprite, At(Number(0), Number(1)), new Vector4(-half, -up, half, 0f));
+                thing.Find("Sprite").GetComponent<SpriteRenderer>().flipX = foot.Length > 2;
+            }
+        }
+
+        // The gate: everything that stands in Ashford, with the light in the cracks instead of in the paving.
+        var at = TownBuilder.Group(root, "Gate");
+        at.position = At(10f, 6.2f);
+        var gate = TownBuilder.Aura(at, town);
+        var glow = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/VFX/PlainGlow.mat");
+        gate.joints = Enumerable.Range(1, 3).Select(i =>
+        {
+            var j = TownBuilder.Picture(gate.moving.transform, "Cracks_" + i, One(Art + "Gate_Crack_Light_" + i + ".png"), At(10f, 6.35f), Under, 3);
+            j.sharedMaterial = glow;
+            return j;
+        }).ToArray();
+        Target(at, "MagicGate", 3.2f);
+
+        // The four. Hero 8.95,8.75 looking up.
+        var people = TownBuilder.Group(root, "Party");
+        var elda = Person(people, "Elda", Sheet(Party + "Elda_Armour.png"), 3, At(10.75f, 8.6f), One(Party + "Elda_Gate_Rim.png"));
+        var tilly = Person(people, "Tilly", Sheet(Party + "Tilly.png"), 2, At(7.35f, 8f), One(Party + "Tilly_Gate_Rim.png"));
+        var bram = Person(people, "Bram", Bram, 1, At(12.6f, 8.05f), One(Party + "Bram_Gate_Rim.png"));
+        gate.watchers = new[] { elda, tilly, bram }.Select(who =>
+        {
+            var rim = who.Find("Rim").GetComponent<SpriteRenderer>();
+            rim.sharedMaterial = glow;
+            return new GateAura.Watcher { body = who.Find("Sprite").GetComponent<SpriteRenderer>(), rim = rim };
+        }).ToArray();
+        var lantern = TownBuilder.Lamp(bram, "Lantern", bram.position + new Vector3(-0.09f, -0.24f) * People, 0.9f, 0.5f);
+        town.nightLights = new[] { lantern.gameObject };
+        lantern.gameObject.SetActive(false);
+
+        var story = TownBuilder.Group(root, "Story").gameObject.AddComponent<RankGatePlace>();
+        story.elda = elda.gameObject;
+        story.hisPlace = His(At(8.95f, 8.75f));
+        story.hisRim = TownBuilder.Picture(story.transform, "HisRim", One(Party + HisRim + ".png"), story.hisPlace, Standing, 50);
+        story.hisRim.sharedMaterial = glow;
+        story.hisRim.color = new Color(0.69f, 0.84f, 0.91f, 0.3f);
+
+        var spawn = TownBuilder.Group(root, "SpawnPoint");
+        spawn.tag = "RespawnPoint";
+        spawn.position = story.hisPlace;
+
+        // The road out, down: into the yard of Ashford.
+        var door = TownBuilder.Group(root, "Door_Road").gameObject.AddComponent<Door>();
+        door.transform.position = At(9.2f, 19.75f);
+        door.zone = "Village";
+        door.arriveAt = "Door_Gate";
+        door.step = new Rect(At(7.7f, 20.2f), new Vector2(3f, 0.7f));
+        door.way = Vector2.down;
+        door.arriveSpot = His(At(9.3f, 17.9f));
+        door.quiet = true;
+    }
+}

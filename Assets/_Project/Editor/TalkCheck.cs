@@ -92,6 +92,8 @@ public class TalkCheck : AssetPostprocessor
         {
             foreach (var line in talk.lines)
             {
+                if (line.listens != "" && !talk.lines.Exists(o => !o.person.IsHero && Talks.FaceOf(o.person, line.listens) != null))
+                    Errors.Add(At(talk.file, line.source) + $"nobody in {talk.id} has the face \"{line.listens}\" (@listener)");
                 foreach (string face in new[] { line.face, line.before })
                     if (face != "" && !(line.person.faces != null && faces.TryGetValue(line.person.faces, out var known) && known.Contains(line.person.faces + "_" + face)))
                         Errors.Add(At(talk.file, line.source) + $"no face \"{face}\" for {line.person.id}");

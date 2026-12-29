@@ -172,6 +172,11 @@ public static class TalkParser
             case "before" when last != null && gap > 0 && value.Split(' ') is { Length: 2 } two && float.TryParse(two[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float beat) && beat > 0f:
                 (last.before, last.beat) = (two[0], beat);
                 break;
+            case "listener" when last != null && gap > 0 && last.person.IsHero && value.Split(' ') is { Length: <= 2 } face:
+                float shows = 0f;
+                if (face.Length == 2 && !(float.TryParse(face[1], NumberStyles.Float, CultureInfo.InvariantCulture, out shows) && shows > 0f)) goto default;
+                (last.listens, last.glare) = (face[0], shows);
+                break;
             case "askname" when last != null && value == "": last.askName = true; break;
             case "label" when Word.IsMatch(value) && value != End:
                 if (!talk.labels.TryAdd(value, talk.steps.Count)) bad($"label {value} is there twice", 0);
@@ -197,7 +202,7 @@ public static class TalkParser
             if (line.IsThought && !line.text.EndsWith(")")) bad("a thought needs its closing bracket", line.source);
             if (line.choices.Count == 0) continue;
             if (line.askName) bad("choices and @askname can't stand under the same line", line.source);
-            if (line.choices.Count is < 2 or > 4) bad("2 to 4 choices, not " + line.choices.Count, line.source);
+            if (line.choices.Count > 4) bad("1 to 4 choices, not " + line.choices.Count, line.source);
             if (line.choices.TrueForAll(c => c.when != null)) bad("one choice must be there always, without \"when\"", line.source);
             foreach (var choice in line.choices.Where(c => !Known(c.goTo)))
             {

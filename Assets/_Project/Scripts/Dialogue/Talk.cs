@@ -45,6 +45,8 @@ public class TalkLine
     public string before = "";          // this face first, without words,
     public float beat;                  // for so many seconds
     public bool askName;                // the player types the hero's name after this line
+    public string listens = "";         // while he says it, the one who listens wears this face, in one frame
+    public float glare;                 // above 0: and is not dimmed, and the line stays at least this long
     public readonly List<TalkChoice> choices = new();
     public int source;
 

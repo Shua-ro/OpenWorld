@@ -1,0 +1,10 @@
+# Rank Unconfirmed: Rank_Unconfirmed_Draft.md
+place: Elda's shop
+time: The morning after the inn
+
+== Notice
+You wonder: You're going yourself?
+Elda determined: I will not sign for a gate I have not seen.
+- Accept -> Yes; set RankUnconfirmed_Accepted
+@label Yes
+Elda polite_smile: Good. The gate, then. Do not make me wait.

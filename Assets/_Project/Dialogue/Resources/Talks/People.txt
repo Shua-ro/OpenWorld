@@ -5,6 +5,9 @@ You | faces Swordsman | sound Hero | colour 96C8F0
 Elda | faces Elda | sound Elda | colour F6A0B0
 Bertram | faces Bertram | sound Other | colour D8B48C
 Innkeeper | faces Innkeeper | sound Other | colour C9B49A
+BramGuard | shows Guard | faces Bram | sound Other | colour A99BD0
+Bram | faces Bram | sound Other | colour A99BD0
+Tilly | faces Tilly | sound Other | colour B8D690
 Guard
 Stone | silent
 Narrator | shows nothing | silent

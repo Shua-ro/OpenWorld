@@ -1,0 +1,18 @@
+# Rank Unconfirmed: Rank_Unconfirmed_Draft.md
+place: Before the Castle Gate
+time: The morning after the inn
+
+== Meet
+BramGuard firm: You're the one who brought the cap back. Name's Bram. I'm not sending another man in without me.
+Tilly proud: Tilly, E Rank. No stones means no work, so here I am.
+Bram calm: And you?
+You serious: {name}.
+Elda armour_quiet: ...{name}.
+Tilly surprised: You didn't know? Miss Mara, he slept in your shop.
+Elda armour_dry: He did not offer it.
+You deadpan: You never asked, El...
+@listener armour_glare 1
+You frozen_smile: ...Everyone ready?
+@listener armour_smile
+Bram puzzled: Who's El?
+Elda armour_smile: Nobody. Shall we go?

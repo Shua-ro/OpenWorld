@@ -37,7 +37,8 @@ Write `{name}` for the hero's name. The first colon ends the name part; colons i
 | `@set Flag` | sets a story flag |
 | `@askname` | under a line: the player types his name |
 | `@before hidden_turned 1.4` | under a line: first this face of the speaker, without words, for 1.4 s |
-| `- Words. -> Label; set Flag; when CONDITION` | a choice, 2 to 4 right under a line. `set` and `when` only if needed. `-> end` closes |
+| `@listener armour_glare 1` | under a line of the hero: while he says it, the other one wears this face, changed in one frame. With seconds: not dimmed, and the line stays at least that long |
+| `- Words. -> Label; set Flag; when CONDITION` | a choice, 1 to 4 right under a line. `set` and `when` only if needed. `-> end` closes |
 | `@label Yes`, `@goto Yes`, `@goto Yes when CONDITION`, `@end` | jumps inside the talk |
 
 CONDITION: `Flag`, `not Flag`, `Elda >= 20` or `Elda < 20` (affinity). A choice gives affinity by setting a flag that stands in her `AffinityData` rewards.

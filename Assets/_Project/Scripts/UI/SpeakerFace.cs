@@ -45,6 +45,17 @@ public class SpeakerFace : MonoBehaviour
         if (fresh && shade != null) Alpha(shade, shadeGoal);
     }
 
+    /// <summary>A listener's face that changes in one frame. bright: not dimmed, so that it can be seen.</summary>
+    public void Snap(Sprite picture, bool bright)
+    {
+        gameObject.SetActive(true);
+        Alpha(old, 0f);
+        Put(face, picture);
+        face.color = Color.white;
+        shadeGoal = bright ? 0f : ListenerShade;
+        if (shade != null) Alpha(shade, shadeGoal);
+    }
+
     public void Tick(float dt)
     {
         if (old.color.a > 0f) Alpha(old, Mathf.MoveTowards(old.color.a, 0f, dt / FadeTime));

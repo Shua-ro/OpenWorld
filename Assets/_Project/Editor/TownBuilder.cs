@@ -128,9 +128,7 @@ public static class TownBuilder
     static void Build()
     {
         Import();
-        unlit = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
-        glow = Mat("Assets/_Project/Art/VFX/PlainGlow.mat", "OpenWorld/PlainGlow");
-        dim = Mat("Assets/_Project/Art/VFX/GroundDim.mat", "OpenWorld/GroundDim");
+        Materials();
         atNight = new List<GameObject>();
 
         MapSorting.InScene(ScenePath, scene =>
@@ -175,6 +173,13 @@ public static class TownBuilder
         Minimap();
         AssetDatabase.SaveAssets();
         Debug.Log("[Ashford] Built.");
+    }
+
+    internal static void Materials()
+    {
+        unlit = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
+        glow = Mat("Assets/_Project/Art/VFX/PlainGlow.mat", "OpenWorld/PlainGlow");
+        dim = Mat("Assets/_Project/Art/VFX/GroundDim.mat", "OpenWorld/GroundDim");
     }
 
     static void Pictures(Transform parent, Town town)
@@ -341,10 +346,35 @@ public static class TownBuilder
     static void Portal(Transform parent, Town town, Light2D lamp, SpriteRenderer lampGlass)
     {
         parent.position = At(Gate);
-        var a = parent.gameObject.AddComponent<GateAura>();
-        a.town = town;
+        var a = Aura(parent, town);
         a.lamp = lamp;
         a.lampGlass = lampGlass;
+        var moving = a.moving.transform;
+        a.joints = new[] { At(3.313f, 12.531f), At(3.313f, 12.609f), At(3.234f, 12.188f) }.Select((at, i) =>
+        {
+            var j = Picture(moving, "Joints_" + (i + 1), Pic("Gate/Aura_Joints_Ashford_" + (i + 1)), at, Under, 3);
+            // Exactly on the painted joints: the picture's corner on a whole pixel.
+            Vector2 corner = (Vector2)at - j.sprite.rect.size / 64f;
+            j.transform.position = new Vector3(Mathf.Round(corner.x * 32f) / 32f, Mathf.Round(corner.y * 32f) / 32f) + (Vector3)(j.sprite.rect.size / 64f);
+            j.sharedMaterial = glow;
+            return j;
+        }).ToArray();
+        a.watchers = new[] { "Guard1_Moustache", "Guard2_Young" }.Select(name =>
+        {
+            var guard = parent.parent.Find("People/" + name);
+            var rim = Picture(guard, "Rim", Pic("Gate/" + name + "_Rim"), guard.position, Standing, 1);
+            rim.sharedMaterial = glow;
+            return new GateAura.Watcher { body = guard.Find("Sprite").GetComponent<SpriteRenderer>(), rim = rim };
+        }).ToArray();
+
+    }
+
+    /// <summary>A white gate standing open at parent's place, without the light in the ground's joints and without watchers: the caller gives both.
+    /// Also used by <see cref="RankBuilder"/>.</summary>
+    internal static GateAura Aura(Transform parent, Town town)
+    {
+        var a = parent.gameObject.AddComponent<GateAura>();
+        a.town = town;
         a.idle = Cells("Gate/Portal_E").Skip(28).Take(48).ToArray();
         a.portal = Stand(parent, "Portal_E", a.idle[0], parent.position, new(-1.25f, -0.6f, 1.25f, 0)).Find("Sprite").GetComponent<SpriteRenderer>();
         a.portal.sharedMaterial = unlit; // keeps its own colours at night
@@ -357,15 +387,6 @@ public static class TownBuilder
         a.lightCells = Cells("Gate/Aura_Light");
         a.lightRings = Picture(moving, "Light", a.lightCells[0], parent.position, Under, 2);
         a.lightRings.sharedMaterial = glow;
-        a.joints = new[] { At(3.313f, 12.531f), At(3.313f, 12.609f), At(3.234f, 12.188f) }.Select((at, i) =>
-        {
-            var j = Picture(moving, "Joints_" + (i + 1), Pic("Gate/Aura_Joints_Ashford_" + (i + 1)), at, Under, 3);
-            // Exactly on the painted joints: the picture's corner on a whole pixel.
-            Vector2 corner = (Vector2)at - j.sprite.rect.size / 64f;
-            j.transform.position = new Vector3(Mathf.Round(corner.x * 32f) / 32f, Mathf.Round(corner.y * 32f) / 32f) + (Vector3)(j.sprite.rect.size / 64f);
-            j.sharedMaterial = glow;
-            return j;
-        }).ToArray();
         a.mistCells = Cells("Gate/Aura_Mist");
         a.mist = Picture(moving, "Mist", a.mistCells[0], parent.position, Under, 8);
         a.mist.sharedMaterial = unlit;
@@ -397,20 +418,13 @@ public static class TownBuilder
             return new GateAura.Stone { at = at, height = s.height, phase = s.phase, body = body, shadow = dark };
         }).ToArray();
 
-        a.watchers = new[] { "Guard1_Moustache", "Guard2_Young" }.Select(name =>
-        {
-            var guard = parent.parent.Find("People/" + name);
-            var rim = Picture(guard, "Rim", Pic("Gate/" + name + "_Rim"), guard.position, Standing, 1);
-            rim.sharedMaterial = glow;
-            return new GateAura.Watcher { body = guard.Find("Sprite").GetComponent<SpriteRenderer>(), rim = rim };
-        }).ToArray();
-
         // Cold light on whoever comes near. Not on the ground: that has the pictures above.
         a.coldLight = DungeonBuilder.NewLight(moving, "ColdLight", parent.position, a.cold, 0.4f, Light2D.LightType.Point);
         a.coldLight.pointLightInnerRadius = 0f;
         a.coldLight.pointLightOuterRadius = 4f;
         a.coldLight.falloffIntensity = 0.5f;
         DungeonBuilder.SetLayers(a.coldLight, SortingLayer.layers.Where(l => l.name == Standing));
+        return a;
     }
 
     // ------------------------------------------------------------ walls: everything that is not walkable
@@ -554,7 +568,7 @@ public static class TownBuilder
         return r;
     }
 
-    static Light2D Lamp(Transform parent, string name, Vector3 at, float reach, float strength)
+    internal static Light2D Lamp(Transform parent, string name, Vector3 at, float reach, float strength)
     {
         var l = DungeonBuilder.NewLight(parent, name, at, Lamplight, strength * 1.5f, Light2D.LightType.Point);
         l.pointLightInnerRadius = 0f;

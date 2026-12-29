@@ -41,12 +41,12 @@ Ashford_5_Skip | Narrator | 1 | skip text
 Ashford_6_Hour | Narrator | 1 | dark
 Ashford_6_Asleep | Elda, You | 4 | dark
 Ashford_6_Heard | Elda, You | 5 | dark
-Ashford_6_Miss | Elda, You | 10 | dark
+Ashford_6_Miss | Elda, You | 13 | dark
 Ashford_6_Skip | Narrator | 1 | skip text
 Ashford_6_Morning | You, Elda | 2 |
 
 ## Ashford_8: Elda's shop, then the gate of Ashford. The morning: she takes the sword. Then in front of the gate
-Ashford_8_Sword | You, Elda | 5 |
+Ashford_8_Sword | You, Elda | 7 |
 Ashford_8_Gate | You, Elda | 5 |
 Ashford_8_Skip | Narrator | 1 | skip text
 Ashford_8_Alone | You, Elda | 3 |
@@ -93,4 +93,15 @@ NineDays_2_Thanks | Guard | 1 |
 NineDays_3_PutOn | Elda, You | 3 |
 NineDays_3_Fit | You, Elda | 4 |
 NineDays_3_Thanks | You, Elda | 2 |
-NineDays_3_Buy | Elda | 1 |
+NineDays_3_Buy | Elda, You, Narrator | 6 |
+
+## PlaceToStay_1: The inn. The evening after Nine Days Late
+PlaceToStay_1_Ask | Innkeeper, You | 3 |
+PlaceToStay_1_Pay | You, Innkeeper | 8 |
+PlaceToStay_1_Sleep | You | 1 |
+
+## RankUnconfirmed_1: Elda's shop. The morning after the inn
+RankUnconfirmed_1_Notice | You, Elda | 3 | choices, sets RankUnconfirmed_Accepted
+
+## RankUnconfirmed_2: Before the Castle Gate. The morning after the inn
+RankUnconfirmed_2_Meet | BramGuard, Tilly, Bram, You, Elda | 11 |
