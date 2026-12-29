@@ -154,6 +154,9 @@ public class GiantSlime : MonoBehaviour
         yield return new WaitForSeconds(wakeTime);
         yield return Roar();
 
+        // Until the wave lesson is learned he opens with these, while the hero remembers; then the leap with the wave, before any new phase.
+        lesson.Remember();
+        var opening = new Queue<Attack>(new[] { Attack.Volley, Attack.Rush });
         var bag = new List<Attack>();
         Attack? last = null;
         while (true)
@@ -161,7 +164,7 @@ public class GiantSlime : MonoBehaviour
             Loop(Idle, 6f);
             yield return new WaitForSeconds(pause);
 
-            if (phase < PhaseNow)
+            if (phase < PhaseNow && !WaveLesson.Due)
             {
                 phase++; // one at a time, however hard he was hit
                 yield return NextPhase();
@@ -177,8 +180,13 @@ public class GiantSlime : MonoBehaviour
                 if (phase >= 1) bag.Add(Attack.Geysers);
                 if (phase >= 2) bag.Add(Attack.Spiral);
             }
-            Attack pick = last.HasValue ? bag[Random.Range(0, bag.Count)] : phase == 0 ? Attack.Leap : phase == 1 ? Attack.Geysers : Attack.Spiral;
-            if (pick == last) pick = bag.Find(b => b != last);
+            Attack pick;
+            if (WaveLesson.Due) pick = opening.Count > 0 ? opening.Dequeue() : Attack.Leap;
+            else
+            {
+                pick = last.HasValue ? bag[Random.Range(0, bag.Count)] : phase == 0 ? Attack.Leap : phase == 1 ? Attack.Geysers : Attack.Spiral;
+                if (pick == last) pick = bag.Find(b => b != last);
+            }
             bag.Remove(pick);
             last = pick;
 
@@ -201,6 +209,8 @@ public class GiantSlime : MonoBehaviour
             }
             Loop(Tired, 4f);
             yield return new WaitForSeconds(rest);
+            // The attacks were faster than the lines: he stays tired, the wave waits.
+            while (WaveLesson.Due && opening.Count == 0 && !lesson.Remembered) yield return null;
         }
     }
 

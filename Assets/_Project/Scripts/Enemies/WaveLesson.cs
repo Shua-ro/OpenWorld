@@ -4,16 +4,18 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Once in a game, at Old Gulper's first wave: the player loses control as the wave starts, and just before it reaches the hero everything
-/// stands still. He remembers how players of the old game got past it; only then the dash works, and the fight goes on when the player
-/// dashes through it. That one dash always works. GiantSlime says when (<see cref="TakeControl"/> as the wave starts, <see cref="Begin"/>
-/// as it is near) and lands far enough away as long as the lesson is <see cref="Due"/>. It is over with the dash, not before:
-/// dying or quitting earlier brings it again.
+/// Once in a game, at Old Gulper's first wave. Before it, over his first attacks, the hero remembers the players of the old game who never got
+/// past it (<see cref="Remember"/>: the fight goes on, nothing waits). Then the player loses control as the wave starts, and just before it reaches
+/// the hero everything stands still while he says the last of it; the dash works at once, and the fight goes on when the player dashes through it.
+/// That one dash always works. GiantSlime says when (<see cref="TakeControl"/> as the wave starts, <see cref="Begin"/> as it is near), keeps the
+/// wave back until <see cref="Remembered"/> and lands far enough away as long as the lesson is <see cref="Due"/>. It is over with the dash, not
+/// before: dying or quitting earlier brings it again.
 /// </summary>
 public class WaveLesson : MonoBehaviour
 {
     const string Learned = "Ashford_WaveLesson";
-    const float Between = 0.35f, WithoutVoice = 2.5f; // seconds after a thought, and for one without a recording
+    const int Before = 2;                             // lines over the fight; the one after them is for the frozen moment
+    const float Between = 0.35f;                      // seconds after a thought
     const float After = 0.5f;                         // from the dash to "Still works."
     const float TimeToSee = 0.25f;                    // a dash pressed sooner after the tip came was meant for before
     const float LongestWait = 2f;                     // without control before it stops; the wave needs about half a second
@@ -32,7 +34,7 @@ public class WaveLesson : MonoBehaviour
 
     float waiting; // seconds left of Coming
     bool held;  // the pause menu is open: the voice waits
-    bool told;  // the thoughts are over
+    bool remembering; // the lines over the fight are on their way
     float asked; // seconds the tip has been on the screen
     readonly List<SpriteRenderer> arrow = new();
 
@@ -46,6 +48,51 @@ public class WaveLesson : MonoBehaviour
                 && hero.Movement.SkillSpeed == 1f && !hero.Movement.Spinning // a tome
                 && !GamePause.IsPaused && !StoryScene.Running && !Zones.Travelling && !RespawnManager.IsDying;
         }
+    }
+
+    /// <summary>The lines over the fight are over: the wave may come.</summary>
+    public bool Remembered { get; private set; }
+
+    /// <summary>The first lines, with subtitles, while he fights. They begin when what he said as the fight began is over.</summary>
+    public void Remember()
+    {
+        if (Due) StartCoroutine(Remembering());
+    }
+
+    IEnumerator Remembering()
+    {
+        remembering = true;
+        Talks.Prepare("Ashford_10");
+        yield return Silence(0f);
+        for (int i = 0; i < Before; i++)
+        {
+            if (Lost) break;
+            Subtitle.Say(Talks.Get("Ashford_10_Wave"), i);
+            yield return Silence(Between);
+        }
+        remembering = false;
+        Remembered = true;
+    }
+
+    static bool Lost => RespawnManager.IsDying || Player.Instance == null || Player.Instance.Health.IsDead;
+
+    // Until nobody speaks any more, and so many seconds more. The pause menu holds the voice and the count. His death ends the line.
+    IEnumerator Silence(float then)
+    {
+        for (float left = then; held || Subtitle.Showing || left > 0f; )
+        {
+            if (Lost) { Subtitle.Clear(); yield break; }
+            HoldForMenu();
+            if (!held && !Subtitle.Showing) left -= Time.deltaTime;
+            yield return null;
+        }
+    }
+
+    void HoldForMenu()
+    {
+        if (held == GameMenu.IsOpen) return;
+        held = GameMenu.IsOpen;
+        Sfx.HoldVoice(held);
     }
 
     /// <summary>Whatever he is doing ends, and he can do nothing until <see cref="Begin"/>.</summary>
@@ -75,25 +122,20 @@ public class WaveLesson : MonoBehaviour
     {
         Frozen = true;
         Coming = false;
-        told = held = false;
+        held = false;
         asked = 0f;
         GamePause.Request(this);
         Sfx.Quiet(true);
-        Talks.Prepare("Ashford_10");
-        StartCoroutine(Thoughts());
+        Subtitle.Say(Talks.Get("Ashford_10_Wave"), Before); // the voice goes on over the dash
 
         while (true)
         {
-            if (held != GameMenu.IsOpen)
-            {
-                held = GameMenu.IsOpen;
-                Sfx.HoldVoice(held);
-            }
+            HoldForMenu();
             if (!held && asked > TimeToSee && GameInput.DashPressed) break;
-            if (told && !held) TipBox.Show(new[] { GameInput.DashKey }, "Dash through it!");
+            if (!held) TipBox.Show(new[] { GameInput.DashKey }, "Dash through it!");
             else TipBox.Hide();
-            if (told && !held) asked += Time.unscaledDeltaTime;
-            if (told) Point(boss, unlit);
+            if (!held) asked += Time.unscaledDeltaTime;
+            Point(boss, unlit);
             yield return null;
         }
 
@@ -104,22 +146,8 @@ public class WaveLesson : MonoBehaviour
         hero.Movement.DashThrough(wave - (Vector2)hero.transform.position);
 
         yield return new WaitForSeconds(After);
-        if (!hero.Health.IsDead) Subtitle.Say(Talks.Get("Ashford_10_Through"), 0);
-    }
-
-    IEnumerator Thoughts()
-    {
-        while (held || Sfx.Speaking) yield return null; // what he said as the fight began
-        var talk = Talks.Get("Ashford_10_Wave");
-        for (int i = 0; i < talk?.lines.Count; i++)
-        {
-            Subtitle.Say(talk, i);
-            float left = Sfx.Recording(talk.id, i) == null ? WithoutVoice : 0f;
-            for (; held || Sfx.Speaking || left > 0f; left -= held ? 0f : Time.unscaledDeltaTime) yield return null;
-            for (left = Between; left > 0f; left -= held ? 0f : Time.unscaledDeltaTime) yield return null;
-        }
-        Subtitle.Clear();
-        told = true;
+        yield return Silence(0f); // not over the end of his line
+        if (!Lost) Subtitle.Say(Talks.Get("Ashford_10_Through"), 0);
     }
 
     // Also when the boss or the zone goes away in the middle.
@@ -130,13 +158,17 @@ public class WaveLesson : MonoBehaviour
         Coming = false;
         if (!Frozen) return;
         Frozen = false;
-        Subtitle.Clear();
         TipBox.Hide();
         Sfx.Quiet(false);
         GamePause.Release(this);
     }
 
-    void OnDisable() => GoOn();
+    void OnDisable()
+    {
+        if (remembering || Frozen) Subtitle.Clear();
+        remembering = false;
+        GoOn();
+    }
 
     // ------------------------------------------------------------ the arrow, on the floor from him to the boss
 
