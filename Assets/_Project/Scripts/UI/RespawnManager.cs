@@ -17,7 +17,7 @@ public class RespawnManager : MonoBehaviour
     public static bool IsDying { get; private set; }
 
     /// <summary>A death here ends the visit: the boss room's retry is for the story only.</summary>
-    public static bool SendsHome => Zones.Current == Zones.Dungeon && StoryFlags.Has(BossRoom.FirstBoss);
+    public static bool SendsHome => Zones.Current == Zones.Dungeon && StoryFlags.Has(BossRoom.FirstBoss) && !GuardCap.Keeps(Zones.Current);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => IsDying = false;

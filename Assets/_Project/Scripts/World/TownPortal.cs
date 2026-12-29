@@ -211,6 +211,7 @@ public class TownPortal : MonoBehaviour, IClickable
     static string Refusal()
     {
         if (BossRoom.Fight != null) return "Not during a boss fight";
+        if (GuardCap.Keeps(Zones.Current)) return GuardCap.SearchFirst;
         if (IsTown(Zones.Current)) return "You are already in " + Zones.NameOf(Town);
         if (Zones.Current == "DGrade" && (Story.IsDue("Ashford_Inside") || Story.IsDue("Ashford_BossDoor"))) return "Not while Elda is waiting";
         return null;
@@ -283,6 +284,7 @@ public class TownPortal : MonoBehaviour, IClickable
             else goingBack = false;
             return;
         }
+        if (GuardCap.Keeps(Zones.Current)) { Say(GuardCap.SearchFirst); return; } // a portal he opened before the fight
         var trip = new PortalTrip { zone = Zones.Current, at = castFrom, door = view.transform.position };
         trip.gone.AddRange(goneBefore);
         trip.gone.AddRange(here.Where(h => IsGone(h.Value)).Select(h => h.Key));
