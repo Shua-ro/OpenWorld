@@ -8,7 +8,8 @@ using UnityEngine.UI;
 /// <summary>
 /// The list on the right, a bit above the middle of the screen: what the player has to do. It only shows what <see cref="Quests"/> says and makes itself.
 /// A new quest slides in; a step that is done lights up, then the next one slides in. What changes while the list can't be seen
-/// is simply right when it comes back. It has a canvas of its own, because in Ashford's first scene he walks without the HUD.
+/// is simply right when it comes back. Only a quest that has just started (<see cref="Quests.IsNew"/>) waits until he is free to look:
+/// then it slides in and a <see cref="QuestGlint"/> runs over its title, several one after the other. It has a canvas of its own, because in Ashford's first scene he walks without the HUD.
 /// Sounds for a new or finished quest belong to the events of Quests, not here.
 /// </summary>
 public class QuestTracker : MonoBehaviour
@@ -17,6 +18,7 @@ public class QuestTracker : MonoBehaviour
     const float Side = 6f, Under = 6f, Wide = 190f, FadeOver = 60f, Between = 7f, Slide = 20f; // canvas pixels
     const float Bottom = 60f;                                              // stays free for the hotbar
     const float FadeTime = 0.2f, SlideTime = 0.3f, DoneTime = 1.1f, PulseTime = 0.8f;
+    const float GlintGap = 0.25f; // a breath before each glint
     const float LastLook = 1.8f; // so long it may still be seen when a scene begins with the goal that was just done
     static readonly Color Gold = new Color32(255, 206, 92, 255), Ink = new Color32(245, 236, 226, 255), Dim = new Color32(178, 170, 166, 255),
         Bright = new Color32(255, 240, 140, 255), Done = new Color32(158, 222, 116, 255);
@@ -31,7 +33,8 @@ public class QuestTracker : MonoBehaviour
         public float height, y;
         public float shown, textShown = 1f; // 0 to 1
         public float lit, pulse;            // seconds left
-        public bool leaving, placed;
+        public bool leaving, placed, fits;
+        public QuestGlint glint;            // running now, or null
         public string portalKey; // written beside the step, or null
     }
 
@@ -42,7 +45,7 @@ public class QuestTracker : MonoBehaviour
     TMP_FontAsset font;
     Material outlined;
     MinimapUI minimap;
-    float lookUntil;
+    float lookUntil, glintWait;
 
     /// <summary>He can walk, so he may be told where to. Also when he can do nothing but walk and the HUD is away.</summary>
     public static bool PlayerIsFree =>
@@ -119,10 +122,35 @@ public class QuestTracker : MonoBehaviour
         if (font == null && !FindFont()) return;
         Place();
 
-        foreach (var now in Quests.Active)
-            if (!entries.Exists(e => e.quest == now.quest)) Add(now);
+        bool inFull = all.alpha >= 1f && PlayerIsFree && !ScreenFade.IsDark;
+        foreach (var now in Quests.Active) // a new one comes only where he can watch it come
+            if ((inFull || !Quests.IsNew(now.quest)) && !entries.Exists(e => e.quest == now.quest)) Add(now);
         for (int i = entries.Count - 1; i >= 0; i--) Move(entries[i], dt);
         Arrange(dt);
+        Glint(inFull, dt);
+    }
+
+    // One at a time, from the top. Cut off (a window, a talk), it runs again from the start later.
+    void Glint(bool inFull, float dt)
+    {
+        var running = entries.Find(e => e.glint != null);
+        if (running != null)
+        {
+            bool on = inFull && running.fits && !running.leaving;
+            if (on && running.glint.Step(dt)) return;
+            if (on) Quests.Seen(running.quest);
+            Destroy(running.glint.gameObject);
+            running.glint = null;
+            glintWait = GlintGap;
+            return;
+        }
+        Entry next = null;
+        if (inFull)
+            foreach (var e in entries) // the highest of those that stand ready
+                if (Quests.IsNew(e.quest) && e.fits && !e.leaving && e.shown >= 1f && (next == null || e.y < next.y)) next = e;
+        if (next == null) { glintWait = GlintGap; return; }
+        glintWait -= dt;
+        if (glintWait <= 0f) next.glint = QuestGlint.Make(next.root, next.title, Bright, Ink);
     }
 
     // ------------------------------------------------------------ one quest
@@ -172,7 +200,8 @@ public class QuestTracker : MonoBehaviour
         {
             var e = entries[i];
             var now = Quests.Find(e.quest);
-            if (now == null) { Destroy(e.root.gameObject); entries.RemoveAt(i); continue; }
+            // gone, or new and not yet shown: that one slides in again when he can watch
+            if (now == null || Quests.IsNew(e.quest)) { Destroy(e.root.gameObject); entries.RemoveAt(i); continue; }
             if (now.step != e.step || now.done != e.done || e.lit > 0f) Write(e, now.step, now.done);
             e.lit = e.pulse = 0f;
             e.leaving = false;
@@ -250,6 +279,7 @@ public class QuestTracker : MonoBehaviour
             e.y = e.placed ? Mathf.MoveTowards(e.y, y, dt * 160f) : y;
             e.placed = true;
             float shown = Mathf.SmoothStep(0f, 1f, e.shown);
+            e.fits = fits;
             e.group.alpha = fits ? shown : 0f;
             e.root.sizeDelta = new Vector2(Wide, e.height);
             e.root.anchoredPosition = new Vector2(Mathf.Round((1f - shown) * Slide), -Mathf.Round(e.y));

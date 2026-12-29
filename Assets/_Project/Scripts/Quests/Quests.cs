@@ -27,6 +27,7 @@ public static class Quests
 
     static QuestData[] all = Array.Empty<QuestData>();
     static List<Progress> active = new List<Progress>();
+    static readonly HashSet<QuestData> unseen = new HashSet<QuestData>();
 
     /// <summary>What he has to do now, the most important first.</summary>
     public static IReadOnlyList<Progress> Active => active;
@@ -38,13 +39,28 @@ public static class Quests
         GoalDone = StepDone = null;
         Loaded = null;
         doorsOf = null;
+        Watch();
+        QuestTracker.Make();
+    }
+
+    /// <summary>Reads the quests and follows the story flags from here on. The game does it by itself; the tests call it.</summary>
+    public static void Watch()
+    {
+        unseen.Clear();
         all = Resources.LoadAll<QuestData>("Quests").Where(q => q.steps.Length > 0)
             .OrderBy(q => q.kind).ThenBy(q => q.order).ThenBy(q => q.id, StringComparer.Ordinal).ToArray();
         active = Work();
-        StoryFlags.Changed += OnFlag; // StoryFlags has emptied its list before this
+        StoryFlags.Changed -= OnFlag;
+        StoryFlags.Changed += OnFlag;
+        StoryFlags.Loaded -= OnLoaded;
         StoryFlags.Loaded += OnLoaded;
-        QuestTracker.Make();
     }
+
+    /// <summary>It started during play and he has not been shown that yet. Never one that came with a loaded game, and not a next step.</summary>
+    public static bool IsNew(QuestData quest) => unseen.Contains(quest);
+
+    /// <summary>He has seen it come (the glint of the list has run).</summary>
+    public static void Seen(QuestData quest) => unseen.Remove(quest);
 
     public static Progress Find(QuestData quest) => active.Find(p => p.quest == quest);
 
@@ -77,6 +93,7 @@ public static class Quests
     static void OnLoaded()
     {
         active = Work();
+        unseen.Clear();
         Loaded?.Invoke();
     }
 
@@ -84,6 +101,9 @@ public static class Quests
     {
         var before = active;
         active = Work(); // first, so whoever is told sees how things are now
+        unseen.RemoveWhere(q => Find(q) == null);
+        foreach (var now in active)
+            if (!before.Exists(p => p.quest == now.quest)) unseen.Add(now.quest);
         foreach (var was in before)
         {
             var now = Find(was.quest);
