@@ -9,9 +9,10 @@ Innkeeper calm: Five bronze a night.
 
 == Pay
 You tired: Here.
-Innkeeper curious: You're him, aren't you? Walked in with a dead man's cap.
+Innkeeper curious: You're the one who brought the guard's cap back, aren't you?
 You deadpan: News travels fast.
-Innkeeper smile: It's a small square. They say Miss Mara's writing a new notice. Tore up three already.
+Innkeeper smile: Small town. They say Miss Mara is writing a new gate notice. She's torn up three already.
+Innkeeper calm: After the last one, I don't blame her.
 You sorrow: ...
 Innkeeper calm: Upstairs, last door. The bed creaks.
 You wonder: (A bed.)

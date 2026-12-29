@@ -3,6 +3,8 @@ time: The morning: she takes the sword. Then in front of the gate
 
 == Sword
 You uneasy: (She's really going.)
+You serious: Why not wait for a party of D Ranks?
+Elda determined: Finding one would take days. The eight I sent may still be alive.
 You awkward: Good luck.
 Elda commanding: You are coming along.
 You puzzled: To fight?

@@ -15,9 +15,10 @@
 **▶ Pay 5 bronze**
 
 > **[Name]:** Here.
-> **Innkeeper:** You're him, aren't you? Walked in with a dead man's cap.
+> **Innkeeper:** You're the one who brought the guard's cap back, aren't you?
 > **[Name]:** News travels fast.
-> **Innkeeper:** It's a small square. They say Miss Mara's writing a new notice. Tore up three already.
+> **Innkeeper:** Small town. They say Miss Mara is writing a new gate notice. She's torn up three already.
+> **Innkeeper:** After the last one, I don't blame her.
 > **[Name]:** ...
 > **Innkeeper:** Upstairs, last door. The bed creaks.
 > **[Name]:** (A bed.)

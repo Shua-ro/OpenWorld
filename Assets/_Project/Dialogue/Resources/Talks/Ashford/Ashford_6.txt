@@ -22,16 +22,19 @@ You puzzled: (The word "game" won't come out.)
 
 == Miss
 @dark
-Elda commanding: Very well. That name does not leave this room.
+Elda commanding: Seems like you can't say it.
+You shocked:(...Is she reading my mind?)
+Elda polite_smile: Very well. That name does not leave this room.
 You serious: What do I call you, then?
 Elda unimpressed: "Mara". Like everyone else.
 Elda determined: At first light I am going into that gate. You will come, and you will show me what else you know.
 You awkward: And if I say no?
 Elda polite_smile: The door has been locked since you sat down.
-You shocked: (NPCs don't do that.)
+You shocked: (Whoa, whoa. Calm down, Elda.)
 Elda polite_smile: Good night, then.
-You serious: (Answers wait at the end.)
-You sorrow: (I never did see the end.)
+You serious: (That message in the forest... "Answers wait at the end.")
+You sorrow: (If it means the end of the game... I never got that far.)
+You serious: (...If this world works like the game, I've got a lot of preparing to do.)
 
 == Skip
 @summary
