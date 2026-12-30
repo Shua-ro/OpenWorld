@@ -240,6 +240,7 @@ The list on the right, a bit above the middle of the screen (`QuestTracker.FromT
 
 ### Affinity and titles (`Affinity/`, `Player/Titles.cs`)
 - **Affinity** works like the quests: one `AffinityData` asset per person in `Resources/Affinity`, and `Affinity.Of("Elda")` adds up the rewards whose story flag is set. Nothing else is saved, points never go down. New person or reward: only the asset.
+- **The talk of the day** (`dailyFile`, `dailyPoints` in the asset): `TownMerchant` plays it before the window on the first talk of a day in the game and sets `Affinity_(id)_Day_(day)`; the talks of the file take turns, a new `== Day9` in `Talks/Elda/Elda_Daily.txt` is enough. **Better prices** (`perks`): `Merchant.Asks` and `Pays` ask `Affinity.Prices(name)`, whole bronze for each piece; `Trade.cs` keeps the usual prices.
 - Reaching a step sets `Affinity_(id)_(step)`, for example `Affinity_Elda_Trusted` (400): a quest starts with it through `startsWith`.
 - `StoryScene.Skippable(..., costs: Affinity.Elda)` marks a talk that counts: a heart beside "Esc Skip" and, once per saved game, a warning in `SkipBox`. Skipping one sets `Affinity_Elda_Skipped`; without it `EldaShopScene` sets `Affinity_Elda_Listened` after the night (+50). A later scene that counts for itself gives its name (`scene: "Ride"`): own flags `Affinity_Elda_Ride_Skipped` and `_Listened`, own row in the asset (+50, given at the end of the arrival).
 - **Titles** are rows in `Titles.All`: a story flag, a name, a bonus that always works. The last one owned stands over the equipment in the bag window.

@@ -74,10 +74,23 @@ public class Merchant
     public Merchant(string name, Price[] prices, Func<Item, int> paysFor = null) => (this.name, this.prices, this.paysFor) = (name, prices, paysFor);
 
     /// <summary>What he gives for one of these. 0 = he doesn't buy it.</summary>
-    public int Pays(Item item) => item == null ? 0 : paysFor != null ? paysFor(item) : Array.Find(prices, p => p.item == item.itemName).pays;
+    public int Pays(Item item) => PaysMore(PaysEverybody(item), Affinity.Prices(name).paysMore);
+    int PaysEverybody(Item item) => item == null ? 0 : paysFor != null ? paysFor(item) : Array.Find(prices, p => p.item == item.itemName).pays;
 
     /// <summary>What one of these costs. 0 = he doesn't sell it.</summary>
-    public int Asks(Item item) => item != null ? Array.Find(prices, p => p.item == item.itemName).asks : 0;
+    public int Asks(Item item) => AsksLess(AsksEverybody(item), Affinity.Prices(name).asksLess);
+    int AsksEverybody(Item item) => item != null ? Array.Find(prices, p => p.item == item.itemName).asks : 0;
+
+    // Whole bronze for each piece, so the cheapest things stay as they are. Never so much that buying and selling again pays.
+    public static int PaysMore(int price, int percent) => price * (100 + percent) / 100;
+    public static int AsksLess(int price, int percent) => (price * (100 - percent) + 50) / 100;
+
+    /// <summary>What affinity changes in this price, in words. Empty = nothing.</summary>
+    public string ForYou(Item item, bool buying)
+    {
+        var (less, more) = Affinity.Prices(name);
+        return buying ? Asks(item) != AsksEverybody(item) ? less + "% less" : "" : Pays(item) != PaysEverybody(item) ? more + "% more" : "";
+    }
 
     /// <summary>Everything he sells.</summary>
     public List<Item> Wares()

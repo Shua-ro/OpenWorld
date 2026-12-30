@@ -1,0 +1,45 @@
+# Card 63. The user's words (2026-12-30)
+place: Elda's shop, before her trade window opens
+time: The first talk of each day in the game, +10 affinity. They take turns; one more talk = one more "== Day"
+
+== Day1
+Elda unimpressed: You again.
+You half_smile: Miss me?
+Elda unimpressed: I had only just finished enjoying the quiet.
+
+== Day2
+Elda commanding: Drink.
+You puzzled: Is this one free?
+Elda polite_smile: The first sip is.
+
+== Day3
+You half_smile: Your floor says hi.
+Elda unimpressed: My floor has been very peaceful without you.
+
+== Day4
+You wonder: What's good here?
+Elda polite_smile: Everything.
+You half_smile: What's cheap?
+Elda unimpressed: You may look at the door. That is free.
+
+== Day5
+You deadpan: They still haven't fixed that lamp.
+Elda unimpressed: You broke it.
+You serious: I <i>predicted</i> it.
+Elda unimpressed: It was working until you spoke.
+
+== Day6
+Elda polite_smile: You are wearing your boots.
+You puzzled: You told me to.
+Elda polite_smile: I did not expect you to listen.
+
+== Day7
+You puzzled: Do you ever smile?
+Elda polite_smile: I am smiling.
+You uneasy: That's the scary one.
+
+== Day8
+You puzzled: Why is the guild so empty?
+Elda sad: The strong ones left. The careful ones stayed home.
+You serious: And you?
+Elda polite_smile: I have a shop to run.

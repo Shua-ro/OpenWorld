@@ -85,7 +85,23 @@ public static partial class InventoryUIBuilder
             new AffinityData.Reward { flag = Affinity.ListenedFlag(Affinity.Elda), points = 50, words = "Listened to her that night" },
             new AffinityData.Reward { flag = "Boss_OldGulper", points = 30, words = "Beat Old Gulper" },
         };
+        Gives(elda);
         AssetDatabase.CreateAsset(elda, path);
         AssetDatabase.SaveAssets();
+    }
+
+    /// <summary>What the user decided on 2026-12-30: the talk of the day and her better prices.</summary>
+    public static void Gives(AffinityData elda)
+    {
+        elda.dailyFile = "Elda_Daily";
+        elda.dailyPoints = 10;
+        elda.dailyWords = "Talked with her";
+        elda.perks = new[]
+        {
+            new AffinityData.Perk { points = 200, name = "Her prices", opens = "10% less", asksLess = 10 },
+            new AffinityData.Perk { points = 600, name = "She pays you", opens = "10% more", asksLess = 10, paysMore = 10 },
+            new AffinityData.Perk { points = 1000, name = "Both", opens = "20%", asksLess = 20, paysMore = 20 },
+        };
+        EditorUtility.SetDirty(elda);
     }
 }

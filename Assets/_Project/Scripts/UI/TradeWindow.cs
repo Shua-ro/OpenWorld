@@ -44,7 +44,7 @@ public class TradeWindow : MonoBehaviour
     public Button sellIt, keepIt;
 
     static readonly Color32 Ink = new(62, 46, 38, 255), Red = new(170, 60, 60, 255), Off = new(150, 136, 126, 255), Picked = new(232, 184, 88, 255),
-        PriceColor = new(255, 216, 110, 255), GoldFace = new(228, 174, 81, 255), GoldStrip = new(184, 128, 52, 255), OffFace = new(176, 160, 146, 255), OffStrip = new(150, 134, 122, 255);
+        PriceColor = new(255, 216, 110, 255), GoldFace = new(228, 174, 81, 255), GoldStrip = new(184, 128, 52, 255), OffFace = new(176, 160, 146, 255), OffStrip = new(150, 134, 122, 255), DeepRose = new(150, 60, 92, 255);
 
     enum Side { None, Wares, Bag }
 
@@ -54,7 +54,9 @@ public class TradeWindow : MonoBehaviour
     List<Transform> wareSlots, bagSlots;
     Side side;
     int slot, count;
-    bool open, asking;
+    bool open, asking, room;
+    GameObject heart; // affinity changes this price
+    Color noteColor;
     int openedFrame;
 
     static ItemSlots Bag => InventoryManager.Instance.Slots;
@@ -63,6 +65,7 @@ public class TradeWindow : MonoBehaviour
 
     void Awake()
     {
+        noteColor = note.color;
         Instance = this;
         panel.SetActive(false);
     }
@@ -202,6 +205,16 @@ public class TradeWindow : MonoBehaviour
 
     static void Mark(Transform slot, bool on) => slot.GetComponent<Image>().color = on ? Picked : Color.white;
 
+    // The line for a better price has no place of its own: what is above it moves up a little, and it stands under the price.
+    void MakeRoom(bool on)
+    {
+        if (room == on) return;
+        room = on;
+        float up = on ? 1f : -1f;
+        foreach (var (rect, by) in new[] { ((RectTransform)icon.transform.parent, 4f), (itemName.rectTransform, 5f), (each.rectTransform, 8f), (note.rectTransform, 24f) })
+            rect.anchoredPosition += Vector2.up * (up * by);
+    }
+
     void DrawDeal()
     {
         Item item = Chosen;
@@ -216,7 +229,12 @@ public class TradeWindow : MonoBehaviour
         question.SetActive(price > 0 && asking);
         if (asking) questionText.text = $"This is {item.Rarity}.\nReally sell?";
         each.text = price > 0 ? $"{Money.Coins(price)} each" : "";
-        note.text = price <= 0 ? $"{merchant.name} doesn't\nbuy this" : "";
+        string forYou = price > 0 ? merchant.ForYou(item, Buying) : "";
+        note.text = price <= 0 ? $"{merchant.name} doesn't\nbuy this" : forYou != "" ? "  " + forYou : ""; // the heart stands in the two spaces
+        note.color = forYou != "" ? DeepRose : noteColor;
+        if (heart == null) heart = PixelUI.Picture("Heart", note.transform.parent, 24f, 76f, 9f, 8f, PixelUI.Heart(true)).gameObject;
+        heart.SetActive(forYou != "");
+        MakeRoom(forYou != "");
         if (price <= 0) return;
 
         amount.text = count.ToString();

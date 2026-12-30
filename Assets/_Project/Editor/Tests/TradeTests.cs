@@ -126,6 +126,32 @@ public class TradeTests
         }
     }
 
+    /// <summary>Card 63, decided 2026-12-30: 200, 600 and 1000 points with her.</summary>
+    [TestCase(199, 0, 0)]
+    [TestCase(200, 10, 0)]
+    [TestCase(600, 10, 10)]
+    [TestCase(1000, 20, 20)]
+    public void AffinityMakesEldasPricesBetter(int points, int less, int more)
+    {
+        var elda = Resources.Load<AffinityData>("Affinity/Elda");
+        Assert.AreEqual((less, more), Affinity.Prices(elda, points));
+        foreach (var p in Trade.Elda.prices)
+            if (p.asks > 0) Assert.Less(Merchant.PaysMore(p.pays, more), Merchant.AsksLess(p.asks, less), p.item);
+    }
+
+    [TestCase(2, 2, 2)]
+    [TestCase(20, 18, 16)]
+    [TestCase(400, 360, 320)]
+    [TestCase(10, 9, 8)]
+    public void SheAsksWholeBronze(int now, int ten, int twenty) => Assert.AreEqual((ten, twenty), (Merchant.AsksLess(now, 10), Merchant.AsksLess(now, 20)));
+
+    [TestCase(1, 1, 1)]
+    [TestCase(10, 11, 12)]
+    [TestCase(200, 220, 240)]
+    [TestCase(5, 5, 6)]
+    [TestCase(50, 55, 60)]
+    public void ShePaysWholeBronze(int now, int ten, int twenty) => Assert.AreEqual((ten, twenty), (Merchant.PaysMore(now, 10), Merchant.PaysMore(now, 20)));
+
     [Test]
     public void EldaBuysNoGearAndBertramNothingElse()
     {

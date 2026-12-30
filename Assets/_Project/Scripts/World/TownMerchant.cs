@@ -57,19 +57,21 @@ public class TownMerchant : MonoBehaviour, IClickable
     void Serve()
     {
         if (talking) return;
-        if (Greets && DialogueSystem.Instance != null) StartCoroutine(Greet());
+        if (Greets && DialogueSystem.Instance != null) StartCoroutine(Greet(Talks.Pick(talkId), greeted));
+        else if (DialogueSystem.Instance != null && Affinity.TalkOfTheDay(merchant) is { } today) StartCoroutine(Greet(today, Affinity.DayFlag(merchant, DayClock.Today.Index)));
         else OpenTradeWindow();
     }
 
-    IEnumerator Greet()
+    // said: the flag for having heard it. The one of the day gives affinity.
+    IEnumerator Greet(Talk talk, string said)
     {
         talking = true;
         Vector2 there = feet - (Vector2)Player.Instance.transform.position;
         Player.Instance.Movement.Face(Mathf.Abs(there.x) > Mathf.Abs(there.y) ? new Vector2(Mathf.Sign(there.x), 0f) : new Vector2(0f, Mathf.Sign(there.y)));
-        DialogueSystem.Instance.StartDialogue(Talks.Pick(talkId), transform);
+        DialogueSystem.Instance.StartDialogue(talk, transform);
         while (DialogueSystem.Instance.IsOpen) yield return null;
         talking = false;
-        StoryFlags.Set(greeted);
+        StoryFlags.Set(said);
         SaveGame.Instance.Soon();
         yield return null; // the press that closed the talk
         OpenTradeWindow();

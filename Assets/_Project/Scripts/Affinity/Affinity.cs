@@ -22,8 +22,29 @@ public static class Affinity
 
     public static AffinityData Find(string id) => Array.Find(All, a => a.id == id);
 
-    public static int Of(AffinityData person) => person.rewards.Where(r => StoryFlags.Has(r.flag)).Sum(r => r.points);
+    public static int Of(AffinityData person) => person.rewards.Where(r => StoryFlags.Has(r.flag)).Sum(r => r.points) + Days(person) * person.dailyPoints;
     public static int Of(string id) => Find(id) is { } person ? Of(person) : 0;
+
+    /// <summary>On how many days he had the talk of the day with this person.</summary>
+    public static int Days(AffinityData person) => StoryFlags.CountOf(DayFlag(person.id));
+    /// <summary>He had the talk of that day. Without a day: how all of these begin.</summary>
+    public static string DayFlag(string id, int? day = null) => $"Affinity_{id}_Day_{day}";
+
+    /// <summary>What this person says today before trading. Null = nothing, or it was said already.</summary>
+    public static Talk TalkOfTheDay(string id)
+    {
+        if (Find(id) is not { } person || string.IsNullOrEmpty(person.dailyFile) || StoryFlags.Has(DayFlag(id, DayClock.Today.Index))) return null;
+        var talks = Talks.FileOf(person.dailyFile)?.talks.FindAll(t => t.Fits);
+        return talks == null || talks.Count == 0 ? null : talks[Days(person) % talks.Count];
+    }
+
+    /// <summary>How many percent less this person asks, and more he pays, with that many points.</summary>
+    public static (int asksLess, int paysMore) Prices(AffinityData person, int points)
+    {
+        var has = person.perks.Where(p => points >= p.points).ToArray();
+        return has.Length == 0 ? (0, 0) : (has.Max(p => p.asksLess), has.Max(p => p.paysMore));
+    }
+    public static (int asksLess, int paysMore) Prices(string id) => Find(id) is { } person ? Prices(person, Of(person)) : (0, 0);
 
     /// <summary>The step he is on with that many points.</summary>
     public static int StepAt(AffinityData person, int points)
@@ -44,7 +65,7 @@ public static class Affinity
         if (!StoryFlags.Has(flag)) return;
         foreach (var person in All)
         {
-            int gained = person.rewards.Where(r => r.flag == flag).Sum(r => r.points);
+            int gained = person.rewards.Where(r => r.flag == flag).Sum(r => r.points) + (flag.StartsWith(DayFlag(person.id), StringComparison.Ordinal) ? person.dailyPoints : 0);
             if (gained > 0) GainBox.Affinity(person, Of(person) - gained, gained);
         }
         MarkSteps();

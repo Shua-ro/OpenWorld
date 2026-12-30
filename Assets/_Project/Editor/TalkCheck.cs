@@ -173,7 +173,7 @@ public class TalkCheck : AssetPostprocessor
 
         foreach (var talk in All)
         {
-            bool isUsed = used.Contains(talk.id) || used.Contains(talk.id.Split('-')[0]) || talk.file.StartsWith("Start_");
+            bool isUsed = used.Contains(talk.id) || used.Contains(talk.id.Split('-')[0]) || talk.file.StartsWith("Start_") || talk.file.EndsWith("_Daily"); // a talk of the day: AffinityData.dailyFile
             if (!isUsed) Warnings.Add(At(talk.file, talk.source) + $"nobody plays {talk.id}");
             foreach (var step in talk.steps.Where(s => s.kind == TalkStep.Kind.Mark && !literals.Contains(s.word))) Warnings.Add(At(talk.file, step.source) + $"no scene knows @mark {step.word}");
         }

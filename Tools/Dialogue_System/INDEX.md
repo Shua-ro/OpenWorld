@@ -82,6 +82,16 @@ Clearing_AfterScreen | You | 2 | subtitle, voiced
 Clearing_Stone | You, Stone | 3 | asks the name
 Clearing_Ashford | You | 1 |
 
+## Elda_Daily: Elda's shop, before her trade window opens. The first talk of each day in the game, +10 affinity. They take turns; one more talk = one more "== Day"
+Elda_Daily_Day1 | Elda, You | 3 |
+Elda_Daily_Day2 | Elda, You | 3 |
+Elda_Daily_Day3 | You, Elda | 2 |
+Elda_Daily_Day4 | You, Elda | 4 |
+Elda_Daily_Day5 | You, Elda | 4 |
+Elda_Daily_Day6 | Elda, You | 3 |
+Elda_Daily_Day7 | You, Elda | 3 |
+Elda_Daily_Day8 | You, Elda | 4 |
+
 ## NineDays_1: The boss room, where Old Gulper fell. After the fade of part 11
 NineDays_1_Cap | You | 1 |
 

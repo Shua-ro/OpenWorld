@@ -43,3 +43,22 @@ MonoBehaviour:
   - flag: Affinity_Elda_Ride_Listened
     points: 50
     words: Listened to her on the ride
+  perks:
+  - points: 200
+    name: Her prices
+    opens: 10% less
+    asksLess: 10
+    paysMore: 0
+  - points: 600
+    name: She pays you
+    opens: 10% more
+    asksLess: 10
+    paysMore: 10
+  - points: 1000
+    name: Both
+    opens: 20%
+    asksLess: 20
+    paysMore: 20
+  dailyFile: Elda_Daily
+  dailyPoints: 10
+  dailyWords: Talked with her

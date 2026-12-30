@@ -29,6 +29,14 @@ public static class StoryFlags
 
     public static bool Has(string flag) => !string.IsNullOrEmpty(flag) && flags.Contains(flag);
 
+    /// <summary>How many flags begin like this.</summary>
+    public static int CountOf(string beginning)
+    {
+        int count = 0;
+        foreach (string flag in flags) if (flag.StartsWith(beginning, StringComparison.Ordinal)) count++;
+        return count;
+    }
+
     public static void Set(string flag)
     {
         if (string.IsNullOrEmpty(flag) || !flags.Add(flag)) return;

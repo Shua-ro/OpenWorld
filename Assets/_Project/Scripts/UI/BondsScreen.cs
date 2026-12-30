@@ -65,21 +65,27 @@ public class BondsScreen : MonoBehaviour
         PixelUI.Text(root, next == null ? points.ToString() : $"{points} / {next.points}", Beside, 124f, 126f, Ink, TextAlignmentOptions.Right);
 
         // What he did for it, the newest three.
-        var done = person.rewards.Where(r => StoryFlags.Has(r.flag)).Reverse().Take(3).ToArray();
+        int days = Affinity.Days(person);
+        var done = person.rewards.Where(r => StoryFlags.Has(r.flag)).Reverse().Select(r => (r.words, r.points)).ToList();
+        if (days > 0) done.Insert(0, ($"{person.dailyWords}, {days} {(days == 1 ? "day" : "days")}", days * person.dailyPoints));
+        done = done.Take(3).ToList();
         float y = 152f;
         foreach (var r in done)
         {
             Line(y, true, r.words, "+" + r.points);
             y += 14f;
         }
-        if (done.Length == 0) PixelUI.Text(root, "Nothing has brought you closer yet.", Left, y, Wide, Soft);
+        if (done.Count == 0) PixelUI.Text(root, "Nothing has brought you closer yet.", Left, y, Wide, Soft);
 
         PixelUI.Box("Rule", root, Left, 197f, Wide, 1f, Rim);
         PixelUI.Text(root, "UNLOCKS", Left, 201f, Wide, Ink);
         y = 215f;
-        foreach (var s in person.steps.Where(s => s.points > 0).Skip(Mathf.Max(0, step - 1)).Take(3))
+        // The next three; at the end the last three.
+        var all = person.steps.Where(s => s.points > 0).Select(s => (s.points, s.name, s.opens)).Concat(person.perks.Select(p => (p.points, p.name, p.opens))).OrderBy(u => u.points).ToArray();
+        foreach (var u in all.Skip(Mathf.Min(all.Count(u => points >= u.points), all.Length - 3)))
         {
-            Line(y, points >= s.points, $"{s.points,-5}{s.name}", s.opens);
+            if (y > 243f) break;
+            Line(y, points >= u.points, $"{u.points,-5}{u.name}", u.opens);
             y += 14f;
         }
     }
