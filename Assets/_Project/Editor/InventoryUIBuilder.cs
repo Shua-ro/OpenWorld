@@ -182,9 +182,13 @@ public static partial class InventoryUIBuilder
         var bondsTab = Tab("TabBonds", window, "Bonds", InventoryTabs.Bonds, false);
         var bondsPage = BuildBondsPage(window);
 
+        // ---- quests page
+        var questsTab = Tab("TabQuests", window, "Quests", InventoryTabs.Quests, false);
+        var questsPage = BuildQuestsPage(window);
+
         var tabs = window.gameObject.AddComponent<InventoryTabs>();
-        tabs.tabs = new[] { bagTab.gameObject.AddComponent<Button>(), statsTab.gameObject.AddComponent<Button>(), craftTab.gameObject.AddComponent<Button>(), bondsTab.gameObject.AddComponent<Button>() };
-        tabs.pages = new[] { bagPage.gameObject, statsPage, craftPage, bondsPage };
+        tabs.tabs = new[] { bagTab.gameObject.AddComponent<Button>(), statsTab.gameObject.AddComponent<Button>(), craftTab.gameObject.AddComponent<Button>(), bondsTab.gameObject.AddComponent<Button>(), questsTab.gameObject.AddComponent<Button>() };
+        tabs.pages = new[] { bagPage.gameObject, statsPage, craftPage, bondsPage, questsPage };
         tabs.equipmentPanel = equipPanel.gameObject;
         tabs.title = titleText;
         // At the top right corner of the tab.
@@ -194,6 +198,7 @@ public static partial class InventoryUIBuilder
         statsPage.SetActive(false);
         craftPage.SetActive(false);
         bondsPage.SetActive(false);
+        questsPage.SetActive(false);
 
         // ---- hotbar (always visible; BuildControlsHud makes it small and puts it in the corner)
         var bar = NewRect("Hotbar", rootRect);

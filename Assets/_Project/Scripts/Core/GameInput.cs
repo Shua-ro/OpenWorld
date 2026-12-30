@@ -67,6 +67,7 @@ public static class GameInput
     public static bool ToggleInventoryPressed => WentInWorld(GameKey.Bag);
     public static bool ToggleStatsPressed => WentInWorld(GameKey.Stats);
     public static bool ToggleSkillsPressed => WentInWorld(GameKey.Skills);
+    public static bool ToggleQuestsPressed => WentInWorld(GameKey.Quests);
     public static bool DropItemPressed => WentInWorld(GameKey.Drop);
     /// <summary>WASD mode: drink the first potion there is.</summary>
     public static bool DrinkPotionPressed => WentInWorld(GameKey.Potion);

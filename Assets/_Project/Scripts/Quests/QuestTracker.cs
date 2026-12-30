@@ -30,6 +30,7 @@ public class QuestTracker : MonoBehaviour
         public RectTransform root;
         public CanvasGroup group;
         public TMP_Text title, text, reward;
+        public Image mark; // the arrow of the followed one
         public float height, y;
         public float shown, textShown = 1f; // 0 to 1
         public float lit, pulse;            // seconds left
@@ -217,6 +218,10 @@ public class QuestTracker : MonoBehaviour
         e.text = Text(e.root, Ink);
         e.reward = Text(e.root, Dim);
         e.title.text = now.quest.title;
+        e.mark = Rect("Followed", e.root).gameObject.AddComponent<Image>();
+        e.mark.sprite = QuestMarks.Arrow;
+        e.mark.raycastTarget = false;
+        e.mark.enabled = false;
         Write(e, now.step, now.done);
         entries.Add(e);
     }
@@ -273,13 +278,20 @@ public class QuestTracker : MonoBehaviour
     void Arrange(float dt)
     {
         float room = Screen.height / scaler.scaleFactor + shade.anchoredPosition.y - Bottom, y = 0f, end = 0f;
-        foreach (var e in entries.OrderBy(e => e.quest.kind).ThenBy(e => e.quest.order).ThenBy(e => e.quest.id, StringComparer.Ordinal))
+        var followed = Quests.Followed?.quest;
+        foreach (var e in entries.OrderBy(e => e.quest != followed).ThenBy(e => e.quest.kind).ThenBy(e => e.quest.order).ThenBy(e => e.quest.id, StringComparer.Ordinal))
         {
             bool fits = y == 0f || y + e.height <= room; // the last ones wait until there is room
             e.y = e.placed ? Mathf.MoveTowards(e.y, y, dt * 160f) : y;
             e.placed = true;
             float shown = Mathf.SmoothStep(0f, 1f, e.shown);
             e.fits = fits;
+            e.mark.enabled = e.quest == followed;
+            if (e.mark.enabled) // 11 left of the title's first letter
+            {
+                e.mark.rectTransform.sizeDelta = new Vector2(7f, 7f);
+                e.mark.rectTransform.anchoredPosition = new Vector2(-Mathf.Ceil(e.title.preferredWidth) - 4f, -4f);
+            }
             e.group.alpha = fits ? shown : 0f;
             e.root.sizeDelta = new Vector2(Wide, e.height);
             e.root.anchoredPosition = new Vector2(Mathf.Round((1f - shown) * Slide), -Mathf.Round(e.y));

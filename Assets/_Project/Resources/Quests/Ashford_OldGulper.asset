@@ -19,6 +19,7 @@ MonoBehaviour:
   startsWith:
   - Ashford_AtTheGate
   endsWith: []
+  affinityFlag: Boss_OldGulper
   reward: ???
   steps:
   - text: Enter the gate

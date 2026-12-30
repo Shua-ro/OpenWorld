@@ -23,8 +23,8 @@ public class ControlsScreen : MonoBehaviour
     static readonly Color Hot = new Color32(214, 250, 255, 255), Dim = new Color32(150, 146, 150, 255), Light = new Color32(226, 214, 200, 255);
     static readonly Color Plate = new Color32(28, 30, 38, 255), Night = new Color32(14, 18, 34, 255);
 
-    const int Lines = 10;            // rows in a column; two columns
-    const float RowStep = 21f, RowHeight = 18f, ColumnWide = 226f, Top = 58f;
+    const int Lines = 11;            // rows in a column; two columns
+    const float RowStep = 20f, RowHeight = 18f, ColumnWide = 226f, Top = 58f;
 
     TMP_FontAsset font;
     GameObject keysPage, modePage;

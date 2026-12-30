@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -8,7 +9,7 @@ using UnityEngine.InputSystem.Controls;
 public enum GameKey
 {
     None, Up, Down, Left, Right, Walk, Attack, Dash, Use, Slot1, Slot2, Slot3, Slot4, Slot5, Potion, Potion1, Potion2,
-    TownPortal, Bag, Stats, Skills, Drop, MoveStack, Details,
+    TownPortal, Bag, Stats, Skills, Drop, MoveStack, Details, Quests,
 }
 
 /// <summary>
@@ -40,6 +41,7 @@ public static class KeyBinds
         new(GameKey.Slot1, Key.Digit1, "Bar 1"), new(GameKey.Slot2, Key.Digit2, "Bar 2"), new(GameKey.Slot3, Key.Digit3, "Bar 3"),
         new(GameKey.Slot4, Key.Digit4, "Bar 4"), new(GameKey.Slot5, Key.Digit5, "Bar 5"),
         new(GameKey.Bag, Key.B, "Bag"), new(GameKey.Stats, Key.C, "Stats"), new(GameKey.Skills, Key.K, "Skill tree"),
+        new(GameKey.Quests, Key.J, "Quests"),
         new(GameKey.MoveStack, Key.LeftCtrl, "Move a whole stack"), new(GameKey.Details, Key.LeftAlt, "Item details"),
     };
     static readonly Row[] Mouse =
@@ -50,6 +52,7 @@ public static class KeyBinds
         new(GameKey.Potion1, Key.Digit1, "Potion 1"), new(GameKey.Potion2, Key.Digit2, "Potion 2"),
         new(GameKey.TownPortal, Key.V, "Town portal"), new(GameKey.Use, Key.F, "Use what is near"), new(GameKey.Drop, Key.G, "Drop an item"),
         new(GameKey.Bag, Key.B, "Bag"), new(GameKey.Stats, Key.C, "Stats"), new(GameKey.Skills, Key.K, "Skill tree"),
+        new(GameKey.Quests, Key.J, "Quests"),
         new(GameKey.MoveStack, Key.LeftCtrl, "Move a whole stack"), new(GameKey.Details, Key.LeftAlt, "Item details"),
     };
 
@@ -81,13 +84,24 @@ public static class KeyBinds
     static Dictionary<GameKey, int> Load(int mode)
     {
         var set = Usual(mode);
+        bool ownQuests = false;
         foreach (string part in PlayerPrefs.GetString(Saved(mode), "").Split(';', StringSplitOptions.RemoveEmptyEntries))
         {
             string[] two = part.Split('=');
             if (two.Length != 2 || !Enum.TryParse(two[0], out GameKey key) || !set.ContainsKey(key)) continue;
+            ownQuests |= key == GameKey.Quests;
             if (int.TryParse(two[1], out int code)) { if (code >= LeftMouse && code < LeftMouse + MouseNames.Length) set[key] = code; }
             else if (Enum.TryParse(two[1], out Key k) && k != Key.None && k != Key.Escape) set[key] = (int)k;
         }
+        // A key that came later must not cost him his own keys: if he already uses J, Quests takes a free one.
+        if (!ownQuests)
+            foreach (var free in new[] { Key.J, Key.L, Key.N, Key.H, Key.U, Key.O, Key.I, Key.P, Key.M, Key.Y, Key.X, Key.Z })
+            {
+                int code = (int)free;
+                if (set.Any(one => one.Key != GameKey.Quests && one.Value == code)) continue;
+                set[GameKey.Quests] = code;
+                break;
+            }
         return new HashSet<int>(set.Values).Count == set.Count ? set : Usual(mode);
     }
 

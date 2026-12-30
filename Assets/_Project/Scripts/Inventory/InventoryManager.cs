@@ -71,7 +71,8 @@ public class InventoryManager : MonoBehaviour
         {
             var tree = SkillTreeScreen.Instance;
             if (GameInput.ToggleInventoryPressed) { if (tree != null) tree.Close(); ToggleBag(); }
-            else if (GameInput.ToggleStatsPressed) { if (tree != null) tree.Close(); ToggleStats(); }
+            else if (GameInput.ToggleStatsPressed) { if (tree != null) tree.Close(); TogglePage(InventoryTabs.Stats); }
+            else if (GameInput.ToggleQuestsPressed) { if (tree != null) tree.Close(); TogglePage(InventoryTabs.Quests); }
             else if (GameInput.ToggleSkillsPressed && tree != null)
             {
                 if (tree.IsOpen) tree.Close();
@@ -105,14 +106,14 @@ public class InventoryManager : MonoBehaviour
         if (IsOpen && tabs != null) tabs.Show(InventoryTabs.Bag);
     }
 
-    // C: open on Stats, switch to Stats, or close if already there.
-    void ToggleStats()
+    // C and J: open on that page, switch to it, or close if already there.
+    void TogglePage(int page)
     {
         var tabs = Tabs;
         if (tabs == null) return;
-        if (IsOpen && tabs.Current == InventoryTabs.Stats) { SetOpen(false); return; }
+        if (IsOpen && tabs.Current == page) { SetOpen(false); return; }
         if (!IsOpen) SetOpen(true); // first: the window sets itself up when first shown
-        tabs.Show(InventoryTabs.Stats);
+        tabs.Show(page);
     }
 
     /// <summary>Opens or closes the inventory and crafting panels together, so they can't get out of step.</summary>

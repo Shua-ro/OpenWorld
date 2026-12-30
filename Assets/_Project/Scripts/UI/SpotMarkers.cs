@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -67,8 +68,9 @@ public class SpotMarkers : MonoBehaviour
     void LateUpdate()
     {
         foreach (var a in arrows.Values) a.wanted = false;
+        var followed = Quests.Followed;
         if (QuestTracker.PlayerIsFree)
-            foreach (var now in Quests.Active)
+            foreach (var now in Quests.Active.Where(p => followed == null || p == followed))
                 foreach (var goal in now.Step.goals)
                     if (!StoryFlags.Has(goal.flag) && Quests.PlaceOf(goal) is Vector2 there) Want(goal.scene + "/" + goal.target, there);
         if (arrows.Count == 0) return;

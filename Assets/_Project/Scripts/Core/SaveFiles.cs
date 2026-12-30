@@ -40,6 +40,7 @@ public class SaveData
     public List<Stack> craft = new();   // only in older files: the crafting grid there used to be
     public List<Stack> unknown = new(); // items this version of the game doesn't have: kept in case they return
     public List<string> flags = new();
+    public string followed = "";        // id of the quest he follows
     public List<Drop> drops = new();
     public float dayClock = DayClock.Morning; // see DayClock.Seconds; older saves start by day
     public int winsWithoutTooth;        // see SaveGame.WinsWithoutTooth

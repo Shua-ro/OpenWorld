@@ -126,6 +126,7 @@ public class SaveGame : MonoBehaviour
             gold = Money.Amount,
             dayClock = DayClock.Seconds,
             flags = StoryFlags.All(),
+            followed = Quests.FollowedId,
             drops = Zones.AllDrops(),
         };
         if (RespawnManager.IsDying) // quit on the death screen: you had already come back
@@ -174,6 +175,7 @@ public class SaveGame : MonoBehaviour
     {
         unknown = new List<SaveData.Stack>();
         StoryFlags.Load(data.flags);
+        Quests.LoadFollowed(data.followed);
         HeroName.Set(data.heroName);
         Zones.LoadDrops(data.drops);
         TownPortal.Load(data.portal);

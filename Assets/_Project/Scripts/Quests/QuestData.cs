@@ -41,6 +41,10 @@ public class QuestData : ScriptableObject
     public string[] startsWith = Array.Empty<string>();
     [Tooltip("Once ANY of these is set it is taken off the list, done or not: the story has moved on.")]
     public string[] endsWith = Array.Empty<string>();
+    [Tooltip("For the quest log: up to 3 lines of 35 letters. Empty = nothing is shown.")]
+    [TextArea(1, 3)] public string about;
+    [Tooltip("The flag of the Affinity reward the quest log shows. Empty = the flag of the last step.")]
+    public string affinityFlag;
     [Tooltip("Only words, shown under the step. Empty = nothing is shown.")]
     public string reward;
     [Tooltip("One after the other.")]

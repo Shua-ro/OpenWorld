@@ -24,10 +24,42 @@ public static class Quests
     public static event Action<QuestData, int> StepDone;
     /// <summary>A game was loaded, or a new one begins.</summary>
     public static event Action Loaded;
+    /// <summary>Another quest is followed, or none.</summary>
+    public static event Action FollowChanged;
 
     static QuestData[] all = Array.Empty<QuestData>();
     static List<Progress> active = new List<Progress>();
     static readonly HashSet<QuestData> unseen = new HashSet<QuestData>();
+
+    static string followed = "";
+
+    /// <summary>The one quest he follows, or null. Its id is in the save file.</summary>
+    public static Progress Followed => followed == "" ? null : active.Find(p => p.quest.id == followed);
+    public static string FollowedId => followed;
+
+    /// <summary>Follow this one; null = follow none.</summary>
+    public static void Follow(QuestData quest)
+    {
+        string id = quest != null && Find(quest) != null ? quest.id : "";
+        if (id == followed) return;
+        followed = id;
+        FollowChanged?.Invoke();
+        SaveGame.Instance?.Soon();
+    }
+
+    /// <summary>From the save file, after the flags. An id that is unknown or no longer open counts as none.</summary>
+    public static void LoadFollowed(string id)
+    {
+        followed = active.Exists(p => p.quest.id == id) ? id : "";
+        FollowChanged?.Invoke();
+    }
+
+    /// <summary>Those he is done with, or that the story took off after he had done something of them. The later in the story first, main before sub.</summary>
+    public static IEnumerable<QuestData> Over => all.Where(q => HasStarted(q) && Find(q) == null && StepOf(q) > 0)
+        .OrderBy(q => q.kind).ThenByDescending(q => q.order);
+
+    /// <summary>How many steps of it are done.</summary>
+    public static int StepsDone(QuestData quest) => StepOf(quest);
 
     /// <summary>What he has to do now, the most important first.</summary>
     public static IReadOnlyList<Progress> Active => active;
@@ -38,6 +70,7 @@ public static class Quests
         Started = Finished = null;
         GoalDone = StepDone = null;
         Loaded = null;
+        FollowChanged = null;
         doorsOf = null;
         Watch();
         QuestTracker.Make();
@@ -47,6 +80,7 @@ public static class Quests
     public static void Watch()
     {
         unseen.Clear();
+        followed = "";
         all = Resources.LoadAll<QuestData>("Quests").Where(q => q.steps.Length > 0)
             .OrderBy(q => q.kind).ThenBy(q => q.order).ThenBy(q => q.id, StringComparer.Ordinal).ToArray();
         active = Work();
@@ -93,6 +127,7 @@ public static class Quests
     static void OnLoaded()
     {
         active = Work();
+        followed = ""; // the save file says which, see LoadFollowed
         unseen.Clear();
         Loaded?.Invoke();
     }
@@ -102,6 +137,7 @@ public static class Quests
         var before = active;
         active = Work(); // first, so whoever is told sees how things are now
         unseen.RemoveWhere(q => Find(q) == null);
+        if (followed != "" && Followed == null) followed = ""; // finished, or the story took it off
         foreach (var now in active)
             if (!before.Exists(p => p.quest == now.quest)) unseen.Add(now.quest);
         foreach (var was in before)

@@ -69,6 +69,7 @@ public static class QuestBuilder
         if (AssetDatabase.LoadAssetAtPath<QuestData>(path) != null) return;
         var q = ScriptableObject.CreateInstance<QuestData>();
         (q.id, q.title, q.kind, q.order, q.reward, q.startsWith, q.endsWith, q.steps) = (id, title, kind, order, reward, startsWith, endsWith, steps);
+        if (id == "Ashford_OldGulper") q.affinityFlag = "Boss_OldGulper"; // Elda's row is on the fight, not on the last step
         AssetDatabase.CreateAsset(q, path);
     }
 
