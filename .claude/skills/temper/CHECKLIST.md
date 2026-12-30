@@ -478,3 +478,13 @@ Checked when built (flags set by code): paid once, not again after loading the f
 - [ ] A full bag: the mana stones lie at his feet
 - [ ] Quest log of an open quest: reward beside the Follow button
 - [ ] A counting goal (Quests.Count): no quest uses it, never run
+
+## What affinity with Elda gives (card 63, `Tools/Redesign/Affinity/5_Rewards.png`)
+Checked when built (points set by code): one talk of the day, +10, the window after it, 10% less, the Bonds page. By hand:
+- [ ] The next day in normal play: she talks again, once; the same day she opens the window directly
+- [ ] All eight talks in a row, then number 1 again
+- [ ] Save and load on the same day: no second talk, points kept
+- [ ] Mouse mode: a click on her starts the talk
+- [ ] Buy and sell at 200, 600 and 1000 points: the money is right, no heart line where the price stays (F stone)
+- [ ] The price box when switching between things with and without the heart line, and at Bertram: nothing has moved
+- [ ] Talking to her while a new notice hangs in the shop
