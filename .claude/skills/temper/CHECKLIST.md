@@ -420,3 +420,12 @@ Checked by script when built (Mouse mode): socks before, boots after the black s
 - [ ] The same in WASD mode, in the dungeon and in a real fight, also with tomes
 - [ ] The boots in evening and night light: still to be seen
 - [ ] Quit in the middle of the boots scene, load: his feet fit what has happened
+
+## Quest log (card 61, design Tools/Redesign/Quest_Log/BRIEF.md)
+Checked when built (Mouse mode): J opens and closes, Follow (button's click called from code), arrow mark and order on the HUD, Finished list with Elda's reward. By hand:
+- [ ] Real mouse clicks on rows, small tabs and Follow; hover colour; mouse wheel and scroll bar with 7 or more quests
+- [ ] World arrows: only the followed quest's goals; follow a sub quest; a followed quest with no place shows none
+- [ ] Finish the followed quest; save and load while following; a new game after that follows nothing
+- [ ] J in WASD mode and with an own key already on J; the Keys page with 11 rows a column
+- [ ] J in a talk, while trading, in the menu, from the skill tree and from another page
+- [ ] Two-line title, description, step counter, "N done before", empty log; glint of a new quest while another is followed
