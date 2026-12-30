@@ -460,3 +460,11 @@ Checked when built: by day the meeting and the ride, both versions (with and wit
 - [ ] Quest log: "Ride to the gate", "Arrive at the gate", "Enter the gate"; its arrow
 - [ ] Other window sizes (1280x720, 4:3, ultrawide): nothing empty beside or above the road
 - [ ] The walk of Bram, Tilly and Elda in motion (code-made steps)
+
+## 92 slimes in the dungeon (card 68, `Editor/DungeonBuilder.cs`)
+Checked when built: 92 in the scene, 60 frames a second with 22 chasing in the hall (editor), 40 killed stay dead through the town portal, loot kept through portal and load. By hand:
+- [ ] Fight through from level 3 or 4 by hand: is it deadly or fun? Potions enough?
+- [ ] Each of the three barred corners opens when its room is dead; no slime stuck behind a pillar or wall keeps one shut
+- [ ] Save inside a pack, load: the slimes are back and can be on top of him (1.5 s of protection)
+- [ ] Frame rate in the built game on Low and High graphics, fighting in the hall with skill effects and drops
+- [ ] EXP and loot after a full clear: the level he reaches, bag space, stones

@@ -335,10 +335,20 @@ public static class DungeonBuilder
         RectInt[] first = { Entrance, ToCorner1, Corner1 },
                   second = { Entrance, ToCorner1, Corner1, West1, West2, SideWest, ToHall, Hall },
                   third = second.Concat(new[] { ToNorth, SideNorth, ToEast, SideEast, ToCorner3, Corner3 }).ToArray();
-        Corner(parent, "Corner 1", Slimes(parent, new(6.5f, 11.5f), new(4.5f, 13.5f)), first, Area(9, 10, 9, 12), Area(0, 10, 0, 12));
-        Corner(parent, "Hall", Slimes(parent, new(17.5f, 13.5f), new(21.5f, 12.5f)), second, Area(21, 16, 23, 16), Area(15, 16, 17, 16), Area(25, 9, 25, 11));
-        Corner(parent, "Corner 3", Slimes(parent, new(22.5f, 23.5f), new(25.5f, 22.5f)), third, Area(28, 21, 28, 23));
-        Slimes(parent, new(-3.5f, 20.5f), new(15.5f, 22.5f)); // the side rooms
+        // Packs as in Path of Exile, in rooms and ways. None at the entrance, in the safe room or on the way to the boss.
+        Corner(parent, "Corner 1", Pack(parent, 3.3f, 13f, 6).Concat(Pack(parent, 7f, 12.5f, 6)).ToArray(), first, Area(9, 10, 9, 12), Area(0, 10, 0, 12));
+        Corner(parent, "Hall", Pack(parent, 17.5f, 13.5f, 8).Concat(Pack(parent, 22.5f, 13f, 8)).Concat(Pack(parent, 19.5f, 9.8f, 6)).ToArray(),
+            second, Area(21, 16, 23, 16), Area(15, 16, 17, 16), Area(25, 9, 25, 11));
+        Corner(parent, "Corner 3", Pack(parent, 22.5f, 23.5f, 7).Concat(Pack(parent, 25.5f, 22.5f, 7)).ToArray(), third, Area(28, 21, 28, 23));
+        Pack(parent, -2.5f, 11.5f, 4); // the west way
+        Pack(parent, -2.5f, 16f, 4);
+        Pack(parent, 12f, 11.5f, 4);   // to the hall
+        Pack(parent, -4f, 20.5f, 7);   // the side rooms and their ways
+        Pack(parent, 16.5f, 18.5f, 3);
+        Pack(parent, 15.5f, 23f, 7);
+        Pack(parent, 29f, 10.5f, 5);
+        Pack(parent, 34.5f, 10f, 7);
+        Pack(parent, 22.5f, 18f, 3);
         BossRoom boss = BossBuilder.Place(parent, new Rect(Boss.x, Boss.y, Boss.width, Boss.height), new Vector2(BossDoor.center.x, Boss.y), BossDoor.width);
 
         // The great door. It stands at the lower end of the doorway, so its top doesn't hide him when he fights at the room's lower edge.
@@ -351,8 +361,29 @@ public static class DungeonBuilder
         boss.door = Standing(door, boss.doorOpen);
     }
 
-    static Health[] Slimes(Transform parent, params Vector2[] places) =>
-        places.Select(at => Put(parent, "Assets/_Project/Prefabs/Enemy/slime.prefab", at).GetComponentInChildren<Health>()).ToArray();
+    // A pack: slimes in a tight spiral round its middle. A place too near a wall is passed over for the next one out.
+    static Health[] Pack(Transform parent, float x, float y, int count)
+    {
+        var slimes = new List<Health>();
+        for (int i = 0; slimes.Count < count && i < count * 6; i++)
+        {
+            float angle = i * 2.39996f, radius = 0.6f * Mathf.Sqrt(i);
+            var at = new Vector2(x + radius * Mathf.Cos(angle), y + radius * Mathf.Sin(angle));
+            if (OnFloor(at, 0.45f)) slimes.Add(Put(parent, "Assets/_Project/Prefabs/Enemy/slime.prefab", at).GetComponentInChildren<Health>());
+        }
+        if (slimes.Count < count) Debug.LogWarning($"[Dungeon] The pack at {x}, {y} got {slimes.Count} of {count} slimes.");
+        return slimes.ToArray();
+    }
+
+    static bool OnFloor(Vector2 at, float margin)
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            var corner = Vector2Int.FloorToInt(at + new Vector2(i % 2 == 0 ? -margin : margin, i < 2 ? -margin : margin));
+            if (!Rooms.Concat(Ways).Any(r => r.Contains(corner))) return false;
+        }
+        return true;
+    }
 
     static void Corner(Transform parent, string name, Health[] guards, RectInt[] before, params RectInt[] gates)
     {
