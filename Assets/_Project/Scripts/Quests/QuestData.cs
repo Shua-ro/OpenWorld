@@ -20,6 +20,8 @@ public class QuestData : ScriptableObject
         public string target;
         [Tooltip("The scene that target is in. From another zone the arrow points at the door that leads there, if there is one.")]
         public string scene;
+        [Tooltip("Above 1 = it counts, such as 10 slimes: call Quests.Count(flag) once for each. Only for the one goal of a step.")]
+        public int count;
     }
 
     [Serializable]
@@ -29,6 +31,8 @@ public class QuestData : ScriptableObject
         [TextArea(1, 3)] public string text;
         [Tooltip("All of them, in any order. More than one shows a counter (1/3).")]
         public Goal[] goals = Array.Empty<Goal>();
+        /// <summary>What the counter counts up to: the goals, or the one goal's count.</summary>
+        public int Total => goals.Length == 1 && goals[0].count > 1 ? goals[0].count : goals.Length;
     }
 
     [Tooltip("Its own name for the code. Never change it later.")]
@@ -45,8 +49,15 @@ public class QuestData : ScriptableObject
     [TextArea(1, 3)] public string about;
     [Tooltip("The flag of the Affinity reward the quest log shows. Empty = the flag of the last step.")]
     public string affinityFlag;
-    [Tooltip("Only words, shown under the step. Empty = nothing is shown.")]
-    public string reward;
+    [Header("Paid once, when the last step is done (QuestRewards). 0 = none.")]
+    public int exp;
+    [Tooltip("In bronze. 100 = 1 silver.")]
+    public int money;
+    [Tooltip("How many mana stones.")]
+    public int stones;
+    public Grade stone;
+    [Tooltip("A major quest: the large banner with its sound. Off = a small notice.")]
+    public bool banner;
     [Tooltip("One after the other.")]
     public Step[] steps = Array.Empty<Step>();
 }

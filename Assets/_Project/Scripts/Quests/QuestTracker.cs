@@ -20,7 +20,7 @@ public class QuestTracker : MonoBehaviour
     const float FadeTime = 0.2f, SlideTime = 0.3f, DoneTime = 1.1f, PulseTime = 0.8f;
     const float GlintGap = 0.25f; // a breath before each glint
     const float LastLook = 1.8f; // so long it may still be seen when a scene begins with the goal that was just done
-    static readonly Color Gold = new Color32(255, 206, 92, 255), Ink = new Color32(245, 236, 226, 255), Dim = new Color32(178, 170, 166, 255),
+    static readonly Color Gold = new Color32(255, 206, 92, 255), Ink = new Color32(245, 236, 226, 255),
         Bright = new Color32(255, 240, 140, 255), Done = new Color32(158, 222, 116, 255);
 
     class Entry
@@ -29,7 +29,7 @@ public class QuestTracker : MonoBehaviour
         public int step, done;
         public RectTransform root;
         public CanvasGroup group;
-        public TMP_Text title, text, reward;
+        public TMP_Text title, text;
         public Image mark; // the arrow of the followed one
         public float height, y;
         public float shown, textShown = 1f; // 0 to 1
@@ -189,7 +189,7 @@ public class QuestTracker : MonoBehaviour
     // The step is done: once more with the full number, in green.
     void Light(Entry e)
     {
-        Write(e, e.step, e.quest.steps[e.step].goals.Length);
+        Write(e, e.step, e.quest.steps[e.step].Total);
         e.lit = DoneTime;
     }
 
@@ -215,7 +215,6 @@ public class QuestTracker : MonoBehaviour
         e.group = e.root.gameObject.AddComponent<CanvasGroup>();
         e.title = Text(e.root, Gold);
         e.text = Text(e.root, Ink);
-        e.reward = Text(e.root, Dim);
         e.title.text = now.quest.title;
         e.mark = Rect("Followed", e.root).gameObject.AddComponent<Image>();
         e.mark.sprite = QuestMarks.Arrow;
@@ -232,9 +231,8 @@ public class QuestTracker : MonoBehaviour
         var s = e.quest.steps[step];
         e.portalKey = PortalKey(s);
         e.text.text = StepText(s, done, e.portalKey);
-        e.reward.text = string.IsNullOrEmpty(e.quest.reward) ? "" : "Reward: " + e.quest.reward;
         float y = 0f;
-        foreach (var t in new[] { e.title, e.text, e.reward })
+        foreach (var t in new[] { e.title, e.text })
         {
             t.gameObject.SetActive(t.text != "");
             if (t.text == "") continue;
@@ -252,7 +250,7 @@ public class QuestTracker : MonoBehaviour
 
     public static string StepText(QuestData.Step step, int done, string portalKey)
     {
-        string text = step.goals.Length > 1 ? $"{step.text} <nobr>{done}/{step.goals.Length}</nobr>" : step.text;
+        string text = step.Total > 1 ? $"{step.text} <nobr>{done}/{step.Total}</nobr>" : step.text;
         return portalKey == null ? text : $"{text} <nobr>([{portalKey}] portal)</nobr>";
     }
 

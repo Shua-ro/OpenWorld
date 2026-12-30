@@ -20,20 +20,29 @@ MonoBehaviour:
   - Ashford_MetElda
   endsWith:
   - Ashford_AtTheGate
-  reward: 
+  about: 
+  affinityFlag: 
+  exp: 50
+  money: 10
+  stones: 0
+  stone: 0
+  banner: 0
   steps:
   - text: Follow Elda to her shop
     goals:
     - flag: Ashford_InShop
       target: Elda
       scene: EldaShop
+      count: 0
   - text: Read the notice on the wall
     goals:
     - flag: Ashford_ReadNotice
       target: Notice
       scene: EldaShop
+      count: 0
   - text: Follow Elda to the gate
     goals:
     - flag: Ashford_FollowedElda
       target: EldaAtGate
       scene: Village
+      count: 0

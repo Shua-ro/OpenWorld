@@ -21,16 +21,25 @@ MonoBehaviour:
   endsWith:
   - Ashford_Day
   - Ashford_MetElda
-  reward: 
+  about: 
+  affinityFlag: 
+  exp: 30
+  money: 0
+  stones: 0
+  stone: 0
+  banner: 0
   steps:
   - text: Look at the well, the bakery and the crooked lamp
     goals:
     - flag: Ashford_SawWell
       target: Well
       scene: Village
+      count: 0
     - flag: Ashford_SawBakery
       target: Bakery
       scene: Village
+      count: 0
     - flag: Ashford_SawLamp
       target: CrookedLamp
       scene: Village
+      count: 0

@@ -19,20 +19,29 @@ MonoBehaviour:
   startsWith:
   - PlaceToStay_Out
   endsWith: []
-  reward: 
+  about: 
+  affinityFlag: 
+  exp: 40
+  money: 0
+  stones: 0
+  stone: 0
+  banner: 0
   steps:
   - text: Find a place to stay
     goals:
     - flag: PlaceToStay_Found
       target: Innkeeper
       scene: Inn
+      count: 0
   - text: Pay 5 bronze
     goals:
     - flag: PlaceToStay_Paid
       target: Innkeeper
       scene: Inn
+      count: 0
   - text: Sleep
     goals:
     - flag: PlaceToStay_Slept
       target: InnBed
       scene: InnUpstairs
+      count: 0

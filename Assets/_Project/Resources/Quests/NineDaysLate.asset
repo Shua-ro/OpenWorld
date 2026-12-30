@@ -19,20 +19,29 @@ MonoBehaviour:
   startsWith:
   - Ashford_AfterFight
   endsWith: []
-  reward: 
+  about: 
+  affinityFlag: 
+  exp: 100
+  money: 50
+  stones: 3
+  stone: 0
+  banner: 1
   steps:
   - text: Search the boss room
     goals:
     - flag: NineDays_HasCap
       target: GuardCap
       scene: DGrade
+      count: 0
   - text: Return the cap to the guards
     goals:
     - flag: NineDays_GaveCap
       target: CapGuard
       scene: Village
+      count: 0
   - text: Visit the shop
     goals:
     - flag: NineDays_Done
       target: Elda
       scene: EldaShop
+      count: 0

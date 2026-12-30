@@ -119,9 +119,30 @@ public static class Quests
         {
             if (!HasStarted(q) || q.endsWith.Any(StoryFlags.Has)) continue;
             int step = StepOf(q);
-            if (step < q.steps.Length) now.Add(new Progress { quest = q, step = step, done = q.steps[step].goals.Count(g => StoryFlags.Has(g.flag)) });
+            if (step < q.steps.Length) now.Add(new Progress { quest = q, step = step, done = DoneOf(q.steps[step]) });
         }
         return now;
+    }
+
+    static int DoneOf(QuestData.Step step) => step.goals.Length == 1 && step.goals[0].count > 1
+        ? Counted(step.goals[0]) : step.goals.Count(g => StoryFlags.Has(g.flag));
+
+    // Kept as flags "flag#1", "flag#2"..., the last one is the flag itself: so it is saved like everything else.
+    static int Counted(QuestData.Goal goal)
+    {
+        if (StoryFlags.Has(goal.flag)) return goal.count;
+        int n = 0;
+        while (n + 1 < goal.count && StoryFlags.Has($"{goal.flag}#{n + 1}")) n++;
+        return n;
+    }
+
+    /// <summary>One more of a goal that counts. Only while its step is the one he is on.</summary>
+    public static void Count(string flag)
+    {
+        var goal = active.SelectMany(p => p.Step.goals).FirstOrDefault(g => g.flag == flag && g.count > 1);
+        if (goal == null || StoryFlags.Has(flag)) return;
+        int n = Counted(goal) + 1;
+        StoryFlags.Set(n >= goal.count ? flag : $"{flag}#{n}");
     }
 
     static void OnLoaded()

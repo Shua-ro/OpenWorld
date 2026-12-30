@@ -20,34 +20,34 @@ public static class QuestBuilder
         Directory.CreateDirectory(Folder);
         AssetDatabase.Refresh();
 
-        Make("Ashford_FirstEvening", "Back in Ashford", QuestData.Kind.Main, 10, "",
+        Make("Ashford_FirstEvening", "Back in Ashford", QuestData.Kind.Main, 10,
             new[] { Town.Evening }, new[] { Town.Day, AshfordScene.Met },
             Step("Look at the well, the bakery and the crooked lamp", ("Ashford_SawWell", "Well", "Village"), ("Ashford_SawBakery", "Bakery", "Village"), ("Ashford_SawLamp", "CrookedLamp", "Village")));
 
         // It took the place of "The Next Morning". The arrow to somebody in another zone points at the door that leads there.
         AssetDatabase.DeleteAsset(Folder + "/Ashford_TalkToElda.asset");
-        Make("Ashford_Shopkeeper", "The Shopkeeper", QuestData.Kind.Main, 20, "",
+        Make("Ashford_Shopkeeper", "The Shopkeeper", QuestData.Kind.Main, 20,
             new[] { AshfordScene.Met }, new[] { GateScene.Over },
             Step("Follow Elda to her shop", (EldaShopScene.InShop, "Elda", Town.Shop)),
             Step("Read the notice on the wall", (EldaShopScene.ReadNotice, "Notice", Town.Shop)),
             Step("Follow Elda to the gate", (GateScene.Reached, "EldaAtGate", "Village")));
 
         // No arrow in the dungeon: finding the way is the dungeon.
-        Make("Ashford_OldGulper", "The One That Swallows", QuestData.Kind.Sub, 10, "???",
+        Make("Ashford_OldGulper", "The One That Swallows", QuestData.Kind.Sub, 10,
             new[] { GateScene.Over }, new string[0],
             Step("Enter the gate", (ClosedGate.Entered, "Gate", "Village")),
             Step("Find the boss room", (BossRoom.Found, "", "")),
             Step("Defeat Old Gulper alone", (AfterBossScene.Over, "", "")));
 
         // Words: Nine_Days_Late_Script.md. No arrow from the dungeon to the guard: no door leads there.
-        Make("NineDaysLate", "Nine Days Late", QuestData.Kind.Main, 30, "",
+        Make("NineDaysLate", "Nine Days Late", QuestData.Kind.Main, 30,
             new[] { AfterBossScene.Over }, new string[0],
             Step("Search the boss room", (GuardCap.Taken, "GuardCap", "DGrade")),
             Step("Return the cap to the guards", (CapGuardScene.Over, "CapGuard", "Village")),
             Step("Visit the shop", (BootsScene.Over, "Elda", Town.Shop)));
 
         // Words: A_Place_to_Stay_Draft.md.
-        Make("APlaceToStay", "A Place to Stay", QuestData.Kind.Main, 35, "",
+        Make("APlaceToStay", "A Place to Stay", QuestData.Kind.Main, 35,
             new[] { InnStay.Out }, new string[0],
             Step("Find a place to stay", (InnStay.Found, "Innkeeper", Town.Inn)),
             Step("Pay 5 bronze", (InnStay.Paid, "Innkeeper", Town.Inn)),
@@ -63,12 +63,12 @@ public static class QuestBuilder
         goals = goals.Select(g => new QuestData.Goal { flag = g.flag, target = g.target, scene = g.scene }).ToArray(),
     };
 
-    static void Make(string id, string title, QuestData.Kind kind, int order, string reward, string[] startsWith, string[] endsWith, params QuestData.Step[] steps)
+    static void Make(string id, string title, QuestData.Kind kind, int order, string[] startsWith, string[] endsWith, params QuestData.Step[] steps)
     {
         string path = $"{Folder}/{id}.asset";
         if (AssetDatabase.LoadAssetAtPath<QuestData>(path) != null) return;
         var q = ScriptableObject.CreateInstance<QuestData>();
-        (q.id, q.title, q.kind, q.order, q.reward, q.startsWith, q.endsWith, q.steps) = (id, title, kind, order, reward, startsWith, endsWith, steps);
+        (q.id, q.title, q.kind, q.order, q.startsWith, q.endsWith, q.steps) = (id, title, kind, order, startsWith, endsWith, steps);
         if (id == "Ashford_OldGulper") q.affinityFlag = "Boss_OldGulper"; // Elda's row is on the fight, not on the last step
         AssetDatabase.CreateAsset(q, path);
     }

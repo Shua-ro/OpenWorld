@@ -21,30 +21,39 @@ MonoBehaviour:
   endsWith: []
   about: 
   affinityFlag: 
-  reward: 
+  exp: 150
+  money: 50
+  stones: 2
+  stone: 0
+  banner: 1
   steps:
   - text: Read the notice
     goals:
     - flag: RankUnconfirmed_Read
       target: RankNotice
       scene: EldaShop
+      count: 0
   - text: Meet Elda at the gate
     goals:
     - flag: RankUnconfirmed_Met
       target: PartyElda
       scene: Village
+      count: 0
   - text: Ride to the gate
     goals:
     - flag: RankUnconfirmed_Rode
       target: MagicGate
       scene: AshfordGate
+      count: 0
   - text: Arrive at the gate
     goals:
     - flag: RankUnconfirmed_Arrived
       target: MagicGate
       scene: AshfordGate
+      count: 0
   - text: Enter the gate
     goals:
     - flag: RankUnconfirmed_Entered
       target: MagicGate
       scene: AshfordGate
+      count: 0

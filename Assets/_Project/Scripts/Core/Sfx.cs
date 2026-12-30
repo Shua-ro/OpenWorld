@@ -17,7 +17,7 @@ public enum Sound
     Door, Lock, Punch, Slam, Rummage, Steel, Pour, Sip, Cup, Page,
     BossDoor,
     BossRoar, BossInhale, BossChomp, BossGeyser,
-    CaveAir, Drip, Achievement,
+    CaveAir, Drip, Achievement, QuestDone,
 }
 
 /// <summary>

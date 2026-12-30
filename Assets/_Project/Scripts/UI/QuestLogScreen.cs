@@ -160,7 +160,7 @@ public class QuestLogScreen : MonoBehaviour
         Steps(quest, now, y);
 
         PixelUI.Box("Rule", root, Left, 206f, 214f, 1f, Rim);
-        Reward(quest, now != null);
+        Reward(quest);
 
         if (now == null)
         {
@@ -191,7 +191,7 @@ public class QuestLogScreen : MonoBehaviour
         {
             var step = quest.steps[i];
             var wrapped = Wrap(step.text, 33);
-            string count = now != null && i == now.step && step.goals.Length > 1 ? $"{now.done}/{step.goals.Length}" : null;
+            string count = now != null && i == now.step && step.Total > 1 ? $"{now.done}/{step.Total}" : null;
             if (count != null && wrapped[^1].Length > 28) wrapped.Add(""); // a line of its own for the counter
             for (int j = 0; j < wrapped.Count; j++) lines.Add((i, j == 0, wrapped[j], j == wrapped.Count - 1 ? count : null));
         }
@@ -220,32 +220,29 @@ public class QuestLogScreen : MonoBehaviour
         }
     }
 
-    // Only what the game really pays: affinity, so far. Everything else is not known.
-    void Reward(QuestData quest, bool isOpen)
+    // What the game pays for it: EXP, money, mana stones, and the affinity its flag brings.
+    void Reward(QuestData quest)
     {
-        var flags = !string.IsNullOrEmpty(quest.affinityFlag) ? new[] { quest.affinityFlag } : quest.steps[^1].goals.Select(g => g.flag).ToArray();
-        AffinityData person = null;
-        int points = 0;
-        foreach (var one in Affinity.All)
+        const float Top = 213f, Low = 231f;
+        float x = 206f;
+        if (quest.exp > 0)
         {
-            points = one.rewards.Where(r => flags.Contains(r.flag)).Sum(r => r.points);
-            if (points > 0) { person = one; break; }
+            PixelUI.Text(root, quest.exp + " EXP", x, Top, 60f, Ink);
+            x += (quest.exp + " EXP").Length * 6f + 12f;
         }
-        if (person == null && !isOpen) return;
-
-        var frame = PixelUI.Picture("RewardSlot", root, 206f, 214f, 36f, 36f, slot);
-        frame.type = Image.Type.Sliced;
-        if (person == null)
+        if (quest.money > 0) PixelUI.Text(root, Money.Coins(quest.money), x, Top, 80f, Ink);
+        x = 206f;
+        var icon = quest.stones > 0 ? QuestRewards.Stone(quest)?.icon : null;
+        if (icon != null)
         {
-            PixelUI.Text(root, "?", 206f, 224f, 36f, Cream, TextAlignmentOptions.Center);
-            PixelUI.Text(root, "???", 248f, 224f, 60f, Soft);
-            return;
+            PixelUI.Picture("Stone", root, x, Low, 14f, 14f, icon).preserveAspect = true;
+            PixelUI.Text(root, "x" + quest.stones, x + 16f, Low, 30f, Ink);
+            x += 44f;
         }
-        var window = PixelUI.Box("Window", root, 210f, 218f, 28f, 28f, Behind);
-        PixelUI.Picture("Face", window, 0f, 0f, 28f, 28f, person.face);
-        PixelUI.Text(root, person.displayName, 248f, 217f, 80f, Ink);
-        PixelUI.Picture("Heart", root, 248f, 236f, 9f, 8f, PixelUI.Heart(true));
-        PixelUI.Text(root, "+" + points, 260f, 232f, 60f, DeepRose);
+        var (person, points) = QuestRewards.Affinity(quest);
+        if (person == null) return;
+        PixelUI.Picture("Heart", root, x, Low + 3f, 9f, 8f, PixelUI.Heart(true));
+        PixelUI.Text(root, $"+{points} {person.displayName}", x + 12f, Low, 100f, DeepRose);
     }
 
     // ------------------------------------------------------------ small things

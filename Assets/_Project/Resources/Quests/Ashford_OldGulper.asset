@@ -19,21 +19,29 @@ MonoBehaviour:
   startsWith:
   - Ashford_AtTheGate
   endsWith: []
+  about: 
   affinityFlag: Boss_OldGulper
-  reward: ???
+  exp: 200
+  money: 100
+  stones: 1
+  stone: 1
+  banner: 1
   steps:
   - text: Enter the gate
     goals:
     - flag: Ashford_EnteredGate
       target: Gate
       scene: Village
+      count: 0
   - text: Find the boss room
     goals:
     - flag: Ashford_BossRoomDoor
       target: 
       scene: 
+      count: 0
   - text: Defeat Old Gulper alone
     goals:
     - flag: Ashford_AfterFight
       target: 
       scene: 
+      count: 0
