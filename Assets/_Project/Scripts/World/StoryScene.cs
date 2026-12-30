@@ -134,19 +134,20 @@ public abstract class StoryScene : MonoBehaviour
     readonly List<Coroutine> beside = new List<Coroutine>();
 
     /// <summary>Like Careful, but Esc asks whether to skip it (<see cref="SkipBox"/>). summary: the id of the talk with what he misses, in two or three sentences.
-    /// black: false = only the words are cut, the picture stays as it is. costs: whose affinity is lost by skipping (an <see cref="AffinityData"/> id).</summary>
-    protected IEnumerator Skippable(IEnumerator part, string summary, bool black = true, string costs = null)
+    /// black: false = only the words are cut, the picture stays as it is. costs: whose affinity is lost by skipping (an <see cref="AffinityData"/> id).
+    /// scene: its own name if it counts for itself, whatever he skipped before (<see cref="Affinity.SkippedFlag"/>).</summary>
+    protected IEnumerator Skippable(IEnumerator part, string summary, bool black = true, string costs = null, string scene = null)
     {
         var person = costs == null ? null : Affinity.Find(costs);
         Skipped = false;
         beside.Clear();
-        SkipBox.Offer(this, Talks.Words(summary), person, person != null && StoryFlags.Has(Affinity.SkippedFlag(person.id)));
+        SkipBox.Offer(this, Talks.Words(summary), person, person != null && StoryFlags.Has(Affinity.SkippedFlag(person.id, scene)));
         var run = Held(part);
         while (!SkipBox.Accepted && run.MoveNext()) yield return run.Current;
         Skipped = SkipBox.Accepted;
         SkipBox.Withdraw();
         if (!Skipped) yield break;
-        if (person != null) StoryFlags.Set(Affinity.SkippedFlag(person.id));
+        if (person != null) StoryFlags.Set(Affinity.SkippedFlag(person.id, scene));
         foreach (var one in beside) if (one != null) StopCoroutine(one);
         if (DialogueSystem.Instance.IsOpen) DialogueSystem.Instance.QuitDialogue();
         if (Hero != null) Hero.Movement.Lead(Vector2.zero);

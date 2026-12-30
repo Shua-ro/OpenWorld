@@ -1,0 +1,49 @@
+# The ride to the gate, LOCKED: Ride_To_The_Gate_Script.md. Two versions: Bare without a body armour, Vest with one (RankRideScene)
+place: The road to the gate
+time: Right after the meeting
+
+== Why
+You puzzled: Why isn't the old man wearing armour?
+Elda armour_quiet: Bram is a retired knight. C Rank.
+You wonder: C Rank? And he's guarding a gate?
+Elda armour_dry: He is retired. He was not asked to be impressive.
+You deadpan: Still. No armour?
+Elda armour_quiet: We are going into an E Rank gate. Nothing in it should be able to touch him. Besides, he has a defensive skill better than any iron armour.
+
+== Bare
+Elda armour_quiet: You, however. Where is your armour?
+You serious: Don't have any.
+Elda armour_dry: You are riding to a gate dressed like that.
+You deadpan: It's comfortable.
+Elda armour_dry: It has a pouch for your hands.
+You half_smile: It's warm, too.
+Elda armour_smile: I am sure the claws will be delighted.
+You half_smile: They have to hit me first.
+
+== Vest
+Elda armour_quiet: What are you wearing?
+You serious: Armour.
+Elda armour_dry: Is it.
+You deadpan: It was cheap.
+Elda armour_dry: I can tell. That strap is held on by hope.
+You deadpan: It still counts.
+Elda armour_dry: It counted once. For someone else.
+You half_smile: It only matters if they hit me.
+
+== PromiseBare
+Elda armour_quiet: Do well today, and I will give you a set of armour.
+
+== PromiseVest
+Elda armour_quiet: Do well today, and I will give you a proper set of armour.
+
+== Earned
+You wonder: Give? As in free?
+Elda armour_dry: As in earned.
+You half_smile: Full set? Helmet too?
+Elda armour_smile: Do not be greedy. Do well first.
+You puzzled: (In the game, her cheapest set took a week of grinding.)
+You wonder: (She was </i>really<i> never this nice.)
+
+== Skip
+@summary
+Narrator: Elda tells you that Bram is a retired knight, C Rank. She does not think much of what you are wearing. If you do well today, she will give you a full set of armour.

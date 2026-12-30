@@ -105,3 +105,22 @@ RankUnconfirmed_1_Notice | You, Elda | 3 | choices, sets RankUnconfirmed_Accepte
 
 ## RankUnconfirmed_2: Before the Castle Gate. The morning after the inn
 RankUnconfirmed_2_Meet | BramGuard, Tilly, Bram, You, Elda | 12 |
+
+## RankUnconfirmed_3: The road to the gate. Right after the meeting
+RankUnconfirmed_3_Why | You, Elda | 6 |
+RankUnconfirmed_3_Bare | Elda, You | 8 |
+RankUnconfirmed_3_Vest | Elda, You | 8 |
+RankUnconfirmed_3_PromiseBare | Elda | 1 |
+RankUnconfirmed_3_PromiseVest | Elda | 1 |
+RankUnconfirmed_3_Earned | You, Elda | 6 |
+RankUnconfirmed_3_Skip | Narrator | 1 | skip text
+
+## RankUnconfirmed_4: Before the magic gate. After the ride
+RankUnconfirmed_4_Here | Bram | 1 |
+RankUnconfirmed_4_Colour | Tilly | 1 |
+RankUnconfirmed_4_Roles | You, Elda, Bram, Tilly | 7 |
+RankUnconfirmed_4_Bare | Elda | 1 |
+RankUnconfirmed_4_Vest | Elda | 1 |
+RankUnconfirmed_4_Rear | You, Elda | 2 |
+RankUnconfirmed_4_Stones | Bram | 1 |
+RankUnconfirmed_4_Edge | Elda, You | 3 |

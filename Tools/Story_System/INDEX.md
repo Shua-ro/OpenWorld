@@ -35,4 +35,6 @@ PlaceToStay_Bed | He sleeps in his room. The next morning | InnUpstairs, night |
 
 ## RankUnconfirmed
 RankUnconfirmed_Notice | A new notice hangs in Elda's shop. He reads it and accepts | EldaShop, by the clock | RankNoticeScene | - | RankUnconfirmed_Accepted | RankUnconfirmed_Meet
-RankUnconfirmed_Meet | Elda, Bram and Tilly wait before the Castle Gate; then they stand before the magic gate | Village, by the clock | RankMeetScene | - | RankUnconfirmed_Met | (end)
+RankUnconfirmed_Meet | Elda, Bram and Tilly wait before the Castle Gate; then they ride off | Village, by the clock | RankMeetScene | - | RankUnconfirmed_Met | RankUnconfirmed_Ride
+RankUnconfirmed_Ride | The four ride to the gate. Elda promises him a set of armour. Words: Ride_To_The_Gate_Script.md | AshfordRide, by the clock | RankRideScene | - | RankUnconfirmed_Rode | RankUnconfirmed_Arrive
+RankUnconfirmed_Arrive | They get down before the magic gate, Elda gives everybody a role, Bram and Tilly go in | AshfordGate, by the clock | RankGatePlace | - | RankUnconfirmed_Arrived | (end)

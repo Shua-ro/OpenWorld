@@ -19,6 +19,8 @@ MonoBehaviour:
   startsWith:
   - PlaceToStay_Slept
   endsWith: []
+  about: 
+  affinityFlag: 
   reward: 
   steps:
   - text: Read the notice
@@ -31,6 +33,16 @@ MonoBehaviour:
     - flag: RankUnconfirmed_Met
       target: PartyElda
       scene: Village
+  - text: Ride to the gate
+    goals:
+    - flag: RankUnconfirmed_Rode
+      target: MagicGate
+      scene: AshfordGate
+  - text: Arrive at the gate
+    goals:
+    - flag: RankUnconfirmed_Arrived
+      target: MagicGate
+      scene: AshfordGate
   - text: Enter the gate
     goals:
     - flag: RankUnconfirmed_Entered

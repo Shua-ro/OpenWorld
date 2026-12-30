@@ -33,10 +33,10 @@ public static class Affinity
         return step;
     }
 
-    /// <summary>He skipped a talk that counts: what those talks give is gone.</summary>
-    public static string SkippedFlag(string id) => $"Affinity_{id}_Skipped";
-    /// <summary>He saw all the talks that count.</summary>
-    public static string ListenedFlag(string id) => $"Affinity_{id}_Listened";
+    /// <summary>He skipped a talk that counts: what those talks give is gone. scene: a later scene that counts for itself, like "Ride"; null = the first evening.</summary>
+    public static string SkippedFlag(string id, string scene = null) => $"Affinity_{id}{(scene == null ? "" : "_" + scene)}_Skipped";
+    /// <summary>He saw all the talks that count, of that evening or of that scene.</summary>
+    public static string ListenedFlag(string id, string scene = null) => $"Affinity_{id}{(scene == null ? "" : "_" + scene)}_Listened";
     public static string StepFlag(string id, string step) => $"Affinity_{id}_{step}";
 
     static void OnFlag(string flag)

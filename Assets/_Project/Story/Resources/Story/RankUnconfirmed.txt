@@ -9,8 +9,20 @@ plays: RankNoticeScene
 done: RankUnconfirmed_Accepted
 flags: RankUnconfirmed_Read
 
-== RankUnconfirmed_Meet: Elda, Bram and Tilly wait before the Castle Gate; then they stand before the magic gate
+== RankUnconfirmed_Meet: Elda, Bram and Tilly wait before the Castle Gate; then they ride off
 place: Village 9.5 -1.5
 time: clock
 plays: RankMeetScene
 done: RankUnconfirmed_Met
+
+== RankUnconfirmed_Ride: The four ride to the gate. Elda promises him a set of armour. Words: Ride_To_The_Gate_Script.md
+place: AshfordRide 5.3 4.3
+time: clock
+plays: RankRideScene
+done: RankUnconfirmed_Rode
+
+== RankUnconfirmed_Arrive: They get down before the magic gate, Elda gives everybody a role, Bram and Tilly go in
+place: AshfordGate 8.3 8
+time: clock
+plays: RankGatePlace
+done: RankUnconfirmed_Arrived

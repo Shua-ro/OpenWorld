@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -62,4 +63,43 @@ public class RankTests
         var spoken = new[] { "1_Notice", "2_Meet" }.SelectMany(t => Talks.Get("RankUnconfirmed_" + t).lines).Select(l => l.text).ToList();
         CollectionAssert.AreEqual(written, spoken);
     }
+
+    [Test]
+    public void TheRideFollowsTheMeetingThenTheArrival()
+    {
+        StoryFlags.Load(StoryStart.SaveBefore(Part("RankUnconfirmed_Ride")).flags);
+        Assert.IsTrue(StoryFlags.Has(RankStory.Met) && Part("RankUnconfirmed_Ride").IsDue);
+        Assert.IsFalse(Part("RankUnconfirmed_Arrive").IsDue);
+        StoryFlags.Set(RankStory.Rode);
+        Assert.IsTrue(Part("RankUnconfirmed_Arrive").IsDue);
+        StoryFlags.Set(RankStory.Arrived);
+        Assert.IsFalse(Part("RankUnconfirmed_Arrive").IsDue);
+        Assert.IsTrue(RankStory.EldaAtGate);
+    }
+
+    [Test]
+    public void ListeningOnTheRideCountsForItself()
+    {
+        string listened = Affinity.ListenedFlag(Affinity.Elda, RankStory.RideCounts), skipped = Affinity.SkippedFlag(Affinity.Elda, RankStory.RideCounts);
+        Assert.AreNotEqual(Affinity.SkippedFlag(Affinity.Elda), skipped);
+        var elda = UnityEngine.Resources.Load<AffinityData>("Affinity/Elda");
+        Assert.AreEqual(50, elda.rewards.Single(r => r.flag == listened).points);
+        Assert.IsFalse(elda.rewards.Any(r => r.flag == skipped));
+    }
+
+    [TestCase("no armour", "Bare")]
+    [TestCase("with armour", "Vest")]
+    public void EveryLineOfTheRideIsTheScripts(string heading, string version)
+    {
+        string script = File.ReadAllText("Ride_To_The_Gate_Script.md").Replace("\r", "");
+        string Chapter(string name) => Regex.Match(script, $@"^## {name}$(.*?)(?=^## |\z)", RegexOptions.Multiline | RegexOptions.Singleline).Groups[1].Value;
+        var written = Lines(Chapter("Ride, " + heading)).Concat(Lines(Chapter("Arrival"))).ToList();
+        if (version == "Vest")
+            written[written.IndexOf("You have no armour. One claw is all it would take.")] = "In that? One claw and you are wearing a shirt.";
+        var talks = new[] { "3_Why", "3_" + version, "3_Promise" + version, "3_Earned", "4_Here", "4_Colour", "4_Roles", "4_" + version, "4_Rear", "4_Stones", "4_Edge" };
+        CollectionAssert.AreEqual(written, talks.SelectMany(t => Talks.Get("RankUnconfirmed_" + t).lines).Select(l => l.text).ToList());
+    }
+
+    static IEnumerable<string> Lines(string chapter) => Regex.Matches(chapter, @"^> \*\*(.+?):\*\* (.+)$", RegexOptions.Multiline)
+        .Select(m => Regex.Replace(m.Groups[2].Value.Trim().Replace("[Name]", "{name}"), @"\*(\w+)\*", "</i>$1<i>")); // a word that stands out in a thought
 }

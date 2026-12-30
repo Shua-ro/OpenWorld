@@ -69,3 +69,4 @@ Assets/_Project/Scripts/Items/ItemSpin.cs > Lets an item on the ground float up 
 Assets/_Project/Scripts/Items/Weapon.cs > Holds the WeaponData of a weapon prefab
 Assets/_Project/Scripts/Player/Player_Data.cs > Holds a reference to the Player
 rank unconfirmed, gate place, magic gate, notice, bram, tilly, glare > Assets/_Project/Editor/RankBuilder.cs; Assets/_Project/Scripts/World/RankStory.cs; Assets/_Project/Scripts/World/RankNoticeScene.cs; Assets/_Project/Scripts/World/RankMeetScene.cs; Tools/Redesign/Rank_Unconfirmed/BRIEF.md
+ride to the gate, riding, trot, horses, arrival, roles, gate place > Assets/_Project/Scripts/World/RankRideScene.cs; Assets/_Project/Scripts/World/RankGatePlace.cs; Ride_To_The_Gate_Script.md; Tools/Redesign/Ride/ART.md

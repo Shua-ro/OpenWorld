@@ -1,0 +1,36 @@
+# The arrival at the gate, LOCKED: Ride_To_The_Gate_Script.md. Bare or Vest: with or without a body armour (RankGatePlace)
+place: Before the magic gate
+time: After the ride
+
+== Here
+Bram calm: We're here.
+
+== Colour
+Tilly surprised: It's E. That's good... isn't it?
+
+== Roles
+You serious: (She's checking the color again.)
+Elda armour_quiet: Roles. Bram, you are the vanguard.
+Bram firm: First through. Fine.
+Elda armour_quiet: Tilly, you are our tank. Whatever gets past him stops at you.
+Tilly surprised: Stops at me. Right.
+Elda armour_quiet: I will deal the damage. {name}, you take the rear.
+You puzzled: The rear? I can hit harder than that.
+
+== Bare
+Elda armour_dry: You have no armour. One claw is all it would take.
+
+== Vest
+Elda armour_dry: In that? One claw and you are wearing a shirt.
+
+== Rear
+You deadpan: ...Rear it is.
+Elda armour_quiet: Watch our backs. And stay where I can find you.
+
+== Stones
+Bram calm: Well. Stones won't dig themselves out.
+
+== Edge
+Elda armour_quiet: If I say we leave, we leave.
+You serious: Sure.
+Elda armour_dry: You said that last time.

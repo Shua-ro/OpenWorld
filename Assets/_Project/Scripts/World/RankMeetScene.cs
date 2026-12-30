@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// "Rank Unconfirmed" in town: Elda, Bram and Tilly wait before the closed Castle Gate. When he comes near, he walks to his place, they talk
-/// (Talks/RankUnconfirmed/RankUnconfirmed_2), black, and they stand before the gate (zone AshfordGate). Also: who is in town at all.
+/// (Talks/RankUnconfirmed/RankUnconfirmed_2), black, and they ride (zone AshfordRide). Also: who is in town at all.
 /// </summary>
 public class RankMeetScene : StoryScene
 {
@@ -21,7 +21,7 @@ public class RankMeetScene : StoryScene
 
     void Awake()
     {
-        if (StoryFlags.Has(RankStory.Met)) StoryFlags.Set(RankStory.Left); // back from the gate place
+        if (StoryFlags.Has(RankStory.Arrived)) StoryFlags.Set(RankStory.Left); // back from the gate place
         guard.SetActive(!RankStory.GuardGone);
         party.SetActive(RankStory.InYard);
         if (Due) Talks.Prepare("RankUnconfirmed_2");
@@ -41,7 +41,7 @@ public class RankMeetScene : StoryScene
         StoryFlags.Set(RankStory.Met);
         yield return ScreenFade.To(1f, 0.6f);
         yield return Wait(0.4f);
-        if (Zones.Travel("AshfordGate")) yield break; // gives control when this zone goes
+        if (Zones.Travel("AshfordRide")) yield break; // gives control when this zone goes
         ScreenFade.Set(0f);
         playing = false;
         GiveControl();

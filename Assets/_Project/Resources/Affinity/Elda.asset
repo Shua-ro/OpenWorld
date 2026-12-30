@@ -32,7 +32,7 @@ MonoBehaviour:
     opens: 'Quest: ???'
   - name: Bonded
     points: 1200
-    opens: "???"
+    opens: ???
   rewards:
   - flag: Affinity_Elda_Listened
     points: 50
@@ -40,3 +40,6 @@ MonoBehaviour:
   - flag: Boss_OldGulper
     points: 30
     words: Beat Old Gulper
+  - flag: Affinity_Elda_Ride_Listened
+    points: 50
+    words: Listened to her on the ride

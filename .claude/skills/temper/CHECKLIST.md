@@ -447,3 +447,16 @@ Checked when built: they stand there by day during the talk; gone at the magic g
 - [ ] Walk around and between them, WASD and mouse: he never gets stuck; before and behind them he is drawn right
 - [ ] Come to the meeting from the east, past the horses: he still reaches his place
 - [ ] Save and load after "Accept", before the meeting: they stand there
+
+## The ride to the gate (card 67, `World/RankRideScene`, `World/RankGatePlace`, `Tools/Redesign/Ride/BRIEF.md`)
+Checked when built: by day the meeting and the ride, both versions (with and without a body armour), arrival, Bram and Tilly go in, Elda at the edge, control back, +50 with Elda; at 9 PM the skip from the talk, no points after it, arrival and gate; all words by a test. By hand:
+- [ ] Only a cap or trousers on: the version without armour
+- [ ] Elda's affinity: the row on the Bonds page; "Don't show this again" ticked: no warning, the points are still gone
+- [ ] The trot in motion at full speed: riders stay in the saddle, hooves don't slide, no jump when the road or a tree comes back; Low graphics too
+- [ ] Skip: "Keep watching" goes on where it was; "Skip" in the silence between two talks
+- [ ] Evening light on the whole ride (seen only behind the skip box)
+- [ ] Close the game on the ride and at the arrival, then load: that part starts again; after it: Elda at the edge, Bram and Tilly gone
+- [ ] Afterwards: walk around the four horses, back to town, Elda in her shop, to the gate place again (no horses, nobody)
+- [ ] Quest log: "Ride to the gate", "Arrive at the gate", "Enter the gate"; its arrow
+- [ ] Other window sizes (1280x720, 4:3, ultrawide): nothing empty beside or above the road
+- [ ] The walk of Bram, Tilly and Elda in motion (code-made steps)

@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 /// <summary>
 /// Tools > OpenWorld > Ashford > Build Rank Unconfirmed: the art of card 50 from Tools/Redesign/Rank_Unconfirmed/final, the new notice in Elda's
 /// shop, the three who wait in the yard, the gate place (zone AshfordGate) and the quest. Safe to run again. All numbers are those of
-/// Tools/Redesign/Rank_Unconfirmed/BRIEF.md (the horses: Tools/Redesign/Horses/BRIEF.md): tiles, x right and y DOWN from the top left, a position is the foot.
+/// Tools/Redesign/Rank_Unconfirmed/BRIEF.md (the horses: Tools/Redesign/Horses/BRIEF.md; the ride and the arrival: Tools/Redesign/Ride/ART.md): tiles, x right and y DOWN from the top left, a position is the foot.
 /// </summary>
 public static class RankBuilder
 {
@@ -18,7 +18,8 @@ public static class RankBuilder
         Party = "Assets/_Project/Art/Npc/Party/", Art = "Assets/_Project/Art/World/GatePlace/", Town_ = "Assets/_Project/Art/World/Ashford/",
         LargeNotice = "Assets/_Project/Art/World/EldaShop/Notice_Large.png", Places = "Assets/_Project/Resources/Places/",
         QuestPath = "Assets/_Project/Resources/Quests/RankUnconfirmed.asset";
-    public const string Zone = "AshfordGate";
+    public const string Zone = "AshfordGate", RideZone = "AshfordRide";
+    const string RideFrom = "Tools/Redesign/Ride/final/", RideTo = "Assets/_Project/Art/World/Ride/";
     // The horses of the meeting: they are part of the group and go with it. Name, foot, mirrored.
     const string HorsesFrom = "Tools/Redesign/Horses/final/", HorsesTo = "Assets/_Project/Art/World/Horses/";
     static readonly (string name, float x, float y, bool mirrored)[] Horses =
@@ -74,11 +75,27 @@ public static class RankBuilder
         Place();
         Quest();
         GateZone();
+        Ride();
         MapSorting.InScene(Scenes + "Village.unity", scene => InTown(scene.GetRootGameObjects().First(g => g.name == "Ashford").transform));
         MapSorting.InScene(Scenes + "EldaShop.unity", scene =>
             InShop(scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<EldaShopScene>(true)).First().transform.parent));
         AssetDatabase.SaveAssets();
         Debug.Log("[Ashford] Rank Unconfirmed built.");
+    }
+
+    /// <summary>Only the ride (zone AshfordRide), the gate place and the quest.</summary>
+    [MenuItem("Tools/OpenWorld/Ashford/Build Ride To The Gate")]
+    static void BuildRide()
+    {
+        ImportRide();
+        TownBuilder.Materials();
+        Place();
+        Quest();
+        GateZone();
+        Ride();
+        RidePoints();
+        AssetDatabase.SaveAssets();
+        Debug.Log("[Ashford] Ride to the gate built.");
     }
 
     /// <summary>Only the yard in town: the horses' art and the group with them.</summary>
@@ -152,7 +169,33 @@ public static class RankBuilder
         }
         Whole(LargeNotice, "Notice_Large", SpriteAlignment.Center, new Vector2(0.5f, 0.5f), 32);
         ImportHorses();
+        ImportRide();
     }
+
+    static readonly string[] Coats = { "Brown", "Grey", "Tan", "Black" };
+
+    static void ImportRide()
+    {
+        Directory.CreateDirectory(RideTo);
+        Directory.CreateDirectory(Party);
+        var single = Coats.Select(c => "Stand_" + c).Concat(new[] { "Ride_Hero", "Ride_Elda", "Ride_Elda_Look", "Ride_Tilly", "Ride_Bram", "Down_Hero" }).ToArray();
+        foreach (var name in single.Concat(Coats.Select(c => "Trot_" + c)).Append("Ride_Road")) File.Copy(RideFrom + name + ".png", RideTo + name + ".png", true);
+        foreach (var name in new[] { "Bram_Sleeve", "Tilly_Strap" }) File.Copy(RideFrom + name + ".png", Party + name + ".png", true);
+        foreach (var name in Walks) File.Copy(From + name + ".png", Party + name + ".png", true);
+        AssetDatabase.Refresh();
+        var saddle = new Vector2(0.5625f, 0.0125f); // one cell for horse and rider
+        foreach (var name in single) Whole(RideTo + name + ".png", name, SpriteAlignment.Custom, saddle, 32);
+        foreach (var c in Coats)
+            EldaArtBuilder.Slice(RideTo + "Trot_" + c + ".png", Enumerable.Range(0, 6).Select(i => ($"Trot_{c}_{i}", new Rect(i * 96, 0, 96, 80))).ToList(), SpriteAlignment.Custom, saddle, ppu: 32);
+        Whole(RideTo + "Ride_Road.png", "Ride_Road", SpriteAlignment.TopLeft, new Vector2(0f, 1f), 32);
+        var waist = new Vector2(0.5f, 41f / 96f);
+        foreach (var name in new[] { "Bram_Sleeve", "Tilly_Strap" }) Whole(Party + name + ".png", name, SpriteAlignment.Custom, waist, 48);
+        foreach (var name in Walks)
+            EldaArtBuilder.Slice(Party + name + ".png", Enumerable.Range(0, 16).Select(i => ($"{name}_{i:00}", new Rect(i % 4 * 96, 384 - (i / 4 + 1) * 96, 96, 96))).ToList(),
+                SpriteAlignment.Custom, waist, ppu: 48);
+    }
+
+    static readonly string[] Walks = { "Elda_Armour_Walk", "Tilly_Walk", "Bram_Walk" };
 
     static void Whole(string path, string name, SpriteAlignment alignment, Vector2 pivot, int ppu, bool smooth = false)
     {
@@ -170,7 +213,12 @@ public static class RankBuilder
 
     static void Place()
     {
-        string path = Places + Zone + ".asset";
+        foreach (string zone in new[] { Zone, RideZone }) Place(zone);
+    }
+
+    static void Place(string zone)
+    {
+        string path = Places + zone + ".asset";
         var place = AssetDatabase.LoadAssetAtPath<PlaceData>(path);
         bool fresh = place == null;
         if (fresh) place = ScriptableObject.CreateInstance<PlaceData>();
@@ -188,15 +236,28 @@ public static class RankBuilder
         QuestData.Step Step(string text, string flag, string target, string scene)
             => new() { text = text, goals = new[] { new QuestData.Goal { flag = flag, target = target, scene = scene } } };
         (quest.id, quest.title, quest.kind, quest.order) = ("RankUnconfirmed", "Rank Unconfirmed", QuestData.Kind.Main, 40);
+        quest.affinityFlag = ""; // the ride's +50 is not shown as a reward (user, 2026-12-30)
         quest.startsWith = new[] { InnStay.Slept };
         quest.steps = new[]
         {
             Step("Read the notice", RankStory.Read, "RankNotice", "EldaShop"),
             Step("Meet Elda at the gate", RankStory.Met, "PartyElda", "Village"),
+            Step("Ride to the gate", RankStory.Rode, "MagicGate", Zone),
+            Step("Arrive at the gate", RankStory.Arrived, "MagicGate", Zone),
             Step("Enter the gate", "RankUnconfirmed_Entered", "MagicGate", Zone), // the next part sets it
         };
         if (fresh) AssetDatabase.CreateAsset(quest, QuestPath);
         else EditorUtility.SetDirty(quest);
+    }
+
+    /// <summary>Elda's points for listening on the ride, as much as for her first evening. Added once; the asset is changed by hand after that.</summary>
+    static void RidePoints()
+    {
+        var elda = AssetDatabase.LoadAssetAtPath<AffinityData>("Assets/_Project/Resources/Affinity/Elda.asset");
+        string flag = Affinity.ListenedFlag(Affinity.Elda, RankStory.RideCounts);
+        if (elda == null || elda.rewards.Any(r => r.flag == flag)) return;
+        elda.rewards = elda.rewards.Append(new AffinityData.Reward { flag = flag, points = 50, words = "Listened to her on the ride" }).ToArray();
+        EditorUtility.SetDirty(elda);
     }
 
     // ------------------------------------------------------------ one of the three
@@ -287,9 +348,12 @@ public static class RankBuilder
 
     // ------------------------------------------------------------ the gate place
 
-    static void GateZone()
+    static void GateZone() => Fresh(Zone, Fill);
+
+    /// <summary>The zone, empty and in the build list, then filled.</summary>
+    static void Fresh(string zone, System.Action<Scene, Transform> fill)
     {
-        string path = Scenes + Zone + ".unity";
+        string path = Scenes + zone + ".unity";
         if (!File.Exists(path))
         {
             var fresh = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
@@ -301,9 +365,9 @@ public static class RankBuilder
         MapSorting.InScene(path, scene =>
         {
             foreach (var old in scene.GetRootGameObjects()) Object.DestroyImmediate(old);
-            var root = new GameObject(Zone).transform;
+            var root = new GameObject(zone).transform;
             SceneManager.MoveGameObjectToScene(root.gameObject, scene);
-            Fill(scene, root);
+            fill(scene, root);
         });
     }
 
@@ -374,7 +438,27 @@ public static class RankBuilder
         lantern.gameObject.SetActive(false);
 
         var story = TownBuilder.Group(root, "Story").gameObject.AddComponent<RankGatePlace>();
-        story.elda = elda.gameObject;
+        RankGatePlace.Member Member(Transform who, string walk, string pose) => new()
+        {
+            idle = who.GetComponent<GuardIdle>(), rim = who.Find("Rim").GetComponent<SpriteRenderer>(), walk = Sheet(Party + walk + ".png"),
+            pose = pose == null ? null : One(Party + pose + ".png"),
+        };
+        story.elda = Member(elda, "Elda_Armour_Walk", null);
+        story.tilly = Member(tilly, "Tilly_Walk", "Tilly_Strap");
+        story.bram = Member(bram, "Bram_Walk", "Bram_Sleeve");
+        story.eldaToHim = Sheet(Party + "Elda_Armour.png").Skip(3).Take(3).ToArray(); // the row to the left
+        story.edge = His(At(10.75f, 7.3f));
+        story.before = His(At(10f, 7.1f));
+        story.into = His(At(10f, 6.3f));
+        // The horses beside the road. He still sits on the brown one.
+        var horses = TownBuilder.Group(root, "Horses");
+        story.horses = horses.gameObject;
+        foreach (var (coat, x, y) in new[] { ("Brown", 8f, 11.3f), ("Black", 7.8f, 14.3f), ("Grey", 12.6f, 11.2f), ("Tan", 12.7f, 12.8f) })
+            TownBuilder.Stand(horses, "Horse_" + coat, One(RideTo + "Stand_" + coat + ".png"), At(x, y), new(-0.75f, -0.3f, 0.75f, 0f));
+        story.rider = TownBuilder.Picture(horses.Find("Horse_Brown"), "Rider", One(RideTo + "Ride_Hero.png"), At(8f, 11.3f), Standing, 1);
+        story.gettingDown = One(RideTo + "Down_Hero.png");
+        story.beside = His(At(8.2f, 11.95f));
+        story.way = new[] { His(At(9.9f, 11.7f)), His(At(9.7f, 9.6f)) };
         story.hisPlace = His(At(8.95f, 8.75f));
         story.hisRim = TownBuilder.Picture(story.transform, "HisRim", One(Party + HisRim + ".png"), story.hisPlace, Standing, 50);
         story.hisRim.sharedMaterial = glow;
@@ -393,5 +477,84 @@ public static class RankBuilder
         door.way = Vector2.down;
         door.arriveSpot = His(At(9.3f, 17.9f));
         door.quiet = true;
+    }
+
+    // ------------------------------------------------------------ the ride
+
+    const float RideH = 11.25f; // exactly what the camera sees
+
+    static void Ride() => Fresh(RideZone, FillRide);
+
+    static void FillRide(Scene scene, Transform root)
+    {
+        // Pixels of the 640x360 picture, y down, as in ART.md.
+        static Vector3 Px(float x, float y) => new(x / 32f, RideH - y / 32f);
+
+        var edges = root.gameObject.AddComponent<ZoneLimits>();
+        edges.area = new Rect(0f, 0f, 20f, RideH);
+        edges.lostThings = new Vector2(10f, 5f);
+        edges.heroSize = People;
+
+        var town = root.gameObject.AddComponent<Town>();
+        town.sky = DungeonBuilder.NewLight(root, "Sun", Vector2.zero, MapLook.SunColor, 1f, Light2D.LightType.Global);
+        DungeonBuilder.SetLayers(town.sky, SortingLayer.layers);
+        town.dayColor = MapLook.SunColor;
+        var (day, night) = MapLook.Filters();
+        town.look = MapLook.Look(scene, day, night);
+        MapLook.ThingsForTown(town.look);
+        town.shadows = TownBuilder.Picture(root, "NoShadows", null, Vector3.zero, "Default", -90); // the pictures have their own
+
+        var story = TownBuilder.Group(root, "Story").gameObject.AddComponent<RankRideScene>();
+        var road = TownBuilder.Group(root, "Road");
+        story.road = Enumerable.Range(0, 4).Select(i => TownBuilder.Picture(road, "Road_" + i, One(RideTo + "Ride_Road.png"), new Vector3(i * 20f - 40f, RideH), "Default", -100).transform).ToArray();
+        story.roadLength = 80f;
+
+        // Three rows of trees behind the road, and some trees and bushes before it, under the words. The same again only after 80 tiles.
+        story.treesLength = 80f;
+        var random = new System.Random(4);
+        var trees = TownBuilder.Group(root, "Trees");
+        var all = new List<Transform>();
+        void Row(float y, int count, System.Func<int, string> which, int across, int down)
+        {
+            float step = 2560f / count;
+            for (int k = 0; k < count; k++)
+            {
+                string name = which(k);
+                var tree = TownBuilder.Stand(trees, name, One(Town_ + name + ".png"),
+                    Px(Mathf.Round(k * step) - 640f + random.Next(-across, across + 1), y + random.Next(-down, down + 1)), default);
+                tree.Find("Sprite").GetComponent<SpriteRenderer>().flipX = random.Next(2) == 0;
+                all.Add(tree);
+            }
+        }
+        string Tree(int k) => random.NextDouble() < 0.7 ? "Tree_Large" : "Tree_Small";
+        Row(38f, 44, Tree, 9, 6);
+        Row(70f, 40, Tree, 9, 6);
+        Row(104f, 36, Tree, 9, 6);
+        Row(362f, 28, k => k % 2 == 1 && random.NextDouble() < 0.6 ? "Tree_Large" : "Bush", 15, 4); // the highest stays behind the box
+        story.trees = all.ToArray();
+
+        var riders = TownBuilder.Group(root, "Riders");
+        story.pairs = new[] { ("Brown", "Ride_Hero", 170f, 222f, 0), ("Grey", "Ride_Elda", 250f, 186f, 4), ("Tan", "Ride_Tilly", 500f, 186f, 2), ("Black", "Ride_Bram", 420f, 222f, 5) }.Select(p =>
+        {
+            var (coat, who, x, y, first) = p;
+            var trot = Sheet(RideTo + "Trot_" + coat + ".png");
+            var horse = TownBuilder.Stand(riders, who, trot[0], Px(x, y), default);
+            return new RankRideScene.Pair
+            {
+                horse = horse.Find("Sprite").GetComponent<SpriteRenderer>(), trot = trot, first = first,
+                rider = TownBuilder.Picture(horse, "Rider", One(RideTo + who + ".png"), horse.position, Standing, 1),
+            };
+        }).ToArray();
+        story.elda = story.pairs[1].rider;
+        story.ahead = One(RideTo + "Ride_Elda.png");
+        story.atHim = One(RideTo + "Ride_Elda_Look.png");
+        story.heSits = His(Px(170f, 222f));
+        var lantern = TownBuilder.Lamp(riders.Find("Ride_Bram"), "Lantern", Px(415f, 184f), 0.9f, 0.5f);
+        town.nightLights = new[] { lantern.gameObject };
+        lantern.gameObject.SetActive(false);
+
+        var spawn = TownBuilder.Group(root, "SpawnPoint");
+        spawn.tag = "RespawnPoint";
+        spawn.position = story.heSits;
     }
 }
