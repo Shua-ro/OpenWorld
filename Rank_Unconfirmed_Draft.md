@@ -1,6 +1,6 @@
 # RANK UNCONFIRMED
 
-**Draft, not locked.** Quest title suggested. It starts one day after Nine Days Late. Elda goes by Mara in town. Bram and Tilly are placeholder names.
+**Built 2026-12-29 (card 50; Elda's glare as her own line: card 57).** The game says the same words. Still to be checked by playing. Quest title suggested. It starts one day after Nine Days Late. Elda goes by Mara in town. Bram and Tilly are placeholder names.
 
 **▶ Read the notice**
 

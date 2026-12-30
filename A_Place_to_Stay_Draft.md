@@ -1,6 +1,6 @@
 # A PLACE TO STAY
 
-**Draft, not locked.** Side step after Nine Days Late. Rank Unconfirmed starts the next morning.
+**Built 2026-12-28 (card 52), with the user's dialogue edits of 2026-12-29.** The game says the same words. Still to be checked by playing. Side step after Nine Days Late. Rank Unconfirmed starts the next morning.
 
 *He steps out of the shop. It's getting dark.*
 

@@ -1,6 +1,6 @@
 # ASHFORD AND THE OLD GULPER SUB QUEST
 
-**Parts 1 to 10: LOCKED by the user on 2026-12-25, with the calm Elda and seven player control points.** This replaces the version with the angry Elda, kept in `Ashford_Script_OLD_angry_Elda.md`. What happens after the boss is not written yet. The "Suggested" and "Open" lists are not locked.
+**Parts 1 to 10: LOCKED by the user on 2026-12-25, with the calm Elda and seven player control points.** This replaces the version with the angry Elda, kept in `Ashford_Script_OLD_angry_Elda.md`. Parts 2 to 8 were replaced on 2026-12-27 and part 11, after the boss, was locked and built the same day. The user's dialogue edits of 2026-12-29 are in. What comes next: `Nine_Days_Late_Script.md`. The "Suggested" and "Open" lists are not locked.
 
 Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropped Elda story. It follows straight after `Clearing_Script.md`.
 
@@ -18,12 +18,12 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 - **Shops may sell higher tiers, but at a huge price.** Lore reason: the gap between mana stone grades is massive.
 - **Arrival:** the warp stone stands in a forgotten courtyard behind the square. He walks through a narrow arch into the square, which is bustling with people. There are a lot of guards, some of them near the arch.
 - **He becomes certain by the view:** he sees the square, recognises it, can't believe it and looks very shocked. A mysterious woman walks up and says something like "You must be new here."
-- **The woman is Elda.** He says her name by accident; her smile stays but her eyes turn cold, and she quietly asks where he heard that name (changed by the user, 2026-12-24).
+- **The woman is Elda.** He says her name by accident; her smile stays and she pretends she didn't hear it. She asks about it at night, in the dark (changed by the user, 2026-12-27).
 - **No major choice here** (the user dropped it): nothing major should hang on a merchant vendor. He tries to tell her the truth and the word comes out blocked.
 - **Why Elda listens:** she saw him step out of the warp stone, which has been dead for years.
 - **Nobody else saw him arrive,** only Elda. Suggested: the guards at the arch face the square, with their backs to the courtyard.
 - **Elda is undercover in Ashford.** What she wants to know is how he knows her real name.
-- **Elda is calm and polite (user, 2026-12-25, replaces her temper):** she never hits, grabs or shouts. In the shop she gives him tea and says it was poison. He tells a lie (the stone showed him her name), she does not believe it, and he admits that he knows her and cannot say how.
+- **Elda is calm and polite (user, 2026-12-25, replaces her temper):** she never hits, grabs or shouts. In the shop she gives him tea and watches him. The poison and his lie about the stone were cut on 2026-12-27.
 - **How Elda speaks (user):** like a noble. Full, polished sentences, orders instead of questions, few contractions, no old words like "thou". Part 10 keeps "that's them", because it is drawn into the video and shock breaks her polish.
 - **Ranks (user, 2026-12-25):** Elda is a D rank adventurer. The town knows her rank, but not her real name. It takes four adventurers of a rank to bring down one boss of the same rank; normal monsters don't need four.
 - **Why a weak team was sent (user, 2026-12-25):** the gate was supposed to be weak, and weak gates are how adventurers gain experience and level up. The eight were four E ranks, two F ranks and two guards.
@@ -80,7 +80,7 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > **[Name]:** No. Nothing.
 > **[Name]:** (She didn't hear her own name. Good, because I have no way to explain how I know it.)
 > **Elda:** You have no shoes. Come. I will not have a guest standing in the street in his socks.
-> **[Name]:** (Free stuff already? She was never this nice.)
+> **[Name]:** (Free stuff already?)
 
 *She walks ahead to her shop and waits at the door.*
 
@@ -177,16 +177,19 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > **[Name]:** (The word "game" won't come out.)
 
 *A long pause.*
+> **Elda:** Seems like you can't say it.
+> **[Name]:** (...Is she reading my mind?)
 > **Elda:** Very well. That name does not leave this room.
 > **[Name]:** What do I call you, then?
 > **Elda:** "Mara". Like everyone else.
 > **Elda:** At first light I am going into that gate. You will come, and you will show me what else you know.
 > **[Name]:** And if I say no?
 > **Elda:** The door has been locked since you sat down.
-> **[Name]:** (NPCs don't do that.)
+> **[Name]:** (Whoa, whoa. Calm down, Elda.)
 > **Elda:** Good night, then.
-> **[Name]:** (Answers wait at the end.)
-> **[Name]:** (I never did see the end.)
+> **[Name]:** (That message in the forest... "Answers wait at the end.")
+> **[Name]:** (If it means the end of the game... I never got that far.)
+> **[Name]:** (...If this world works like the game, I've got a lot of preparing to do.)
 
 *Black. Morning light. A blanket lies over him. A cup of tea stands next to him. She is already behind the counter.*
 > **[Name]:** Did you stay in that chair all night?
@@ -196,6 +199,8 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 
 *She reaches under the counter and pulls out a sword.*
 > **[Name]:** (She's really going.)
+> **[Name]:** Why not wait for a party of D Ranks?
+> **Elda:** Finding one would take days. The eight I sent may still be alive.
 > **[Name]:** Good luck.
 > **Elda:** You are coming along.
 > **[Name]:** To fight?
@@ -450,7 +455,7 @@ For the builder: the win's other popups (title, tome, items) wait until after th
 2. What affinity does. The quest reward stays "???" (user, 2026-12-27: "An answer" is too early).
 3. Where later portals can open (suggested: the north-west corner).
 
-4. What the real main quest is, and when it is issued. Not decided.
+4. The first main quest is Nine Days Late, right after part 11 (built 2026-12-28). What the big main quest is, and when it is issued: not decided.
 
 **Older list:**
 - Map: the north-west corner stays an empty paved spot where a portal can open (told to the orchestrator as a recommendation).
