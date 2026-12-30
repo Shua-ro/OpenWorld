@@ -806,7 +806,7 @@ public class EldaShopScene : StoryScene, IClickable
     IEnumerator Morning()
     {
         StoryFlags.Set(Town.Day);
-        DayClock.Seconds = DayClock.Morning;
+        if (DayClock.Hour != (int)(DayClock.Morning / 60f)) DayClock.Sleep(); // closed in the middle and begun again, it is the same morning
         Rest();
         LieDown(true);
         elda.look = Vector2.down;

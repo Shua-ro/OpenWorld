@@ -42,7 +42,7 @@ Write `{name}` for the hero's name. The first colon ends the name part; colons i
 | `- Words. -> Label; set Flag; when CONDITION` | a choice, 1 to 4 right under a line. `set` and `when` only if needed. `-> end` closes |
 | `@label Yes`, `@goto Yes`, `@goto Yes when CONDITION`, `@end` | jumps inside the talk |
 
-CONDITION: `Flag`, `not Flag`, `Elda >= 20` or `Elda < 20` (affinity). A choice gives affinity by setting a flag that stands in her `AffinityData` rewards.
+CONDITION: `Flag`, `not Flag`, `Elda >= 20` or `Elda < 20` (affinity), `date >= Jan 29` or `date < Feb 2` (the day in the game; from year 2 on `Jan 29 2`). A choice gives affinity by setting a flag that stands in her `AffinityData` rewards.
 
 **Who plays it**
 - A scene: `yield return Say("Ashford_5_Tea");`, with marks: `Say("Ashford_3_Guard", mark => { if (mark == "turn") ... })`.

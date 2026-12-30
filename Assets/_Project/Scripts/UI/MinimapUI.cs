@@ -46,6 +46,7 @@ public class MinimapUI : MonoBehaviour
         fog.rectTransform.anchorMin = Vector2.zero;
         fog.rectTransform.anchorMax = Vector2.one;
         fog.rectTransform.offsetMin = fog.rectTransform.offsetMax = Vector2.zero;
+        if (frame != null) DateBox.Make((RectTransform)frame.transform);
         playerMarker = NewMarker(playerDot);
         playerMarker.rectTransform.SetAsLastSibling();
     }

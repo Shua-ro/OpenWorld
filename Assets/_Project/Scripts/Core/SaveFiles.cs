@@ -42,7 +42,8 @@ public class SaveData
     public List<string> flags = new();
     public string followed = "";        // id of the quest he follows
     public List<Drop> drops = new();
-    public float dayClock = DayClock.Morning; // see DayClock.Seconds; older saves start by day
+    public int day = 4;                 // GameDate.Index: January 5, the first morning
+    public float minute = DayClock.Morning; // of that day
     public int winsWithoutTooth;        // see SaveGame.WinsWithoutTooth
     public Vector2 bossFell;            // see BossRoom.Fell
     public long gold;                   // all his money, in bronze: see Money

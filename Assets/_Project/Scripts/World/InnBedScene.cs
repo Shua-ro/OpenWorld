@@ -4,7 +4,8 @@ using UnityEngine;
 
 /// <summary>
 /// "A Place to Stay", his bed: "Sleep" with F or a click. He lies down (a picture of him in the bed, the real one hidden beside it), the bed gives,
-/// his thought, black, and it is the next morning: a fixed step of the story, not the clock running on. Closed in between, "Sleep" is asked again.
+/// his thought, black, and it is the next morning (<see cref="DayClock.Sleep"/>). Closed in between, "Sleep" is asked again.
+/// After that first night the bed is his: he can sleep there whenever he likes, free, without the thought.
 /// </summary>
 public class InnBedScene : StoryScene, IClickable
 {
@@ -17,11 +18,11 @@ public class InnBedScene : StoryScene, IClickable
     public string questTitle = "A Place to Stay";
 
     readonly List<SpriteRenderer> hidden = new List<SpriteRenderer>();
-    bool playing, tip;
+    bool playing, tip, first, justUp; // first: the night of the story. justUp: not asked again before he has stepped away from the bed
 
     static bool Due => Story.IsDue("PlaceToStay_Bed");
     bool InReach => Hero != null && reach.Contains(Hero.transform.position + Vector3.down * (0.4375f * Hero.transform.localScale.y));
-    bool Offers => Due && !Running;
+    bool Offers => (Due || StoryFlags.Has(InnStay.Slept) && !justUp) && !Running;
 
     void Awake()
     {
@@ -33,6 +34,7 @@ public class InnBedScene : StoryScene, IClickable
     IEnumerator Sleep()
     {
         Running = playing = true;
+        first = Due;
         Hero.Movement.Lead(Vector2.zero);
         yield return Careful(Night());
         yield return Morning(); // whatever happened before
@@ -53,8 +55,11 @@ public class InnBedScene : StoryScene, IClickable
         yield return Wait(0.5f);
         yield return Give(); // the creak: there is no sound of it yet
         yield return Wait(1.2f);
-        yield return Say("PlaceToStay_1_Sleep");
-        yield return Wait(1f);
+        if (first)
+        {
+            yield return Say("PlaceToStay_1_Sleep");
+            yield return Wait(1f);
+        }
         yield return ScreenFade.To(1f, 1.2f);
         yield return Wait(1f);
     }
@@ -77,7 +82,7 @@ public class InnBedScene : StoryScene, IClickable
     IEnumerator Morning()
     {
         yield return ScreenFade.To(1f, 0.1f);
-        DayClock.Seconds = DayClock.Morning;
+        DayClock.Sleep();
         StoryFlags.Set(InnStay.Slept);
         sleeper.enabled = blanket.enabled = false;
         bed.sprite = bedMade;
@@ -88,9 +93,10 @@ public class InnBedScene : StoryScene, IClickable
         yield return Wait(0.8f);
         yield return ScreenFade.To(0f, 1.2f);
         playing = false;
+        justUp = true;
         GiveControl();
         SaveGame.Instance.Soon();
-        GainBox.Quest(questTitle);
+        if (first) GainBox.Quest(questTitle);
     }
 
     void OnEnable() => Clickables.Add(this);
@@ -102,8 +108,9 @@ public class InnBedScene : StoryScene, IClickable
 
     void Update()
     {
+        justUp &= InReach;
         bool show = Offers && NothingElse && InReach;
-        if (show) TipBox.Show(new[] { GameInput.InteractKey }, "Sleep");
+        if (show) TipBox.Show(new[] { GameInput.InteractKey }, Due ? "Sleep" : "Sleep until morning");
         else if (tip) TipBox.Hide();
         tip = show;
         if (show && !GamePause.JustEnded && GameInput.InteractPressed && PlayerInteractor.KeyTarget == null) StartCoroutine(Sleep());

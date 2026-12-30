@@ -75,19 +75,22 @@ public class Person
     public bool IsHero => id == Hero;
 }
 
-/// <summary>"Flag", "not Flag" or "Elda >= 20" (affinity points).</summary>
+/// <summary>"Flag", "not Flag", "Elda >= 20" (affinity points) or "date >= Jan 29" (also "<"; from year 2 on "Jan 29 2").</summary>
 public class Condition
 {
     public string flag, person;
     public bool not, below;
     public int points;
+    public GameDate? date;
 
-    public bool Holds => person != null ? Affinity.Of(person) >= points != below : StoryFlags.Has(flag) != not;
+    public bool Holds => date is { } day ? DayClock.Today.Index >= day.Index != below : person != null ? Affinity.Of(person) >= points != below : StoryFlags.Has(flag) != not;
 
     /// <summary>Null if it can't be read.</summary>
     public static Condition Read(string text)
     {
         var words = text.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+        if (words[0] == "date" && words.Length > 1)
+            return words[1] is ">=" or "<" && GameDate.TryRead(string.Join(" ", words, 2, words.Length - 2), out var day) ? new Condition { date = day, below = words[1] == "<" } : null;
         if (words.Length == 1) return new Condition { flag = words[0] };
         if (words.Length == 2 && words[0] == "not") return new Condition { flag = words[1], not = true };
         if (words.Length == 3 && words[1] is ">=" or "<" && int.TryParse(words[2], out int points))
@@ -95,5 +98,5 @@ public class Condition
         return null;
     }
 
-    public override string ToString() => person != null ? $"{person} {(below ? "<" : ">=")} {points}" : not ? "not " + flag : flag;
+    public override string ToString() => date != null ? $"date {(below ? "<" : ">=")} {date}" : person != null ? $"{person} {(below ? "<" : ">=")} {points}" : not ? "not " + flag : flag;
 }

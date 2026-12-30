@@ -45,7 +45,6 @@ public class QuestTracker : MonoBehaviour
     RectTransform list, shade;
     TMP_FontAsset font;
     Material outlined;
-    MinimapUI minimap;
     float lookUntil, glintWait;
 
     /// <summary>He can walk, so he may be told where to. Also when he can do nothing but walk and the HUD is away.</summary>
@@ -259,16 +258,15 @@ public class QuestTracker : MonoBehaviour
 
     // ------------------------------------------------------------ where everything stands
 
-    // Always at the same height, a bit above the middle; longer lists grow downwards. Only a minimap that reaches lower pushes it down.
+    // Always at the same height, a bit above the middle; longer lists grow downwards. Only a minimap or a date box that reaches lower pushes it down.
     void Place()
     {
         float scale = scaler.scaleFactor = Mathf.Max(1, Mathf.Min(Screen.width / 640, Screen.height / 360));
-        if (minimap == null) minimap = FindAnyObjectByType<MinimapUI>();
         float top = Mathf.Round(Screen.height / scale * FromTop);
-        if (minimap != null && minimap.frame != null && minimap.frame.activeInHierarchy && HudIsOn)
+        if (DateBox.Box != null && DateBox.Box.gameObject.activeInHierarchy && HudIsOn) // it is under the map
         {
             var corners = new Vector3[4];
-            ((RectTransform)minimap.frame.transform).GetWorldCorners(corners);
+            DateBox.Box.GetWorldCorners(corners);
             top = Mathf.Max(top, Mathf.Round((Screen.height - corners[0].y) / scale) + Under);
         }
         shade.anchoredPosition = new Vector2(0f, -top + 4f);

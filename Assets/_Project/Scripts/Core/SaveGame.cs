@@ -124,7 +124,8 @@ public class SaveGame : MonoBehaviour
             winsWithoutTooth = WinsWithoutTooth,
             bossFell = BossRoom.Fell,
             gold = Money.Amount,
-            dayClock = DayClock.Seconds,
+            day = DayClock.Today.Index,
+            minute = DayClock.Minute,
             flags = StoryFlags.All(),
             followed = Quests.FollowedId,
             drops = Zones.AllDrops(),
@@ -182,7 +183,7 @@ public class SaveGame : MonoBehaviour
         WinsWithoutTooth = data.winsWithoutTooth;
         BossRoom.Fell = data.bossFell;
         Money.Set(data.gold);
-        DayClock.Seconds = data.dayClock;
+        DayClock.Set(new GameDate(data.day), data.minute);
 
         var player = Player.Instance;
         player.Experience.Restore(data.level, data.exp);

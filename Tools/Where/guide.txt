@@ -31,7 +31,7 @@ bag, inventory, equipment > Assets/_Project/Scripts/Inventory/; Assets/_Project/
 quest > Assets/_Project/Scripts/Quests/; Assets/_Project/Resources/Quests/; Tools/Quests/PROGRESS.md
 portal, waypoint, travel, zone > Assets/_Project/Scripts/Core/Zones.cs; Assets/_Project/Scripts/World/Waypoint.cs; Tools/Town_Portal/
 playtest, bug list, cards > Playtest_Cards.md
-day, night, light, time of day > Tools/DayNight/BRIEF.md; Assets/_Project/Scripts/World/
+day, night, light, time, date, calendar, clock, sleep > Assets/_Project/Scripts/World/DayClock.cs; Assets/_Project/Scripts/World/GameDate.cs; Assets/_Project/Scripts/UI/DateBox.cs; Tools/DayNight/date/README.md
 test, tests, check > Assets/_Project/Editor/Tests/; .claude/skills/temper/CHECKLIST.md; unity-automation.md
 
 [notes]

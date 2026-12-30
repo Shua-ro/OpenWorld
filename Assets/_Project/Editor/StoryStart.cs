@@ -53,6 +53,9 @@ public class StoryStart : EditorWindow
     public static SaveData SaveBefore(StoryPart part)
     {
         var flags = StoryCheck.WayTo(part).Append(part).SelectMany(p => p.when.Where(w => w.flag != null && !w.not).Select(w => w.flag).Concat(p == part ? new string[0] : p.flags.Append(p.done).ToArray())).Distinct().ToList();
+        // The first evening, the morning after it, or the latest date something on the way waits for.
+        bool evening = !flags.Contains(Town.Day);
+        int day = StoryCheck.WayTo(part).Append(part).SelectMany(p => p.when).Where(w => w.date != null && !w.below).Select(w => w.date.Value.Index).Append(DayClock.FirstDay.Index + (evening ? 0 : 1)).Max();
         // What he has by then goes by the flags of the clearing.
         bool armed = flags.Contains("Taken_" + ClearingScene.SwordId), grown = flags.Contains(ClearingScene.Slimes), won = flags.Contains(BossRoom.FirstBoss);
         var plain = new SaveData.Roll { title = "", lines = new List<ItemLine>() };
@@ -64,7 +67,7 @@ public class StoryStart : EditorWindow
             skills = flags.Contains("Tip_Skill") ? new List<string> { "KB0" } : new List<string>(),
             worn = armed ? new List<SaveData.Stack> { new() { item = "Sword Level 1", slot = 4, count = 1, roll = plain } } : new List<SaveData.Stack>(),
             potions = new List<SaveData.Stack> { new() { item = "Health Potion", slot = 0, count = 3, roll = plain } },
-            flags = flags,
+            flags = flags, day = day, minute = evening ? DayClock.Evening : DayClock.Morning,
         };
     }
 }
