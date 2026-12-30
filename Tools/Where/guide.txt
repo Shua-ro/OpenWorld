@@ -1,0 +1,71 @@
+# Hand-written help for where.py. Short lines, only what the files do not say themselves. Change it when something moves.
+#
+# [topics]  other words people use > where it is (paths or file names, in reading order)
+# [notes]   path > what it is, or a warning. A path ending in / is a folder and counts for all in it.
+
+[topics]
+boss, gulper, old gulper, giant slime > Assets/_Project/Scripts/Enemies/GiantSlime.cs; Tools/Boss_Lesson/PLAN.md; Tools/Sounds/
+dialogue, talk, lines, conversation, says, text of elda > Assets/_Project/Dialogue/Resources/Talks/; Tools/Dialogue_System/INDEX.md; Tools/Dialogue_System/RULES.md
+story, cutscene, scene order, part, chapter, flag > Assets/_Project/Story/Resources/Story/; Tools/Story_System/RULES.md; Ashford_Script.md; Clearing_Script.md
+prologue, intro video, storyboard > Assets/_Project/Scripts/UI/Prologue.cs; Prologue_Draft.md; Tools/Prologue/new/BRIEF.md
+outfit, clothes, boots, socks, what the hero wears > Assets/_Project/Scripts/Player/HeroOutfits.cs; Assets/_Project/Editor/HeroOutfitBuilder.cs; Tools/Redesign/Hero_Boots/
+ledger, close-up > Tools/Redesign/Ledger_Closeup/BRIEF.md; Assets/_Project/Scripts/World/EldaShopScene.cs
+trade, price, money, gold, coin, sell, buy > Assets/_Project/Scripts/Items/Trade.cs; Assets/_Project/Scripts/Items/Money.cs; Assets/_Project/Scripts/UI/TradeWindow.cs; Assets/_Project/Editor/TradeWindowBuilder.cs; Tools/Redesign/Elda_Trade/BRIEF.md
+elda, shop, merchant > Assets/_Project/Scripts/World/EldaShopScene.cs; Assets/_Project/Scripts/World/TownMerchant.cs; Assets/_Project/Art/World/EldaShop/
+bertram, armour shop, weapon shop > Tools/Redesign/Armour_Shop/BRIEF.md; Assets/_Project/Editor/ArmourShopBuilder.cs; Assets/_Project/Scripts/World/ArmourShop.cs; Assets/_Project/Scripts/Items/Trade.cs
+ashford, town, village, gate > Assets/_Project/Scripts/World/AshfordScene.cs; Assets/_Project/Scripts/World/GateScene.cs; Assets/_Project/Editor/TownBuilder.cs; Ashford_Script.md
+inn inside, innkeeper, room, bed, sleep, place to stay > Assets/_Project/Editor/InnBuilder.cs; Assets/_Project/Scripts/World/InnStay.cs; Assets/_Project/Scripts/World/InnCounterScene.cs; Assets/_Project/Scripts/World/InnBedScene.cs; Tools/Redesign/Inn/BRIEF.md
+south, inn, guild, castle wall, castle gate > Assets/_Project/Editor/TownBuilder.cs; Tools/Redesign/Ashford_South/BRIEF.md; Tools/Redesign/Ashford_South/bake.py
+nine days late, purple cap, boots, quest after gulper > Nine_Days_Late_Script.md; Assets/_Project/Scripts/World/GuardCap.cs; Assets/_Project/Scripts/World/CapGuardScene.cs; Assets/_Project/Scripts/World/BootsScene.cs; Assets/_Project/Editor/NineDaysBuilder.cs; Assets/_Project/Editor/Tests/CapLockTests.cs
+clearing, tutorial > Assets/_Project/Scripts/World/ClearingScene.cs; Clearing_Script.md
+loot, drop, rarity, odds, chance > Assets/_Project/Scripts/Items/LootRules.cs; Assets/_Project/Scripts/Items/LootTable.cs; Loot_Proposal.md
+craft, crafting, mana stone > Assets/_Project/Scripts/Items/Crafting.cs; Assets/_Project/Scripts/UI/CraftScreen.cs; Loot_Proposal.md
+skill, tome, skill tree, passive > Assets/_Project/Scripts/Player/SkillTreeSwordsman.cs; Assets/_Project/Scripts/Player/Tomes/; Skills_Draft.md
+keys, controls, keyboard, mouse mode, hotbar keys > Assets/_Project/Scripts/Core/KeyBinds.cs; Assets/_Project/Scripts/Core/GameInput.cs; Assets/_Project/Scripts/Player/MouseWalk.cs; Tools/Controls/PLAN.md
+save, saving, load game > Assets/_Project/Scripts/Core/; ARCHITECTURE.md
+sound, music, sfx, audio > Assets/_Project/Scripts/Core/Sfx.cs; Assets/_Project/Resources/Sounds/; Tools/Sounds/
+voice, voice-over, spoken > Assets/_Project/Resources/Voice/; Tools/Voice/
+dungeon, rooms, fog > Assets/_Project/Editor/DungeonBuilder.cs; Assets/_Project/Scripts/World/DungeonMap.cs; Assets/_Project/Art/World/Dungeon/
+portrait, face, emotion > Tools/Portraits/; Assets/_Project/Dialogue/Resources/Talks/Faces/; Assets/_Project/Art/Npc/Elda/; Tools/Redesign/Hero_Faces/BRIEF.md; Assets/_Project/Scripts/UI/FaceStars.cs
+bag, inventory, equipment > Assets/_Project/Scripts/Inventory/; Assets/_Project/Editor/InventoryUIBuilder.cs
+quest > Assets/_Project/Scripts/Quests/; Assets/_Project/Resources/Quests/; Tools/Quests/PROGRESS.md
+portal, waypoint, travel, zone > Assets/_Project/Scripts/Core/Zones.cs; Assets/_Project/Scripts/World/Waypoint.cs; Tools/Town_Portal/
+playtest, bug list, cards > Playtest_Cards.md
+day, night, light, time of day > Tools/DayNight/BRIEF.md; Assets/_Project/Scripts/World/
+test, tests, check > Assets/_Project/Editor/Tests/; .claude/skills/temper/CHECKLIST.md; unity-automation.md
+
+[notes]
+Ashford_Script_OLD_angry_Elda.md > OLD, replaced by Ashford_Script.md. Do not build from it
+Ashford_Draft.md > OLD draft, replaced by Ashford_Script.md
+Story_Handoff.md > OLD, kept only for its ideas. What counts: Clearing_Script.md, Ashford_Script.md
+Tools/Prologue/OLD_Prologue_Script.md > OLD prologue. New: Tools/Prologue/new/BRIEF.md
+Tools/Architecture/before/ > Measured numbers from before the rebuild. Only for comparing, never read
+Tools/Architecture/steady1/ > Measured numbers for comparing, never read
+Tools/Architecture/proof/ > Test results of the rebuild, never read
+Loot_Stats_Draft.md > DRAFT, not locked. The approved plan is Loot_Proposal.md
+Skills_Draft.md > Draft of the skill tomes
+Story_Director_Handoff.md > Newest story decisions, read only its top
+World_Map_Lore.md > Newest lore of the world map: lands, seas, Ashford, gates. Suggested and Open parts are not canon
+Tools/Dialogue_System/INDEX.md > List of all talks. Unity writes it, don't edit
+Assets/_Project/Dialogue/Resources/Talks/ > The spoken lines. The user edits these: never revert or overwrite
+Assets/_Project/Scripts/ > The game's code, one folder per system
+Assets/_Project/Editor/ > Editor tools and builders, not in the game itself
+Assets/_Project/Editor/Tests/ > Automatic tests (Test Runner, Edit Mode)
+Assets/_Project/Prefabs/ > Prefabs: enemies, trees, nature
+Assets/_Project/Resources/Items/ > Item prefabs
+Assets/_Project/Resources/Places/ > One file per zone: name, loot grade, map position
+Assets/_Project/Resources/Sounds/ > Sound files the game plays by name
+Assets/_Project/Scenes/ > Unity scenes. Never read as text, use the Unity command line
+Assets/_Project/Art/ > Pictures: characters, enemies, items, tiles, UI, world
+Assets/_Project/Animations/ > Animation clips and controllers
+Tools/ > Plans, briefs, drafts and helper scripts, one folder per job. Not part of the game
+Tools/Redesign/ > Art drafts, layouts and prompts
+Tools/Portraits/ > Portrait source pictures
+Assets/TextMesh Pro/ > Belongs to Unity, not ours
+Assets/Welcome/ > Belongs to Unity, not ours
+Assets/_Project/Scripts/Core/FrameLimiter.cs > Holds the game at 144 frames a second
+Assets/_Project/Scripts/Enemies/Aggro.cs > Zone around an enemy: is the hero inside it?
+Assets/_Project/Scripts/Items/ItemSpin.cs > Lets an item on the ground float up and down
+Assets/_Project/Scripts/Items/Weapon.cs > Holds the WeaponData of a weapon prefab
+Assets/_Project/Scripts/Player/Player_Data.cs > Holds a reference to the Player
+rank unconfirmed, gate place, magic gate, notice, bram, tilly, glare > Assets/_Project/Editor/RankBuilder.cs; Assets/_Project/Scripts/World/RankStory.cs; Assets/_Project/Scripts/World/RankNoticeScene.cs; Assets/_Project/Scripts/World/RankMeetScene.cs; Tools/Redesign/Rank_Unconfirmed/BRIEF.md
