@@ -468,3 +468,13 @@ Checked when built: 92 in the scene, 60 frames a second with 22 chasing in the h
 - [ ] Save inside a pack, load: the slimes are back and can be on top of him (1.5 s of protection)
 - [ ] Frame rate in the built game on Low and High graphics, fighting in the hall with skill effects and drops
 - [ ] EXP and loot after a full clear: the level he reaches, bag space, stones
+
+## Quest rewards and the Completed banner (card 62, `Tools/Redesign/Quest_Banner`)
+Checked when built (flags set by code): paid once, not again after loading the flags, the large banner, the quest log. By hand:
+- [ ] Finish a quest in normal play: the banner comes after the scene, not over it (Gulper: after Tutorial Completed)
+- [ ] The sound by ear, and its loudness
+- [ ] The small notice (Back in Ashford, The Shopkeeper, A Place to Stay)
+- [ ] A real save and load: no banner, nothing paid again
+- [ ] A full bag: the mana stones lie at his feet
+- [ ] Quest log of an open quest: reward beside the Follow button
+- [ ] A counting goal (Quests.Count): no quest uses it, never run
