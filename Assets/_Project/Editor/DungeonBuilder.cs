@@ -369,7 +369,11 @@ public static class DungeonBuilder
         {
             float angle = i * 2.39996f, radius = 0.6f * Mathf.Sqrt(i);
             var at = new Vector2(x + radius * Mathf.Cos(angle), y + radius * Mathf.Sin(angle));
-            if (OnFloor(at, 0.45f)) slimes.Add(Put(parent, "Assets/_Project/Prefabs/Enemy/slime.prefab", at).GetComponentInChildren<Health>());
+            if (!OnFloor(at, 0.45f)) continue;
+            var one = Put(parent, "Assets/_Project/Prefabs/Enemy/slime_farm.prefab", at); // as slime, 20 EXP (the farm packs' data)
+            one.name = "slime"; // the name the death screen shows
+            PrefabUtility.RecordPrefabInstancePropertyModifications(one);
+            slimes.Add(one.GetComponentInChildren<Health>());
         }
         if (slimes.Count < count) Debug.LogWarning($"[Dungeon] The pack at {x}, {y} got {slimes.Count} of {count} slimes.");
         return slimes.ToArray();
