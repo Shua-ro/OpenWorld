@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 /// <summary>
 /// Tools > OpenWorld > Ashford > Build Rank Unconfirmed: the art of card 50 from Tools/Redesign/Rank_Unconfirmed/final, the new notice in Elda's
 /// shop, the three who wait in the yard, the gate place (zone AshfordGate) and the quest. Safe to run again. All numbers are those of
-/// Tools/Redesign/Rank_Unconfirmed/BRIEF.md: tiles, x right and y DOWN from the top left, a position is the foot.
+/// Tools/Redesign/Rank_Unconfirmed/BRIEF.md (the horses: Tools/Redesign/Horses/BRIEF.md): tiles, x right and y DOWN from the top left, a position is the foot.
 /// </summary>
 public static class RankBuilder
 {
@@ -19,6 +19,12 @@ public static class RankBuilder
         LargeNotice = "Assets/_Project/Art/World/EldaShop/Notice_Large.png", Places = "Assets/_Project/Resources/Places/",
         QuestPath = "Assets/_Project/Resources/Quests/RankUnconfirmed.asset";
     public const string Zone = "AshfordGate";
+    // The horses of the meeting: they are part of the group and go with it. Name, foot, mirrored.
+    const string HorsesFrom = "Tools/Redesign/Horses/final/", HorsesTo = "Assets/_Project/Art/World/Horses/";
+    static readonly (string name, float x, float y, bool mirrored)[] Horses =
+    {
+        ("Horse_Brown", 14.75f, 26.05f, false), ("Horse_Grey", 16.95f, 26.3f, false), ("Horse_Tan", 14.9f, 27.6f, true), ("Horse_Black", 16.9f, 27.7f, true),
+    };
     const string HisRim = "Gate_Rim_His";
     const float H = 20f, People = EldaShopBuilder.People, Root = TownBuilder.HeroRoot;
     const string Standing = "Players", Under = "FrontObjects";
@@ -75,7 +81,33 @@ public static class RankBuilder
         Debug.Log("[Ashford] Rank Unconfirmed built.");
     }
 
+    /// <summary>Only the yard in town: the horses' art and the group with them.</summary>
+    [MenuItem("Tools/OpenWorld/Ashford/Build Rank Unconfirmed (yard only)")]
+    static void BuildYard()
+    {
+        ImportHorses();
+        TownBuilder.Materials();
+        MapSorting.InScene(Scenes + "Village.unity", scene => InTown(scene.GetRootGameObjects().First(g => g.name == "Ashford").transform));
+        AssetDatabase.SaveAssets();
+        Debug.Log("[Ashford] Rank Unconfirmed: yard built.");
+    }
+
     // ------------------------------------------------------------ art
+
+    static void ImportHorses()
+    {
+        Directory.CreateDirectory(HorsesTo);
+        foreach (var h in Horses) File.Copy(HorsesFrom + h.name + ".png", HorsesTo + h.name + ".png", true);
+        AssetDatabase.Refresh();
+        foreach (var h in Horses)
+        {
+            var t = new Texture2D(2, 2);
+            t.LoadImage(File.ReadAllBytes(HorsesTo + h.name + ".png"));
+            float hooves = 3f / t.height; // below them is only the shadow
+            Object.DestroyImmediate(t);
+            Whole(HorsesTo + h.name + ".png", h.name, SpriteAlignment.Custom, new Vector2(0.5f, hooves), 32);
+        }
+    }
 
     static void Import()
     {
@@ -119,6 +151,7 @@ public static class RankBuilder
             importer.SaveAndReimport();
         }
         Whole(LargeNotice, "Notice_Large", SpriteAlignment.Center, new Vector2(0.5f, 0.5f), 32);
+        ImportHorses();
     }
 
     static void Whole(string path, string name, SpriteAlignment alignment, Vector2 pivot, int ppu, bool smooth = false)
@@ -209,6 +242,8 @@ public static class RankBuilder
         Target(elda, "PartyElda", 1.9f);
         Person(party, "Tilly", Sheet(Party + "Tilly.png"), 1, Yard(10.95f, 27.1f));
         Person(party, "Bram", Bram, 1, Yard(9.75f, 28.05f));
+        foreach (var (name, x, y, mirrored) in Horses.Where(h => File.Exists(HorsesTo + h.name + ".png")))
+            TownBuilder.Stand(party, name, One(HorsesTo + name + ".png"), Yard(x, y), new(-0.75f, -0.3f, 0.75f, 0f)).Find("Sprite").GetComponent<SpriteRenderer>().flipX = mirrored;
         var lantern = TownBuilder.Lamp(party.Find("Bram"), "Lantern", party.Find("Bram").position + new Vector3(-0.09f, -0.24f) * People, 0.9f, 0.5f);
         var lit = town.GetComponent<Town>();
         lit.nightLights = lit.nightLights.Where(g => g != null).Append(lantern.gameObject).ToArray(); // the old one of an earlier run is gone

@@ -440,3 +440,10 @@ Decisions and what was checked when built: `Tools/DayNight/date/README.md`. By h
 - [ ] Other window sizes (1280x720, 2560x1440, 4:3): sharp, under the map, quest list below it
 - [ ] Sleep by mouse click; at midday; after midnight; quit during the black
 - [ ] A story part and a talk with `date >=` (none exists yet)
+
+## Horses at the meeting (card 66, `Tools/Redesign/Horses/BRIEF.md`)
+Checked when built: they stand there by day during the talk; gone at the magic gate, back in town and in a save loaded after the meeting. By hand:
+- [ ] Evening and night light on them
+- [ ] Walk around and between them, WASD and mouse: he never gets stuck; before and behind them he is drawn right
+- [ ] Come to the meeting from the east, past the horses: he still reaches his place
+- [ ] Save and load after "Accept", before the meeting: they stand there
