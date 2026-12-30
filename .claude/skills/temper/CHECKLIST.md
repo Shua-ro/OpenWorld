@@ -309,7 +309,7 @@ Tested by script in the editor on 2026-12-24 (results in `Tools/Redesign/Townspe
 
 ## Night and day
 Tested by script in the editor on 2026-12-24 with a fast clock (results in `Tools/DayNight/PROGRESS.md`).
-- [ ] A whole 20-minute day at normal speed, also with fights and drops at night
+- [ ] A whole 30-minute day at normal speed, also with fights and drops at night
 - [ ] By eye: dusk and dawn look nice, nothing flickers when the lamps come on
 - [ ] Fighting at night on the road: enemies and drops are easy enough to see
 - [x] A whole New Game in one go: night clearing, first evening, then the clock (2026-12-26)
@@ -429,3 +429,14 @@ Checked when built (Mouse mode): J opens and closes, Follow (button's click call
 - [ ] J in WASD mode and with an own key already on J; the Keys page with 11 rows a column
 - [ ] J in a talk, while trading, in the menu, from the skill tree and from another page
 - [ ] Two-line title, description, step counter, "N done before", empty log; glint of a new quest while another is followed
+
+## Time and date (card 65, `World/DayClock`, `UI/DateBox`)
+Decisions and what was checked when built: `Tools/DayNight/date/README.md`. By hand:
+- [ ] A whole New Game: Thu Jan 4, 9 PM in the clearing and on the first evening; Fri Jan 5, 6 AM at Elda's. Close the game in the middle of that morning and load: still Jan 5
+- [ ] Out of Elda's shop after the boots, by day: the clock goes to 9 PM, picture and box fit together
+- [ ] Midnight while walking: the date changes, nothing jumps
+- [ ] Load a saved game: the same date and time
+- [ ] The box in the dungeon, on the road and in every shop; hidden in talks and story scenes; the bag and other pages lie over it
+- [ ] Other window sizes (1280x720, 2560x1440, 4:3): sharp, under the map, quest list below it
+- [ ] Sleep by mouse click; at midday; after midnight; quit during the black
+- [ ] A story part and a talk with `date >=` (none exists yet)
