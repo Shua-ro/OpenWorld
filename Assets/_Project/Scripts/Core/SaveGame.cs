@@ -140,7 +140,7 @@ public class SaveGame : MonoBehaviour
             {
                 data.zone = TownPortal.Town;
                 data.position = TownPortal.BesideStone;
-                data.drops.RemoveAll(d => d.zone == Zones.Dungeon);
+                data.drops.RemoveAll(d => d.zone == Zones.Current);
                 data.flags.Remove(BossRoom.FirstBoss + BossRoom.StillBeaten);
             }
         }

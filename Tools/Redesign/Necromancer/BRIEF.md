@@ -12,11 +12,12 @@ Chosen: fight "hides behind his dead"; look 4, the deer skull (`1_Looks.png`); r
 | The wall | at the start, can't be broken: about 84 skeletons (one in 14 an archer) over 80% of the floor. The usual life, half the damage. The warriors stand guard: they strike when he comes within 2.6 tiles and go back to their place |
 | Raising | Then 3 (2 warriors, 1 archer) after every attack; 200 damage in the 2.2 s chant breaks it and he is tired. After ten groups that came up, the holes in the wall fill again. Never more than 100 standing |
 | Half life | one giant, once |
+| Dying to him | back to Ashford (user, 2026-12-31: "no need for a save point here if he dies he just goes back to Ashford"). No half-life start; the dungeon and he begin anew. Old Gulper keeps both |
 | Fading | after 600 damage; then tired 4 s, because he has to be reached through the wall |
 | First win | a Rare E piece, a potion, 1,500 EXP; later 120 EXP |
 | Every win | 2 F stones, 60% an E stone, an E piece (40% Magic, 5% Rare) |
 
-The plan said 300 damage breaks the chant; 200 was built, because a Steel Sword deals only about 260 in that time. The name "Necromancer" is plain on purpose, and the death screen has no words of its own yet.
+The plan said 300 damage breaks the chant; 200 was built, because a Steel Sword deals only about 260 in that time. The name "Necromancer" is plain on purpose.
 
 ## How the art was made
 Google Flow, Nano Banana 3, 3 pictures, none rejected. Order, `python -B`: `guide.py`, `preview_look.py`, `pose_guide.py`, `sheet.py`, `effect_guide.py`, `hands.py`, `anim_gif.py`. New sheets: copy `Necromancer.png` and `BoneHands.png` to `Assets/_Project/Art/Enemy/Boss`, then menu World Kit > 11. The fire is the skeleton mage's.

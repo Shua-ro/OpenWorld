@@ -29,6 +29,10 @@ public class BossRoom : MonoBehaviour
     // For the story only: once he was beaten, every fight starts at full life.
     string HalfFlag => beatenFlag + "_Half";
     const float Half = 0.5f;
+    bool HasHalf => !deathSendsHome && !StoryFlags.Has(beatenFlag);
+
+    [Tooltip("Dying to this boss brings him to Ashford, with no try again at the door and no start at half life. The dungeon begins anew, as after any way out.")]
+    public bool deathSendsHome;
 
     /// <summary>The room where he fights a boss right now, or null.</summary>
     public static BossRoom Fight { get; private set; }
@@ -123,7 +127,7 @@ public class BossRoom : MonoBehaviour
         run.transform.SetParent(transform, false);
         boss = Instantiate(bossPrefab, bossSpot, Quaternion.identity, run.transform);
         boss.name = bossName; // shown if it kills the hero
-        boss.Setup(this, run.transform, !StoryFlags.Has(beatenFlag), !StoryFlags.Has(beatenFlag) && StoryFlags.Has(HalfFlag) ? Half : 1f);
+        boss.Setup(this, run.transform, !StoryFlags.Has(beatenFlag), HasHalf && StoryFlags.Has(HalfFlag) ? Half : 1f);
         bossHealth = boss.GetComponent<Health>();
         lifeAtStart = bossHealth.CurrentHealth;
         bossHealth.Died += OnBossDied;
@@ -157,7 +161,7 @@ public class BossRoom : MonoBehaviour
         }
         else if (state == State.Fighting)
         {
-            if (!StoryFlags.Has(beatenFlag) && !StoryFlags.Has(HalfFlag) && bossHealth.CurrentHealth <= bossHealth.maxHealth * Half) StoryFlags.Set(HalfFlag);
+            if (HasHalf && !StoryFlags.Has(HalfFlag) && bossHealth.CurrentHealth <= bossHealth.maxHealth * Half) StoryFlags.Set(HalfFlag);
             if (!inside && hero.y < floor.yMin - 0.3f)
             {
                 EndFight();

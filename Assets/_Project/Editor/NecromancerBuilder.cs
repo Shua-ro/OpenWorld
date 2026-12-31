@@ -25,7 +25,8 @@ public static class NecromancerBuilder
         room.foundFlag = ""; // no quest asks for his door
         (room.firstExp, room.laterExp, room.firstRare) = (1500, 120, true);
         room.firstLoot = new[] { Load<GameObject>("Assets/_Project/Resources/Items/HealthPotion.prefab") };
-        room.lore = new string[0]; // no words chosen yet
+        room.deathSendsHome = true; // the user, 2026-12-31: no save point here
+        room.lore = new string[0]; // only shown for a try again
         room.door = door;
         room.doorOpen = DungeonBuilder.Picture("boss_door_open");
         room.doorShut = DungeonBuilder.Picture("boss_door_closed");

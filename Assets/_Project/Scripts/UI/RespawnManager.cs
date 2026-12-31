@@ -8,7 +8,7 @@ using UnityEngine.UI;
 /// <summary>
 /// The player's death: freeze, fall, "NOT YET", then F (or a click on the plate) returns
 /// them to the RespawnPoint, or into the boss room if a boss did it (<see cref="BossRoom"/>). In the dungeon, once Old Gulper was
-/// beaten, any death brings them to the warp stone in Ashford instead (<see cref="SendsHome"/>). The world is paused throughout, so all timing is unscaled.
+/// beaten, any death brings them to the warp stone in Ashford instead, and so does a boss with deathSendsHome (<see cref="SendsHome"/>). The world is paused throughout, so all timing is unscaled.
 /// The screen is built by Tools > OpenWorld > Build Death Screen.
 /// </summary>
 public class RespawnManager : MonoBehaviour
@@ -17,7 +17,8 @@ public class RespawnManager : MonoBehaviour
     public static bool IsDying { get; private set; }
 
     /// <summary>A death here ends the visit: the boss room's retry is for the story only.</summary>
-    public static bool SendsHome => Zones.Current == Zones.Dungeon && StoryFlags.Has(BossRoom.FirstBoss) && !GuardCap.Keeps(Zones.Current);
+    public static bool SendsHome => BossRoom.Fight != null && BossRoom.Fight.deathSendsHome
+        || Zones.Current == Zones.Dungeon && StoryFlags.Has(BossRoom.FirstBoss) && !GuardCap.Keeps(Zones.Current);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => IsDying = false;
