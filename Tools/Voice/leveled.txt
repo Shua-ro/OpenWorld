@@ -12,10 +12,16 @@ Clearing_AfterScreen_1.mp3 | 1c617fec919697d2
 Clearing_AfterScreen_2.mp3 | 67a87bdafc5b2343
 RankUnconfirmed_Gate_Again_1.mp3 | dd5018f98c642dbb
 RankUnconfirmed_Gate_Ask_1.mp3 | a252f1b004381485
+RankUnconfirmed_Gate_Ask_3.mp3 | 7435f6d97d4a42b8
 RankUnconfirmed_Gate_Clear_1.mp3 | 89b130a027e795bb
 RankUnconfirmed_Gate_Deeper_1.mp3 | e822aa327bdb4f12
 RankUnconfirmed_Gate_Deeper_2.mp3 | b16113d9f8a12b7d
 RankUnconfirmed_Gate_Entrance_1.mp3 | 5768dfa7ae51ee2d
 RankUnconfirmed_Gate_Entrance_2.mp3 | 1321c8c970534109
 RankUnconfirmed_Gate_Halfway_1.mp3 | 62a233d855435026
+RankUnconfirmed_Gate_Harder_1.mp3 | 5ee3970340671349
+RankUnconfirmed_Gate_Harder_2.mp3 | a5301a519b4eae60
+RankUnconfirmed_Gate_Harder_3.mp3 | 226ecabaf685d2ec
 RankUnconfirmed_Gate_Harder_4.mp3 | 89363407e5d04774
+RankUnconfirmed_Gate_Harder_6.mp3 | d95b6f06bca6ddb6
+RankUnconfirmed_Gate_Harder_7.mp3 | 3d705c9a681b9f52

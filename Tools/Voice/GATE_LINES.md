@@ -37,6 +37,8 @@ You: ...
 
 Harder (added by the user 2026-12-31) plays 4 seconds after Clear. Recorded so far: the hero's Slime Boss line (`Gate_Harder_4_Hero.mp3`, `[calm] [quietly]`, stability about 95%, similarity about 51%, picked and downloaded by the user); the other Harder recordings are not in the game yet.
 
+Picked by the user 2026-12-31 on `pick.html` (takes in `Tools/Voice/takes/`, not in git); this replaces the takes named further down. Recording = take, by talk line: Ask_1 = ask_4, Ask_3 = idk_1, Again_1 = again_1, Entrance_1 = cap_2, Entrance_2 = no_1, Halfway_1 = half_6, Deeper_1 = mother_2, Deeper_2 = name_2, Clear_1 = pell_2, Harder_1 = these_1, Harder_2 = yeah_1, Harder_3 = gate_1, Harder_4 = slime_2, Harder_6 = boss_1, Harder_7 = should_1. Harder_5 ("And here the little ones are fed well.") wants a new take: she should sound like she understands it now, thoughtful.
+
 ## Recordings
 The sections are in story order. `You: ...` and `Elda: ...` have no recording. Files are in `Tools/Voice/` (not in git).
 
