@@ -10,3 +10,15 @@ Ashford_9_Entrance_3.mp3 | 09084961f64db22e
 Ashford_9_Entrance_4.mp3 | da88821dcd5b0248
 Clearing_AfterScreen_1.mp3 | 1c617fec919697d2
 Clearing_AfterScreen_2.mp3 | 67a87bdafc5b2343
+RankUnconfirmed_Gate_Again_1.mp3 | dd5018f98c642dbb
+RankUnconfirmed_Gate_Again_2.mp3 | a4b7f20418505a0f
+RankUnconfirmed_Gate_Ask_1.mp3 | a252f1b004381485
+RankUnconfirmed_Gate_Ask_3.mp3 | 0132735eb5be4ad6
+RankUnconfirmed_Gate_Clear_1.mp3 | 2ff3e5b2d6206939
+RankUnconfirmed_Gate_Clear_2.mp3 | 89b130a027e795bb
+RankUnconfirmed_Gate_Clear_3.mp3 | 12455b743abe8f83
+RankUnconfirmed_Gate_Deeper_1.mp3 | e822aa327bdb4f12
+RankUnconfirmed_Gate_Deeper_2.mp3 | b16113d9f8a12b7d
+RankUnconfirmed_Gate_Entrance_1.mp3 | 5768dfa7ae51ee2d
+RankUnconfirmed_Gate_Entrance_2.mp3 | 1321c8c970534109
+RankUnconfirmed_Gate_Halfway_1.mp3 | 62a233d855435026

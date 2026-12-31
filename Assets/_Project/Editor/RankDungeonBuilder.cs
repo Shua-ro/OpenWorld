@@ -131,6 +131,9 @@ public static class RankDungeonBuilder
         look.tint = new Color(0.75f, 1.05f, 1.3f);
         look.torchBy = 0.75f;
 
+        // The voices heard while he clears it (card 75): each section from its room on, the last one after the boss.
+        new GameObject("GateTalk").AddComponent<RankGateTalk>().from = new[] { "Entrance", "Bend SW", "Long W", "North 3", "East" }.Select(plan.Room).ToArray();
+
         new GameObject("SpawnPoint") { tag = "RespawnPoint" }.transform.position = Spawn;
         Debug.Log($"[Dungeon] {torches.Count} torches, {cold.Count} cold lights, {props.childCount} props.");
     }

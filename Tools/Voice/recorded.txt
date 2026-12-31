@@ -11,3 +11,15 @@ Ashford_9_Entrance_3 | 09084961F64DB22E | It is. ...Mostly.
 Ashford_9_Entrance_4 | DA88821DCD5B0248 | Then lead the way. You claim to know this place.
 Clearing_AfterScreen_1 | 1C617FEC919697D2 | (Slimes, XP, a window floating in my face... either I'm in a game, or I really need to sleep more.)
 Clearing_AfterScreen_2 | 67A87BDAFC5B2343 | (Ow. ...Okay, pinching myself hurts. So it's not the sleep.)
+RankUnconfirmed_Gate_Again_1 | DD5018F98C642DBB | You could've just said yes. I'd have felt better.
+RankUnconfirmed_Gate_Again_2 | A4B7F20418505A0F | I know you would.
+RankUnconfirmed_Gate_Ask_1 | A252F1B004381485 | Miss Mara? It's safe, right? It's only E Rank.
+RankUnconfirmed_Gate_Ask_3 | 0132735EB5BE4AD6 | Walk beside me.
+RankUnconfirmed_Gate_Clear_1 | 2FF3E5B2D6206939 | (I had it down as a quest item.)
+RankUnconfirmed_Gate_Clear_2 | 89B130A027E795BB | ...Pell.
+RankUnconfirmed_Gate_Clear_3 | 12455B743ABE8F83 | That's him.
+RankUnconfirmed_Gate_Deeper_1 | E822AA327BDB4F12 | His mother has it now. She asked who found it.
+RankUnconfirmed_Gate_Deeper_2 | B16113D9F8A12B7D | I didn't know your name yet.
+RankUnconfirmed_Gate_Entrance_1 | 5768DFA7AE51EE2D | That cap you brought out. Did you know whose it was?
+RankUnconfirmed_Gate_Entrance_2 | 1321C8C970534109 | No.
+RankUnconfirmed_Gate_Halfway_1 | 62A233D855435026 | Pell. Twenty-two. Wore it to supper the day he got it.

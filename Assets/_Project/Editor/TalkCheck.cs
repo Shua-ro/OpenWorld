@@ -238,7 +238,7 @@ public class TalkCheck : AssetPostprocessor
             Errors.Add($"{place}the recording {name} {(there ? "says other words" : "belongs to no line")}{(other != null ? $"; its words are now {other}. Run Rename Moved Recordings" : says != null ? $": \"{says}\"" : "")}");
         }
         foreach (var talk in All.Where(t => t.voiced))
-            foreach (var line in talk.lines.Where(l => !have.Contains($"{talk.id}_{l.number + 1}") && !l.text.Contains("{name}")))
+            foreach (var line in talk.lines.Where(l => !have.Contains($"{talk.id}_{l.number + 1}") && !l.text.Contains("{name}") && l.text != "..."))
                 Errors.Add(At(talk.file, line.source) + $"no recording {talk.id}_{line.number + 1}");
         Write(Recorded, "# Written by Check Talks: recording | fingerprint of the sound | the words it says.\n# The words of a line changed, but the recording is still right? Delete its row here.\n" + string.Join("\n", rows) + "\n");
     }

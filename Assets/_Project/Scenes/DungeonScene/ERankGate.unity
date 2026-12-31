@@ -11032,6 +11032,72 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &162432974
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 162432976}
+  - component: {fileID: 162432975}
+  m_Layer: 0
+  m_Name: GateTalk
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &162432975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 162432974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7961a3675394c54ead31e49303d769a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RankGateTalk
+  from:
+  - x: 33
+    y: 0
+    width: 9
+    height: 6
+  - x: 16
+    y: 15
+    width: 8
+    height: 6
+  - x: 1
+    y: 29
+    width: 6
+    height: 9
+  - x: 52
+    y: 58
+    width: 9
+    height: 7
+  - x: 86
+    y: 27
+    width: 7
+    height: 6
+  bossFlag: Boss_Necromancer
+--- !u!4 &162432976
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 162432974}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &166117846
 GameObject:
   m_ObjectHideFlags: 0
@@ -164818,8 +164884,6 @@ MonoBehaviour:
   beatenFlag: Boss_Necromancer
   deathSendsHome: 1
   foundFlag: 
-  firstExp: 1500
-  laterExp: 120
   firstLoot:
   - {fileID: 1296390950051387125, guid: 2846fce4744029c44a3b9a9303db23e9, type: 3}
   gift: {fileID: 5095041815722801883, guid: e866c31be4d25ba4084eed1d007f1c0a, type: 3}
@@ -190083,3 +190147,4 @@ SceneRoots:
   - {fileID: 1207911557}
   - {fileID: 736922525}
   - {fileID: 2145854142}
+  - {fileID: 162432976}

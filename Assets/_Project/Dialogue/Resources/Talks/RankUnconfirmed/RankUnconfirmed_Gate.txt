@@ -1,0 +1,36 @@
+# Card 75: heard inside the E Rank gate while he clears it alone (RankGateTalk.cs). Words: Tools/Voice/GATE_LINES.md
+place: Inside the E Rank gate
+time: While he clears it alone
+
+== Ask
+@subtitle
+@voiced
+Tilly: Miss Mara? It's safe, right? It's only E Rank.
+Elda: ...
+Elda: Walk beside me.
+== Again
+@subtitle
+@voiced
+Tilly: You could've just said yes. I'd have felt better.
+Elda: I know you would.
+== Entrance
+@subtitle
+@voiced
+Bram: That cap you brought out. Did you know whose it was?
+You: No.
+== Halfway
+@subtitle
+@voiced
+Bram: Pell. Twenty-two. Wore it to supper the day he got it.
+You: ...
+== Deeper
+@subtitle
+@voiced
+Bram: His mother has it now. She asked who found it.
+Bram: I didn't know your name yet.
+== Clear
+@subtitle
+@voiced
+You: (I had it down as a quest item.)
+You: ...Pell.
+Bram: That's him.
