@@ -133,22 +133,30 @@ def chats_html():
          f'a day\'s share is {DAY_SHARE:.1f}% of the week (100 / 7)')))
     return (f'<div class="tiles">{tiles}</div><p class="n">All usage figures are estimates from the logs on this PC only; '
             'use on other devices is not counted.</p>'
-            '<h2>Chats</h2><p class="n">Week and Today are percent of the weekly limit. Size is the context at the last reply. '
+            '<div class="card" id="chats"><h2>Chats</h2><p class="n">Week and Today are percent of the weekly limit. Size is the context at the last reply. '
             'Only chats still open in the app are listed: no archived or cleared ones.</p>'
-            f'<table><tr><th>Chat</th><th>Project</th><th>Last activity</th><th>Size</th><th>Week</th><th>Today</th></tr>{body}</table>')
+            f'<table><tr><th>Chat</th><th>Project</th><th>Last activity</th><th>Size</th><th>Week</th><th>Today</th></tr>{body}</table></div>')
 
-STYLE = '''body{font:15px/1.4 sans-serif;max-width:980px;margin:24px auto;padding:0 16px;background:#14141a;color:#eee}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #333;padding:4px 8px;text-align:left}
-i{display:inline-block;height:8px;background:#6a8;margin-right:6px}.big{color:#f96}.tiles{display:flex;gap:12px}.tile{flex:1;border:1px solid #333;border-radius:8px;padding:10px}
-.tile span,.tile small{display:block}.tile b{font-size:28px}u{display:block;height:6px;background:#333}s{display:block;height:6px;background:#6a8}.n{color:#9ab;font-size:13px}
-a{color:#8cf}section{border:1px solid #333;border-radius:8px;padding:10px 16px;margin:10px 0}h3{margin:0}
-.t{display:flex;flex-wrap:wrap;gap:16px}img{display:block;max-width:440px;max-height:320px}audio{display:block}
-textarea{width:100%;height:120px;display:none}button{font:inherit;padding:6px 14px}'''
+# The look follows the user's villa app: light page, white rounded cards, blue serif brand, yellow figures.
+STYLE = '''*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Segoe UI",Roboto,Arial,sans-serif;background:#f7f8fb;color:#1f2430}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 32px;background:#fff;border-bottom:1px solid #e7e9f0;position:sticky;top:0;z-index:3}
+nav b{font:700 1.6rem Georgia,serif;color:#1b3a8c}nav a{margin-left:8px;padding:7px 14px;border-radius:10px;text-decoration:none}nav a:hover{background:#e8ecfa}
+main{max-width:1100px;margin:0 auto;padding:28px 24px 100px}a{color:#1b3a8c}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.tile,.card,section{background:#fff;border:1px solid #e7e9f0;border-radius:16px;box-shadow:0 2px 10px rgba(20,30,70,.06)}
+.tile{padding:20px 22px}.card{padding:24px;margin-bottom:24px;overflow-x:auto}section{padding:14px 18px;margin:12px 0}
+.tile span,.tile small{display:block;color:#6b7280;font-size:.85rem}.tile b{display:block;font-size:2rem;font-weight:800;color:#e0a800}
+u{display:block;height:8px;background:#e8ecfa;border-radius:4px;margin:6px 0}s{display:block;height:8px;background:#1b3a8c;border-radius:4px}
+h2{margin:0 0 4px;font-size:1.25rem}h3{margin:0;font-size:1rem}.n{color:#6b7280;font-size:.82rem}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e7e9f0;padding:9px 8px;text-align:left}th{color:#6b7280;font-size:.8rem;font-weight:600}
+i{display:inline-block;height:8px;border-radius:4px;background:#ffc400;margin-right:6px}.big{color:#c53030;font-weight:600}
+.t{display:flex;flex-wrap:wrap;gap:16px}img{display:block;max-width:440px;max-height:320px;border-radius:10px}audio{display:block}
+textarea{width:100%;height:120px;display:none}button{font:inherit;font-weight:600;background:#ffc400;border:0;border-radius:10px;padding:9px 18px;cursor:pointer}'''
 
 def main():
     page = (f'<!DOCTYPE html><meta charset="utf-8"><title>OpenWorld dashboard</title><style>{STYLE}</style>'
-            f'<h1>Dashboard</h1><p class="n">Made {datetime.now():%d %b %H:%M}. Run dashboard.py again to refresh.</p>'
-            + chats_html() + choices_html() + f'<script>{SCRIPT}</script>')
+            f'<nav><b>OpenWorld</b><div><a href="#chats">Chats</a><a href="#choices">Choices</a></div></nav><main><p class="n">Made {datetime.now():%d %b %H:%M}. Run dashboard.py again to refresh.</p>'
+            + chats_html() + f'<div class="card" id="choices">{choices_html()}</div></main><script>{SCRIPT}</script>')
     with open(OUT, 'w', encoding='utf-8') as fh: fh.write(page)
     print(OUT)
     if '--open' in sys.argv: os.startfile(OUT)
