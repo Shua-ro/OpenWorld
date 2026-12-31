@@ -173,9 +173,7 @@ def chats_html():
         f'<input type="radio" name="view" id="now" checked><label for="now">Open now ({len(rows)})</label>'
         f'<input type="radio" name="view" id="all"><label for="all">Whole week ({len(every)})</label>'
         f'<div class="open">{table(rows)}</div><div class="every">{table(every)}</div>'
-        '<details><summary>What the columns mean</summary><p class="n">Week and Today are percent of the weekly limit, '
-        'estimated from this PC\'s logs only. Size is the context at the last reply; "long" is over 200k, where each reply costs more. '
-        'Workers are chats another chat started; a chat\'s own helper agents are counted inside it.</p></details></section></div>')
+        '</section></div>')
     return overview, chats_card
 
 # The look follows the user's villa app (C:/Projects/villa-cornitz-app, tokens.css): icon rail, forest green and sand, bento cards.
@@ -204,7 +202,6 @@ tbody tr:hover td{background:#f2f4ef}.num{text-align:right;white-space:nowrap;fo
 .group th,.group td,.group:hover td{background:#e3eee5;font-weight:600;color:#1f4d36;border:0}.group span{font-weight:400;margin-left:4px}
 i{display:inline-block;height:6px;border-radius:999px;background:#c98a2e;margin-right:8px;vertical-align:middle}
 em{font-style:normal;font-size:.75rem;background:#fbe9e9;color:#a32f2f;border-radius:999px;padding:2px 8px;margin-right:4px}
-details{margin-top:14px}summary{cursor:pointer;color:#5b6a60;font-size:.875rem}
 section section{background:#edf1ea;border-radius:14px;padding:14px 18px;margin:12px 0}
 .t{display:flex;flex-wrap:wrap;gap:16px}img{display:block;max-width:440px;max-height:320px;border-radius:14px}audio{display:block}
 textarea{width:100%;height:120px;display:none}button{font:inherit;font-weight:600;background:#1f4d36;color:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
