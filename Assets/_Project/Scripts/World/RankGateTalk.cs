@@ -8,16 +8,16 @@ using UnityEngine;
 /// </summary>
 public class RankGateTalk : StoryScene
 {
-    const float Settle = 2f, BetweenSections = 6f, AfterBoss = 5f, Breath = 0.7f, Beat = 1.3f;
+    const float Settle = 2f, BetweenSections = 6f, AfterBoss = 5f, AfterClear = 4f, Breath = 0.7f, Beat = 1.3f;
     const string Heard = "Heard_";
 
     static readonly string[] Sections =
     {
         "RankUnconfirmed_Gate_Ask", "RankUnconfirmed_Gate_Again", "RankUnconfirmed_Gate_Entrance",
-        "RankUnconfirmed_Gate_Halfway", "RankUnconfirmed_Gate_Deeper", "RankUnconfirmed_Gate_Clear",
+        "RankUnconfirmed_Gate_Halfway", "RankUnconfirmed_Gate_Deeper", "RankUnconfirmed_Gate_Clear", "RankUnconfirmed_Gate_Harder",
     };
 
-    [Tooltip("For each section but the last, the room whose entry makes it due. The last is due when the boss is beaten.")]
+    [Tooltip("For each of the first sections, the room whose entry makes it due. Those after them are due when the boss is beaten.")]
     public RectInt[] from = new RectInt[0];
     public string bossFlag = "Boss_Necromancer";
 
@@ -43,10 +43,10 @@ public class RankGateTalk : StoryScene
         {
             if (StoryFlags.Has(Heard + Sections[s])) continue;
             while (!Due(s)) yield return null;
-            yield return Quiet(s < from.Length ? Settle : AfterBoss);
+            yield return Quiet(s < from.Length ? Settle : s == from.Length ? AfterBoss : AfterClear);
             yield return Play(Talks.Get(Sections[s]));
             StoryFlags.Set(Heard + Sections[s]); // only now: left halfway, it is said again
-            yield return Quiet(BetweenSections);
+            if (s < from.Length) yield return Quiet(BetweenSections);
         }
     }
 

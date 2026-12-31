@@ -25,6 +25,17 @@ Removed by the user 2026-12-31: the thought "(I had it down as a quest item.)" a
 
 
 Changed by the user 2026-12-31: Elda's line in Ask is "I don't know." (`[guarded] [quietly]`, two takes in ElevenLabs History, not in the game yet); Again has no reply.
+== Harder (@subtitle @voiced)
+Elda: These are stronger than the ones in the other gate.
+You: Yeah.
+Elda: That gate was D Rank. This is E.
+You: Old Gulper hogged all the strength. His mobs got nothing.
+Elda: And here the little ones are fed well.
+You: So the boss should be weak.
+Elda: Should.
+You: ...
+
+Harder (added by the user 2026-12-31) plays 4 seconds after Clear. Its recordings are not in the game yet.
 
 ## Recordings
 The sections are in story order. `You: ...` and `Elda: ...` have no recording. Files are in `Tools/Voice/` (not in git).

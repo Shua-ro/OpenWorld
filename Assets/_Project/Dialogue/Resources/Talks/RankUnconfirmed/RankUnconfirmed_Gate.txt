@@ -34,3 +34,14 @@ Bram: I didn't know your name yet.
 @subtitle
 @voiced
 You: ...Pell.
+== Harder
+@subtitle
+@voiced
+Elda: These are stronger than the ones in the other gate.
+You: Yeah.
+Elda: That gate was D Rank. This is E.
+You: Old Gulper hogged all the strength. His mobs got nothing.
+Elda: And here the little ones are fed well.
+You: So the boss should be weak.
+Elda: Should.
+You: ...
