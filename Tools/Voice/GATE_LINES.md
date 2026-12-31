@@ -6,10 +6,9 @@ time: While the player clears it alone
 == Ask (@subtitle @voiced)
 Tilly: Miss Mara? It's safe, right? It's only E Rank.
 Elda: ...
-Elda: Walk beside me.
+Elda: I know you would.
 == Again (@subtitle @voiced)
 Tilly: You could've just said yes. I'd have felt better.
-Elda: I know you would.
 == Entrance (@subtitle @voiced)
 Bram: That cap you brought out. Did you know whose it was?
 You: No.
@@ -24,13 +23,14 @@ You: ...Pell.
 
 Removed by the user 2026-12-31: the thought "(I had it down as a quest item.)" and Bram's "That's him." Their recordings are no longer in the game.
 
+Changed by the user 2026-12-31: "Walk beside me." is gone; Elda's "I know you would." (`Gate_Again_2_Elda.mp3`) is now her line in Ask, and Again has no reply.
+
 ## Recordings
 The sections are in story order. `You: ...` and `Elda: ...` have no recording. Files are in `Tools/Voice/` (not in git).
 
 | File | Speaker | Words | Status |
 |---|---|---|---|
 | `Gate_Ask_1_Tilly.mp3` | Tilly | Miss Mara? It's safe, right? It's only E Rank. | downloaded |
-| `Gate_Ask_2_Elda.mp3` | Elda Young | Walk beside me. | downloaded |
 | `Gate_Again_1_Tilly.mp3` | Tilly | You could've just said yes. I'd have felt better. | downloaded |
 | `Gate_Again_2_Elda.mp3` | Elda Young | I know you would. | downloaded |
 | `Gate_Entrance_1_Bram.mp3` | Bram | That cap you brought out. Did you know whose it was? | downloaded |

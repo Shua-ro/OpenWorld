@@ -137,7 +137,7 @@ RankUnconfirmed_4_Edge | Elda, You | 3 |
 
 ## RankUnconfirmed_Gate: Inside the E Rank gate. While he clears it alone
 RankUnconfirmed_Gate_Ask | Tilly, Elda | 3 | subtitle, voiced
-RankUnconfirmed_Gate_Again | Tilly, Elda | 2 | subtitle, voiced
+RankUnconfirmed_Gate_Again | Tilly | 1 | subtitle, voiced
 RankUnconfirmed_Gate_Entrance | Bram, You | 2 | subtitle, voiced
 RankUnconfirmed_Gate_Halfway | Bram, You | 2 | subtitle, voiced
 RankUnconfirmed_Gate_Deeper | Bram | 2 | subtitle, voiced

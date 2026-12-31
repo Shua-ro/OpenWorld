@@ -10,12 +10,11 @@ time: While he clears it alone
 @voiced
 Tilly: Miss Mara? It's safe, right? It's only E Rank.
 Elda: ...
-Elda: Walk beside me.
+Elda: I know you would.
 == Again
 @subtitle
 @voiced
 Tilly: You could've just said yes. I'd have felt better.
-Elda: I know you would.
 == Entrance
 @subtitle
 @voiced
