@@ -303,7 +303,7 @@ def chats_html():
         f'<details id="calbox"><summary title="Enter the app\'s real figure" aria-label="Enter the app\'s real figure">&middot;&middot;&middot;</summary><form id="cal" data-week="{week_units:.0f}" data-built="{PCT_PER_UNIT}"><label for="real">The app says</label> '
         '<input id="real" type="number" min="0" max="100" step="1"> % left <button>Use it</button>'
         '<button type="button" id="uncal" hidden>Back to estimate</button></form></details></section>'
-        f'<section class="card col-5"><h2>Today</h2><div class="gauge" style="--p:{min(day, 100):.0f}">'
+        f'<section class="card col-5"><h2>Today</h2><div class="gauge{" over" if day > 100 else ""}" style="--p:{min(day, 100):.0f}">'
         f'<div><b>{lim(today_units * 100 / DAY_SHARE, 0)}</b><span>of a day\'s share</span></div></div>'
         f'<p class="n center">{lim(today_units)} of the week used; an even day is {DAY_SHARE:.1f}%.</p></section>'
         + ''.join(f'<section class="card col-4"><p class="n">{name}</p><p class="value">{tok(value)}</p><p class="n">{note}</p></section>'
@@ -377,6 +377,7 @@ button.soft{background:#e3eee5;color:#1f4d36;padding:6px 14px;font-size:.875rem}
 .five.high div{background:radial-gradient(closest-side,#fff 72%,transparent 74%),conic-gradient(#c93c3c calc(var(--p)*1%),#fbe9e9 0)}
 #calbox summary{list-style:none;cursor:pointer;width:max-content;margin-left:auto;padding:0 6px;opacity:.35}#calbox summary::-webkit-details-marker{display:none}#calbox summary:hover,#calbox[open] summary{opacity:.8}
 .wait ul{list-style:none;margin:0;padding:0}.wait li{padding:8px 0;border-top:1px solid #e2e7df}.wait a{font-weight:600}.wait span{display:block;color:#5b6a60;font-size:.875rem}
+.gauge.over{background:#c93c3c}.gauge.over b{color:#c93c3c}
 @keyframes card-rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}@keyframes page-in{from{opacity:0}to{opacity:1}}
 .intro .card{animation:card-rise 520ms cubic-bezier(.22,1,.36,1) backwards}.intro s,.intro i{transform-origin:left;animation:grow 900ms cubic-bezier(.22,1,.36,1) backwards}
@@ -415,7 +416,7 @@ if(cal){
     document.querySelectorAll('.lim').forEach(x=>x.textContent=(x.dataset.u*r).toFixed(+x.dataset.d)+'%')
     document.querySelectorAll('.rest').forEach(x=>x.textContent=Math.max(0,100-x.dataset.u*r).toFixed(0)+'%')
     document.querySelector('.hero s').style.width=Math.min(100,week*r)+'%'
-    const g=document.querySelector('.gauge');g.style.setProperty('--p',Math.min(100,parseFloat(g.textContent)))
+    const g=document.querySelector('.gauge');g.style.setProperty('--p',Math.min(100,parseFloat(g.textContent)));g.classList.toggle('over',parseFloat(g.textContent)>100)
     document.getElementById('uncal').hidden=false
   }
   cal.onsubmit=e=>{e.preventDefault();const v=document.getElementById('real').value;if(v===''||v<0||v>100||!week)return
