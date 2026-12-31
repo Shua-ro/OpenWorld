@@ -209,11 +209,17 @@ def export_card():
             "a.href=URL.createObjectURL(new Blob([document.getElementById('summary').textContent],{type:'application/json'}));"
             "a.download=e.target.dataset.name;a.click()}</script>")
 
+def month_start(now):
+    """The month runs from the 25th at 14:00 to the next one, as the user set it."""
+    m = now.astimezone().replace(day=25, hour=14, minute=0, second=0, microsecond=0)
+    if m > now: m = (m.replace(day=1) - timedelta(days=1)).replace(day=25)
+    return m
+
 def chats():
     now = datetime.now(timezone.utc)
     end = RESET + timedelta(weeks=-(-(now - RESET) // timedelta(weeks=1)))
     start, out = end - timedelta(weeks=1), {}
-    month = now.astimezone().replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    month = month_start(now)
     since, today = min(start, month), now.astimezone().date()
     for f in glob.glob(LOGS + '/**/*.jsonl', recursive=True):
         if os.path.getmtime(f) < since.timestamp(): continue
@@ -364,7 +370,7 @@ def chats_html():
                   for name, value, note in (
                       ('Tokens today', sum(r[8] for r in every), 'since midnight'),
                       ('Tokens this week', sum(r[7] for r in every), f'since {start.astimezone():%a %d %b %H:%M}'),
-                      ('Tokens this month', month_tokens, f'{datetime.now():%B}, from the logs still on this PC')))
+                      ('Tokens this month', month_tokens, f'since {month_start(datetime.now(timezone.utc)):%d %b %H:%M}, from the logs still on this PC')))
         + '<p class="n col-12">Tokens count everything sent and received, mostly text each chat re-reads from cache, which is cheap.</p></div>')
     chats_card = (
         '<div class="grid"><section class="card col-12"><h2>Chats</h2>'
