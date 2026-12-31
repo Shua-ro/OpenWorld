@@ -7,8 +7,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Tools > OpenWorld > World Kit > 11. Build E Rank Dungeon: the dungeon behind the second gate (zone ERankGate, card 69), without monsters,
-/// loot or story. The floor plan is Tools/Redesign/Dungeon2/areas.txt, made by plan.py there: change the plan, run it, build again.
+/// Tools > OpenWorld > World Kit > 11. Build E Rank Dungeon: the dungeon behind the second gate (zone ERankGate, card 69), with skeletons (card 70,
+/// SkeletonBuilder), without boss, chests or story. The floor plan is Tools/Redesign/Dungeon2/areas.txt, made by plan.py there: change the plan, run it, build again.
 /// Walls, light and pictures come from DungeonBuilder; here it is colder, with fewer torches and more crystals.
 /// It replaces the whole scene. It also opens the gate in AshfordGate (WayIn).
 /// </summary>
@@ -123,6 +123,8 @@ public static class RankDungeonBuilder
         great.transform.SetParent(things, false);
         great.transform.position = new Vector3(door.center.x, door.y - 1f);
         DungeonBuilder.Standing(great, DungeonBuilder.Picture("boss_door_open"));
+
+        SkeletonBuilder.Place(things, plan);
 
         var look = DungeonBuilder.BuildLights(new GameObject("DungeonLights").transform, torches.ToArray(), bowls.ToArray(), cold.ToArray());
         look.tint = new Color(0.75f, 1.05f, 1.3f);

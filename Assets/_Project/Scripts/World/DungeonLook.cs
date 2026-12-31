@@ -122,7 +122,7 @@ public class DungeonLook : MonoBehaviour
             {
                 if (known.Contains(r) || r.name is "Shadow" or "InTheDark" || r.sharedMaterial == null || !r.sharedMaterial.name.StartsWith("Sprite-Lit")) continue;
                 Figure f = Add(r, 0.6f, 0f, true);
-                f.glow = Lamp(r.transform, Teal, 0.4f, Mathf.Max(1.6f, r.bounds.size.x * 0.9f));
+                if (!h.TryGetComponent(out SkeletonFight _)) f.glow = Lamp(r.transform, Teal, 0.4f, Mathf.Max(1.6f, r.bounds.size.x * 0.9f));
                 break;
             }
         }

@@ -498,6 +498,18 @@ Checked when built: in and out through the gate with F, every room walked to by 
 - [ ] Low graphics; frame rate in the long rooms
 - [ ] The quest "Enter the gate" stays open after he went in (its story part is not written)
 
+## Skeletons in the E Rank dungeon (card 70, `Tools/Redesign/Skeletons/BRIEF.md`)
+Checked when built: all four kinds attack and hurt, a pack killed with the sword, EXP and stones, piles of bones, death screen "Slain by a skeleton warrior", 72 frames a second (editor), Check Content. By hand:
+- [ ] Play it with normal life from the gate to the boss door: deadly or fun, EXP, bag space
+- [ ] Step aside from the arrow; dash through arrow, fire and slam; out of the red circle in time
+- [ ] Is the warrior's wind-up clear enough without a red mark
+- [ ] A hit breaks off the attack of warrior, archer and mage, not of the giant
+- [ ] Break the line of sight round a corner: they come after him, then give up; nobody stuck at walls and pillars
+- [ ] Skills, crits and burst on them; the hurt pose
+- [ ] Sounds: borrowed ones (swing, spit, slam); are they right and not too loud with a whole pack
+- [ ] Leave and come back; town portal: do killed ones stay dead as the slimes do
+- [ ] Built game, Low and High graphics
+
 ## Old Gulper's larger dungeon (card 71, `Tools/Redesign/Dungeon_Large/Plan.png`)
 Checked when built: every room walked to by a script, 256 slimes killed by code, the fight starts, the way out and its lock, Elda inside and at the boss door, 78 frames a second (editor). By hand:
 - [ ] Walk and fight through by hand from a new game: deadly or fun, level at the boss, bag space
