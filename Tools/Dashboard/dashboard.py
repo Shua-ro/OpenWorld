@@ -262,6 +262,12 @@ em{font-style:normal;font-size:.75rem;background:#fbe9e9;color:#a32f2f;border-ra
 section section{background:#edf1ea;border-radius:14px;padding:14px 18px;margin:12px 0}
 .t{display:flex;flex-wrap:wrap;gap:16px}img{display:block;max-width:440px;max-height:320px;border-radius:14px}audio{display:block}
 textarea{width:100%;height:120px;display:none}button{font:inherit;font-weight:600;background:#1f4d36;color:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+@keyframes card-rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}@keyframes page-in{from{opacity:0}to{opacity:1}}
+.intro .card{animation:card-rise 520ms cubic-bezier(.22,1,.36,1) backwards}.intro s,.intro i{transform-origin:left;animation:grow 900ms cubic-bezier(.22,1,.36,1) backwards}
+.card{transition:transform 150ms ease,box-shadow 150ms ease}.card:not(.col-12):hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(22,33,26,.06)}
+.panel{animation:page-in 160ms ease-out}aside a{transition:background-color 150ms ease,transform 120ms ease-out}aside a:hover{transform:scale(1.05)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:800px){.col-4,.col-5,.col-7{grid-column:span 12}main{padding:20px 14px}.when{display:none}thead th:nth-child(2){display:none}}'''
 
 def icon(page, label, shape, here):
@@ -284,7 +290,20 @@ document.querySelectorAll('input[name=view]').forEach(i=>i.onchange=()=>keep('vi
 const folds=[...document.querySelectorAll('.fold')],name=b=>b.firstChild.textContent.trim(),shut=new Set(keep('shut')||[])
 folds.forEach(b=>{if(shut.has(name(b)))b.click();b.addEventListener('click',()=>{b.getAttribute('aria-expanded')==='true'?shut.delete(name(b)):shut.add(name(b));keep('shut',[...shut])})})
 const fa=document.getElementById('foldall');if(fa&&folds.every(b=>shut.has(name(b))))fa.textContent='Unfold all'
-setInterval(()=>{if(!document.querySelector('section input[type=radio]:not([name=view]):checked')&&![...document.querySelectorAll('audio')].some(a=>!a.paused))location.reload()},60000)'''
+setInterval(()=>{if(!document.querySelector('section input[type=radio]:not([name=view]):checked')&&![...document.querySelectorAll('audio')].some(a=>!a.paused)){sessionStorage.setItem('quiet','1');location.reload()}},60000)
+// the villa app's motion: cards rise one after another and figures count up. Not replayed by the minute refresh.
+const quiet=sessionStorage.getItem('quiet');sessionStorage.removeItem('quiet')
+if(!quiet&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('intro')
+  document.querySelectorAll('.card').forEach((c,i)=>c.style.animationDelay=i*70+'ms')
+  const count=(el,paint)=>{const m=/^([\\d.]+)(.*)$/.exec(el.textContent);if(!m)return
+    const v=+m[1],d=(m[1].split('.')[1]||'').length,t0=performance.now()
+    const step=now=>{const t=Math.min(1,(now-t0)/900),k=1-Math.pow(1-t,4);el.textContent=(v*k).toFixed(d)+m[2];if(paint)paint(k);if(t<1)requestAnimationFrame(step)}
+    step(t0)}
+  document.querySelectorAll('.big-value,.value').forEach(el=>count(el))
+  const g=document.querySelector('.gauge')
+  if(g){const p=+g.style.getPropertyValue('--p');count(g.querySelector('b'),k=>g.style.setProperty('--p',p*k))}
+}'''
 
 def main():
     overview, table = chats_html()
