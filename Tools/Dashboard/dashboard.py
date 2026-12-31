@@ -1,5 +1,5 @@
 """Local dashboard: one HTML page from files on disk (chats, choices waiting). No network, no AI.
-python Tools/Dashboard/dashboard.py          writes dashboard.html, chats.html and choices.html beside this file
+python Tools/Dashboard/dashboard.py          writes dashboard.html and choices.html beside this file
 python Tools/Dashboard/dashboard.py --open   writes it and opens it"""
 import base64, glob, html, json, os, pathlib, sys
 from datetime import datetime, timedelta, timezone
@@ -136,7 +136,7 @@ def chats_html():
             f'<div><b>{day:.0f}%</b><span>of a day\'s share</span></div></div>'
             f'<p class="n">A day\'s share is {DAY_SHARE:.1f}% of the week (100 / 7).</p></section>{kpis}'
             '</div>',
-            '<div class="grid"><section class="card col-12"><p class="n">Week and Today are percent of the weekly limit. '
+            '<div class="grid"><section class="card col-12"><h2>Chats</h2><p class="n">Week and Today are percent of the weekly limit. '
             'Size is the context at the last reply. Only chats still open in the app are listed.</p>'
             f'<table><tr><th>Chat</th><th>Project</th><th>Last activity</th><th>Size</th><th>Week</th><th>Today</th></tr>{body}</table></section></div>')
 
@@ -170,7 +170,6 @@ def icon(page, label, shape, here):
 
 PAGES = (('dashboard.html', 'Overview', '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>'
           '<rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'),
-         ('chats.html', 'Chats', '<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4A8 8 0 1 1 21 12z"/>'),
          ('choices.html', 'Choices', '<path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>'))
 
 def font_css():
@@ -181,7 +180,7 @@ def font_css():
 
 def main():
     overview, table = chats_html()
-    bodies = (overview, table, f'<div class="grid"><section class="card col-12">{choices_html()}</section></div>'
+    bodies = (overview + table, f'<div class="grid"><section class="card col-12">{choices_html()}</section></div>'
               f'<script>{SCRIPT}</script>')
     style = font_css() + STYLE
     for (page, title, _), body in zip(PAGES, bodies):
