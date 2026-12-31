@@ -34,6 +34,4 @@ Bram: I didn't know your name yet.
 == Clear
 @subtitle
 @voiced
-You: (I had it down as a quest item.)
 You: ...Pell.
-Bram: That's him.

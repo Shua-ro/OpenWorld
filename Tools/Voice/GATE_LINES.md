@@ -20,9 +20,9 @@ You: ...
 Bram: His mother has it now. She asked who found it.
 Bram: I didn't know your name yet.
 == Clear (@subtitle @voiced)
-You: (I had it down as a quest item.)
 You: ...Pell.
-Bram: That's him.
+
+Removed by the user 2026-12-31: the thought "(I had it down as a quest item.)" and Bram's "That's him." Their recordings are no longer in the game.
 
 ## Recordings
 The sections are in story order. `You: ...` and `Elda: ...` have no recording. Files are in `Tools/Voice/` (not in git).
@@ -38,9 +38,7 @@ The sections are in story order. `You: ...` and `Elda: ...` have no recording. F
 | `Gate_Halfway_1_Bram.mp3` | Bram | Pell. Twenty-two. Wore it to supper the day he got it. | downloaded |
 | `Gate_Deeper_1_Bram.mp3` | Bram | His mother has it now. She asked who found it. | downloaded |
 | `Gate_Deeper_2_Bram.mp3` | Bram | I didn't know your name yet. | downloaded |
-| `Gate_Clear_1_Hero.mp3` | Hero, thought | I had it down as a quest item. | downloaded |
 | `Gate_Clear_2_Hero.mp3` | Hero, spoken | ...Pell. | downloaded |
-| `Gate_Clear_3_Bram.mp3` | Bram | That's him. | downloaded |
 
 ## Voices and takes
 Chosen by the user 2026-12-30: Bram is `Bill - Wise, Mature, Balanced`, Tilly is `Jessica - Playful, Bright, Warm` (both ready-made ElevenLabs voices, no voice slot used). Eleven v4, stability 50%, similarity 75%. Elda is `Elda Young`, the hero `Swordsman`. Takes picked by the user (take 1 = the upper History entry): Ask_1 2, Ask_2 1, Again_1 1, Again_2 2, Entrance_1 2, Entrance_2 1, Halfway_1 2, Deeper_1 2, Deeper_2 2, Clear_1 2, Clear_2 2, Clear_3 2. The user says some are bad, to be redone later (which ones not said).

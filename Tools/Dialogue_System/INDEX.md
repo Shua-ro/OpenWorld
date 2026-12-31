@@ -141,4 +141,4 @@ RankUnconfirmed_Gate_Again | Tilly, Elda | 2 | subtitle, voiced
 RankUnconfirmed_Gate_Entrance | Bram, You | 2 | subtitle, voiced
 RankUnconfirmed_Gate_Halfway | Bram, You | 2 | subtitle, voiced
 RankUnconfirmed_Gate_Deeper | Bram | 2 | subtitle, voiced
-RankUnconfirmed_Gate_Clear | You, Bram | 3 | subtitle, voiced
+RankUnconfirmed_Gate_Clear | You | 1 | subtitle, voiced
