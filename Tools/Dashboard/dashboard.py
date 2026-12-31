@@ -115,6 +115,28 @@ SCRIPT = '''function copyPicks(){
 }
 document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>a!==e.target&&a.pause()),true)'''
 
+def records():
+    """The desktop app's own session records."""
+    for base in (os.environ.get('LOCALAPPDATA', '') + '/Claude-Data/*', os.environ.get('APPDATA', '') + '/Claude*'):
+        for f in glob.glob(base + '/claude-code-sessions/*/*/local_*.json'):
+            try:
+                with open(f, encoding='utf-8') as fh: yield json.load(fh)
+            except (OSError, ValueError): continue
+
+def waiting_card(found=None):
+    """Open chats whose last reply left something for the user to do, as the app noted it."""
+    rows = []
+    for d in records() if found is None else found:
+        note = d.get('postTurnSummary') or {}
+        need = note.get('needs_action') or (note.get('status_detail') if note.get('status_category') in ('blocked', 'needs_input') else '')
+        # a note about an earlier reply is out of date
+        if d.get('isArchived') or not need or note.get('summarizes_uuid') != d.get('lastAssistantUuid'): continue
+        rows.append((d.get('lastActivityAt', 0), d.get('title') or 'Untitled', need, d.get('sessionId', '')))
+    body = ''.join(f'<li><a href="claude://claude.ai/epitaxy/{e(i)}">{e(title)}</a><span>{e(need)}</span></li>'
+                   for _, title, need, i in sorted(rows, reverse=True))
+    return (f'<section class="card col-12 wait"><h2>Waiting for you{f" ({len(rows)})" if rows else ""}</h2>'
+            + (f'<ul>{body}</ul>' if rows else '<p class="n">No chat is waiting for your answer.</p>') + '</section>')
+
 def open_chats():
     """Log names of the chats the desktop app lists as not archived; None if it has no records here."""
     found, out = False, {}
@@ -274,7 +296,7 @@ def chats_html():
         lead = (f'{most} used the most this week ({lim(sums[most])} of the limit). '
                 f'The costliest chat was {e(big[1])} ({lim(big[4])}).')
     overview = (
-        f'<div class="grid"><section class="card hero col-7"><h2>This week</h2>'
+        f'<div class="grid">{waiting_card()}<section class="card hero col-7"><h2>This week</h2>'
         f'<p class="big-value"><span class="rest" data-u="{week_units:.0f}">{max(100 - week, 0):.0f}%</span> left</p>'
         f'<u role="img" aria-label="{week:.0f}% of the weekly limit used"><s style="width:{min(week, 100):.0f}%"></s></u>'
         f'<p>{lim(week_units, 0)} used. Resets {end.astimezone():%A %H:%M}.</p><p class="n">{lead}</p>'
@@ -354,6 +376,7 @@ button.soft{background:#e3eee5;color:#1f4d36;padding:6px 14px;font-size:.875rem}
 .five div{width:48px;height:48px;border-radius:50%;background:radial-gradient(closest-side,#fff 72%,transparent 74%),conic-gradient(#1f4d36 calc(var(--p)*1%),#e3eee5 0);display:flex;align-items:center;justify-content:center;font-weight:600;color:#16211a}
 .five.high div{background:radial-gradient(closest-side,#fff 72%,transparent 74%),conic-gradient(#c93c3c calc(var(--p)*1%),#fbe9e9 0)}
 #calbox summary{list-style:none;cursor:pointer;width:max-content;margin-left:auto;padding:0 6px;opacity:.35}#calbox summary::-webkit-details-marker{display:none}#calbox summary:hover,#calbox[open] summary{opacity:.8}
+.wait ul{list-style:none;margin:0;padding:0}.wait li{padding:8px 0;border-top:1px solid #e2e7df}.wait a{font-weight:600}.wait span{display:block;color:#5b6a60;font-size:.875rem}
 @keyframes card-rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}@keyframes page-in{from{opacity:0}to{opacity:1}}
 .intro .card{animation:card-rise 520ms cubic-bezier(.22,1,.36,1) backwards}.intro s,.intro i{transform-origin:left;animation:grow 900ms cubic-bezier(.22,1,.36,1) backwards}
