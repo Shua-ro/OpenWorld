@@ -32,6 +32,8 @@ public class SkeletonFight : MonoBehaviour
     [Tooltip("Half the size of the marked oval (fire, slam).")]
     public Vector2 area = new Vector2(0.7f, 0.45f);
     public float stepTime = 0.15f;
+    [Tooltip("It stands guard: it only moves and strikes when he comes this near, and goes back to its place when he leaves. 0 = it hunts him.")]
+    public float guards;
 
     const float FeetDown = 0.4375f, HeroFeetDown = 0.4f, SwingHits = 1.3f, ArrowLocks = 0.25f, SlamAhead = 0.95f, LooksEvery = 0.2f, Remembers = 3f;
     static readonly Vector2 Sees = new Vector2(8.5f, 5.5f); // inside the screen
@@ -48,7 +50,8 @@ public class SkeletonFight : MonoBehaviour
     DangerZone zone;
     Vector2 facing = Vector2.down, aim, target, move, lastSeen;
     float since, ready, nextLook, seenUntil, beat;
-    bool sees;
+    bool sees, roused;
+    Vector2 post;
 
     Vector2 Feet => (Vector2)transform.position + Vector2.down * FeetDown;
     static Vector2 HeroFeet => (Vector2)Player.Instance.transform.position + Vector2.down * HeroFeetDown;
@@ -110,6 +113,21 @@ public class SkeletonFight : MonoBehaviour
     void Think(Player hero)
     {
         Vector2 to = HeroFeet - Feet;
+        if (guards > 0f)
+        {
+            if (post == Vector2.zero) post = Feet;
+            roused = to.magnitude < (roused ? guards * 1.6f : guards);
+            if (!roused)
+            {
+                sees = false;
+                seenUntil = 0f;
+                if ((post - Feet).sqrMagnitude > 0.16f) move = (post - Feet).normalized;
+                Face(move != Vector2.zero ? move : to);
+                beat += Time.deltaTime;
+                Show(move != Vector2.zero ? Walk + Steps[(int)(beat / stepTime) % Steps.Length] : beat % 1f < 0.55f ? Stand : Breath);
+                return;
+            }
+        }
         if (Time.time >= nextLook)
         {
             nextLook = Time.time + LooksEvery * Random.Range(0.8f, 1.2f);

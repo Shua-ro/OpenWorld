@@ -275,6 +275,7 @@ MonoBehaviour:
   strike: 0.35
   area: {x: 0.7, y: 0.45}
   stepTime: 0.15
+  guards: 0
 --- !u!114 &4884245870192030347
 MonoBehaviour:
   m_ObjectHideFlags: 0

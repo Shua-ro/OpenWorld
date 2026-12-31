@@ -1,6 +1,6 @@
 # The necromancer, boss of the E Rank dungeon (card 72)
 Look, moves and numbers chosen by the user, 2026-12-31. In the game.
-User's words: "since this is an E dungeon but looks harder than the gulper, it should balance with a weaker boss", "a weak necromancer", and during the build: "summon 15 at start then continue summoning 3 after 10 summons of 3 summon another 15, killing those summons grants no exp".
+User's words: "since this is an E dungeon but looks harder than the gulper, it should balance with a weaker boss", "a weak necromancer", and during the build: "summon 15 at start then continue summoning 3 after 10 summons of 3 summon another 15, killing those summons grants no exp". Later the same day, which replaces the 15: "necromancer should summon manyyyy enemies that will prevent the player fro comming near him, like 2/3 of the room atleast".
 
 Chosen: fight "hides behind his dead"; look 4, the deer skull (`1_Looks.png`); rewards "sure Rare gear"; strength "a bit stronger".
 
@@ -9,9 +9,10 @@ Chosen: fight "hides behind his dead"; look 4, the deer skull (`1_Looks.png`); r
 | Life | 6,000 (Old Gulper 15,000) |
 | Grave fire | three ovals, one after another, 45 each, 0.9 s warning |
 | Bone hands | a marked line, 60, 0.9 s warning; twice after half life |
-| Raising | 15 (12 warriors, 3 archers) at the start, can't be broken. Then 3 (2 warriors, 1 archer) after every attack; 200 damage in the 2.2 s chant breaks it and he is tired. After ten groups that came up, 15 again. No limit to how many stand |
+| The wall | at the start, can't be broken: about 84 skeletons (one in 14 an archer) over 80% of the floor. The usual life, half the damage. The warriors stand guard: they strike when he comes within 2.6 tiles and go back to their place |
+| Raising | Then 3 (2 warriors, 1 archer) after every attack; 200 damage in the 2.2 s chant breaks it and he is tired. After ten groups that came up, the holes in the wall fill again. Never more than 100 standing |
 | Half life | one giant, once |
-| Fading | after 600 damage; then tired 2.5 s |
+| Fading | after 600 damage; then tired 4 s, because he has to be reached through the wall |
 | First win | a Rare E piece, a potion, 1,500 EXP; later 120 EXP |
 | Every win | 2 F stones, 60% an E stone, an E piece (40% Magic, 5% Rare) |
 

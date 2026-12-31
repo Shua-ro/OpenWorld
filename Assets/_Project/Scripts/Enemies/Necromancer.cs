@@ -4,8 +4,9 @@ using System.Linq;
 using UnityEngine;
 
 /// <summary>
-/// The boss of the E Rank dungeon (card 72): weak on purpose, clearly below Old Gulper. He keeps away and raises skeletons: a horde of
-/// fifteen first, then three at a time, and after ten of those the next horde. Enough hits while he chants for three and it fails. Grave fire comes in three marked ovals, bone hands along a marked line. Hurt enough, he fades to another place in the
+/// The boss of the E Rank dungeon (card 72): weak on purpose, clearly below Old Gulper. He keeps away and raises skeletons: first a
+/// wall of them that fills two thirds of the room and stands guard around him, then three hunters at a time, and after ten of those the holes in the
+/// wall fill again. The wall is many but frail and hits for half. Enough hits while he chants for three and it fails. Grave fire comes in three marked ovals, bone hands along a marked line. Hurt enough, he fades to another place in the
 /// room and stands there tired: the time to hit him. At half life one giant rises, once. Nothing of his kills at once.
 /// Only the hero's feet count, against exactly the shape that was drawn. The raised skeletons are the usual ones, without EXP or loot.
 /// BossRoom makes him, wakes him and cleans up after him. NecromancerBuilder builds the prefab; life and loot are in necromancer.asset.
@@ -25,10 +26,17 @@ public class Necromancer : Boss
     public float chantTime = 2.2f;
     [Tooltip("So much damage while he chants and it fails.")]
     public float chantBreaks = 200f;
-    [Tooltip("The horde: he opens with it. It can't be broken off.")]
-    public int hordeWarriors = 12;
-    public int hordeArchers = 3;
-    [Tooltip("After so many groups of three that came up, the next horde.")]
+    [Tooltip("The wall he opens with stands on this share of the places in the room: 0.92 covers about three quarters of the floor. It can't be broken off.")]
+    [Range(0f, 1f)] public float wallCovers = 0.92f;
+    [Tooltip("Tiles between two of the wall.")]
+    public float wallApart = 1.3f;
+    [Tooltip("They strike when the hero is this near, and hit for this share of the usual damage.")]
+    public float wallGuards = 2.6f, wallDamage = 0.5f;
+    [Tooltip("One in so many of the wall is an archer.")]
+    public int wallArcherEvery = 14;
+    [Tooltip("Never more than this many standing, for the frame rate.")]
+    public int mostStanding = 100;
+    [Tooltip("After so many groups of three that came up, the wall is filled again.")]
     public int groupsToHorde = 10;
     [Header("Grave fire")]
     public float fireDamage = 45f;
@@ -40,7 +48,7 @@ public class Necromancer : Boss
     [Header("In between")]
     [Tooltip("So much damage since the last time and he fades away after his attack.")]
     public float fadesAfter = 600f;
-    public float tiredTime = 2.5f, walkTime = 1.1f, walkSpeed = 1.6f, wakeTime = 0.8f, knockback = 5f;
+    public float tiredTime = 4f, walkTime = 1.1f, walkSpeed = 1.6f, wakeTime = 0.8f, knockback = 5f;
     [Tooltip("After a hit nothing hurts the hero for this long, so two things at once never count double.")] public float mercy = 0.35f;
 
     [Header("Set by the builder")]
@@ -64,7 +72,8 @@ public class Necromancer : Boss
     int[] loop = Idle;
     float loopSpeed = 1.6f, loopAge, hurtSince, hurtInChant;
     bool giantCame, cameUp;
-    readonly Dictionary<GameObject, EnemyData> poor = new(); // the skeletons' numbers without EXP and loot
+    readonly List<GameObject> raised = new();
+    readonly Dictionary<(GameObject, bool), EnemyData> poor = new(); // the skeletons' numbers without EXP and loot
 
     public override float[] Marks => new[] { secondPhase };
 
@@ -108,8 +117,8 @@ public class Necromancer : Boss
         Loop(ChantStart, 1f);
         yield return new WaitForSeconds(wakeTime);
 
-        // The horde, then in turn one attack and one group of three.
-        yield return Raise(Horde, false);
+        // The wall, then in turn one attack and one group of three.
+        yield return RaiseWall();
         int groups = 0;
         bool raises = false;
         Attack next = Random.value < 0.5f ? Attack.Fire : Attack.Hands;
@@ -127,9 +136,9 @@ public class Necromancer : Boss
             if (raises && groups >= groupsToHorde)
             {
                 groups = 0;
-                yield return Raise(Horde, false);
+                yield return RaiseWall();
             }
-            else if (raises)
+            else if (raises && Standing + 3 <= mostStanding)
             {
                 yield return Raise(new[] { warrior, warrior, archer }, true);
                 if (cameUp) groups++;
@@ -152,7 +161,30 @@ public class Necromancer : Boss
         }
     }
 
-    GameObject[] Horde => Enumerable.Repeat(warrior, hordeWarriors).Concat(Enumerable.Repeat(archer, hordeArchers)).ToArray();
+    int Standing
+    {
+        get
+        {
+            raised.RemoveAll(r => r == null);
+            return raised.Count;
+        }
+    }
+
+    // The places nearest to him first, until enough of the floor is covered. Places where one still stands, and those beside the hero, stay free.
+    IEnumerator RaiseWall()
+    {
+        int free = mostStanding - Standing; // counted first: it also forgets the fallen
+        Rect f = room.floor;
+        int across = Mathf.Max(1, Mathf.FloorToInt((f.width - 1f) / wallApart)), up = Mathf.Max(1, Mathf.FloorToInt((f.height - 1f) / wallApart));
+        var places = new List<Vector2>();
+        for (int y = 0; y < up; y++)
+            for (int x = 0; x < across; x++)
+                places.Add(new Vector2(f.xMin + 0.5f + (x + 0.5f) * (f.width - 1f) / across, f.yMin + 0.5f + (y + 0.5f) * (f.height - 1f) / up) + Random.insideUnitCircle * 0.2f);
+        var wall = places.OrderBy(p => (p - Feet).sqrMagnitude).Take(Mathf.CeilToInt(places.Count * wallCovers))
+            .Where(p => (p - Feet).magnitude > 0.9f && (p - HeroFeet).magnitude > 1.8f && !raised.Any(r => ((Vector2)r.transform.position + Vector2.down * SkeletonFeetDown - p).magnitude < wallApart * 0.7f))
+            .Take(Mathf.Max(0, free)).ToArray();
+        if (wall.Length > 0) yield return Raise(wall.Select((_, i) => i % wallArcherEvery == wallArcherEvery - 1 ? archer : warrior).ToArray(), false, wall);
+    }
 
     IEnumerator Rest(float seconds)
     {
@@ -180,14 +212,14 @@ public class Necromancer : Boss
 
     // ------------------------------------------------------------ raising the dead: cracks in the floor, then bones, then they stand
 
-    IEnumerator Raise(GameObject[] kinds, bool canFail)
+    IEnumerator Raise(GameObject[] kinds, bool canFail, Vector2[] wall = null)
     {
         FaceHero();
         Loop(ChantStart, 1f);
         Sfx.Play(Sound.BossWarn);
         yield return new WaitForSeconds(0.3f);
 
-        Vector2[] spots = Graves(kinds.Length);
+        Vector2[] spots = wall ?? Graves(kinds.Length);
         var cracks = spots.Select(s => Crack(s)).ToArray();
         hurtInChant = 0f;
         Loop(Chant, 5f);
@@ -203,7 +235,7 @@ public class Necromancer : Boss
             if (t >= dust)
             {
                 dust += 0.14f;
-                foreach (var s in spots) fx.Burst(s, 1, new Vector2(0.5f, 0.25f), 0.8f, BossFx.Stone);
+                for (int i = Random.Range(0, 1 + spots.Length / 8); i < spots.Length; i += 1 + spots.Length / 8) fx.Burst(spots[i], 1, new Vector2(0.5f, 0.25f), 0.8f, BossFx.Stone);
             }
             failed = canFail && hurtInChant >= chantBreaks;
             yield return null;
@@ -224,17 +256,21 @@ public class Necromancer : Boss
         Loop(ChantStart, 1f);
         Sfx.Play(Sound.Slam);
         CameraFollow.Shake(0.1f, 0.25f);
-        for (int i = 0; i < kinds.Length; i++) StartCoroutine(Rise(kinds[i], spots[i] + Vector2.up * SkeletonFeetDown));
+        for (int i = 0; i < kinds.Length; i++)
+        {
+            StartCoroutine(Rise(kinds[i], spots[i] + Vector2.up * SkeletonFeetDown, wall != null));
+            if (i % 4 == 3) yield return null; // not all in one frame: they rise outwards from him
+        }
         yield return new WaitForSeconds(RiseFrame * 3f + 0.2f);
     }
 
-    IEnumerator Rise(GameObject kind, Vector2 at)
+    IEnumerator Rise(GameObject kind, Vector2 at, bool guard)
     {
         var look = kind.GetComponent<SpriteRenderer>();
         Sprite[] sheet = kind.GetComponent<SkeletonFight>().frames;
         var up = new[] { sheet[BonesFrom + 2], sheet[BonesFrom + 1], sheet[BonesFrom] };
         SkeletonFx.Show("Rising", things, look, up, at, RiseFrame, 0f, 0.01f, SkeletonFeetDown);
-        fx.Burst(at + Vector2.down * SkeletonFeetDown, 6, new Vector2(0.9f, 0.5f), 1f, BossFx.Stone);
+        fx.Burst(at + Vector2.down * SkeletonFeetDown, guard ? 2 : 6, new Vector2(0.9f, 0.5f), 1f, BossFx.Stone);
         yield return new WaitForSeconds(RiseFrame * 3f);
 
         // Its numbers must be there before it wakes: Health takes its EXP from them then.
@@ -243,18 +279,21 @@ public class Necromancer : Boss
         cradle.transform.SetParent(things, false);
         var one = Instantiate(kind, at, Quaternion.identity, cradle.transform);
         one.name = kind.GetComponent<SkeletonFight>().way == SkeletonFight.Way.Slam ? "Skeleton Giant" : kind == archer ? "Skeleton Archer" : "Skeleton Warrior"; // shown if it kills the hero
-        one.GetComponent<Enemy>().data = Poor(kind);
+        one.GetComponent<Enemy>().data = Poor(kind, guard);
+        if (guard && kind != archer) one.GetComponent<SkeletonFight>().guards = wallGuards;
         one.transform.SetParent(things, true);
         Destroy(cradle);
+        raised.Add(one);
     }
 
-    EnemyData Poor(GameObject kind)
+    EnemyData Poor(GameObject kind, bool guard)
     {
-        if (poor.TryGetValue(kind, out var data)) return data;
+        if (poor.TryGetValue((kind, guard), out var data)) return data;
         data = Instantiate(kind.GetComponent<Enemy>().data);
         data.exp = 0;
         data.dropsNothing = true;
-        return poor[kind] = data;
+        if (guard) data.touchDamage *= wallDamage;
+        return poor[(kind, guard)] = data;
     }
 
     // Around the middle between him and the hero, apart from each other and never under the hero.
