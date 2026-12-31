@@ -132,12 +132,14 @@ def chats():
         rows.append((c['last'], c['title'] or k[1][:8], k[0].split('-Projects-')[-1][:30], c['size'],
                      sum(m[2] for m in week), sum(m[2] for m in day), k[1],
                      sum(m[1] for m in week), sum(m[1] for m in day),
-                     sum(m[1] for m in c['msgs'].values() if m[0] >= month)))
+                     sum(m[1] for m in c['msgs'].values() if m[0] >= month),
+                     sum(m[2] for m in c['msgs'].values() if m[0] >= month)))
     return sorted(rows, reverse=True), start, end
 
 def chats_html():
     rows, start, end = chats()
     month_tokens = sum(r[9] for r in rows)
+    in_month, in_day = [r for r in rows if r[9]], [r for r in rows if r[8]]  # archived and cleared included
     rows = [r for r in rows if r[0] >= start]  # the table is this week's chats
     week = sum(r[4] for r in rows) * PCT_PER_UNIT  # hidden chats still count as used
     today = sum(r[5] for r in rows) * PCT_PER_UNIT
@@ -158,7 +160,7 @@ def chats_html():
                      f'{name} <span>{len(part)}</span></button></th>'
                      f'<td class="num">{sum(r[4] for r in part) * PCT_PER_UNIT:.1f}%</td>'
                      f'<td class="num">{share(sum(r[5] for r in part))}</td><td class="num">{tok(sum(r[7] for r in part))}</td></tr>')
-            for last, title, proj, size, use, spent, _, week_tok, day_tok, _ in sorted(part, key=lambda r: -r[4]):
+            for last, title, proj, size, use, spent, _, week_tok, day_tok, _, _ in sorted(part, key=lambda r: -r[4]):
                 other = '' if proj == 'OpenWorld' else f'<small>{e(proj)}</small>'
                 long = '<em>long</em> ' if size > 200_000 else ''
                 body += (f'<tr><td>{e(title)}{other}</td><td class="when">{last.astimezone():%a %H:%M}</td>'
@@ -171,6 +173,24 @@ def chats_html():
             body += f'<tbody><tr><td colspan="4">Closed chats</td><td class="num">{share(gone)}</td><td></td></tr></tbody>'
         return ('<div class="scroll"><table><thead><tr><th>Chat</th><th>Last active</th><th class="num">Size</th>'
                 f'<th class="num">Week (of limit)</th><th class="num">Share of today</th><th class="num">Tokens this week</th></tr></thead>{body}</table></div>')
+    def period(rows, units, tokens, when, of_limit):
+        total = sum(r[units] for r in rows) or 1
+        def cells(part):
+            used = sum(r[units] for r in part)
+            limit = f'<td class="num">{used * PCT_PER_UNIT:.1f}%</td>' if of_limit else ''
+            return f'<td class="num">{100 * used / total:.1f}%</td>{limit}<td class="num">{tok(sum(r[tokens] for r in part))}</td>'
+        body = ''
+        for name in GROUPS:
+            part = sorted((r for r in rows if kind(r) == name), key=lambda r: -r[units])
+            if not part: continue
+            body += (f'<tbody><tr class="group"><th colspan="3" scope="rowgroup"><button type="button" class="fold" aria-expanded="true">'
+                     f'{name} <span>{len(part)}</span></button></th>{cells(part)}</tr>')
+            body += ''.join(f'<tr><td>{e(r[1])}' + ('' if r[2] == 'OpenWorld' else f'<small>{e(r[2])}</small>')
+                            + f'</td><td class="when">{r[0].astimezone():{when}}</td><td class="num">{r[3] // 1000}k</td>{cells([r])}</tr>'
+                            for r in part) + '</tbody>'
+        limit = '<th class="num">Of weekly limit</th>' if of_limit else ''
+        return ('<div class="scroll"><table><thead><tr><th>Chat</th><th>Last active</th><th class="num">Size</th>'
+                f'<th class="num">Share</th>{limit}<th class="num">Tokens</th></tr></thead>{body}</table></div>')
     day = 100 * today / DAY_SHARE
     lead = 'No use yet this week.'
     if every:
@@ -196,9 +216,12 @@ def chats_html():
     chats_card = (
         '<div class="grid"><section class="card col-12"><h2>Chats</h2>'
         f'<input type="radio" name="view" id="now" checked><label for="now">Open now ({len(rows)})</label>'
-        f'<input type="radio" name="view" id="all"><label for="all">Whole week ({len(every)})</label>'
+        f'<input type="radio" name="view" id="today"><label for="today">Today ({len(in_day)})</label>'
+        f'<input type="radio" name="view" id="all"><label for="all">Week ({len(every)})</label>'
+        f'<input type="radio" name="view" id="month"><label for="month">Month ({len(in_month)})</label>'
         '<button type="button" id="foldall">Fold all</button>'
-        f'<div class="open">{table(rows)}</div><div class="every">{table(every)}</div>'
+        f'<div class="panel p-now">{table(rows)}</div><div class="panel p-today">{period(in_day, 5, 8, "%H:%M", True)}</div>'
+        f'<div class="panel p-all">{table(every)}</div><div class="panel p-month">{period(in_month, 10, 9, "%d %b %H:%M", False)}</div>'
         '</section></div>'
         "<script>document.querySelectorAll('.fold').forEach(b=>b.onclick=()=>{"
         "const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);"
@@ -227,8 +250,8 @@ u{display:block;height:10px;background:rgba(255,255,255,.18);border-radius:999px
 .gauge{width:140px;height:140px;margin:8px auto 12px;border-radius:50%;background:conic-gradient(#1f4d36 calc(var(--p)*1%),#e3eee5 0);display:flex;align-items:center;justify-content:center}
 .gauge div{width:112px;height:112px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.gauge b{font-size:1.5rem}.gauge span{font-size:.75rem;color:#5b6a60}
 input[name=view]{position:absolute;opacity:0}label{display:inline-block;cursor:pointer;padding:8px 16px;margin:0 6px 12px 0;border-radius:999px;background:#edf1ea;font-size:.875rem;font-weight:600}
-#now:checked+label,#all:checked+label{background:#1f4d36;color:#fff}input:focus-visible+label{outline:3px solid #c98a2e}
-#foldall{float:right;background:#edf1ea;color:#16211a;padding:8px 16px;font-size:.875rem}.every,#all:checked~.open{display:none}#all:checked~.every{display:block}
+input[name=view]:checked+label{background:#1f4d36;color:#fff}input:focus-visible+label{outline:3px solid #c98a2e}
+#foldall{float:right;background:#edf1ea;color:#16211a;padding:8px 16px;font-size:.875rem}.panel{display:none}#now:checked~.p-now,#today:checked~.p-today,#all:checked~.p-all,#month:checked~.p-month{display:block}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e2e7df;padding:11px 10px;text-align:left}thead th{color:#5b6a60;font-size:.75rem}
 tbody tr:hover td{background:#f2f4ef}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.when{white-space:nowrap;color:#5b6a60}small{display:block;color:#5b6a60;font-size:.75rem}
 .group th,.group td,.group:hover td{background:#e3eee5;font-weight:600;color:#1f4d36;border:0}.group span{font-weight:400;margin-left:4px}
@@ -256,7 +279,7 @@ def font_css():
     return f'@font-face{{font-family:Geist;src:url(data:font/woff2;base64,{data}) format("woff2");font-weight:100 900}}'
 
 REFRESH = '''const keep=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-if(keep('view')==='all'&&document.getElementById('all'))document.getElementById('all').checked=true
+const seen=keep('view');if(seen&&document.getElementById(seen))document.getElementById(seen).checked=true
 document.querySelectorAll('input[name=view]').forEach(i=>i.onchange=()=>keep('view',i.id))
 const folds=[...document.querySelectorAll('.fold')],name=b=>b.firstChild.textContent.trim(),shut=new Set(keep('shut')||[])
 folds.forEach(b=>{if(shut.has(name(b)))b.click();b.addEventListener('click',()=>{b.getAttribute('aria-expanded')==='true'?shut.delete(name(b)):shut.add(name(b));keep('shut',[...shut])})})
