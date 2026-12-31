@@ -140,7 +140,8 @@ def chats_html():
         for name in GROUPS:
             part = [r for r in rows if kind(r) == name]
             if not part: continue
-            body += (f'<tr class="group"><th colspan="3" scope="rowgroup">{name} <span>{len(part)}</span></th>'
+            body += (f'<tbody><tr class="group"><th colspan="3" scope="rowgroup"><button type="button" class="fold" aria-expanded="true">'
+                     f'{name} <span>{len(part)}</span></button></th>'
                      f'<td class="num">{sum(r[4] for r in part) * PCT_PER_UNIT:.1f}%</td>'
                      f'<td class="num">{sum(r[5] for r in part) * PCT_PER_UNIT:.1f}%</td></tr>')
             for last, title, proj, size, use, spent, _ in sorted(part, key=lambda r: -r[4]):
@@ -150,8 +151,9 @@ def chats_html():
                          f'<td class="num">{long}{size // 1000}k</td>'
                          f'<td class="num"><i style="width:{60 * use / top:.0f}px"></i>{use * PCT_PER_UNIT:.1f}%</td>'
                          f'<td class="num">{spent * PCT_PER_UNIT:.1f}%</td></tr>')
+            body += '</tbody>'
         return ('<div class="scroll"><table><thead><tr><th>Chat</th><th>Last active</th><th class="num">Size</th>'
-                f'<th class="num">Week</th><th class="num">Today</th></tr></thead><tbody>{body}</tbody></table></div>')
+                f'<th class="num">Week</th><th class="num">Today</th></tr></thead>{body}</table></div>')
     day = 100 * today / DAY_SHARE
     lead = 'No use yet this week.'
     if every:
@@ -173,7 +175,10 @@ def chats_html():
         f'<input type="radio" name="view" id="now" checked><label for="now">Open now ({len(rows)})</label>'
         f'<input type="radio" name="view" id="all"><label for="all">Whole week ({len(every)})</label>'
         f'<div class="open">{table(rows)}</div><div class="every">{table(every)}</div>'
-        '</section></div>')
+        '</section></div>'
+        "<script>document.querySelectorAll('.fold').forEach(b=>b.onclick=()=>{"
+        "const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);"
+        "b.closest('tbody').classList.toggle('shut',!open)})</script>")
     return overview, chats_card
 
 # The look follows the user's villa app (C:/Projects/villa-cornitz-app, tokens.css): icon rail, forest green and sand, bento cards.
@@ -200,6 +205,8 @@ input[name=view]{position:absolute;opacity:0}label{display:inline-block;cursor:p
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e2e7df;padding:11px 10px;text-align:left}thead th{color:#5b6a60;font-size:.75rem}
 tbody tr:hover td{background:#f2f4ef}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.when{white-space:nowrap;color:#5b6a60}small{display:block;color:#5b6a60;font-size:.75rem}
 .group th,.group td,.group:hover td{background:#e3eee5;font-weight:600;color:#1f4d36;border:0}.group span{font-weight:400;margin-left:4px}
+.fold{all:unset;cursor:pointer;display:block;width:100%}.fold::before{content:"\\25BE";display:inline-block;width:18px}
+.fold[aria-expanded=false]::before{content:"\\25B8"}.fold:focus-visible{outline:3px solid #c98a2e}.shut tr:not(.group){display:none}
 i{display:inline-block;height:6px;border-radius:999px;background:#c98a2e;margin-right:8px;vertical-align:middle}
 em{font-style:normal;font-size:.75rem;background:#fbe9e9;color:#a32f2f;border-radius:999px;padding:2px 8px;margin-right:4px}
 section section{background:#edf1ea;border-radius:14px;padding:14px 18px;margin:12px 0}
