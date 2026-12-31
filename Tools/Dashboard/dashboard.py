@@ -2,7 +2,7 @@
 python Tools/Dashboard/dashboard.py          writes dashboard.html and choices.html beside this file
 python Tools/Dashboard/dashboard.py --watch  rewrites them every minute until the window is closed
 python Tools/Dashboard/dashboard.py --open   writes it and opens it"""
-import base64, glob, html, importlib.util, json, os, pathlib, re, sys, time
+import base64, glob, html, importlib.util, json, os, pathlib, platform, re, sys, time
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -159,6 +159,56 @@ def group(title, started):
     if 'director' in low: return 'Directors'
     return 'Workers' if started else 'Other chats'
 
+IMPORTS = os.path.join(HERE, 'imports')  # summaries exported on another PC; Import.cmd puts them here
+PC = platform.node() or 'this PC'
+IMPORTED, LOCAL = {}, {}  # filled by chats(): imported chat id -> (archived, started), and this PC's own chats
+
+def merge_imports(out):
+    """Add the chats of other PCs, from the newest summary of each, to the ones read here."""
+    newest = {}
+    for f in glob.glob(IMPORTS + '/*.json'):
+        try:
+            with open(f, encoding='utf-8-sig') as fh: d = json.load(fh)
+            if d['pc'] != PC and d['made'] > newest.get(d['pc'], {}).get('made', ''): newest[d['pc']] = d
+        except (OSError, ValueError, KeyError, TypeError): continue
+    here = {k[1] for k in out}
+    IMPORTED.clear()
+    for pc, d in newest.items():
+        for c in d['chats']:
+            if c['id'] in here: continue
+            msgs = {h: (datetime.fromisoformat(h), tok, units) for h, (tok, units) in c['hours'].items()}
+            out['on ' + pc, c['id']] = {'title': c['title'], 'last': datetime.fromisoformat(c['last']), 'size': c['size'], 'msgs': msgs}
+            IMPORTED[c['id']] = False, c['started']
+
+def summary():
+    """This PC's usage by chat and by hour, for the Export button. Names and figures only, no chat text."""
+    started = {d.get('cliSessionId'): bool(d.get('spawnedFrom')) for d in records()}
+    found = []
+    for (folder, sid), c in LOCAL.items():
+        if not c['last']: continue
+        hours = {}
+        for t, tok, units in c['msgs'].values():
+            h = t.astimezone(timezone.utc).replace(minute=0, second=0, microsecond=0).isoformat()
+            a = hours.setdefault(h, [0, 0])
+            a[0] += tok
+            a[1] += round(units)
+        if hours:
+            found.append({'id': sid, 'title': c['title'] or sid[:8], 'last': c['last'].isoformat(), 'size': c['size'],
+                          'started': started.get(sid, False), 'hours': hours})
+    return {'pc': PC, 'made': datetime.now(timezone.utc).isoformat(), 'chats': found}
+
+def export_card():
+    data = json.dumps(summary()).replace('</', '<\\/')
+    name = 'dashboard-' + re.sub(r'[^A-Za-z0-9_-]', '-', PC) + '.json'
+    others = sorted({k for k in IMPORTED})
+    note = f'{len(others)} chats from another PC are included.' if others else 'Nothing imported yet.'
+    return (f'<div class="grid"><section class="card col-12"><h2>Two PCs</h2><p class="n">Export here, then drop the file onto '
+            f'Import.cmd on the other PC. {note}</p><button type="button" id="export" data-name="{e(name)}">Export summary</button>'
+            f'</section></div><script type="application/json" id="summary">{data}</script>'
+            "<script>document.getElementById('export').onclick=e=>{const a=document.createElement('a');"
+            "a.href=URL.createObjectURL(new Blob([document.getElementById('summary').textContent],{type:'application/json'}));"
+            "a.download=e.target.dataset.name;a.click()}</script>")
+
 def chats():
     now = datetime.now(timezone.utc)
     end = RESET + timedelta(weeks=-(-(now - RESET) // timedelta(weeks=1)))
@@ -191,6 +241,9 @@ def chats():
                     w = next((v for k, v in WEIGHT.items() if k in (m.get('model') or '')), 1.0)
                     c['msgs'][m.get('id')] = t, i + o + r + n, w * (i + 1.25 * (n - h) + 2 * h + .05 * r + 5 * o)
         if main: c['title'] = title
+    LOCAL.clear()
+    LOCAL.update(out)
+    merge_imports(out)
     rows = []
     for k, c in out.items():
         if not c['last'] or c['last'] < since: continue
@@ -240,7 +293,7 @@ def chats_html():
     week = sum(r[4] for r in rows) * PCT_PER_UNIT  # hidden chats still count as used
     today = sum(r[5] for r in rows) * PCT_PER_UNIT
     keep = open_chats()
-    every, known = rows, keep or {}
+    every, known = rows, {**IMPORTED, **(keep or {})}
     if keep is not None: rows = [r for r in rows if r[6] in keep and not keep[r[6]][0]]
     spent_all = sum(r[5] for r in every) or 1
     def share(units): return f'{100 * units / spent_all:.1f}%'  # of today's use, so the column adds to 100
@@ -329,7 +382,7 @@ def chats_html():
         "document.getElementById('foldall').onclick=e=>{const t=e.target,fold=t.textContent==='Fold all';"
         "document.querySelectorAll('.fold').forEach(b=>{if((b.getAttribute('aria-expanded')==='true')===fold)b.click()});"
         "t.textContent=fold?'Unfold all':'Fold all'}</script>")
-    return overview, chats_card
+    return overview, chats_card + export_card()
 
 # The look follows the user's villa app (C:/Projects/villa-cornitz-app, tokens.css): icon rail, forest green and sand, bento cards.
 FONT = 'C:/Projects/villa-cornitz-app/src/fonts/Geist-Variable.woff2'  # used if there
