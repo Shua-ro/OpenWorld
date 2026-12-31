@@ -519,3 +519,17 @@ Checked when built: every room walked to by a script, 256 slimes killed by code,
 - [ ] Chest and both potions in the new places; each only once
 - [ ] The world map brings him to the gate inside; town portal there and back, killed slimes stay dead (also far ones that sleep)
 - [ ] Built game on Low and High graphics
+
+## The necromancer (card 72, `Scripts/Enemies/Necromancer.cs`)
+- [ ] The whole fight by hand with normal life: getting through the wall of skeletons, fire and bone hands fair to dodge, frame rate with the full wall
+- [ ] Die to him: walk back from Ashford through the gate; he is at full life, the potions drunk in the fight are back
+- [ ] Quit on the death screen, then load: the hero stands in Ashford
+- [ ] Die to him while a town portal is open
+- [ ] First win and a second win: rewards, loot, EXP; save and load after winning
+- [ ] Old Gulper still has "Try again" and the half-life start
+- [ ] Break his chant with a real sword (200 damage in 2.2 s)
+- [ ] Reach him in time after he fades away: is 4 s tired enough to cut through the wall
+- [ ] Dash, skills and Whirlwind against the wall; the skeletons go back to their places
+- [ ] His sounds, all borrowed from other enemies
+- [ ] Built game, Low and High graphics
+- [ ] Amethyst Ring: save and load with it worn and in the bag, craft on it (a D stone can make it Rare), sell it to Bertram
