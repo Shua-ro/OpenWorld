@@ -2,7 +2,7 @@
 python Tools/Dashboard/dashboard.py          writes dashboard.html and choices.html beside this file
 python Tools/Dashboard/dashboard.py --watch  rewrites them every minute until the window is closed
 python Tools/Dashboard/dashboard.py --open   writes it and opens it"""
-import base64, glob, html, json, os, pathlib, sys, time
+import base64, glob, html, json, os, pathlib, re, sys, time
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -47,6 +47,19 @@ def choice_html(n, name, question, chat, options):
     return (f'<section data-q="{e(chat or name)}: {e(question)}"><h3>{e(question)}</h3>'
             f'<p class="n">{e(chat or name)}</p><div class="t">{takes}</div></section>')
 
+PICK = os.path.join(ROOT, 'Tools', 'Voice', 'pick.html')  # the voice chats' own page of takes
+
+def pick_sections(page=PICK):
+    """The lines of the voice pick page whose takes are still on disk, ready to show here."""
+    try:
+        with open(page, encoding='utf-8') as fh: text = fh.read()
+    except OSError: return ''
+    folder, out = os.path.dirname(page), ''
+    for part in re.findall(r'<section data-line=.*?</section>', text, re.S):
+        if not any(os.path.exists(os.path.join(folder, x)) for x in re.findall(r'src="([^"]+)"', part)): continue
+        out += re.sub(r'src="([^"]+)"', lambda m: f'src="{pathlib.Path(os.path.abspath(os.path.join(folder, m[1]))).as_uri()}"', part)
+    return out
+
 def choices_html():
     found = choices()
     image = [any(p.lower().endswith(IMAGE) for _, p in c[3]) for c in found]
@@ -55,16 +68,16 @@ def choices_html():
         part = ''.join(choice_html(n, *c) for n, c in enumerate(found)
                        if (image[n] or not any(p for _, p in c[3])) == want)
         if part: body += f'<h2>{head}</h2>{part}'
-    if found:
+    takes = pick_sections()
+    if takes: body += f'<h2>Voice takes</h2>{takes}'
+    if found or takes:
         body += '<p><button onclick="copyPicks()">Copy my picks</button> <span id="s" role="status"></span><textarea id="o"></textarea></p>'
     else:
         body = '<h2>Nothing to pick</h2><p class="n">When a chat needs you to choose a picture or a voice take, it shows up here.</p>'
-    old = url('Tools/Voice/pick.html')
-    if old[1]: body += f'<p><a href="{old[0]}">Older voice page: E Rank gate takes</a></p>'
     return body
 
 SCRIPT = '''function copyPicks(){
-  const out=[...document.querySelectorAll('section')].map(s=>{const c=s.querySelector('input:checked');return c?s.dataset.q+' => '+c.value:null}).filter(Boolean)
+  const out=[...document.querySelectorAll('section[data-q],section[data-line]')].map(s=>{const c=s.querySelector('input:checked');return c?(s.dataset.q||s.dataset.line)+' => '+c.value:null}).filter(Boolean)
   const t=out.length?'My picks:\\n'+out.join('\\n'):'My picks: none'
   const o=document.getElementById('o'),s=document.getElementById('s')
   navigator.clipboard.writeText(t).then(()=>s.textContent='Copied '+out.length,()=>{o.style.display='block';o.value=t;o.select();s.textContent='Press Ctrl+C'})
