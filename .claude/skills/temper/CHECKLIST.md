@@ -527,7 +527,7 @@ Checked when built: every room walked to by a script, 256 slimes killed by code,
 - [ ] Die to him while a town portal is open
 - [ ] First win and a second win: rewards, loot, EXP; save and load after winning
 - [ ] Old Gulper still has "Try again" and the half-life start
-- [ ] Break his chant with a real sword (200 damage in 2.2 s)
+- [ ] Break his chant with a real sword (1,000 damage in 2.2 s)
 - [ ] Reach him in time after he fades away: is 4 s tired enough to cut through the wall
 - [ ] Dash, skills and Whirlwind against the wall; the skeletons go back to their places
 - [ ] His sounds, all borrowed from other enemies
@@ -539,3 +539,11 @@ Checked: "All" with three stacks of E stones sold all 15; Ctrl + click sold the 
 - [ ] By hand at Elda and at Bertram, in WASD and in Mouse mode, also with the "move a whole stack" key changed in Settings
 - [ ] Ctrl + click on a Magic or Rare piece asks first; on a thing they don't buy it only refuses
 - [ ] "All" on Common gear sells every like piece, never a Magic or Rare one or what is worn
+
+## Balance after Old Gulper (card 74, `Scripts/Player/ExpRules.cs`)
+Checked: all tests; in Play with a test save, by code: EXP of a warrior at three hero levels, a first and a later boss win, the raised skeletons are frail. The levels below are calculated, not played.
+- [ ] From a new game by hand: about level 7 at Old Gulper, 8 after him and at the E Rank gate, 9 at the necromancer
+- [ ] Two or three grinds in the clearing: the EXP drops off, and the E Rank dungeon is still a fight
+- [ ] Skeleton packs: warrior 3 hits, archer and mage 2, giant about 7; deadly but fair, potions enough, not a slog
+- [ ] The necromancer with 18,000 life: length of the fight, fire 75 and bone hands 100, is his chant still breakable
+- [ ] Old Gulper: his fight was not changed, but the hero is about a level lower there
