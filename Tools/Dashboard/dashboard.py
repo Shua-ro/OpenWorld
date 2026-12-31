@@ -182,7 +182,7 @@ def chats():
 
 WATCH = os.path.expanduser('~/.claude/usage-watch/watch.py')  # the existing 5-hour estimate
 
-def five_hour_card():
+def five_hour_ring():
     """The 5-hour window, worked out as watch.py does it but writing nothing, so its alerts are not disturbed."""
     try:
         spec = importlib.util.spec_from_file_location('watch', WATCH)
@@ -201,9 +201,9 @@ def five_hour_card():
         if now >= start + span: used, note = 0, 'No window running: it starts with your next message.'
         else: used, note = total * w.PCT_PER_UNIT, f'Resets about {(start + span).astimezone():%H:%M}.'
     except Exception: return ''  # no watch script here, or it changed: leave the card out
-    return (f'<section class="card col-12 five{" high" if used >= 80 else ""}"><h2>5-hour limit</h2>'
-            f'<p><b>{min(used, 100):.0f}% used</b>, about {max(100 - used, 0):.0f}% left. {note}</p>'
-            f'<u><s style="width:{min(used, 100):.0f}%"></s></u><p class="n">An estimate from this PC\'s logs.</p></section>')
+    tip = f'5-hour limit: about {min(used, 100):.0f}% used. {note} An estimate from this PC\'s logs.'
+    return (f'<div class="five{" high" if used >= 80 else ""}" style="--p:{min(used, 100):.0f}" tabindex="0" role="img" '
+            f'title="{e(tip)}" aria-label="{e(tip)}"><div>{min(used, 100):.0f}%</div><span>5-hour</span></div>')
 
 def lim(units, digits=1):
     """A figure that is a percent of the weekly limit; the page redoes it if you typed the app's real number."""
@@ -284,7 +284,6 @@ def chats_html():
         f'<section class="card col-5"><h2>Today</h2><div class="gauge" style="--p:{min(day, 100):.0f}">'
         f'<div><b>{lim(today_units * 100 / DAY_SHARE, 0)}</b><span>of a day\'s share</span></div></div>'
         f'<p class="n center">{lim(today_units)} of the week used; an even day is {DAY_SHARE:.1f}%.</p></section>'
-        + five_hour_card()
         + ''.join(f'<section class="card col-4"><p class="n">{name}</p><p class="value">{tok(value)}</p><p class="n">{note}</p></section>'
                   for name, value, note in (
                       ('Tokens today', sum(r[8] for r in every), 'since midnight'),
@@ -351,7 +350,9 @@ button.soft{background:#e3eee5;color:#1f4d36;padding:6px 14px;font-size:.875rem}
 .bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e2e7df;padding:14px 0;margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #cal{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.875rem}#cal label{background:none;color:inherit;margin:0;padding:0}
 #real{width:72px;font:inherit;padding:6px 10px;border-radius:10px;border:0}#cal button{background:#e0a94f;color:#16211a;padding:6px 14px;font-size:.875rem}
-.five u{background:#e3eee5}.five s{background:#1f4d36}.five.high s{background:#c93c3c}
+.five{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:help;font-size:.75rem;color:#5b6a60}
+.five div{width:48px;height:48px;border-radius:50%;background:radial-gradient(closest-side,#fff 72%,transparent 74%),conic-gradient(#1f4d36 calc(var(--p)*1%),#e3eee5 0);display:flex;align-items:center;justify-content:center;font-weight:600;color:#16211a}
+.five.high div{background:radial-gradient(closest-side,#fff 72%,transparent 74%),conic-gradient(#c93c3c calc(var(--p)*1%),#fbe9e9 0)}
 @keyframes card-rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}@keyframes page-in{from{opacity:0}to{opacity:1}}
 .intro .card{animation:card-rise 520ms cubic-bezier(.22,1,.36,1) backwards}.intro s,.intro i{transform-origin:left;animation:grow 900ms cubic-bezier(.22,1,.36,1) backwards}
@@ -421,7 +422,7 @@ def main():
         path = os.path.join(HERE, page)
         with open(path + '.tmp', 'w', encoding='utf-8') as fh:
             fh.write(f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} - OpenWorld dashboard</title><style>{style}</style>'
-                     f'<div class="app"><aside>{nav}</aside><main><h1>{title}</h1>'
+                     f'<div class="app"><aside>{nav}{five_hour_ring()}</aside><main><h1>{title}</h1>'
                      f'<p class="n">Updated {datetime.now():%a %H:%M}. Refreshes every minute while the Dashboard window is open.</p>'
                      f'{body}</main></div><script>{REFRESH}</script>')
         os.replace(path + '.tmp', path)  # a reloading browser never sees half a page
