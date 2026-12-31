@@ -13,7 +13,6 @@ Clearing_AfterScreen_1 | 1C617FEC919697D2 | (Slimes, XP, a window floating in my
 Clearing_AfterScreen_2 | 67A87BDAFC5B2343 | (Ow. ...Okay, pinching myself hurts. So it's not the sleep.)
 RankUnconfirmed_Gate_Again_1 | DD5018F98C642DBB | You could've just said yes. I'd have felt better.
 RankUnconfirmed_Gate_Ask_1 | A252F1B004381485 | Miss Mara? It's safe, right? It's only E Rank.
-RankUnconfirmed_Gate_Ask_3 | A4B7F20418505A0F | I know you would.
 RankUnconfirmed_Gate_Clear_1 | 89B130A027E795BB | ...Pell.
 RankUnconfirmed_Gate_Deeper_1 | E822AA327BDB4F12 | His mother has it now. She asked who found it.
 RankUnconfirmed_Gate_Deeper_2 | B16113D9F8A12B7D | I didn't know your name yet.

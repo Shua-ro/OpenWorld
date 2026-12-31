@@ -10,7 +10,7 @@ time: While he clears it alone
 @voiced
 Tilly: Miss Mara? It's safe, right? It's only E Rank.
 Elda: ...
-Elda: I know you would.
+Elda: I don't know.
 == Again
 @subtitle
 @voiced
