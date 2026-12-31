@@ -75,7 +75,7 @@ def open_chats():
                 with open(f, encoding='utf-8') as fh: d = json.load(fh)
             except (OSError, ValueError): continue
             found = True
-            if not d.get('isArchived'): out[d.get('cliSessionId')] = bool(d.get('spawnedFrom'))  # True: another chat started it
+            out[d.get('cliSessionId')] = bool(d.get('isArchived')), bool(d.get('spawnedFrom'))  # archived, started by a chat
     return out if found else None
 
 GROUPS = ('Orchestrator', 'Token manager', 'Directors', 'Workers', 'Other chats')
@@ -127,19 +127,24 @@ def chats_html():
     week = sum(r[4] for r in rows) * PCT_PER_UNIT  # hidden chats still count as used
     today = sum(r[5] for r in rows) * PCT_PER_UNIT
     keep = open_chats()
-    if keep is not None: rows = [r for r in rows if r[6] in keep]
+    every, known = rows, keep or {}
+    if keep is not None: rows = [r for r in rows if r[6] in keep and not keep[r[6]][0]]
     top = max((r[4] for r in rows), default=0) or 1
-    body = ''
-    for name in GROUPS:
-        part = [r for r in rows if group(r[1], (keep or {}).get(r[6])) == name]
-        if not part: continue
-        body += (f'<tr class="group"><td colspan="4">{name} ({len(part)})</td>'
-                 f'<td>{sum(r[4] for r in part) * PCT_PER_UNIT:.1f}%</td><td>{sum(r[5] for r in part) * PCT_PER_UNIT:.1f}%</td></tr>')
-        body += ''.join(f'<tr><td>{e(title)}</td><td>{e(proj)}</td><td>{last.astimezone():%a %d %H:%M}</td>'
-                        f'<td class="{"big" if size > 200_000 else ""}">{size // 1000}k</td>'
-                        f'<td><i style="width:{80 * use / top:.0f}px"></i>{use * PCT_PER_UNIT:.1f}%</td>'
-                        f'<td>{spent * PCT_PER_UNIT:.1f}%</td></tr>'
-                        for last, title, proj, size, use, spent, _ in part)
+    def table(rows):
+        top = max((r[4] for r in rows), default=0) or 1
+        body = ''
+        for name in GROUPS:
+            part = [r for r in rows if group(r[1], known.get(r[6], (False, False))[1]) == name]
+            if not part: continue
+            body += (f'<tr class="group"><td colspan="4">{name} ({len(part)})</td>'
+                     f'<td>{sum(r[4] for r in part) * PCT_PER_UNIT:.1f}%</td><td>{sum(r[5] for r in part) * PCT_PER_UNIT:.1f}%</td></tr>')
+            body += ''.join(f'<tr><td>{e(title)}</td><td>{e(proj)}</td><td>{last.astimezone():%a %d %H:%M}</td>'
+                            f'<td class="{"big" if size > 200_000 else ""}">{size // 1000}k</td>'
+                            f'<td><i style="width:{80 * use / top:.0f}px"></i>{use * PCT_PER_UNIT:.1f}%</td>'
+                            f'<td>{spent * PCT_PER_UNIT:.1f}%</td></tr>'
+                            for last, title, proj, size, use, spent, _ in part)
+        return ('<table><tr><th>Chat</th><th>Project</th><th>Last activity</th><th>Size</th><th>Week</th><th>Today</th></tr>'
+                f'{body}</table>')
     day = 100 * today / DAY_SHARE
     kpis = ''.join(f'<section class="card kpi col-4"><p class="label">{name}</p><p class="value">{value}</p></section>'
                    for name, value in (('Left this week', f'{max(100 - week, 0):.0f}%'), ('Used today', f'{today:.1f}%'),
@@ -152,9 +157,10 @@ def chats_html():
             f'<p class="n">A day\'s share is {DAY_SHARE:.1f}% of the week (100 / 7).</p></section>{kpis}'
             '</div>',
             '<div class="grid"><section class="card col-12"><h2>Chats</h2><p class="n">Week and Today are percent of the weekly limit. '
-            'Size is the context at the last reply. Only chats still open in the app are listed. Workers are chats another chat started; '
+            'Size is the context at the last reply. Only chats still open in the app are listed, unless you tick Whole week. Workers are chats another chat started; '
             'a chat\'s own helper agents are counted inside it.</p>'
-            f'<table><tr><th>Chat</th><th>Project</th><th>Last activity</th><th>Size</th><th>Week</th><th>Today</th></tr>{body}</table></section></div>')
+            f'<input type="checkbox" id="all"><label for="all"> Whole week: also the archived and cleared chats ({len(every) - len(rows)} more)</label>'
+            f'<div class="open">{table(rows)}</div><div class="every">{table(every)}</div></section></div>')
 
 # The look follows the user's villa app (C:/Projects/villa-cornitz-app, tokens.css): icon rail, forest green and sand, bento cards.
 FONT = 'C:/Projects/villa-cornitz-app/src/fonts/Geist-Variable.woff2'  # used if there
@@ -173,7 +179,7 @@ main{padding:32px;width:100%;max-width:1200px;margin:0 auto}a{color:#1f4d36}h1{m
 .value{margin:0;font-size:2rem;font-weight:600}u{display:block;height:10px;background:rgba(255,255,255,.18);border-radius:999px;margin:14px 0}s{display:block;height:10px;background:#e0a94f;border-radius:999px}
 .gauge{width:150px;height:150px;margin:12px auto;border-radius:50%;background:conic-gradient(#1f4d36 calc(var(--p)*1%),#e3eee5 0);display:flex;align-items:center;justify-content:center}
 .gauge div{width:118px;height:118px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.gauge b{font-size:1.5rem}.gauge span{font-size:.75rem;color:#5b6a60}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e2e7df;padding:10px 8px;text-align:left}th{color:#7d8b82;font-size:.75rem;font-weight:600}tr:hover td{background:#edf1ea}.group td{background:#e3eee5;font-weight:600;color:#1f4d36}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e2e7df;padding:10px 8px;text-align:left}th{color:#7d8b82;font-size:.75rem;font-weight:600}tr:hover td{background:#edf1ea}.every,#all:checked~.open{display:none}#all:checked~.every{display:block}label{cursor:pointer}.group td{background:#e3eee5;font-weight:600;color:#1f4d36}
 i{display:inline-block;height:8px;border-radius:999px;background:#c98a2e;margin-right:6px}.big{color:#c93c3c;font-weight:600}
 section section{background:#edf1ea;border-radius:14px;padding:14px 18px;margin:12px 0}
 .t{display:flex;flex-wrap:wrap;gap:16px}img{display:block;max-width:440px;max-height:320px;border-radius:14px}audio{display:block}
