@@ -133,6 +133,8 @@ def chats_html():
     keep = open_chats()
     every, known = rows, keep or {}
     if keep is not None: rows = [r for r in rows if r[6] in keep and not keep[r[6]][0]]
+    spent_all = sum(r[5] for r in every) or 1
+    def share(units): return f'{100 * units / spent_all:.1f}%'  # of today's use, so the column adds to 100
     def kind(r): return group(r[1], known.get(r[6], (False, False))[1])
     def table(rows):
         top = max((r[4] for r in rows), default=0) or 1
@@ -143,17 +145,20 @@ def chats_html():
             body += (f'<tbody><tr class="group"><th colspan="3" scope="rowgroup"><button type="button" class="fold" aria-expanded="true">'
                      f'{name} <span>{len(part)}</span></button></th>'
                      f'<td class="num">{sum(r[4] for r in part) * PCT_PER_UNIT:.1f}%</td>'
-                     f'<td class="num">{sum(r[5] for r in part) * PCT_PER_UNIT:.1f}%</td></tr>')
+                     f'<td class="num">{share(sum(r[5] for r in part))}</td></tr>')
             for last, title, proj, size, use, spent, _ in sorted(part, key=lambda r: -r[4]):
                 other = '' if proj == 'OpenWorld' else f'<small>{e(proj)}</small>'
                 long = '<em>long</em> ' if size > 200_000 else ''
                 body += (f'<tr><td>{e(title)}{other}</td><td class="when">{last.astimezone():%a %H:%M}</td>'
                          f'<td class="num">{long}{size // 1000}k</td>'
                          f'<td class="num"><i style="width:{60 * use / top:.0f}px"></i>{use * PCT_PER_UNIT:.1f}%</td>'
-                         f'<td class="num">{spent * PCT_PER_UNIT:.1f}%</td></tr>')
+                         f'<td class="num">{share(spent)}</td></tr>')
             body += '</tbody>'
+        gone = sum(r[5] for r in every) - sum(r[5] for r in rows)  # used today by chats not listed
+        if gone:
+            body += f'<tbody><tr><td colspan="4">Closed chats</td><td class="num">{share(gone)}</td></tr></tbody>'
         return ('<div class="scroll"><table><thead><tr><th>Chat</th><th>Last active</th><th class="num">Size</th>'
-                f'<th class="num">Week</th><th class="num">Today</th></tr></thead>{body}</table></div>')
+                f'<th class="num">Week (of limit)</th><th class="num">Share of today</th></tr></thead>{body}</table></div>')
     day = 100 * today / DAY_SHARE
     lead = 'No use yet this week.'
     if every:
