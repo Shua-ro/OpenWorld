@@ -53,10 +53,14 @@ def choices_html():
     for head, want in (('Layouts and other choices', True), ('Voices', False)):
         part = ''.join(choice_html(n, *c) for n, c in enumerate(found)
                        if (image[n] or not any(p for _, p in c[3])) == want)
-        body += f'<h2>{head}</h2>' + (part or '<p class="n">Nothing waiting.</p>')
+        if part: body += f'<h2>{head}</h2>{part}'
+    if found:
+        body += '<p><button onclick="copyPicks()">Copy my picks</button> <span id="s" role="status"></span><textarea id="o"></textarea></p>'
+    else:
+        body = '<h2>Nothing to pick</h2><p class="n">When a chat needs you to choose a picture or a voice take, it shows up here.</p>'
     old = url('Tools/Voice/pick.html')
     if old[1]: body += f'<p><a href="{old[0]}">Older voice page: E Rank gate takes</a></p>'
-    return body + '<p><button onclick="copyPicks()">Copy my picks</button> <span id="s"></span><textarea id="o"></textarea></p>'
+    return body
 
 SCRIPT = '''function copyPicks(){
   const out=[...document.querySelectorAll('section')].map(s=>{const c=s.querySelector('input:checked');return c?s.dataset.q+' => '+c.value:null}).filter(Boolean)
@@ -129,79 +133,86 @@ def chats_html():
     keep = open_chats()
     every, known = rows, keep or {}
     if keep is not None: rows = [r for r in rows if r[6] in keep and not keep[r[6]][0]]
-    top = max((r[4] for r in rows), default=0) or 1
+    def kind(r): return group(r[1], known.get(r[6], (False, False))[1])
     def table(rows):
         top = max((r[4] for r in rows), default=0) or 1
         body = ''
         for name in GROUPS:
-            part = [r for r in rows if group(r[1], known.get(r[6], (False, False))[1]) == name]
+            part = [r for r in rows if kind(r) == name]
             if not part: continue
-            body += (f'<tr class="group"><td colspan="4">{name} ({len(part)})</td>'
-                     f'<td>{sum(r[4] for r in part) * PCT_PER_UNIT:.1f}%</td><td>{sum(r[5] for r in part) * PCT_PER_UNIT:.1f}%</td></tr>')
-            body += ''.join(f'<tr><td>{e(title)}</td><td>{e(proj)}</td><td>{last.astimezone():%a %d %H:%M}</td>'
-                            f'<td class="{"big" if size > 200_000 else ""}">{size // 1000}k</td>'
-                            f'<td><i style="width:{80 * use / top:.0f}px"></i>{use * PCT_PER_UNIT:.1f}%</td>'
-                            f'<td>{spent * PCT_PER_UNIT:.1f}%</td></tr>'
-                            for last, title, proj, size, use, spent, _ in part)
-        return ('<table><tr><th>Chat</th><th>Project</th><th>Last activity</th><th>Size</th><th>Week</th><th>Today</th></tr>'
-                f'{body}</table>')
+            body += (f'<tr class="group"><th colspan="3" scope="rowgroup">{name} <span>{len(part)}</span></th>'
+                     f'<td class="num">{sum(r[4] for r in part) * PCT_PER_UNIT:.1f}%</td>'
+                     f'<td class="num">{sum(r[5] for r in part) * PCT_PER_UNIT:.1f}%</td></tr>')
+            for last, title, proj, size, use, spent, _ in sorted(part, key=lambda r: -r[4]):
+                other = '' if proj == 'OpenWorld' else f'<small>{e(proj)}</small>'
+                long = '<em>long</em> ' if size > 200_000 else ''
+                body += (f'<tr><td>{e(title)}{other}</td><td class="when">{last.astimezone():%a %H:%M}</td>'
+                         f'<td class="num">{long}{size // 1000}k</td>'
+                         f'<td class="num"><i style="width:{60 * use / top:.0f}px"></i>{use * PCT_PER_UNIT:.1f}%</td>'
+                         f'<td class="num">{spent * PCT_PER_UNIT:.1f}%</td></tr>')
+        return ('<div class="scroll"><table><thead><tr><th>Chat</th><th>Last active</th><th class="num">Size</th>'
+                f'<th class="num">Week</th><th class="num">Today</th></tr></thead><tbody>{body}</tbody></table></div>')
     day = 100 * today / DAY_SHARE
-    sums = []  # (group, chats, week %, today %) over every chat of the week
-    for name in GROUPS:
-        part = [r for r in every if group(r[1], known.get(r[6], (False, False))[1]) == name]
-        if part: sums.append((name, len(part), sum(r[4] for r in part) * PCT_PER_UNIT, sum(r[5] for r in part) * PCT_PER_UNIT))
-    sums.sort(key=lambda x: -x[2])
-    lead = f'{sums[0][0]} used the most this week ({sums[0][2]:.1f}% of the limit).' if sums else 'No use yet this week.'
+    lead = 'No use yet this week.'
     if every:
+        sums = {n: sum(r[4] for r in every if kind(r) == n) * PCT_PER_UNIT for n in GROUPS}
+        most = max(sums, key=sums.get)
         big = max(every, key=lambda r: r[4])
-        lead += f' The costliest chat was {e(big[1])} ({big[4] * PCT_PER_UNIT:.1f}%).'
-    summary = (f'<section class="card col-12"><h2>Week summary</h2><p class="n">{lead}</p>'
-               '<table><tr><th>Group</th><th>Chats</th><th>Whole week</th><th>Today</th></tr>'
-               + ''.join(f'<tr><td>{n}</td><td>{c}</td><td><i style="width:{2 * w:.0f}px"></i>{w:.1f}%</td><td>{t:.1f}%</td></tr>'
-                         for n, c, w, t in sums) + '</table></section>')
-    kpis = ''.join(f'<section class="card kpi col-4"><p class="label">{name}</p><p class="value">{value}</p></section>'
-                   for name, value in (('Left this week', f'{max(100 - week, 0):.0f}%'), ('Used today', f'{today:.1f}%'),
-                                       ('Chats open', len(rows))))
-    return (f'<div class="grid"><section class="card hero col-7"><p class="label">This week\'s usage</p>'
-            f'<p class="big-value">{week:.0f}%</p><p class="label">of the weekly limit, resets {end.astimezone():%a %d %H:%M}</p>'
-            f'<u><s style="width:{min(week, 100):.0f}%"></s></u><p class="n">Estimate from this PC\'s logs only; other devices are not counted.</p></section>'
-            f'<section class="card col-5"><h2>Today against a day</h2><div class="gauge" style="--p:{min(day, 100):.0f}">'
-            f'<div><b>{day:.0f}%</b><span>of a day\'s share</span></div></div>'
-            f'<p class="n">A day\'s share is {DAY_SHARE:.1f}% of the week (100 / 7).</p></section>{kpis}{summary}'
-            '</div>',
-            '<div class="grid"><section class="card col-12"><h2>Chats</h2><p class="n">Week and Today are percent of the weekly limit. '
-            'Size is the context at the last reply. Only chats still open in the app are listed, unless you tick Whole week. Workers are chats another chat started; '
-            'a chat\'s own helper agents are counted inside it.</p>'
-            f'<input type="checkbox" id="all"><label for="all"> Whole week: also the archived and cleared chats ({len(every) - len(rows)} more)</label>'
-            f'<div class="open">{table(rows)}</div><div class="every">{table(every)}</div></section></div>')
+        lead = (f'{most} used the most this week ({sums[most]:.1f}% of the limit). '
+                f'The costliest chat was {e(big[1])} ({big[4] * PCT_PER_UNIT:.1f}%).')
+    overview = (
+        f'<div class="grid"><section class="card hero col-7"><h2>This week</h2>'
+        f'<p class="big-value">{max(100 - week, 0):.0f}% left</p>'
+        f'<u role="img" aria-label="{week:.0f}% of the weekly limit used"><s style="width:{min(week, 100):.0f}%"></s></u>'
+        f'<p>{week:.0f}% used. Resets {end.astimezone():%A %H:%M}.</p><p class="n">{lead}</p></section>'
+        f'<section class="card col-5"><h2>Today</h2><div class="gauge" style="--p:{min(day, 100):.0f}">'
+        f'<div><b>{day:.0f}%</b><span>of a day\'s share</span></div></div>'
+        f'<p class="n center">{today:.1f}% of the week used; an even day is {DAY_SHARE:.1f}%.</p></section></div>')
+    chats_card = (
+        '<div class="grid"><section class="card col-12"><h2>Chats</h2>'
+        f'<input type="radio" name="view" id="now" checked><label for="now">Open now ({len(rows)})</label>'
+        f'<input type="radio" name="view" id="all"><label for="all">Whole week ({len(every)})</label>'
+        f'<div class="open">{table(rows)}</div><div class="every">{table(every)}</div>'
+        '<details><summary>What the columns mean</summary><p class="n">Week and Today are percent of the weekly limit, '
+        'estimated from this PC\'s logs only. Size is the context at the last reply; "long" is over 200k, where each reply costs more. '
+        'Workers are chats another chat started; a chat\'s own helper agents are counted inside it.</p></details></section></div>')
+    return overview, chats_card
 
 # The look follows the user's villa app (C:/Projects/villa-cornitz-app, tokens.css): icon rail, forest green and sand, bento cards.
 FONT = 'C:/Projects/villa-cornitz-app/src/fonts/Geist-Variable.woff2'  # used if there
 STYLE = '''*{box-sizing:border-box}
 body{margin:0;font:400 15px/1.5 "Geist","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;background:#f2f4ef;color:#16211a}
-.app{display:grid;grid-template-columns:76px 1fr;min-height:100vh}
-aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 0;background:#fff;box-shadow:0 1px 2px rgba(22,33,26,.04)}
-aside a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;color:#5b6a60}
+.app{display:grid;grid-template-columns:80px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 0;background:#fff;box-shadow:0 1px 2px rgba(22,33,26,.04)}
+aside a{display:flex;flex-direction:column;align-items:center;gap:2px;width:64px;padding:10px 0;border-radius:14px;color:#5b6a60;font-size:.75rem;text-decoration:none}
 aside a:hover{background:#edf1ea;color:#16211a}aside a[aria-current]{background:#1f4d36;color:#fff}
+:focus-visible{outline:3px solid #c98a2e;outline-offset:2px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-main{padding:32px;width:100%;max-width:1200px;margin:0 auto}a{color:#1f4d36}h1{margin:0;font-size:2rem;font-weight:600}h2{margin:0 0 4px;font-size:1.125rem;font-weight:600}h3{margin:0;font-size:1rem}
-.n,.label{color:#5b6a60;font-size:.875rem;margin:4px 0}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin:24px 0 20px}.col-4{grid-column:span 4}.col-5{grid-column:span 5}.col-7{grid-column:span 7}.col-12{grid-column:span 12;overflow-x:auto}
-.card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(22,33,26,.04);transition:.15s}.card:hover{box-shadow:0 6px 24px rgba(22,33,26,.06)}
-.hero{background:#1f4d36;color:#fff}.hero .label,.hero .n{color:#cfe0d4}.big-value{margin:0;font-size:4.5rem;line-height:1.1;font-weight:600}
-.value{margin:0;font-size:2rem;font-weight:600}u{display:block;height:10px;background:rgba(255,255,255,.18);border-radius:999px;margin:14px 0}s{display:block;height:10px;background:#e0a94f;border-radius:999px}
-.gauge{width:150px;height:150px;margin:12px auto;border-radius:50%;background:conic-gradient(#1f4d36 calc(var(--p)*1%),#e3eee5 0);display:flex;align-items:center;justify-content:center}
-.gauge div{width:118px;height:118px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.gauge b{font-size:1.5rem}.gauge span{font-size:.75rem;color:#5b6a60}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e2e7df;padding:10px 8px;text-align:left}th{color:#7d8b82;font-size:.75rem;font-weight:600}tr:hover td{background:#edf1ea}.every,#all:checked~.open{display:none}#all:checked~.every{display:block}label{cursor:pointer}.group td{background:#e3eee5;font-weight:600;color:#1f4d36}
-i{display:inline-block;height:8px;border-radius:999px;background:#c98a2e;margin-right:6px}.big{color:#c93c3c;font-weight:600}
+main{padding:32px;width:100%;max-width:1040px;margin:0 auto;min-width:0}a{color:#1f4d36}h1{margin:0;font-size:2rem;font-weight:600}h2{margin:0 0 8px;font-size:1.125rem;font-weight:600}h3{margin:0;font-size:1rem}
+p{margin:4px 0}.n{color:#5b6a60;font-size:.875rem}.center{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:20px}.col-5{grid-column:span 5}.col-7{grid-column:span 7}.col-12{grid-column:span 12}
+.card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(22,33,26,.04)}
+.hero{background:#1f4d36;color:#fff}.hero .n{color:#cfe0d4;margin-top:16px}.big-value{margin:0;font-size:3.5rem;line-height:1.1;font-weight:600}
+u{display:block;height:10px;background:rgba(255,255,255,.18);border-radius:999px;margin:14px 0;text-decoration:none}s{display:block;height:10px;background:#e0a94f;border-radius:999px;text-decoration:none}
+.gauge{width:140px;height:140px;margin:8px auto 12px;border-radius:50%;background:conic-gradient(#1f4d36 calc(var(--p)*1%),#e3eee5 0);display:flex;align-items:center;justify-content:center}
+.gauge div{width:112px;height:112px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.gauge b{font-size:1.5rem}.gauge span{font-size:.75rem;color:#5b6a60}
+input[name=view]{position:absolute;opacity:0}label{display:inline-block;cursor:pointer;padding:8px 16px;margin:0 6px 12px 0;border-radius:999px;background:#edf1ea;font-size:.875rem;font-weight:600}
+#now:checked+label,#all:checked+label{background:#1f4d36;color:#fff}input:focus-visible+label{outline:3px solid #c98a2e}
+.every,#all:checked~.open{display:none}#all:checked~.every{display:block}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e2e7df;padding:11px 10px;text-align:left}thead th{color:#5b6a60;font-size:.75rem}
+tbody tr:hover td{background:#f2f4ef}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.when{white-space:nowrap;color:#5b6a60}small{display:block;color:#5b6a60;font-size:.75rem}
+.group th,.group td,.group:hover td{background:#e3eee5;font-weight:600;color:#1f4d36;border:0}.group span{font-weight:400;margin-left:4px}
+i{display:inline-block;height:6px;border-radius:999px;background:#c98a2e;margin-right:8px;vertical-align:middle}
+em{font-style:normal;font-size:.75rem;background:#fbe9e9;color:#a32f2f;border-radius:999px;padding:2px 8px;margin-right:4px}
+details{margin-top:14px}summary{cursor:pointer;color:#5b6a60;font-size:.875rem}
 section section{background:#edf1ea;border-radius:14px;padding:14px 18px;margin:12px 0}
 .t{display:flex;flex-wrap:wrap;gap:16px}img{display:block;max-width:440px;max-height:320px;border-radius:14px}audio{display:block}
 textarea{width:100%;height:120px;display:none}button{font:inherit;font-weight:600;background:#1f4d36;color:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
-@media(max-width:800px){.col-4,.col-5,.col-7{grid-column:span 12}}'''
+@media(max-width:800px){.col-5,.col-7{grid-column:span 12}main{padding:20px 14px}.when{display:none}thead th:nth-child(2){display:none}}'''
 
 def icon(page, label, shape, here):
     now = ' aria-current="page"' if page == here else ''
-    return f'<a href="{page}" title="{label}" aria-label="{label}"{now}><svg viewBox="0 0 24 24">{shape}</svg></a>'
+    return f'<a href="{page}" title="{label}" aria-label="{label}"{now}><svg viewBox="0 0 24 24" aria-hidden="true">{shape}</svg>{label}</a>'
 
 PAGES = (('dashboard.html', 'Overview', '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>'
           '<rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'),
@@ -221,9 +232,9 @@ def main():
     for (page, title, _), body in zip(PAGES, bodies):
         nav = ''.join(icon(*p, page) for p in PAGES)
         with open(os.path.join(HERE, page), 'w', encoding='utf-8') as fh:
-            fh.write(f'<!DOCTYPE html><meta charset="utf-8"><title>{title} - OpenWorld dashboard</title><style>{style}</style>'
+            fh.write(f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} - OpenWorld dashboard</title><style>{style}</style>'
                      f'<div class="app"><aside>{nav}</aside><main><h1>{title}</h1>'
-                     f'<p class="n">OpenWorld, made {datetime.now():%d %b %H:%M}. Open Dashboard.cmd again to refresh.</p>'
+                     f'<p class="n">Updated {datetime.now():%a %H:%M}. To refresh, open Dashboard.cmd again.</p>'
                      f'{body}</main></div>')
     print(OUT)
     if '--open' in sys.argv: os.startfile(OUT)
