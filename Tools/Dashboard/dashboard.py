@@ -2,7 +2,7 @@
 python Tools/Dashboard/dashboard.py          writes dashboard.html and choices.html beside this file
 python Tools/Dashboard/dashboard.py --watch  rewrites them every minute until the window is closed
 python Tools/Dashboard/dashboard.py --open   writes it and opens it"""
-import base64, glob, html, json, os, pathlib, re, sys, time
+import base64, glob, html, importlib.util, json, os, pathlib, re, sys, time
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -180,6 +180,35 @@ def chats():
                      sum(m[2] for m in c['msgs'].values() if m[0] >= month)))
     return sorted(rows, reverse=True), start, end
 
+WATCH = os.path.expanduser('~/.claude/usage-watch/watch.py')  # the existing 5-hour estimate
+
+def five_hour_card():
+    """The 5-hour window, worked out as watch.py does it but writing nothing, so its alerts are not disturbed."""
+    try:
+        spec = importlib.util.spec_from_file_location('watch', WATCH)
+        w = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(w)
+        now = datetime.now(timezone.utc)
+        msgs = w.read(now)[0]
+        try:
+            with open(w.STATE) as fh: start = w.ts(json.load(fh)['start'])
+        except (OSError, ValueError, KeyError): start = w.ANCHOR
+        total, span = 0.0, timedelta(hours=5)
+        for t, cost, _ in msgs:
+            if t < start: continue
+            if t >= start + span: start, total = t.replace(minute=t.minute // 10 * 10, second=0, microsecond=0), 0.0
+            total += cost
+        if now >= start + span: used, note = 0, 'No window running: it starts with your next message.'
+        else: used, note = total * w.PCT_PER_UNIT, f'Resets about {(start + span).astimezone():%H:%M}.'
+    except Exception: return ''  # no watch script here, or it changed: leave the card out
+    return (f'<section class="card col-12 five{" high" if used >= 80 else ""}"><h2>5-hour limit</h2>'
+            f'<p><b>{min(used, 100):.0f}% used</b>, about {max(100 - used, 0):.0f}% left. {note}</p>'
+            f'<u><s style="width:{min(used, 100):.0f}%"></s></u><p class="n">An estimate from this PC\'s logs.</p></section>')
+
+def lim(units, digits=1):
+    """A figure that is a percent of the weekly limit; the page redoes it if you typed the app's real number."""
+    return f'<span class="lim" data-u="{units:.0f}" data-d="{digits}">{units * PCT_PER_UNIT:.{digits}f}%</span>'
+
 def chats_html():
     rows, start, end = chats()
     month_tokens = sum(r[9] for r in rows)
@@ -202,14 +231,14 @@ def chats_html():
             if not part: continue
             body += (f'<tbody><tr class="group"><th colspan="3" scope="rowgroup"><button type="button" class="fold" aria-expanded="true">'
                      f'{name} <span>{len(part)}</span></button></th>'
-                     f'<td class="num">{sum(r[4] for r in part) * PCT_PER_UNIT:.1f}%</td>'
+                     f'<td class="num">{lim(sum(r[4] for r in part))}</td>'
                      f'<td class="num">{share(sum(r[5] for r in part))}</td><td class="num">{tok(sum(r[7] for r in part))}</td></tr>')
             for last, title, proj, size, use, spent, _, week_tok, day_tok, _, _ in sorted(part, key=lambda r: -r[4]):
                 other = '' if proj == 'OpenWorld' else f'<small>{e(proj)}</small>'
                 long = '<em>long</em> ' if size > 200_000 else ''
                 body += (f'<tr><td>{e(title)}{other}</td><td class="when">{last.astimezone():%a %H:%M}</td>'
                          f'<td class="num">{long}{size // 1000}k</td>'
-                         f'<td class="num"><i style="width:{60 * use / top:.0f}px"></i>{use * PCT_PER_UNIT:.1f}%</td>'
+                         f'<td class="num"><i style="width:{60 * use / top:.0f}px"></i>{lim(use)}</td>'
                          f'<td class="num">{share(spent)}</td><td class="num">{tok(week_tok)}<small>{tok(day_tok)} today</small></td></tr>')
             body += '</tbody>'
         gone = sum(r[5] for r in every) - sum(r[5] for r in rows)  # used today by chats not listed
@@ -221,7 +250,7 @@ def chats_html():
         total = sum(r[units] for r in rows) or 1
         def cells(part):
             used = sum(r[units] for r in part)
-            limit = f'<td class="num">{used * PCT_PER_UNIT:.1f}%</td>' if of_limit else ''
+            limit = f'<td class="num">{lim(used)}</td>' if of_limit else ''
             return f'<td class="num">{100 * used / total:.1f}%</td>{limit}<td class="num">{tok(sum(r[tokens] for r in part))}</td>'
         body = ''
         for name in GROUPS:
@@ -236,21 +265,26 @@ def chats_html():
         return ('<div class="scroll"><table><thead><tr><th>Chat</th><th>Last active</th><th class="num">Size</th>'
                 f'<th class="num">Share</th>{limit}<th class="num">Tokens</th></tr></thead>{body}</table></div>')
     day = 100 * today / DAY_SHARE
+    week_units, today_units = week / PCT_PER_UNIT, today / PCT_PER_UNIT
     lead = 'No use yet this week.'
     if every:
-        sums = {n: sum(r[4] for r in every if kind(r) == n) * PCT_PER_UNIT for n in GROUPS}
+        sums = {n: sum(r[4] for r in every if kind(r) == n) for n in GROUPS}
         most = max(sums, key=sums.get)
         big = max(every, key=lambda r: r[4])
-        lead = (f'{most} used the most this week ({sums[most]:.1f}% of the limit). '
-                f'The costliest chat was {e(big[1])} ({big[4] * PCT_PER_UNIT:.1f}%).')
+        lead = (f'{most} used the most this week ({lim(sums[most])} of the limit). '
+                f'The costliest chat was {e(big[1])} ({lim(big[4])}).')
     overview = (
         f'<div class="grid"><section class="card hero col-7"><h2>This week</h2>'
-        f'<p class="big-value">{max(100 - week, 0):.0f}% left</p>'
+        f'<p class="big-value"><span class="rest" data-u="{week_units:.0f}">{max(100 - week, 0):.0f}%</span> left</p>'
         f'<u role="img" aria-label="{week:.0f}% of the weekly limit used"><s style="width:{min(week, 100):.0f}%"></s></u>'
-        f'<p>{week:.0f}% used. Resets {end.astimezone():%A %H:%M}.</p><p class="n">{lead}</p></section>'
+        f'<p>{lim(week_units, 0)} used. Resets {end.astimezone():%A %H:%M}.</p><p class="n">{lead}</p>'
+        f'<form id="cal" data-week="{week_units:.0f}" data-built="{PCT_PER_UNIT}"><label for="real">The app says</label> '
+        '<input id="real" type="number" min="0" max="100" step="1"> % left <button>Use it</button>'
+        '<button type="button" id="uncal" hidden>Back to estimate</button></form></section>'
         f'<section class="card col-5"><h2>Today</h2><div class="gauge" style="--p:{min(day, 100):.0f}">'
-        f'<div><b>{day:.0f}%</b><span>of a day\'s share</span></div></div>'
-        f'<p class="n center">{today:.1f}% of the week used; an even day is {DAY_SHARE:.1f}%.</p></section>'
+        f'<div><b>{lim(today_units * 100 / DAY_SHARE, 0)}</b><span>of a day\'s share</span></div></div>'
+        f'<p class="n center">{lim(today_units)} of the week used; an even day is {DAY_SHARE:.1f}%.</p></section>'
+        + five_hour_card()
         + ''.join(f'<section class="card col-4"><p class="n">{name}</p><p class="value">{tok(value)}</p><p class="n">{note}</p></section>'
                   for name, value, note in (
                       ('Tokens today', sum(r[8] for r in every), 'since midnight'),
@@ -315,6 +349,9 @@ section[data-line] audio{width:100%;height:36px}section[data-line] small{margin-
 button.soft{background:#e3eee5;color:#1f4d36;padding:6px 14px;font-size:.875rem}button[hidden]{display:none}
 .head{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.head h2{margin:0}.head #count{color:#5b6a60;font-size:.875rem;margin-right:auto}
 .bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e2e7df;padding:14px 0;margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#cal{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.875rem}#cal label{background:none;color:inherit;margin:0;padding:0}
+#real{width:72px;font:inherit;padding:6px 10px;border-radius:10px;border:0}#cal button{background:#e0a94f;color:#16211a;padding:6px 14px;font-size:.875rem}
+.five u{background:#e3eee5}.five s{background:#1f4d36}.five.high s{background:#c93c3c}
 @keyframes card-rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}@keyframes page-in{from{opacity:0}to{opacity:1}}
 .intro .card{animation:card-rise 520ms cubic-bezier(.22,1,.36,1) backwards}.intro s,.intro i{transform-origin:left;animation:grow 900ms cubic-bezier(.22,1,.36,1) backwards}
@@ -343,7 +380,23 @@ document.querySelectorAll('input[name=view]').forEach(i=>i.onchange=()=>keep('vi
 const folds=[...document.querySelectorAll('.fold')],name=b=>b.firstChild.textContent.trim(),shut=new Set(keep('shut')||[])
 folds.forEach(b=>{if(shut.has(name(b)))b.click();b.addEventListener('click',()=>{b.getAttribute('aria-expanded')==='true'?shut.delete(name(b)):shut.add(name(b));keep('shut',[...shut])})})
 const fa=document.getElementById('foldall');if(fa&&folds.every(b=>shut.has(name(b))))fa.textContent='Unfold all'
-setInterval(()=>{if(!document.querySelector('section input[type=radio]:not([name=view]):checked')&&![...document.querySelectorAll('audio')].some(a=>!a.paused)){sessionStorage.setItem('quiet','1');location.reload()}},60000)
+setInterval(()=>{const typing=document.getElementById('real');if(typing&&(typing.value||typing===document.activeElement))return
+if(!document.querySelector('section input[type=radio]:not([name=view]):checked')&&![...document.querySelectorAll('audio')].some(a=>!a.paused)){sessionStorage.setItem('quiet','1');location.reload()}},60000)
+// your real figure: kept in this browser as a percent-per-unit rate, so it carries into later weeks
+const cal=document.getElementById('cal')
+if(cal){
+  const rate=+keep('rate'),built=+cal.dataset.built,r=rate>0?rate:built,week=+cal.dataset.week
+  if(rate>0){
+    document.querySelectorAll('.lim').forEach(x=>x.textContent=(x.dataset.u*r).toFixed(+x.dataset.d)+'%')
+    document.querySelectorAll('.rest').forEach(x=>x.textContent=Math.max(0,100-x.dataset.u*r).toFixed(0)+'%')
+    document.querySelector('.hero s').style.width=Math.min(100,week*r)+'%'
+    const g=document.querySelector('.gauge');g.style.setProperty('--p',Math.min(100,parseFloat(g.textContent)))
+    document.getElementById('uncal').hidden=false
+  }
+  cal.onsubmit=e=>{e.preventDefault();const v=document.getElementById('real').value;if(v===''||v<0||v>100||!week)return
+    keep('rate',(100-v)/week);location.reload()}
+  document.getElementById('uncal').onclick=()=>{keep('rate',0);location.reload()}
+}
 // the villa app's motion: cards rise one after another and figures count up. Not replayed by the minute refresh.
 const quiet=sessionStorage.getItem('quiet');sessionStorage.removeItem('quiet')
 if(!quiet&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
