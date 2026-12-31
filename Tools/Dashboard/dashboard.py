@@ -60,6 +60,31 @@ def pick_sections(page=PICK):
         out += re.sub(r'src="([^"]+)"', lambda m: f'src="{pathlib.Path(os.path.abspath(os.path.join(folder, m[1]))).as_uri()}"', part)
     return out
 
+# done lines are only hidden, in this browser; a line with new takes counts as new again
+VOICE = """const lines=[...document.querySelectorAll('section[data-line]')]
+if(lines.length){
+  const key=s=>s.dataset.line+'|'+[...s.querySelectorAll('audio')].map(a=>a.src.split('/').pop()).join(',')
+  const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return []}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  const done=new Set(load('done'));let show=false
+  const $=id=>document.getElementById(id)
+  function draw(){
+    let left=0,gone=0,picked=0
+    lines.forEach(s=>{const d=done.has(key(s));d?gone++:left++;s.hidden=d&&!show;s.classList.toggle('done',d)
+      if(!d&&s.querySelector('input:checked'))picked++
+      s.querySelector('.mark').textContent=d?'Undo done':'Done'})
+    $('count').textContent=left+' to pick, '+picked+' chosen'
+    $('showdone').textContent=(show?'Hide done':'Show done')+' ('+gone+')';$('showdone').hidden=!gone
+    $('alldone').hidden=!left;$('empty').hidden=!!left||show
+  }
+  const mark=(list,on)=>{list.forEach(s=>{on?done.add(key(s)):done.delete(key(s));if(on)s.querySelectorAll('input').forEach(i=>i.checked=false)});save('done',[...done]);draw()}
+  lines.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='mark soft';b.onclick=()=>mark([s],!done.has(key(s)));s.append(b)
+    s.addEventListener('change',draw)})
+  $('alldone').onclick=()=>mark(lines,true)
+  $('donepicked').onclick=()=>mark(lines.filter(s=>s.querySelector('input:checked')),true)
+  $('showdone').onclick=()=>{show=!show;draw()}
+  draw()
+}"""
+
 def choices_html():
     found = choices()
     image = [any(p.lower().endswith(IMAGE) for _, p in c[3]) for c in found]
@@ -69,15 +94,21 @@ def choices_html():
                        if (image[n] or not any(p for _, p in c[3])) == want)
         if part: body += f'<h2>{head}</h2>{part}'
     takes = pick_sections()
-    if takes: body += f'<h2>Voice takes</h2>{takes}'
+    if takes:
+        body += ('<div class="head"><h2>Voice takes</h2><span id="count" role="status"></span>'
+                 '<button type="button" class="soft" id="showdone"></button><button type="button" class="soft" id="alldone">Mark all done</button></div>'
+                 '<p class="n">Play, pick a take on each line, copy your picks into the chat, then mark them done to clear them from this page.</p>'
+                 f'{takes}<p id="empty" class="n" hidden>All voice lines are done.</p>')
     if found or takes:
-        body += '<p><button onclick="copyPicks()">Copy my picks</button> <span id="s" role="status"></span><textarea id="o"></textarea></p>'
+        body += ('<div class="bar"><button onclick="copyPicks()">Copy my picks</button>'
+                 + ('<button type="button" class="soft" id="donepicked">Mark picked as done</button>' if takes else '')
+                 + ' <span id="s" role="status"></span><textarea id="o"></textarea></div>')
     else:
         body = '<h2>Nothing to pick</h2><p class="n">When a chat needs you to choose a picture or a voice take, it shows up here.</p>'
     return body
 
 SCRIPT = '''function copyPicks(){
-  const out=[...document.querySelectorAll('section[data-q],section[data-line]')].map(s=>{const c=s.querySelector('input:checked');return c?(s.dataset.q||s.dataset.line)+' => '+c.value:null}).filter(Boolean)
+  const out=[...document.querySelectorAll('section[data-q],section[data-line]:not([hidden])')].map(s=>{const c=s.querySelector('input:checked');return c?(s.dataset.q||s.dataset.line)+' => '+c.value:null}).filter(Boolean)
   const t=out.length?'My picks:\\n'+out.join('\\n'):'My picks: none'
   const o=document.getElementById('o'),s=document.getElementById('s')
   navigator.clipboard.writeText(t).then(()=>s.textContent='Copied '+out.length,()=>{o.style.display='block';o.value=t;o.select();s.textContent='Press Ctrl+C'})
@@ -275,6 +306,15 @@ em{font-style:normal;font-size:.75rem;background:#fbe9e9;color:#a32f2f;border-ra
 section section{background:#edf1ea;border-radius:14px;padding:14px 18px;margin:12px 0}
 .t{display:flex;flex-wrap:wrap;gap:16px}img{display:block;max-width:440px;max-height:320px;border-radius:14px}audio{display:block}
 textarea{width:100%;height:120px;display:none}button{font:inherit;font-weight:600;background:#1f4d36;color:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+section[data-line]{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;position:relative;background:#f7f9f5;border:1px solid #e2e7df}
+section[hidden]{display:none}section[data-line] h3,section[data-line] .w{grid-column:1/-1;margin:0}section[data-line] h3{font-size:.75rem;color:#5b6a60;padding-right:100px}.w{font-size:1.05rem;font-weight:600}
+section[data-line] .t{display:block;background:#fff;border:2px solid #e2e7df;border-radius:14px;padding:10px}section[data-line] .t:has(input:checked){border-color:#1f4d36;background:#e3eee5}
+section[data-line] .t label{display:block;margin:0 0 6px;padding:2px 0;background:none;color:#16211a}section[data-line] input{accent-color:#1f4d36;width:18px;height:18px;vertical-align:middle;margin-right:6px}
+section[data-line] audio{width:100%;height:36px}section[data-line] small{margin-top:4px}
+.mark{position:absolute;top:10px;right:12px}.done{opacity:.6}
+button.soft{background:#e3eee5;color:#1f4d36;padding:6px 14px;font-size:.875rem}button[hidden]{display:none}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.head h2{margin:0}.head #count{color:#5b6a60;font-size:.875rem;margin-right:auto}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e2e7df;padding:14px 0;margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 @keyframes card-rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}@keyframes page-in{from{opacity:0}to{opacity:1}}
 .intro .card{animation:card-rise 520ms cubic-bezier(.22,1,.36,1) backwards}.intro s,.intro i{transform-origin:left;animation:grow 900ms cubic-bezier(.22,1,.36,1) backwards}
@@ -321,7 +361,7 @@ if(!quiet&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 def main():
     overview, table = chats_html()
     bodies = (overview + table, f'<div class="grid"><section class="card col-12">{choices_html()}</section></div>'
-              f'<script>{SCRIPT}</script>')
+              f'<script>{SCRIPT}\n{VOICE}</script>')
     style = font_css() + STYLE
     for (page, title, _), body in zip(PAGES, bodies):
         nav = ''.join(icon(*p, page) for p in PAGES)
