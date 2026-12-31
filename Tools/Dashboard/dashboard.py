@@ -124,13 +124,14 @@ def records():
             except (OSError, ValueError): continue
 
 def waiting_card(found=None):
-    """Open chats whose last reply left something for the user to do, as the app noted it."""
+    """Open chats not yet read whose last reply left something for the user to do, as the app noted it."""
     rows = []
     for d in records() if found is None else found:
         note = d.get('postTurnSummary') or {}
         need = note.get('needs_action') or (note.get('status_detail') if note.get('status_category') in ('blocked', 'needs_input') else '')
         # a note about an earlier reply is out of date
         if d.get('isArchived') or not need or note.get('summarizes_uuid') != d.get('lastAssistantUuid'): continue
+        if d.get('lastFocusedAt', 0) > d.get('lastActivityAt', 0): continue  # opened since it replied: read
         rows.append((d.get('lastActivityAt', 0), d.get('title') or 'Untitled', need, d.get('sessionId', '')))
     body = ''.join(f'<li><a href="claude://claude.ai/epitaxy/{e(i)}">{e(title)}</a><span>{e(need)}</span></li>'
                    for _, title, need, i in sorted(rows, reverse=True))
