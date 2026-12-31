@@ -10,6 +10,10 @@ LOGS = os.path.expanduser('~/.claude/projects')
 RESET = datetime(2027, 1, 1, 6, tzinfo=timezone.utc)  # Friday 14:00 Manila, as in usage-watch/week.py
 WEIGHT = {'opus': 1.0, 'sonnet': .5, 'haiku': .2, 'fable': 2.0}
 e = html.escape
+# Estimate of the weekly limit: the app showed about 96% used on 31 Dec 2026 around 15:10, when this PC's
+# logs held 125.4 million weighted units since the reset. If the real figure drifts, change these two numbers.
+PCT_PER_UNIT = 96 / 125_369_238
+DAY_SHARE = 100 / 7  # a day's even share of the week, in percent of the weekly limit
 ROOT = os.path.dirname(os.path.dirname(HERE))
 CHOICES = os.path.join(HERE, 'choices')  # format: README.md beside this file
 IMAGE = ('.png', '.jpg', '.jpeg', '.gif', '.webp')
@@ -102,30 +106,41 @@ def chats():
                     c['last'], c['size'] = t, i + r + n + o
                 if start <= t < end:
                     w = next((v for k, v in WEIGHT.items() if k in (m.get('model') or '')), 1.0)
-                    c['msgs'][m.get('id')] = w * (i + 1.25 * (n - h) + 2 * h + .05 * r + 5 * o)
+                    c['msgs'][m.get('id')] = t, w * (i + 1.25 * (n - h) + 2 * h + .05 * r + 5 * o)
         if main: c['title'] = title
-    rows = [(c['last'], c['title'] or k[1][:8], k[0].split('-Projects-')[-1][:30], c['size'], sum(c['msgs'].values()), k[1])
+    rows = [(c['last'], c['title'] or k[1][:8], k[0].split('-Projects-')[-1][:30], c['size'], sum(u for _, u in c['msgs'].values()),
+             sum(u for t, u in c['msgs'].values() if t.astimezone().date() == now.astimezone().date()), k[1])
             for k, c in out.items() if c['last'] and c['last'] >= start]
     return sorted(rows, reverse=True), start, end
 
 def chats_html():
     rows, start, end = chats()
-    total = sum(r[4] for r in rows) or 1  # hidden chats still count as used
+    week = sum(r[4] for r in rows) * PCT_PER_UNIT  # hidden chats still count as used
+    today = sum(r[5] for r in rows) * PCT_PER_UNIT
     keep = open_chats()
-    if keep is not None: rows = [r for r in rows if r[5] in keep]
+    if keep is not None: rows = [r for r in rows if r[6] in keep]
     top = max((r[4] for r in rows), default=0) or 1
     body = ''.join(f'<tr><td>{e(title)}</td><td>{e(proj)}</td><td>{last.astimezone():%a %d %H:%M}</td>'
                    f'<td class="{"big" if size > 200_000 else ""}">{size // 1000}k</td>'
-                   f'<td><i style="width:{80 * use / top:.0f}px"></i>{100 * use / total:.1f}%</td></tr>'
-                   for last, title, proj, size, use, _ in rows)
-    return (f'<h2>Chats</h2><p class="n">Week {start.astimezone():%d %b %H:%M} to {end.astimezone():%d %b %H:%M}. '
-            'Usage is each chat\'s share of what this PC used, not of the weekly limit. Size is the context at the last reply. '
+                   f'<td><i style="width:{80 * use / top:.0f}px"></i>{use * PCT_PER_UNIT:.1f}%</td>'
+                   f'<td>{day * PCT_PER_UNIT:.1f}%</td></tr>'
+                   for last, title, proj, size, use, day, _ in rows)
+    tiles = ''.join(f'<div class="tile"><span>{name}</span><b>{value}</b><u><s style="width:{min(fill, 100):.0f}%"></s></u>'
+                    f'<small>{note}</small></div>' for name, value, fill, note in (
+        ('Weekly limit used', f'{week:.0f}%', week, f'about {max(100 - week, 0):.0f}% left, resets {end.astimezone():%a %d %H:%M}'),
+        ('Used today', f'{today:.1f}%', today, 'of the weekly limit, since midnight'),
+        ('Today against a day', f'{100 * today / DAY_SHARE:.0f}%', 100 * today / DAY_SHARE,
+         f'a day\'s share is {DAY_SHARE:.1f}% of the week (100 / 7)')))
+    return (f'<div class="tiles">{tiles}</div><p class="n">All usage figures are estimates from the logs on this PC only; '
+            'use on other devices is not counted.</p>'
+            '<h2>Chats</h2><p class="n">Week and Today are percent of the weekly limit. Size is the context at the last reply. '
             'Only chats still open in the app are listed: no archived or cleared ones.</p>'
-            f'<table><tr><th>Chat</th><th>Project</th><th>Last activity</th><th>Size</th><th>Usage</th></tr>{body}</table>')
+            f'<table><tr><th>Chat</th><th>Project</th><th>Last activity</th><th>Size</th><th>Week</th><th>Today</th></tr>{body}</table>')
 
 STYLE = '''body{font:15px/1.4 sans-serif;max-width:980px;margin:24px auto;padding:0 16px;background:#14141a;color:#eee}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #333;padding:4px 8px;text-align:left}
-i{display:inline-block;height:8px;background:#6a8;margin-right:6px}.big{color:#f96}.n{color:#9ab;font-size:13px}
+i{display:inline-block;height:8px;background:#6a8;margin-right:6px}.big{color:#f96}.tiles{display:flex;gap:12px}.tile{flex:1;border:1px solid #333;border-radius:8px;padding:10px}
+.tile span,.tile small{display:block}.tile b{font-size:28px}u{display:block;height:6px;background:#333}s{display:block;height:6px;background:#6a8}.n{color:#9ab;font-size:13px}
 a{color:#8cf}section{border:1px solid #333;border-radius:8px;padding:10px 16px;margin:10px 0}h3{margin:0}
 .t{display:flex;flex-wrap:wrap;gap:16px}img{display:block;max-width:440px;max-height:320px}audio{display:block}
 textarea{width:100%;height:120px;display:none}button{font:inherit;padding:6px 14px}'''
@@ -133,7 +148,7 @@ textarea{width:100%;height:120px;display:none}button{font:inherit;padding:6px 14
 def main():
     page = (f'<!DOCTYPE html><meta charset="utf-8"><title>OpenWorld dashboard</title><style>{STYLE}</style>'
             f'<h1>Dashboard</h1><p class="n">Made {datetime.now():%d %b %H:%M}. Run dashboard.py again to refresh.</p>'
-            + choices_html() + chats_html() + f'<script>{SCRIPT}</script>')
+            + chats_html() + choices_html() + f'<script>{SCRIPT}</script>')
     with open(OUT, 'w', encoding='utf-8') as fh: fh.write(page)
     print(OUT)
     if '--open' in sys.argv: os.startfile(OUT)
