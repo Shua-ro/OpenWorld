@@ -2,7 +2,7 @@
 
 == NineDays_Cap: A purple cap lies where Old Gulper fell. He picks it up
 after: Ashford_After
-place: DGrade 36 29.5
+place: DGrade 74 58.5
 time: clock
 plays: GuardCap
 done: NineDays_HasCap

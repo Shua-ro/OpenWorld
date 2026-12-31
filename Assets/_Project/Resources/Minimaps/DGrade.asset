@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MinimapData
   sceneName: DGrade
   map: {fileID: 2800000, guid: c444c9303f79e1c4dab560a8b8ea13e6, type: 3}
-  worldMin: {x: -9, y: -2}
+  worldMin: {x: -16, y: -14}
   pixelsPerUnit: 2

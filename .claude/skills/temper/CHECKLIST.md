@@ -464,7 +464,6 @@ Checked when built: by day the meeting and the ride, both versions (with and wit
 ## 92 slimes in the dungeon (card 68, `Editor/DungeonBuilder.cs`)
 Checked when built: 92 in the scene, 60 frames a second with 22 chasing in the hall (editor), 40 killed stay dead through the town portal, loot kept through portal and load. By hand:
 - [ ] Fight through from level 3 or 4 by hand: is it deadly or fun? Potions enough?
-- [ ] Each of the three barred corners opens when its room is dead; no slime stuck behind a pillar or wall keeps one shut
 - [ ] Save inside a pack, load: the slimes are back and can be on top of him (1.5 s of protection)
 - [ ] Frame rate in the built game on Low and High graphics, fighting in the hall with skill effects and drops
 - [ ] EXP and loot after a full clear: the level he reaches, bag space, stones
@@ -498,3 +497,13 @@ Checked when built: in and out through the gate with F, every room walked to by 
 - [ ] Die inside (by code): he comes back at the gate
 - [ ] Low graphics; frame rate in the long rooms
 - [ ] The quest "Enter the gate" stays open after he went in (its story part is not written)
+
+## Old Gulper's larger dungeon (card 71, `Tools/Redesign/Dungeon_Large/Plan.png`)
+Checked when built: every room walked to by a script, 256 slimes killed by code, the fight starts, the way out and its lock, Elda inside and at the boss door, 78 frames a second (editor). By hand:
+- [ ] Walk and fight through by hand from a new game: deadly or fun, level at the boss, bag space
+- [ ] Walk past slimes without fighting: how many follow him, frame rate then, do they come along to the boss
+- [ ] Elda goes ahead unseen when he walks normally from the gate
+- [ ] The whole story there in one go: talk, video, fight, she in the door, cap, way out
+- [ ] Chest and both potions in the new places; each only once
+- [ ] The world map brings him to the gate inside; town portal there and back, killed slimes stay dead (also far ones that sleep)
+- [ ] Built game on Low and High graphics

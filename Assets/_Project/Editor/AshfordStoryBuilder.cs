@@ -54,8 +54,8 @@ public static class AshfordStoryBuilder
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root.gameObject, scene); // not the open one
             var s = root.gameObject.AddComponent<DungeonStory>();
             s.room = Object.FindAnyObjectByType<BossRoom>();
-            s.atEntrance = new Vector2(2.7f, 3.3f);
-            s.atDoor = new Vector2(34.9f, 28.2f);
+            s.atEntrance = new Vector2(2.4f, 2.6f); // beside the gate
+            s.atDoor = new Vector2(s.room.floor.center.x - 1.1f, s.room.floor.yMin - 3.8f);
             s.insideRoom = new Vector2(s.room.floor.center.x, s.room.floor.yMin + 2.2f);
             Sprite[] idle = SwordIdle();
             var elda = TownBuilder.Stand(root, "Elda", idle[0], s.atEntrance, new Vector4(-0.25f, -0.25f, 0.25f, 0f));

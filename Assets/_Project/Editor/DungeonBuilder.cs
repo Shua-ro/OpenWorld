@@ -11,8 +11,8 @@ using UnityEngine.Tilemaps;
 
 /// <summary>
 /// Tools > OpenWorld > World Kit > 10. Build First Dungeon
-/// Builds the DGrade scene from the room list below: floor, walls, collision, torches, slimes, chest, potions and the boss (BossBuilder).
-/// The walls draw themselves around the rooms: to change the layout, edit Rooms / Ways and build again.
+/// Builds the DGrade scene from its floor plan (Tools/Redesign/Dungeon_Large): floor, walls, collision, torches, slimes, chest, potions and the boss (BossBuilder).
+/// The walls draw themselves around the rooms: to change the layout, change plan.py there, run it and build again, then Ashford/Build Dungeon Story.
 /// It replaces World, DungeonProps, DungeonThings and DungeonLights in that scene; anything else you put there stays.
 /// Also makes the Chest and FloatingText prefabs, and adds the altar and the camp chest to the forest road.
 /// </summary>
@@ -26,24 +26,13 @@ public static class DungeonBuilder
     const string PotionPath = "Assets/_Project/Resources/Items/HealthPotion.prefab";
     const string TextPath = "Assets/_Project/Resources/FloatingText.prefab";
 
-    // Layout "A2, the bends": the drawing and its checks are in Tools/Redesign/Dungeon/layouts.py.
-    // Floor cells, both corners included. y goes up. Every room and every way is one piece of the map.
-    static readonly RectInt Entrance = Area(0, 0, 8, 5), Corner1 = Area(1, 9, 8, 14), Hall = Area(14, 8, 24, 15), SideWest = Area(-7, 18, -2, 21),
-        SideNorth = Area(12, 21, 17, 24), SideEast = Area(32, 8, 36, 11), Corner3 = Area(20, 20, 27, 25), Safe = Area(32, 20, 39, 24), Boss = Area(27, 32, 44, 41);
-    static readonly RectInt[] Rooms = { Entrance, Corner1, Hall, SideWest, SideNorth, SideEast, Corner3, Safe, Boss };
-
-    // The ways between them. Above a way in a side wall there must be room for a wall 2 tiles high.
-    static readonly RectInt ToCorner1 = Area(3, 6, 5, 8), West1 = Area(-4, 10, 0, 12), West2 = Area(-4, 13, -2, 17), ToHall = Area(9, 10, 13, 12),
-        ToNorth = Area(15, 16, 17, 20), ToCorner3 = Area(21, 16, 23, 19), ToEast = Area(25, 9, 31, 11), ToSafe = Area(28, 21, 31, 23),
-        ToBoss = Area(34, 25, 37, 29), BossDoor = Area(34, 30, 37, 31);
-    static readonly RectInt[] Ways = { ToCorner1, West1, West2, ToHall, ToNorth, ToCorner3, ToEast, ToSafe, ToBoss, BossDoor };
-
-    static readonly Vector2 Altar = new(4.5f, 1.8f), Spawn = new(4.5f, 3.6f);
+    // The floor plan: Tools/Redesign/Dungeon_Large/plan.py draws and checks it. Change it there, run it, build again.
+    const string PlanPath = "Tools/Redesign/Dungeon_Large/areas.txt";
+    static readonly Vector2 Gate = new(4.5f, 3.9f), Spawn = new(4.5f, 2.4f);
+    static DungeonPlan plan;
 
     static readonly Color StoneLight = new Color(0.34f, 0.41f, 0.51f), ThingLight = new Color(0.80f, 0.85f, 0.93f);
     static readonly Color Torchlight = new Color(1f, 0.62f, 0.34f), AltarLight = new Color(0.35f, 0.8f, 0.9f);
-
-    static RectInt Area(int x0, int y0, int x1, int y1) => new RectInt(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
 
     [MenuItem("Tools/OpenWorld/World Kit/10. Build First Dungeon")]
     static void BuildFromMenu()
@@ -57,19 +46,21 @@ public static class DungeonBuilder
     internal static void Build()
     {
         BuildPrefabs();
+        TownBuilder.Materials(); // the gate's
+        plan = DungeonPlan.Read(PlanPath, Gate, Spawn);
 
         Scene scene = EditorSceneManager.OpenScene(ScenePath);
         foreach (var old in scene.GetRootGameObjects())
             if (old.name is "Grid" or "World" or "DungeonProps" or "DungeonThings" or "DungeonMap" or "DungeonLights" or "Global Light 2D") Object.DestroyImmediate(old);
 
         BuildPlan();
-        BuildWalls(Rooms.Concat(Ways).ToArray(), BrokenFloor);
-        BuildProps(new GameObject("DungeonProps").transform);
+        BuildWalls(plan.Areas, new[] { plan.Inside("Entrance", 6, 0), plan.Inside("South 3", 3, 2), plan.Inside("Middle 2", 2, 1), plan.Inside("Turn W", 3, 3), plan.Inside("North 2", 6, 1), plan.Inside("Cell N2", 2, 2) });
+        List<Vector2> torches = new(), bowls = new();
+        RectInt door = plan.Areas[plan.Door];
+        var cold = new List<(string, Vector2, float, float)> { ("Boss door light", new Vector2(door.center.x, door.y + 0.5f), 0.4f, 5f) }; // faint: something is behind it
+        BuildProps(new GameObject("DungeonProps").transform, torches, bowls, cold);
         BuildThings(new GameObject("DungeonThings").transform);
-        BuildLights(new GameObject("DungeonLights").transform, Torches, Bowls,
-            ("Altar light", Altar, 0.55f, 4.5f),
-            ("Boss door light", new Vector2(BossDoor.center.x, BossDoor.y + 0.5f), 0.4f, 5f), // faint: something is behind it
-            ("Crystal light", Crystals + Vector2.up * 0.4f, 0.8f, 1.8f));
+        BuildLights(new GameObject("DungeonLights").transform, torches.ToArray(), bowls.ToArray(), cold.ToArray());
 
         var spawn = scene.GetRootGameObjects().FirstOrDefault(g => g.CompareTag("RespawnPoint"));
         if (spawn == null) spawn = new GameObject("SpawnPoint") { tag = "RespawnPoint" };
@@ -83,10 +74,10 @@ public static class DungeonBuilder
     // The rooms and ways as data: fog of war on the minimap, and what is floor.
     static void BuildPlan()
     {
-        var plan = new GameObject("DungeonMap").AddComponent<DungeonMap>();
-        plan.areas = Rooms.Concat(Ways).ToArray();
-        plan.bossDoor = System.Array.IndexOf(plan.areas, BossDoor);
-        plan.lostThings = Spawn;
+        var map = new GameObject("DungeonMap").AddComponent<DungeonMap>();
+        map.areas = plan.Areas;
+        map.bossDoor = plan.Door;
+        map.lostThings = Spawn;
     }
 
     // ------------------------------------------------------------ floor and walls
@@ -201,9 +192,6 @@ public static class DungeonBuilder
         return Sheet(h < 14 ? (9 + h % 5, 2) : (Hash(p.x, p.y, 4) % 9, 2));
     }
 
-    // Holes worn into the floor, 2 x 2 tiles, from the lower left one. He can walk over them.
-    static readonly Vector2Int[] BrokenFloor = { new(6, 4), new(25, 20) };
-
     static readonly Dictionary<(int, int), TileBase> sheet = new();
 
     /// <summary>The tile asset at this column and row (from the top) of dungeon_tiles.png, made when it is first needed.</summary>
@@ -251,27 +239,18 @@ public static class DungeonBuilder
 
     // ------------------------------------------------------------ what stands in the rooms
 
-    // Things stand along the walls: the middle is for fighting, a way 3 tiles wide stays free, and the boss rushes from wall to wall.
-    static void BuildProps(Transform parent)
+    // Things stand along the walls: the middle is for fighting, and the boss rushes from wall to wall.
+    static void BuildProps(Transform parent, List<Vector2> torches, List<Vector2> bowls, List<(string, Vector2, float, float)> cold)
     {
-        foreach (var at in Torches) Burning(Flat(parent, "Torch", Picture("wall_torch", 8), at + Vector2.down * 0.6f, -60), "wall_torch");
-        foreach (var at in Bowls) Burning(Solid(parent, "FireBowl", Picture("fire_bowl", 8), at, new Vector2(1f, 0.45f)), "fire_bowl");
-        foreach (var at in new Vector2[] { new(31.5f, 42.15f), new(40.5f, 42.15f) }) Flat(parent, "Banner", Picture("banner_wall"), at, -60);
-
-        void Stand(string art, float x, float y, float width, float deep) => Solid(parent, art, Picture(art), new Vector2(x, y), new Vector2(width, deep));
-        Stand("statue", 4.5f, 14.2f, 1.1f, 0.5f);          // the first corner: between its two torches
-        Stand("pillar", 17f, 9.4f, 0.8f, 0.4f);            // the hall
-        Stand("pillar_broken", 22f, 9.4f, 1f, 0.45f);
-        Stand("rubble", 14.95f, 8.2f, 1.5f, 0.5f);
-        Stand("crystals", Crystals.x, Crystals.y, 0.7f, 0.35f);
-        Stand("bowl_unlit", -1.8f, 20.9f, 1f, 0.45f);      // west side room
-        Stand("bars_broken", 34.5f, 11.3f, 3.6f, 0.4f);    // east side room: once a cell
-        Flat(parent, "Chain", Picture("chain"), new Vector2(33.6f, 9.2f), -60);
-        Stand("banner_stand", 20.9f, 24.8f, 0.6f, 0.3f);   // the third corner
+        plan.taken.AddRange(new[] { ChestAt, PotionAt("Hole W2"), PotionAt("Cell SE") });
+        RectInt boss = plan.Room("BOSS");
+        foreach (float x in new[] { 2.5f, 6.5f, 11.5f, 15.5f }) torches.Add(new Vector2(boss.x + x, boss.yMax + 0.8f));
+        foreach (float x in new[] { 4.5f, 13.5f }) Flat(parent, "Banner", Picture("banner_wall"), new Vector2(boss.x + x, boss.yMax + 0.15f), -60);
+        plan.Dress(parent, torches, bowls, cold, false);
     }
 
-    static readonly Vector2[] Bowls = { new(33f, 20.4f), new(39f, 20.4f) }; // the safe room
-    static readonly Vector2 Crystals = new(24.4f, 14.9f);
+    static Vector2 ChestAt => plan.Room("Cell N2b").center + Vector2.up * 0.5f;
+    static Vector2 PotionAt(string room) => plan.Room(room).center;
 
     // Each fire starts at its own picture, or they would all move alike.
     internal static void Burning(SpriteRenderer fire, string art)
@@ -281,14 +260,6 @@ public static class DungeonBuilder
         loop.pace = 1.25f;
         loop.anyStart = true;
     }
-
-    // The wall behind each torch starts 2 tiles above the floor's top row.
-    static readonly Vector2[] Torches =
-    {
-        new(1.5f, 6.8f), new(7f, 6.8f), new(2.5f, 15.8f), new(6.5f, 15.8f), new(19.5f, 16.8f), new(-4.5f, 22.8f), new(14.5f, 25.8f), new(34.5f, 12.8f),
-        new(22f, 26.8f), new(26f, 26.8f), new(33f, 25.8f), new(39f, 25.8f),
-        new(29.5f, 42.8f), new(33.5f, 42.8f), new(38.5f, 42.8f), new(42.5f, 42.8f),
-    };
 
     internal static SpriteRenderer Flat(Transform parent, string name, Sprite sprite, Vector2 at, int order)
     {
@@ -327,34 +298,43 @@ public static class DungeonBuilder
 
     static void BuildThings(Transform parent)
     {
-        WaypointBuilder.Place(parent, "Waypoint_ToRoad", Altar, "the forest road", "WorldMap", "Waypoint_ToVillage"); // beside the warp stone in the clearing
-        PlaceChest(parent, new Vector2(13.5f, 23.8f), "Dungeon1", "Assets/_Project/Resources/Items/Weapons/sword_lvl2.prefab");
+        // The magic gate he came through. The world map still arrives here, but there is no stone any more.
+        WaypointBuilder.Place(parent, "Waypoint_ToRoad", Spawn, "the forest road", "WorldMap", "Waypoint_ToVillage", arrivalOnly: true);
+        var gate = new GameObject("Gate").transform;
+        gate.SetParent(parent, false);
+        gate.position = Gate;
+        RankDungeonBuilder.GateInside(gate);
+        var way = new GameObject("WayOut").AddComponent<ClosedGate>();
+        way.transform.SetParent(parent, false);
+        way.transform.position = Gate;
+        (way.prompt, way.zone, way.opensWith, way.sets) = ("Leave Gate", TownPortal.Town, "Place_" + Zones.Dungeon, ""); // that flag is set by coming in
+        way.arriveSpot = (Vector2)TownBuilder.At(TownBuilder.Gate.x, TownBuilder.Gate.y) + Vector2.down * 1.3f;
+
+        PlaceChest(parent, ChestAt, "Dungeon1", "Assets/_Project/Resources/Items/Weapons/sword_lvl2.prefab");
         int potion = 0; // for the story: once picked up, each is gone for good
-        foreach (var at in new Vector2[] { new(-5.5f, 20.5f), new(38.5f, 22.5f) })
+        foreach (string room in new[] { "Hole W2", "Cell SE" })
         {
-            var pickup = Put(parent, PotionPath, at).GetComponent<ItemPickup>();
+            var pickup = Put(parent, PotionPath, PotionAt(room)).GetComponent<ItemPickup>();
             pickup.onceId = "Dungeon1_Potion" + ++potion;
             PrefabUtility.RecordPrefabInstancePropertyModifications(pickup);
         }
-        // Corners to clear: their slimes, the floor before their bars, and bars on EVERY way ahead, so they don't show the right one.
-        RectInt[] first = { Entrance, ToCorner1, Corner1 },
-                  second = { Entrance, ToCorner1, Corner1, West1, West2, SideWest, ToHall, Hall },
-                  third = second.Concat(new[] { ToNorth, SideNorth, ToEast, SideEast, ToCorner3, Corner3 }).ToArray();
-        // Packs as in Path of Exile, in rooms and ways. None at the entrance, in the safe room or on the way to the boss.
-        Corner(parent, "Corner 1", Pack(parent, 3.3f, 13f, 6).Concat(Pack(parent, 7f, 12.5f, 6)).ToArray(), first, Area(9, 10, 9, 12), Area(0, 10, 0, 12));
-        Corner(parent, "Hall", Pack(parent, 17.5f, 13.5f, 8).Concat(Pack(parent, 22.5f, 13f, 8)).Concat(Pack(parent, 19.5f, 9.8f, 6)).ToArray(),
-            second, Area(21, 16, 23, 16), Area(15, 16, 17, 16), Area(25, 9, 25, 11));
-        Corner(parent, "Corner 3", Pack(parent, 22.5f, 23.5f, 7).Concat(Pack(parent, 25.5f, 22.5f, 7)).ToArray(), third, Area(28, 21, 28, 23));
-        Pack(parent, -2.5f, 11.5f, 4); // the west way
-        Pack(parent, -2.5f, 16f, 4);
-        Pack(parent, 12f, 11.5f, 4);   // to the hall
-        Pack(parent, -4f, 20.5f, 7);   // the side rooms and their ways
-        Pack(parent, 16.5f, 18.5f, 3);
-        Pack(parent, 15.5f, 23f, 7);
-        Pack(parent, 29f, 10.5f, 5);
-        Pack(parent, 34.5f, 10f, 7);
-        Pack(parent, 22.5f, 18f, 3);
-        BossRoom boss = BossBuilder.Place(parent, new Rect(Boss.x, Boss.y, Boss.width, Boss.height), new Vector2(BossDoor.center.x, Boss.y), BossDoor.width);
+
+        // Packs as in Path of Exile: two in every room of the way, one in every side room, a few in the ways. None at the entrance, in the safe room or on the way to the boss.
+        int all = 0;
+        foreach (var s in plan.spots.Where(s => s.kind == "side")) all += Pack(parent, s.area.center.x, s.area.center.y, 5).Length;
+        foreach (var s in plan.spots.Where(s => s.kind == "way" && s.name is "South 1 > South 2" or "South 3 > Turn SE" or "Turn E > Middle 3" or "Middle 2 > Middle 1" or "Turn W > Turn NW" or "North 1 > North 2" or "North 3 > Turn NE")
+            .GroupBy(s => s.name).Select(g => g.OrderByDescending(s => s.area.width * s.area.height).First())) all += Pack(parent, s.area.center.x, s.area.center.y, 3).Length;
+        foreach (var s in plan.spots.Where(s => s.kind == "room" && s.name is not ("Entrance" or "Safe" or "BOSS")))
+        {
+            RectInt r = s.area;
+            all += Pack(parent, r.x + r.width * 0.28f, r.y + r.height * 0.6f, 5).Length + Pack(parent, r.x + r.width * 0.72f, r.y + r.height * 0.4f, 5).Length;
+        }
+        var asleep = new GameObject("FarAsleep").AddComponent<FarAsleep>();
+        asleep.transform.SetParent(parent, false);
+        asleep.monsters = parent.GetComponentsInChildren<Enemy>(); // the boss is not here yet
+        Debug.Log($"[Dungeon] {all} slimes.");
+        RectInt hall = plan.Room("BOSS"), BossDoor = plan.Areas[plan.Door];
+        BossRoom boss = BossBuilder.Place(parent, new Rect(hall.x, hall.y, hall.width, hall.height), new Vector2(BossDoor.center.x, hall.y), BossDoor.width);
 
         // The great door. It stands at the lower end of the doorway, so its top doesn't hide him when he fights at the room's lower edge.
         var door = new GameObject("BossDoor");
@@ -374,7 +354,7 @@ public static class DungeonBuilder
         {
             float angle = i * 2.39996f, radius = 0.6f * Mathf.Sqrt(i);
             var at = new Vector2(x + radius * Mathf.Cos(angle), y + radius * Mathf.Sin(angle));
-            if (!OnFloor(at, 0.45f)) continue;
+            if (!OnFloor(at, 0.45f) || plan.taken.Any(t => (t + Vector2.up * 0.2f - at).magnitude < 0.95f)) continue;
             var one = Put(parent, "Assets/_Project/Prefabs/Enemy/slime_farm.prefab", at); // as slime, 20 EXP (the farm packs' data)
             one.name = "slime"; // the name the death screen shows
             PrefabUtility.RecordPrefabInstancePropertyModifications(one);
@@ -389,69 +369,9 @@ public static class DungeonBuilder
         for (int i = 0; i < 4; i++)
         {
             var corner = Vector2Int.FloorToInt(at + new Vector2(i % 2 == 0 ? -margin : margin, i < 2 ? -margin : margin));
-            if (!Rooms.Concat(Ways).Any(r => r.Contains(corner))) return false;
+            if (!plan.IsFloor(corner)) return false;
         }
         return true;
-    }
-
-    static void Corner(Transform parent, string name, Health[] guards, RectInt[] before, params RectInt[] gates)
-    {
-        var corner = new GameObject("Bars of " + name).AddComponent<DungeonCorner>();
-        corner.transform.SetParent(parent, false);
-        corner.guards = guards;
-        corner.before = before.Concat(gates).Select(ToRect).ToArray();
-        corner.gates = gates.Select(g => Bars(corner.transform, g)).ToArray();
-    }
-
-    static Rect ToRect(RectInt r) => new Rect(r.x, r.y, r.width, r.height);
-
-    // Wide = seen from the front, 3 tiles in one picture. Tall = seen from the side: a slanted row of single bars, near end left, far end right,
-    // or they would hide each other in one line.
-    // The stone posts beside them stay when the iron sinks into the floor.
-    static DungeonCorner.Gate Bars(Transform parent, RectInt tiles)
-    {
-        bool front = tiles.width > tiles.height;
-        var gate = new DungeonCorner.Gate { frames = Pictures(front ? "gate_front" : "gate_side", 6) };
-        var root = new GameObject(front ? "Bars" : "Bars (side)");
-        root.transform.SetParent(parent, false);
-        root.transform.position = new Vector3(tiles.center.x, tiles.y + (front ? 0.2f : 0f));
-        const float StepX = 6f / 32f, StepY = 14f / 32f, Foot = 3f / 32f; // the bar's foot is left of the picture's middle
-        int count = front ? 1 : (tiles.height * 32 - 12) / 14 + 1;
-        Vector2 first = front ? Vector2.zero : new Vector2(2f / 32f - (count - 1) * StepX / 2f, 3f / 32f);
-        var parts = new List<SpriteRenderer>();
-        for (int i = 0; i < count; i++)
-        {
-            var part = new GameObject("Iron");
-            part.transform.SetParent(root.transform, false);
-            part.transform.localPosition = first + new Vector2(i * StepX + (front ? 0f : Foot), i * StepY);
-            parts.Add(Standing(part, gate.frames[0]));
-        }
-        gate.parts = parts.ToArray();
-        var box = root.AddComponent<BoxCollider2D>();
-        box.size = front ? new Vector2(tiles.width, 0.6f) : new Vector2(0.9f, tiles.height); // nearly the whole tile: his feet must not reach it, or the map shows what is behind
-        box.offset = new Vector2(0f, box.size.y / 2f);
-        gate.solid = box;
-
-        if (front)
-        {
-            Post(parent, "gate_post", new Vector2(tiles.x - 0.1875f, tiles.y + 0.1f), false);
-            Post(parent, "gate_post", new Vector2(tiles.xMax + 0.1875f, tiles.y + 0.1f), true);
-        }
-        else
-        {
-            Vector2 near = (Vector2)root.transform.position + first;
-            Post(parent, "gate_post", near + new Vector2(count * StepX, count * StepY - 1f / 32f), false);
-            Post(parent, "gate_post_low", new Vector2(near.x - 4f / 32f, tiles.y - 0.05f), false); // low: it must not hide the bars
-        }
-        return gate;
-    }
-
-    static void Post(Transform parent, string art, Vector2 at, bool turned)
-    {
-        var post = new GameObject("Post");
-        post.transform.SetParent(parent, false);
-        post.transform.position = at;
-        Standing(post, Picture(art)).flipX = turned;
     }
 
     static GameObject Put(Transform parent, string prefab, Vector2 at)

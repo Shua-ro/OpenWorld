@@ -68,10 +68,9 @@ public class Waypoint : MonoBehaviour, IClickable
     float refusedUntil;
     string refusal;
 
-    // Until Old Gulper is beaten Ashford is not left by warping: its stone does not answer, and the dungeon's altar leads back there.
+    // Until Old Gulper is beaten Ashford is not left by warping: its stone does not answer.
     static bool Locked => !StoryFlags.Has(BossRoom.FirstBoss);
     bool Sealed => destination == null && Locked && Zones.Current == TownPortal.Town;
-    bool Homeward => destination == null && Locked && Zones.Current == "DGrade";
     bool CapLeft => destination == null && GuardCap.Keeps(Zones.Current);
 
     // In LateUpdate, so a scene that puts its own tips away in Update can't hide it.
@@ -79,8 +78,7 @@ public class Waypoint : MonoBehaviour, IClickable
     {
         bool show = !busy && under == this && !GamePause.IsPaused && !RespawnManager.IsDying && !Zones.Travelling;
         if (show && Time.unscaledTime < refusedUntil) TipBox.Show(null, refusal);
-        else if (show) TipBox.Show(new[] { GameInput.InteractKey }, Homeward ? "Travel to " + Zones.NameOf(TownPortal.Town)
-            : destination == null ? "World map" : "Travel to " + destinationName);
+        else if (show) TipBox.Show(new[] { GameInput.InteractKey }, destination == null ? "World map" : "Travel to " + destinationName);
         else if (prompting) TipBox.Hide();
         prompting = show;
     }
@@ -130,7 +128,6 @@ public class Waypoint : MonoBehaviour, IClickable
             Sfx.Play(Sound.Refused);
             return;
         }
-        if (Homeward) { StartCoroutine(Travel(TownPortal.Town, "Waypoint_ToRoad")); return; } // beside Ashford's warp stone
         if (destination == null && !Zones.CanTravelTo(destinationScene))
         {
             Debug.LogError($"[Waypoint] '{destinationScene}' isn't in the build's scene list.", this);

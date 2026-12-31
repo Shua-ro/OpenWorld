@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// The prompt at a magic gate; this object is where the gate stands. Ashford's gate: once part 8 of the story is over, F leads into the dungeon
 /// (the first step of the quest, <see cref="Entered"/>), and inside <see cref="DungeonStory"/> goes on. Placed by Build Story.
-/// Also the E Rank gate, from both sides: RankDungeonBuilder.
+/// Also that gate from inside (DungeonBuilder), locked while the purple cap lies in there, and the E Rank gate from both sides (RankDungeonBuilder).
 /// </summary>
 public class ClosedGate : MonoBehaviour, IClickable
 {
@@ -19,9 +19,13 @@ public class ClosedGate : MonoBehaviour, IClickable
     [Tooltip("Set when he goes through. Empty = none.")]
     public string sets = Entered;
 
+    [Tooltip("Where he comes out in the zone behind it (his root). Zero = its SpawnPoint.")]
+    public Vector2 arriveSpot;
+
     const float Feet = 0.4375f;
 
     bool showing;
+    float refusedUntil;
 
     bool Free => (string.IsNullOrEmpty(opensWith) ? Story.IsDone("Ashford_Gate") : StoryFlags.Has(opensWith)) && !StoryScene.Running && !GamePause.IsPaused && !Zones.Travelling && !RespawnManager.IsDying;
 
@@ -42,13 +46,20 @@ public class ClosedGate : MonoBehaviour, IClickable
             return;
         }
         showing = true;
-        TipBox.Show(new[] { GameInput.InteractKey }, prompt);
+        if (Time.unscaledTime < refusedUntil) TipBox.Show(null, GuardCap.SearchFirst);
+        else TipBox.Show(new[] { GameInput.InteractKey }, prompt);
         if (GameInput.InteractPressed && PlayerInteractor.KeyTarget == null && DialogueSystem.Instance.ClosedFrame != Time.frameCount) Use();
     }
 
     void Use()
     {
-        if (!Zones.Travel(zone)) return;
+        if (GuardCap.Keeps(Zones.Current)) // the purple cap still lies in there
+        {
+            refusedUntil = Time.unscaledTime + 2f;
+            Sfx.Play(Sound.Refused);
+            return;
+        }
+        if (!Zones.Travel(zone, at: arriveSpot == Vector2.zero ? (Vector2?)null : arriveSpot)) return;
         if (!string.IsNullOrEmpty(sets)) StoryFlags.Set(sets);
         Sfx.Play(Sound.Travel);
     }

@@ -51,7 +51,7 @@ done: Ashford_AtTheGate
 flags: Ashford_FollowedElda
 
 == Ashford_Inside: Inside the gate they talk while he walks
-place: DGrade 4.5 3.6
+place: DGrade 4.5 2.4
 from: Village 5 10
 time: clock
 plays: DungeonStory
@@ -59,20 +59,20 @@ done: Ashford_InsideTalk
 flags: Ashford_EnteredGate, Place_DGrade
 
 == Ashford_BossDoor: She waits at the boss door. The video, he is inside alone
-place: DGrade 4.5 3.6
+place: DGrade 4.5 2.4
 time: clock
 plays: DungeonStory
 done: Ashford_BossVideo
 flags: Ashford_BossRoomDoor
 
 == Ashford_Boss: The fight with Old Gulper
-place: DGrade 34.9 26
+place: DGrade 72.9 55
 time: clock
 done: Boss_OldGulper
 flags: Boss_OldGulper_StillBeaten
 
 == Ashford_After: Elda at the open door. The quest is over, and he wonders
-place: DGrade 36 33.3
+place: DGrade 74 62.3
 time: clock
 plays: AfterBossScene
 done: Ashford_AfterFight
