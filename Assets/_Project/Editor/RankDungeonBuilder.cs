@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Tools > OpenWorld > World Kit > 11. Build E Rank Dungeon: the dungeon behind the second gate (zone ERankGate, card 69), with skeletons (card 70,
-/// SkeletonBuilder), without boss, chests or story. The floor plan is Tools/Redesign/Dungeon2/areas.txt, made by plan.py there: change the plan, run it, build again.
+/// SkeletonBuilder) and the necromancer in its boss room (card 72, NecromancerBuilder), without chests or story. The floor plan is Tools/Redesign/Dungeon2/areas.txt, made by plan.py there: change the plan, run it, build again.
 /// Walls, light and pictures come from DungeonBuilder; here it is colder, with fewer torches and more crystals.
 /// It replaces the whole scene. It also opens the gate in AshfordGate (WayIn).
 /// </summary>
@@ -106,7 +106,7 @@ public static class RankDungeonBuilder
         var bowls = new List<Vector2>();
         var cold = new List<(string, Vector2, float, float)> { ("Boss door light", new Vector2(door.center.x, door.y + 0.5f), 0.4f, 5f) };
 
-        // The boss room: four torches and two banners, nobody in it.
+        // The boss room: four torches and two banners.
         foreach (float x in new[] { 2.5f, 6.5f, boss.width - 6.5f, boss.width - 2.5f }) torches.Add(new Vector2(boss.x + x, boss.yMax + 0.8f));
         foreach (float x in new[] { 4.5f, boss.width - 4.5f }) DungeonBuilder.Flat(props, "Banner", DungeonBuilder.Picture("banner_wall"), new Vector2(boss.x + x, boss.yMax + 0.15f), -60);
 
@@ -122,9 +122,10 @@ public static class RankDungeonBuilder
         var great = new GameObject("BossDoor");
         great.transform.SetParent(things, false);
         great.transform.position = new Vector3(door.center.x, door.y - 1f);
-        DungeonBuilder.Standing(great, DungeonBuilder.Picture("boss_door_open"));
+        SpriteRenderer leaf = DungeonBuilder.Standing(great, DungeonBuilder.Picture("boss_door_open"));
 
         SkeletonBuilder.Place(things, plan);
+        NecromancerBuilder.Place(things, new Rect(boss.x, boss.y, boss.width, boss.height), door, leaf); // after the skeletons: he uses them
 
         var look = DungeonBuilder.BuildLights(new GameObject("DungeonLights").transform, torches.ToArray(), bowls.ToArray(), cold.ToArray());
         look.tint = new Color(0.75f, 1.05f, 1.3f);

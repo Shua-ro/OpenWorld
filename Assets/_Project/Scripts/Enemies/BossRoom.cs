@@ -6,12 +6,12 @@ using UnityEngine;
 /// Runs a boss fight in one room. The boss sleeps until the hero comes in; then the door shuts behind him, the life
 /// bar shows and the camera stays on the room. If he dies, RespawnManager puts him back just inside the door (TryAgain): everything
 /// made for the fight is thrown away and a fresh boss sleeps there again, from half life on once he was that low.
-/// The boss's moves are in GiantSlime.
+/// The boss's moves are in his own script (<see cref="Boss"/>).
 /// </summary>
 public class BossRoom : MonoBehaviour
 {
     public string bossName = "Old Gulper";
-    public GiantSlime bossPrefab;
+    public Boss bossPrefab;
     [Tooltip("Where the boss sleeps (its feet).")]
     public Vector2 bossSpot = new Vector2(20f, 32.4f);
     [Tooltip("The room's floor, in world units.")]
@@ -41,6 +41,8 @@ public class BossRoom : MonoBehaviour
 
     /// <summary>He has stood at its door once (the quest step "Find the boss room").</summary>
     public const string Found = "Ashford_BossRoomDoor";
+    [Tooltip("Set when he stands at the door. Empty = no quest asks for it.")]
+    public string foundFlag = Found;
     const float DoorNear = 3f; // tiles from the middle of the doorway, seen from outside
 
     [Header("Reward")]
@@ -49,6 +51,9 @@ public class BossRoom : MonoBehaviour
     public int laterExp = 150;
     [Tooltip("On top of what the boss's EnemyData says, only the first time.")]
     public GameObject[] firstLoot = new GameObject[0];
+
+    [Tooltip("On top of that, only the first time: one Rare piece of gear of the place's grade.")]
+    public bool firstRare;
 
     [Tooltip("One of them stands on the death screen, the next one the next time.")]
     public string[] lore =
@@ -80,7 +85,7 @@ public class BossRoom : MonoBehaviour
     public bool IsBeaten => StoryFlags.Has(StillBeatenFlag);
 
     GameObject run;        // the boss and everything it makes; a new one for every try
-    GiantSlime boss;
+    Boss boss;
     Health bossHealth;
     float lifeAtStart;     // of this try
     int loreShown;
@@ -141,11 +146,11 @@ public class BossRoom : MonoBehaviour
             if (!inside)
             {
                 cameInside = true;
-                if (!StoryFlags.Has(Found) && door != null && Vector2.Distance(hero, door.transform.position) < DoorNear) StoryFlags.Set(Found);
+                if (door != null && Vector2.Distance(hero, door.transform.position) < DoorNear) AtDoor();
                 return;
             }
             if (StoryScene.Running) return; // DungeonStory brings him in; the fight waits for it
-            StoryFlags.Set(Found);
+            AtDoor();
             bool near = Vector2.Distance(hero, bossSpot) < WakeRange;
             bool hurt = bossHealth.CurrentHealth < lifeAtStart;
             if ((IsDeepInside && cameInside) || near || hurt) StartFight();
@@ -164,6 +169,11 @@ public class BossRoom : MonoBehaviour
             Vector2 middle = floor.center;
             cameraSpot.position = new Vector3(Mathf.Clamp(hero.x, middle.x - 1f, middle.x + 1f), Mathf.Clamp(hero.y, middle.y - 2.4f, middle.y + 1f));
         }
+    }
+
+    void AtDoor()
+    {
+        if (!string.IsNullOrEmpty(foundFlag) && !StoryFlags.Has(foundFlag)) StoryFlags.Set(foundFlag);
     }
 
     // Safety net: the walls are thin lines, so whoever is pushed through one can't come back. While they fight the door is shut,
@@ -188,7 +198,7 @@ public class BossRoom : MonoBehaviour
         cameraSpot.position = floor.center + Vector2.down * 1.5f;
         Follow(cameraSpot);
         ShowDoor(true);
-        if (BossBar.Instance != null) BossBar.Instance.Show(bossName, bossHealth, boss.secondPhase, boss.lastPhase);
+        if (BossBar.Instance != null) BossBar.Instance.Show(bossName, bossHealth, boss.Marks);
         boss.Wake();
         Sfx.Play(Sound.BossWake); // boss music would start here
     }
@@ -252,9 +262,13 @@ public class BossRoom : MonoBehaviour
         StoryFlags.Clear(HalfFlag);
         Sfx.Stop(Sound.BossRush);
         Sfx.Play(Sound.BossDie); // boss music would stop here
-        foreach (var other in run.GetComponentsInChildren<Health>())
-            if (!other.IsDead) other.TakeDamage(other.CurrentHealth); // the small slimes go with it
-        StartCoroutine(Burst(boss.Leftover(transform), DropLoot()));
+        foreach (var other in run.GetComponentsInChildren<Health>()) // his small slimes or skeletons go with him
+        {
+            if (other.IsDead) continue;
+            other.transform.SetParent(transform); // or what is left of them would go with "run"
+            other.TakeDamage(other.CurrentHealth);
+        }
+        StartCoroutine(Burst(boss, boss.Leftover(transform), DropLoot()));
         Destroy(run);
         Beaten?.Invoke();
     }
@@ -265,34 +279,32 @@ public class BossRoom : MonoBehaviour
         LootTable table = boss.GetComponent<Enemy>().data.loot;
         var save = SaveGame.Instance;
         var loot = Loot.Roll(table, Zones.Current, uniqueNow: save.WinsWithoutTooth + 1 >= table.uniqueBy, stoneFind: PlayerStats.StoneFind, boss: true);
-        save.WinsWithoutTooth = loot.Exists(l => table.HasUnique && l.item.itemName == table.unique) ? 0 : save.WinsWithoutTooth + 1;
+        if (table.HasUnique) save.WinsWithoutTooth = loot.Exists(l => table.HasUnique && l.item.itemName == table.unique) ? 0 : save.WinsWithoutTooth + 1;
 
         if (!StoryFlags.Has(beatenFlag))
             foreach (var prefab in firstLoot)
                 if (prefab != null && prefab.TryGetComponent(out ItemPickup first))
                     loot.Add(new Loot.Found { item = first.item.IsGear ? first.item.Copy() : first.item, count = 1 });
+        if (firstRare && !StoryFlags.Has(beatenFlag))
+        {
+            List<Item> bases = ItemLookup.GearOf(table.GradeIn(Zones.Current));
+            if (bases.Count > 0) loot.Add(new Loot.Found { item = Gear.Roll(Gear.RollElement(bases[Random.Range(0, bases.Count)]), Rarity.Rare), count = 1 });
+        }
         StoryFlags.Set(beatenFlag);
         StoryFlags.Set(StillBeatenFlag);
         save.Soon(); // the flag only saves the first time
 
         var inside = new Rect(floor.x + 1f, floor.y + 1f, floor.width - 2f, floor.height - 2f);
         var lies = ItemDropper.Scatter(loot, boss.transform.position, ItemDropper.Wide, inside, hidden: true);
-        Fell = ItemDropper.ClearSpot(boss.transform.position, inside, 1.4f);
+        if (beatenFlag == FirstBoss) Fell = ItemDropper.ClearSpot(boss.transform.position, inside, 1.4f);
         return lies;
     }
 
-    // The body shivers, bursts, and what it had swallowed flies out.
-    IEnumerator Burst(SpriteRenderer body, List<ItemPickup> loot)
+    // His end first, then what he leaves flies out.
+    IEnumerator Burst(Boss who, SpriteRenderer body, List<ItemPickup> loot)
     {
         Vector3 at = body.transform.position;
-        for (float t = 0f; t < 0.8f; t += Time.deltaTime)
-        {
-            body.transform.position = at + Vector3.right * (Mathf.Repeat(t, 0.1f) < 0.05f ? 1f : -1f) / 16f;
-            yield return null;
-        }
-        Destroy(body.gameObject);
-        SlimeSplash.Show(at + Vector3.up * 0.4f, new Vector2(8f, 4.5f), 70, SlimeSplash.Gulper);
-        Sfx.Play(Sound.BossBurst);
+        yield return who.End(body);
 
         ItemDropper.Show(loot, at + Vector3.up * 0.4f);
 

@@ -25,14 +25,20 @@ public static class BossBuilder
     internal static BossRoom Place(Transform parent, Rect floor, Vector2 door, float width)
     {
         GiantSlime prefab = BuildPrefab();
+        BossRoom room = Room(parent, floor, door, width);
+        room.bossPrefab = prefab;
+        room.bossSpot = new Vector2(floor.center.x, floor.yMin + 5.4f);
+        room.firstLoot = new[] { Load(Items + "Weapons/sword_lvl3.prefab"), Load(Items + "HealthPotion.prefab"), Load(Items + "Tomes/TomeChargedSlash.prefab") };
+        return room;
+    }
 
+    /// <summary>A boss room without its boss, rewards and door pictures, for every boss.</summary>
+    internal static BossRoom Room(Transform parent, Rect floor, Vector2 door, float width)
+    {
         var go = new GameObject("Boss room");
         go.transform.SetParent(parent, false);
         var room = go.AddComponent<BossRoom>();
-        room.bossPrefab = prefab;
         room.floor = floor;
-        room.bossSpot = new Vector2(floor.center.x, floor.yMin + 5.4f);
-        room.firstLoot = new[] { Load(Items + "Weapons/sword_lvl3.prefab"), Load(Items + "HealthPotion.prefab"), Load(Items + "Tomes/TomeChargedSlash.prefab") };
 
         var shut = new GameObject("Door block");
         shut.transform.SetParent(go.transform, false);

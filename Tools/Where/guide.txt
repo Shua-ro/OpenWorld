@@ -5,6 +5,7 @@
 
 [topics]
 skeleton, skeletons, archer, mage, giant skeleton, bones, arrow > Assets/_Project/Scripts/Enemies/SkeletonFight.cs; Assets/_Project/Editor/SkeletonBuilder.cs; Tools/Redesign/Skeletons/BRIEF.md
+necromancer, e rank boss, summon, horde > Assets/_Project/Scripts/Enemies/Necromancer.cs; Assets/_Project/Editor/NecromancerBuilder.cs; Tools/Redesign/Necromancer/BRIEF.md
 boss, gulper, old gulper, giant slime > Assets/_Project/Scripts/Enemies/GiantSlime.cs; Tools/Boss_Lesson/PLAN.md; Tools/Sounds/
 dialogue, talk, lines, conversation, says, text of elda > Assets/_Project/Dialogue/Resources/Talks/; Tools/Dialogue_System/INDEX.md; Tools/Dialogue_System/RULES.md
 story, cutscene, scene order, part, chapter, flag > Assets/_Project/Story/Resources/Story/; Tools/Story_System/RULES.md; Ashford_Script.md; Clearing_Script.md

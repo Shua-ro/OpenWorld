@@ -1,0 +1,115 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+/// <summary>
+/// The necromancer of the E Rank dungeon (card 72): slices his art, makes his prefab and puts the fight into the boss room. RankDungeonBuilder calls this.
+/// His sheet (Art/Enemy/Boss/Necromancer.png) is 8x2 pictures of 128x128, facing left; BoneHands.png is 5 of 56x56. Made in Tools/Redesign/Necromancer.
+/// Numbers changed by hand on the prefab are lost when the dungeon is built again: change the defaults in Necromancer. Life and loot are in necromancer.asset, which stays.
+/// </summary>
+public static class NecromancerBuilder
+{
+    const string Art = "Assets/_Project/Art/Enemy/", Prefabs = "Assets/_Project/Prefabs/Enemy/", Vfx = "Assets/_Project/Art/VFX/";
+    const int Cell = 128, FeetUp = 12;
+
+    /// <summary>floor = the room, in world units; doorway = the way into it, below.</summary>
+    internal static BossRoom Place(Transform parent, Rect floor, RectInt doorway, SpriteRenderer door)
+    {
+        BossRoom room = BossBuilder.Room(parent, floor, new Vector2(doorway.center.x, floor.yMin), doorway.width);
+        room.bossName = "Necromancer";
+        room.bossPrefab = Prefab();
+        room.bossSpot = new Vector2(floor.center.x, floor.yMin + 6.5f);
+        room.beatenFlag = "Boss_Necromancer";
+        room.foundFlag = ""; // no quest asks for his door
+        (room.firstExp, room.laterExp, room.firstRare) = (1500, 120, true);
+        room.firstLoot = new[] { Load<GameObject>("Assets/_Project/Resources/Items/HealthPotion.prefab") };
+        room.lore = new string[0]; // no words chosen yet
+        room.door = door;
+        room.doorOpen = DungeonBuilder.Picture("boss_door_open");
+        room.doorShut = DungeonBuilder.Picture("boss_door_closed");
+        room.doorOpening = Enumerable.Range(1, 4).Select(i => DungeonBuilder.Picture("boss_door_opening_" + i)).ToArray();
+        return room;
+    }
+
+    static Necromancer Prefab()
+    {
+        var like = Load<GameObject>(Prefabs + "skeleton_giant.prefab");
+        var its = like.GetComponent<SpriteRenderer>();
+        var root = new GameObject("Necromancer") { tag = "Enemy", layer = LayerMask.NameToLayer("Enemy") };
+        var picture = root.AddComponent<SpriteRenderer>();
+        (picture.sharedMaterial, picture.sortingLayerID, picture.sortingOrder) = (its.sharedMaterial, its.sortingLayerID, its.sortingOrder);
+        var group = root.AddComponent<SortingGroup>();
+        (group.sortingLayerID, group.sortingOrder) = (like.GetComponent<SortingGroup>().sortingLayerID, like.GetComponent<SortingGroup>().sortingOrder);
+
+        var rb = root.AddComponent<Rigidbody2D>();
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        rb.sleepMode = RigidbodySleepMode2D.NeverSleep;
+        var solid = root.AddComponent<CapsuleCollider2D>();
+        solid.size = new Vector2(0.9f, 1.5f);
+        solid.offset = new Vector2(0f, 0.75f);
+
+        root.AddComponent<Health>();
+        root.AddComponent<Enemy>().data = Data();
+        var hit = root.AddComponent<HitFeedback>(); // colour only
+        hit.pushDistance = hit.hopHeight = 0f;
+        hit.pauseWhileHit = new Behaviour[0];
+
+        var he = root.AddComponent<Necromancer>();
+        he.body = picture;
+        he.solid = solid;
+        he.frames = Cut("Boss/Necromancer", 8, 2, Cell, new Vector2(0.5f, FeetUp / (float)Cell), 48);
+        he.hands = Cut("Boss/BoneHands", 5, 1, 56, new Vector2(0.5f, 0.25f), 32);
+        he.fire = Sprites("Skeleton/Skeleton_Burst"); // the mage's
+        he.warrior = Load<GameObject>(Prefabs + "skeleton_warrior.prefab");
+        he.archer = Load<GameObject>(Prefabs + "skeleton_archer.prefab");
+        he.giant = like;
+        he.danger = Load<Material>(Vfx + "DangerZone.mat");
+        he.glow = Load<Material>(Vfx + "SpriteGlow.mat");
+        he.unlit = Load<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
+        picture.sprite = he.frames[0];
+
+        var saved = PrefabUtility.SaveAsPrefabAsset(root, Prefabs + "necromancer.prefab");
+        Object.DestroyImmediate(root);
+        return saved.GetComponent<Necromancer>();
+    }
+
+    static EnemyData Data()
+    {
+        const string path = Prefabs + "necromancer.asset";
+        var data = AssetDatabase.LoadAssetAtPath<EnemyData>(path);
+        if (data != null) return data;
+        data = ScriptableObject.CreateInstance<EnemyData>();
+        data.notes = "6000: an E boss, 40% of Old Gulper. The skeletons he raises give no EXP and no loot. EXP: see his BossRoom.";
+        (data.life, data.isBoss) = (6000f, true);
+        data.loot.items = new[] { Drop("ManaStoneFGrade", 100f, 2), Drop("ManaStoneEGrade", 60f, 1) };
+        data.loot.gear = 100f;
+        data.loot.rarity.magic = 40f;
+        data.loot.rarity.rare = 5f;
+        AssetDatabase.CreateAsset(data, path);
+        return data;
+    }
+
+    static LootTable.Drop Drop(string item, float chance, int count) => new() { item = item, chance = chance, count = count };
+
+    static Sprite[] Cut(string file, int columns, int rows, int size, Vector2 pivot, int ppu)
+    {
+        string name = file.Substring(file.LastIndexOf('/') + 1);
+        List<(string, Rect)> frames = Enumerable.Range(0, columns * rows)
+            .Select(i => (name + "_" + i.ToString("00"), new Rect(i % columns * size, (rows - 1 - i / columns) * size, size, size))).ToList();
+        EldaArtBuilder.Slice(Art + file + ".png", frames, SpriteAlignment.Custom, pivot, ppu: ppu);
+        Sprite[] sprites = Sprites(file);
+        if (sprites.Length != frames.Count) Debug.LogError($"[Necromancer] {file}: {sprites.Length} sprites instead of {frames.Count}.");
+        return sprites;
+    }
+
+    static Sprite[] Sprites(string file) => AssetDatabase.LoadAllAssetsAtPath(Art + file + ".png").OfType<Sprite>().OrderBy(s => s.name, System.StringComparer.Ordinal).ToArray();
+
+    static T Load<T>(string path) where T : Object
+    {
+        var asset = AssetDatabase.LoadAssetAtPath<T>(path);
+        if (asset == null) Debug.LogError("[Necromancer] Not found: " + path);
+        return asset;
+    }
+}

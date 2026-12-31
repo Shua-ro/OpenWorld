@@ -10,8 +10,8 @@ using UnityEngine;
 /// and longest when his bite closed on nothing.
 /// BossRoom makes it, wakes it and cleans up after it. Whatever it makes goes under "things".
 /// </summary>
-[RequireComponent(typeof(Rigidbody2D), typeof(Health))]
-public class GiantSlime : MonoBehaviour
+[RequireComponent(typeof(Rigidbody2D))]
+public class GiantSlime : Boss
 {
     // Same order as the art (Art/Enemy/Boss/OldGulper.png).
     // Every pose is drawn facing right; mirrored he faces left.
@@ -95,8 +95,10 @@ public class GiantSlime : MonoBehaviour
     readonly List<Orb> orbs = new();
     Material bodyMaterial; // a crit swaps it for a moment
 
-    /// <summary>Called right after it is made. life = the share he has left; then he is already in the phase that belongs to it.</summary>
-    public void Setup(BossRoom owner, Transform thingsParent, bool hasSword, float life = 1f)
+    public override float[] Marks => new[] { secondPhase, lastPhase };
+
+    /// <summary>The first time he has the sword in his lip.</summary>
+    public override void Setup(BossRoom owner, Transform thingsParent, bool hasSword, float life = 1f)
     {
         room = owner;
         things = thingsParent;
@@ -113,7 +115,7 @@ public class GiantSlime : MonoBehaviour
         Loop(Asleep, 1.2f);
     }
 
-    public void Wake()
+    public override void Wake()
     {
         StopAllCoroutines();
         StartCoroutine(Fight());
@@ -126,8 +128,7 @@ public class GiantSlime : MonoBehaviour
         Sfx.Stop(Sound.BossInhale);
     }
 
-    /// <summary>A copy of the body to burst, since the boss itself is removed when it dies.</summary>
-    public SpriteRenderer Leftover(Transform parent)
+    public override SpriteRenderer Leftover(Transform parent)
     {
         var copy = Instantiate(body, parent);
         copy.transform.position = transform.position;
@@ -136,6 +137,20 @@ public class GiantSlime : MonoBehaviour
         copy.sharedMaterial = bodyMaterial;
         copy.sortingLayerName = "Players";
         return copy;
+    }
+
+    // The body shivers, bursts, and what it had swallowed flies out.
+    public override IEnumerator End(SpriteRenderer body)
+    {
+        Vector3 at = body.transform.position;
+        for (float t = 0f; t < 0.8f; t += Time.deltaTime)
+        {
+            body.transform.position = at + Vector3.right * (Mathf.Repeat(t, 0.1f) < 0.05f ? 1f : -1f) / 16f;
+            yield return null;
+        }
+        Destroy(body.gameObject);
+        SlimeSplash.Show(at + Vector3.up * 0.4f, new Vector2(8f, 4.5f), 70, SlimeSplash.Gulper);
+        Sfx.Play(Sound.BossBurst);
     }
 
     void OnDamaged(float amount, Vector2? from)
@@ -862,7 +877,7 @@ public class GiantSlime : MonoBehaviour
     // So every move makes it passable for the hero, and it is solid again once the hero is clear of it.
     bool passable;
 
-    public void LetHimPass() => Passable(true);
+    public override void LetHimPass() => Passable(true);
 
     void Passable(bool on)
     {
