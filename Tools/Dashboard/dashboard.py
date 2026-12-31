@@ -278,9 +278,9 @@ def chats_html():
         f'<p class="big-value"><span class="rest" data-u="{week_units:.0f}">{max(100 - week, 0):.0f}%</span> left</p>'
         f'<u role="img" aria-label="{week:.0f}% of the weekly limit used"><s style="width:{min(week, 100):.0f}%"></s></u>'
         f'<p>{lim(week_units, 0)} used. Resets {end.astimezone():%A %H:%M}.</p><p class="n">{lead}</p>'
-        f'<form id="cal" data-week="{week_units:.0f}" data-built="{PCT_PER_UNIT}"><label for="real">The app says</label> '
+        f'<details id="calbox"><summary title="Enter the app\'s real figure" aria-label="Enter the app\'s real figure">&middot;&middot;&middot;</summary><form id="cal" data-week="{week_units:.0f}" data-built="{PCT_PER_UNIT}"><label for="real">The app says</label> '
         '<input id="real" type="number" min="0" max="100" step="1"> % left <button>Use it</button>'
-        '<button type="button" id="uncal" hidden>Back to estimate</button></form></section>'
+        '<button type="button" id="uncal" hidden>Back to estimate</button></form></details></section>'
         f'<section class="card col-5"><h2>Today</h2><div class="gauge" style="--p:{min(day, 100):.0f}">'
         f'<div><b>{lim(today_units * 100 / DAY_SHARE, 0)}</b><span>of a day\'s share</span></div></div>'
         f'<p class="n center">{lim(today_units)} of the week used; an even day is {DAY_SHARE:.1f}%.</p></section>'
@@ -353,6 +353,7 @@ button.soft{background:#e3eee5;color:#1f4d36;padding:6px 14px;font-size:.875rem}
 .five{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:help;font-size:.75rem;color:#5b6a60}
 .five div{width:48px;height:48px;border-radius:50%;background:radial-gradient(closest-side,#fff 72%,transparent 74%),conic-gradient(#1f4d36 calc(var(--p)*1%),#e3eee5 0);display:flex;align-items:center;justify-content:center;font-weight:600;color:#16211a}
 .five.high div{background:radial-gradient(closest-side,#fff 72%,transparent 74%),conic-gradient(#c93c3c calc(var(--p)*1%),#fbe9e9 0)}
+#calbox summary{list-style:none;cursor:pointer;width:max-content;margin-left:auto;padding:0 6px;opacity:.35}#calbox summary::-webkit-details-marker{display:none}#calbox summary:hover,#calbox[open] summary{opacity:.8}
 @keyframes card-rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}@keyframes page-in{from{opacity:0}to{opacity:1}}
 .intro .card{animation:card-rise 520ms cubic-bezier(.22,1,.36,1) backwards}.intro s,.intro i{transform-origin:left;animation:grow 900ms cubic-bezier(.22,1,.36,1) backwards}
@@ -381,7 +382,7 @@ document.querySelectorAll('input[name=view]').forEach(i=>i.onchange=()=>keep('vi
 const folds=[...document.querySelectorAll('.fold')],name=b=>b.firstChild.textContent.trim(),shut=new Set(keep('shut')||[])
 folds.forEach(b=>{if(shut.has(name(b)))b.click();b.addEventListener('click',()=>{b.getAttribute('aria-expanded')==='true'?shut.delete(name(b)):shut.add(name(b));keep('shut',[...shut])})})
 const fa=document.getElementById('foldall');if(fa&&folds.every(b=>shut.has(name(b))))fa.textContent='Unfold all'
-setInterval(()=>{const typing=document.getElementById('real');if(typing&&(typing.value||typing===document.activeElement))return
+setInterval(()=>{const typing=document.getElementById('real');if(typing&&(document.getElementById('calbox').open||typing.value||typing===document.activeElement))return
 if(!document.querySelector('section input[type=radio]:not([name=view]):checked')&&![...document.querySelectorAll('audio')].some(a=>!a.paused)){sessionStorage.setItem('quiet','1');location.reload()}},60000)
 // your real figure: kept in this browser as a percent-per-unit rate, so it carries into later weeks
 const cal=document.getElementById('cal')
