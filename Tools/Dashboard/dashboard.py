@@ -2,7 +2,7 @@
 python Tools/Dashboard/dashboard.py          writes dashboard.html and choices.html beside this file
 python Tools/Dashboard/dashboard.py --watch  rewrites them every minute until the window is closed
 python Tools/Dashboard/dashboard.py --open   writes it and opens it"""
-import base64, glob, html, importlib.util, json, os, pathlib, platform, re, sys, time
+import base64, glob, html, importlib.util, json, math, os, pathlib, platform, re, sys, time
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -287,6 +287,10 @@ def five_hour_ring():
     return (f'<div class="five{" high" if used >= 80 else ""}" style="--p:{min(used, 100):.0f}" tabindex="0" role="img" '
             f'title="{e(tip)}" aria-label="{e(tip)}"><div>{min(used, 100):.0f}%</div><span>5-hour</span></div>')
 
+def whole_up(percent):
+    """Used figures count up: 98.1% used is already 99%. (98.00 stays 98.)"""
+    return math.ceil(round(percent, 2))
+
 def lim(units, digits=1):
     """A figure that is a percent of the weekly limit; the page redoes it if you typed the app's real number."""
     return f'<span class="lim" data-u="{units:.0f}" data-d="{digits}">{units * PCT_PER_UNIT:.{digits}f}%</span>'
@@ -357,9 +361,9 @@ def chats_html():
                 f'The costliest chat was {e(big[1])} ({lim(big[4])}).')
     overview = (
         f'<div class="grid">{waiting_card()}<section class="card hero col-7"><h2>This week</h2>'
-        f'<p class="big-value"><span class="rest" data-u="{week_units:.0f}">{max(100 - week, 0):.0f}%</span> left</p>'
-        f'<u role="img" aria-label="{week:.0f}% of the weekly limit used"><s style="width:{min(week, 100):.0f}%"></s></u>'
-        f'<p>{lim(week_units, 0)} used. Resets {end.astimezone():%A %H:%M}.</p><p class="n">{lead}</p>'
+        f'<p class="big-value"><span class="rest" data-u="{week_units:.0f}">{max(100 - whole_up(week), 0)}%</span> left</p>'
+        f'<u role="img" aria-label="{whole_up(week)}% of the weekly limit used"><s style="width:{min(week, 100):.0f}%"></s></u>'
+        f'<p><span class="up" data-u="{week_units:.0f}">{whole_up(week)}%</span> used. Resets {end.astimezone():%A %H:%M}.</p><p class="n">{lead}</p>'
         f'<details id="calbox"><summary title="Enter the app\'s real figure" aria-label="Enter the app\'s real figure">&middot;&middot;&middot;</summary><form id="cal" data-week="{week_units:.0f}" data-built="{PCT_PER_UNIT}"><label for="real">The app says</label> '
         '<input id="real" type="number" min="0" max="100" step="1"> % left <button>Use it</button>'
         '<button type="button" id="uncal" hidden>Back to estimate</button></form></details></section>'
@@ -474,7 +478,8 @@ if(cal){
   const rate=+keep('rate'),built=+cal.dataset.built,r=rate>0?rate:built,week=+cal.dataset.week
   if(rate>0){
     document.querySelectorAll('.lim').forEach(x=>x.textContent=(x.dataset.u*r).toFixed(+x.dataset.d)+'%')
-    document.querySelectorAll('.rest').forEach(x=>x.textContent=Math.max(0,100-x.dataset.u*r).toFixed(0)+'%')
+    document.querySelectorAll('.rest').forEach(x=>x.textContent=Math.max(0,100-Math.ceil(+(x.dataset.u*r).toFixed(2)))+'%')
+    document.querySelectorAll('.up').forEach(x=>x.textContent=Math.ceil(+(x.dataset.u*r).toFixed(2))+'%')
     document.querySelector('.hero s').style.width=Math.min(100,week*r)+'%'
     const g=document.querySelector('.gauge');g.style.setProperty('--p',Math.min(100,parseFloat(g.textContent)));g.classList.toggle('over',parseFloat(g.textContent)>100)
     document.getElementById('uncal').hidden=false
