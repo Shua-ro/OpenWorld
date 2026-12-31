@@ -89,7 +89,8 @@ public static class LootRules
         LineKind.Life, LineKind.LessDamage, LineKind.Dodge, LineKind.MoveSpeed, LineKind.StoneFind,
         LineKind.Fire, LineKind.Ice, LineKind.Wind, LineKind.Lightning,
     };
-    public static LineKind[] LinesFor(EquipSlot slot) => slot == EquipSlot.Weapon ? WeaponLines : ArmourLines;
+    static readonly LineKind[] RingLines = { LineKind.Life, LineKind.Crit, LineKind.MoveSpeed, LineKind.StoneFind };
+    public static LineKind[] LinesFor(EquipSlot slot) => slot == EquipSlot.Weapon ? WeaponLines : slot == EquipSlot.Ring ? RingLines : ArmourLines;
 
     // The most that everything worn can add up to.
     public const float MaxDodge = 30f, MaxLessDamage = 50f;

@@ -14,8 +14,8 @@ Chosen: fight "hides behind his dead"; look 4, the deer skull (`1_Looks.png`); r
 | Half life | one giant, once |
 | Dying to him | back to Ashford (user, 2026-12-31: "no need for a save point here if he dies he just goes back to Ashford"). No half-life start; the dungeon and he begin anew. Old Gulper keeps both |
 | Fading | after 600 damage; then tired 4 s, because he has to be reached through the wall |
-| First win | a Rare E piece, a potion, 1,500 EXP; later 120 EXP |
-| Every win | 2 F stones, 60% an E stone, an E piece (40% Magic, 5% Rare) |
+| First win | the Amethyst Ring, a potion, 1,500 EXP; later 120 EXP and the ring 15% of the time (user: "not too op gear, maybe a ring"; it replaces the sure Rare piece). Picture: `Tools/Redesign/Necromancer_Ring` |
+| Every win | 2 F stones, 60% an E stone, an E piece (40% Magic, never Rare) |
 
 The plan said 300 damage breaks the chant; 200 was built, because a Steel Sword deals only about 260 in that time. The name "Necromancer" is plain on purpose.
 

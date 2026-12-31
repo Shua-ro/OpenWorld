@@ -56,8 +56,9 @@ public class BossRoom : MonoBehaviour
     [Tooltip("On top of what the boss's EnemyData says, only the first time.")]
     public GameObject[] firstLoot = new GameObject[0];
 
-    [Tooltip("On top of that, only the first time: one Rare piece of gear of the place's grade.")]
-    public bool firstRare;
+    [Tooltip("His own piece of gear, always Magic: sure the first time, later with the chance below, in percent.")]
+    public GameObject gift;
+    public float laterGift;
 
     [Tooltip("One of them stands on the death screen, the next one the next time.")]
     public string[] lore =
@@ -289,11 +290,8 @@ public class BossRoom : MonoBehaviour
             foreach (var prefab in firstLoot)
                 if (prefab != null && prefab.TryGetComponent(out ItemPickup first))
                     loot.Add(new Loot.Found { item = first.item.IsGear ? first.item.Copy() : first.item, count = 1 });
-        if (firstRare && !StoryFlags.Has(beatenFlag))
-        {
-            List<Item> bases = ItemLookup.GearOf(table.GradeIn(Zones.Current));
-            if (bases.Count > 0) loot.Add(new Loot.Found { item = Gear.Roll(Gear.RollElement(bases[Random.Range(0, bases.Count)]), Rarity.Rare), count = 1 });
-        }
+        if (gift != null && (!StoryFlags.Has(beatenFlag) || Random.value * 100f < laterGift))
+            loot.Add(new Loot.Found { item = Gear.Roll(gift.GetComponent<ItemPickup>().item, Rarity.Magic), count = 1 });
         StoryFlags.Set(beatenFlag);
         StoryFlags.Set(StillBeatenFlag);
         save.Soon(); // the flag only saves the first time

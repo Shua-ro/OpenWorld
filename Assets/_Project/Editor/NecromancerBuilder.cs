@@ -23,7 +23,7 @@ public static class NecromancerBuilder
         room.bossSpot = new Vector2(floor.center.x, floor.yMin + 6.5f);
         room.beatenFlag = "Boss_Necromancer";
         room.foundFlag = ""; // no quest asks for his door
-        (room.firstExp, room.laterExp, room.firstRare) = (1500, 120, true);
+        (room.firstExp, room.laterExp, room.gift, room.laterGift) = (1500, 120, Ring(), 15f);
         room.firstLoot = new[] { Load<GameObject>("Assets/_Project/Resources/Items/HealthPotion.prefab") };
         room.deathSendsHome = true; // the user, 2026-12-31: no save point here
         room.lore = new string[0]; // only shown for a try again
@@ -76,6 +76,24 @@ public static class NecromancerBuilder
         return saved.GetComponent<Necromancer>();
     }
 
+    /// <summary>The Amethyst Ring, only his. Its lines: LootRules.RingLines.</summary>
+    static GameObject Ring()
+    {
+        const string path = "Assets/_Project/Resources/Items/Rings/AmethystRing.prefab", art = "Assets/_Project/Art/Items/Rings/AmethystRing.png";
+        var had = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        if (had != null) return had;
+        EldaArtBuilder.Slice(art, new List<(string, Rect)> { ("AmethystRing", new Rect(0, 0, 36, 36)) }, SpriteAlignment.Center, new Vector2(0.5f, 0.5f), ppu: 56);
+        if (!AssetDatabase.IsValidFolder("Assets/_Project/Resources/Items/Rings")) AssetDatabase.CreateFolder("Assets/_Project/Resources/Items", "Rings");
+        var ring = PrefabUtility.LoadPrefabContents("Assets/_Project/Resources/Items/Armour/WornLeatherCap.prefab");
+        ring.name = "AmethystRing";
+        Item item = ring.GetComponent<ItemPickup>().item;
+        (item.itemName, item.displayName, item.itemType, item.equipSlot, item.grade, item.lessDamage) = ("AmethystRing", "Amethyst Ring", "Ring", EquipSlot.Ring, Grade.E, 0f);
+        item.icon = ring.GetComponent<SpriteRenderer>().sprite = AssetDatabase.LoadAllAssetsAtPath(art).OfType<Sprite>().First();
+        var saved = PrefabUtility.SaveAsPrefabAsset(ring, path);
+        PrefabUtility.UnloadPrefabContents(ring);
+        return saved;
+    }
+
     static EnemyData Data()
     {
         const string path = Prefabs + "necromancer.asset";
@@ -87,7 +105,6 @@ public static class NecromancerBuilder
         data.loot.items = new[] { Drop("ManaStoneFGrade", 100f, 2), Drop("ManaStoneEGrade", 60f, 1) };
         data.loot.gear = 100f;
         data.loot.rarity.magic = 40f;
-        data.loot.rarity.rare = 5f;
         AssetDatabase.CreateAsset(data, path);
         return data;
     }

@@ -35,7 +35,7 @@ MonoBehaviour:
     gear: 100
     rarity:
       magic: 40
-      rare: 5
+      rare: 0
     ownGrade: 0
     grade: 0
     unique: 
