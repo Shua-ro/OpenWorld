@@ -31,3 +31,4 @@
 - Move or rename assets only inside Unity, so their `.meta` goes along.
 - Commits: one short plain line, no co-author, on `main`. Push only when the user says so.
 - Say what was not tested.
+- When the user has to pick (layouts, pictures, voice takes), also write the choice for the dashboard: `Tools/Dashboard/README.md`.
