@@ -1,7 +1,8 @@
 """Local dashboard: one HTML page from files on disk (chats, choices waiting). No network, no AI.
 python Tools/Dashboard/dashboard.py          writes dashboard.html and choices.html beside this file
+python Tools/Dashboard/dashboard.py --watch  rewrites them every minute until the window is closed
 python Tools/Dashboard/dashboard.py --open   writes it and opens it"""
-import base64, glob, html, json, os, pathlib, sys
+import base64, glob, html, json, os, pathlib, sys, time
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -196,11 +197,15 @@ def chats_html():
         '<div class="grid"><section class="card col-12"><h2>Chats</h2>'
         f'<input type="radio" name="view" id="now" checked><label for="now">Open now ({len(rows)})</label>'
         f'<input type="radio" name="view" id="all"><label for="all">Whole week ({len(every)})</label>'
+        '<button type="button" id="foldall">Fold all</button>'
         f'<div class="open">{table(rows)}</div><div class="every">{table(every)}</div>'
         '</section></div>'
         "<script>document.querySelectorAll('.fold').forEach(b=>b.onclick=()=>{"
         "const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);"
-        "b.closest('tbody').classList.toggle('shut',!open)})</script>")
+        "b.closest('tbody').classList.toggle('shut',!open)});"
+        "document.getElementById('foldall').onclick=e=>{const t=e.target,fold=t.textContent==='Fold all';"
+        "document.querySelectorAll('.fold').forEach(b=>{if((b.getAttribute('aria-expanded')==='true')===fold)b.click()});"
+        "t.textContent=fold?'Unfold all':'Fold all'}</script>")
     return overview, chats_card
 
 # The look follows the user's villa app (C:/Projects/villa-cornitz-app, tokens.css): icon rail, forest green and sand, bento cards.
@@ -223,7 +228,7 @@ u{display:block;height:10px;background:rgba(255,255,255,.18);border-radius:999px
 .gauge div{width:112px;height:112px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.gauge b{font-size:1.5rem}.gauge span{font-size:.75rem;color:#5b6a60}
 input[name=view]{position:absolute;opacity:0}label{display:inline-block;cursor:pointer;padding:8px 16px;margin:0 6px 12px 0;border-radius:999px;background:#edf1ea;font-size:.875rem;font-weight:600}
 #now:checked+label,#all:checked+label{background:#1f4d36;color:#fff}input:focus-visible+label{outline:3px solid #c98a2e}
-.every,#all:checked~.open{display:none}#all:checked~.every{display:block}
+#foldall{float:right;background:#edf1ea;color:#16211a;padding:8px 16px;font-size:.875rem}.every,#all:checked~.open{display:none}#all:checked~.every{display:block}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e2e7df;padding:11px 10px;text-align:left}thead th{color:#5b6a60;font-size:.75rem}
 tbody tr:hover td{background:#f2f4ef}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.when{white-space:nowrap;color:#5b6a60}small{display:block;color:#5b6a60;font-size:.75rem}
 .group th,.group td,.group:hover td{background:#e3eee5;font-weight:600;color:#1f4d36;border:0}.group span{font-weight:400;margin-left:4px}
@@ -250,6 +255,14 @@ def font_css():
     except OSError: return ''
     return f'@font-face{{font-family:Geist;src:url(data:font/woff2;base64,{data}) format("woff2");font-weight:100 900}}'
 
+REFRESH = '''const keep=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+if(keep('view')==='all'&&document.getElementById('all'))document.getElementById('all').checked=true
+document.querySelectorAll('input[name=view]').forEach(i=>i.onchange=()=>keep('view',i.id))
+const folds=[...document.querySelectorAll('.fold')],name=b=>b.firstChild.textContent.trim(),shut=new Set(keep('shut')||[])
+folds.forEach(b=>{if(shut.has(name(b)))b.click();b.addEventListener('click',()=>{b.getAttribute('aria-expanded')==='true'?shut.delete(name(b)):shut.add(name(b));keep('shut',[...shut])})})
+const fa=document.getElementById('foldall');if(fa&&folds.every(b=>shut.has(name(b))))fa.textContent='Unfold all'
+setInterval(()=>{if(!document.querySelector('section input[type=radio]:not([name=view]):checked')&&![...document.querySelectorAll('audio')].some(a=>!a.paused))location.reload()},60000)'''
+
 def main():
     overview, table = chats_html()
     bodies = (overview + table, f'<div class="grid"><section class="card col-12">{choices_html()}</section></div>'
@@ -257,13 +270,25 @@ def main():
     style = font_css() + STYLE
     for (page, title, _), body in zip(PAGES, bodies):
         nav = ''.join(icon(*p, page) for p in PAGES)
-        with open(os.path.join(HERE, page), 'w', encoding='utf-8') as fh:
+        path = os.path.join(HERE, page)
+        with open(path + '.tmp', 'w', encoding='utf-8') as fh:
             fh.write(f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} - OpenWorld dashboard</title><style>{style}</style>'
                      f'<div class="app"><aside>{nav}</aside><main><h1>{title}</h1>'
-                     f'<p class="n">Updated {datetime.now():%a %H:%M}. To refresh, open Dashboard.cmd again.</p>'
-                     f'{body}</main></div>')
+                     f'<p class="n">Updated {datetime.now():%a %H:%M}. Refreshes every minute while the Dashboard window is open.</p>'
+                     f'{body}</main></div><script>{REFRESH}</script>')
+        os.replace(path + '.tmp', path)  # a reloading browser never sees half a page
+
+def watch():
+    main()
     print(OUT)
     if '--open' in sys.argv: os.startfile(OUT)
+    if '--watch' not in sys.argv: return
+    print('Refreshing every minute. Close this window to stop.')
+    while True:
+        time.sleep(60)
+        try: main()
+        except Exception as err: print(f'{datetime.now():%H:%M} not refreshed: {err!r}')
 
 if __name__ == '__main__':
-    main()
+    try: watch()
+    except KeyboardInterrupt: pass
