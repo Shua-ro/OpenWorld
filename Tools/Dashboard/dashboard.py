@@ -154,6 +154,7 @@ GROUPS = ('Orchestrator', 'Token manager', 'Directors', 'Workers', 'Other chats'
 
 def group(title, started):
     low = title.lower()
+    if re.match(r'\s*build card\b', low): return 'Workers'  # the user's name for a worker, whoever started it
     if 'orchestrator' in low: return 'Orchestrator'
     if 'token manager' in low: return 'Token manager'
     if 'director' in low: return 'Directors'
