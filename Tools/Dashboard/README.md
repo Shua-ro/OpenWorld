@@ -1,6 +1,6 @@
 # Dashboard: how a chat puts a choice on the page
 
-Make the page: `python Tools/Dashboard/dashboard.py --open`. It reads only local files. Run it again to refresh.
+Make the page: double-click `Dashboard.cmd` here, or run `python Tools/Dashboard/dashboard.py --open`. It reads only local files. Run it again to refresh.
 
 To ask the user to pick, write one file per question: `Tools/Dashboard/choices/<short-name>.json`
 
