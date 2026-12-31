@@ -95,8 +95,10 @@ def chats():
     now = datetime.now(timezone.utc)
     end = RESET + timedelta(weeks=-(-(now - RESET) // timedelta(weeks=1)))
     start, out = end - timedelta(weeks=1), {}
+    month = now.astimezone().replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    since, today = min(start, month), now.astimezone().date()
     for f in glob.glob(LOGS + '/**/*.jsonl', recursive=True):
-        if os.path.getmtime(f) < start.timestamp(): continue
+        if os.path.getmtime(f) < since.timestamp(): continue
         parts = os.path.relpath(f, LOGS).split(os.sep)
         key = (parts[0], parts[1].removesuffix('.jsonl'))  # a subagent's log counts for its chat
         c = out.setdefault(key, {'title': '', 'last': None, 'size': 0, 'msgs': {}})
@@ -117,17 +119,25 @@ def chats():
                 h = (u.get('cache_creation') or {}).get('ephemeral_1h_input_tokens', 0)
                 if main and not d.get('isSidechain') and (not c['last'] or t >= c['last']):
                     c['last'], c['size'] = t, i + r + n + o
-                if start <= t < end:
+                if since <= t:
                     w = next((v for k, v in WEIGHT.items() if k in (m.get('model') or '')), 1.0)
-                    c['msgs'][m.get('id')] = t, w * (i + 1.25 * (n - h) + 2 * h + .05 * r + 5 * o)
+                    c['msgs'][m.get('id')] = t, i + o + r + n, w * (i + 1.25 * (n - h) + 2 * h + .05 * r + 5 * o)
         if main: c['title'] = title
-    rows = [(c['last'], c['title'] or k[1][:8], k[0].split('-Projects-')[-1][:30], c['size'], sum(u for _, u in c['msgs'].values()),
-             sum(u for t, u in c['msgs'].values() if t.astimezone().date() == now.astimezone().date()), k[1])
-            for k, c in out.items() if c['last'] and c['last'] >= start]
+    rows = []
+    for k, c in out.items():
+        if not c['last'] or c['last'] < since: continue
+        week = [m for m in c['msgs'].values() if start <= m[0] < end]
+        day = [m for m in c['msgs'].values() if m[0].astimezone().date() == today]
+        rows.append((c['last'], c['title'] or k[1][:8], k[0].split('-Projects-')[-1][:30], c['size'],
+                     sum(m[2] for m in week), sum(m[2] for m in day), k[1],
+                     sum(m[1] for m in week), sum(m[1] for m in day),
+                     sum(m[1] for m in c['msgs'].values() if m[0] >= month)))
     return sorted(rows, reverse=True), start, end
 
 def chats_html():
     rows, start, end = chats()
+    month_tokens = sum(r[9] for r in rows)
+    rows = [r for r in rows if r[0] >= start]  # the table is this week's chats
     week = sum(r[4] for r in rows) * PCT_PER_UNIT  # hidden chats still count as used
     today = sum(r[5] for r in rows) * PCT_PER_UNIT
     keep = open_chats()
@@ -135,6 +145,7 @@ def chats_html():
     if keep is not None: rows = [r for r in rows if r[6] in keep and not keep[r[6]][0]]
     spent_all = sum(r[5] for r in every) or 1
     def share(units): return f'{100 * units / spent_all:.1f}%'  # of today's use, so the column adds to 100
+    def tok(n): return f'{n / 1e9:.2f}B' if n >= 1e9 else f'{n / 1e6:.1f}M' if n >= 1e6 else f'{n / 1e3:.0f}k'
     def kind(r): return group(r[1], known.get(r[6], (False, False))[1])
     def table(rows):
         top = max((r[4] for r in rows), default=0) or 1
@@ -145,20 +156,20 @@ def chats_html():
             body += (f'<tbody><tr class="group"><th colspan="3" scope="rowgroup"><button type="button" class="fold" aria-expanded="true">'
                      f'{name} <span>{len(part)}</span></button></th>'
                      f'<td class="num">{sum(r[4] for r in part) * PCT_PER_UNIT:.1f}%</td>'
-                     f'<td class="num">{share(sum(r[5] for r in part))}</td></tr>')
-            for last, title, proj, size, use, spent, _ in sorted(part, key=lambda r: -r[4]):
+                     f'<td class="num">{share(sum(r[5] for r in part))}</td><td class="num">{tok(sum(r[7] for r in part))}</td></tr>')
+            for last, title, proj, size, use, spent, _, week_tok, day_tok, _ in sorted(part, key=lambda r: -r[4]):
                 other = '' if proj == 'OpenWorld' else f'<small>{e(proj)}</small>'
                 long = '<em>long</em> ' if size > 200_000 else ''
                 body += (f'<tr><td>{e(title)}{other}</td><td class="when">{last.astimezone():%a %H:%M}</td>'
                          f'<td class="num">{long}{size // 1000}k</td>'
                          f'<td class="num"><i style="width:{60 * use / top:.0f}px"></i>{use * PCT_PER_UNIT:.1f}%</td>'
-                         f'<td class="num">{share(spent)}</td></tr>')
+                         f'<td class="num">{share(spent)}</td><td class="num">{tok(week_tok)}<small>{tok(day_tok)} today</small></td></tr>')
             body += '</tbody>'
         gone = sum(r[5] for r in every) - sum(r[5] for r in rows)  # used today by chats not listed
         if gone:
-            body += f'<tbody><tr><td colspan="4">Closed chats</td><td class="num">{share(gone)}</td></tr></tbody>'
+            body += f'<tbody><tr><td colspan="4">Closed chats</td><td class="num">{share(gone)}</td><td></td></tr></tbody>'
         return ('<div class="scroll"><table><thead><tr><th>Chat</th><th>Last active</th><th class="num">Size</th>'
-                f'<th class="num">Week (of limit)</th><th class="num">Share of today</th></tr></thead>{body}</table></div>')
+                f'<th class="num">Week (of limit)</th><th class="num">Share of today</th><th class="num">Tokens this week</th></tr></thead>{body}</table></div>')
     day = 100 * today / DAY_SHARE
     lead = 'No use yet this week.'
     if every:
@@ -174,7 +185,13 @@ def chats_html():
         f'<p>{week:.0f}% used. Resets {end.astimezone():%A %H:%M}.</p><p class="n">{lead}</p></section>'
         f'<section class="card col-5"><h2>Today</h2><div class="gauge" style="--p:{min(day, 100):.0f}">'
         f'<div><b>{day:.0f}%</b><span>of a day\'s share</span></div></div>'
-        f'<p class="n center">{today:.1f}% of the week used; an even day is {DAY_SHARE:.1f}%.</p></section></div>')
+        f'<p class="n center">{today:.1f}% of the week used; an even day is {DAY_SHARE:.1f}%.</p></section>'
+        + ''.join(f'<section class="card col-4"><p class="n">{name}</p><p class="value">{tok(value)}</p><p class="n">{note}</p></section>'
+                  for name, value, note in (
+                      ('Tokens today', sum(r[8] for r in every), 'since midnight'),
+                      ('Tokens this week', sum(r[7] for r in every), f'since {start.astimezone():%a %d %b %H:%M}'),
+                      ('Tokens this month', month_tokens, f'{datetime.now():%B}, from the logs still on this PC')))
+        + '<p class="n col-12">Tokens count everything sent and received, mostly text each chat re-reads from cache, which is cheap.</p></div>')
     chats_card = (
         '<div class="grid"><section class="card col-12"><h2>Chats</h2>'
         f'<input type="radio" name="view" id="now" checked><label for="now">Open now ({len(rows)})</label>'
@@ -196,9 +213,9 @@ aside a{display:flex;flex-direction:column;align-items:center;gap:2px;width:64px
 aside a:hover{background:#edf1ea;color:#16211a}aside a[aria-current]{background:#1f4d36;color:#fff}
 :focus-visible{outline:3px solid #c98a2e;outline-offset:2px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-main{padding:32px;width:100%;max-width:1040px;margin:0 auto;min-width:0}a{color:#1f4d36}h1{margin:0;font-size:2rem;font-weight:600}h2{margin:0 0 8px;font-size:1.125rem;font-weight:600}h3{margin:0;font-size:1rem}
+main{padding:32px;width:100%;max-width:1160px;margin:0 auto;min-width:0}a{color:#1f4d36}h1{margin:0;font-size:2rem;font-weight:600}h2{margin:0 0 8px;font-size:1.125rem;font-weight:600}h3{margin:0;font-size:1rem}
 p{margin:4px 0}.n{color:#5b6a60;font-size:.875rem}.center{text-align:center}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:20px}.col-5{grid-column:span 5}.col-7{grid-column:span 7}.col-12{grid-column:span 12}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:20px}.col-4{grid-column:span 4}.value{font-size:2rem;font-weight:600;margin:0}.col-5{grid-column:span 5}.col-7{grid-column:span 7}.col-12{grid-column:span 12}
 .card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(22,33,26,.04)}
 .hero{background:#1f4d36;color:#fff}.hero .n{color:#cfe0d4;margin-top:16px}.big-value{margin:0;font-size:3.5rem;line-height:1.1;font-weight:600}
 u{display:block;height:10px;background:rgba(255,255,255,.18);border-radius:999px;margin:14px 0;text-decoration:none}s{display:block;height:10px;background:#e0a94f;border-radius:999px;text-decoration:none}
@@ -217,7 +234,7 @@ em{font-style:normal;font-size:.75rem;background:#fbe9e9;color:#a32f2f;border-ra
 section section{background:#edf1ea;border-radius:14px;padding:14px 18px;margin:12px 0}
 .t{display:flex;flex-wrap:wrap;gap:16px}img{display:block;max-width:440px;max-height:320px;border-radius:14px}audio{display:block}
 textarea{width:100%;height:120px;display:none}button{font:inherit;font-weight:600;background:#1f4d36;color:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
-@media(max-width:800px){.col-5,.col-7{grid-column:span 12}main{padding:20px 14px}.when{display:none}thead th:nth-child(2){display:none}}'''
+@media(max-width:800px){.col-4,.col-5,.col-7{grid-column:span 12}main{padding:20px 14px}.when{display:none}thead th:nth-child(2){display:none}}'''
 
 def icon(page, label, shape, here):
     now = ' aria-current="page"' if page == here else ''
