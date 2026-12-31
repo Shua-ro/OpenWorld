@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: skeleton_giant
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   notes: Touch Damage is its attack, Touch Every the pause after one (SkeletonFight).
-  life: 220
+  life: 900
   exp: 60
+  level: 8
   isBoss: 0
-  touchDamage: 18
+  rank: 0
+  touchDamage: 70
   touchEvery: 1.5
   knockback: 11
   walkSpeed: 0.8

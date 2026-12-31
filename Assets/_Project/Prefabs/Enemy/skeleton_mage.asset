@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: skeleton_mage
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   notes: Touch Damage is its attack, Touch Every the pause after one (SkeletonFight).
-  life: 45
+  life: 180
   exp: 30
+  level: 8
   isBoss: 0
-  touchDamage: 35
+  rank: 0
+  touchDamage: 60
   touchEvery: 2.2
   knockback: 2
   walkSpeed: 1

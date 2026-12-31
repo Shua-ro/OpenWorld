@@ -15,7 +15,9 @@ MonoBehaviour:
   notes: The large slimes in the farm packs.
   life: 350
   exp: 100
+  level: 4
   isBoss: 0
+  rank: 0
   touchDamage: 30
   touchEvery: 1.5
   knockback: 7

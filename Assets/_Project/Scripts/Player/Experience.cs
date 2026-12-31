@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Player XP and level. The XP bar listens to Changed instead of polling.
+/// Player XP and level. The XP bar listens to Changed instead of polling. How much a level needs: <see cref="ExpRules"/>.
 /// </summary>
 public class Experience : MonoBehaviour
 {
@@ -17,7 +17,7 @@ public class Experience : MonoBehaviour
 
     void Awake()
     {
-        requiredExp = RequiredExpFor(currentLevel);
+        requiredExp = ExpRules.Needed(currentLevel);
     }
 
     public void AddExperience(int amount)
@@ -30,7 +30,7 @@ public class Experience : MonoBehaviour
         {
             currentExp -= requiredExp;
             currentLevel++;
-            requiredExp = RequiredExpFor(currentLevel);
+            requiredExp = ExpRules.Needed(currentLevel);
         }
 
         Changed?.Invoke();
@@ -41,16 +41,11 @@ public class Experience : MonoBehaviour
     public void Restore(int level, float exp)
     {
         currentLevel = Mathf.Max(1, level);
-        requiredExp = RequiredExpFor(currentLevel);
+        requiredExp = ExpRules.Needed(currentLevel);
         currentExp = Mathf.Clamp(exp, 0f, requiredExp - 1f); // less, if levels got cheaper since
         Changed?.Invoke();
     }
 
     [ContextMenu("Test: Level Up")]
     void TestLevelUp() { if (Application.isPlaying) AddExperience(Mathf.CeilToInt(requiredExp - currentExp)); }
-
-    // Every level needs 40% more than the one before: 150, 210, 290, 410... 2210 at level 9.
-    const float FirstLevelExp = 150f, Growth = 1.4f;
-
-    static float RequiredExpFor(int level) => Mathf.Round(FirstLevelExp * Mathf.Pow(Growth, level - 1) / 10f) * 10f;
 }

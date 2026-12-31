@@ -18,6 +18,8 @@ public class Health : MonoBehaviour
 
     [Tooltip("XP the player gets when this dies. Leave 0 on the player. An enemy's comes from its EnemyData.")]
     public int expWhenKilled;
+    /// <summary>The enemy's level: far above it the hero gets less EXP (ExpRules). 0 = always all of it.</summary>
+    [System.NonSerialized] public int expLevel;
 
     public float CurrentHealth { get; private set; }
     public bool IsDead { get; private set; }
@@ -47,7 +49,7 @@ public class Health : MonoBehaviour
 
     void Awake()
     {
-        if (TryGetComponent(out Enemy enemy) && enemy.data != null) (maxHealth, expWhenKilled) = (enemy.data.life, enemy.data.exp);
+        if (TryGetComponent(out Enemy enemy) && enemy.data != null) (maxHealth, expWhenKilled, expLevel) = (enemy.data.life, enemy.data.exp, enemy.data.level);
         CurrentHealth = maxHealth;
     }
 
@@ -128,7 +130,10 @@ public class Health : MonoBehaviour
             return; // the player is never destroyed; RespawnManager brings them back
 
         if (expWhenKilled > 0 && Player.Instance != null)
-            Player.Instance.Experience.AddExperience(expWhenKilled);
+        {
+            var hero = Player.Instance.Experience;
+            hero.AddExperience(ExpRules.For(expWhenKilled, expLevel, hero.currentLevel));
+        }
 
         Destroy(gameObject);
     }

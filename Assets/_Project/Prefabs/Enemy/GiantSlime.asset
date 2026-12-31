@@ -17,7 +17,9 @@ MonoBehaviour:
     The Tooth is very hard to farm on purpose: 0.5%, certain after 200 wins without one.'
   life: 15000
   exp: 0
+  level: 8
   isBoss: 1
+  rank: 2
   touchDamage: 0
   touchEvery: 0
   knockback: 0

@@ -10,10 +10,14 @@ public class EnemyData : ScriptableObject
     [TextArea] public string notes;
 
     public float life = 100f;
-    [Tooltip("XP the hero gets for it.")]
+    [Tooltip("XP the hero gets for it. Less when he is far above its level (ExpRules).")]
     public int exp;
-    [Tooltip("Boss damage counts, and its BossRoom pays the XP and the loot instead of this file's Exp.")]
+    [Tooltip("The hero's level it is made for. From 2 levels above it he gets less XP for it.")]
+    public int level;
+    [Tooltip("Boss damage counts, and its Rank pays the XP instead of this file's Exp.")]
     public bool isBoss;
+    [Tooltip("Only for a boss: what it pays (ExpRules).")]
+    public Grade rank;
 
     [Header("Touching the hero (EnemyTouch)")]
     public float touchDamage = 5f;

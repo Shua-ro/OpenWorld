@@ -49,10 +49,7 @@ public class BossRoom : MonoBehaviour
     public string foundFlag = Found;
     const float DoorNear = 3f; // tiles from the middle of the doorway, seen from outside
 
-    [Header("Reward")]
-    [Tooltip("The first win brings him from level 1 to 8, also if he died here before.")]
-    public int firstExp = 3600;
-    public int laterExp = 150;
+    [Header("Reward (the EXP comes from the boss's rank: ExpRules)")]
     [Tooltip("On top of what the boss's EnemyData says, only the first time.")]
     public GameObject[] firstLoot = new GameObject[0];
 
@@ -261,7 +258,10 @@ public class BossRoom : MonoBehaviour
 
     void OnBossDied(Health _)
     {
-        bossHealth.expWhenKilled = StoryFlags.Has(beatenFlag) ? laterExp : firstExp; // paid right after this
+        // Paid right after this. The first win always in full, also if he died here before.
+        bool first = !StoryFlags.Has(beatenFlag);
+        bossHealth.expWhenKilled = ExpRules.Boss(boss.GetComponent<Enemy>().data.rank, first);
+        if (first) bossHealth.expLevel = 0;
         state = State.Won;
         FightIsOver();
         StoryFlags.Clear(HalfFlag);

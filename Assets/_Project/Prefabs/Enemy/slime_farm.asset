@@ -15,7 +15,9 @@ MonoBehaviour:
   notes: 'The farm packs of the clearing: as slime, less EXP.'
   life: 100
   exp: 20
+  level: 4
   isBoss: 0
+  rank: 0
   touchDamage: 15
   touchEvery: 1.5
   knockback: 7

@@ -25,13 +25,15 @@ public class Necromancer : Boss
     [Header("Raising the dead")]
     public float chantTime = 2.2f;
     [Tooltip("So much damage while he chants and it fails.")]
-    public float chantBreaks = 200f;
+    public float chantBreaks = 1000f;
     [Tooltip("The wall he opens with stands on this share of the places in the room: 0.92 covers about three quarters of the floor. It can't be broken off.")]
     [Range(0f, 1f)] public float wallCovers = 0.92f;
     [Tooltip("Tiles between two of the wall.")]
     public float wallApart = 1.3f;
     [Tooltip("They strike when the hero is this near, and hit for this share of the usual damage.")]
     public float wallGuards = 2.6f, wallDamage = 0.5f;
+    [Tooltip("What he raises is frail: this share of the life and damage of the skeletons in the dungeon.")]
+    public float raisedLife = 0.25f, raisedDamage = 0.4f;
     [Tooltip("One in so many of the wall is an archer.")]
     public int wallArcherEvery = 14;
     [Tooltip("Never more than this many standing, for the frame rate.")]
@@ -39,15 +41,15 @@ public class Necromancer : Boss
     [Tooltip("After so many groups of three that came up, the wall is filled again.")]
     public int groupsToHorde = 10;
     [Header("Grave fire")]
-    public float fireDamage = 45f;
+    public float fireDamage = 75f;
     public float fireWarning = 0.9f, fireEvery = 0.45f;
     public int fires = 3;
     [Header("Bone hands")]
-    public float handsDamage = 60f;
+    public float handsDamage = 100f;
     public float handsWarning = 0.9f, handsAgain = 0.75f, handsLength = 9f;
     [Header("In between")]
     [Tooltip("So much damage since the last time and he fades away after his attack.")]
-    public float fadesAfter = 600f;
+    public float fadesAfter = 1800f;
     public float tiredTime = 4f, walkTime = 1.1f, walkSpeed = 1.6f, wakeTime = 0.8f, knockback = 5f;
     [Tooltip("After a hit nothing hurts the hero for this long, so two things at once never count double.")] public float mercy = 0.35f;
 
@@ -292,7 +294,8 @@ public class Necromancer : Boss
         data = Instantiate(kind.GetComponent<Enemy>().data);
         data.exp = 0;
         data.dropsNothing = true;
-        if (guard) data.touchDamage *= wallDamage;
+        data.life *= raisedLife;
+        data.touchDamage *= raisedDamage * (guard ? wallDamage : 1f);
         return poor[(kind, guard)] = data;
     }
 

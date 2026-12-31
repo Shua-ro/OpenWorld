@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: skeleton_archer
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   notes: Touch Damage is its attack, Touch Every the pause after one (SkeletonFight).
-  life: 50
+  life: 200
   exp: 22
+  level: 8
   isBoss: 0
-  touchDamage: 25
+  rank: 0
+  touchDamage: 40
   touchEvery: 1.6
   knockback: 2
   walkSpeed: 1.3

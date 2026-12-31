@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: skeleton_warrior
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   notes: Touch Damage is its attack, Touch Every the pause after one (SkeletonFight).
-  life: 70
+  life: 300
   exp: 15
+  level: 8
   isBoss: 0
-  touchDamage: 8
+  rank: 0
+  touchDamage: 22
   touchEvery: 1.2
   knockback: 3
   walkSpeed: 1.5

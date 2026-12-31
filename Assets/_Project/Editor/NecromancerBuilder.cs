@@ -23,7 +23,7 @@ public static class NecromancerBuilder
         room.bossSpot = new Vector2(floor.center.x, floor.yMin + 6.5f);
         room.beatenFlag = "Boss_Necromancer";
         room.foundFlag = ""; // no quest asks for his door
-        (room.firstExp, room.laterExp, room.gift, room.laterGift) = (1500, 120, Ring(), 15f);
+        (room.gift, room.laterGift) = (Ring(), 15f);
         room.firstLoot = new[] { Load<GameObject>("Assets/_Project/Resources/Items/HealthPotion.prefab") };
         room.deathSendsHome = true; // the user, 2026-12-31: no save point here
         room.lore = new string[0]; // only shown for a try again
@@ -100,8 +100,8 @@ public static class NecromancerBuilder
         var data = AssetDatabase.LoadAssetAtPath<EnemyData>(path);
         if (data != null) return data;
         data = ScriptableObject.CreateInstance<EnemyData>();
-        data.notes = "6000: an E boss, 40% of Old Gulper. The skeletons he raises give no EXP and no loot. EXP: see his BossRoom.";
-        (data.life, data.isBoss) = (6000f, true);
+        data.notes = "18000: about 15 seconds of steady hits at level 10, half as long as Old Gulper. The skeletons he raises are frail and give no EXP and no loot. EXP: his rank (ExpRules).";
+        (data.life, data.isBoss, data.level, data.rank) = (18000f, true, 10, Grade.E);
         data.loot.items = new[] { Drop("ManaStoneFGrade", 100f, 2), Drop("ManaStoneEGrade", 60f, 1) };
         data.loot.gear = 100f;
         data.loot.rarity.magic = 40f;

@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a6373ff9bb1d4c41a864db44739c815, type: 3}
   m_Name: necromancer
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  notes: '6000: an E boss, 40% of Old Gulper. The skeletons he raises give no EXP and no loot. EXP: see his BossRoom.'
-  life: 6000
+  notes: '18000: about 15 seconds of steady hits at level 10, half as long as Old Gulper. The skeletons he raises are frail and give no EXP and no loot. EXP: his rank (ExpRules).'
+  life: 18000
   exp: 0
+  level: 10
   isBoss: 1
+  rank: 1
   touchDamage: 5
   touchEvery: 1.5
   knockback: 7

@@ -76,6 +76,7 @@ public static class ContentCheck
             string at = "Enemy data " + data.name + ": ";
             if (!used.Contains(data)) wrong(at + "no enemy uses it", data);
             if (data.life <= 0f) wrong(at + "no Life", data);
+            if (data.level <= 0) wrong(at + "no Level: its EXP would never shrink", data);
             if (data.touchDamage > 0f && data.touchEvery <= 0f) wrong(at + "Touch Every is 0: it would hit every frame", data);
             if (data.dropsNothing) continue;
 
