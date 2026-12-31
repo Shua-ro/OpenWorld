@@ -146,6 +146,19 @@ def chats_html():
         return ('<table><tr><th>Chat</th><th>Project</th><th>Last activity</th><th>Size</th><th>Week</th><th>Today</th></tr>'
                 f'{body}</table>')
     day = 100 * today / DAY_SHARE
+    sums = []  # (group, chats, week %, today %) over every chat of the week
+    for name in GROUPS:
+        part = [r for r in every if group(r[1], known.get(r[6], (False, False))[1]) == name]
+        if part: sums.append((name, len(part), sum(r[4] for r in part) * PCT_PER_UNIT, sum(r[5] for r in part) * PCT_PER_UNIT))
+    sums.sort(key=lambda x: -x[2])
+    lead = f'{sums[0][0]} used the most this week ({sums[0][2]:.1f}% of the limit).' if sums else 'No use yet this week.'
+    if every:
+        big = max(every, key=lambda r: r[4])
+        lead += f' The costliest chat was {e(big[1])} ({big[4] * PCT_PER_UNIT:.1f}%).'
+    summary = (f'<section class="card col-12"><h2>Week summary</h2><p class="n">{lead}</p>'
+               '<table><tr><th>Group</th><th>Chats</th><th>Whole week</th><th>Today</th></tr>'
+               + ''.join(f'<tr><td>{n}</td><td>{c}</td><td><i style="width:{2 * w:.0f}px"></i>{w:.1f}%</td><td>{t:.1f}%</td></tr>'
+                         for n, c, w, t in sums) + '</table></section>')
     kpis = ''.join(f'<section class="card kpi col-4"><p class="label">{name}</p><p class="value">{value}</p></section>'
                    for name, value in (('Left this week', f'{max(100 - week, 0):.0f}%'), ('Used today', f'{today:.1f}%'),
                                        ('Chats open', len(rows))))
@@ -154,7 +167,7 @@ def chats_html():
             f'<u><s style="width:{min(week, 100):.0f}%"></s></u><p class="n">Estimate from this PC\'s logs only; other devices are not counted.</p></section>'
             f'<section class="card col-5"><h2>Today against a day</h2><div class="gauge" style="--p:{min(day, 100):.0f}">'
             f'<div><b>{day:.0f}%</b><span>of a day\'s share</span></div></div>'
-            f'<p class="n">A day\'s share is {DAY_SHARE:.1f}% of the week (100 / 7).</p></section>{kpis}'
+            f'<p class="n">A day\'s share is {DAY_SHARE:.1f}% of the week (100 / 7).</p></section>{kpis}{summary}'
             '</div>',
             '<div class="grid"><section class="card col-12"><h2>Chats</h2><p class="n">Week and Today are percent of the weekly limit. '
             'Size is the context at the last reply. Only chats still open in the app are listed, unless you tick Whole week. Workers are chats another chat started; '
