@@ -1,4 +1,7 @@
 # Card 75: heard inside the E Rank gate while he clears it alone (RankGateTalk.cs). Words: Tools/Voice/GATE_LINES.md
+# To change the script: edit the lines here. Any number of lines per part works; a line without a recording is shown to read.
+# A recording is Resources/Voice/RankUnconfirmed_Gate_<part>_<line number, "..." lines counted>.mp3. New take: replace that file, run py Tools/Voice/level.py.
+# Then Tools > OpenWorld > Check Talks: it names recordings whose words or line number no longer fit.
 place: Inside the E Rank gate
 time: While he clears it alone
 
