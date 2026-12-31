@@ -68,15 +68,24 @@ document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a
 
 def open_chats():
     """Log names of the chats the desktop app lists as not archived; None if it has no records here."""
-    found, out = False, set()
+    found, out = False, {}
     for base in (os.environ.get('LOCALAPPDATA', '') + '/Claude-Data/*', os.environ.get('APPDATA', '') + '/Claude*'):
         for f in glob.glob(base + '/claude-code-sessions/*/*/local_*.json'):
             try:
                 with open(f, encoding='utf-8') as fh: d = json.load(fh)
             except (OSError, ValueError): continue
             found = True
-            if not d.get('isArchived'): out.add(d.get('cliSessionId'))
+            if not d.get('isArchived'): out[d.get('cliSessionId')] = bool(d.get('spawnedFrom'))  # True: another chat started it
     return out if found else None
+
+GROUPS = ('Orchestrator', 'Token manager', 'Directors', 'Workers', 'Other chats')
+
+def group(title, started):
+    low = title.lower()
+    if 'orchestrator' in low: return 'Orchestrator'
+    if 'token manager' in low: return 'Token manager'
+    if 'director' in low: return 'Directors'
+    return 'Workers' if started else 'Other chats'
 
 def chats():
     now = datetime.now(timezone.utc)
@@ -120,11 +129,17 @@ def chats_html():
     keep = open_chats()
     if keep is not None: rows = [r for r in rows if r[6] in keep]
     top = max((r[4] for r in rows), default=0) or 1
-    body = ''.join(f'<tr><td>{e(title)}</td><td>{e(proj)}</td><td>{last.astimezone():%a %d %H:%M}</td>'
-                   f'<td class="{"big" if size > 200_000 else ""}">{size // 1000}k</td>'
-                   f'<td><i style="width:{80 * use / top:.0f}px"></i>{use * PCT_PER_UNIT:.1f}%</td>'
-                   f'<td>{day * PCT_PER_UNIT:.1f}%</td></tr>'
-                   for last, title, proj, size, use, day, _ in rows)
+    body = ''
+    for name in GROUPS:
+        part = [r for r in rows if group(r[1], (keep or {}).get(r[6])) == name]
+        if not part: continue
+        body += (f'<tr class="group"><td colspan="4">{name} ({len(part)})</td>'
+                 f'<td>{sum(r[4] for r in part) * PCT_PER_UNIT:.1f}%</td><td>{sum(r[5] for r in part) * PCT_PER_UNIT:.1f}%</td></tr>')
+        body += ''.join(f'<tr><td>{e(title)}</td><td>{e(proj)}</td><td>{last.astimezone():%a %d %H:%M}</td>'
+                        f'<td class="{"big" if size > 200_000 else ""}">{size // 1000}k</td>'
+                        f'<td><i style="width:{80 * use / top:.0f}px"></i>{use * PCT_PER_UNIT:.1f}%</td>'
+                        f'<td>{spent * PCT_PER_UNIT:.1f}%</td></tr>'
+                        for last, title, proj, size, use, spent, _ in part)
     day = 100 * today / DAY_SHARE
     kpis = ''.join(f'<section class="card kpi col-4"><p class="label">{name}</p><p class="value">{value}</p></section>'
                    for name, value in (('Left this week', f'{max(100 - week, 0):.0f}%'), ('Used today', f'{today:.1f}%'),
@@ -137,7 +152,8 @@ def chats_html():
             f'<p class="n">A day\'s share is {DAY_SHARE:.1f}% of the week (100 / 7).</p></section>{kpis}'
             '</div>',
             '<div class="grid"><section class="card col-12"><h2>Chats</h2><p class="n">Week and Today are percent of the weekly limit. '
-            'Size is the context at the last reply. Only chats still open in the app are listed.</p>'
+            'Size is the context at the last reply. Only chats still open in the app are listed. Workers are chats another chat started; '
+            'a chat\'s own helper agents are counted inside it.</p>'
             f'<table><tr><th>Chat</th><th>Project</th><th>Last activity</th><th>Size</th><th>Week</th><th>Today</th></tr>{body}</table></section></div>')
 
 # The look follows the user's villa app (C:/Projects/villa-cornitz-app, tokens.css): icon rail, forest green and sand, bento cards.
@@ -157,7 +173,7 @@ main{padding:32px;width:100%;max-width:1200px;margin:0 auto}a{color:#1f4d36}h1{m
 .value{margin:0;font-size:2rem;font-weight:600}u{display:block;height:10px;background:rgba(255,255,255,.18);border-radius:999px;margin:14px 0}s{display:block;height:10px;background:#e0a94f;border-radius:999px}
 .gauge{width:150px;height:150px;margin:12px auto;border-radius:50%;background:conic-gradient(#1f4d36 calc(var(--p)*1%),#e3eee5 0);display:flex;align-items:center;justify-content:center}
 .gauge div{width:118px;height:118px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.gauge b{font-size:1.5rem}.gauge span{font-size:.75rem;color:#5b6a60}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e2e7df;padding:10px 8px;text-align:left}th{color:#7d8b82;font-size:.75rem;font-weight:600}tr:hover td{background:#edf1ea}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e2e7df;padding:10px 8px;text-align:left}th{color:#7d8b82;font-size:.75rem;font-weight:600}tr:hover td{background:#edf1ea}.group td{background:#e3eee5;font-weight:600;color:#1f4d36}
 i{display:inline-block;height:8px;border-radius:999px;background:#c98a2e;margin-right:6px}.big{color:#c93c3c;font-weight:600}
 section section{background:#edf1ea;border-radius:14px;padding:14px 18px;margin:12px 0}
 .t{display:flex;flex-wrap:wrap;gap:16px}img{display:block;max-width:440px;max-height:320px;border-radius:14px}audio{display:block}
