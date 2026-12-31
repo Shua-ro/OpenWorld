@@ -75,7 +75,7 @@ public class TradeWindow : MonoBehaviour
         wareSlots = SlotGridView.ChildrenOf(wares);
         bagSlots = SlotGridView.ChildrenOf(bag);
         wareView = new SlotGridView(wareSlots, i => { if (i < stock.Count) Choose(Side.Wares, i); });
-        bagView = new SlotGridView(bagSlots, i => Choose(Side.Bag, i));
+        bagView = new SlotGridView(bagSlots, ClickBag);
         close.onClick.AddListener(Close);
         less.button.onClick.AddListener(() => SetCount(count - 1));
         more.button.onClick.AddListener(() => SetCount(count + 1));
@@ -138,6 +138,16 @@ public class TradeWindow : MonoBehaviour
         Draw();
     }
 
+    // The "move a whole stack" key (Ctrl) with a click sells that stack at once. A Magic or Rare piece is still asked about.
+    void ClickBag(int index)
+    {
+        Choose(Side.Bag, index);
+        if (!GameInput.MoveStackModifier || Chosen == null) return;
+        if (merchant.Pays(Chosen) <= 0) { Sfx.Play(Sound.Refused); return; }
+        count = Bag.GetCount(index);
+        Confirm();
+    }
+
     static bool IsPotion(Item item) => item.heals > 0f;
 
     /// <summary>Where a bought one goes: potions to the potion slots first, as when he picks one up.</summary>
@@ -146,7 +156,7 @@ public class TradeWindow : MonoBehaviour
     int MostToBuy(Item item) => Mathf.Min(merchant.MostOf(item, Into(item)), IsPotion(item) ? HotbarManager.Instance.PotionsLeft : int.MaxValue);
 
     /// <summary>How many he could sell or buy at most.</summary>
-    int Most => Chosen == null ? 0 : Buying ? MostToBuy(Chosen) : merchant.Pays(Chosen) > 0 ? Bag.GetCount(slot) : 0;
+    int Most => Chosen == null ? 0 : Buying ? MostToBuy(Chosen) : merchant.Pays(Chosen) > 0 ? Merchant.Held(Bag, slot) : 0;
 
     void SetCount(int to)
     {

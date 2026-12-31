@@ -38,6 +38,28 @@ public class TradeTests
     }
 
     [Test]
+    public void AllSellsEveryStackButNoRolledPieceWithIt()
+    {
+        var bag = new ItemSlots(3, 32);
+        bag.Set(0, Stone(Grade.E), 5);
+        bag.Set(1, Stone(Grade.F), 3);
+        bag.Set(2, Stone(Grade.E), 7);
+        Assert.AreEqual(12, Merchant.Held(bag, 2));
+        Assert.IsTrue(Trade.Elda.Sell(bag, 2, 12));
+        Assert.IsTrue(bag.IsEmpty(0) && bag.IsEmpty(2));
+        Assert.AreEqual(3, bag.GetCount(1));
+        Assert.AreEqual(120, Money.Amount);
+
+        bag.Set(0, Gear("Sword Level 1", Rarity.Common), 1);
+        bag.Set(1, Gear("Sword Level 1", Rarity.Magic), 1);
+        bag.Set(2, Gear("Sword Level 1", Rarity.Common), 1);
+        Assert.AreEqual(2, Merchant.Held(bag, 0));
+        Assert.AreEqual(1, Merchant.Held(bag, 1));
+        Assert.IsTrue(Trade.Bertram.Sell(bag, 0, 2));
+        Assert.IsTrue(bag.IsEmpty(0) && bag.IsEmpty(2) && !bag.IsEmpty(1));
+    }
+
+    [Test]
     public void SheDoesNotBuyEverything()
     {
         foreach (var item in new[] { Stone(Grade.S), Stone(Grade.C), ItemLookup.FindItem("SlimeGel"), ItemLookup.FindItem("Health Potion"), ItemLookup.FindItem("TomeWhirlwind") })

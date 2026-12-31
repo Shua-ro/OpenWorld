@@ -533,3 +533,9 @@ Checked when built: every room walked to by a script, 256 slimes killed by code,
 - [ ] His sounds, all borrowed from other enemies
 - [ ] Built game, Low and High graphics
 - [ ] Amethyst Ring: save and load with it worn and in the bag, craft on it (a D stone can make it Rare), sell it to Bertram
+
+## Sell all and Ctrl + click (card 73, 2026-12-31)
+Checked: "All" with three stacks of E stones sold all 15; Ctrl + click sold the clicked stack of 7 only (window opened from code); the price tests pass.
+- [ ] By hand at Elda and at Bertram, in WASD and in Mouse mode, also with the "move a whole stack" key changed in Settings
+- [ ] Ctrl + click on a Magic or Rare piece asks first; on a thing they don't buy it only refuses
+- [ ] "All" on Common gear sells every like piece, never a Magic or Rare one or what is worn
