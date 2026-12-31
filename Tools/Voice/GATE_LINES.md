@@ -29,13 +29,13 @@ Changed by the user 2026-12-31: Elda's line in Ask is "I don't know." (`[guarded
 Elda: These are stronger than the ones in the other gate.
 You: Yeah.
 Elda: That gate was D Rank. This is E.
-You: Old Gulper hogged all the strength. His mobs got nothing.
+You: That Slime Boss took all the strength himself. And as a result, his mobs were weaker.
 Elda: And here the little ones are fed well.
 You: So the boss should be weak.
 Elda: Should.
 You: ...
 
-Harder (added by the user 2026-12-31) plays 4 seconds after Clear. Its recordings are not in the game yet.
+Harder (added by the user 2026-12-31) plays 4 seconds after Clear. Recorded so far: the hero's Slime Boss line (`Gate_Harder_4_Hero.mp3`, `[calm] [quietly]`, stability about 95%, similarity about 51%, picked and downloaded by the user); the other Harder recordings are not in the game yet.
 
 ## Recordings
 The sections are in story order. `You: ...` and `Elda: ...` have no recording. Files are in `Tools/Voice/` (not in git).

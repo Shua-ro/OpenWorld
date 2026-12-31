@@ -19,3 +19,4 @@ RankUnconfirmed_Gate_Deeper_2 | B16113D9F8A12B7D | I didn't know your name yet.
 RankUnconfirmed_Gate_Entrance_1 | 5768DFA7AE51EE2D | That cap you brought out. Did you know whose it was?
 RankUnconfirmed_Gate_Entrance_2 | 1321C8C970534109 | No.
 RankUnconfirmed_Gate_Halfway_1 | 62A233D855435026 | Pell. Twenty-two. Wore it to supper the day he got it.
+RankUnconfirmed_Gate_Harder_4 | 89363407E5D04774 | That Slime Boss took all the strength himself. And as a result, his mobs were weaker.

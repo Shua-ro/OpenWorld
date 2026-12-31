@@ -18,3 +18,4 @@ RankUnconfirmed_Gate_Deeper_2.mp3 | b16113d9f8a12b7d
 RankUnconfirmed_Gate_Entrance_1.mp3 | 5768dfa7ae51ee2d
 RankUnconfirmed_Gate_Entrance_2.mp3 | 1321c8c970534109
 RankUnconfirmed_Gate_Halfway_1.mp3 | 62a233d855435026
+RankUnconfirmed_Gate_Harder_4.mp3 | 89363407e5d04774
