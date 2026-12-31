@@ -24,5 +24,6 @@ RankUnconfirmed_Gate_Harder_1 | 5EE3970340671349 | These are stronger than the o
 RankUnconfirmed_Gate_Harder_2 | A5301A519B4EAE60 | Yeah.
 RankUnconfirmed_Gate_Harder_3 | 226ECABAF685D2EC | That gate was D Rank. This is E.
 RankUnconfirmed_Gate_Harder_4 | 89363407E5D04774 | That Slime Boss took all the strength himself. And as a result, his mobs were weaker.
+RankUnconfirmed_Gate_Harder_5 | 5E62AB26BCA5A8A2 | And here the little ones are fed well.
 RankUnconfirmed_Gate_Harder_6 | D95B6F06BCA6DDB6 | So the boss should be weak.
 RankUnconfirmed_Gate_Harder_7 | 3D705C9A681B9F52 | Should.
