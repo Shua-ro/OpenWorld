@@ -1,7 +1,7 @@
 """Local dashboard: one HTML page from files on disk (chats, choices waiting). No network, no AI.
 python Tools/Dashboard/dashboard.py          writes dashboard.html beside this file
 python Tools/Dashboard/dashboard.py --open   writes it and opens it"""
-import glob, html, json, os, pathlib, sys
+import base64, glob, html, json, os, pathlib, sys
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -125,38 +125,62 @@ def chats_html():
                    f'<td><i style="width:{80 * use / top:.0f}px"></i>{use * PCT_PER_UNIT:.1f}%</td>'
                    f'<td>{day * PCT_PER_UNIT:.1f}%</td></tr>'
                    for last, title, proj, size, use, day, _ in rows)
-    tiles = ''.join(f'<div class="tile"><span>{name}</span><b>{value}</b><u><s style="width:{min(fill, 100):.0f}%"></s></u>'
-                    f'<small>{note}</small></div>' for name, value, fill, note in (
-        ('Weekly limit used', f'{week:.0f}%', week, f'about {max(100 - week, 0):.0f}% left, resets {end.astimezone():%a %d %H:%M}'),
-        ('Used today', f'{today:.1f}%', today, 'of the weekly limit, since midnight'),
-        ('Today against a day', f'{100 * today / DAY_SHARE:.0f}%', 100 * today / DAY_SHARE,
-         f'a day\'s share is {DAY_SHARE:.1f}% of the week (100 / 7)')))
-    return (f'<div class="tiles">{tiles}</div><p class="n">All usage figures are estimates from the logs on this PC only; '
-            'use on other devices is not counted.</p>'
-            '<div class="card" id="chats"><h2>Chats</h2><p class="n">Week and Today are percent of the weekly limit. Size is the context at the last reply. '
-            'Only chats still open in the app are listed: no archived or cleared ones.</p>'
-            f'<table><tr><th>Chat</th><th>Project</th><th>Last activity</th><th>Size</th><th>Week</th><th>Today</th></tr>{body}</table></div>')
+    day = 100 * today / DAY_SHARE
+    kpis = ''.join(f'<section class="card kpi col-4"><p class="label">{name}</p><p class="value">{value}</p></section>'
+                   for name, value in (('Left this week', f'{max(100 - week, 0):.0f}%'), ('Used today', f'{today:.1f}%'),
+                                       ('Chats open', len(rows))))
+    return (f'<div class="grid" id="usage"><section class="card hero col-7"><p class="label">This week\'s usage</p>'
+            f'<p class="big-value">{week:.0f}%</p><p class="label">of the weekly limit, resets {end.astimezone():%a %d %H:%M}</p>'
+            f'<u><s style="width:{min(week, 100):.0f}%"></s></u><p class="n">Estimate from this PC\'s logs only; other devices are not counted.</p></section>'
+            f'<section class="card col-5"><h2>Today against a day</h2><div class="gauge" style="--p:{min(day, 100):.0f}">'
+            f'<div><b>{day:.0f}%</b><span>of a day\'s share</span></div></div>'
+            f'<p class="n">A day\'s share is {DAY_SHARE:.1f}% of the week (100 / 7).</p></section>{kpis}'
+            '<section class="card col-12" id="chats"><h2>Chats</h2><p class="n">Week and Today are percent of the weekly limit. '
+            'Size is the context at the last reply. Only chats still open in the app are listed.</p>'
+            f'<table><tr><th>Chat</th><th>Project</th><th>Last activity</th><th>Size</th><th>Week</th><th>Today</th></tr>{body}</table></section></div>')
 
-# The look follows the user's villa app: light page, white rounded cards, blue serif brand, yellow figures.
-STYLE = '''*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Segoe UI",Roboto,Arial,sans-serif;background:#f7f8fb;color:#1f2430}
-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 32px;background:#fff;border-bottom:1px solid #e7e9f0;position:sticky;top:0;z-index:3}
-nav b{font:700 1.6rem Georgia,serif;color:#1b3a8c}nav a{margin-left:8px;padding:7px 14px;border-radius:10px;text-decoration:none}nav a:hover{background:#e8ecfa}
-main{max-width:1100px;margin:0 auto;padding:28px 24px 100px}a{color:#1b3a8c}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.tile,.card,section{background:#fff;border:1px solid #e7e9f0;border-radius:16px;box-shadow:0 2px 10px rgba(20,30,70,.06)}
-.tile{padding:20px 22px}.card{padding:24px;margin-bottom:24px;overflow-x:auto}section{padding:14px 18px;margin:12px 0}
-.tile span,.tile small{display:block;color:#6b7280;font-size:.85rem}.tile b{display:block;font-size:2rem;font-weight:800;color:#e0a800}
-u{display:block;height:8px;background:#e8ecfa;border-radius:4px;margin:6px 0}s{display:block;height:8px;background:#1b3a8c;border-radius:4px}
-h2{margin:0 0 4px;font-size:1.25rem}h3{margin:0;font-size:1rem}.n{color:#6b7280;font-size:.82rem}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e7e9f0;padding:9px 8px;text-align:left}th{color:#6b7280;font-size:.8rem;font-weight:600}
-i{display:inline-block;height:8px;border-radius:4px;background:#ffc400;margin-right:6px}.big{color:#c53030;font-weight:600}
-.t{display:flex;flex-wrap:wrap;gap:16px}img{display:block;max-width:440px;max-height:320px;border-radius:10px}audio{display:block}
-textarea{width:100%;height:120px;display:none}button{font:inherit;font-weight:600;background:#ffc400;border:0;border-radius:10px;padding:9px 18px;cursor:pointer}'''
+# The look follows the user's villa app (C:/Projects/villa-cornitz-app, tokens.css): icon rail, forest green and sand, bento cards.
+FONT = 'C:/Projects/villa-cornitz-app/src/fonts/Geist-Variable.woff2'  # used if there
+STYLE = '''*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 15px/1.5 "Geist","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;background:#f2f4ef;color:#16211a}
+.app{display:grid;grid-template-columns:76px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 0;background:#fff;box-shadow:0 1px 2px rgba(22,33,26,.04)}
+aside a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;color:#5b6a60}
+aside a:hover{background:#edf1ea;color:#16211a}aside a:first-of-type{background:#1f4d36;color:#fff}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+main{padding:32px;width:100%;max-width:1200px;margin:0 auto}a{color:#1f4d36}h1{margin:0;font-size:2rem;font-weight:600}h2{margin:0 0 4px;font-size:1.125rem;font-weight:600}h3{margin:0;font-size:1rem}
+.n,.label{color:#5b6a60;font-size:.875rem;margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin:24px 0 20px}.col-4{grid-column:span 4}.col-5{grid-column:span 5}.col-7{grid-column:span 7}.col-12{grid-column:span 12;overflow-x:auto}
+.card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(22,33,26,.04);transition:.15s}.card:hover{box-shadow:0 6px 24px rgba(22,33,26,.06)}
+.hero{background:#1f4d36;color:#fff}.hero .label,.hero .n{color:#cfe0d4}.big-value{margin:0;font-size:4.5rem;line-height:1.1;font-weight:600}
+.value{margin:0;font-size:2rem;font-weight:600}u{display:block;height:10px;background:rgba(255,255,255,.18);border-radius:999px;margin:14px 0}s{display:block;height:10px;background:#e0a94f;border-radius:999px}
+.gauge{width:150px;height:150px;margin:12px auto;border-radius:50%;background:conic-gradient(#1f4d36 calc(var(--p)*1%),#e3eee5 0);display:flex;align-items:center;justify-content:center}
+.gauge div{width:118px;height:118px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.gauge b{font-size:1.5rem}.gauge span{font-size:.75rem;color:#5b6a60}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e2e7df;padding:10px 8px;text-align:left}th{color:#7d8b82;font-size:.75rem;font-weight:600}tr:hover td{background:#edf1ea}
+i{display:inline-block;height:8px;border-radius:999px;background:#c98a2e;margin-right:6px}.big{color:#c93c3c;font-weight:600}
+section section{background:#edf1ea;border-radius:14px;padding:14px 18px;margin:12px 0}
+.t{display:flex;flex-wrap:wrap;gap:16px}img{display:block;max-width:440px;max-height:320px;border-radius:14px}audio{display:block}
+textarea{width:100%;height:120px;display:none}button{font:inherit;font-weight:600;background:#1f4d36;color:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+@media(max-width:800px){.col-4,.col-5,.col-7{grid-column:span 12}}'''
+
+def icon(href, label, shape):
+    return f'<a href="#{href}" title="{label}" aria-label="{label}"><svg viewBox="0 0 24 24">{shape}</svg></a>'
+
+def font_css():
+    try:
+        with open(FONT, 'rb') as fh: data = base64.b64encode(fh.read()).decode()
+    except OSError: return ''
+    return f'@font-face{{font-family:Geist;src:url(data:font/woff2;base64,{data}) format("woff2");font-weight:100 900}}'
 
 def main():
-    page = (f'<!DOCTYPE html><meta charset="utf-8"><title>OpenWorld dashboard</title><style>{STYLE}</style>'
-            f'<nav><b>OpenWorld</b><div><a href="#chats">Chats</a><a href="#choices">Choices</a></div></nav><main><p class="n">Made {datetime.now():%d %b %H:%M}. Run dashboard.py again to refresh.</p>'
-            + chats_html() + f'<div class="card" id="choices">{choices_html()}</div></main><script>{SCRIPT}</script>')
+    nav = (icon('usage', 'Usage', '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>'
+                '<rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>')
+           + icon('chats', 'Chats', '<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4A8 8 0 1 1 21 12z"/>')
+           + icon('choices', 'Choices', '<path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>'))
+    page = (f'<!DOCTYPE html><meta charset="utf-8"><title>OpenWorld dashboard</title><style>{font_css()}{STYLE}</style>'
+            f'<div class="app"><aside>{nav}</aside><main><h1>Overview</h1>'
+            f'<p class="n">OpenWorld, made {datetime.now():%d %b %H:%M}. Open Dashboard.cmd again to refresh.</p>'
+            + chats_html() + f'<section class="card" id="choices">{choices_html()}</section></main></div><script>{SCRIPT}</script>')
     with open(OUT, 'w', encoding='utf-8') as fh: fh.write(page)
     print(OUT)
     if '--open' in sys.argv: os.startfile(OUT)
