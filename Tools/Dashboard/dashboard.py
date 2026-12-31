@@ -10,9 +10,9 @@ LOGS = os.path.expanduser('~/.claude/projects')
 RESET = datetime(2027, 1, 1, 6, tzinfo=timezone.utc)  # Friday 14:00 Manila, as in usage-watch/week.py
 WEIGHT = {'opus': 1.0, 'sonnet': .5, 'haiku': .2, 'fable': 2.0}
 e = html.escape
-# Estimate of the weekly limit: the app showed about 96% used on 31 Dec 2026 around 15:10, when this PC's
-# logs held 125.4 million weighted units since the reset. If the real figure drifts, change these two numbers.
-PCT_PER_UNIT = 96 / 125_369_238
+# Estimate of the weekly limit: the app showed 98% used (2% left) on 31 Dec 2026 around 16:00, when this PC's
+# logs held 126.8 million weighted units since the reset. If the real figure drifts, change these two numbers.
+PCT_PER_UNIT = 98 / 126_761_442
 DAY_SHARE = 100 / 7  # a day's even share of the week, in percent of the weekly limit
 ROOT = os.path.dirname(os.path.dirname(HERE))
 CHOICES = os.path.join(HERE, 'choices')  # format: README.md beside this file
