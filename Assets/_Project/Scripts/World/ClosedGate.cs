@@ -1,9 +1,9 @@
 using UnityEngine;
 
 /// <summary>
-/// The prompt at Ashford's gate, once part 8 of the story is over: F leads into the dungeon (the first step of the quest, <see cref="Entered"/>).
-/// Inside, <see cref="DungeonStory"/> goes on.
-/// Placed by Tools > OpenWorld > Ashford > Build Story; this object is where the gate stands.
+/// The prompt at a magic gate; this object is where the gate stands. Ashford's gate: once part 8 of the story is over, F leads into the dungeon
+/// (the first step of the quest, <see cref="Entered"/>), and inside <see cref="DungeonStory"/> goes on. Placed by Build Story.
+/// Also the E Rank gate, from both sides: RankDungeonBuilder.
 /// </summary>
 public class ClosedGate : MonoBehaviour, IClickable
 {
@@ -14,11 +14,16 @@ public class ClosedGate : MonoBehaviour, IClickable
     public Vector2 middle = new Vector2(0f, -0.6f), reach = new Vector2(1.5f, 0.9f);
     public string prompt = "Enter Gate", zone = "DGrade";
 
+    [Tooltip("Story flag. Empty = Ashford's gate, open after part 8.")]
+    public string opensWith;
+    [Tooltip("Set when he goes through. Empty = none.")]
+    public string sets = Entered;
+
     const float Feet = 0.4375f;
 
     bool showing;
 
-    static bool Free => Story.IsDone("Ashford_Gate") && !StoryScene.Running && !GamePause.IsPaused && !Zones.Travelling && !RespawnManager.IsDying;
+    bool Free => (string.IsNullOrEmpty(opensWith) ? Story.IsDone("Ashford_Gate") : StoryFlags.Has(opensWith)) && !StoryScene.Running && !GamePause.IsPaused && !Zones.Travelling && !RespawnManager.IsDying;
 
     void OnEnable() => Clickables.Add(this);
 
@@ -44,7 +49,7 @@ public class ClosedGate : MonoBehaviour, IClickable
     void Use()
     {
         if (!Zones.Travel(zone)) return;
-        StoryFlags.Set(Entered);
+        if (!string.IsNullOrEmpty(sets)) StoryFlags.Set(sets);
         Sfx.Play(Sound.Travel);
     }
 

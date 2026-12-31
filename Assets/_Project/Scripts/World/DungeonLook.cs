@@ -16,6 +16,11 @@ public class DungeonLook : MonoBehaviour
     [Range(0f, 1f), Tooltip("0 = soft, 1 = strong: darker stone, stronger torches.")]
     public float strength = 1f;
 
+    [Tooltip("Colours the dark stone: bluer is colder. White = as it is.")]
+    public Color tint = Color.white;
+    [Tooltip("How strong the torches are.")]
+    public float torchBy = 1f;
+
     [Header("Set by the builder")]
     public Light2D stone;
     public Light2D things;
@@ -72,7 +77,7 @@ public class DungeonLook : MonoBehaviour
     /// <summary>Sets the lights by <see cref="strength"/>.</summary>
     public void Apply()
     {
-        Color dark = Color.Lerp(SoftStone, StrongStone, strength);
+        Color dark = Color.Lerp(SoftStone, StrongStone, strength) * tint;
         stone.color = dark;
         things.color = new Color(dark.r * FigureLift, dark.g * FigureLift, dark.b * FigureLift);
         foreach (var t in torches) { t.intensity = Torch; t.color = Fire; }
@@ -80,7 +85,7 @@ public class DungeonLook : MonoBehaviour
         foreach (var d in dust) if (d != null) d.gameObject.SetActive(high);
     }
 
-    float Torch => Mathf.Lerp(1.5f, 2.3f, strength);
+    float Torch => Mathf.Lerp(1.5f, 2.3f, strength) * torchBy;
 
     void LateUpdate()
     {

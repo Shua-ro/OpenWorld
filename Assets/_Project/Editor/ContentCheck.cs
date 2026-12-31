@@ -111,10 +111,10 @@ public static class ContentCheck
             if (string.IsNullOrWhiteSpace(place.label)) wrong(at + "no Label (its name for the player)", place);
             if (!text.Contains("m_TagString: RespawnPoint")) wrong(at + "its scene has no SpawnPoint (tag RespawnPoint)", place);
             if (ItemLookup.GearOf(place.lootGrade).Count == 0) wrong(at + "there is no gear of its Loot Grade " + place.lootGrade, place);
-            if (place.isRoom) continue;
+            if (place.isRoom || place.offMap) continue;
             if (place.picture == null) wrong(at + "no Picture for the map", place);
             if (string.IsNullOrEmpty(place.altar) || !Regex.IsMatch(text, @"(m_Name|value): " + Regex.Escape(place.altar) + @"\r?\n")) wrong(at + $"its scene has no altar '{place.altar}'", place);
-            if (!string.IsNullOrEmpty(place.trailFrom) && WorldPlaces.Find(place.trailFrom) is not { isRoom: false }) wrong(at + $"its trail comes from '{place.trailFrom}', and there is no such place on the map", place);
+            if (!string.IsNullOrEmpty(place.trailFrom) && WorldPlaces.Find(place.trailFrom) is not { isRoom: false, offMap: false }) wrong(at + $"its trail comes from '{place.trailFrom}', and there is no such place on the map", place);
         }
     }
 

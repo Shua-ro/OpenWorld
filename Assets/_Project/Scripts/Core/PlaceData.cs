@@ -15,6 +15,8 @@ public class PlaceData : ScriptableObject
     public bool stoneFloor;
     [Tooltip("A room inside a place (a shop): it isn't on the map, and the rest below doesn't count.")]
     public bool isRoom;
+    [Tooltip("A dungeon behind a gate: not on the map, only its gate leads there. The rest below doesn't count.")]
+    public bool offMap;
 
     [Header("On the world map")]
     [Tooltip("Middle of the picture on the 640x360 screen, from the top left. Stay inside x 70-570, y 85-275, about 105 apart sideways and 85 up and down.")]

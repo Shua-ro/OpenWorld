@@ -422,6 +422,8 @@ public static class RankBuilder
         }).ToArray();
         Target(at, "MagicGate", 3.2f);
 
+        RankDungeonBuilder.WayIn(root);
+
         // The four. Hero 8.95,8.75 looking up.
         var people = TownBuilder.Group(root, "Party");
         var elda = Person(people, "Elda", Sheet(Party + "Elda_Armour.png"), 3, At(10.75f, 8.6f), One(Party + "Elda_Gate_Rim.png"));

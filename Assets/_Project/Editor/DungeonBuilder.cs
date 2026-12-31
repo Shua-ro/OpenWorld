@@ -63,10 +63,13 @@ public static class DungeonBuilder
             if (old.name is "Grid" or "World" or "DungeonProps" or "DungeonThings" or "DungeonMap" or "DungeonLights" or "Global Light 2D") Object.DestroyImmediate(old);
 
         BuildPlan();
-        BuildWalls();
+        BuildWalls(Rooms.Concat(Ways).ToArray(), BrokenFloor);
         BuildProps(new GameObject("DungeonProps").transform);
         BuildThings(new GameObject("DungeonThings").transform);
-        BuildLights(new GameObject("DungeonLights").transform);
+        BuildLights(new GameObject("DungeonLights").transform, Torches, Bowls,
+            ("Altar light", Altar, 0.55f, 4.5f),
+            ("Boss door light", new Vector2(BossDoor.center.x, BossDoor.y + 0.5f), 0.4f, 5f), // faint: something is behind it
+            ("Crystal light", Crystals + Vector2.up * 0.4f, 0.8f, 1.8f));
 
         var spawn = scene.GetRootGameObjects().FirstOrDefault(g => g.CompareTag("RespawnPoint"));
         if (spawn == null) spawn = new GameObject("SpawnPoint") { tag = "RespawnPoint" };
@@ -88,7 +91,8 @@ public static class DungeonBuilder
 
     // ------------------------------------------------------------ floor and walls
 
-    static void BuildWalls()
+    /// <summary>Ground, walls and collision of any floor plan. broken: worn holes in the floor, 2 x 2 tiles. RankDungeonBuilder uses it too.</summary>
+    internal static void BuildWalls(RectInt[] areas, Vector2Int[] broken)
     {
         var world = new GameObject("World", typeof(Grid)).transform;
         Tilemap ground = Layer(world, "Ground", -100), walls = Layer(world, "Walls", -80), edges = Layer(world, "WallEdges", -79);
@@ -100,14 +104,14 @@ public static class DungeonBuilder
         collision.gameObject.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
 
         var floor = new HashSet<Vector2Int>();
-        foreach (var area in Rooms.Concat(Ways)) foreach (var p in area.allPositionsWithin) floor.Add(p);
+        foreach (var area in areas) foreach (var p in area.allPositionsWithin) floor.Add(p);
         var low = new HashSet<Vector2Int>(floor.Select(p => p + Vector2Int.up).Where(p => !floor.Contains(p)));                      // brick, on the floor
         var high = new HashSet<Vector2Int>(low.Select(p => p + Vector2Int.up).Where(p => !floor.Contains(p) && !low.Contains(p)));    // brick with the wall's top edge
         bool Floor(int x, int y) => floor.Contains(new Vector2Int(x, y));
         bool Open(int x, int y) { var p = new Vector2Int(x, y); return floor.Contains(p) || low.Contains(p) || high.Contains(p); }
 
         foreach (var p in floor) ground.SetTile((Vector3Int)p, FloorTile(p, floor));
-        foreach (var at in BrokenFloor)
+        foreach (var at in broken)
             for (int i = 0; i < 4; i++) ground.SetTile(new Vector3Int(at.x + i % 2, at.y + i / 2), Sheet((2 + i % 2, 5 - i / 2)));
 
         var around = new HashSet<Vector2Int>();
@@ -148,7 +152,8 @@ public static class DungeonBuilder
         if (holes > 0) Debug.LogError($"[Dungeon] The collision has {holes} holes.");
 
         // Black behind everything, not touched by torchlight.
-        Dark(world, new Vector2(18f, 20f), new Vector2(120f, 100f), -200);
+        Vector2 low0 = new(areas.Min(a => a.xMin), areas.Min(a => a.yMin)), high0 = new(areas.Max(a => a.xMax), areas.Max(a => a.yMax));
+        Dark(world, (low0 + high0) / 2f, high0 - low0 + new Vector2(66f, 56f), -200);
     }
 
     static void Dark(Transform world, Vector2 at, Vector2 size, int order)
@@ -226,7 +231,7 @@ public static class DungeonBuilder
     static readonly Dictionary<string, Sprite[]> pictures = new();
 
     /// <summary>One picture of a file in our dungeon art, cut into columns and rows; they are counted from the top left.</summary>
-    static Sprite Picture(string file, int columns = 1, int rows = 1, int index = 0, SpriteAlignment stands = SpriteAlignment.BottomCenter) =>
+    internal static Sprite Picture(string file, int columns = 1, int rows = 1, int index = 0, SpriteAlignment stands = SpriteAlignment.BottomCenter) =>
         Pictures(file, columns, rows, stands)[index];
 
     static Sprite[] Pictures(string file, int columns = 1, int rows = 1, SpriteAlignment stands = SpriteAlignment.BottomCenter)
@@ -269,7 +274,7 @@ public static class DungeonBuilder
     static readonly Vector2 Crystals = new(24.4f, 14.9f);
 
     // Each fire starts at its own picture, or they would all move alike.
-    static void Burning(SpriteRenderer fire, string art)
+    internal static void Burning(SpriteRenderer fire, string art)
     {
         var loop = fire.gameObject.AddComponent<SpriteLoop>();
         loop.frames = Pictures(art, 8);
@@ -285,7 +290,7 @@ public static class DungeonBuilder
         new(29.5f, 42.8f), new(33.5f, 42.8f), new(38.5f, 42.8f), new(42.5f, 42.8f),
     };
 
-    static SpriteRenderer Flat(Transform parent, string name, Sprite sprite, Vector2 at, int order)
+    internal static SpriteRenderer Flat(Transform parent, string name, Sprite sprite, Vector2 at, int order)
     {
         var r = new GameObject(name).AddComponent<SpriteRenderer>();
         r.transform.SetParent(parent, false);
@@ -296,7 +301,7 @@ public static class DungeonBuilder
     }
 
     // The root sits at the prop's feet, so the hero walks behind and in front of it.
-    static SpriteRenderer Solid(Transform parent, string name, Sprite sprite, Vector2 feet, Vector2 collider)
+    internal static SpriteRenderer Solid(Transform parent, string name, Sprite sprite, Vector2 feet, Vector2 collider)
     {
         var root = new GameObject(name);
         root.transform.SetParent(parent, false);
@@ -308,7 +313,7 @@ public static class DungeonBuilder
     }
 
     /// <summary>A sprite standing on this object's position, sorted by it.</summary>
-    static SpriteRenderer Standing(GameObject root, Sprite sprite)
+    internal static SpriteRenderer Standing(GameObject root, Sprite sprite)
     {
         var group = root.AddComponent<SortingGroup>();
         group.sortingLayerName = "Players";
@@ -467,7 +472,7 @@ public static class DungeonBuilder
 
     // ------------------------------------------------------------ light
 
-    static void BuildLights(Transform parent)
+    internal static DungeonLook BuildLights(Transform parent, Vector2[] torches, Vector2[] bowls, params (string name, Vector2 at, float intensity, float radius)[] cold)
     {
         // Stone is dim; the hero, enemies and items get more light so they stand out from it.
         string[] stone = { "Default", "Ground", "Ground2" };
@@ -477,15 +482,10 @@ public static class DungeonBuilder
         look.stone = Global(parent, "Stone light", StoneLight, SortingLayer.layers.Where(l => stone.Contains(l.name)));
         look.things = Global(parent, "Things light", ThingLight, SortingLayer.layers.Where(l => !stone.Contains(l.name)));
         // In front of the wall, so the pool lies on the floor.
-        look.torches = Torches.Select(at => at + Vector2.down * 0.9f).Concat(Bowls.Select(at => at + Vector2.up * 0.6f))
+        look.torches = torches.Select(at => at + Vector2.down * 0.9f).Concat(bowls.Select(at => at + Vector2.up * 0.6f))
             .Select(at => Point(parent, "Torchlight", at, Torchlight, 1.2f, 5.5f)).ToArray();
-        look.coldLamps = new[]
-        {
-            Point(parent, "Altar light", Altar, AltarLight, 0.55f, 4.5f),
-            Point(parent, "Boss door light", new Vector2(BossDoor.center.x, BossDoor.y + 0.5f), AltarLight, 0.4f, 5f), // faint: something is behind it
-            Point(parent, "Crystal light", Crystals + Vector2.up * 0.4f, AltarLight, 0.8f, 1.8f),
-        };
-        look.dust = Torches.Select(at => Dust(parent, at + Vector2.down * 1.2f)).ToArray();
+        look.coldLamps = cold.Select(c => Point(parent, c.name, c.at, AltarLight, c.intensity, c.radius)).ToArray();
+        look.dust = torches.Select(at => Dust(parent, at + Vector2.down * 1.2f)).ToArray();
 
         var scene = parent.gameObject.scene.GetRootGameObjects().Where(g => g.name is "DungeonProps" or "DungeonThings").ToList();
         bool Burns(SpriteRenderer r) => r.GetComponent<SpriteLoop>() != null && r.GetComponentInParent<ItemPickup>() == null;
@@ -499,6 +499,7 @@ public static class DungeonBuilder
         look.contact.SetColor("_Dim", Color.white); // black, not tinted: a dark tint turns purple on this floor
         foreach (var r in look.props.Concat(look.flames.Where(f => f.GetComponentInParent<SortingGroup>() != null))) FootShadow(parent, r, look.contact);
         look.plain = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
+        return look;
     }
 
     /// <summary>The dark spot under a thing that stands, shaped after its own base: it lies under it and looks out a few pixels all round.</summary>

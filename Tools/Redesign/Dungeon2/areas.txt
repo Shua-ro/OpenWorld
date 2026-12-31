@@ -1,0 +1,122 @@
+# Made by plan.py, read by RankDungeonBuilder.cs. Kind, name, then the floor tiles: x and y of the lower left and the upper right one.
+room|Entrance|33 0 41 5
+room|Fork|17 1 24 6
+room|Bend SW|16 15 23 20
+room|Well W|0 13 8 19
+room|Long W|1 29 6 37
+room|Pillars NW|2 46 11 52
+room|Turn NW|18 43 24 48
+room|North 1|17 59 25 64
+room|North 2|35 61 42 66
+room|North 3|52 58 60 64
+room|Turn NE|68 61 75 66
+room|Inner NE|66 45 74 51
+room|Hall E|83 42 92 49
+room|East|86 27 92 32
+room|Bend SE|83 11 91 17
+room|Inner SE|67 14 74 19
+room|South E|66 0 74 5
+room|Last turn|51 0 58 4
+room|Safe|41 14 49 18
+room|BOSS|34 26 53 36
+side|Side SW|1 1 7 5
+side|Cell SW|-10 14 -6 17
+side|Inner W|15 29 21 34
+side|Inner W2|17 38 20 39
+side|Corner NW|2 60 8 65
+side|Inner N|33 49 40 54
+side|Inner N2|50 46 56 51
+side|Cell N|37 73 41 76
+side|Cell N2|19 71 23 74
+side|Corner NE|83 62 90 67
+side|Cell NE|97 59 101 62
+side|Cell E|98 41 103 44
+side|Inner E|67 30 74 35
+side|Inner E2|66 23 69 25
+side|Far E|98 26 103 31
+side|Corner SE|84 0 91 4
+side|Cell SE|98 13 102 17
+side|Cell S|26 12 29 15
+side|Inner S|33 12 37 16
+side|Inner W3|27 30 31 34
+side|Cell NW|-9 47 -5 51
+side|Inner E3|57 33 61 36
+side|Cell N3|57 70 61 73
+way|Entrance > Fork|25 4 29 6
+way|Entrance > Fork|27 3 29 3
+way|Entrance > Fork|27 0 32 2
+way|Fork > Bend SW|17 7 19 14
+way|Bend SW > Well W|9 13 13 15
+way|Bend SW > Well W|11 16 13 17
+way|Bend SW > Well W|11 18 15 20
+way|Well W > Long W|6 20 8 22
+way|Well W > Long W|1 23 8 25
+way|Well W > Long W|1 26 3 28
+way|Long W > Pillars NW|2 38 4 45
+way|Pillars NW > Turn NW|12 46 17 48
+way|Turn NW > North 1|22 49 24 51
+way|Turn NW > North 1|17 52 24 54
+way|Turn NW > North 1|17 55 19 58
+way|North 1 > North 2|26 59 31 61
+way|North 1 > North 2|29 62 31 63
+way|North 1 > North 2|29 64 34 66
+way|North 2 > North 3|43 64 48 66
+way|North 2 > North 3|46 61 48 63
+way|North 2 > North 3|46 58 51 60
+way|North 3 > Turn NE|61 58 65 60
+way|North 3 > Turn NE|63 61 65 63
+way|North 3 > Turn NE|63 64 67 66
+way|Turn NE > Inner NE|67 52 69 54
+way|Turn NE > Inner NE|67 55 75 57
+way|Turn NE > Inner NE|73 58 75 60
+way|Inner NE > Hall E|75 49 79 51
+way|Inner NE > Hall E|77 45 79 48
+way|Inner NE > Hall E|77 42 82 44
+way|Hall E > East|90 33 92 35
+way|Hall E > East|84 36 92 38
+way|Hall E > East|84 39 86 41
+way|East > Bend SE|83 18 85 20
+way|East > Bend SE|83 21 92 23
+way|East > Bend SE|90 24 92 26
+way|Bend SE > Inner SE|75 17 79 19
+way|Bend SE > Inner SE|77 14 79 16
+way|Bend SE > Inner SE|77 11 82 13
+way|Inner SE > South E|67 6 69 13
+way|South E > Last turn|59 0 63 2
+way|South E > Last turn|61 3 65 5
+way|Last turn > Safe|51 5 53 7
+way|Last turn > Safe|42 8 53 10
+way|Last turn > Safe|42 11 44 13
+way|Fork > Side SW|8 3 13 5
+way|Fork > Side SW|11 1 16 3
+way|Bend SW > Inner W|17 21 19 28
+way|Inner W > Inner W2|17 35 19 37
+way|Pillars NW > Corner NW|2 53 4 59
+way|North 1 > Cell N2|19 65 21 70
+way|North 2 > Inner N|35 55 37 60
+way|Inner N > Inner N2|41 52 46 54
+way|Inner N > Inner N2|44 49 46 51
+way|Inner N > Inner N2|44 46 49 48
+way|Turn NE > Corner NE|76 62 80 64
+way|Turn NE > Corner NE|78 65 82 67
+way|Hall E > Cell NE|83 50 85 52
+way|Hall E > Cell NE|83 53 99 55
+way|Hall E > Cell NE|97 56 99 58
+way|Hall E > Cell E|93 42 97 44
+way|Inner NE > Inner E|72 36 74 38
+way|Inner NE > Inner E|66 39 74 41
+way|Inner NE > Inner E|66 42 68 44
+way|Inner E > Inner E2|67 26 69 29
+way|East > Far E|93 28 97 30
+way|Bend SE > Corner SE|84 5 86 10
+way|Bend SE > Cell SE|92 13 97 15
+way|Entrance > Inner S|33 6 35 11
+way|Inner S > Cell S|30 13 32 15
+way|Inner W > Inner W3|22 30 26 32
+way|Pillars NW > Cell NW|-4 47 1 49
+way|Inner E > Inner E3|62 33 66 35
+way|North 3 > Cell N3|57 65 59 69
+way|Well W > Cell SW|-5 14 -1 16
+way|North 2 > Cell N|37 67 39 72
+way|Safe > door|42 19 45 23
+door|Boss door|42 24 45 25

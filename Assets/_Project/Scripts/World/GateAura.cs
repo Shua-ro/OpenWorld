@@ -13,6 +13,7 @@ public class GateAura : MonoBehaviour
     [Serializable] public struct Stone { public Vector2 at; public float height, phase; public SpriteRenderer body, shadow; }
     [Serializable] public struct Watcher { public SpriteRenderer body, rim; }
 
+    [Tooltip("Empty = in a dungeon, where it is always dark.")]
     public Town town;
     public SpriteRenderer portal, dim, lightRings, mist;
     public SpriteRenderer[] joints;  // near, middle, far
@@ -60,7 +61,7 @@ public class GateAura : MonoBehaviour
         Vector2 away = lens.transform.position - transform.position;
         bool seen = Mathf.Abs(away.x) < lens.orthographicSize * lens.aspect + Reach && Mathf.Abs(away.y) < lens.orthographicSize + Reach;
         bool high = GameSettings.HighGraphics;
-        float dark = town.Dark;
+        float dark = town != null ? town.Dark : 1f;
         if (moving.activeSelf != (seen && high)) moving.SetActive(seen && high);
         if (!seen) return;
 

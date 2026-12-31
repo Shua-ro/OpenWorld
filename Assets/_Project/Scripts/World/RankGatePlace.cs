@@ -6,7 +6,7 @@ using UnityEngine;
 /// <summary>
 /// The gate place. The arrival (Ride_To_The_Gate_Script.md): he is the last one in the saddle and gets down badly, Elda gives everybody a role
 /// (Talks/RankUnconfirmed/RankUnconfirmed_4), Bram and Tilly go into the gate and she waits at its edge. There "Rank Unconfirmed" ends for now:
-/// the gate does not take him in yet. Elda and the horses are there until he has been back in town. The gate's cold light lies on his edge
+/// ClosedGate lets him into the dungeon behind it (zone ERankGate), where no story waits yet. Elda and the horses are there until he has been back in town. The gate's cold light lies on his edge
 /// while he stands at his place.
 /// </summary>
 [DefaultExecutionOrder(50)] // after GateAura, which colours the three every frame

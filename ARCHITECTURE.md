@@ -27,7 +27,7 @@ Two scenes are always loaded. On top of them sits exactly one **zone**, and trav
 |---|---|
 | Bootstrap | Always loaded. The player, the camera, the event system, the title pages (`TitleScreen`), the pause menu and settings (`GameMenu`), and `Zones`, which swaps zones. |
 | UI | Always loaded. Bag, hotbar, HUD, skill tree, dialogue, respawn screen. |
-| WorldMap, Village, EldaShop, ArmourShop, DGrade | Zones. Only their own ground, props, enemies, light and spawn point. |
+| WorldMap, Village, EldaShop, ArmourShop, DGrade, ERankGate | Zones. Only their own ground, props, enemies, light and spawn point. |
 
 - `Core/Zones.cs` does the travelling: `Zones.Travel("Village", "Waypoint_ToRoad")` fades out, unloads the old zone, loads the new one and puts the player at that waypoint (or at the zone's spawn point).
 - Because the player and the UI never unload, items, level, stats, skills and health carry over by themselves.
@@ -407,6 +407,8 @@ Built by **Tools > OpenWorld > Ashford > Build Rank Unconfirmed** (`Editor/RankB
 - **Saved** as `SaveData.portal`, only while he is in town with a way back. Rooms (`Is Room`) belong to the town.
 - **The big tip after Old Gulper** (`TownPortal.HomeTip`): from the purple cap until he has opened a portal once or left the dungeon (flag `Tip_PortalHome`), a big tip over his head (`TipBox.ShowNear`), a glow on `PortalButton` and the key in the quest line (`QuestTracker.StepText`). Not for someone who has opened a portal before.
 - **Pictures:** `Tools/Town_Portal/portal.py`. A doorway, never an oval with a swirl: those are dungeon gates.
+
+**The E Rank dungeon (`ERankGate`)** is built by **Tools > OpenWorld > World Kit > 11. Build E Rank Dungeon** (`Editor/RankDungeonBuilder.cs`). Its floor plan is `Tools/Redesign/Dungeon2/plan.py`, which checks itself and writes `areas.txt` for the builder. Reached only through its gate, so its place has `Off Map` on.
 
 **The first dungeon (`DGrade`)** is built by **Tools > OpenWorld > World Kit > 10. Build First Dungeon** (`Editor/DungeonBuilder.cs`) from a list of rooms: floor, walls, collision, torches, slimes, chest, potions and the boss. Each placed potion has a `onceId`: picked up once, it is gone for good in that save. Running it again replaces everything in the scene, including changes made by hand. The boss room at the top has no pillars on purpose: the boss rushes from wall to wall.
 - **Layout:** "A2, the bends" (drawing and checks: `Tools/Redesign/Dungeon/layouts.py`). Rooms and ways are named areas at the top of the builder.

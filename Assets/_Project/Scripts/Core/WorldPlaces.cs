@@ -16,7 +16,7 @@ public static class WorldPlaces
     /// <summary>With the rooms.</summary>
     public static PlaceData[] Files => files ??= Resources.LoadAll<PlaceData>("Places").OrderBy(p => p.order).ThenBy(p => p.name, StringComparer.Ordinal).ToArray();
     /// <summary>What is on the map.</summary>
-    public static PlaceData[] All => onMap ??= Files.Where(p => !p.isRoom).ToArray();
+    public static PlaceData[] All => onMap ??= Files.Where(p => !p.isRoom && !p.offMap).ToArray();
 
     /// <summary>Reads the files again (Play starts, or a file was added in the editor).</summary>
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

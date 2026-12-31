@@ -488,3 +488,13 @@ Checked when built (points set by code): one talk of the day, +10, the window af
 - [ ] Buy and sell at 200, 600 and 1000 points: the money is right, no heart line where the price stays (F stone)
 - [ ] The price box when switching between things with and without the heart line, and at Bertram: nothing has moved
 - [ ] Talking to her while a new notice hangs in the shop
+
+## The E Rank dungeon (card 69, `Tools/Redesign/Dungeon2/Plan.png`)
+Checked when built: in and out through the gate with F, every room walked to by a script, map fog at the start, Check Content. By hand:
+- [ ] Walk from the gate to the boss room with the keys, and once in Mouse mode; a click on the gate goes in and out
+- [ ] The whole map after exploring: only explored rooms show, the boss door shows when he stands before it
+- [ ] Save and load inside: he is at the same place
+- [ ] The town portal from inside and back: explored rooms stay on the map
+- [ ] Die inside (by code): he comes back at the gate
+- [ ] Low graphics; frame rate in the long rooms
+- [ ] The quest "Enter the gate" stays open after he went in (its story part is not written)
