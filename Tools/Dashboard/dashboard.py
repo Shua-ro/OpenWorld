@@ -1,5 +1,5 @@
 """Local dashboard: one HTML page from files on disk (chats, choices waiting). No network, no AI.
-python Tools/Dashboard/dashboard.py          writes dashboard.html beside this file
+python Tools/Dashboard/dashboard.py          writes dashboard.html, chats.html and choices.html beside this file
 python Tools/Dashboard/dashboard.py --open   writes it and opens it"""
 import base64, glob, html, json, os, pathlib, sys
 from datetime import datetime, timedelta, timezone
@@ -129,24 +129,25 @@ def chats_html():
     kpis = ''.join(f'<section class="card kpi col-4"><p class="label">{name}</p><p class="value">{value}</p></section>'
                    for name, value in (('Left this week', f'{max(100 - week, 0):.0f}%'), ('Used today', f'{today:.1f}%'),
                                        ('Chats open', len(rows))))
-    return (f'<div class="grid" id="usage"><section class="card hero col-7"><p class="label">This week\'s usage</p>'
+    return (f'<div class="grid"><section class="card hero col-7"><p class="label">This week\'s usage</p>'
             f'<p class="big-value">{week:.0f}%</p><p class="label">of the weekly limit, resets {end.astimezone():%a %d %H:%M}</p>'
             f'<u><s style="width:{min(week, 100):.0f}%"></s></u><p class="n">Estimate from this PC\'s logs only; other devices are not counted.</p></section>'
             f'<section class="card col-5"><h2>Today against a day</h2><div class="gauge" style="--p:{min(day, 100):.0f}">'
             f'<div><b>{day:.0f}%</b><span>of a day\'s share</span></div></div>'
             f'<p class="n">A day\'s share is {DAY_SHARE:.1f}% of the week (100 / 7).</p></section>{kpis}'
-            '<section class="card col-12" id="chats"><h2>Chats</h2><p class="n">Week and Today are percent of the weekly limit. '
+            '</div>',
+            '<div class="grid"><section class="card col-12"><p class="n">Week and Today are percent of the weekly limit. '
             'Size is the context at the last reply. Only chats still open in the app are listed.</p>'
             f'<table><tr><th>Chat</th><th>Project</th><th>Last activity</th><th>Size</th><th>Week</th><th>Today</th></tr>{body}</table></section></div>')
 
 # The look follows the user's villa app (C:/Projects/villa-cornitz-app, tokens.css): icon rail, forest green and sand, bento cards.
 FONT = 'C:/Projects/villa-cornitz-app/src/fonts/Geist-Variable.woff2'  # used if there
-STYLE = '''*{box-sizing:border-box}html{scroll-behavior:smooth}
+STYLE = '''*{box-sizing:border-box}
 body{margin:0;font:400 15px/1.5 "Geist","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;background:#f2f4ef;color:#16211a}
 .app{display:grid;grid-template-columns:76px 1fr;min-height:100vh}
 aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 0;background:#fff;box-shadow:0 1px 2px rgba(22,33,26,.04)}
 aside a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;color:#5b6a60}
-aside a:hover{background:#edf1ea;color:#16211a}aside a:first-of-type{background:#1f4d36;color:#fff}
+aside a:hover{background:#edf1ea;color:#16211a}aside a[aria-current]{background:#1f4d36;color:#fff}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 main{padding:32px;width:100%;max-width:1200px;margin:0 auto}a{color:#1f4d36}h1{margin:0;font-size:2rem;font-weight:600}h2{margin:0 0 4px;font-size:1.125rem;font-weight:600}h3{margin:0;font-size:1rem}
 .n,.label{color:#5b6a60;font-size:.875rem;margin:4px 0}
@@ -163,8 +164,14 @@ section section{background:#edf1ea;border-radius:14px;padding:14px 18px;margin:1
 textarea{width:100%;height:120px;display:none}button{font:inherit;font-weight:600;background:#1f4d36;color:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
 @media(max-width:800px){.col-4,.col-5,.col-7{grid-column:span 12}}'''
 
-def icon(href, label, shape):
-    return f'<a href="#{href}" title="{label}" aria-label="{label}"><svg viewBox="0 0 24 24">{shape}</svg></a>'
+def icon(page, label, shape, here):
+    now = ' aria-current="page"' if page == here else ''
+    return f'<a href="{page}" title="{label}" aria-label="{label}"{now}><svg viewBox="0 0 24 24">{shape}</svg></a>'
+
+PAGES = (('dashboard.html', 'Overview', '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>'
+          '<rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'),
+         ('chats.html', 'Chats', '<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4A8 8 0 1 1 21 12z"/>'),
+         ('choices.html', 'Choices', '<path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>'))
 
 def font_css():
     try:
@@ -173,15 +180,17 @@ def font_css():
     return f'@font-face{{font-family:Geist;src:url(data:font/woff2;base64,{data}) format("woff2");font-weight:100 900}}'
 
 def main():
-    nav = (icon('usage', 'Usage', '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>'
-                '<rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>')
-           + icon('chats', 'Chats', '<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4A8 8 0 1 1 21 12z"/>')
-           + icon('choices', 'Choices', '<path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>'))
-    page = (f'<!DOCTYPE html><meta charset="utf-8"><title>OpenWorld dashboard</title><style>{font_css()}{STYLE}</style>'
-            f'<div class="app"><aside>{nav}</aside><main><h1>Overview</h1>'
-            f'<p class="n">OpenWorld, made {datetime.now():%d %b %H:%M}. Open Dashboard.cmd again to refresh.</p>'
-            + chats_html() + f'<section class="card" id="choices">{choices_html()}</section></main></div><script>{SCRIPT}</script>')
-    with open(OUT, 'w', encoding='utf-8') as fh: fh.write(page)
+    overview, table = chats_html()
+    bodies = (overview, table, f'<div class="grid"><section class="card col-12">{choices_html()}</section></div>'
+              f'<script>{SCRIPT}</script>')
+    style = font_css() + STYLE
+    for (page, title, _), body in zip(PAGES, bodies):
+        nav = ''.join(icon(*p, page) for p in PAGES)
+        with open(os.path.join(HERE, page), 'w', encoding='utf-8') as fh:
+            fh.write(f'<!DOCTYPE html><meta charset="utf-8"><title>{title} - OpenWorld dashboard</title><style>{style}</style>'
+                     f'<div class="app"><aside>{nav}</aside><main><h1>{title}</h1>'
+                     f'<p class="n">OpenWorld, made {datetime.now():%d %b %H:%M}. Open Dashboard.cmd again to refresh.</p>'
+                     f'{body}</main></div>')
     print(OUT)
     if '--open' in sys.argv: os.startfile(OUT)
 
