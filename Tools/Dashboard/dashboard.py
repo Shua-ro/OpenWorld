@@ -62,6 +62,18 @@ SCRIPT = '''function copyPicks(){
 }
 document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>a!==e.target&&a.pause()),true)'''
 
+def open_chats():
+    """Log names of the chats the desktop app lists as not archived; None if it has no records here."""
+    found, out = False, set()
+    for base in (os.environ.get('LOCALAPPDATA', '') + '/Claude-Data/*', os.environ.get('APPDATA', '') + '/Claude*'):
+        for f in glob.glob(base + '/claude-code-sessions/*/*/local_*.json'):
+            try:
+                with open(f, encoding='utf-8') as fh: d = json.load(fh)
+            except (OSError, ValueError): continue
+            found = True
+            if not d.get('isArchived'): out.add(d.get('cliSessionId'))
+    return out if found else None
+
 def chats():
     now = datetime.now(timezone.utc)
     end = RESET + timedelta(weeks=-(-(now - RESET) // timedelta(weeks=1)))
@@ -92,20 +104,23 @@ def chats():
                     w = next((v for k, v in WEIGHT.items() if k in (m.get('model') or '')), 1.0)
                     c['msgs'][m.get('id')] = w * (i + 1.25 * (n - h) + 2 * h + .05 * r + 5 * o)
         if main: c['title'] = title
-    rows = [(c['last'], c['title'] or k[1][:8], k[0].split('-Projects-')[-1][:30], c['size'], sum(c['msgs'].values()))
+    rows = [(c['last'], c['title'] or k[1][:8], k[0].split('-Projects-')[-1][:30], c['size'], sum(c['msgs'].values()), k[1])
             for k, c in out.items() if c['last'] and c['last'] >= start]
     return sorted(rows, reverse=True), start, end
 
 def chats_html():
     rows, start, end = chats()
-    total = sum(r[4] for r in rows) or 1
+    total = sum(r[4] for r in rows) or 1  # hidden chats still count as used
+    keep = open_chats()
+    if keep is not None: rows = [r for r in rows if r[5] in keep]
     top = max((r[4] for r in rows), default=0) or 1
     body = ''.join(f'<tr><td>{e(title)}</td><td>{e(proj)}</td><td>{last.astimezone():%a %d %H:%M}</td>'
                    f'<td class="{"big" if size > 200_000 else ""}">{size // 1000}k</td>'
                    f'<td><i style="width:{80 * use / top:.0f}px"></i>{100 * use / total:.1f}%</td></tr>'
-                   for last, title, proj, size, use in rows)
+                   for last, title, proj, size, use, _ in rows)
     return (f'<h2>Chats</h2><p class="n">Week {start.astimezone():%d %b %H:%M} to {end.astimezone():%d %b %H:%M}. '
-            'Usage is each chat\'s share of what this PC used, not of the weekly limit. Size is the context at the last reply.</p>'
+            'Usage is each chat\'s share of what this PC used, not of the weekly limit. Size is the context at the last reply. '
+            'Only chats still open in the app are listed: no archived or cleared ones.</p>'
             f'<table><tr><th>Chat</th><th>Project</th><th>Last activity</th><th>Size</th><th>Usage</th></tr>{body}</table>')
 
 STYLE = '''body{font:15px/1.4 sans-serif;max-width:980px;margin:24px auto;padding:0 16px;background:#14141a;color:#eee}
