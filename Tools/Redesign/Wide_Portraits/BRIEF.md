@@ -59,3 +59,22 @@ Asked by the user (2027-01-02, through the Orchestrator): "we need a tweak on th
 - Colours: the person's 44; from the collar down also 20 from the old portrait (steel, leather, apron). A screenshot of Flow shows Display P3 colours; the script can turn them back to sRGB (flag in `BODY`, off for the downloads).
 - Tilly's shield from the old portrait is left out, so that her armour shows. Bertram's wide shoulder touches the frame.
 - **The bodies are the originals** (`source/body_town/<body>.jpg`, 1024x1024), downloaded from Flow on 2027-01-02 with the user's yes. Final art. The look is the approved one, with cleaner edges.
+
+## The hero in his hoodie (16 drawn, NOT approved yet)
+User (2027-01-02, through the Orchestrator): "make him a wide hoodie version". For talks BEFORE the armour scene; after it his cape set stays (`../Hero_Cape/final/`).
+
+- `cut/hoodie/<name>.png`: 16 faces, 96x96, shown at 3 screen pixels. `Hoodie_All_16.png`: all. `Hoodie_In_The_Box.png`: in the talk box with Elda, Bram, Tilly and Bertram (lines made up). Made by `hoodie_wide.py`.
+- His approved close-ups (`../Hero_Portraits/final_B/`) lie on top unchanged: 0 changed pixels in 15. **`scared` is the exception:** face, hair and neck are unchanged, but his old hood stood higher than on the body and stuck out, so the cloth beside face and neck comes from the drawing.
+- Five bodies (`source/body_hoodie/`), head and body face the same way:
+
+| Body | Faces |
+|---|---|
+| front | resolute, sorrow, stunned, proud, frozen_smile |
+| right | serious, deadpan, puzzled, shocked, confused |
+| tilt (right, head a little tilted) | half_smile, uneasy, tired |
+| scared (right, blue skin) | scared |
+| left | wonder, awkward |
+
+- Flow as above, same project, 0 credits. Two pictures per body: the close-up on green (`source/Guide_Hoodie_h*.png`) and the clothes (the classic hoodie picture, later a finished body so that the hoodie stays the same).
+- **The bodies are screen reads (606x606).** After the yes: ask the user, download the 5 originals, measure the grid again, rebuild.
+- Not tested: Unity, the evening look, smaller screens.
