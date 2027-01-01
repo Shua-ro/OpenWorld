@@ -1,6 +1,6 @@
 """Local dashboard: one HTML page from files on disk (chats, choices waiting). No network, no AI.
 python Tools/Dashboard/dashboard.py          writes dashboard.html and choices.html beside this file
-python Tools/Dashboard/dashboard.py --watch  rewrites them every minute until the window is closed
+python Tools/Dashboard/dashboard.py --watch  rewrites them about every 20 seconds until the window is closed
 python Tools/Dashboard/dashboard.py --open   writes it and opens it"""
 import base64, glob, html, importlib.util, json, math, os, pathlib, platform, re, sys, time
 from datetime import datetime, timedelta, timezone
