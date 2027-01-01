@@ -749,9 +749,11 @@ Brief: `Tools/Redesign/Hero_Cape/BRIEF.md`, `DECISIONS.md`; portraits: `Tools/Re
 - [ ] Walk, dash, swing in all four directions, drink a potion and die with the cape; at night and in a dungeon
 - [ ] Take the cape off and on, drag it, sell it (0) and break it down (refused, with the reason); the Stats and Craft tabs; the look stays when he takes it off: is that right for the player?
 - [ ] The Bonds page after watching and after skipping ("Listened to her at the counter"); "Don't show this again"; a save where the ride was skipped
-- [ ] Every face of the four town people in its own scene, at the inn, in Bertram's shop and in the gate; before the armour scene his close-up stands beside their wide ones: is that all right?
+- [ ] Every face of the four town people in its own scene, at the inn, in Bertram's shop and in the gate
+- [ ] His 16 wide hoodie faces in their own scenes, from waking up in the clearing to the gate (seen: a plain one at the inn, `proud` with its stars in the hoodie and in the cape); the change to the cape in the middle of the armour scene; subtitles with his face
+- [ ] Elda's wide faces in their own scenes, from the start of the game (seen: `unimpressed`, `sad`, `armour_quiet`); her silent look in `Ashford_11` (`hidden_turned`) has no wide picture and shows `hidden_back`: does it fit?
 - [ ] Save and load after the scene; close the game in the middle of it: it starts again, he wears his old things
-- [ ] Other talks after it with Elda and with the town people: the two kinds of portraits beside each other, a face that is not drawn wide
+- [ ] Other talks after it with Elda and with the town people; the Classic setting in all of them
 - [ ] Open the bag, trade and talk to Elda while the tip about the full bag is up; leave the shop with the tip up
 - [ ] By ear: the bell, the buckle, the door; the dream at other window sizes
 - [ ] The Inventory UI built again from nothing: the cape's slot is there and not over the basic attack
