@@ -43,6 +43,9 @@ public static class SlimeTypesBuilder
         new Kind { name = "slime_splitter", sheet = "Splitter", columns = 2, life = 250, exp = 30, touch = 20, speed = 0.7f, script = typeof(SlimeSplit),
             solid = new Vector2(1f, 0f), box = new Vector2(1.1f, 0f), note = "Card 79, script SlimeSplit: two slime_split_small come out of it. Touch Damage: its touch.",
             fill = (moves, colour) => ((SlimeSplit)moves).small = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "slime_split_small" + Tail(colour) + ".prefab") },
+        new Kind { name = "slime_sticky", sheet = "Sticky", columns = 2, life = 90, exp = 25, touch = 10, speed = 1.6f, script = typeof(SlimeTrail),
+            note = "Card 79, script SlimeTrail: its spots slow the hero and never hurt. Touch Damage: its touch.",
+            fill = (moves, colour) => ((SlimeTrail)moves).spots = Sprites(Art + "Slime_Trail_" + colour + ".png") },
     };
 
     [MenuItem("Tools/OpenWorld/Build Slime Types")]
@@ -71,6 +74,7 @@ public static class SlimeTypesBuilder
                 Life_(Life + "Slime_" + kind.sheet + "_" + colour + "_Life.png", colour);
             }
             Slice(Art + "Slime_Spit_" + colour + ".png", 2, 1, 12, 12);
+            Slice(Art + "Slime_Trail_" + colour + ".png", 3, 1, 16, 8);
             // Nothing used these yet. Cut into whole cells like their breathing sheets, or walking would sit 2 pixels off.
             Slice(Art + "Slime_Small_" + colour + ".png", 2, 4, 32, 32);
         }

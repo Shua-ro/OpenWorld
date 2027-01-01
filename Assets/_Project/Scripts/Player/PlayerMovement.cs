@@ -148,6 +148,10 @@ public class PlayerMovement : MonoBehaviour
 
     /// <summary>Something drags him, in tiles a second (a boss breathing in). A dash ignores it. Whoever sets it takes it back.</summary>
     public Vector2 Pull { get; set; }
+
+    float slowTimes = 1f, slowUntil;
+    /// <summary>He walks this many times as fast for so long (a Sticky's slime). It does not add up.</summary>
+    public void Slow(float times, float seconds) => (slowTimes, slowUntil) = (times, Time.time + seconds);
     Vector2 pulled; // the part of his speed that comes from it
 
     void FixedUpdate()
@@ -193,6 +197,7 @@ public class PlayerMovement : MonoBehaviour
         float speed = Pace;
         if (IsSwinging) speed *= sword.swingMoveMultiplier;
         speed *= SkillSpeed;
+        if (Time.time < slowUntil) speed *= slowTimes;
         if (PlayerStats.Instance != null) speed *= PlayerStats.Instance.MoveSpeed;
         if (StoryScene.Running) speed = ledSpeed;
         else if (StoryScene.Stroll > 0f) speed = StoryScene.Stroll;

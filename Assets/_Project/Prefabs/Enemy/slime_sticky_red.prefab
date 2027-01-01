@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1817765465889833917
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2517336204253540758, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      propertyPath: m_Name
+      value: slime_sticky_red
+      objectReference: {fileID: 0}
+    - target: {fileID: 3436120798165762116, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6519302069313446700, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -10.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6519302069313446700, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 6519302069313446700, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6519302069313446700, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6519302069313446700, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6519302069313446700, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6519302069313446700, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6519302069313446700, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6519302069313446700, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6519302069313446700, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7730084922362343292, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      propertyPath: data
+      value: 
+      objectReference: {fileID: 11400000, guid: e48ffe986d8e2a443b3a27e7ba80f276, type: 2}
+    - target: {fileID: 8995116277414497758, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      propertyPath: 'pauseWhileHit.Array.data[0]'
+      value: 
+      objectReference: {fileID: 4720978907583806353}
+    - target: {fileID: 9052574596780996736, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 8745137118233175910, guid: 9765e57128cfdc2499e53cdc91b4d5f6, type: 3}
+    m_RemovedComponents:
+    - {fileID: 8178403857439164944, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2517336204253540758, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4720978907583806353}
+  m_SourcePrefab: {fileID: 100100000, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+--- !u!1 &4311457770681741867 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2517336204253540758, guid: 34993e29c3798f0468e4aaeed7abbcd5, type: 3}
+  m_PrefabInstance: {fileID: 1817765465889833917}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4720978907583806353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4311457770681741867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d58f66c8f5cc69c438b62d09c22bba0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlimeTrail
+  frames:
+  - {fileID: 8745137118233175910, guid: 9765e57128cfdc2499e53cdc91b4d5f6, type: 3}
+  - {fileID: -369961874629696506, guid: 9765e57128cfdc2499e53cdc91b4d5f6, type: 3}
+  - {fileID: 6136500268028763857, guid: 9765e57128cfdc2499e53cdc91b4d5f6, type: 3}
+  - {fileID: 2451400117263420196, guid: 9765e57128cfdc2499e53cdc91b4d5f6, type: 3}
+  - {fileID: -5844353149853506338, guid: 9765e57128cfdc2499e53cdc91b4d5f6, type: 3}
+  - {fileID: -4821104299021028440, guid: 9765e57128cfdc2499e53cdc91b4d5f6, type: 3}
+  columns: 2
+  stepTime: 0.25
+  spots:
+  - {fileID: 4950697247354349057, guid: c1865f6f3d88b434983c028e479f1724, type: 3}
+  - {fileID: -6579394212484962784, guid: c1865f6f3d88b434983c028e479f1724, type: 3}
+  - {fileID: 8926561277293795019, guid: c1865f6f3d88b434983c028e479f1724, type: 3}
+  ring: 1.8
+  every: 0.4
+  spotTime: 5
+  spotArea: {x: 0.3, y: 0.16}
+  slow: 0.5
