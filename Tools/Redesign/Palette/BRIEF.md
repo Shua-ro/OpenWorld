@@ -22,6 +22,10 @@ Palette: `openworld-64.hex` (also `.gpl`, `palette.png`, made by `make_palette.p
 | Grass / leaves | Grass / Leaves | the same row, 1 darker |
 | Hero, people, enemies, usable things | any row, strongest contrast | same |
 
+**How the light was made:** the light amount is rounded to 5 (soft) or 3 (strong) steps first, then it picks the colour; overlapping lamps were already added together. Hard edges, no glow, no dark corners. Same order as in `../Pixel_Setup/FOR_CARD_87.md`. Exception: in the magic gate picture the light is drawn in the art, so there only the colours were reduced.
+
+**People are at true size:** hero and Elda match their sheets 1 to 1 on the 32 grid (`check_people.py`), also in the older town screenshots.
+
 ## Steps
 1. **Pixel setup first:** `../Pixel_Setup/BRIEF.md`, setup B.
 2. **Test the light in one place** (Ashford, south gate, evening) before any art: 2D lights as Sprite lights with a banded picture (3 or 5 flat rings on the pixel grid, slightly uneven edge) instead of a smooth falloff. Glow and dark corners off in `Look_Day` and `Look_Night`. Compare with the goal picture and **show the user**. Not proven in Unity: a 2D light multiplies colours, it does not change rows, so the evening paving may come out browner than in the goal picture. If so, try a bluer global light before anything else.
