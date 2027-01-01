@@ -26,3 +26,21 @@ place: AshfordGate 8.3 8
 time: clock
 plays: RankGatePlace
 done: RankUnconfirmed_Arrived
+
+== RankUnconfirmed_Boss: He clears the E Rank gate alone. The fight with the Necromancer
+place: ERankGate 45 16
+time: clock
+done: Boss_Necromancer
+flags: RankUnconfirmed_Entered, Boss_Necromancer_StillBeaten
+
+== RankUnconfirmed_After: Elda, Bram and Tilly come into the boss room. Words: After_The_Gate_Script.md
+place: ERankGate 44 30
+time: clock
+plays: RankAfterScene
+done: RankUnconfirmed_Found
+
+== RankUnconfirmed_Leave: Out of the gate. Bram and Tilly ride off, then Elda: "Come to the shop and find out"
+place: AshfordGate 8.3 8
+time: clock
+plays: RankGatePlace
+done: RankUnconfirmed_Done

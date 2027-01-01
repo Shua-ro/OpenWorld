@@ -1,6 +1,6 @@
 # AFTER THE GATE: the scene after the Necromancer, and the quest As in Earned
 
-**LOCKED by the user 2027-01-01. Not built.** The end of Rank Unconfirmed: it plays after the E Rank boss is cleared. Comes after `Ride_To_The_Gate_Script.md`.
+**LOCKED by the user 2027-01-01. Built 2027-01-01 (card 95).** The end of Rank Unconfirmed: it plays after the E Rank boss is cleared. Comes after `Ride_To_The_Gate_Script.md`.
 
 *Necromancer falls apart. Steps at the door. Elda, Bram and Tilly come in.*
 

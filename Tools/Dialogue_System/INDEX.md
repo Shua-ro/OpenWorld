@@ -135,6 +135,17 @@ RankUnconfirmed_4_Rear | You, Elda | 2 |
 RankUnconfirmed_4_Stones | Bram | 1 |
 RankUnconfirmed_4_Edge | Elda, You | 3 |
 
+## RankUnconfirmed_5: The boss room of the E Rank gate. Right after the fight
+RankUnconfirmed_5_Found | Elda, You | 2 |
+RankUnconfirmed_5_Alone | Tilly, You | 2 |
+RankUnconfirmed_5_Bones | Tilly, Elda, Bram, You | 5 |
+
+## RankUnconfirmed_6: Before the magic gate. After the Necromancer
+RankUnconfirmed_6_Colour | Elda, You | 3 |
+RankUnconfirmed_6_Bones | Tilly, You | 3 |
+RankUnconfirmed_6_Post | Bram | 1 |
+RankUnconfirmed_6_Well | Elda, You | 3 |
+
 ## RankUnconfirmed_Gate: Inside the E Rank gate. While he clears it alone
 RankUnconfirmed_Gate_Ask | Tilly, Elda | 3 | subtitle, voiced
 RankUnconfirmed_Gate_Again | Tilly | 1 | subtitle, voiced

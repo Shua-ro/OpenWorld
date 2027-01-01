@@ -1,0 +1,21 @@
+# Out of the gate again, LOCKED: After_The_Gate_Script.md. Then Bram, Tilly and Elda ride off (RankGatePlace)
+place: Before the magic gate
+time: After the Necromancer
+
+== Colour
+Elda armour_quiet: E Rank.
+You deadpan: Like it said.
+Elda armour_quiet: This time.
+
+== Bones
+Tilly calm: My share covers a week of rent. I'm going before something else happens. Bye, Miss Mara. Bye, Bones.
+You puzzled: Bones?
+Tilly proud: You started it.
+
+== Post
+Bram firm: I'm due back at my post. Next time, you wait for me.
+
+== Well
+Elda armour_quiet: You did well.
+You half_smile: Well enough for the helmet?
+Elda armour_smile: Come to the shop and find out.

@@ -37,4 +37,7 @@ PlaceToStay_Bed | He sleeps in his room. The next morning | InnUpstairs, night |
 RankUnconfirmed_Notice | A new notice hangs in Elda's shop. He reads it and accepts | EldaShop, by the clock | RankNoticeScene | - | RankUnconfirmed_Accepted | RankUnconfirmed_Meet
 RankUnconfirmed_Meet | Elda, Bram and Tilly wait before the Castle Gate; then they ride off | Village, by the clock | RankMeetScene | - | RankUnconfirmed_Met | RankUnconfirmed_Ride
 RankUnconfirmed_Ride | The four ride to the gate. Elda promises him a set of armour. Words: Ride_To_The_Gate_Script.md | AshfordRide, by the clock | RankRideScene | - | RankUnconfirmed_Rode | RankUnconfirmed_Arrive
-RankUnconfirmed_Arrive | They get down before the magic gate, Elda gives everybody a role, Bram and Tilly go in | AshfordGate, by the clock | RankGatePlace | - | RankUnconfirmed_Arrived | (end)
+RankUnconfirmed_Arrive | They get down before the magic gate, Elda gives everybody a role, Bram and Tilly go in | AshfordGate, by the clock | RankGatePlace | - | RankUnconfirmed_Arrived | RankUnconfirmed_Boss
+RankUnconfirmed_Boss | He clears the E Rank gate alone. The fight with the Necromancer | ERankGate, by the clock | the player | - | Boss_Necromancer | RankUnconfirmed_After
+RankUnconfirmed_After | Elda, Bram and Tilly come into the boss room. Words: After_The_Gate_Script.md | ERankGate, by the clock | RankAfterScene | - | RankUnconfirmed_Found | RankUnconfirmed_Leave
+RankUnconfirmed_Leave | Out of the gate. Bram and Tilly ride off, then Elda: "Come to the shop and find out" | AshfordGate, by the clock | RankGatePlace | - | RankUnconfirmed_Done | (end)

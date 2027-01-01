@@ -65,7 +65,7 @@ public static class RankDungeonBuilder
         go.transform.position = at;
         var way = go.AddComponent<ClosedGate>();
         (way.prompt, way.zone, way.opensWith) = (prompt, zone, RankStory.Arrived);
-        way.sets = ""; // the quest's step "Enter the gate" belongs to the story part that comes later
+        way.sets = zone == Zone ? RankStory.Entered : "";
     }
 
     static void Place()
@@ -86,6 +86,19 @@ public static class RankDungeonBuilder
         aura.mistBy = 0.25f; // or it lies on the walls
         aura.watchers = new GateAura.Watcher[0];
     }
+
+    // The voices heard while he clears it (card 75): each section from its room on. All before the boss, after him comes RankAfterScene (card 95).
+    static RectInt[] TalkRooms(DungeonPlan of) => new[] { "Entrance", "Bend SW", "Long W", "North 3", "East", "Bend SE", "Inner SE" }.Select(of.Room).ToArray();
+
+    /// <summary>Only the scene after the boss and the rooms of the voices, in the dungeon as it stands (card 95).</summary>
+    internal static void BuildAfterBoss() => MapSorting.InScene(ScenePath, scene =>
+    {
+        var roots = scene.GetRootGameObjects();
+        RankBuilder.AfterBoss(roots.First(g => g.name == "DungeonThings").transform, roots.SelectMany(g => g.GetComponentsInChildren<BossRoom>(true)).First());
+        var talk = roots.SelectMany(g => g.GetComponentsInChildren<RankGateTalk>(true)).First();
+        talk.from = TalkRooms(DungeonPlan.Read(PlanPath, Gate, Spawn));
+        EditorUtility.SetDirty(talk);
+    });
 
     static void Fill()
     {
@@ -125,14 +138,14 @@ public static class RankDungeonBuilder
         SpriteRenderer leaf = DungeonBuilder.Standing(great, DungeonBuilder.Picture("boss_door_open"));
 
         SkeletonBuilder.Place(things, plan);
-        NecromancerBuilder.Place(things, new Rect(boss.x, boss.y, boss.width, boss.height), door, leaf); // after the skeletons: he uses them
+        var fight = NecromancerBuilder.Place(things, new Rect(boss.x, boss.y, boss.width, boss.height), door, leaf); // after the skeletons: he uses them
+        RankBuilder.AfterBoss(things, fight);
 
         var look = DungeonBuilder.BuildLights(new GameObject("DungeonLights").transform, torches.ToArray(), bowls.ToArray(), cold.ToArray());
         look.tint = new Color(0.75f, 1.05f, 1.3f);
         look.torchBy = 0.75f;
 
-        // The voices heard while he clears it (card 75): each section from its room on, the last one after the boss.
-        new GameObject("GateTalk").AddComponent<RankGateTalk>().from = new[] { "Entrance", "Bend SW", "Long W", "North 3", "East" }.Select(plan.Room).ToArray();
+        new GameObject("GateTalk").AddComponent<RankGateTalk>().from = TalkRooms(plan);
 
         new GameObject("SpawnPoint") { tag = "RespawnPoint" }.transform.position = Spawn;
         Debug.Log($"[Dungeon] {torches.Count} torches, {cold.Count} cold lights, {props.childCount} props.");

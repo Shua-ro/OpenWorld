@@ -1,0 +1,18 @@
+# After the Necromancer, LOCKED: After_The_Gate_Script.md. In his room (RankAfterScene)
+place: The boss room of the E Rank gate
+time: Right after the fight
+
+== Found
+Elda armour_quiet: I told you to stay where I could find you.
+You deadpan: You found me.
+
+== Alone
+Tilly surprised: You did that? By yourself?
+You half_smile: He had no body to help him.
+
+== Bones
+Tilly calm: ...Because he's all bones.
+Elda armour_dry: Do not encourage him.
+Bram calm: Good work, lad. Pell would have talked about this all through supper.
+You uneasy: ...Yeah?
+Bram calm: He talked through every supper.

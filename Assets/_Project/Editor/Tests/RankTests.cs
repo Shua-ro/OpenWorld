@@ -78,6 +78,31 @@ public class RankTests
     }
 
     [Test]
+    public void AfterTheBossTheyComeOutAndTheNextQuestBegins()
+    {
+        StoryFlags.Load(StoryStart.SaveBefore(Part("RankUnconfirmed_Boss")).flags);
+        Assert.IsFalse(Part("RankUnconfirmed_After").IsDue);
+        StoryFlags.Set("Boss_Necromancer");
+        Assert.IsTrue(Part("RankUnconfirmed_After").IsDue);
+        StoryFlags.Set(RankStory.Found);
+        Assert.IsTrue(Part("RankUnconfirmed_Leave").IsDue);
+        var quests = UnityEngine.Resources.LoadAll<QuestData>("Quests");
+        Assert.AreEqual(RankStory.Done, quests.Single(q => q.id == "RankUnconfirmed").steps[^1].goals.Single().flag);
+        Assert.AreEqual(RankStory.Done, quests.Single(q => q.id == "AsInEarned").startsWith.Single());
+        StoryFlags.Set(RankStory.Done);
+        Assert.IsFalse(Part("RankUnconfirmed_Leave").IsDue);
+        Assert.IsFalse(RankStory.EldaAtGate || RankStory.EldaWaits, "she has ridden home and trades again");
+    }
+
+    [Test]
+    public void EveryLineAfterTheGateIsTheScripts()
+    {
+        var talks = new[] { "5_Found", "5_Alone", "5_Bones", "6_Colour", "6_Bones", "6_Post", "6_Well" };
+        CollectionAssert.AreEqual(Lines(File.ReadAllText("After_The_Gate_Script.md").Replace("\r", "")).ToList(),
+            talks.SelectMany(t => Talks.Get("RankUnconfirmed_" + t).lines).Select(l => l.text).ToList());
+    }
+
+    [Test]
     public void ListeningOnTheRideCountsForItself()
     {
         string listened = Affinity.ListenedFlag(Affinity.Elda, RankStory.RideCounts), skipped = Affinity.SkippedFlag(Affinity.Elda, RankStory.RideCounts);

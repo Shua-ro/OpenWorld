@@ -4,11 +4,11 @@ using UnityEngine;
 /// <summary>
 /// The voices heard in the E Rank dungeon while he clears it alone (card 75): subtitles with recordings, one section after another
 /// as he gets further in, without stopping play. Each section is heard once (a flag). Running ahead keeps the order. The boss fight
-/// and dying cut the line, which is said again afterwards. Placed by Tools > OpenWorld > World Kit > 11. Build E Rank Dungeon.
+/// and dying cut the line, which is said again afterwards. All are due before the boss: after him comes RankAfterScene. Placed by Tools > OpenWorld > World Kit > 11. Build E Rank Dungeon.
 /// </summary>
 public class RankGateTalk : StoryScene
 {
-    const float Settle = 2f, BetweenSections = 6f, AfterBoss = 5f, AfterClear = 4f, Breath = 0.7f, Beat = 1.3f;
+    const float Settle = 2f, BetweenSections = 6f, AfterClear = 4f, Breath = 0.7f, Beat = 1.3f;
     const string Heard = "Heard_";
 
     static readonly string[] Sections =
@@ -17,13 +17,12 @@ public class RankGateTalk : StoryScene
         "RankUnconfirmed_Gate_Halfway", "RankUnconfirmed_Gate_Deeper", "RankUnconfirmed_Gate_Clear", "RankUnconfirmed_Gate_Harder",
     };
 
-    [Tooltip("For each of the first sections, the room whose entry makes it due. Those after them are due when the boss is beaten.")]
+    [Tooltip("For each section the room whose entry makes it due.")]
     public RectInt[] from = new RectInt[0];
-    public string bossFlag = "Boss_Necromancer";
 
     int reached; // the furthest of these rooms he has stepped into, plus one
 
-    static bool Cut => BossRoom.Fight != null || RespawnManager.IsDying;
+    static bool Cut => BossRoom.Fight != null || RespawnManager.IsDying || Running;
     static bool Free => NothingElse && !Cut && !Subtitle.Showing;
 
     void Update()
@@ -34,19 +33,20 @@ public class RankGateTalk : StoryScene
             if (from[i].Contains(feet)) reached = i + 1;
     }
 
-    bool Due(int section) => section < from.Length ? section < reached : StoryFlags.Has(bossFlag);
+    bool Due(int section) => section < reached;
 
     IEnumerator Start()
     {
+        if (StoryFlags.Has(RankStory.Found)) yield break; // the others are no longer in here
         Talks.Prepare("RankUnconfirmed_Gate");
         for (int s = 0; s < Sections.Length; s++)
         {
             if (StoryFlags.Has(Heard + Sections[s])) continue;
             while (!Due(s)) yield return null;
-            yield return Quiet(s < from.Length ? Settle : s == from.Length ? AfterBoss : AfterClear);
+            yield return Quiet(s == Sections.Length - 1 ? AfterClear : Settle); // "Harder" comes soon after his "...Pell."
             yield return Play(Talks.Get(Sections[s]));
             StoryFlags.Set(Heard + Sections[s]); // only now: left halfway, it is said again
-            if (s < from.Length) yield return Quiet(BetweenSections);
+            if (s < Sections.Length - 2) yield return Quiet(BetweenSections);
         }
     }
 

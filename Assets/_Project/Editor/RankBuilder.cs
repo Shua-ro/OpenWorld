@@ -17,7 +17,7 @@ public static class RankBuilder
     const string Scenes = "Assets/_Project/Scenes/", From = "Tools/Redesign/Rank_Unconfirmed/final/",
         Party = "Assets/_Project/Art/Npc/Party/", Art = "Assets/_Project/Art/World/GatePlace/", Town_ = "Assets/_Project/Art/World/Ashford/",
         LargeNotice = "Assets/_Project/Art/World/EldaShop/Notice_Large.png", Places = "Assets/_Project/Resources/Places/",
-        QuestPath = "Assets/_Project/Resources/Quests/RankUnconfirmed.asset";
+        QuestPath = "Assets/_Project/Resources/Quests/RankUnconfirmed.asset", EarnedPath = "Assets/_Project/Resources/Quests/AsInEarned.asset";
     public const string Zone = "AshfordGate", RideZone = "AshfordRide";
     const string RideFrom = "Tools/Redesign/Ride/final/", RideTo = "Assets/_Project/Art/World/Ride/";
     // The horses of the meeting: they are part of the group and go with it. Name, foot, mirrored.
@@ -96,6 +96,18 @@ public static class RankBuilder
         RidePoints();
         AssetDatabase.SaveAssets();
         Debug.Log("[Ashford] Ride to the gate built.");
+    }
+
+    /// <summary>Only what comes after the boss (card 95): the quests, the gate place and the scene in the boss room.</summary>
+    [MenuItem("Tools/OpenWorld/Ashford/Build After The Gate")]
+    static void BuildAfter()
+    {
+        TownBuilder.Materials();
+        Quest();
+        GateZone();
+        RankDungeonBuilder.BuildAfterBoss();
+        AssetDatabase.SaveAssets();
+        Debug.Log("[Ashford] After the gate built.");
     }
 
     /// <summary>Only the yard in town: the horses' art and the group with them.</summary>
@@ -244,10 +256,21 @@ public static class RankBuilder
             Step("Meet Elda at the gate", RankStory.Met, "PartyElda", "Village"),
             Step("Ride to the gate", RankStory.Rode, "MagicGate", Zone),
             Step("Arrive at the gate", RankStory.Arrived, "MagicGate", Zone),
-            Step("Enter the gate", "RankUnconfirmed_Entered", "MagicGate", Zone), // the next part sets it
+            Step("Enter the gate", RankStory.Entered, "MagicGate", Zone),
+            Step("Clear the gate", RankStory.Done, "", ""), // over when they have ridden off
         };
         if (fresh) AssetDatabase.CreateAsset(quest, QuestPath);
         else EditorUtility.SetDirty(quest);
+
+        // The next one begins there. What happens in the shop is not written yet.
+        var next = AssetDatabase.LoadAssetAtPath<QuestData>(EarnedPath);
+        fresh = next == null;
+        if (fresh) next = ScriptableObject.CreateInstance<QuestData>();
+        (next.id, next.title, next.kind, next.order) = ("AsInEarned", "As in Earned", QuestData.Kind.Main, 50);
+        next.startsWith = new[] { RankStory.Done };
+        next.steps = new[] { Step("Meet Elda at the shop", RankStory.Earned, "Elda", "EldaShop") };
+        if (fresh) AssetDatabase.CreateAsset(next, EarnedPath);
+        else EditorUtility.SetDirty(next);
     }
 
     /// <summary>Elda's points for listening on the ride, as much as for her first evening. Added once; the asset is changed by hand after that.</summary>
@@ -440,11 +463,6 @@ public static class RankBuilder
         lantern.gameObject.SetActive(false);
 
         var story = TownBuilder.Group(root, "Story").gameObject.AddComponent<RankGatePlace>();
-        RankGatePlace.Member Member(Transform who, string walk, string pose) => new()
-        {
-            idle = who.GetComponent<GuardIdle>(), rim = who.Find("Rim").GetComponent<SpriteRenderer>(), walk = Sheet(Party + walk + ".png"),
-            pose = pose == null ? null : One(Party + pose + ".png"),
-        };
         story.elda = Member(elda, "Elda_Armour_Walk", null);
         story.tilly = Member(tilly, "Tilly_Walk", "Tilly_Strap");
         story.bram = Member(bram, "Bram_Walk", "Bram_Sleeve");
@@ -455,9 +473,26 @@ public static class RankBuilder
         // The horses beside the road. He still sits on the brown one.
         var horses = TownBuilder.Group(root, "Horses");
         story.horses = horses.gameObject;
-        foreach (var (coat, x, y) in new[] { ("Brown", 8f, 11.3f), ("Black", 7.8f, 14.3f), ("Grey", 12.6f, 11.2f), ("Tan", 12.7f, 12.8f) })
+        foreach (var (coat, x, y) in new[] { ("Brown", 8f, 11.3f), ("Tan", 7.8f, 14.3f), ("Grey", 12.6f, 11.2f), ("Black", 12.7f, 12.8f) })
             TownBuilder.Stand(horses, "Horse_" + coat, One(RideTo + "Stand_" + coat + ".png"), At(x, y), new(-0.75f, -0.3f, 0.75f, 0f));
         story.rider = TownBuilder.Picture(horses.Find("Horse_Brown"), "Rider", One(RideTo + "Ride_Hero.png"), At(8f, 11.3f), Standing, 1);
+        // After the boss they ride home: each to the own horse, past his, then down the road and out of sight.
+        RankGatePlace.Steed Steed(string coat, string who, Vector2[] to, Vector2[] off)
+        {
+            var horse = horses.Find("Horse_" + coat);
+            return new()
+            {
+                horse = horse, body = horse.Find("Sprite").GetComponent<SpriteRenderer>(), trot = Sheet(RideTo + "Trot_" + coat + ".png"),
+                rider = TownBuilder.Picture(horse, "Rider", One(RideTo + "Ride_" + who + ".png"), horse.position, Standing, 1),
+                to = to, off = off,
+            };
+        }
+        story.tillyRides = Steed("Tan", "Tilly", new[] { His(At(9.3f, 9.9f)), His(At(9.3f, 14.2f)), His(At(8.6f, 14.5f)) }, new Vector2[] { At(9.2f, 16.4f), At(9.3f, 20.5f) });
+        story.bramRides = Steed("Black", "Bram", new[] { His(At(11.1f, 9.6f)), His(At(11.1f, 12.9f)), His(At(11.9f, 13.1f)) }, new Vector2[] { At(10.4f, 15.2f), At(9.6f, 20.5f) });
+        story.eldaRides = Steed("Grey", "Elda", new[] { His(At(11.2f, 10f)), His(At(11.2f, 11.4f)), His(At(11.8f, 11.5f)) }, new Vector2[] { At(10f, 13.4f), At(9.4f, 18f) });
+        story.eldaLooksBack = One(RideTo + "Ride_Elda_Look.png");
+        story.farewell = At(10.7f, 10.4f);
+        story.lootLies = At(7.6f, 9.7f);
         story.gettingDown = One(RideTo + "Down_Hero.png");
         story.beside = His(At(8.2f, 11.95f));
         story.way = new[] { His(At(9.9f, 11.7f)), His(At(9.7f, 9.6f)) };
@@ -479,6 +514,44 @@ public static class RankBuilder
         door.way = Vector2.down;
         door.arriveSpot = His(At(9.3f, 17.9f));
         door.quiet = true;
+    }
+
+    static RankGatePlace.Member Member(Transform who, string walk, string pose = null)
+    {
+        var rim = who.Find("Rim");
+        return new()
+        {
+            idle = who.GetComponent<GuardIdle>(), rim = rim == null ? null : rim.GetComponent<SpriteRenderer>(), walk = Sheet(Party + walk + ".png"),
+            pose = pose == null ? null : One(Party + pose + ".png"),
+        };
+    }
+
+    // ------------------------------------------------------------ in the boss room of the E Rank gate
+
+    /// <summary>The three come in after the fight (RankAfterScene, card 95). The places count from the middle of the doorway, where the floor begins.</summary>
+    internal static void AfterBoss(Transform things, BossRoom room)
+    {
+        var old = things.Find("AfterBoss");
+        if (old != null) Object.DestroyImmediate(old.gameObject);
+        var root = TownBuilder.Group(things, "AfterBoss");
+        var door = new Vector2(room.door.transform.position.x, room.floor.yMin);
+        Vector2 Foot(float x, float y) => door + new Vector2(x, y);
+
+        var scene = root.gameObject.AddComponent<RankAfterScene>();
+        scene.room = room;
+        scene.eldaStands = Sheet(Party + "Elda_Armour.png");
+        scene.elda = Member(Person(root, "Elda", scene.eldaStands, 2, Foot(-0.5f, 3.2f)), "Elda_Armour_Walk");
+        scene.tilly = Member(Person(root, "Tilly", Sheet(Party + "Tilly.png"), 1, Foot(3.3f, 1.9f)), "Tilly_Walk");
+        scene.bram = Member(Person(root, "Bram", Bram, 2, Foot(-2.3f, 1.9f)), "Bram_Walk");
+        foreach (Transform who in root) who.gameObject.SetActive(false);
+        scene.inDoor = His(Foot(0f, -1.4f));
+        scene.eldaStops = His(Foot(-0.5f, 3.2f));
+        scene.tillyStops = His(Foot(3.3f, 1.9f));
+        scene.bramStops = His(Foot(-2.3f, 1.9f));
+        scene.heStands = His(Foot(0.8f, 3.2f));
+        scene.below = His(Foot(0.8f, 2.3f));
+        scene.otherSide = His(Foot(2.1f, 3.2f));
+        scene.view = Foot(0.5f, 3f);
     }
 
     // ------------------------------------------------------------ the ride

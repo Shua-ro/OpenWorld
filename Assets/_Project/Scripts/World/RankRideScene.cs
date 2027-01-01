@@ -23,10 +23,10 @@ public class RankRideScene : StoryScene
     [Tooltip("His root, hidden, where he sits.")]
     public Vector2 heSits;
 
-    const float Frame = 0.08f, Pixel = 1f / 32f, PixelsASecond = 6f / Frame; // together: the hooves don't slide
+    internal const float Frame = 0.08f, Pixel = 1f / 32f, PixelsASecond = 6f / Frame; // together: the hooves don't slide
     const float Behind = -20f; // left of this a piece is past
 
-    static readonly int[] Lift = { 1, 0, 0, 1, 0, 0 };
+    internal static readonly int[] Lift = { 1, 0, 0, 1, 0, 0 };
 
     readonly List<SpriteRenderer> hidden = new List<SpriteRenderer>();
     float time;
