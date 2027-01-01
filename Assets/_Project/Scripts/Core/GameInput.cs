@@ -115,6 +115,7 @@ public static class GameInput
     public static string TownPortalKey => Name(GameKey.TownPortal);
     public static string AttackKey => Name(GameKey.Attack);
     public static string DetailsKey => Name(GameKey.Details);
+    public static string MoveStackKey => Name(GameKey.MoveStack);
     public static string PotionWords => ByMouse ? $"In a potion slot: {Name(GameKey.Potion1)} or {Name(GameKey.Potion2)} drinks" : $"Press {Name(GameKey.Potion)} to drink";
     /// <summary>For the corner of a slot.</summary>
     public static string ShortName(GameKey key) => KeyBinds.ShortOf(KeyBinds.Of(key));

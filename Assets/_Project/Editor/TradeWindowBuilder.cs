@@ -76,6 +76,10 @@ public static partial class InventoryUIBuilder
         var wares = Grid("Wares", screen, 22, 156, 6, 4);
         for (int i = 0; i < 24; i++) Slot("Slot" + i, wares, 0, 0, null);
         view.wares = wares;
+        var offered = Grid("Offer", screen, 22, 156, 6, 4); // the same places: only one of the two is shown
+        for (int i = 0; i < 24; i++) OfferSlot(Slot("Slot" + i, offered, 0, 0, null));
+        view.offered = offered;
+        view.tabs = Tabs(screen, ("Buy", 126f, 58f), ("Sell", 188f, 58f));
 
         // ---- his
         Img("BagWindow", screen, "Panel", 378, 128, 254, 190, true);
@@ -101,7 +105,7 @@ public static partial class InventoryUIBuilder
         view.itemName = Label("Name", deal, "", 7, 44, 96, 26, SmallText, Ink, TextAlignmentOptions.Center);
         view.itemName.textWrappingMode = TextWrappingModes.Normal; // "F Rank Mana Stone" needs two lines
         view.each = CraftText("Each", deal, 0, 71, 110, CraftSoft, TextAlignmentOptions.Center);
-        view.note = Label("Note", deal, "", 0, 88, 110, 32, SmallText, CraftSoft, TextAlignmentOptions.Center);
+        view.note = Label("Note", deal, "", 0, 72, 110, 32, SmallText, CraftSoft, TextAlignmentOptions.Center);
 
         var controls = Group("Controls", deal);
         view.controls = controls.gameObject;
@@ -109,20 +113,39 @@ public static partial class InventoryUIBuilder
         view.amount = CraftText("Amount", controls, 34, 92, 42, Ink, TextAlignmentOptions.Center);
         view.more = Flat("More", controls, 76, 86, 24, Quiet, QuietStrip, Ink, "+");
         view.one = Flat("One", controls, 10, 113, 43, Quiet, QuietStrip, Ink, "1");
-        view.all = Flat("All", controls, 57, 113, 43, Quiet, QuietStrip, Ink, "All");
+        view.all = Flat("All", controls, 57, 113, 43, Quiet, QuietStrip, Ink, "Max");
+        view.addAll = Flat("AddAll", controls, 10, 113, 90, Quiet, QuietStrip, Ink, "Add all");
         view.total = CraftText("Total", controls, 0, 141, 110, Ink, TextAlignmentOptions.Center);
         view.confirm = Flat("Confirm", controls, 10, 157, 90, Gold, GoldEdge, Ink, "Sell");
+
+        var hint = Group("Hint", deal);
+        view.hint = hint.gameObject;
+        view.hintText = Label("Text", hint, "", 0, 24, 110, 84, SmallText, Ink, TextAlignmentOptions.Center);
 
         // "Keep it" lies where "Sell" was: a fast second click keeps it.
         var question = Group("Question", deal);
         view.question = question.gameObject;
-        view.questionText = Label("Text", question, "", 0, 90, 110, 32, SmallText, Ink, TextAlignmentOptions.Center);
+        view.questionText = Label("Text", question, "", 0, 36, 110, 84, SmallText, Ink, TextAlignmentOptions.Center);
         view.sellIt = Flat("SellIt", question, 10, 129, 90, CraftRed, new Color32(132, 42, 44, 255), Cream, "Sell it").button;
         view.keepIt = Flat("KeepIt", question, 10, 157, 90, Quiet, QuietStrip, Ink, "Keep it").button;
         question.gameObject.SetActive(false);
 
-        deal.gameObject.SetActive(false);
         panel.gameObject.SetActive(false);
+    }
+
+    /// <summary>One more tab at a merchant: one more row in the call.</summary>
+    static CraftScreen.FlatButton[] Tabs(Transform screen, params (string words, float x, float w)[] tabs) =>
+        System.Array.ConvertAll(tabs, t => Flat("Tab" + t.words, screen, t.x, 132, t.w, Quiet, QuietStrip, Ink, t.words, height: 21));
+
+    // How many, top left: the money for all of it stands at the bottom, as a ware's price does.
+    static void OfferSlot(RectTransform slot)
+    {
+        var count = slot.Find("slot_count").GetComponent<TMP_Text>();
+        var held = Object.Instantiate(count, slot);
+        held.name = "slot_held";
+        Place(held.rectTransform, 3, 2, 31, 15);
+        held.alignment = TextAlignmentOptions.TopLeft;
+        held.color = Cream;
     }
 
     static readonly Color GoldEdge = new Color32(184, 128, 52, 255);

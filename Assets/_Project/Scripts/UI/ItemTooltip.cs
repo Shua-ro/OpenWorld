@@ -39,6 +39,7 @@ public class ItemTooltip : MonoBehaviour
     RectTransform rule; // the thin line above the comparison
     PointerEventData pointer;
     Item hovered;
+    Transform shownIn, filledIn; // where the pointed-at thing is shown, and what the box was filled for
     bool detailed;      // what the box says now is the long version
     int stonesHad;      // and how many of this stone it says there are
     float hoverTime;
@@ -84,8 +85,9 @@ public class ItemTooltip : MonoBehaviour
 
         bool details = GameInput.DetailsHeld;
         int have = ManaStones.GradeOf(item) != null ? Have(item) : 0;
-        if (item != hovered || details != detailed || have != stonesHad)
+        if (item != hovered || shownIn != filledIn || details != detailed || have != stonesHad)
         {
+            filledIn = shownIn;
             if (item != hovered) hoverTime = 0f;
             hovered = item;
             detailed = details;
@@ -111,7 +113,7 @@ public class ItemTooltip : MonoBehaviour
         {
             if (hit.gameObject.transform.IsChildOf(box)) continue;
             Item item = SlotGridView.ItemShownAt(hit.gameObject.transform);
-            if (item != null) return item;
+            if (item != null) { shownIn = hit.gameObject.transform; return item; }
         }
         return null;
     }
@@ -147,6 +149,7 @@ public class ItemTooltip : MonoBehaviour
         }
         else if (detailed) Row("No use yet.", Ink); // materials and cores: nothing in the game takes them so far
         if (more && !detailed) Row($"Hold {GameInput.DetailsKey} for details", Off);
+        if (TradeWindow.SaysOfPrice(shownIn, item, out string who, out string coins)) Row(who, Soft, coins, Ink);
         Fit();
     }
 

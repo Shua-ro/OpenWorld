@@ -106,37 +106,14 @@ public class Merchant
         return wares;
     }
 
-    /// <summary>One of a kind with no difference between them: a stack's item, or Common gear. Rolled gear is only itself.</summary>
-    static bool Alike(Item a, Item b) => ItemSlots.SameItem(a, b) || a != null && b != null && a.IsGear && b.IsGear &&
-        a.Rarity == Rarity.Common && b.Rarity == Rarity.Common && a.itemName == b.itemName && a.grade == b.grade && a.Element == b.Element;
-
-    /// <summary>How many like the one in this slot there are in all the slots, that one included.</summary>
-    public static int Held(ItemSlots from, int slot)
-    {
-        int held = from.GetCount(slot);
-        for (int i = 0; i < from.Count; i++)
-            if (i != slot && Alike(from.GetItem(slot), from.GetItem(i))) held += from.GetCount(i);
-        return held;
-    }
-
-    /// <summary>Sells this many to him: from the slot first, then from the others that hold the same. False = nothing happened.</summary>
+    /// <summary>Sells this many from the slot to him. False = nothing happened.</summary>
     public bool Sell(ItemSlots from, int slot, int count)
     {
         Item item = from.GetItem(slot);
         int each = Pays(item);
-        if (each <= 0 || count <= 0 || count > Held(from, slot)) return false;
-        long paid = (long)each * count;
-        int take = Math.Min(count, from.GetCount(slot));
-        // The clicked slot is emptied last, so there is still something to compare the others with.
-        for (int i = from.Count - 1, rest = count - take; i >= 0 && rest > 0; i--)
-        {
-            if (i == slot || !Alike(item, from.GetItem(i))) continue;
-            int some = Math.Min(rest, from.GetCount(i));
-            from.Set(i, from.GetItem(i), from.GetCount(i) - some);
-            rest -= some;
-        }
-        from.Set(slot, item, from.GetCount(slot) - take);
-        Money.Add(paid);
+        if (each <= 0 || count <= 0 || count > from.GetCount(slot)) return false;
+        from.Set(slot, item, from.GetCount(slot) - count);
+        Money.Add((long)each * count);
         return true;
     }
 

@@ -38,25 +38,66 @@ public class TradeTests
     }
 
     [Test]
-    public void AllSellsEveryStackButNoRolledPieceWithIt()
+    public void TheOfferAddsUpAndSellsOnlyItsPlaces()
     {
-        var bag = new ItemSlots(3, 32);
+        var bag = new ItemSlots(4, 32);
         bag.Set(0, Stone(Grade.E), 5);
         bag.Set(1, Stone(Grade.F), 3);
-        bag.Set(2, Stone(Grade.E), 7);
-        Assert.AreEqual(12, Merchant.Held(bag, 2));
-        Assert.IsTrue(Trade.Elda.Sell(bag, 2, 12));
-        Assert.IsTrue(bag.IsEmpty(0) && bag.IsEmpty(2));
-        Assert.AreEqual(3, bag.GetCount(1));
-        Assert.AreEqual(120, Money.Amount);
+        bag.Set(2, Stone(Grade.E), 7); // the same stone, a stack of its own
+        bag.Set(3, Stone(Grade.F), 9);
+        var offer = new Offer(bag, Trade.Elda);
+        Assert.IsTrue(offer.Toggle(2));
+        Assert.IsTrue(offer.Toggle(1));
+        offer.SetCount(2, 4);
+        offer.SetCount(1, 99);
+        Assert.AreEqual(3, offer.CountAt(1));
+        Assert.AreEqual(43, offer.Total);
+        Assert.IsTrue(offer.Sell());
+        Assert.AreEqual(43, Money.Amount);
+        Assert.AreEqual(5, bag.GetCount(0));
+        Assert.IsTrue(bag.IsEmpty(1));
+        Assert.AreEqual(3, bag.GetCount(2));
+        Assert.AreEqual(9, bag.GetCount(3));
+        Assert.AreEqual(0, offer.Places.Count);
+        Assert.IsFalse(offer.Sell(), "nothing twice");
+        Assert.AreEqual(43, Money.Amount);
+    }
 
-        bag.Set(0, Gear("Sword Level 1", Rarity.Common), 1);
-        bag.Set(1, Gear("Sword Level 1", Rarity.Magic), 1);
-        bag.Set(2, Gear("Sword Level 1", Rarity.Common), 1);
-        Assert.AreEqual(2, Merchant.Held(bag, 0));
-        Assert.AreEqual(1, Merchant.Held(bag, 1));
-        Assert.IsTrue(Trade.Bertram.Sell(bag, 0, 2));
-        Assert.IsTrue(bag.IsEmpty(0) && bag.IsEmpty(2) && !bag.IsEmpty(1));
+    [Test]
+    public void AddAllLeavesRolledGearAndKeepItTheRest()
+    {
+        var bag = new ItemSlots(5, 32);
+        bag.Set(0, Gear("Sword Level 1", Rarity.Magic), 1);
+        bag.Set(1, Gear("Sword Level 1", Rarity.Common), 1);
+        bag.Set(2, Gear("Sword Level 1", Rarity.Rare), 1);
+        bag.Set(3, ItemLookup.FindItem("GulpersTooth").Copy(), 1);
+        bag.Set(4, Stone(Grade.F), 3); // he buys no stones
+        var offer = new Offer(bag, Trade.Bertram);
+        Assert.IsFalse(offer.Toggle(4));
+        offer.AddAll();
+        CollectionAssert.AreEqual(new[] { 1 }, offer.Places);
+        Assert.IsFalse(offer.CanAddMore);
+        offer.Toggle(2);
+        offer.Toggle(0);
+        Assert.AreEqual(1, offer.Rares);
+        offer.TakeOutRares();
+        CollectionAssert.AreEqual(new[] { 1, 0 }, offer.Places);
+        Assert.AreEqual(3, offer.Total);
+    }
+
+    [Test]
+    public void AChangedPlaceLeavesTheOffer()
+    {
+        var bag = new ItemSlots(2, 32);
+        bag.Set(0, Stone(Grade.E), 5);
+        bag.Set(1, Stone(Grade.F), 5);
+        var offer = new Offer(bag, Trade.Elda);
+        offer.AddAll();
+        bag.Set(0, Stone(Grade.F), 2);
+        bag.Set(1, Stone(Grade.F), 4);
+        offer.Tidy();
+        CollectionAssert.AreEqual(new[] { 1 }, offer.Places);
+        Assert.AreEqual(4, offer.CountAt(1));
     }
 
     [Test]

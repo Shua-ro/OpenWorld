@@ -235,16 +235,16 @@ public static partial class InventoryUIBuilder
 
     /// <summary>24 high: a 2 unit edge, a face, and a darker strip at its bottom.</summary>
     static CraftScreen.FlatButton Flat(string name, Transform parent, float x, float y, float w, Color face, Color strip, Color ink, string text,
-                                       TextAlignmentOptions align = TextAlignmentOptions.Center)
+                                       TextAlignmentOptions align = TextAlignmentOptions.Center, float height = 24)
     {
-        var edge = Fill(name, parent, x, y, w, 24, Ink);
+        var edge = Fill(name, parent, x, y, w, height, Ink);
         edge.GetComponent<Image>().raycastTarget = true;
         var made = new CraftScreen.FlatButton
         {
             button = FlatClick(edge.gameObject),
-            face = Fill("Face", edge, 2, 2, w - 4, 20, face).GetComponent<Image>(),
-            strip = Fill("Strip", edge, 2, 20, w - 4, 2, strip).GetComponent<Image>(),
-            text = CraftText("Text", edge, 0, 6, w, ink, align),
+            face = Fill("Face", edge, 2, 2, w - 4, height - 4, face).GetComponent<Image>(),
+            strip = Fill("Strip", edge, 2, height - 4, w - 4, 2, strip).GetComponent<Image>(),
+            text = CraftText("Text", edge, 0, Mathf.Floor(height / 2) - 6, w, ink, align),
         };
         made.text.text = text;
         return made;

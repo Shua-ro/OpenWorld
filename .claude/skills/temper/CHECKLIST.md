@@ -534,7 +534,7 @@ Checked when built: every room walked to by a script, 256 slimes killed by code,
 - [ ] Built game, Low and High graphics
 - [ ] Amethyst Ring: save and load with it worn and in the bag, craft on it (a D stone can make it Rare), sell it to Bertram
 
-## Sell all and Ctrl + click (card 73, 2026-12-31)
+## Sell all and Ctrl + click (card 73, 2026-12-31; "All" and its question for Magic replaced by card 91)
 Checked: "All" with three stacks of E stones sold all 15; Ctrl + click sold the clicked stack of 7 only (window opened from code); the price tests pass.
 - [ ] By hand at Elda and at Bertram, in WASD and in Mouse mode, also with the "move a whole stack" key changed in Settings
 - [ ] Ctrl + click on a Magic or Rare piece asks first; on a thing they don't buy it only refuses
@@ -587,3 +587,12 @@ Checked: compiles, Console clean, Check Talks and 182 edit-mode tests; in Play a
 - [ ] Classic for Bertram, Bram and Tilly on screen; switching in Settings in the middle of a game
 - [ ] Bertram's shop window still shows his old picture, in New and in Classic
 - [ ] 1920x1080 and 2560x1440 sharp; the evening look
+
+## Selling as an offer (card 91, 2027-01-01)
+Checked: compiles, Console clean, the trade tests pass; in Play at 1920x1080 with the window opened from code and its buttons pressed by code: offer at Elda (count, taking back, Sell, Add all + Sell), a thing she does not buy, the question at Bertram and Keep it, a Magic piece without a question, closing with a full offer, buying one thing, the tooltip of a stone.
+- [ ] Real mouse clicks at Elda and at Bertram, opened at the counter, in WASD and in Mouse mode
+- [ ] Ctrl + click: sells at once, and a Rare only joins the offer; Sell it; Esc while it asks
+- [ ] A changed "Move a whole stack" key shows in the hint
+- [ ] Long names of Rare gear in the middle box; 24 things in the offer; total with affinity prices; the heart under a better price
+- [ ] Tooltip in the offer, for a thing that is not bought, and none for a ware
+- [ ] Other window sizes; sounds by ear; dying or travelling with things in the offer
