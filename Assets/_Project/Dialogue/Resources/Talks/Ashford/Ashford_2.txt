@@ -12,6 +12,7 @@ You stunned: Elda...?
 == Forgive
 Elda polite_smile: Forgive me, the crowd is terribly loud. Did you say something?
 You awkward: No. Nothing.
+@emote sweat
 You puzzled: (She didn't hear her own name. Good, because I have no way to explain how I know it.)
 Elda polite_smile: You have no shoes. Come. I will not have a guest standing in the street in his socks.
 You half_smile: (Free stuff already?)

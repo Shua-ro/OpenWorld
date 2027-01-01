@@ -8,6 +8,7 @@ You deadpan: You found me.
 
 == Alone
 Tilly surprised: You did that? By yourself?
+@emote surprise
 You half_smile: He had no body to help him.
 
 == Bones

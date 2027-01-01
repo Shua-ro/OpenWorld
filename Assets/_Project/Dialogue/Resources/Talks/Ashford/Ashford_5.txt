@@ -23,6 +23,7 @@ Elda sad: They went by me.
 == Stay
 Elda unimpressed: It is late. Tell me where you are lodging.
 You awkward: ...
+@emote dots
 Elda commanding: Then you will stay here.
 You puzzled: Where's the bed?
 Elda unimpressed: This is a shop.

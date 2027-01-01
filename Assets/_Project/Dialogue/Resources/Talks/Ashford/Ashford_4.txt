@@ -11,6 +11,7 @@ Elda unimpressed: That lamp has burned every night since I came h--
 == Cool
 You proud: Cool, right?
 Elda unimpressed: ...Delightful.
+@emote annoyed
 
 == Touch
 Elda commanding: Do not touch anything.

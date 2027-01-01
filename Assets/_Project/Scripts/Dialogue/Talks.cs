@@ -37,6 +37,9 @@ public static class Talks
         }
     }
 
+    /// <summary>A row of People.txt, or null.</summary>
+    public static Person Somebody(string id) => Everybody.TryGetValue(id, out var one) ? one : null;
+
     /// <summary>All talks of one file, or null if there is no such file.</summary>
     public static TalkParser.File FileOf(string name)
     {

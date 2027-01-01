@@ -23,4 +23,5 @@ You awkward: If you say so...
 You puzzled: (How do I open the shop?)
 You deadpan: Shop menu.
 Narrator: Nothing happens. A long silence.
+@emote Elda dots
 Elda unimpressed: Did that slime strike you on the head?

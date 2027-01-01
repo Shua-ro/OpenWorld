@@ -248,6 +248,10 @@ public class DialogueSystem : MonoBehaviour
         }
         bubble.gameObject.SetActive(!thinking && !hasFace && !playerTalks && !l.person.silent && figureLook != null);
 
+        foreach (var (who, name) in l.emotes)
+            if (figure != null && who == l.person.id && string.IsNullOrEmpty(l.person.faces)) Emote.Show(figure, name);
+            else Emote.Show(Talks.Somebody(who), name);
+
         if (l.glare <= 0f) hold = 0f;
         FitWords(words);
         voice = l.person.sound;

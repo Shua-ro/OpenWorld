@@ -14,6 +14,7 @@ Elda armour_quiet: Roles. Bram, you are the vanguard.
 Bram firm: First through. Fine.
 Elda armour_quiet: Tilly, you are our tank. Whatever gets past him stops at you.
 Tilly surprised: Stops at me. Right.
+@emote sweat
 Elda armour_quiet: I will deal the damage. {name}, you take the rear.
 You puzzled: The rear? I can hit harder than that.
 

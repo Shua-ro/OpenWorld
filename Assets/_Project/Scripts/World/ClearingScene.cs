@@ -120,6 +120,7 @@ public class ClearingScene : StoryScene, IClickable
         Grow(waker.transform.parent); // he lies, sits and stands up as big as he walks
         waker.sprite = wakeFrames[0];
         waker.enabled = true;
+        Emote.StandIn = waker;
     }
 
     IEnumerator Start()

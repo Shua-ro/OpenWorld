@@ -16,6 +16,7 @@ Innkeeper calm: After the last one, I don't blame her.
 You sorrow: ...
 Innkeeper calm: Upstairs, last door. The bed creaks.
 You wonder: (A bed.)
+@emote happy
 
 == Sleep
 You tired: (In the game, this was the save point.)

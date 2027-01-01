@@ -94,6 +94,11 @@ public class TalkCheck : AssetPostprocessor
             {
                 if (line.listens != "" && !talk.lines.Exists(o => !o.person.IsHero && Talks.FaceOf(o.person, line.listens) != null))
                     Errors.Add(At(talk.file, line.source) + $"nobody in {talk.id} has the face \"{line.listens}\" (@listener)");
+                foreach (var (who, name) in line.emotes)
+                {
+                    if (!Emote.Exists(name)) Errors.Add(At(talk.file, line.source) + $"there is no bubble \"{name}\" in Resources/Emotes (@emote)");
+                    if (!people.TryGetValue(who, out var person) || person.silent) Errors.Add(At(talk.file, line.source) + $"\"{who}\" can't have a bubble (@emote)");
+                }
                 foreach (string face in new[] { line.face, line.before })
                     if (face != "" && !(line.person.faces != null && faces.TryGetValue(line.person.faces, out var known) && known.Contains(line.person.faces + "_" + face)))
                         Errors.Add(At(talk.file, line.source) + $"no face \"{face}\" for {line.person.id}");

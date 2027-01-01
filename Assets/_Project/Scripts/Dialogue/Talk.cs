@@ -48,6 +48,7 @@ public class TalkLine
     public bool lit;                    // in a dark talk: his face can be seen clearly for this line
     public string listens = "";         // while he says it, the one who listens wears this face, in one frame
     public float glare;                 // above 0: and is not dimmed, and the line stays at least this long
+    public readonly List<(string who, string name)> emotes = new(); // bubbles that come with the line (Emote); who: a Person.id
     public readonly List<TalkChoice> choices = new();
     public int source;
 

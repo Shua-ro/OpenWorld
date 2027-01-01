@@ -39,6 +39,7 @@ Write `{name}` for the hero's name. The first colon ends the name part; colons i
 | `@askname` | under a line: the player types his name |
 | `@before hidden_turned 1.4` | under a line: first this face of the speaker, without words, for 1.4 s |
 | `@listener armour_glare 1` | under a line of the hero: while he says it, the other one wears this face, changed in one frame. With seconds: not dimmed, and the line stays at least that long |
+| `@emote sweat`, `@emote Elda glare` | under a line: a small speech bubble with a symbol over the head of the speaker, or of the one named, while the line comes on. `question` `surprise` `glare` `sweat` `dots` `annoyed` `happy` `heart` `sleep`. Sparingly: one for a strong or funny moment, none in sad or serious scenes |
 | `- Words. -> Label; set Flag; when CONDITION` | a choice, 1 to 4 right under a line. `set` and `when` only if needed. `-> end` closes |
 | `@label Yes`, `@goto Yes`, `@goto Yes when CONDITION`, `@end` | jumps inside the talk |
 

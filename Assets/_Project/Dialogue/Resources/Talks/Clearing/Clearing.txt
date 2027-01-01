@@ -3,6 +3,7 @@ time: The first night: he wakes up, the blue screen, the warp stone
 
 == Wake
 You confused: (...Where am I?)
+@emote question
 
 == Look
 You serious: (...)

@@ -64,7 +64,7 @@ public static class TalkParser
     {
         var file = new File { name = name };
         Talk talk = null;
-        TalkLine last = null;     // choices, @askname and indented lines belong to it
+        TalkLine last = null;     // choices, @askname, @emote and indented lines belong to it
         bool open = false;        // the row above can still get an indented one
         int row = 0;
         void Bad(string why, int at = 0) => file.problems.Add(new Problem { file = name, line = at > 0 ? at : row, text = why });
@@ -176,6 +176,9 @@ public static class TalkParser
                 float shows = 0f;
                 if (face.Length == 2 && !(float.TryParse(face[1], NumberStyles.Float, CultureInfo.InvariantCulture, out shows) && shows > 0f)) goto default;
                 (last.listens, last.glare) = (face[0], shows);
+                break;
+            case "emote" when last != null && gap > 0 && value.Split(' ') is { Length: <= 2 } bubble:
+                last.emotes.Add((bubble.Length == 2 ? bubble[0] : last.person.id, bubble[^1]));
                 break;
             case "lit" when last != null && gap < 0 && last.person.IsHero && talk.dark: last.lit = true; break;
             case "askname" when last != null && value == "": last.askName = true; break;
