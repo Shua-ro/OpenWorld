@@ -16,6 +16,9 @@ public class PlaceData : ScriptableObject
     [Tooltip("A dungeon behind a gate: not on the map, only its gate leads there. The rest below doesn't count.")]
     public bool offMap;
 
+    [Tooltip("Outside: at night its enemies are harder and drop better things (NightRules). Skeletons need SkeletonFight.Hurt to use the night's damage before they stand in such a place.")]
+    public bool wildAtNight;
+
     [Header("On the world map")]
     [Tooltip("Middle of the picture on the 640x360 screen, from the top left. Stay inside x 70-570, y 85-275, about 105 apart sideways and 85 up and down.")]
     public Vector2 at;

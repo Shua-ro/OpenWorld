@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: WorldMap
   m_EditorClassIdentifier: Assembly-CSharp::PlaceData
   label: Forest Road
-  lootGrade: 0
   stoneFloor: 0
   isRoom: 0
+  offMap: 0
+  wildAtNight: 1
   at: {x: 292, y: 124}
   picture: {fileID: 21300000, guid: 2ceada6e49300064480d46407f9549ff, type: 3}
   altar: Waypoint_ToVillage

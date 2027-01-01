@@ -11,6 +11,11 @@ public class Enemy : MonoBehaviour
 
     public bool IsBoss => data != null && data.isBoss;
 
+    /// <summary>It has the night's life, damage and drops: see <see cref="NightRules"/>.</summary>
+    public bool AtNight { get; private set; }
+    /// <summary>What its touch does now. Never written into the data file: every enemy of the kind shares it.</summary>
+    public float TouchDamage => data.touchDamage * (AtNight ? NightRules.Damage : 1f);
+
     Health health;
 
     void Awake()
@@ -25,9 +30,20 @@ public class Enemy : MonoBehaviour
     void OnEnable() => health.Died += OnDied;
     void OnDisable() => health.Died -= OnDied;
 
+    // Here, not in Awake: a loaded game sets the clock after the zone is there.
+    void Update()
+    {
+        if (data.isBoss) return;
+        bool night = NightRules.IsWild(gameObject.scene.name);
+        // A hurt one stays as it is, so no bar jumps in a fight.
+        if (night == AtNight || health.IsDead || health.CurrentHealth < health.maxHealth) return;
+        AtNight = night;
+        health.SetMaxHealth(data.life * (night ? NightRules.Life : 1f), keepShare: true);
+    }
+
     void OnDied(Health _)
     {
         if (data.dropsNothing || data.isBoss) return; // a boss: see BossRoom
-        ItemDropper.Scatter(Loot.Roll(data.loot, Zones.Current, stoneFind: PlayerStats.StoneFind), transform.position, ItemDropper.Close);
+        ItemDropper.Scatter(Loot.Roll(data.loot, Zones.Current, stoneFind: PlayerStats.StoneFind, night: AtNight), transform.position, ItemDropper.Close);
     }
 }

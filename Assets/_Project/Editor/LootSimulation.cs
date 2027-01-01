@@ -19,6 +19,8 @@ public static class LootSimulation
         var text = new StringBuilder();
         Kills(text, "Forest slime", Slime, "WorldMap", kills);
         Kills(text, "Dungeon slime", Slime, "DGrade", kills);
+        Kills(text, "Forest slime at night", Slime, "WorldMap", kills, night: true);
+        Kills(text, "Large slime at night", Of("slime_large"), "WorldMap", kills, night: true);
         Kills(text, "Old Gulper (the rule that makes the Tooth certain left out)", OldGulper, "DGrade", kills);
 
         var lines = new List<ItemLine>();
@@ -31,14 +33,14 @@ public static class LootSimulation
         return text.ToString();
     }
 
-    static void Kills(StringBuilder text, string who, LootTable table, string zone, int kills)
+    static void Kills(StringBuilder text, string who, LootTable table, string zone, int kills, bool night = false)
     {
         var count = new SortedDictionary<string, int>();
         void Add(string what, int n = 1) => count[what] = (count.TryGetValue(what, out int had) ? had : 0) + n;
         int gear = 0, nothing = 0;
         for (int i = 0; i < kills; i++)
         {
-            var all = Loot.Roll(table, zone, boss: table == OldGulper);
+            var all = Loot.Roll(table, zone, boss: table == OldGulper, night: night);
             if (all.Count == 0) nothing++;
             foreach (var found in all)
                 if (!found.item.IsGear) Add(found.item.itemName, found.count);

@@ -20,6 +20,7 @@ One run = 6 dungeon slimes + Old Gulper.
 | Old Gulper's Unique | 0.5% (certain after 200 wins without it) |
 | Necromancer, every win | 2 F, 1 E |
 | Strength of each line | Weak 70%, Good 25%, Perfect 5% |
+| Outside at night (card 82, `NightRules`) | materials x2, stones F 82, E 16.5, D 1.5, nothing 6% |
 
 Lines in version 1: damage, attack speed, crit chance, life. One of each kind per item.
 Damage line: Weak +6 to 9%, Good +10 to 13%, Perfect +14 to 15%.

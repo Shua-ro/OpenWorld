@@ -68,6 +68,7 @@ public class DayClock : MonoBehaviour
 
     void Update()
     {
+        NightRules.Tell();
         if (GamePause.IsPaused || Zones.Travelling || Zones.Current == null || StoryScene.Running) return;
         if (!Story.Night) Pass(Time.deltaTime * WholeDay / RealSeconds);
         else if (Dark < 1f) Pass(Mathf.Repeat(Evening - Minute, WholeDay));

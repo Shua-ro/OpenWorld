@@ -29,15 +29,16 @@ public class LootTable
     public int uniqueBy;
 
     /// <summary>This row's chance here. <paramref name="stoneFind"/>: see <see cref="Loot.Roll"/>.</summary>
-    public static float ChanceOf(Drop drop, string zone, float stoneFind = 0f) =>
-        !string.IsNullOrEmpty(drop.onlyIn) && drop.onlyIn != zone ? 0f : ManaStones.GradeOf(drop.item) != null ? drop.chance * (1f + stoneFind) : drop.chance;
+    public static float ChanceOf(Drop drop, string zone, float stoneFind = 0f, bool night = false) =>
+        !string.IsNullOrEmpty(drop.onlyIn) && drop.onlyIn != zone ? 0f : ManaStones.GradeOf(drop.item) != null ? drop.chance * (1f + stoneFind)
+        : night ? drop.chance * NightRules.Materials : drop.chance;
 
     /// <summary>How often all rows together give nothing in this place, in percent, before <see cref="Loot"/> fills up.</summary>
-    public float EmptyIn(string zone)
+    public float EmptyIn(string zone, bool night = false)
     {
         static float Not(float percent) => 1f - Mathf.Clamp01(percent / 100f);
         float empty = 100f * Not(stone) * (HasUnique ? Not(uniqueChance) : 1f);
-        foreach (var drop in items) empty *= Not(ChanceOf(drop, zone));
+        foreach (var drop in items) empty *= Not(ChanceOf(drop, zone, night: night));
         return empty;
     }
 
