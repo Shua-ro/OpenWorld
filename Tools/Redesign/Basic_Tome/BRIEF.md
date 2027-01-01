@@ -7,6 +7,7 @@ Pictures: `Concepts.png` (`mock.py`), `Icons.png` (`icons.py`).
 - **First build: Ember Cut (fire) and Bolt Step (lightning).** Ice and wind come later, once these feel good.
 - **Ember Cut comes from the last slime in the clearing**, for everyone. This adds one step to the locked clearing script.
 - **Bolt Step flashes to any enemy.** A small spark marks those that one hit kills. Killed within 1 s: ready again at once. Still alive after 1 s: 3 s wait.
+- **Tome pictures:** from Google Flow with card 99's page, "Use both" (2027-01-01). 25x26 pixels, a little smaller than the old tomes. Bolt Step's contrast is 0.26, limit 0.25: accepted. Sources `Flow_Ember.png`, `Flow_Bolt.png`; `icons.py` cuts them.
 - **Gear must match the tome:** "+% fire damage" lines on the sword or armour help Ember Cut, lightning lines help Bolt Step. Fire lines do nothing for Bolt Step, also on a fire sword.
 - Earlier, on the card: fire is a bit larger than the normal attack and scales with fire damage.
 
