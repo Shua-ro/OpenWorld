@@ -33,9 +33,17 @@ Google Flow, shuaaroramirez account (the user's choice), project "Jan 01 - 23:53
 - Her head stands lower in the frame than his, because of the hat.
 
 ## Still to do
-1. Everyone else who talks is still close, so they look larger beside these two: not decided.
+1. The four town people: see the last part. Anyone else who talks is still close: not decided.
 2. Build: as in "build" of `../Elda_Portraits/BRIEF.md`, with 96x96 at 3 screen pixels. Not written out yet.
 
 `Beside_Hero.png` and `Approved_In_The_Box.png` show her with the hero's final faces (`../Hero_Cape/final/`).
 
 Not tested: Unity, the evening look, smaller screens.
+
+## Bram, Tilly, Bertram and the innkeeper (sample, waiting for the user's yes)
+Asked by the user (2027-01-02, through the Orchestrator): "we need a tweak on those portraits like mc and elda which was closeup portraits zoomed out". **Only the sample is drawn: Bram, calm.** The other 14 faces wait for the yes.
+- `Town_Sample_Row.png` (hero, Elda, Bram side by side), `Town_Sample.png` (in the talk box; both lines are made up), `cut/town/Bram_calm.png` (96x96).
+- `town_wide.py` makes them, same way as Elda: close-up from `../Town_Portraits/faces/`, 0 changed pixels, on `source/body_town/<body>.png`, in the person's own 44 colours. The body is a screen read; for the final art download it from Flow (ask first), then set its grid again and colour strength 1.
+- Flow got two pictures: the close-up on green (`source/Guide_One_Bram_Side.png`) and his old chest-up portrait for the clothes (`source/Guide_Clothes_Bram.png`). The prompt is under the picture in Flow.
+- Bodies still to draw: Bram front (firm, fond), Tilly front (calm, flat, happy, and surprised if it fits) and side (proud), Bertram side to the right (calm, approving) and to the left (appraising), innkeeper side (calm, curious, smile). Bram puzzled goes on the sample's body. The clothes come from their old portraits in `Assets/_Project/Art/Npc`.
+- The pick is on the dashboard: `Tools/Dashboard/choices/wide-bram.json`; delete it after the answer.
