@@ -1,6 +1,6 @@
-"""The Spitter's game sheets (card 79), cells of 32, rows Down, Right, Up (left = Right mirrored in the game).
-final/Slime_Spitter_<colour>.png: columns stand, step, puff, spit.
-final/Slime_Spitter_<colour>_Life.png: the six columns SlimeLife wants (rest, sunk, raised, blink, hit, rebound).  py -3.14 sheets.py"""
+"""The game sheets of the four new slimes (card 79), cells of 32, rows Down, Right, Up (left = Right mirrored in the game).
+final/Slime_<type>_<colour>.png: columns stand, step, and for the Spitter puff, spit; for the Dasher drawn together, dash.
+final/Slime_<type>_<colour>_Life.png: the six columns SlimeLife wants (rest, sunk, raised, blink, hit, rebound).  py -3.14 sheets.py"""
 import sys
 from pathlib import Path
 from PIL import Image
@@ -99,25 +99,170 @@ o##############o
 .o############o.
 ..oo########oo..
 ....oooooooo....""",
+ # ---- Dasher, from the front and behind: a drop with one point
+ 'dash_down_rest': """
+.......oo.....
+......o#o.....
+....ooo##oo...
+..oo#######o..
+.o##########o.
+.o##########o.
+o###we##ew###o
+o###we##ew###o
+o############o
+o############o
+.o##########o.
+..oo######oo..
+....oooooo....""",
+ 'dash_down_aim': """
+........oo......
+......oo#oo.....
+...ooo####ooo...
+..o##########o..
+.o############o.
+o####we##ew####o
+o####we##ew####o
+o##############o
+o##############o
+.o############o.
+..oo########oo..
+....oooooooo....""",
+ 'dash_down_dash': """
+.....oo.....
+.....oo.....
+....o##o....
+....o##o....
+...o####o...
+...o####o...
+..o######o..
+..o######o..
+.o########o.
+.o########o.
+o##########o
+o##########o
+o##we##ew##o
+o##we##ew##o
+o##########o
+.o########o.
+..oo####oo..
+....oooo....""",
+ 'dash_up_rest': """
+....oooooo....
+..oo######oo..
+.o##########o.
+o############o
+o############o
+o############o
+o############o
+o############o
+.o##########o.
+..oo######oo..
+....oo##oo....
+......oo......""",
+ 'dash_up_aim': """
+....oooooooo....
+..oo########oo..
+.o############o.
+o##############o
+o##############o
+o##############o
+o##############o
+.o############o.
+..oo########oo..
+....ooo##ooo....
+.......oo.......""",
+ 'dash_up_dash': """
+....oooo....
+..oo####oo..
+.o########o.
+o##########o
+o##########o
+o##########o
+o##########o
+.o########o.
+.o########o.
+..o######o..
+..o######o..
+...o####o...
+...o####o...
+....o##o....
+....o##o....
+.....oo.....
+.....oo.....""",
+ # ---- Splitter, front and behind
+ 'split_down_rest': """
+.....ooooo.....ooooo.....
+...oo#####oo.oo#####oo...
+..o#########o#########o..
+.o#####################o.
+.o###we##ew###we##ew###o.
+o####we##ew###we##ew####o
+o#######################o
+o#####kk#########kk#####o
+o####kkkk#######kkkk####o
+o#####kk#########kk#####o
+.o#####################o.
+..oo#################oo..
+....ooooooooooooooooo....""",
+ 'split_up_rest': """
+.....ooooo.....ooooo.....
+...oo#####oo.oo#####oo...
+..o#########o#########o..
+.o#####################o.
+.o#####################o.
+o#######################o
+o#####kk#########kk#####o
+o####kkkk#######kkkk####o
+o#####kk#########kk#####o
+o#######################o
+.o#####################o.
+..oo#################oo..
+....ooooooooooooooooo....""",
+ # ---- Sticky, front and behind
+ 'stick_down_rest': """
+.......oooooooo.......
+.....oo########oo.....
+...oo############oo...
+..o####we####ew####o..
+.o#####we####ew#####o.
+o####################o
+o##o####o######o#####o
+.oo.oooo.oooooo.ooooo.""",
+ 'stick_up_rest': """
+.......oooooooo.......
+.....oo########oo.....
+...oo############oo...
+..o################o..
+.o##################o.
+o####################o
+o##o####o######o#####o
+.oo.oooo.oooooo.ooooo.""",
 })
-ROWS = (('down_rest', 'down_puff', 'down_spit'), ('Spitter_rest', 'Spitter_puff', 'Spitter_spit'), ('up_rest', 'up_puff', 'up_spit'))
-CUT = dict(rows=((10, 5, 2), (10, 9, 2), (6, 7, 8)), cols=((3, 12, 2, 13), (4, 9, 3, 10), (4, 11, 3, 12)))   # rows from the top of the body; columns from its left: no eye, no mouth
+# per type: body width, rows of the map for Down, Right, Up, rows that can go (from the top), columns to double, how far the hit squashes
+TYPES = {
+ 'Spitter': (16, (('down_rest', 'down_puff', 'down_spit'), ('Spitter_rest', 'Spitter_puff', 'Spitter_spit'), ('up_rest', 'up_puff', 'up_spit')),
+             ((10, 5, 2), (10, 9, 2), (6, 7, 8)), ((3, 12, 2, 13), (4, 9, 3, 10), (4, 11, 3, 12)), 3),
+ 'Dasher': (14, (('dash_down_rest', 'dash_down_aim', 'dash_down_dash'), ('Dasher_rest', 'Dasher_aim', 'Dasher_dash'), ('dash_up_rest', 'dash_up_aim', 'dash_up_dash')),
+            ((9, 8, 5), (6, 7, 2), (4, 5, 6)), ((3, 10, 2, 11), (8, 11, 7, 10), (6, 7, 5, 8)), 2),
+ 'Splitter': (25, (('split_down_rest',), ('Splitter_rest',), ('split_up_rest',)), ((6, 3, 9), (9, 6, 3), (5, 4, 9)), ((12, 13, 2, 22), (10, 12, 4, 20), (12, 13, 2, 22)), 3),
+ 'Sticky': (22, (('stick_down_rest',), ('Sticky_rest',), ('stick_up_rest',)), ((5, 2), (5, 2), (4, 3)), ((10, 11, 9, 12), (8, 11, 7, 12), (10, 11, 9, 12)), 1)}
 
-def cell(pic, body=16):
-    o = Image.new('RGBA', (N, N)); o.alpha_composite(pic, (16 - (body + 1) // 2, FEET - pic.height)); return o
+def cell(pic, body, feet=FEET):
+    o = Image.new('RGBA', (N, N)); o.alpha_composite(pic, (max(0, 16 - (body + 1) // 2), feet - pic.height)); return o
 def blink(name, c):
     rows = MAPS[name].strip('\n').split('\n'); eye = [y for y, r in enumerate(rows) if 'e' in r]
-    for y in eye: rows[y] = rows[y].replace('we', '##' if y != eye[-1] else 'ee').replace('ew', '##' if y != eye[-1] else 'ee').replace('e#', 'e#')
+    for y in eye: rows[y] = rows[y].replace('we', '##' if y != eye[-1] else 'ee').replace('ew', '##' if y != eye[-1] else 'ee')
     MAPS['_b'] = '\n'.join(rows); return draw('_b', c)
-def squash(im, less=0, more=0, wide=0, row=0):
-    top = im.getbbox()[1]; left = im.getbbox()[0]
-    return L.reshape(im, less=less, more=more, wide=wide, rows=tuple(top + r for r in CUT['rows'][row]), cols=tuple(left + c for c in CUT['cols'][row]))
-def sheets(c):
-    main, life = Image.new('RGBA', (4 * N, 3 * N)), Image.new('RGBA', (6 * N, 3 * N))
-    for r, (rest, puff, spit) in enumerate(ROWS):
-        a = cell(draw(rest, c)); shut = cell(blink(rest, c)) if r < 2 else a
-        for i, p in enumerate((a, squash(a, more=1, row=r), cell(draw(puff, c), 18), cell(draw(spit, c)))): main.paste(p, (i * N, r * N))
-        for i, p in enumerate((a, squash(a, less=1, wide=2, row=r), squash(a, more=1, row=r), shut, squash(shut, less=3, wide=4, row=r), squash(a, more=2, wide=-2, row=r))): life.paste(p, (i * N, r * N))
+def sheets(t, c):
+    body, rows, cut, cols, flat = TYPES[t]; n = 1 + len(rows[0])
+    main, life = Image.new('RGBA', (n * N, 3 * N)), Image.new('RGBA', (6 * N, 3 * N))
+    for r, poses in enumerate(rows):
+        def squash(im, less=0, more=0, wide=0):
+            x0, y0 = im.getbbox()[:2]; return L.reshape(im, less=less, more=more, wide=wide, rows=tuple(y0 + k for k in cut[r]), cols=tuple(x0 + k for k in cols[r]))
+        a = cell(draw(poses[0], c), body); shut = cell(blink(poses[0], c), body) if r < 2 else a
+        extra = [draw(p, c) for p in poses[1:]]
+        for i, p in enumerate([a, squash(a, more=1)] + [cell(p, body if t == 'Spitter' and i == 1 else p.width if t == 'Dasher' else body + 2) for i, p in enumerate(extra)]): main.paste(p, (i * N, r * N))
+        for i, p in enumerate((a, squash(a, less=1, wide=2), squash(a, more=1), shut, squash(shut, less=flat, wide=4), squash(a, more=min(2, len(cut[r])), wide=-2))): life.paste(p, (i * N, r * N))
     return main, life
 MAPS['spit_a'] = """
 ..oooo..
@@ -141,9 +286,40 @@ def glob(c):
     for k, n in enumerate(('spit_a', 'spit_b')):
         p = draw(n, c); o.alpha_composite(p, (k * 12 + 6 - p.width // 2, 6 - p.height // 2))
     return o
+TRAILS = ("""
+....######....
+.############.
+##llll########
+##############
+.############.
+...#######....""", """
+...#####......
+.##########...
+#############.
+####lll#######
+.############.
+.....######...""", """
+......######..
+..###########.
+.#############
+#####ll#######
+.###########..
+...######.....""")
+def trail(c):
+    """What the Sticky leaves on the floor: three flat spots of 16x8, no outline (it is ground)."""
+    light, mid, dark, _ = COLOURS[c]; o = Image.new('RGBA', (48, 8))
+    for k, m in enumerate(TRAILS):
+        rows = m.strip('\n').split('\n')
+        for y, r in enumerate(rows):
+            for x, ch in enumerate(r):
+                if ch != '.': o.putpixel((k * 16 + 1 + x, y + 1), (light if ch == 'l' else dark if y + 1 == len(rows) or rows[y + 1].ljust(14, '.')[x] == '.' else mid) + (255,))
+    return o
 if __name__ == '__main__':
-    (here / 'final').mkdir(exist_ok=True); show = Image.new('RGBA', (11 * N, 9 * N), (122, 137, 53, 255))
-    for i, c in enumerate(COLOURS):
-        m, l = sheets(c); m.save(here / f'final/Slime_Spitter_{c}.png'); l.save(here / f'final/Slime_Spitter_{c}_Life.png'); g = glob(c); g.save(here / f'final/Slime_Spit_{c}.png')
-        show.alpha_composite(m, (0, i * 96)); show.alpha_composite(l, (4 * N, i * 96)); show.alpha_composite(g, (10 * N + 4, i * 96 + 10))
-    show.resize((show.width * 4, show.height * 4), 0).save(here / 'Spitter_Sheets.png')
+    (here / 'final').mkdir(exist_ok=True)
+    for t in TYPES:
+        show = Image.new('RGBA', (10 * N, 9 * N), (122, 137, 53, 255))
+        for i, c in enumerate(COLOURS):
+            m, l = sheets(t, c); m.save(here / f'final/Slime_{t}_{c}.png'); l.save(here / f'final/Slime_{t}_{c}_Life.png')
+            show.alpha_composite(m, (0, i * 96)); show.alpha_composite(l, (4 * N, i * 96))
+        show.resize((show.width * 3, show.height * 3), 0).save(here / f'{t}_Sheets.png')
+    for c in COLOURS: glob(c).save(here / f'final/Slime_Spit_{c}.png'); trail(c).save(here / f'final/Slime_Trail_{c}.png')
