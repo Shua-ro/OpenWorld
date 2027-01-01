@@ -162,7 +162,7 @@ public class Music : MonoBehaviour
         now.speed = 1f / seconds;
         if (now.slot == want) return; // turned round in the middle of a fade
         Stop(now);
-        Start(now, want, time);
+        PlayOn(now, want, time);
     }
 
     void Remember(Deck deck, float time)
@@ -175,7 +175,7 @@ public class Music : MonoBehaviour
         };
     }
 
-    void Start(Deck deck, Slot slot, float time)
+    void PlayOn(Deck deck, Slot slot, float time)
     {
         if (!clips.TryGetValue(slot, out var clip)) return;
         deck.slot = slot;
@@ -218,7 +218,7 @@ public class Music : MonoBehaviour
                 (now, old) = (old, now);
                 old.speed = now.speed = 1f / Overlap;
                 Stop(now);
-                Start(now, Slot.Boss, time);
+                PlayOn(now, Slot.Boss, time);
             }
             return;
         }
