@@ -158,7 +158,6 @@ public class ClearingScene : StoryScene, IClickable
     {
         TipBox.Hide();
         Sfx.Hush();
-        LetGoOfCamera();
         if (Running) StopRunning();
     }
 
@@ -208,9 +207,7 @@ public class ClearingScene : StoryScene, IClickable
         mist.transform.SetParent(transform, false);
         mist.Build(smoke, unlit, spawn.position + Vector3.up * 0.4f);
         Sfx.Play(Sound.Mist);
-        StartCoroutine(PushIn(4.4f));
         yield return mist.CloseIn(4.4f);
-        LetGoOfCamera(); // nobody can see it now
         yield return Say("Clearing_Mist");
         yield return Wait(0.6f);
         Vector3 words = groundText.transform.position;

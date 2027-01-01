@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 /// <summary>
@@ -30,9 +29,6 @@ public abstract class StoryScene : MonoBehaviour
     protected static Player Hero => Player.Instance;
 
     readonly List<CanvasGroup> hud = new List<CanvasGroup>();
-    Camera lens; // while it moves in
-    PixelPerfectCamera pixels;
-    float lensSize;
 
     // ------------------------------------------------------------ beginning and end
 
@@ -226,30 +222,5 @@ public abstract class StoryScene : MonoBehaviour
     {
         foreach (var g in hud) if (g != null) { g.alpha = 1f; g.blocksRaycasts = true; }
         hud.Clear();
-    }
-
-    // ------------------------------------------------------------ the camera
-
-    // It moves in a little on the hero. The pixel-perfect camera only knows whole steps, so it rests meanwhile.
-    protected IEnumerator PushIn(float seconds, float to = 0.86f)
-    {
-        lens = Camera.main;
-        if (lens == null) yield break;
-        lensSize = lens.orthographicSize;
-        pixels = lens.GetComponent<PixelPerfectCamera>();
-        if (pixels != null) pixels.enabled = false;
-        for (float t = 0f; t < seconds && lens != null; t += Time.unscaledDeltaTime)
-        {
-            lens.orthographicSize = lensSize * Mathf.Lerp(1f, to, Mathf.SmoothStep(0f, 1f, t / seconds));
-            yield return null;
-        }
-    }
-
-    protected void LetGoOfCamera()
-    {
-        if (lens == null) return;
-        lens.orthographicSize = lensSize;
-        if (pixels != null) pixels.enabled = true;
-        lens = null;
     }
 }
