@@ -21,6 +21,9 @@ MonoBehaviour:
   touchDamage: 5
   touchEvery: 1.5
   knockback: 7
+  touchElement: 0
+  resists: 1
+  weakTo: 2
   walkSpeed: 1
   dropsNothing: 0
   loot:

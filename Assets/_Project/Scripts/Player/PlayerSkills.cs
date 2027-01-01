@@ -260,8 +260,9 @@ public class PlayerSkills : MonoBehaviour
     /// Every hit of the player's. Normally weapon damage x <paramref name="multiplier"/>, with
     /// attributes, skills and a crit roll. <paramref name="plain"/>: the multiplier IS the damage,
     /// with no crit and no bonuses (Riposte). <paramref name="swing"/>: the sword itself, so the game freezes on any hit, not only on crits.
+    /// <paramref name="element"/>: of this hit; null = the sword's.
     /// </summary>
-    public void Hit(Health enemy, float multiplier, bool plain = false, bool swing = false)
+    public void Hit(Health enemy, float multiplier, bool plain = false, bool swing = false, Element? element = null)
     {
         if (enemy == null || enemy.IsDead) return;
 
@@ -272,17 +273,13 @@ public class PlayerSkills : MonoBehaviour
         {
             var weapon = PlayerCombatStats.Instance;
             if (weapon == null) return;
-            damage *= weapon.TotalDamage * DamageFactor;
             if (burstWeapon != weapon.CurrentWeapon) { burstWeapon = weapon.CurrentWeapon; burstHits = 0; }
             burst = burstWeapon != null && burstWeapon.burstEvery > 0 && burstHits + 1 >= burstWeapon.burstEvery;
+            if (stats != null) crit = UnityEngine.Random.value < stats.CritChance;
+            damage = NormalHit(enemy, multiplier, element);
             if (burst) damage *= burstWeapon.burstDamage;
-            if (stats != null)
-            {
-                crit = UnityEngine.Random.value < stats.CritChance;
-                damage *= (IsBoss(enemy) ? stats.DamageToBoss : stats.Damage) * (crit ? stats.CritMultiplier : NormalHitFactor);
-            }
-            if (Has(Power.Executioner) && enemy.CurrentHealth <= enemy.maxHealth * 0.5f) damage *= ExecuteBonus;
-            if (Has(Power.Slipstream) && Time.time < slipstreamUntil) damage *= SlipstreamBonus;
+            // NormalHit has All In's loss in it; a crit does not lose it.
+            if (crit) damage *= stats.CritMultiplier / NormalHitFactor;
         }
 
         float before = enemy.CurrentHealth;
@@ -304,6 +301,21 @@ public class PlayerSkills : MonoBehaviour
         // Life from gear: a share of the life the enemy really lost, and some for each kill. Heal does nothing for a dead hero and stops at full life.
         if (!plain) health.Heal((before - enemy.CurrentHealth) * stats.Gear.lifeSteal);
         if (enemy.IsDead) health.Heal(stats.Gear.lifeOnKill);
+    }
+
+    /// <summary>The damage of a hit without crit and burst. <paramref name="element"/>: null = the sword's.</summary>
+    public float NormalHit(Health enemy, float multiplier, Element? element = null)
+    {
+        var weapon = PlayerCombatStats.Instance;
+        if (weapon == null || enemy == null) return 0f;
+        float damage = multiplier * weapon.TotalDamage * DamageFactor;
+        var stats = PlayerStats.Instance;
+        Element hit = element ?? (stats != null ? stats.HitElement(stats.Gear) : Element.Physical);
+        if (stats != null) damage *= (IsBoss(enemy) ? stats.DamageToBossAs(hit) : stats.DamageAs(hit)) * NormalHitFactor;
+        if (Has(Power.Executioner) && enemy.CurrentHealth <= enemy.maxHealth * 0.5f) damage *= ExecuteBonus;
+        if (Has(Power.Slipstream) && Time.time < slipstreamUntil) damage *= SlipstreamBonus;
+        if (enemy.TryGetComponent(out Enemy kind)) damage *= kind.Takes(hit);
+        return damage;
     }
 
     static bool IsBoss(Health enemy) => enemy.TryGetComponent(out Enemy kind) && kind.IsBoss;
@@ -333,8 +345,8 @@ public class PlayerSkills : MonoBehaviour
     public void StartSkillHit() => swingFroze = false;
 
     /// <summary>A hit of a skill. <paramref name="times"/>: how many normal swings it is worth.</summary>
-    public void SkillHit(Health enemy, float times) =>
-        Hit(enemy, times * (PlayerStats.Instance != null ? PlayerStats.Instance.SwingPower : 1f), swing: true);
+    public void SkillHit(Health enemy, float times, Element? element = null) =>
+        Hit(enemy, times * (PlayerStats.Instance != null ? PlayerStats.Instance.SwingPower : 1f), swing: true, element: element);
 
     public void StartDash() => slipstreamUntil = Time.time + SlipstreamTime;
 

@@ -109,11 +109,16 @@ public struct GearBonus
     public float lessDamage; // the lines
     public float armour;     // less damage too: from the pieces themselves
     public float fire, ice, wind, lightning;
+    public float fireResist, iceResist, windResist, lightningResist;
     public Element element;  // the weapon's
 
     /// <summary>What the lines for this damage type add. Physical has none.</summary>
     public float Matching(Element hit) =>
         hit == Element.Fire ? fire : hit == Element.Ice ? ice : hit == Element.Wind ? wind : hit == Element.Lightning ? lightning : 0f;
+
+    /// <summary>What the resistance lines for this damage type add, before the cap. Physical has none.</summary>
+    public float Resist(Element hit) =>
+        hit == Element.Fire ? fireResist : hit == Element.Ice ? iceResist : hit == Element.Wind ? windResist : hit == Element.Lightning ? lightningResist : 0f;
 
     public static GearBonus Of(IEnumerable<Item> worn)
     {
@@ -144,6 +149,10 @@ public struct GearBonus
                     case LineKind.Ice: sum.ice += by; break;
                     case LineKind.Wind: sum.wind += by; break;
                     case LineKind.Lightning: sum.lightning += by; break;
+                    case LineKind.FireResist: sum.fireResist += by; break;
+                    case LineKind.IceResist: sum.iceResist += by; break;
+                    case LineKind.WindResist: sum.windResist += by; break;
+                    case LineKind.LightningResist: sum.lightningResist += by; break;
                 }
             }
         }

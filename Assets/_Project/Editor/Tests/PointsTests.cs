@@ -98,7 +98,8 @@ public class PointsTests
     [Test]
     public void NothingGoesOverItsCap()
     {
-        var much = new GearBonus { crit = 9f, lessDamage = 9f, dodge = 9f };
+        var much = new GearBonus { crit = 9f, lessDamage = 9f, dodge = 9f, fireResist = 2f };
+        Assert.AreEqual(LootRules.MaxResist / 100f, PlayerStats.ResistFor(much, Element.Fire));
         Assert.AreEqual(PlayerStats.MaxCrit, PlayerStats.CritFor(99, much));
         Assert.AreEqual(1f + PlayerStats.MaxAttackSpeedBonus, PlayerStats.AttackSpeedFor(99));
         Assert.AreEqual(LootRules.MaxLessDamage / 100f, PlayerStats.LessDamageFor(much));

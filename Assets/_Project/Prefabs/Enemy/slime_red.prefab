@@ -106,3 +106,6 @@ MonoBehaviour:
     rgba: 4282661860
   - serializedVersion: 2
     rgba: 4281542306
+  touchElement: 1
+  resists: 1
+  weakTo: 2

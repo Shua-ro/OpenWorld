@@ -44,9 +44,12 @@ public class PlayerStats : MonoBehaviour
     public float DashCooldown => DashFor(intellect);
     public float CritChance => CritFor(dexterity, gear);
     /// <summary>Damage multiplier from Strength, skills and gear.</summary>
-    public float Damage => DamageMultiplier(strength, gear);
+    public float Damage => DamageAs(HitElement(gear));
     /// <summary>The same against a boss, where boss damage counts too.</summary>
     public float DamageToBoss => Damage + gear.bossDamage;
+    /// <summary>The same for a hit of this element, whatever the sword's is.</summary>
+    public float DamageAs(Element hit) => DamageMultiplier(strength, gear, hit);
+    public float DamageToBossAs(Element hit) => DamageAs(hit) + gear.bossDamage;
     public float CritMultiplier => CritMultiplierFor(gear);
     /// <summary>Walking speed multiplier from skills and gear.</summary>
     public float MoveSpeed => 1f + Tree(Mod.MoveSpeed) + gear.moveSpeed;
@@ -118,11 +121,15 @@ public class PlayerStats : MonoBehaviour
     public Element HitElement(GearBonus gear) => gear.element != Element.Physical ? gear.element : element;
 
     // Lines for another element than the hit's do nothing.
-    float DamageMultiplier(int str, GearBonus gear) =>
-        1f + StrDamage * str + Tree(Mod.Damage) + gear.damage + gear.Matching(HitElement(gear));
+    float DamageMultiplier(int str, GearBonus gear, Element hit) =>
+        1f + StrDamage * str + Tree(Mod.Damage) + gear.damage + gear.Matching(hit);
     static float CritMultiplierFor(GearBonus gear) =>
         (PlayerSkills.Instance != null ? PlayerSkills.Instance.CritMultiplier : CritDamage) + gear.critDamage;
     public static float LessDamageFor(GearBonus gear) => Mathf.Min(gear.armour + gear.lessDamage, LootRules.MaxLessDamage / 100f);
+    public static float ResistFor(GearBonus gear, Element hit) => Mathf.Min(gear.Resist(hit), LootRules.MaxResist / 100f);
+    /// <summary>What is left of a hit on the hero, as a share. Armour is for physical hits only; "-% damage taken" works on all.</summary>
+    public static float LeftOfHit(GearBonus gear, Element hit) => hit == Element.Physical ? 1f - LessDamageFor(gear)
+        : (1f - ResistFor(gear, hit)) * (1f - Mathf.Min(gear.lessDamage, LootRules.MaxLessDamage / 100f));
     public static float DodgeFor(GearBonus gear) => Mathf.Min(gear.dodge, LootRules.MaxDodge / 100f);
     /// <summary>The Dexterity part only: it is capped, the skill tree's and gear's come on top.</summary>
     public static float AttackSpeedFor(int dex) => 1f + Mathf.Min(DexSpeed * dex, MaxAttackSpeedBonus);
@@ -180,7 +187,7 @@ public class PlayerStats : MonoBehaviour
         var skills = PlayerSkills.Instance;
         float less = skills != null ? skills.DamageFactor : 1f;
         float normal = skills != null ? skills.NormalHitFactor : 1f;
-        float full = weaponDamage * DamageMultiplier(str, gear) * less;
+        float full = weaponDamage * DamageMultiplier(str, gear, HitElement(gear)) * less;
         full *= SwingPower;
         s.damage = full * normal;
 
@@ -288,14 +295,14 @@ public class PlayerStats : MonoBehaviour
     // ------------------------------------------------------------ combat
 
     // Health asks this for every hit on the hero. Returns what is left of it, 0 = dodged.
-    float Defend(float amount)
+    float Defend(float amount, Element hit)
     {
         if (UnityEngine.Random.value < DodgeFor(gear))
         {
             FloatingText.Show(transform.position + new Vector3(0f, 1.1f), "Dodged", DodgeGrey);
             return 0f;
         }
-        return amount * (1f - LessDamageFor(gear));
+        return amount * LeftOfHit(gear, hit);
     }
 
     /// <summary>Gold slash and enemy flash.</summary>

@@ -16,6 +16,19 @@ public class Enemy : MonoBehaviour
     /// <summary>What its touch does now. Never written into the data file: every enemy of the kind shares it.</summary>
     public float TouchDamage => data.touchDamage * (AtNight ? NightRules.Damage : 1f);
 
+    /// <summary>The element of its touch.</summary>
+    public Element TouchElement => TryGetComponent(out SlimeColour colour) ? colour.touchElement : data.touchElement;
+
+    /// <summary>What a hit of this element is multiplied by: resisted, weak or neither.</summary>
+    public float Takes(Element hit)
+    {
+        if (hit == Element.Physical) return 1f;
+        bool coloured = TryGetComponent(out SlimeColour colour);
+        if (hit == (coloured ? colour.resists : data.resists)) return 1f - LootRules.EnemyResists / 100f;
+        if (hit == (coloured ? colour.weakTo : data.weakTo)) return 1f + LootRules.EnemyWeak / 100f;
+        return 1f;
+    }
+
     Health health;
 
     void Awake()

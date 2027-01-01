@@ -73,6 +73,14 @@ public static class LootRules
             does = "Only counts while your hits are wind." },
         new Line { kind = LineKind.Lightning,   words = "% lightning damage", weak = (4, 6), good = (7, 9), perfect = (10, 10),
             does = "Only counts while your hits are lightning." },
+        new Line { kind = LineKind.FireResist, words = "% fire resistance", weak = (6, 9), good = (10, 14), perfect = (15, 18),
+            does = "Fire hits hurt you less." },
+        new Line { kind = LineKind.IceResist, words = "% ice resistance", weak = (6, 9), good = (10, 14), perfect = (15, 18),
+            does = "Ice hits hurt you less." },
+        new Line { kind = LineKind.WindResist, words = "% wind resistance", weak = (6, 9), good = (10, 14), perfect = (15, 18),
+            does = "Wind hits hurt you less." },
+        new Line { kind = LineKind.LightningResist, words = "% lightning resistance", weak = (6, 9), good = (10, 14), perfect = (15, 18),
+            does = "Lightning hits hurt you less." },
     };
 
     // Which kinds each slot can roll. How often: the weights above.
@@ -85,12 +93,15 @@ public static class LootRules
     {
         LineKind.Life, LineKind.LessDamage, LineKind.Dodge, LineKind.MoveSpeed, LineKind.StoneFind,
         LineKind.Fire, LineKind.Ice, LineKind.Wind, LineKind.Lightning,
+        LineKind.FireResist, // add IceResist, WindResist, LightningResist with the first enemy that deals that element
     };
-    static readonly LineKind[] RingLines = { LineKind.Life, LineKind.Crit, LineKind.MoveSpeed, LineKind.StoneFind };
+    static readonly LineKind[] RingLines = { LineKind.Life, LineKind.Crit, LineKind.MoveSpeed, LineKind.StoneFind, LineKind.FireResist };
     public static LineKind[] LinesFor(EquipSlot slot) => slot == EquipSlot.Weapon ? WeaponLines : slot == EquipSlot.Ring ? RingLines : ArmourLines;
 
     // The most that everything worn can add up to.
-    public const float MaxDodge = 30f, MaxLessDamage = 50f;
+    public const float MaxDodge = 30f, MaxLessDamage = 50f, MaxResist = 75f;
+    // Enemies: how much less they take from their own element, and more from their weak one.
+    public const float EnemyResists = 40f, EnemyWeak = 25f;
 
     // ------------------------------------------------------------ crafting
 

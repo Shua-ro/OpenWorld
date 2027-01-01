@@ -129,7 +129,7 @@ public class BossRoom : MonoBehaviour
         bossHealth = boss.GetComponent<Health>();
         lifeAtStart = bossHealth.CurrentHealth;
         bossHealth.Died += OnBossDied;
-        bossHealth.Defence = amount => state == State.Sleeping && !IsDeepInside ? 0f : amount; // no killing him asleep from the door
+        bossHealth.Defence = (amount, _) => state == State.Sleeping && !IsDeepInside ? 0f : amount; // no killing him asleep from the door
         state = State.Sleeping;
     }
 

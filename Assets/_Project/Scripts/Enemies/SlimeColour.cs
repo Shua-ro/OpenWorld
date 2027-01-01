@@ -4,4 +4,6 @@ using UnityEngine;
 public class SlimeColour : MonoBehaviour
 {
     public Color32[] splash;
+    [Tooltip("All three go before the data file's: the colours share it.")]
+    public Element touchElement, resists, weakTo;
 }

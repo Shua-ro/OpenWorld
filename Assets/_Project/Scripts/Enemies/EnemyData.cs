@@ -26,6 +26,13 @@ public class EnemyData : ScriptableObject
     [Tooltip("Speed the hero is pushed away at.")]
     public float knockback = 7f;
 
+    [Header("Elements (Physical = none). A SlimeColour on the prefab goes before these")]
+    public Element touchElement;
+    [Tooltip("Takes less from this element (LootRules.EnemyResists).")]
+    public Element resists;
+    [Tooltip("Takes more from this element (LootRules.EnemyWeak).")]
+    public Element weakTo;
+
     [Header("Walking (EnemyWalk)")]
     public float walkSpeed = 1f;
 

@@ -39,6 +39,7 @@ public static class SkeletonBuilder
             data.notes = "Touch Damage is its attack, Touch Every the pause after one (SkeletonFight).";
             (data.life, data.exp, data.touchDamage, data.touchEvery, data.knockback, data.walkSpeed) = (life, exp, damage, every, push, speed);
             data.level = 8;
+            if (kind == "Mage") (data.touchElement, data.resists, data.weakTo) = (Element.Fire, Element.Fire, Element.Ice);
             data.loot.stone = stone;
             AssetDatabase.CreateAsset(data, path + ".asset");
         }

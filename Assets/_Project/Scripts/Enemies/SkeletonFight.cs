@@ -211,7 +211,7 @@ public class SkeletonFight : MonoBehaviour
     {
         var hero = Player.Instance;
         if (hero == null || !hero.TryGetComponent(out Health life)) return false;
-        if (!life.TakeDamage(data.touchDamage, from, attacker)) return life.Dodged; // dodged by luck: this attack is over
+        if (!life.TakeDamage(data.touchDamage, from, attacker, data.touchElement)) return life.Dodged; // dodged by luck: this attack is over
         if (data.knockback > 0f && hero.TryGetComponent(out PlayerMovement legs)) legs.ApplyKnockback(push * data.knockback);
         return true;
     }

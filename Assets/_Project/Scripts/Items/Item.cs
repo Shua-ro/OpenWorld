@@ -101,6 +101,7 @@ public enum LineKind
     Damage = 0, AttackSpeed = 1, Crit = 2, Life = 3,
     CritDamage = 4, LifeSteal = 5, LifeOnKill = 6, BossDamage = 7, MoveSpeed = 8, Dodge = 9, StoneFind = 10, LessDamage = 11,
     Fire = 12, Ice = 13, Wind = 14, Lightning = 15,
+    FireResist = 16, IceResist = 17, WindResist = 18, LightningResist = 19,
 }
 public enum LineStrength { Weak = 0, Good = 1, Perfect = 2 }
 public enum Element { Physical = 0, Fire = 1, Ice = 2, Wind = 3, Lightning = 4 }

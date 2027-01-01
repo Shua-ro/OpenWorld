@@ -37,7 +37,7 @@ public class EnemyTouch : MonoBehaviour
         // A dodged hit (i-frames) doesn't use up the cooldown or knock back.
         Health health = other.GetComponentInParent<Health>();
         // The name to show is the enemy's own, not this box's.
-        if (health == null || !health.TakeDamage(enemy.TouchDamage, myCollider.bounds.center, enemy.name))
+        if (health == null || !health.TakeDamage(enemy.TouchDamage, myCollider.bounds.center, enemy.name, enemy.TouchElement))
         {
             if (health != null && health.Dodged) cooldown = enemy.data.touchEvery; // dodged by luck: this attack is over
             return;

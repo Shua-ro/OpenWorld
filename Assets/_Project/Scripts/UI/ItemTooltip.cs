@@ -257,7 +257,7 @@ public class ItemTooltip : MonoBehaviour
 
         if (weapon != null && item.Element == Element.Physical) Row($"Damage {weapon.Total}", Ink);
         else if (weapon != null) ElementRow(item.Element, $"{item.Element} damage {weapon.Total}");
-        if (item.lessDamage > 0f) Row($"-{item.lessDamage:0.#}% damage taken", Ink);
+        if (item.lessDamage > 0f) Row($"-{item.lessDamage:0.#}% physical damage taken", Ink);
 
         // Grey: a line for another element than the hero's hits have with this item on.
         var stats = PlayerStats.Instance;
@@ -300,7 +300,9 @@ public class ItemTooltip : MonoBehaviour
         Change("Boss damage", (with.bossDamage - worn.bossDamage) * 100f, "0", "%");
         Change("Life steal", (with.lifeSteal - worn.lifeSteal) * 100f, "0.#", "%");
         Change("Life on kill", with.lifeOnKill - worn.lifeOnKill, "0", "");
-        Change("Damage taken", (now.lessDamage - then.lessDamage) * 100f, "0", "%", lessIsBetter: true);
+        Change("Physical damage taken", (now.lessDamage - then.lessDamage) * 100f, "0", "%", lessIsBetter: true);
+        for (Element e = Element.Fire; e <= Element.Lightning; e++)
+            Change($"{e} resistance", (PlayerStats.ResistFor(with, e) - PlayerStats.ResistFor(worn, e)) * 100f, "0", "%");
         Change("Dodge", (then.dodge - now.dodge) * 100f, "0", "%");
         Change("Move speed", (with.moveSpeed - worn.moveSpeed) * 100f, "0", "%");
         Change("Stone find", (with.stoneFind - worn.stoneFind) * 100f, "0", "%");

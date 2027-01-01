@@ -41,7 +41,7 @@ public class Health : MonoBehaviour
     public Func<float> LastStand;
 
     /// <summary>Asked for every hit that would land: returns what is left of the damage, or 0 if it was dodged.</summary>
-    public Func<float, float> Defence;
+    public Func<float, Element, float> Defence;
     /// <summary>The last hit was dodged by luck. That attack is used up; one that i-frames ignored may try again.</summary>
     public bool Dodged { get; private set; }
 
@@ -56,11 +56,11 @@ public class Health : MonoBehaviour
     /// <summary>Returns false if the hit was ignored (dead, invulnerable, dodged, or no damage).
     /// <paramref name="hitFrom"/> is where the hit came from (e.g. the attacker), used for knockback.
     /// <paramref name="attacker"/> is the attacker's name, shown if this hit kills the player.</summary>
-    public bool TakeDamage(float amount, Vector2? hitFrom = null, string attacker = null)
+    public bool TakeDamage(float amount, Vector2? hitFrom = null, string attacker = null, Element element = Element.Physical)
     {
         Dodged = false;
         if (IsDead || IsInvulnerable || amount <= 0f) return false;
-        if (Defence != null && (amount = Defence(amount)) <= 0f) { Dodged = true; return false; }
+        if (Defence != null && (amount = Defence(amount, element)) <= 0f) { Dodged = true; return false; }
 
         float left = CurrentHealth - amount;
         if (left <= 0f && LastStand != null) left = LastStand(); // before the change, so the bar never shows 0

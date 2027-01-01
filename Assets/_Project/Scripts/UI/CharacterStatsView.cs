@@ -11,7 +11,7 @@ using UnityEngine.UI;
 /// </summary>
 public class CharacterStatsView : MonoBehaviour
 {
-    public enum Value { DamagePerSecond, Damage, AttacksPerSecond, Crit, Life, Regen, Dash, Armour }
+    public enum Value { DamagePerSecond, Damage, AttacksPerSecond, Crit, Life, Regen, Dash, Armour, FireResist, IceResist, WindResist, LightningResist }
 
     public EquipmentManager equipment;
     public TMP_Text header;
@@ -26,6 +26,7 @@ public class CharacterStatsView : MonoBehaviour
     public TMP_Text[] breakdownLeft, breakdownRight;
 
     public Color ink = new Color32(62, 46, 38, 255);
+    public Color soft = new Color32(122, 104, 88, 255);
     public Color pointsText = new Color32(92, 42, 6, 255);
     public Color preview = new Color32(22, 72, 31, 255);
     public Color plusNormal = new Color32(228, 174, 81, 255);
@@ -44,6 +45,7 @@ public class CharacterStatsView : MonoBehaviour
             plusButtons[i].onClick.AddListener(() => { if (stats != null) { stats.Spend(stat); Sfx.Play(Sound.Learn); } });
         }
         AddArmourRow();
+        AddResistSigns();
         undoButton.onClick.AddListener(() => { if (stats != null) { stats.Undo(); Sfx.Play(Sound.Click); } });
     }
 
@@ -62,6 +64,44 @@ public class CharacterStatsView : MonoBehaviour
         System.Array.Resize(ref values, (int)Value.Armour + 1);
         values[(int)Value.Armour] = Copy("Number").GetComponent<TMP_Text>();
         Copy("Hover").GetComponent<StatHover>().index = (int)Value.Armour;
+    }
+
+    // Four signs with a number each, left of Undo. The pictures are the tooltip's.
+    void AddResistSigns()
+    {
+        var tooltip = FindAnyObjectByType<ItemTooltip>(FindObjectsInactive.Include);
+        var like = values[(int)Value.Armour];
+        Transform page = like.transform.parent;
+        System.Array.Resize(ref values, (int)Value.LightningResist + 1);
+        for (int i = 0; i < 4; i++)
+        {
+            float x = 201f + 42f * i;
+            RectTransform Place(RectTransform rect, float left, float top, float width, float height)
+            {
+                rect.SetParent(page, false);
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
+                rect.anchoredPosition = new Vector2(left, -top);
+                rect.sizeDelta = new Vector2(width, height);
+                return rect;
+            }
+            var sign = new GameObject("ResistSign" + i, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            Place(sign.rectTransform, x, 243f, 20f, 20f);
+            sign.raycastTarget = false;
+            if (tooltip != null && i < tooltip.elementIcons.Length) sign.sprite = tooltip.elementIcons[i];
+
+            var number = Instantiate(like, page);
+            number.name = "ResistNumber" + i;
+            Place(number.rectTransform, x + 21f, 245f, 21f, 16f);
+            number.alignment = TextAlignmentOptions.Left;
+            number.raycastTarget = false;
+            values[(int)Value.FireResist + i] = number;
+
+            var area = new GameObject("ResistHover" + i, typeof(RectTransform), typeof(Image), typeof(StatHover));
+            Place((RectTransform)area.transform, x, 243f, 42f, 20f);
+            area.GetComponent<Image>().color = Color.clear;
+            var hover = area.GetComponent<StatHover>();
+            (hover.view, hover.index) = (this, (int)Value.FireResist + i);
+        }
     }
 
     // The tab is only opened by the player, so both scenes are loaded by now.
@@ -128,12 +168,16 @@ public class CharacterStatsView : MonoBehaviour
             string text = Format((Value)i, shown);
             values[i].text = text;
             values[i].color = text != Format((Value)i, now) ? preview : ink;
+            if (i >= (int)Value.FireResist && text == "0%") values[i].color = soft;
         }
         DrawBreakdown();
     }
 
-    static string Format(Value value, PlayerStats.Sheet s)
+    static Element ElementOf(Value value) => Element.Fire + (value - Value.FireResist);
+
+    string Format(Value value, PlayerStats.Sheet s)
     {
+        if (value >= Value.FireResist) return Percent(PlayerStats.ResistFor(stats.Gear, ElementOf(value)));
         switch (value)
         {
             case Value.DamagePerSecond: return s.hasWeapon ? Mathf.RoundToInt(s.damagePerSecond).ToString() : "-";
@@ -192,7 +236,7 @@ public class CharacterStatsView : MonoBehaviour
         {
             GearBonus gear = stats.Gear;
             void Add(string what, float share, string sign) { if (share > 0f) lines.Add((what, sign + Percent(share))); }
-            lines.Add(("Damage taken", (now.lessDamage > 0f ? "-" : "") + Percent(now.lessDamage)));
+            lines.Add(("Physical hits", (now.lessDamage > 0f ? "-" : "") + Percent(now.lessDamage)));
             Add("Armour worn", gear.armour, "-");
             Add("Gear", gear.lessDamage, "-");
             Add("Dodge", now.dodge, "");
@@ -200,6 +244,17 @@ public class CharacterStatsView : MonoBehaviour
             if (gear.lifeOnKill > 0f) lines.Add(("Life on kill", $"+{gear.lifeOnKill:0}"));
             Add("Move speed", gear.moveSpeed, "+");
             Add("Stone find", gear.stoneFind, "+");
+        }
+        else if (explained >= Value.FireResist)
+        {
+            Element element = ElementOf(explained.Value);
+            GearBonus gear = stats.Gear;
+            lines.Add(($"{element} resistance", Format(explained.Value, now)));
+            if (gear.Resist(element) > 0f) lines.Add(("Gear", Percent(gear.Resist(element))));
+            float over = gear.Resist(element) - LootRules.MaxResist / 100f;
+            if (over > 0.001f) lines.Add(("Over the limit", "-" + Percent(over)));
+            lines.Add(("A hit of 100", Mathf.RoundToInt(100f * PlayerStats.LeftOfHit(gear, element)).ToString()));
+            lines.Add(($"At most {LootRules.MaxResist:0}%", ""));
         }
         else
         {

@@ -21,6 +21,9 @@ MonoBehaviour:
   touchDamage: 15
   touchEvery: 1.5
   knockback: 7
+  touchElement: 0
+  resists: 2
+  weakTo: 4
   walkSpeed: 1
   dropsNothing: 0
   loot:
@@ -38,12 +41,6 @@ MonoBehaviour:
       count: 1
       onlyIn: WorldMap
     stone: 50
-    gear: 6
-    rarity:
-      magic: 20.5
-      rare: 1.5
-    ownGrade: 0
-    grade: 0
     unique: 
     uniqueChance: 0
     uniqueBy: 0

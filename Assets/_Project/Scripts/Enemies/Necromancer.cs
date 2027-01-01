@@ -355,7 +355,7 @@ public class Necromancer : Boss
         Destroy(zone.gameObject);
         Sfx.Play(Sound.BossSpit);
         SkeletonFx.Show("Grave Fire", things, body, fire, at, 0.09f, 0f, 0.1f, 0f);
-        if (((HeroFeet - at) / FireSize).sqrMagnitude <= 1f) Hurt(fireDamage, HeroFeet - at);
+        if (((HeroFeet - at) / FireSize).sqrMagnitude <= 1f) Hurt(fireDamage, HeroFeet - at, Element.Fire);
     }
 
     // ------------------------------------------------------------ bone hands: a marked line, then they break out along it
@@ -386,7 +386,7 @@ public class Necromancer : Boss
             SkeletonFx.Show("Bone Hands", things, body, hands, at, 0.09f, 0f, 0.1f, 0f);
             Vector2 to = HeroFeet - from;
             float along = Vector2.Dot(to, way), side = Mathf.Abs(to.x * way.y - to.y * way.x);
-            if (!hit && side <= LaneHalf && Mathf.Abs(along - far) <= HandsApart / 2f + 0.1f && along >= 0f && along <= length) hit = Hurt(handsDamage, way);
+            if (!hit && side <= LaneHalf && Mathf.Abs(along - far) <= HandsApart / 2f + 0.1f && along >= 0f && along <= length) hit = Hurt(handsDamage, way, Element.Physical);
             yield return new WaitForSeconds(HandsEvery);
         }
         Destroy(zone.gameObject);
@@ -483,11 +483,11 @@ public class Necromancer : Boss
     }
 
     /// <summary>False if it went past the hero (dash), so it may still hit. Dodged by luck = the attack is over.</summary>
-    bool Hurt(float damage, Vector2 push)
+    bool Hurt(float damage, Vector2 push, Element element)
     {
         var hero = Player.Instance;
         if (hero == null) return false;
-        if (!hero.Health.TakeDamage(damage, transform.position, name)) return hero.Health.Dodged;
+        if (!hero.Health.TakeDamage(damage, transform.position, name, element)) return hero.Health.Dodged;
         hero.Health.MakeInvulnerable(mercy);
         if (hero.Movement != null) hero.Movement.ApplyKnockback((push.sqrMagnitude > 0.01f ? push.normalized : Vector2.down) * knockback);
         return true;
