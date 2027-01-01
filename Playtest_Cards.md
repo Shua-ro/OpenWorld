@@ -125,7 +125,7 @@ Decided by the user on 2026-12-27: closing the game in the middle of the Old Gul
 | 79 | More slime types (user, 2027-01-01: "still my top gameplay fix"; replaces "no new mobs now" of 2026-12-23) | For example a slime that spits slime and a slime that dashes | Backlog |
 | 80 | Elite enemies (user, 2027-01-01) | A rare glowing enemy with one twist (fast, explodes, shielded) and better loot, made from the present art | Backlog |
 | 81 | Adventurer hideout: guild bounties and ranks (user, 2027-01-01) | Needs a design first | Backlog |
-| 82 | At night better drops, but enemies 5 times as hard (user, 2027-01-01) | At night drops are better and enemies are 5 times as hard | Backlog |
+| 82 | At night better drops, but enemies 5 times as hard (user, 2027-01-01) | Outside, on nights the story does not hold: enemies have 2.5 times the life and hit twice as hard; E stones 2.5 times and D stones 3 times as often, materials twice. Dungeons, bosses and story nights stay the same. Build brief: `Tools/Redesign/Night/BRIEF.md` | Design done (2027-01-01): all picks in, ready to build on Sonnet when Unity is free. Nothing built, numbers only calculated |
 | 83 | Support tomes (user, 2027-01-01) | A support tome is attached to a skill tome and raises its damage | Backlog |
 | 84 | Elemental resistance, like Path of Exile (user, 2027-01-01) | Armour takes physical damage; resistance takes elemental damage, at most 75% | Backlog |
 | 85 | Screen effects when hit and at low life (user, 2027-01-01) | The screen shows it when he is hit and when his life is low | Backlog |
