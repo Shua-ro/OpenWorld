@@ -1,6 +1,6 @@
 # Trial of direction B, "Quiet world, drawn people" (card 87, 2027-01-01)
 
-Direction B was picked on 2027-01-01, with one trial screen first. This is it: the south gate of Ashford, today against quiet, in two strengths. **Stopped by the user on 2027-01-01: "Not better than today: stop". Do not build from this.** The judgement below was the critic's, before that answer.
+Direction B was picked on 2027-01-01, with one trial screen first. This is it: the south gate of Ashford, today against quiet, in two strengths. **Stopped by the user on 2027-01-01: "Not better than today: stop". Do not build from this.** The reason was the blurriness of the pictures, not the idea. The judgement below was the critic's, before that answer.
 
 Look at `All_gate.png` and `All_houses.png`. Made by `quiet.py` from the town's own sprites at pixel setup B. It is a picture, not the game: Unity was not opened, nothing in `Assets/` changed.
 
