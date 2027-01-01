@@ -1,6 +1,6 @@
 # The hero's portraits in real pixel art (card 89): build brief
 
-**Style C, like his small figure: picked by the user on 2027-01-01.** All 16 faces the talks use are drawn. The user has not seen the 12 new ones yet: show `C_All_16.png` and wait for a yes before step 1. Goal pictures: `C_All_16.png`, `C_In_The_Box.png`. Why: `RESEARCH.md`. Read the memory note `unity-automation` first. One commit per step, no push.
+**Style C, like his small figure: picked by the user on 2027-01-01.** All 16 faces the talks use are drawn. **The user said yes to all of them on 2027-01-01: build them.** Goal pictures: `C_All_16.png`, `C_In_The_Box.png`. Why: `RESEARCH.md`. Read the memory note `unity-automation` first. One commit per step, no push.
 
 Styles A and B are kept in `Backup_Portraits/` (not in git; its README says how to switch).
 
