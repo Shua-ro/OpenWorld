@@ -152,4 +152,4 @@ Nothing here is written for elites, and every number can be multiplied from outs
 - A new hero has 200 life. Ten spits kill him, or seven dashes. A hit and a whole puddle take about 46.
 - Out of the circle from its middle takes 0.16 s of walking, out of the lane 0.11 s, and the warnings are 1.1 and 0.7 s. In the Sticky's slime it takes twice as long. Alone each is easy; together with a pack they are not.
 - He walks at 3.8, or 1.9 in slime. He catches all of them, and even then only the Sticky, 1.6, comes close.
-- A full clear of the dungeon gives about 6,305 EXP before the level rule instead of 5,120 (+23%), and the packs have about 1,500 more life to cut through. The loot is the same.
+- A full clear of the dungeon gives about 6,305 EXP before the level rule instead of 5,120 (+23%), and the packs have about 2,400 more life to cut through (+9%). The loot is the same.
