@@ -66,8 +66,8 @@ Prompts of these three: in Flow, under each picture.
 - Flow, same project, Nano Banana 3, 0 credits. First one sheet with `serious` and `deadpan` ("Redrawing man portraits side by ..."), then seven sheets made from it, where only the face changes. Cloak, hair and steel are the same on all 16, so nothing jumps when his face changes. In the sheets the right portrait stands 303 screen pixels from the left one.
 - `scared` (blue skin) and `frozen_smile` (pale skin) follow the approved close-ups.
 - **Open: how large to show them** (dashboard: `hero-wide-size`). The same pictures, no new drawing:
-  1. `Size_1.png`: all 96 pixels, 3 screen pixels each at 1080p. Whole cape and steel; his face is smaller than in the first wide picture, and his pixels are finer than Elda's.
-  2. `Size_2.png` (suggested): the part (14,0) to (86,72), 4 screen pixels each, the same as Elda's wide picture. The face reads better; the steel and the tips of the shoulders are cut off.
+  1. `Size_1.png` (suggested, the cape is the reason for the wide view): all 96 pixels, 3 screen pixels each at 1080p. Whole cape and steel; his face is smaller than in the first wide picture, and his pixels are finer than Elda's.
+  2. `Size_2.png`: the part (14,0) to (86,72), 4 screen pixels each, the same as Elda's wide picture. The face reads better; the steel, most of the cape and the tips of the shoulders are cut off.
 - The size of one drawn pixel is ASSUMED (99 rows, as asked in the prompt); the screen read is too small to measure it (`pitch.py` gives no clear answer). Measure it on the download, and take today's colours then: the screen read is duller and has green specks at the edges.
 - `half_smile` and `awkward` differ little at this size, `shocked` and `stunned` mostly in the mouth.
 
