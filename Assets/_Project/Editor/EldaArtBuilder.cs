@@ -35,6 +35,11 @@ public static class EldaArtBuilder
     static readonly string[] HeroOnes = { "scared", "proud" };
     const string StarsPath = HeroArt + "Resources/Proud_Stars.png";
     static string HeroOne(string face) => HeroArt + "Swordsman_" + face + ".png";
+    // The close-up pixel faces (card 90): 4x4 cells of 96 in this order. The new set; the ones above and Hero12 are the classic one.
+    const string CloseSource = "Tools/Redesign/Hero_Portraits/final_B/Swordsman_Close_Faces.png", ClosePath = HeroArt + "Swordsman_Close_Faces.png";
+    static readonly string[] CloseFaces = { "serious", "deadpan", "half_smile", "resolute", "puzzled", "wonder", "uneasy", "sorrow",
+                                            "shocked", "awkward", "tired", "stunned", "confused", "scared", "proud", "frozen_smile" };
+    const string ClassesPath = "Assets/_Project/Art/UI/Title/HeroClasses.asset";
     // In the sheet's order: four on top, four below.
     static readonly string[] HeroFaces = { "serious", "shocked", "confused", "awkward_laugh", "frozen_smile", "resolute", "soft_smile", "afraid" };
     // The 12 of the calm Elda and his (Tools/Redesign/rig/faces_12.py), six and six; the names go by the tables in Elda_Portrait_Handoff.md.
@@ -91,7 +96,7 @@ public static class EldaArtBuilder
 
     /// <summary>Every face for the conversation box: "Elda_scared", "Swordsman_shocked".</summary>
     internal static Dictionary<string, Sprite> AllFaces() =>
-        new[] { PortraitPath, HeroPath, Elda12, Hero12, EldaHidden, ArmourShopBuilder.Face }.Concat(HeroOnes.Select(HeroOne)).Concat(InnBuilder.Faces).Concat(RankBuilder.Faces).SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToDictionary(s => s.name);
+        new[] { PortraitPath, ClosePath, Elda12, EldaHidden, ArmourShopBuilder.Face }.Concat(InnBuilder.Faces).Concat(RankBuilder.Faces).SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToDictionary(s => s.name);
 
     // Her small faces (Tools/Redesign/Elda_Chibi_Faces): the sheet is 3x3 blocks of 144x96, upper row front, lower row side.
     static readonly string[] Small = { "smile", "happy", "cold", "shocked", "sad", "shy", "upset", "shadow", "tears" };
@@ -178,6 +183,15 @@ public static class EldaArtBuilder
         Directory.CreateDirectory(Path.GetDirectoryName(StarsPath));
         File.Copy(HeroOneSource + "Proud_Stars.png", StarsPath, true);
         Slice(StarsPath, Enumerable.Range(0, 5).Select(i => ("Proud_Stars_" + i, new Rect(i * 17, 0, 17, 17))).ToList(), SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+        File.Copy(CloseSource, ClosePath, true);
+        Slice(ClosePath, CloseFaces.Select((f, i) => ("Swordsman_" + f, new Rect(i % 4 * 96, (3 - i / 4) * 96, 96, 96))).ToList(), SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+        // The warrior's card on the New Game page has both.
+        var classes = AssetDatabase.LoadAssetAtPath<HeroClasses>(ClassesPath);
+        Sprite Serious(string path) => AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().First(s => s.name == "Swordsman_serious");
+        var entry = classes.entries.First(e => e.portrait != null);
+        entry.portrait = Serious(ClosePath);
+        entry.classicPortrait = Serious(HeroPath);
+        EditorUtility.SetDirty(classes);
         RefreshTalkFaces();
         Debug.Log("[Faces] Hero faces installed.");
     }
@@ -188,12 +202,14 @@ public static class EldaArtBuilder
     {
         Directory.CreateDirectory(TalkFacesFolder);
         AssetDatabase.Refresh();
+        var classic = new[] { HeroPath, Hero12 }.Concat(HeroOnes.Select(HeroOne)).SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToArray();
         foreach (var person in AllFaces().Values.GroupBy(f => f.name.Split('_')[0]))
         {
             string path = TalkFacesFolder + person.Key + ".asset";
             var file = AssetDatabase.LoadAssetAtPath<TalkFaces>(path);
             if (file == null) { file = ScriptableObject.CreateInstance<TalkFaces>(); AssetDatabase.CreateAsset(file, path); }
             file.faces = person.OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray();
+            file.classic = classic.Where(f => f.name.Split('_')[0] == person.Key).OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray();
             EditorUtility.SetDirty(file);
         }
         AssetDatabase.SaveAssets();

@@ -10,6 +10,7 @@ public static class Talks
 {
     static readonly Dictionary<string, TalkParser.File> files = new();
     static readonly Dictionary<string, Dictionary<string, Sprite>> faces = new();
+    static readonly Dictionary<string, Dictionary<string, Sprite>> classics = new();
     static Dictionary<string, Person> people;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -20,6 +21,7 @@ public static class Talks
     {
         files.Clear();
         faces.Clear();
+        classics.Clear();
         people = null;
     }
 
@@ -88,6 +90,9 @@ public static class Talks
     /// <summary>Another face of the one who says it, or null.</summary>
     public static Sprite FaceOf(TalkLine line, string name) => FaceOf(line.person, name);
 
+    static Dictionary<string, Sprite> ByName(Sprite[] pictures) =>
+        (pictures ?? System.Array.Empty<Sprite>()).Where(f => f != null).ToDictionary(f => f.name);
+
     /// <summary>A face of this person, or null.</summary>
     public static Sprite FaceOf(Person person, string name)
     {
@@ -96,8 +101,11 @@ public static class Talks
         if (!faces.TryGetValue(whose, out var all))
         {
             var file = Resources.Load<TalkFaces>("Talks/Faces/" + whose);
-            faces[whose] = all = file == null ? new Dictionary<string, Sprite>() : file.faces.Where(f => f != null).ToDictionary(f => f.name);
+            faces[whose] = all = ByName(file == null ? null : file.faces);
+            classics[whose] = ByName(file == null ? null : file.classic);
         }
-        return all.TryGetValue(whose + "_" + name, out var face) ? face : null;
+        // A name must be in the new set; the classic set only takes its place.
+        if (!all.TryGetValue(whose + "_" + name, out var face)) return null;
+        return !GameSettings.NewPortraits && classics[whose].TryGetValue(face.name, out var old) ? old : face;
     }
 }

@@ -40,7 +40,7 @@ public class GameMenu : MonoBehaviour
     RectTransform[] pauseBoxes, settingsBoxes;
 
     // The settings from the top, as Awake puts them together.
-    const int SoundRow = 0, ScreenRow = 1, GraphicsRow = 2, WarningRow = 3, ControlsRow = 4, KeysRow = 5, BackRow = 6;
+    const int SoundRow = 0, ScreenRow = 1, GraphicsRow = 2, PortraitRow = 3, WarningRow = 4, ControlsRow = 5, KeysRow = 6, BackRow = 7;
 
     /// <summary>The page of the keys, and the question for the control mode at a new game.</summary>
     public ControlsScreen Controls { get; private set; }
@@ -58,6 +58,7 @@ public class GameMenu : MonoBehaviour
         pausePanel.SetActive(false);
         settingsPanel.SetActive(false);
         AddRow("Graphics", "Graphics");
+        AddRow("Portraits", "Portraits");
         AddRow("Warning", "Skip warning");
         AddRow("Controls", "Controls");
         AddRow("Keys", "Keys");
@@ -201,6 +202,7 @@ public class GameMenu : MonoBehaviour
         Sfx.Play(Sound.Click);
         settingsPanel.SetActive(false);
         if (!OnTitle) pausePanel.SetActive(true);
+        else title.DrawFaces(); // the class cards show the chosen portraits
         chooser.Begin(cameFrom);
         Draw();
     }
@@ -228,6 +230,7 @@ public class GameMenu : MonoBehaviour
         }
         else if (chooser.Selected == ScreenRow && (step != 0 || confirmed)) { GameSettings.ToggleFullscreen(); Sfx.Play(Sound.Click); }
         else if (chooser.Selected == GraphicsRow && (step != 0 || confirmed)) { GameSettings.HighGraphics = !GameSettings.HighGraphics; Sfx.Play(Sound.Click); }
+        else if (chooser.Selected == PortraitRow && (step != 0 || confirmed)) { GameSettings.NewPortraits = !GameSettings.NewPortraits; Sfx.Play(Sound.Click); }
         else if (chooser.Selected == WarningRow && (step != 0 || confirmed)) {
             if (OnTitle) Sfx.Play(Sound.Refused); // it belongs to a save, and none is loaded here
             else { GameSettings.AffinityWarning = !GameSettings.AffinityWarning; Sfx.Play(Sound.Click); }
@@ -252,6 +255,7 @@ public class GameMenu : MonoBehaviour
         settingsRows[SoundRow].action.text = volume == 0 ? "Off" : volume.ToString();
         settingsRows[ScreenRow].action.text = GameSettings.Fullscreen ? "Fullscreen" : "Window";
         settingsRows[GraphicsRow].action.text = GameSettings.HighGraphics ? "High" : "Low";
+        settingsRows[PortraitRow].action.text = GameSettings.NewPortraits ? "New" : "Classic";
         settingsRows[WarningRow].action.text = OnTitle ? "In game" : GameSettings.AffinityWarning ? "On" : "Off";
         settingsRows[ControlsRow].action.text = GameSettings.MouseMode ? "Mouse" : "WASD";
         settingsRows[KeysRow].action.text = "Change";

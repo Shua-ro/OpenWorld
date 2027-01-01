@@ -37,6 +37,21 @@ public static class GameSettings
         }
     }
 
+    const string PortraitKey = "NewPortraits";
+    static bool newFaces = true;
+
+    /// <summary>New (the default) = the hero's close-up pixel faces on a blue ground. Off = the classic portraits. Others have only one set.</summary>
+    public static bool NewPortraits
+    {
+        get => newFaces;
+        set
+        {
+            newFaces = value;
+            PlayerPrefs.SetInt(PortraitKey, value ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+    }
+
     const string ControlsKey = "MouseMode";
     static bool mouse;
 
@@ -68,6 +83,7 @@ public static class GameSettings
     {
         high = PlayerPrefs.GetInt(GraphicsKey, 1) != 0;
         mouse = PlayerPrefs.GetInt(ControlsKey, 0) != 0;
+        newFaces = PlayerPrefs.GetInt(PortraitKey, 1) != 0;
         float share = Volume / (float)MaxVolume;
         AudioListener.volume = share * share; // ears: this makes the steps sound even
     }

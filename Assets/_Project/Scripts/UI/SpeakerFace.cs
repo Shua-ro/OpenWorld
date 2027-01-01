@@ -18,7 +18,11 @@ public class SpeakerFace : MonoBehaviour
     const int MinPixels = 256; // smaller pictures are world sprites: not shown
     const float ListenerShade = 0.55f, FadeTime = 0.2f;
 
+    static readonly Color NewGround = new Color32(47, 73, 123, 255); // behind the faces with the new portraits
+
     float shadeGoal;
+    Image ground;      // the window behind the pictures
+    Color classicGround;
     FaceStars stars; // beside the hero's proud face, while he speaks
 
     public static bool Fits(Sprite picture) =>
@@ -38,6 +42,7 @@ public class SpeakerFace : MonoBehaviour
     {
         bool fresh = !gameObject.activeSelf;
         gameObject.SetActive(true);
+        Ground();
         if (fresh) Alpha(old, 0f);
         else if (face.sprite != picture || face.color != tint) { Put(old, face.sprite); old.color = face.color; Alpha(old, 1f); }
         Put(face, picture);
@@ -51,12 +56,25 @@ public class SpeakerFace : MonoBehaviour
     public void Snap(Sprite picture, bool bright)
     {
         gameObject.SetActive(true);
+        Ground();
         Alpha(old, 0f);
         Put(face, picture);
         face.color = Color.white;
         Twinkle(false); // it listens
         shadeGoal = bright ? 0f : ListenerShade;
         if (shade != null) Alpha(shade, shadeGoal);
+    }
+
+    // Blue with the new portraits, as built with the classic ones.
+    void Ground()
+    {
+        if (ground == null)
+        {
+            ground = face.transform.parent.GetComponent<Image>();
+            if (ground == null) return;
+            classicGround = ground.color;
+        }
+        ground.color = GameSettings.NewPortraits ? NewGround : classicGround;
     }
 
     // Made the first time they are needed, over the pictures and under the listener's shade.

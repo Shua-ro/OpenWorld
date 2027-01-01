@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TalkFaces
   faces:
   - {fileID: -1419766984, guid: 5a6c2b28ebec7de438c0457584f2e0f1, type: 3}
+  classic: []

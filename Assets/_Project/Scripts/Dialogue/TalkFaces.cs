@@ -4,4 +4,6 @@ using UnityEngine;
 public class TalkFaces : ScriptableObject
 {
     public Sprite[] faces = new Sprite[0];
+    /// <summary>The classic set, same names, for those who have two (<see cref="GameSettings.NewPortraits"/>).</summary>
+    public Sprite[] classic = new Sprite[0];
 }

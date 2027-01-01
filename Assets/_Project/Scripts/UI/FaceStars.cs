@@ -16,10 +16,16 @@ public class FaceStars : MonoBehaviour
 
     static readonly int[] Big = { 0, 1, 2, 3, 4, 1, 0 }, Small = { 0, 1, 2, 1, 0 };
     // Where the middle pixel of each is, from the top left of the window, when it starts and what it shows.
-    static readonly (int x, int y, float at, int[] frames)[] Places =
+    static readonly (int x, int y, float at, int[] frames)[] Classic =
     {
         (13, 20, 0f, Big), (88, 62, 0.45f, Big), (20, 46, 0.9f, Small), (27, 8, 1.35f, Small), (89, 14, 1.6f, Small),
     };
+    // The close-up face fills the window: its stars sit on the hair, clear of the face.
+    static readonly (int x, int y, float at, int[] frames)[] Close =
+    {
+        (11, 14, 0f, Big), (84, 24, 0.45f, Big), (9, 42, 0.9f, Small), (30, 8, 1.35f, Small), (72, 8, 1.6f, Small),
+    };
+    static (int x, int y, float at, int[] frames)[] Places => GameSettings.NewPortraits ? Close : Classic;
 
     Image[] stars;
     Sprite[] frames;

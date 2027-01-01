@@ -13,6 +13,23 @@ MonoBehaviour:
   m_Name: Swordsman
   m_EditorClassIdentifier: Assembly-CSharp::TalkFaces
   faces:
+  - {fileID: 1670515880, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  - {fileID: 1198580187, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  - {fileID: -94198024, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  - {fileID: -516699453, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  - {fileID: -1781411012, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  - {fileID: -2077083968, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  - {fileID: 1981152506, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  - {fileID: -1378165048, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  - {fileID: 1298761720, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  - {fileID: 1781732412, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  - {fileID: -1326943428, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  - {fileID: 1456653012, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  - {fileID: 639219170, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  - {fileID: -142975627, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  - {fileID: 98106250, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  - {fileID: -1892173749, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
+  classic:
   - {fileID: -339133199, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
   - {fileID: -168343407, guid: 60f8aeada9ef19f4fbbce279d2cc7246, type: 3}
   - {fileID: -178936883, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
