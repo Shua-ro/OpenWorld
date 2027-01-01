@@ -60,9 +60,37 @@ Measure the final cut with `../Style_Critic/measure.py`; limits for a person are
 
 Prompts of these three: in Flow, under each picture.
 
+## Items and outfit (user, 2027-01-01, through the Orchestrator: "Yes, both")
+The vest, trousers and cape are real items with stats, in this design, AND the scene switches his figure to the new look. The look is a story outfit (`HeroOutfits`, one more `Outfit` with the scene's flag, built by `HeroOutfitBuilder`): it does not follow what he has equipped, so taking the vest off does not change the figure.
+
+### Icons (drawn, not approved yet)
+`cut/Icon_Vest.png`, `Icon_Trousers.png`, `Icon_Cape.png`, 36x36 like the worn leather set (the bag shows 36 wide pictures unscaled). Beside the leather set: `Item_Icons.png`. Made by `icons.py` from `source/Flow_8_Item_Icons_screen.png` (Flow picture "Pixel art game item icons", version 2; version 1 is 45 pixels tall and too large). Read from the screen: cut again from a download for the final art. Measured: outline, single pixels, colour strength and number of colours are inside the item limits; contrast is under the 0.15 minimum (0.14, 0.11, 0.07), so they are dark. Look at them in the real slot.
+
+### Stats (PROPOSED, the user has not seen or approved them)
+Today the worn leather set (F Rank) gives 4% vest, 3% trousers, 2% cap. These are one Rank better, a reward and not a jump; the cap on all armour together is 50%.
+
+| Item (name proposed) | Slot | Rank | Damage taken | Its line |
+|---|---|---|---|---|
+| Promised Vest | Chest | E | -7% | +20 life |
+| Promised Trousers | Legs | E | -5% | +4% move speed |
+| Promised Cape | Cape (new) | E | -2% | +2% dodge |
+
+- Together: 14% less damage, 20 life, 4% speed, 2% dodge. Worn leather vest and trousers: 7%.
+- Each line is a "Good" one from `LootRules.Lines`, always the same, not rolled. Rarity Magic, so the stones can reshape and ascend them like any other piece. A prefab cannot hold lines (the field is hidden), so give the item with `Item.With(Rarity.Magic, "", lines)`. Magic items are shown as "Fine ...": check that "Fine Promised Vest" is wanted, or make them Common without lines.
+- Not for sale, merchants pay nothing, and no enemy drops them (armour never drops, user, 2026-12-23).
+- No cold resistance on the cape, although Elda says the nights are cold: no enemy deals ice damage yet, so it would do nothing.
+
+### What the build has to add for the cape
+- `EquipSlot.Cape` at the END of the enum in `Item.cs`: saves store the slot's number.
+- `Item.IsArmour` must count it, otherwise its "-2%" may be ignored; check every use of `EquipSlot.Legs`.
+- An eighth slot in `InventoryUIBuilder` after Amulet (same order as the enum), with an empty-slot picture. Free place to try: upper left, beside Head. The Inventory UI must be built again.
+- The bag, tooltip, crafting and the Stats tab each need one look with the cape.
+- When he already wears a vest or trousers, the old ones go to the bag; decide what happens if the bag is full.
+- `RankStory.WearsArmour` looks at the Chest slot: the new vest counts, which is right.
+
 ## Next
-1. The user picks the portrait (dashboard: `hero-cape-portrait`) and says yes or no to the small figure.
+1. The user picks the portrait (dashboard: `hero-cape-portrait`) and says yes or no to the small figure, the icons and the stats.
 2. Draw the missing faces in the picked frame, a few per sheet, each time attached to the picked picture.
-3. All movements of the small figure. `Body_Boots.png` has 17 columns and 4 rows (idle, walk, swing) and there is a drinking sheet; only three standing views exist with the cloak. The cloak must stay clear of the sword arm.
-4. Classic portraits: not answered whether they get the cape too. New ones were done first because they are what the game shows by default.
-5. Item pictures for vest, trousers and cape, then the build steps here.
+3. All movements of the small figure. `Body_Boots.png` has 17 columns and 4 rows (idle, walk, swing) and there is a drinking sheet; only three standing views exist with the cloak. `HeroOutfits` needs every one of his pictures in the new look, cut the same. The cloak must stay clear of the sword arm.
+4. Classic portraits: not answered whether they get the cape too.
+5. Ask the user for the downloads from Flow and cut everything again. Then write the build steps here.
