@@ -59,7 +59,7 @@ public static partial class InventoryUIBuilder
         screen.sizeDelta = new Vector2(640, 360);
 
         // ---- hers, or Bertram's: TradeWindow puts in the face, the name and the wares
-        Img("HerWindow", screen, "Panel", 8, 128, 254, 190, true);
+        Img("HerWindow", screen, "Box_Paper", 8, 128, 254, 190, true);
         var face = NewRect("Portrait", screen);
         Place(face, 162, 34, 96, 96);
         var faceImage = face.gameObject.AddComponent<Image>();
@@ -83,20 +83,20 @@ public static partial class InventoryUIBuilder
         ForgeLeft(view, screen);
 
         // ---- his
-        Img("BagWindow", screen, "Panel", 378, 128, 254, 190, true);
+        Img("BagWindow", screen, "Box_Paper", 378, 128, 254, 190, true);
         Plate(screen, "BagPlate", "BAG", 500);
         var bag = Grid("Bag", screen, 392, 156, 6, 4);
         for (int i = 0; i < 24; i++) Slot("Slot" + i, bag, 0, 0, null);
         view.bag = bag;
         MoneyAt(screen, 394, 136, 200, TextAlignmentOptions.Left);
-        var close = Img("Close", screen, "Btn_Frame", 604, 131, 24, 24, true);
+        var close = Img("Close", screen, "Box_Button", 609, 133, 18, 18, true);
         view.close = close.gameObject.AddComponent<Button>();
-        Img("X", close, "Cross_Icon", 4, 4, 16, 16, false).GetComponent<Image>().raycastTarget = false;
+        Img("X", close, "Cross", 5, 5, 8, 8, false).GetComponent<Image>().raycastTarget = false;
 
         // ---- the deal between them
-        var deal = Img("Deal", screen, "Panel_2", 265, 128, 110, 190, true);
+        var deal = Img("Deal", screen, "Box_Sheet", 265, 128, 110, 190, true);
         view.deal = deal.gameObject;
-        var under = Img("IconSlot", deal, "Slot", 37, 8, 36, 36, true);
+        var under = Img("IconSlot", deal, "Slot_Paper", 37, 8, 36, 36, true);
         under.GetComponent<Image>().raycastTarget = false;
         var icon = NewRect("Icon", under);
         Place(icon, 2, 2, 32, 32);
@@ -205,9 +205,9 @@ public static partial class InventoryUIBuilder
 
     static TMP_Text Plate(Transform screen, string name, string words, float x)
     {
-        var plate = Img(name, screen, "Title_Panel_1", x, 116, 100, 34, true);
+        var plate = Img(name, screen, "Box_Dark", x, 117, 100, 22, true);
         plate.GetComponent<Image>().raycastTarget = false;
-        return Label("Text", plate, words, 0, 9, 100, 14, TitleText, Cream, TextAlignmentOptions.Center);
+        return Label("Text", plate, words, 0, 3, 100, 16, TitleText, Cream, TextAlignmentOptions.Center);
     }
 
     /// <summary>What he has, as coins.</summary>

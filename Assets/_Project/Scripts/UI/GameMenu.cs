@@ -32,7 +32,7 @@ public class GameMenu : MonoBehaviour
     public Image[] volumePips;          // each in its own box, which takes the click
     public TMP_Text pauseNote;
 
-    static readonly Color Cyan = new Color32(108, 207, 227, 255), Grey = new Color32(62, 60, 75, 255), Red = new Color32(226, 110, 98, 255);
+    static readonly Color Cyan = new Color32(108, 207, 227, 255), Grey = new Color32(62, 60, 75, 255), Edge = new Color32(112, 96, 84, 255), Red = new Color32(226, 110, 98, 255);
     static readonly Color Hot = new Color32(214, 250, 255, 255), Dim = new Color32(150, 146, 150, 255);
 
     bool open, busyBefore;
@@ -299,7 +299,7 @@ public class GameMenu : MonoBehaviour
         for (int i = 0; i < rows.Length; i++)
         {
             bool on = i == chooser.Selected;
-            rows[i].border.color = on ? Cyan : Grey;
+            rows[i].border.color = on ? Cyan : Edge;
             rows[i].middle.color = on ? Hot : Dim;
         }
     }

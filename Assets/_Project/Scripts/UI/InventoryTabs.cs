@@ -19,7 +19,7 @@ public class InventoryTabs : MonoBehaviour
     public GameObject statsBadge;
     public Sprite activeSprite, inactiveSprite;
     public Color activeText = new Color32(245, 236, 226, 255);
-    public Color inactiveText = new Color32(200, 184, 168, 255);
+    public Color inactiveText = new Color32(76, 56, 44, 255);
 
     public int Current { get; private set; }
 

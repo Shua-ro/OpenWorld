@@ -18,7 +18,7 @@ public static partial class InventoryUIBuilder
     {
         new Vector2(45, 46), new Vector2(101, 23), new Vector2(157, 46), new Vector2(171, 96), new Vector2(132, 137), new Vector2(70, 137), new Vector2(31, 96),
     };
-    static readonly Color CraftSoft = new Color32(112, 90, 78, 255), CraftRed = new Color32(170, 60, 60, 255),
+    static readonly Color CraftSoft = new Color32(104, 82, 70, 255), CraftRed = new Color32(150, 44, 44, 255),
         CraftRule = new Color32(190, 170, 152, 255), Quiet = new Color32(222, 204, 188, 255), QuietStrip = new Color32(180, 160, 144, 255);
 
     [MenuItem("Tools/OpenWorld/Build Craft Tab")]
@@ -114,7 +114,7 @@ public static partial class InventoryUIBuilder
     static void BuildCard(RectTransform page, CraftScreen view)
     {
         const float X = 235, Width = 188;
-        Img("Card", page, "Panel_2", 224, 58, 210, 164, true).GetComponent<Image>().raycastTarget = false;
+        Img("Card", page, "Box_Sheet", 224, 58, 210, 164, true).GetComponent<Image>().raycastTarget = false;
 
         // ---- nothing picked
         var intro = Group("Intro", page);
@@ -204,7 +204,7 @@ public static partial class InventoryUIBuilder
     {
         var area = Fill(name, page, x, 228, 16, 36, Color.clear);
         area.GetComponent<Image>().raycastTarget = true;
-        var arrow = Img("Arrow", area, "Arrow_Icon", 0, 10, 16, 16, false).GetComponent<Image>(); // the art points left
+        var arrow = Img("Arrow", area, "Arrow_Icon", 4, 14, 8, 8, false).GetComponent<Image>(); // the art points left
         arrow.raycastTarget = false;
         if (mirrored)
         {
@@ -233,17 +233,17 @@ public static partial class InventoryUIBuilder
         return button;
     }
 
-    /// <summary>24 high: a 2 unit edge, a face, and a darker strip at its bottom.</summary>
+    /// <summary>24 high: a 1 unit edge, a face, and a darker strip at its bottom.</summary>
     static CraftScreen.FlatButton Flat(string name, Transform parent, float x, float y, float w, Color face, Color strip, Color ink, string text,
                                        TextAlignmentOptions align = TextAlignmentOptions.Center, float height = 24)
     {
-        var edge = Fill(name, parent, x, y, w, height, Ink);
+        var edge = Fill(name, parent, x, y, w, height, new Color32(24, 20, 26, 255));
         edge.GetComponent<Image>().raycastTarget = true;
         var made = new CraftScreen.FlatButton
         {
             button = FlatClick(edge.gameObject),
-            face = Fill("Face", edge, 2, 2, w - 4, height - 4, face).GetComponent<Image>(),
-            strip = Fill("Strip", edge, 2, height - 4, w - 4, 2, strip).GetComponent<Image>(),
+            face = Fill("Face", edge, 1, 1, w - 2, height - 2, face).GetComponent<Image>(),
+            strip = Fill("Strip", edge, 1, height - 3, w - 2, 2, strip).GetComponent<Image>(),
             text = CraftText("Text", edge, 0, Mathf.Floor(height / 2) - 6, w, ink, align),
         };
         made.text.text = text;

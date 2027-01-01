@@ -26,10 +26,10 @@ public class ItemTooltip : MonoBehaviour
     [Tooltip("Fire, ice, wind, lightning: 20 x 20 pixels each.")]
     public Sprite[] elementIcons = new Sprite[0];
 
-    public Color better = new Color32(70, 140, 60, 255);
-    public Color worse = new Color32(170, 60, 60, 255);
+    public Color better = new Color32(48, 104, 42, 255);
+    public Color worse = new Color32(150, 44, 44, 255);
 
-    static readonly Color32 Ink = new Color32(62, 46, 38, 255), Soft = new Color32(112, 90, 78, 255), Off = new Color32(164, 150, 140, 255);
+    static readonly Color32 Ink = new Color32(62, 46, 38, 255), Soft = new Color32(104, 82, 70, 255), Off = new Color32(164, 150, 140, 255);
     const float Side = 10f, FirstRow = 36f, RowHeight = 13f, RuleGap = 6f, MinWidth = 150f, Between = 18f, IconSize = 20f, IconGap = 4f;
 
     readonly List<RaycastResult> hits = new List<RaycastResult>();

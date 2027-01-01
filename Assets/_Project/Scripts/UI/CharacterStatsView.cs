@@ -26,7 +26,7 @@ public class CharacterStatsView : MonoBehaviour
     public TMP_Text[] breakdownLeft, breakdownRight;
 
     public Color ink = new Color32(62, 46, 38, 255);
-    public Color soft = new Color32(122, 104, 88, 255);
+    public Color soft = new Color32(104, 82, 70, 255);
     public Color pointsText = new Color32(92, 42, 6, 255);
     public Color preview = new Color32(22, 72, 31, 255);
     public Color plusNormal = new Color32(228, 174, 81, 255);

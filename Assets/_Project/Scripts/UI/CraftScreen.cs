@@ -73,8 +73,8 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
     public GameObject[] wornLabels;
     public Button left, right;
 
-    static readonly Color32 Ink = new Color32(62, 46, 38, 255), Soft = new Color32(112, 90, 78, 255), Red = new Color32(170, 60, 60, 255),
-        Green = new Color32(70, 140, 60, 255), Off = new Color32(150, 136, 126, 255), NoBar = new Color32(200, 184, 168, 255),
+    static readonly Color32 Ink = new Color32(62, 46, 38, 255), Soft = new Color32(104, 82, 70, 255), Red = new Color32(150, 44, 44, 255),
+        Green = new Color32(48, 104, 42, 255), Off = new Color32(150, 136, 126, 255), NoBar = new Color32(200, 184, 168, 255),
         Cream = new Color32(245, 236, 226, 255), LockedText = new Color32(170, 152, 168, 255), Picked = new Color32(232, 184, 88, 255),
         Gold = new Color32(228, 174, 81, 255), GoldStrip = new Color32(184, 128, 52, 255),
         OffFace = new Color32(176, 160, 146, 255), OffStrip = new Color32(150, 134, 122, 255);

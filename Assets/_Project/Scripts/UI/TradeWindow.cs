@@ -61,7 +61,7 @@ public class TradeWindow : MonoBehaviour
     public CraftScreen.FlatButton forge;
     public Button yes, no;
 
-    static readonly Color32 Soft = new(112, 90, 78, 255), Ink = new(62, 46, 38, 255), Red = new(170, 60, 60, 255), Off = new(150, 136, 126, 255), Picked = new(232, 184, 88, 255),
+    static readonly Color32 Soft = new(104, 82, 70, 255), Ink = new(62, 46, 38, 255), Red = new(150, 44, 44, 255), Off = new(150, 136, 126, 255), Picked = new(232, 184, 88, 255),
         PriceColor = new(255, 216, 110, 255), GoldFace = new(228, 174, 81, 255), GoldStrip = new(184, 128, 52, 255), QuietFace = new(222, 204, 188, 255), QuietStrip = new(180, 160, 144, 255), OffFace = new(176, 160, 146, 255), OffStrip = new(150, 134, 122, 255), DeepRose = new(150, 60, 92, 255);
 
     enum Tab { Buy, Sell, Forge }

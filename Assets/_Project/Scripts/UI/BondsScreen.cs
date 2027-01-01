@@ -10,8 +10,8 @@ using UnityEngine.UI;
 public class BondsScreen : MonoBehaviour
 {
     const int Rows = 4, AtLeast = 3; // people that fit; places shown even when empty
-    static readonly Color32 Ink = new(84, 68, 64, 255), Soft = new(122, 102, 94, 255), Cream = new(245, 236, 226, 255), Dark = new(38, 34, 46, 255),
-        On = new(64, 60, 76, 255), Off = new(190, 168, 152, 255), Rim = new(150, 128, 114, 255), Behind = new(58, 62, 92, 255), DeepRose = new(150, 60, 92, 255);
+    static readonly Color32 Ink = new(84, 68, 64, 255), Soft = new(104, 82, 70, 255), Cream = new(245, 236, 226, 255), Dark = new(38, 34, 46, 255),
+        Off = new(190, 168, 152, 255), Rim = new(150, 128, 114, 255), Behind = new(58, 62, 92, 255), DeepRose = new(150, 60, 92, 255);
 
     AffinityData chosen;
     RectTransform root;
@@ -35,8 +35,7 @@ public class BondsScreen : MonoBehaviour
     void Row(float y, AffinityData person)
     {
         bool on = person != null && person == chosen;
-        var row = PixelUI.Box("Row", root, 24f, y, 156f, 40f, on ? Dark : Rim);
-        PixelUI.Box("Fill", row, 1f, 1f, 154f, 38f, on ? On : Off);
+        var row = PixelUI.Window("Row", root, 24f, y, 156f, 40f, on ? PixelUI.Frame(true) : PixelUI.ButtonFrame);
         var window = PixelUI.Box("Window", row, 4f, 4f, 32f, 32f, person != null ? Behind : new Color32(140, 120, 108, 255));
         if (person == null) PixelUI.Text(window, "?", 0f, 9f, 32f, Off, TextAlignmentOptions.Center);
         else PixelUI.Picture("Face", window, 0f, 0f, 32f, 32f, person.face);
@@ -53,7 +52,7 @@ public class BondsScreen : MonoBehaviour
         int points = Affinity.Of(person), step = Affinity.StepAt(person, points);
         var next = step + 1 < person.steps.Length ? person.steps[step + 1] : null;
 
-        PixelUI.Box("Frame", root, Left, 60f, 86f, 86f, Dark);
+        PixelUI.Window("Frame", root, Left, 60f, 86f, 86f);
         PixelUI.Box("Window", root, Left + 2f, 62f, 82f, 82f, Behind);
         PixelUI.Picture("Face", root, Left + 2f, 62f, 82f, 82f, person.face);
         PixelUI.Text(root, person.displayName.ToUpperInvariant(), Beside, 60f, 126f, Ink);

@@ -17,7 +17,7 @@ public static class GameMenuBuilder
     const string HardFontPath = "Assets/_Project/Fonts/Pixel/monogram (Hard).asset"; // real square pixels, also when big; only whole multiples of 16
     const string Art = "Assets/_Project/Art/UI/Title/"; // its small soft pictures: Tools/Redesign/Main_Menu/ui_bits.py
 
-    static readonly Color32 Night = new Color32(14, 18, 34, 255), Plate = new Color32(28, 30, 38, 255), Grey = new Color32(62, 60, 75, 255);
+    static readonly Color32 Night = new Color32(14, 18, 34, 255), Plate = new Color32(38, 36, 46, 255), Grey = new Color32(112, 96, 84, 255);
     static readonly Color32 Light = new Color32(226, 214, 200, 255), Dim = new Color32(150, 146, 150, 255), Hot = new Color32(214, 250, 255, 255);
     static TMP_FontAsset font, hardFont;
 

@@ -13,7 +13,7 @@ using UnityEngine.UI;
 public class SkipBox : MonoBehaviour
 {
     const float Wide = 336f, Side = 18f, ButtonWide = 120f, ButtonHigh = 22f;
-    static readonly Color32 Night = new(14, 18, 34, 200), Plate = new(28, 30, 38, 255), Edge = new(150, 146, 150, 255), Grey = new(62, 60, 75, 255),
+    static readonly Color32 Night = new(14, 18, 34, 200), Plate = new(38, 36, 46, 255), Edge = new(150, 146, 150, 255), Grey = new(62, 60, 75, 255),
         Cream = new(245, 236, 226, 255), Quiet = new(150, 146, 150, 255), Gold = new(255, 206, 122, 255), Ink = new(24, 14, 34, 255);
 
     static SkipBox instance;
@@ -173,7 +173,8 @@ public class SkipBox : MonoBehaviour
         gameObject.AddComponent<GraphicRaycaster>(); // the dark back catches clicks meant for what is under it
         font = Array.Find(Resources.FindObjectsOfTypeAll<TMP_FontAsset>(), f => f.name.StartsWith("monogram"));
 
-        corner = Box("Hint", transform, Vector2.one, new Vector2(-10f, -10f), new Vector2(66f, 20f), new Color32(28, 30, 38, 170));
+        corner = Box("Hint", transform, Vector2.one, new Vector2(-10f, -10f), new Vector2(66f, 20f), Color.white);
+        PixelUI.Framed(corner.GetComponent<Image>());
         hint = corner.gameObject.AddComponent<CanvasGroup>();
         hint.alpha = 0f;
         hint.blocksRaycasts = false;
@@ -189,12 +190,8 @@ public class SkipBox : MonoBehaviour
         back.GetComponent<Image>().raycastTarget = true;
         window = back.gameObject;
 
-        box = Box("Edge", back, Middle, Vector2.zero, new Vector2(Wide, 160f), Edge);
-        var fill = Box("Plate", box, Middle, Vector2.zero, Vector2.zero, Plate);
-        fill.anchorMin = Vector2.zero;
-        fill.anchorMax = Vector2.one;
-        fill.offsetMin = Vector2.one;
-        fill.offsetMax = -Vector2.one;
+        box = Box("Box", back, Middle, Vector2.zero, new Vector2(Wide, 160f), Color.white);
+        PixelUI.Framed(box.GetComponent<Image>());
 
         Text(box, "Are you sure you want to skip?", Top, new Vector2(0f, -12f), new Vector2(Wide - Side * 2f, 16f), Gold);
         Text(box, "What happens in this part:", Top, new Vector2(0f, -34f), new Vector2(Wide - Side * 2f, 16f), Quiet).alignment = TextAlignmentOptions.TopLeft;

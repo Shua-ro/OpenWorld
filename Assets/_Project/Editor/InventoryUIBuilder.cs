@@ -24,13 +24,14 @@ public static partial class InventoryUIBuilder
     const string Art = "Assets/_Project/Art/UI/LiteUI/";
     const string Marker = "ProjectSettings/OpenWorldInventoryUIBuilt_v9.txt"; // bump to auto-rebuild once more
     const string CanvasName = "InventoryUI";
-    const float ArtScale = 0.5f; // Image.pixelsPerUnitMultiplier: 1 art pixel = 2 canvas units
+    const float ArtScale = 1f; // Image.pixelsPerUnitMultiplier: 1 art pixel = 1 canvas unit
+    const string BoxArt = "Assets/_Project/Art/UI/Box/"; // the one frame; see Tools/Redesign/Interface
 
     static readonly Color Ink = new Color32(62, 46, 38, 255);
     static readonly Color Cream = new Color32(245, 236, 226, 255);
-    static readonly Color Faint = new Color32(150, 128, 110, 255);
+    static readonly Color Faint = new Color32(104, 82, 70, 255);
     static readonly Color Soft = new Color32(76, 56, 44, 255);      // stat labels
-    static readonly Color TabText = new Color32(200, 184, 168, 255); // inactive tab
+    static readonly Color TabText = new Color32(76, 56, 44, 255); // a closed tab: dark words on paper
     static readonly Color Gold = new Color32(228, 174, 81, 255);
 
     static TMP_FontAsset font;
@@ -126,21 +127,21 @@ public static partial class InventoryUIBuilder
         window.anchorMin = window.anchorMax = window.pivot = new Vector2(0.5f, 0.5f);
         window.sizeDelta = new Vector2(448, 280);
         window.anchoredPosition = new Vector2(0, 18); // leaves room for the hotbar below
-        Sliced(window.gameObject, "Panel");
+        Sliced(window.gameObject, "Box_Paper");
 
-        var title = Img("Title", window, "Title_Panel_1", 154, -12, 140, 34, true);
-        var titleText = Label("Text", title, "INVENTORY", 0, 9, 140, 14, 10, Cream, TextAlignmentOptions.Center);
+        var title = Img("Title", window, "Box_Dark", 154, -11, 140, 22, true);
+        var titleText = Label("Text", title, "INVENTORY", 0, 3, 140, 16, 10, Cream, TextAlignmentOptions.Center);
 
-        var close = Img("Close", window, "Btn_Frame", 418, 8, 24, 24, true);
+        var close = Img("Close", window, "Box_Button", 422, 8, 18, 18, true);
         var closeButton = close.gameObject.AddComponent<Button>();
-        Img("X", close, "Cross_Icon", 4, 4, 16, 16, false).GetComponent<Image>().raycastTarget = false;
+        Img("X", close, "Cross", 5, 5, 8, 8, false).GetComponent<Image>().raycastTarget = false;
 
         var bagTab = Tab("TabBag", window, "Bag", 0, true);
         var statsTab = Tab("TabStats", window, "Stats", 1, false);
         var craftTab = Tab("TabCraft", window, "Craft", 2, false);
 
         // ---- equipment (shared by Bag and Stats)
-        var equipPanel = Img("EquipmentPanel", window, "Panel_2", 14, 58, 176, 206, true);
+        var equipPanel = Img("EquipmentPanel", window, "Box_Sheet", 14, 58, 176, 206, true);
         var heading = Label("Label", equipPanel, "EQUIPMENT", 0, 7, 176, 12, 9, Ink, TextAlignmentOptions.Center);
         var portrait = NewRect("Portrait", equipPanel);
         var portraitImage = portrait.gameObject.AddComponent<Image>();
@@ -193,8 +194,9 @@ public static partial class InventoryUIBuilder
         tabs.title = titleText;
         // At the top right corner of the tab.
         tabs.statsBadge = BuildTabBadge(window, "StatsBadge", InventoryTabs.Stats, 16);
-        tabs.activeSprite = Load("Tab_Btn_1");
-        tabs.inactiveSprite = Load("Tab_Btn_2");
+        tabs.activeSprite = Load("Box_Dark");
+        tabs.inactiveSprite = Load("Box_Button");
+        tabs.inactiveText = TabText;
         statsPage.SetActive(false);
         craftPage.SetActive(false);
         bondsPage.SetActive(false);
@@ -210,10 +212,10 @@ public static partial class InventoryUIBuilder
         var hotHighlights = new Image[5];
         for (int i = 0; i < 5; i++)
         {
-            var slot = Slot("Slot" + i, bar, i * 38, 0, null);
-            // Selected slot: the same slot art tinted gold (keeps the icon readable).
-            var highlight = Img("highlight", slot, "Slot", 0, 0, 36, 36, true).GetComponent<Image>();
-            highlight.color = new Color32(232, 184, 88, 255);
+            var slot = Slot("Slot" + i, bar, i * 38, 0, null, true);
+            // Selected slot: the same slot with a gold line (keeps the icon readable).
+            var highlight = Img("highlight", slot, "Slot_Gold", 0, 0, 36, 36, true).GetComponent<Image>();
+            highlight.color = Color.white;
             highlight.raycastTarget = false;
             highlight.transform.SetSiblingIndex(0); // under the icon
             hotHighlights[i] = highlight;
@@ -222,7 +224,7 @@ public static partial class InventoryUIBuilder
         }
 
         // ---- tooltip
-        var tip = Img("TooltipBox", rootRect, "Tooltips_Panel", 0, 0, 150, 60, true);
+        var tip = Img("TooltipBox", rootRect, "Box_Sheet", 0, 0, 150, 60, true);
         tip.anchorMin = tip.anchorMax = new Vector2(0.5f, 0.5f);
         tip.GetComponent<Image>().raycastTarget = false;
         var tooltip = root.AddComponent<ItemTooltip>();
@@ -340,8 +342,8 @@ public static partial class InventoryUIBuilder
 
     static RectTransform Tab(string name, Transform window, string text, int index, bool active)
     {
-        var tab = Img(name, window, active ? "Tab_Btn_1" : "Tab_Btn_2", 14 + index * 62, 22, 58, 34, false);
-        Label("Text", tab, text, 4, 8, 44, 16, 9, active ? Cream : TabText, TextAlignmentOptions.Center);
+        var tab = Img(name, window, active ? "Box_Dark" : "Box_Button", 14 + index * 62, 27, 58, 24, true);
+        Label("Text", tab, text, 0, 4, 58, 16, 9, active ? Cream : TabText, TextAlignmentOptions.Center);
         return tab;
     }
 
@@ -431,13 +433,13 @@ public static partial class InventoryUIBuilder
             }
         }
 
-        var undo = Img("Undo", page, "Btn_Frame", 370, 248, 60, 20, true);
+        var undo = Img("Undo", page, "Box_Button", 370, 248, 60, 20, true);
         view.undoButton = undo.gameObject.AddComponent<Button>();
         Label("Text", undo, "Undo", 0, 1, 60, 16, 9, Ink, TextAlignmentOptions.Center);
         undo.gameObject.SetActive(false);
 
         // ---- sources of a value: over the equipment panel only
-        var tip = Img("Breakdown", page, "Tooltips_Panel", 14, 154, 176, 53, true);
+        var tip = Img("Breakdown", page, "Box_Sheet", 14, 154, 176, 53, true);
         tip.GetComponent<Image>().raycastTarget = false;
         view.breakdown = tip;
         view.breakdownLeft = new TMP_Text[6]; // the most a value has: crit with a cap is six lines
@@ -491,42 +493,45 @@ public static partial class InventoryUIBuilder
         view.nodeRoot = NewRect("Nodes", world);
 
         // ---- around it
-        var title = Img("Title", panel, "Title_Panel_1", 0, 0, 140, 34, true);
+        var title = Img("Title", panel, "Box_Dark", 0, 0, 140, 22, true);
         title.anchorMin = title.anchorMax = title.pivot = new Vector2(0.5f, 1f);
-        title.anchoredPosition = new Vector2(0, 6);
+        title.anchoredPosition = new Vector2(0, -8);
         title.GetComponent<Image>().raycastTarget = false;
-        Label("Text", title, "SKILL TREE", 0, 9, 140, 14, 10, Cream, TextAlignmentOptions.Center);
+        Label("Text", title, "SKILL TREE", 0, 3, 140, 16, 10, Cream, TextAlignmentOptions.Center);
 
-        var points = Fill("Points", panel, 8, 8, 100, 20, Ink);
+        var points = Img("Points", panel, "Box_Dark", 8, 8, 100, 20, true);
+        points.GetComponent<Image>().raycastTarget = false;
         view.pointsBox = points;
-        Inset("Face", points, new Color32(62, 60, 75, 255));
-        view.pointsOn = Inset("On", points, Gold).gameObject;
+        var on = Inset("On", points, Gold);
+        on.offsetMin = Vector2.one * 2f;
+        on.offsetMax = Vector2.one * -2f;
+        view.pointsOn = on.gameObject;
         view.pointsText = Label("Text", points, "", 0, 0, 100, 20, 9, Ink, TextAlignmentOptions.Center);
         Stretch(view.pointsText.rectTransform);
 
-        var close = Img("Close", panel, "Btn_Frame", 0, 0, 24, 24, true);
+        var close = Img("Close", panel, "Box_Button", 0, 0, 18, 18, true);
         close.anchorMin = close.anchorMax = close.pivot = Vector2.one;
         close.anchoredPosition = new Vector2(-8, -8);
         view.closeButton = close.gameObject.AddComponent<Button>();
         view.closeButton.navigation = new Navigation { mode = Navigation.Mode.None };
-        Img("X", close, "Cross_Icon", 4, 4, 16, 16, false).GetComponent<Image>().raycastTarget = false;
+        Img("X", close, "Cross", 5, 5, 8, 8, false).GetComponent<Image>().raycastTarget = false;
 
-        var reset = Img("Reset", panel, "Btn_Frame", 0, 0, 66, 22, true);
+        var reset = Img("Reset", panel, "Box_Button", 0, 0, 66, 22, true);
         reset.anchorMin = reset.anchorMax = reset.pivot = Vector2.zero;
         reset.anchoredPosition = new Vector2(8, 8);
         view.resetButton = reset.gameObject.AddComponent<Button>();
         view.resetButton.navigation = new Navigation { mode = Navigation.Mode.None };
         view.resetLabel = Label("Text", reset, "Reset", 0, 2, 66, 16, 9, Ink, TextAlignmentOptions.Center);
 
-        var help = Fill("Help", panel, 0, 0, 196, 20, Ink);
+        var help = Img("Help", panel, "Box_Dark", 0, 0, 196, 20, true);
+        help.GetComponent<Image>().raycastTarget = false;
         help.anchorMin = help.anchorMax = help.pivot = new Vector2(1f, 0f);
         help.anchoredPosition = new Vector2(-8, 8);
-        Inset("Face", help, new Color32(53, 53, 64, 255));
         Stretch(Label("Text", help, "Drag to move   Scroll to zoom", 0, 0, 196, 20, 9, Cream, TextAlignmentOptions.Center).rectTransform);
         view.help = help.gameObject;
 
         // ---- tooltip
-        var tip = Img("Tooltip", panel, "Tooltips_Panel", 0, 0, 150, 60, true);
+        var tip = Img("Tooltip", panel, "Box_Sheet", 0, 0, 150, 60, true);
         tip.anchorMin = tip.anchorMax = new Vector2(0.5f, 0.5f);
         tip.GetComponent<Image>().raycastTarget = false;
         view.tooltip = tip;
@@ -646,18 +651,17 @@ public static partial class InventoryUIBuilder
         hud.SetSiblingIndex(0); // under the dim + window
 
         // ---- top-left: level badge, HP bar (+ numbers), XP bar
-        var status = Img("Status", hud, "Tooltips_Panel", 6, 6, 160, 42, true);
+        var status = Img("Status", hud, "Box_Dark", 8, 8, 150, 32, true);
         status.GetComponent<Image>().raycastTarget = false;
-        var badge = Img("LevelBadge", status, "Gold_Desc_Frame", 6, 7, 28, 28, true);
+        var badge = Img("LevelBadge", status, "Box_Dark_Deep", 4, 4, 24, 24, true);
         badge.GetComponent<Image>().raycastTarget = false;
-        var levelText = Label("LevelText", badge, "1", 0, 0, 28, 28, TitleText, Cream, TextAlignmentOptions.Center);
-        Outlined(levelText);
+        var levelText = Label("LevelText", badge, "1", 0, 0, 24, 24, SmallText, Cream, TextAlignmentOptions.Center);
 
         // HP numbers sit inside the bar, so they can never run off the panel.
-        Image hpFill = Bar("HP", status, "HP_Bar", 40, 8, 112, 14);
-        var hpText = Label("HPText", hpFill.transform.parent, "", 0, 0, 112, 14, SmallText, Cream, TextAlignmentOptions.Center);
+        Image hpFill = Bar("HP", status, "Life_Fill", 32, 4, 114, 15);
+        var hpText = Label("HPText", hpFill.transform.parent, "", 0, 0, 114, 15, SmallText, Cream, TextAlignmentOptions.Center);
         Outlined(hpText);
-        Image xpFill = Bar("XP", status, "STM_Bar", 40, 26, 112, 8);
+        Image xpFill = Bar("XP", status, "Exp_Fill", 32, 22, 114, 5);
 
         var health = Find<HealthGlobeUI>(scene);
         if (health != null) { health.globeFill = hpFill; health.valueText = hpText; EditorUtility.SetDirty(health); }
@@ -667,31 +671,28 @@ public static partial class InventoryUIBuilder
         // ---- under the health panel: unspent stat points
         var holder = NewRect("PointsHint", hud);
         Stretch(holder);
-        var pill = Fill("Box", holder, 6, 52, 120, 20, Ink);
-        var face = Fill("Face", pill, 0, 0, 0, 0, new Color32(53, 53, 64, 255));
-        Stretch(face);
-        face.offsetMin = Vector2.one;
-        face.offsetMax = -Vector2.one;
-        var hint = Label("Text", pill, "", 0, 0, 120, 20, SmallText, Cream, TextAlignmentOptions.Center);
+        var pill = Img("Box", holder, "Box_Dark", 8, 44, 120, 18, true);
+        pill.GetComponent<Image>().raycastTarget = false;
+        var hint = Label("Text", pill, "", 0, 0, 120, 18, SmallText, Cream, TextAlignmentOptions.Center);
         Stretch(hint.rectTransform);
         var pointsHint = holder.gameObject.AddComponent<PointsBadge>();
         pointsHint.box = pill;
         pointsHint.text = hint;
         pointsHint.sentence = true;
-        pointsHint.minWidth = 120f;
-        pointsHint.padding = 14f;
+        pointsHint.minWidth = 0f;
+        pointsHint.padding = 12f;
 
         // ---- top-right: drawn minimap
-        var frame = Img("Minimap", hud, "Tooltips_Panel", 0, 0, 96, 96, true);
+        var frame = Img("Minimap", hud, "Box_Dark", 0, 0, 92, 92, true);
         frame.anchorMin = frame.anchorMax = frame.pivot = new Vector2(1f, 1f);
-        frame.anchoredPosition = new Vector2(-6, -6);
+        frame.anchoredPosition = new Vector2(-8, -8);
         frame.GetComponent<Image>().raycastTarget = false;
 
         var view = NewRect("View", frame);
-        Place(view, 4, 4, 88, 88);
+        Place(view, 2, 2, 88, 88);
         view.gameObject.AddComponent<RectMask2D>();
         var ground = view.gameObject.AddComponent<Image>(); // shows where the map ends
-        ground.color = new Color32(62, 46, 38, 255);
+        ground.color = new Color32(10, 10, 14, 255);
         ground.raycastTarget = false;
 
         var mapRect = NewRect("Map", view);
@@ -765,22 +766,23 @@ public static partial class InventoryUIBuilder
         // At the bottom centre, between the potions and the hotbar.
         var box = NewRect("Box", holder);
         box.anchorMin = box.anchorMax = box.pivot = new Vector2(0.5f, 0f);
-        box.sizeDelta = new Vector2(240, 33);
+        box.sizeDelta = new Vector2(242, 35);
         box.anchoredPosition = new Vector2(0, 10);
         bar.box = box.gameObject;
 
         // Plain text on a dark plate: easier to read over the floor than outlined text.
-        var plate = Fill("Plate", box, 70, 0, 100, 17, Ink);
-        bar.nameText = Label("Name", plate, "", 0, 0, 100, 16, SmallText, Cream, TextAlignmentOptions.Center);
+        var plate = Img("Plate", box, "Box_Dark", 70, 0, 102, 18, true);
+        plate.GetComponent<Image>().raycastTarget = false;
+        bar.nameText = Label("Name", plate, "", 0, 1, 102, 16, SmallText, Cream, TextAlignmentOptions.Center);
 
-        var frame = Img("Frame", box, "Tooltips_Panel", 0, 17, 240, 16, true);
+        var frame = Img("Frame", box, "Box_Dark", 0, 19, 242, 16, true);
         frame.GetComponent<Image>().raycastTarget = false;
-        Fill("Back", frame, 4, 4, 232, 8, new Color32(38, 24, 30, 255));
-        bar.lag = Fill("Lag", frame, 4, 4, 232, 8, new Color32(250, 226, 190, 255)).GetComponent<Image>();
+        Img("Back", frame, "Bar_Back", 4, 4, 234, 8, true).GetComponent<Image>().raycastTarget = false;
+        bar.lag = Fill("Lag", frame, 5, 5, 232, 6, new Color32(250, 226, 190, 255)).GetComponent<Image>();
         FillsFromLeft(bar.lag); // BossBar gives it a plain white sprite: fillAmount needs one
-        bar.fill = Img("Fill", frame, "HP_Bar", 4, 4, 232, 8, false).GetComponent<Image>();
+        bar.fill = Img("Fill", frame, "Boss_Fill", 5, 5, 232, 6, false).GetComponent<Image>();
         FillsFromLeft(bar.fill);
-        Fill("Half", frame, 119, 4, 2, 8, Cream);
+        Fill("Half", frame, 120, 5, 2, 6, Cream);
 
         box.gameObject.SetActive(false);
     }
@@ -807,9 +809,9 @@ public static partial class InventoryUIBuilder
     /// <summary>A dark bar frame with a coloured fill inside (Image.fillAmount = 0..1).</summary>
     static Image Bar(string name, Transform parent, string fillSprite, float x, float y, float w, float h)
     {
-        var frame = Img(name + "Frame", parent, "Bar_Frame", x, y, w, h, true);
+        var frame = Img(name + "Frame", parent, "Bar_Back", x, y, w, h, true);
         frame.GetComponent<Image>().raycastTarget = false;
-        var fill = Img(name + "Fill", frame, fillSprite, 2, 2, w - 4, h - 4, false).GetComponent<Image>();
+        var fill = Img(name + "Fill", frame, fillSprite, 1, 1, w - 2, h - 2, false).GetComponent<Image>();
         FillsFromLeft(fill);
         return fill;
     }
@@ -829,10 +831,10 @@ public static partial class InventoryUIBuilder
 
     static void ImportArt()
     {
-        Sprite("Panel", 6); Sprite("Panel_2", 6); Sprite("Title_Panel_1", 6); Sprite("Tooltips_Panel", 6);
-        Sprite("Slot", 4); Sprite("Gold_Desc_Frame", 4); Sprite("Btn_Frame", 4);
-        Sprite("Tab_Btn_1", 0); Sprite("Tab_Btn_2", 0); Sprite("Cross_Icon", 0); Sprite("Arrow_Icon", 0); Sprite("Portal_Icon", 0);
-        Sprite("Bar_Frame", 2); Sprite("HP_Bar", 0); Sprite("STM_Bar", 0); Sprite("MGC_Bar", 0);
+        foreach (var box in new[] { "Box_Dark", "Box_Dark_Deep", "Box_Paper", "Box_Sheet", "Box_Button", "Slot_Dark", "Slot_Paper", "Slot_Gold" }) ImportSprite(BoxArt + box + ".png", 3);
+        ImportSprite(BoxArt + "Bar_Back.png", 2);
+        foreach (var flat in new[] { "Life_Fill", "Boss_Fill", "Exp_Fill", "Cross" }) ImportSprite(BoxArt + flat + ".png", 0);
+        Sprite("Arrow_Icon", 0); Sprite("Portal_Icon", 0);
         foreach (var h in new[] { "head", "chest", "legs", "weapon", "shield", "ring", "amulet", "basic", "potion" })
             Sprite("Hints/hint_" + h, 0);
         foreach (string element in Elements) Sprite("Elements/Element_" + element, 0);
@@ -905,7 +907,12 @@ public static partial class InventoryUIBuilder
     static readonly string PixelFontCharacters =
         new string(Enumerable.Range(32, 95).Concat(Enumerable.Range(0xA0, 10)).Select(i => (char)i).ToArray()) + "\u20AC";
 
-    static Sprite Load(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(Art + name + ".png");
+    // The frames, bar fills and cross are in Box/, everything else in LiteUI/.
+    static Sprite Load(string name)
+    {
+        string box = BoxArt + name + ".png";
+        return AssetDatabase.LoadAssetAtPath<Sprite>(System.IO.File.Exists(box) ? box : Art + name + ".png");
+    }
 
     // ------------------------------------------------------------------ helpers
 
@@ -1002,9 +1009,9 @@ public static partial class InventoryUIBuilder
     }
 
     /// <summary>A slot button: background, optional silhouette, icon and count (what SlotGridView expects).</summary>
-    static RectTransform Slot(string name, Transform parent, float x, float y, string hint)
+    static RectTransform Slot(string name, Transform parent, float x, float y, string hint, bool dark = false)
     {
-        var r = Img(name, parent, "Slot", x, y, 36, 36, true);
+        var r = Img(name, parent, dark ? "Slot_Dark" : "Slot_Paper", x, y, 36, 36, true);
         var button = r.gameObject.AddComponent<Button>();
         button.targetGraphic = r.GetComponent<Image>();
         var colors = button.colors;

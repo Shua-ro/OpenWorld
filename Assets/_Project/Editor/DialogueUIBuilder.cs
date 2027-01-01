@@ -35,7 +35,7 @@ public static partial class InventoryUIBuilder
     static string BuildDialogue()
     {
         ImportArt();
-        ImportSprite(TalkArt + "Box.png", 9); // its corners are 9 dots: a smaller border smears them
+        foreach (var frame in new[] { "Box_Paper", "Box_Dark" }) ImportSprite(BoxArt + frame + ".png", 3);
         ImportSprite(TalkArt + "Bubble.png", 0); ImportSprite(TalkArt + "Arrow_Light.png", 0);
         string scenePath = FindScene("UI");
         if (scenePath == null) return "UI scene not found.";
@@ -104,12 +104,8 @@ public static partial class InventoryUIBuilder
         var nameTab = NewRect("NameTab", box);
         nameTab.anchorMin = nameTab.anchorMax = nameTab.pivot = new Vector2(0f, 1f);
         nameTab.anchoredPosition = new Vector2(117, 11);
-        nameTab.sizeDelta = new Vector2(60, 20);
-        nameTab.gameObject.AddComponent<Image>().color = new Color32(240, 235, 220, 255);
-        var tabFill = NewRect("Fill", nameTab);
-        Stretch(tabFill);
-        tabFill.offsetMin = Vector2.one; tabFill.offsetMax = -Vector2.one;
-        tabFill.gameObject.AddComponent<Image>().color = new Color32(38, 38, 54, 255);
+        nameTab.sizeDelta = new Vector2(60, 18);
+        Frame(nameTab, "Box_Dark");
         var nameText = Label("Name", nameTab, "???", 0, 0, 10, 10, SmallText, Cream, TextAlignmentOptions.Center);
         Stretch(nameText.rectTransform);
 
@@ -216,14 +212,19 @@ public static partial class InventoryUIBuilder
         return raw;
     }
 
-    // The frame of the box: one dot of the picture is one canvas unit, like the words and the world.
-    static RectTransform Framed(string name, Transform parent)
+    // The one frame: one dot of the picture is one canvas unit, like the words and the world.
+    static RectTransform Framed(string name, Transform parent, string frame = "Box_Paper")
     {
         var r = NewRect(name, parent);
-        var img = r.gameObject.AddComponent<Image>();
-        img.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(TalkArt + "Box.png");
-        img.type = Image.Type.Sliced;
+        Frame(r, frame);
         return r;
+    }
+
+    static void Frame(RectTransform r, string frame)
+    {
+        var img = r.gameObject.AddComponent<Image>();
+        img.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(BoxArt + frame + ".png");
+        img.type = Image.Type.Sliced;
     }
 
     static TMP_Text Words(string name, Transform parent, Color color)
@@ -239,7 +240,7 @@ public static partial class InventoryUIBuilder
         arrow.anchorMin = arrow.anchorMax = new Vector2(1f, 0f);
         arrow.pivot = new Vector2(0.5f, 0.5f);
         arrow.anchoredPosition = new Vector2(-2, 9);
-        arrow.sizeDelta = new Vector2(10, 10);
+        arrow.sizeDelta = new Vector2(8, 8);
         var img = arrow.gameObject.AddComponent<Image>();
         img.sprite = picture;
         img.raycastTarget = false;
@@ -250,11 +251,10 @@ public static partial class InventoryUIBuilder
     // A framed face at the box's left (0) or right (1) end, standing above it.
     static SpeakerFace Face(string name, Transform parent, float side)
     {
-        var frame = Framed(name, parent);
+        var frame = Framed(name, parent, "Box_Dark");
         frame.anchorMin = frame.anchorMax = frame.pivot = new Vector2(side, 0f);
         frame.anchoredPosition = new Vector2(side == 0f ? 16 : -16, 16);
         frame.sizeDelta = new Vector2(108, 108);
-        Fill("Line", frame, 5, 5, 98, 98, new Color32(20, 20, 34, 255));
         var window = Fill("Window", frame, 6, 6, 96, 96, new Color32(55, 59, 87, 255));
         var face = Pictures(window);
         Object.DestroyImmediate(face);
@@ -280,7 +280,7 @@ public static partial class InventoryUIBuilder
     static NameEntry BuildNameEntry(RectTransform all)
     {
         const float Step = 12; // from one letter to the next; the same number is in NameEntry
-        Color line = new Color32(92, 70, 58, 255);
+        Color line = new Color32(150, 122, 102, 255);
         var panel = Framed("NameEntry", all);
         panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1f, 0f);
         panel.anchoredPosition = new Vector2(-16, 96);
@@ -305,12 +305,12 @@ public static partial class InventoryUIBuilder
         entry.okText = Label("Text", ok, "OK", 0, 1, 32, 16, SmallText, Ink, TextAlignmentOptions.Top);
         entry.keyText = Label("Text", key, "Enter", 0, -1, 38, 16, SmallText, Ink, TextAlignmentOptions.Top);
 
-        entry.placeEmpty = new Color32(150, 128, 110, 255);
+        entry.placeEmpty = new Color32(104, 82, 70, 255);
         entry.placeFilled = line;
         entry.placeNext = new Color32(200, 120, 40, 255);
         entry.okOn = new Color32(236, 205, 160, 255);
         entry.okHover = new Color32(244, 205, 140, 255);
-        entry.okEmpty = new Color32(214, 198, 184, 255); // the panel's own colour
+        entry.okEmpty = new Color32(206, 190, 172, 255); // the panel's own colour
         entry.textOn = Ink;
         entry.textOff = new Color32(126, 106, 92, 255);
         panel.gameObject.SetActive(false);

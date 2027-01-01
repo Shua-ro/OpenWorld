@@ -11,7 +11,7 @@ using UnityEngine.UI;
 public class GainBox : MonoBehaviour
 {
     const float Wide = 176f, High = 42f, Top = 14f, Seconds = 4f, FadeTime = 0.25f, FillAfter = 0.5f, FillTime = 0.8f;
-    static readonly Color32 Plate = new(28, 30, 38, 245), Edge = new(150, 146, 150, 255), Cream = new(245, 236, 226, 255), Gold = new(255, 206, 122, 255),
+    static readonly Color32 Edge = new(150, 146, 150, 255), Cream = new(245, 236, 226, 255), Gold = new(255, 206, 122, 255),
         Grey = new(62, 60, 75, 255), Behind = new(58, 62, 92, 255);
     public static readonly Color32 Rose = new(236, 120, 150, 255);
 
@@ -123,9 +123,8 @@ public class GainBox : MonoBehaviour
         group.alpha = 0f;
         group.blocksRaycasts = group.interactable = false;
 
-        box = PixelUI.Box("Edge", transform, 0f, 0f, Wide, High, Edge);
+        box = PixelUI.Window("Box", transform, 0f, 0f, Wide, High);
         box.anchorMin = box.anchorMax = box.pivot = new Vector2(0.5f, 1f);
-        PixelUI.Box("Plate", box, 1f, 1f, Wide - 2f, High - 2f, Plate);
         window = PixelUI.Box("Window", box, 3f, 3f, 36f, 36f, Behind).gameObject;
         face = PixelUI.Picture("Face", window.transform, 0f, 0f, 36f, 36f, null);
         title = PixelUI.Text(box, "", 46f, 3f, 120f, Gold);

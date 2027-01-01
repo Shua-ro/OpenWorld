@@ -15,7 +15,7 @@ using UnityEngine.UI;
 public static class WorldMapBuilder
 {
     const string ScenePath = "Assets/_Project/Scenes/UI.unity", CanvasName = "WorldMapScreen";
-    const string Art = "Assets/_Project/Art/UI/WorldMap/", LiteUI = "Assets/_Project/Art/UI/LiteUI/";
+    const string Art = "Assets/_Project/Art/UI/WorldMap/";
     const string FontPath = "Assets/_Project/Fonts/Pixel/monogram (Pixel).asset";
 
     static readonly Color32 Night = new Color32(24, 23, 32, 255), Ink = new Color32(62, 46, 38, 255), Gold = new Color32(228, 174, 81, 255);
@@ -61,10 +61,10 @@ public static class WorldMapBuilder
         map.placeRoot = Rect("Places", board, 0, 0, 640, 360);
         map.template = Template(map.placeRoot);
 
-        Sliced("Title", board, "Title_Panel_1", 250, 0, 140, 34);
-        Text("TitleText", board, "WORLD MAP", 250, 10, 140, 16, Cream, TextAlignmentOptions.Center);
-        map.closeBox = Sliced("Close", board, "Btn_Frame", 608, 8, 24, 24);
-        Picture("X", map.closeBox, Lite("Cross_Icon"), 4, 4, 16, 16);
+        Sliced("Title", board, "Box_Dark", 250, 8, 140, 22);
+        Text("TitleText", board, "WORLD MAP", 250, 11, 140, 16, Cream, TextAlignmentOptions.Center);
+        map.closeBox = Sliced("Close", board, "Box_Button", 614, 8, 18, 18);
+        Picture("X", map.closeBox, Box("Cross"), 5, 5, 8, 8);
 
         map.chooseHint = Text("Choose", board, "WASD  Choose", 90, 336, 120, 16, Dim, TextAlignmentOptions.Center);
         map.action = Text("Action", board, "", 210, 336, 220, 16, Cream, TextAlignmentOptions.Center);
@@ -143,7 +143,7 @@ public static class WorldMapBuilder
 
     // ------------------------------------------------------------ pieces
 
-    static Sprite Lite(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(LiteUI + name + ".png");
+    static Sprite Box(string name) => AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/UI/Box/" + name + ".png");
 
     /// <summary>x, y from the parent's top left, y going down.</summary>
     static RectTransform Rect(string name, Transform parent, float x, float y, float w, float h)
@@ -173,9 +173,9 @@ public static class WorldMapBuilder
 
     static RectTransform Sliced(string name, RectTransform parent, string sprite, float x, float y, float w, float h)
     {
-        var image = Picture(name, parent, Lite(sprite), x, y, w, h);
+        var image = Picture(name, parent, Box(sprite), x, y, w, h);
         image.type = Image.Type.Sliced;
-        image.pixelsPerUnitMultiplier = 0.5f; // 1 art pixel = 2 units, like the other windows
+        image.pixelsPerUnitMultiplier = 1f; // 1 art pixel = 1 unit, like the other windows
         return image.rectTransform;
     }
 

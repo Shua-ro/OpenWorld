@@ -82,7 +82,7 @@ public static class NecromancerBuilder
         const string path = "Assets/_Project/Resources/Items/Rings/AmethystRing.prefab", art = "Assets/_Project/Art/Items/Rings/AmethystRing.png";
         var had = AssetDatabase.LoadAssetAtPath<GameObject>(path);
         if (had != null) return had;
-        EldaArtBuilder.Slice(art, new List<(string, Rect)> { ("AmethystRing", new Rect(0, 0, 36, 36)) }, SpriteAlignment.Center, new Vector2(0.5f, 0.5f), ppu: 56);
+        EldaArtBuilder.Slice(art, new List<(string, Rect)> { ("AmethystRing", new Rect(0, 0, 32, 32)) }, SpriteAlignment.Center, new Vector2(0.5f, 0.5f), ppu: 56);
         if (!AssetDatabase.IsValidFolder("Assets/_Project/Resources/Items/Rings")) AssetDatabase.CreateFolder("Assets/_Project/Resources/Items", "Rings");
         var ring = PrefabUtility.LoadPrefabContents("Assets/_Project/Resources/Items/Armour/WornLeatherCap.prefab");
         ring.name = "AmethystRing";

@@ -10,7 +10,7 @@ using UnityEngine.UI;
 public class DateBox : MonoBehaviour
 {
     const float Wide = 91f, High = 31f, Left = 23f, Under = 1f, Inset = 2f; // canvas pixels
-    static readonly Color32 Edge = new(52, 50, 62, 255), Cream = new(252, 242, 230, 255), Dark = new(38, 34, 46, 255), Gold = new(255, 206, 92, 255), Pale = new(170, 196, 240, 255);
+    static readonly Color32 Cream = new(252, 242, 230, 255), Gold = new(255, 206, 92, 255), Pale = new(170, 196, 240, 255);
     static readonly string[] Sun = { "....#....", ".#.....#.", "...###...", "..#####..", "#.#####.#", "..#####..", "...###...", ".#.....#.", "....#...." };
     static readonly string[] Moon = { "...###...", ".###.....", ".##......", "###......", "###......", "###.....#", ".###...##", ".#######.", "...###..." };
 
@@ -37,8 +37,7 @@ public class DateBox : MonoBehaviour
     {
         box.sizeDelta = new Vector2(Wide, High);
         var panel = box.gameObject.AddComponent<Image>();
-        panel.sprite = Panel();
-        panel.type = Image.Type.Sliced;
+        PixelUI.Framed(panel);
         panel.raycastTarget = false;
         sun = Picture(Sun, Gold);
         moon = Picture(Moon, Pale);
@@ -98,8 +97,6 @@ public class DateBox : MonoBehaviour
         r.anchorMin = r.anchorMax = r.pivot = new Vector2(0f, 1f);
         return r;
     }
-
-    static Sprite Panel() => Draw(7, 7, (x, y) => Mathf.Min(x, y, 6 - x, 6 - y) switch { 0 => Edge, 1 => Cream, _ => Dark }, 3f);
 
     static Sprite Picture(string[] rows, Color32 colour) => Draw(9, 9, (x, y) => rows[8 - y][x] == '#' ? colour : new Color32(0, 0, 0, 0), 0f);
 

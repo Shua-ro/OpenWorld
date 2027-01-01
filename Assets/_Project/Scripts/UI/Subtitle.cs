@@ -11,7 +11,7 @@ using UnityEngine.UI;
 public class Subtitle : MonoBehaviour
 {
     const float Bottom = 74f, OverBoss = 86f, SideRoom = 8f, HeightRoom = 4f, FadeTime = 0.2f; // clear of the bars and the hotbar
-    static readonly Color32 Plate = new(14, 16, 24, 170), Ink = new(245, 236, 226, 255);
+    static readonly Color32 Ink = new(245, 236, 226, 255);
 
     const float ShortestTime = 1.5f, TimePerLetter = 0.05f, SilentTime = 0.8f; // without a recording; SilentTime: "..."
 
@@ -78,7 +78,7 @@ public class Subtitle : MonoBehaviour
 
         var back = new GameObject("Plate", typeof(RectTransform)).AddComponent<Image>();
         back.transform.SetParent(transform, false);
-        back.color = Plate;
+        PixelUI.Framed(back);
         back.raycastTarget = false;
         plate = back.rectTransform;
         plate.anchorMin = plate.anchorMax = plate.pivot = new Vector2(0.5f, 0f);

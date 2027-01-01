@@ -19,9 +19,9 @@ public class ControlsScreen : MonoBehaviour
         public TMP_Text words, value;
     }
 
-    static readonly Color Cyan = new Color32(108, 207, 227, 255), Grey = new Color32(62, 60, 75, 255), Gold = new Color32(255, 206, 122, 255);
+    static readonly Color Cyan = new Color32(108, 207, 227, 255), Grey = new Color32(112, 96, 84, 255), Gold = new Color32(255, 206, 122, 255);
     static readonly Color Hot = new Color32(214, 250, 255, 255), Dim = new Color32(150, 146, 150, 255), Light = new Color32(226, 214, 200, 255);
-    static readonly Color Plate = new Color32(28, 30, 38, 255), Night = new Color32(14, 18, 34, 255);
+    static readonly Color Plate = new Color32(38, 36, 46, 255), Night = new Color32(14, 18, 34, 255);
 
     const int Lines = 11;            // rows in a column; two columns
     const float RowStep = 20f, RowHeight = 18f, ColumnWide = 226f, Top = 58f;

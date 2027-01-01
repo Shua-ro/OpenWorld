@@ -14,7 +14,7 @@ using UnityEngine.UI;
 public class TipBox : MonoBehaviour
 {
     const float Height = 24f, KeyHeight = 16f, Side = 8f, Gap = 3f, Top = 26f, TopInWindow = 8f, FadeTime = 0.2f;
-    static readonly Color32 Plate = new(28, 30, 38, 235), Edge = new(150, 146, 150, 255), KeyColor = new(245, 236, 226, 255),
+    static readonly Color32 KeyColor = new(245, 236, 226, 255),
         KeyInk = new(38, 40, 52, 255), Ink = new(245, 236, 226, 255);
 
     /// <summary>Between two key names: a plain word, not a key.</summary>
@@ -97,18 +97,14 @@ public class TipBox : MonoBehaviour
         group.blocksRaycasts = group.interactable = false;
         font = Array.Find(Resources.FindObjectsOfTypeAll<TMP_FontAsset>(), f => f.name.StartsWith("monogram"));
 
-        box = Rect("Edge", transform, Edge);
+        box = Rect("Box", transform, Color.white);
+        PixelUI.Framed(box.GetComponent<Image>());
         if (follows) { box.anchorMin = box.anchorMax = Vector2.zero; box.pivot = new Vector2(0.5f, 0f); }
         else
         {
             box.anchorMin = box.anchorMax = box.pivot = new Vector2(0.5f, 1f);
             box.anchoredPosition = new Vector2(0f, -Top);
         }
-        var fill = Rect("Plate", box, Plate);
-        fill.anchorMin = Vector2.zero;
-        fill.anchorMax = Vector2.one;
-        fill.offsetMin = Vector2.one;
-        fill.offsetMax = -Vector2.one;
         words = Text(box, Ink);
     }
 

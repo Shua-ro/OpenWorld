@@ -13,7 +13,7 @@ using UnityEngine.UI;
 public class QuestLogScreen : MonoBehaviour
 {
     const int Rows = 6;
-    static readonly Color32 Cream = new(245, 236, 226, 255), List = new(53, 53, 64, 255), TabOff = new(112, 94, 84, 255), RowOn = new(88, 84, 104, 255),
+    static readonly Color32 Cream = new(245, 236, 226, 255), List = new(38, 36, 46, 255), Outline = new(24, 20, 26, 255), RowOn = new(88, 84, 104, 255),
         Hover = new(66, 65, 80, 255), Gold = new(255, 206, 92, 255), Dim = new(178, 170, 166, 255), BarBack = new(38, 34, 46, 255), Bar = new(200, 184, 168, 255),
         Deep = new(62, 46, 38, 255), Ink = new(84, 68, 64, 255), Soft = new(94, 74, 64, 255), MainOnPaper = new(124, 74, 8, 255), Green = new(50, 96, 36, 255),
         ListTick = new(158, 222, 116, 255), Rim = new(150, 128, 114, 255), DeepRose = new(150, 60, 92, 255), Behind = new(58, 62, 92, 255),
@@ -79,9 +79,8 @@ public class QuestLogScreen : MonoBehaviour
         {
             bool done = i == 1, on = finished == done;
             int count = done ? over.Length : open.Length;
-            var tab = PixelUI.Box("SmallTab", root, 14f + i * 79f, 58f, 77f, 18f, Cream);
-            PixelUI.Box("Fill", tab, 2f, 2f, 73f, 16f, on ? List : TabOff);
-            PixelUI.Text(tab, (done ? "Finished" : "Open") + (count > 0 ? " " + count : ""), 0f, 2f, 77f, Cream, TextAlignmentOptions.Center);
+            var tab = PixelUI.Window("SmallTab", root, 14f + i * 79f, 58f, 77f, 18f, on ? PixelUI.Frame(true) : PixelUI.ButtonFrame);
+            PixelUI.Text(tab, (done ? "Finished" : "Open") + (count > 0 ? " " + count : ""), 0f, 2f, 77f, on ? Cream : Deep, TextAlignmentOptions.Center);
             if (!on) Click(tab, () =>
             {
                 finished = done;
@@ -90,7 +89,7 @@ public class QuestLogScreen : MonoBehaviour
             });
         }
 
-        var box = PixelUI.Box("List", root, 14f, 74f, 172f, 190f, Cream);
+        var box = PixelUI.Window("List", root, 14f, 74f, 172f, 190f);
         var inside = PixelUI.Box("Inside", box, 2f, 2f, 168f, 186f, List);
         inside.GetComponent<Image>().raycastTarget = true;
         inside.gameObject.AddComponent<Wheel>().turned = Scroll;
@@ -168,9 +167,9 @@ public class QuestLogScreen : MonoBehaviour
             return;
         }
         bool follows = Quests.Followed?.quest == quest;
-        var edge = PixelUI.Box("Follow", root, 330f, 220f, 90f, 24f, Deep);
-        PixelUI.Box("Fill", edge, 2f, 2f, 86f, 20f, follows ? Quiet : ButtonGold);
-        PixelUI.Box("Strip", edge, 2f, 20f, 86f, 2f, follows ? QuietUnder : ButtonGoldUnder);
+        var edge = PixelUI.Box("Follow", root, 330f, 220f, 90f, 24f, Outline);
+        PixelUI.Box("Fill", edge, 1f, 1f, 88f, 22f, follows ? Quiet : ButtonGold);
+        PixelUI.Box("Strip", edge, 1f, 21f, 88f, 2f, follows ? QuietUnder : ButtonGoldUnder);
         string words = follows ? "Followed" : "Follow";
         float x = Mathf.Floor((90f - (words.Length * 6f + (follows ? 11f : 0f))) / 2f);
         if (follows)

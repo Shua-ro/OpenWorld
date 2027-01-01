@@ -47,8 +47,8 @@ public static partial class InventoryUIBuilder
     {
         var page = NewRect("QuestsPage", window);
         Stretch(page);
-        Img("Sheet", page, "Panel_2", 192, 58, 242, 206, true).GetComponent<Image>().raycastTarget = false;
-        page.gameObject.AddComponent<QuestLogScreen>().slot = Load("Slot");
+        Img("Sheet", page, "Box_Sheet", 192, 58, 242, 206, true).GetComponent<Image>().raycastTarget = false;
+        page.gameObject.AddComponent<QuestLogScreen>().slot = Load("Slot_Paper");
         return page.gameObject;
     }
 }

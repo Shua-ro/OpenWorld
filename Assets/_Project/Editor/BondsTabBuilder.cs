@@ -56,7 +56,7 @@ public static partial class InventoryUIBuilder
     {
         var page = NewRect("BondsPage", window);
         Stretch(page);
-        Img("People", page, "Panel_2", 14, 58, 176, 206, true).GetComponent<Image>().raycastTarget = false;
+        Img("People", page, "Box_Sheet", 14, 58, 176, 206, true).GetComponent<Image>().raycastTarget = false;
         page.gameObject.AddComponent<BondsScreen>();
         return page.gameObject;
     }

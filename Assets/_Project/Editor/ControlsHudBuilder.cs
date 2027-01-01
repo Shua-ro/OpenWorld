@@ -56,13 +56,13 @@ public static partial class InventoryUIBuilder
         Small(bar);
         InCorner(bar, 1f, Edge);
         var potions = Beside("PotionBar", root, bar, PotionSlots * 38 - 2);
-        for (int i = 0; i < PotionSlots; i++) Corner(Slot("Potion" + i, potions, i * 38, 0, "potion"));
+        for (int i = 0; i < PotionSlots; i++) Corner(Slot("Potion" + i, potions, i * 38, 0, "potion", true));
         Small(potions);
         InCorner(potions, 0f, Edge);
 
         // ---- portal
         var holder = Beside("PortalButton", root, bar, 36);
-        var slot = Slot("Button", holder, 0, 0, null);
+        var slot = Slot("Button", holder, 0, 0, null, true);
         slot.GetComponent<Button>().navigation = new Navigation { mode = Navigation.Mode.None };
         var portal = holder.gameObject.AddComponent<PortalButton>();
         portal.button = slot.GetComponent<Button>();
@@ -100,6 +100,9 @@ public static partial class InventoryUIBuilder
         bar.localScale = new Vector3(HudSize, HudSize, 1f);
         foreach (RectTransform slot in bar)
         {
+            // Scaled by two thirds: this keeps the line of the frame exactly one dot.
+            if (slot.TryGetComponent(out Image frame)) frame.pixelsPerUnitMultiplier = HudSize;
+            if (slot.Find("highlight") is Transform lit) lit.GetComponent<Image>().pixelsPerUnitMultiplier = HudSize;
             if (slot.Find("key") is RectTransform key) key.localScale = Vector3.one / HudSize;
             if (slot.Find("slot_count") is not RectTransform count) continue;
             count.pivot = new Vector2(1f, 0f);
