@@ -15,7 +15,7 @@ Builds on card 105 (`Tools/Redesign/World_Map/SYSTEM.md`), which settles gates, 
 1. What a bounty is. **Answered: a named monster.**
 2. Where he takes one. **Answered: a poster board.**
 3. Whether they run out. **Answered: both, endless made ones and now and then a handmade one.**
-4. What a bounty gives: money only, money and a sure good item, or money and something of its own from the handmade ones (suggested). **Asked, open.**
+4. What a bounty gives: money and mana stones by rank (suggested), money and a sure good item, or money only. A drop of its own for each handmade monster is out: it would need a new item every time. **Asked again, open.**
 5. Whether bounties count toward his rank.
 6. How he gets from C to B, A and S.
 7. What a higher rank gives him.
@@ -29,6 +29,7 @@ Later answers may drop or add questions.
 - 2027-01-02, question 1: "Named monster"
 - 2027-01-02, question 2: "Poster board"
 - 2027-01-02, question 3: "Both"
+- 2027-01-02, question 4, on special drops: "if we doo handmade drop then we'll get a hard time turning it a repeatable mechanics cause we need to create unique drop each time"
 
 ## Already true in the game and the scripts
 
