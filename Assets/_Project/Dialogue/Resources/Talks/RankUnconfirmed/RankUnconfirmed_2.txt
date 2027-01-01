@@ -3,7 +3,7 @@ place: Before the Castle Gate
 time: The morning after the inn
 
 == Meet
-BramGuard firm: You're the one who brought the cap back. Name's Bram. I'm not sending another man in without me.
+BramGuard firm: Heard you're the one who brought the cap back. Name's Bram. I'm not sending another man in without me.
 Tilly proud: Tilly, E Rank. No stones means no work, so here I am.
 Bram calm: And you?
 You serious: {name}.

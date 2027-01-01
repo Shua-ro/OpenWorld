@@ -20,7 +20,7 @@
 
 *Two people stand with her: a guard in a purple cap, and a young woman with a patched shield.*
 
-> **Guard:** You're the one who brought the cap back. Name's Bram. I'm not sending another man in without me.
+> **Guard:** Heard you're the one who brought the cap back. Name's Bram. I'm not sending another man in without me.
 > **Tilly:** Tilly, E Rank. No stones means no work, so here I am.
 > **Bram:** And you?
 > **[Name]:** [Name].
