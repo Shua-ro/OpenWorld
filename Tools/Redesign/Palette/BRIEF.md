@@ -1,6 +1,6 @@
 # Brief: the combined new look (cards 86 and 87)
 
-**Wait for the user's pick (A soft, B strong, C strong by day and soft in the evening).** Goal pictures: `A_soft.png`, `B_strong.png`, `C_day_strong_night_soft.png` (left now, right new). Why: `RESEARCH.md`. Read `graphics-method` and `unity-automation` first. One commit per step, no push.
+**Wait for the user's pick (A soft, B strong, C strong by day and soft in the evening).** Setup B is already picked and has its own build chat; this pick is only about colours, light and calm ground. Goal pictures: `A_soft.png`, `B_strong.png`, `C_day_strong_night_soft.png` (left now, right new). Why: `RESEARCH.md`. Read `graphics-method` and `unity-automation` first. One commit per step, no push.
 
 The pictures are made by code from real screenshots (`look.py`), not by Unity. Day and evening shots of the same spot gave the light. The interface was left as it is.
 

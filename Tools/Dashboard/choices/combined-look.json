@@ -1,10 +1,10 @@
 {
-  "question": "The new look: which one? (left now, right new) All three bring the camera nearer: 15 x 8 tiles seen instead of 20 x 11",
+  "question": "The new look: which one? (left now, right new) With setup B, already picked, the camera is nearer: 15 x 8 tiles seen instead of 20 x 11",
   "chat": "Combined look (cards 86 and 87)",
   "options": [
     {"label": "A: soft", "file": "Tools/Redesign/Palette/A_soft.png"},
     {"label": "B: strong", "file": "Tools/Redesign/Palette/B_strong.png"},
     {"label": "C: strong by day, soft in the evening (recommended)", "file": "Tools/Redesign/Palette/C_day_strong_night_soft.png"},
-    {"label": "D: none of these, keep today's look"}
+    {"label": "D: none of these, keep today's colours and light"}
   ]
 }
