@@ -1,0 +1,9 @@
+{
+  "question": "How lively should the meadow and the hits be? (today above, new below; soft recommended)",
+  "chat": "Game feel (card 88)",
+  "options": [
+    {"label": "Soft", "file": "Tools/Redesign/Game_Feel/world/World_Soft.gif"},
+    {"label": "Strong", "file": "Tools/Redesign/Game_Feel/world/World_Strong.gif"},
+    {"label": "Leave it as today"}
+  ]
+}
