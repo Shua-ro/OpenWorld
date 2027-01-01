@@ -1,6 +1,6 @@
 # Swords are bought, elements are forged on (card 92)
 
-STATUS 2027-01-01: ready to build; only the price is not confirmed. Nothing built. The user: "make it that swords dont drop unless its pre made reward. it should be bought in blacksmith, so we need a way to put like element modifier on the weapons".
+STATUS 2027-01-01: all picks are in, ready to build. Nothing built. The user: "make it that swords dont drop unless its pre made reward. it should be bought in blacksmith, so we need a way to put like element modifier on the weapons".
 Picture: `B_Forge_Money.png` (made by `mock.py`).
 
 ## Decided by the user, 2027-01-01
@@ -9,9 +9,7 @@ Picture: `B_Forge_Money.png` (made by `mock.py`).
 - Iron Sword after Old Gulper: "Yes, for 6 silver". Replaces the decision of 2026-12-28.
 
 - The blacksmith: "Bertram", in his shop.
-
-## Not confirmed yet, on the dashboard
-- The price of forging. Build with the proposal, F Rank 50, E 100, D 250 bronze, unless another one is picked: three numbers in `LootRules`.
+- The price of forging: F Rank 50, E 100, D 250 bronze ("Yes, recommended").
 
 ## How it is today (read from the code)
 - Swords are the ONLY gear ordinary enemies drop (`ItemLookup.GearOf`: weapons only). Taking them out empties the gear row of every enemy.
@@ -39,7 +37,7 @@ Build after card 91 (`../Shop_Selling/BRIEF.md`), in the same `TradeWindow`. Bef
 `Trade.Bertram`: add `new("Sword Level 3", 0, 600)`; correct the comment above it and `TradeTests` line 242.
 
 ## 3. Forging
-- `LootRules`: price by the sword's Rank (see "Not confirmed yet"). Ranks above D: refused.
+- `LootRules`: price by the sword's Rank (F 50, E 100, D 250 bronze). Ranks above D: refused.
 - New `Items/Forging.cs`, no UI, same pattern as `Crafting`: `PlanFor(Item sword, Element to)` gives the price and `why`; `Forge(...)` checks again, takes the money, puts `sword.WithElement(to)` in the same place, saves at once.
 - Refused, nothing spent: not a weapon; Unique ("Uniques can't be forged"); already this element; too little money.
 - Rarity, name and lines stay. Another element later costs the same again. No way back to physical.
