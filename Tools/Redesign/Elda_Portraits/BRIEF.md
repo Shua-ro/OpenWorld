@@ -15,13 +15,13 @@ User, 2027-01-01: "create one for elda, ask the story director for her personali
 | 4 | armour_dry | armour_smile | armour_glare | (empty) |
 
 ## Only in the talk boxes
-Her picture in the shop window and on the Bonds page stays as it is, in both portrait settings. They point straight at old sprites (`Scenes/UI.unity`, `Resources/Affinity/Elda.asset`: `Elda_shop_smile`), not at `TalkFaces`. So: put the close-ups in a NEW file, keep every old picture with its names and .meta, do not touch `UI.unity` or the Bonds page.
+Her picture in the shop window and on the Bonds page stays as it is, in both portrait settings. They point straight at old sprites (`Scenes/UI.unity`: `Elda_polite_smile`; `Resources/Affinity/Elda.asset`: `Elda_shop_smile`), not at `TalkFaces`. But their builders take them from `EldaArtBuilder.AllFaces()` (`TradeWindowBuilder.cs:66`, `BondsTabBuilder.cs:74`), so **`AllFaces` must keep giving the OLD pictures**, or the next rebuild puts a close-up in the shop. Put the close-ups in a NEW file, keep every old picture with its names and .meta, do not touch `UI.unity`.
 
 ## Steps (all in `Assets/_Project/Editor/EldaArtBuilder.cs`)
 1. **Constants**, beside the hero's `CloseSource`: source `Tools/Redesign/Elda_Portraits/final/Elda_Close_Faces.png`, target `Art + "Elda_Close_Faces.png"`, and the 15 names in the order of the table.
 2. **Cut it** in a new menu item Tools > OpenWorld > Build Elda Close Faces: `File.Copy`, then `Slice` exactly as `BuildHeroFaces` does for `ClosePath`: `"Elda_" + name`, `new Rect(i % 4 * 96, (3 - i / 4) * 96, 96, 96)`, centre, no `smooth` (that gives Point filter). Then `RefreshTalkFaces()`. Do not run Build Elda Art for this.
-3. **`AllFaces`:** the new sprites have the same names as old ones, and `ToDictionary` throws on two equal names. So do not add the file to its list: build the dictionary as now, then put each close-up in over the old one (`all[s.name] = s`). Her other names (`shop_smile`, `teasing`, `upset`, `hidden_turned` ...) keep their old picture.
-4. **`RefreshTalkFaces`, `classic`:** add her OLD sprites for these 15 names, from `Elda12`, `EldaHidden` and `RankBuilder.Faces` (only those that start with `Elda_`). Then New / Classic in Settings works for her with no other code: `Talks.FaceOf` already does it.
+3. **Leave `AllFaces` as it is** and do not add the new file to it (equal names also make its `ToDictionary` throw).
+4. **Only in `RefreshTalkFaces`:** load the 15 close-ups. In `faces`, a close-up takes the place of the old sprite of the same name; her other names (`shop_smile`, `teasing`, `upset`, `hidden_turned` ...) keep their old picture. In `classic`, add the 15 old sprites that were replaced. Then New / Classic in Settings works for her with no other code: `Talks.FaceOf` already does it. If the new file is not there yet, change nothing. Correct the summary above the method.
 5. Nothing else: no talk file, no `SpeakerFace`, no `SmallFaces` (it goes by name). Blue behind her with New and the old ground with Classic is already there.
 
 ## Done when
@@ -29,7 +29,7 @@ Her picture in the shop window and on the Bonds page stays as it is, in both por
 - Check Talks is clean and the edit-mode tests pass.
 - New: one talk in the shop, one in armour (Rank Unconfirmed), part 11 (the three hidden faces), one in `@dark`. Classic: the same shop talk shows the old faces. Switching works in the open game.
 - The glare of `@listener armour_glare` still changes in one frame.
-- The shop window and the Bonds page look as before, in New and in Classic.
+- The shop window and the Bonds page look as before, in New and in Classic. `AllFaces()["Elda_polite_smile"]` is still the old picture (a small edit-mode test).
 - Sharp at 1280x720, 1920x1080 and 2560x1440.
 
 ## Open
