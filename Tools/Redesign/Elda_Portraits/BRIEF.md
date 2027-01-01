@@ -1,6 +1,6 @@
 # Elda's close-up portraits in the talks (card 93): build brief
 
-User, 2027-01-01: "create one for elda, ask the story director for her personality too be accurate"; then "we will use close up for dialogues but the old design like in the shop should stay". **All 15 faces are drawn. Wait for the user's yes to `All_15.png` before building.** Read the memory note `unity-automation` first. One Unity user at a time. Commit, no push.
+User, 2027-01-01: "create one for elda, ask the story director for her personality too be accurate"; then "we will use close up for dialogues but the old design like in the shop should stay". **All 15 faces are drawn and approved (user, 2027-01-01: "Yes, all right"): build them.** Read the memory note `unity-automation` first. One Unity user at a time. Commit, no push.
 
 ## The pictures
 - `final/Elda_Close_Faces.png`: 384x384, 4 by 4 cells of 96x96, no gaps, the last cell is empty. One by one in `faces/`.
