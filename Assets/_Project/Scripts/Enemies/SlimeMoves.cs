@@ -32,6 +32,9 @@ public class SlimeMoves : MonoBehaviour
     public Vector2 Feet => (Vector2)transform.position + Vector2.down * FeetDown;
     protected static Vector2 HeroFeet => (Vector2)Player.Instance.transform.position + Vector2.down * HeroFeetDown;
 
+    /// <summary>It stays where it is for this long.</summary>
+    public void Rest(float seconds) => waitUntil = Time.time + seconds;
+
     public static bool HeroAlive => Player.Instance != null && Player.Instance.Health != null && !Player.Instance.Health.IsDead;
 
     protected bool Sees => aggro != null && aggro.inAggroZone && HeroAlive;

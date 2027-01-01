@@ -1,0 +1,600 @@
+fileFormatVersion: 2
+guid: 4e5dfe496ecd15a498e21ea7942756f3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2216945560859807159
+    second: Slime_Splitter_Blue_Life_0
+  - first:
+      213: -3756975044465065776
+    second: Slime_Splitter_Blue_Life_1
+  - first:
+      213: -3711761957636542962
+    second: Slime_Splitter_Blue_Life_2
+  - first:
+      213: 2463711949296934455
+    second: Slime_Splitter_Blue_Life_3
+  - first:
+      213: 3648233435663184911
+    second: Slime_Splitter_Blue_Life_4
+  - first:
+      213: -6701560299395143825
+    second: Slime_Splitter_Blue_Life_5
+  - first:
+      213: 1134082572105259676
+    second: Slime_Splitter_Blue_Life_6
+  - first:
+      213: -8770787093751427650
+    second: Slime_Splitter_Blue_Life_7
+  - first:
+      213: 4448576919375650703
+    second: Slime_Splitter_Blue_Life_8
+  - first:
+      213: -1750798474389143524
+    second: Slime_Splitter_Blue_Life_9
+  - first:
+      213: 811570199775060102
+    second: Slime_Splitter_Blue_Life_10
+  - first:
+      213: 4587725822585468981
+    second: Slime_Splitter_Blue_Life_11
+  - first:
+      213: 6207459938060661472
+    second: Slime_Splitter_Blue_Life_12
+  - first:
+      213: 5108595048624109594
+    second: Slime_Splitter_Blue_Life_13
+  - first:
+      213: -4630754363016330634
+    second: Slime_Splitter_Blue_Life_14
+  - first:
+      213: -6205200403529652923
+    second: Slime_Splitter_Blue_Life_15
+  - first:
+      213: 5519010101763748301
+    second: Slime_Splitter_Blue_Life_16
+  - first:
+      213: 5131393253408229781
+    second: Slime_Splitter_Blue_Life_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 73
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 942729e12c3db31e0800000000000000
+      internalID: -2216945560859807159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_1
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 73
+        width: 29
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d007a43a1b8cdbc0800000000000000
+      internalID: -3756975044465065776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_2
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 73
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ee3405a2c2d7cc0800000000000000
+      internalID: -3711761957636542962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_3
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 73
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73e9abee6fcd03220800000000000000
+      internalID: 2463711949296934455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 73
+        width: 31
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0438660bf021a230800000000000000
+      internalID: 3648233435663184911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_5
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 73
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6721b10a664ff2a0800000000000000
+      internalID: -6701560299395143825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 41
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9a9b4837121dbf00800000000000000
+      internalID: 1134082572105259676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_7
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 41
+        width: 29
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebd8d5c9b97e74680800000000000000
+      internalID: -8770787093751427650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_8
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 41
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8f136b73258cbd30800000000000000
+      internalID: 4448576919375650703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_9
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 41
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c104dbc401ae3b7e0800000000000000
+      internalID: -1750798474389143524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_10
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 41
+        width: 31
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 680a2ebfbc6434b00800000000000000
+      internalID: 811570199775060102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_11
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 41
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 538f71e2450eaaf30800000000000000
+      internalID: 4587725822585468981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 9
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e2f295dce3552650800000000000000
+      internalID: 6207459938060661472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_13
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 9
+        width: 29
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a183f86512065e640800000000000000
+      internalID: 5108595048624109594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_14
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 9
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 672425e01714cbfb0800000000000000
+      internalID: -4630754363016330634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_15
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 9
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 545218b0c13b2e9a0800000000000000
+      internalID: -6205200403529652923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_16
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 9
+        width: 31
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc1bb635276779c40800000000000000
+      internalID: 5519010101763748301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Blue_Life_17
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 9
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 599cb380afe563740800000000000000
+      internalID: 5131393253408229781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Slime_Splitter_Blue_Life_0: -2216945560859807159
+      Slime_Splitter_Blue_Life_1: -3756975044465065776
+      Slime_Splitter_Blue_Life_10: 811570199775060102
+      Slime_Splitter_Blue_Life_11: 4587725822585468981
+      Slime_Splitter_Blue_Life_12: 6207459938060661472
+      Slime_Splitter_Blue_Life_13: 5108595048624109594
+      Slime_Splitter_Blue_Life_14: -4630754363016330634
+      Slime_Splitter_Blue_Life_15: -6205200403529652923
+      Slime_Splitter_Blue_Life_16: 5519010101763748301
+      Slime_Splitter_Blue_Life_17: 5131393253408229781
+      Slime_Splitter_Blue_Life_2: -3711761957636542962
+      Slime_Splitter_Blue_Life_3: 2463711949296934455
+      Slime_Splitter_Blue_Life_4: 3648233435663184911
+      Slime_Splitter_Blue_Life_5: -6701560299395143825
+      Slime_Splitter_Blue_Life_6: 1134082572105259676
+      Slime_Splitter_Blue_Life_7: -8770787093751427650
+      Slime_Splitter_Blue_Life_8: 4448576919375650703
+      Slime_Splitter_Blue_Life_9: -1750798474389143524
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -37,6 +37,12 @@ public static class SlimeTypesBuilder
         new Kind { name = "slime_dasher", sheet = "Dasher", columns = 4, life = 90, exp = 30, touch = 15, speed = 1.2f, script = typeof(SlimeDash),
             note = "Card 79, script SlimeDash. Touch Damage: its touch; the dash hits with twice it.",
             fill = (moves, colour) => ((SlimeDash)moves).danger = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/VFX/DangerZone.mat") },
+        // The small ones first: the Splitter points at them. Their sheet is the game's own, without a Sheet name here.
+        new Kind { name = "slime_split_small", columns = 2, life = 40, exp = 10, touch = 10, speed = 1.4f, dropsNothing = true, script = typeof(SlimeMoves),
+            solid = new Vector2(0.5f, 0.45f), box = new Vector2(0.6f, 0.55f), note = "Card 79, out of a Splitter (SlimeSplit). Drops nothing." },
+        new Kind { name = "slime_splitter", sheet = "Splitter", columns = 2, life = 250, exp = 30, touch = 20, speed = 0.7f, script = typeof(SlimeSplit),
+            solid = new Vector2(1f, 0f), box = new Vector2(1.1f, 0f), note = "Card 79, script SlimeSplit: two slime_split_small come out of it. Touch Damage: its touch.",
+            fill = (moves, colour) => ((SlimeSplit)moves).small = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "slime_split_small" + Tail(colour) + ".prefab") },
     };
 
     [MenuItem("Tools/OpenWorld/Build Slime Types")]
@@ -65,6 +71,8 @@ public static class SlimeTypesBuilder
                 Life_(Life + "Slime_" + kind.sheet + "_" + colour + "_Life.png", colour);
             }
             Slice(Art + "Slime_Spit_" + colour + ".png", 2, 1, 12, 12);
+            // Nothing used these yet. Cut into whole cells like their breathing sheets, or walking would sit 2 pixels off.
+            Slice(Art + "Slime_Small_" + colour + ".png", 2, 4, 32, 32);
         }
     }
 
@@ -113,7 +121,7 @@ public static class SlimeTypesBuilder
 
     static void Prefab(Kind kind, string colour, EnemyData data)
     {
-        string tail = colour == "Blue" ? "" : "_" + colour.ToLowerInvariant();
+        string tail = Tail(colour);
         string path = Prefabs + kind.name + tail + ".prefab";
         bool made = AssetDatabase.LoadAssetAtPath<GameObject>(path) != null;
         var one = made ? PrefabUtility.LoadPrefabContents(path)
@@ -139,6 +147,8 @@ public static class SlimeTypesBuilder
         if (made) PrefabUtility.UnloadPrefabContents(one);
         else Object.DestroyImmediate(one);
     }
+
+    static string Tail(string colour) => colour == "Blue" ? "" : "_" + colour.ToLowerInvariant();
 
     // A side of 0 stays as it is.
     static void Size(BoxCollider2D box, Vector2 size) => box.size = new Vector2(size.x > 0f ? size.x : box.size.x, size.y > 0f ? size.y : box.size.y);

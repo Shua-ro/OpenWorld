@@ -1,0 +1,600 @@
+fileFormatVersion: 2
+guid: 12ee4028f91ab4748807f7ed7ebd57e0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5605376400322672936
+    second: Slime_Splitter_Red_Life_0
+  - first:
+      213: -3420839802294438645
+    second: Slime_Splitter_Red_Life_1
+  - first:
+      213: 3558918303146494567
+    second: Slime_Splitter_Red_Life_2
+  - first:
+      213: 4656727823394896232
+    second: Slime_Splitter_Red_Life_3
+  - first:
+      213: 5768488158277073719
+    second: Slime_Splitter_Red_Life_4
+  - first:
+      213: -2998205894750859591
+    second: Slime_Splitter_Red_Life_5
+  - first:
+      213: -8534858778862931503
+    second: Slime_Splitter_Red_Life_6
+  - first:
+      213: -5822581653419990460
+    second: Slime_Splitter_Red_Life_7
+  - first:
+      213: 571289836398739567
+    second: Slime_Splitter_Red_Life_8
+  - first:
+      213: 6487724903114016655
+    second: Slime_Splitter_Red_Life_9
+  - first:
+      213: -5917986698307582923
+    second: Slime_Splitter_Red_Life_10
+  - first:
+      213: -2323486130416375088
+    second: Slime_Splitter_Red_Life_11
+  - first:
+      213: 4145756354088358315
+    second: Slime_Splitter_Red_Life_12
+  - first:
+      213: 6937849674975267822
+    second: Slime_Splitter_Red_Life_13
+  - first:
+      213: -6833775399565663281
+    second: Slime_Splitter_Red_Life_14
+  - first:
+      213: 8504481541673122962
+    second: Slime_Splitter_Red_Life_15
+  - first:
+      213: 7450274021267490808
+    second: Slime_Splitter_Red_Life_16
+  - first:
+      213: -7319589114945088871
+    second: Slime_Splitter_Red_Life_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 73
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d6c86accd3b532b0800000000000000
+      internalID: -5605376400322672936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_1
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 73
+        width: 29
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b05f8bef25cb680d0800000000000000
+      internalID: -3420839802294438645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_2
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 73
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76aceab3751d36130800000000000000
+      internalID: 3558918303146494567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_3
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 73
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8697121784500a040800000000000000
+      internalID: 4656727823394896232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 73
+        width: 31
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73bf62dca69cd0050800000000000000
+      internalID: 5768488158277073719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_5
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 73
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9be84e7bf9b3466d0800000000000000
+      internalID: -2998205894750859591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 41
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d130c509271e8980800000000000000
+      internalID: -8534858778862931503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_7
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 41
+        width: 29
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 442e138e5d8023fa0800000000000000
+      internalID: -5822581653419990460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_8
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 41
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6086525411ade700800000000000000
+      internalID: 571289836398739567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_9
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 41
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f87019a0d67090a50800000000000000
+      internalID: 6487724903114016655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_10
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 41
+        width: 31
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 534c3e5e3761fdda0800000000000000
+      internalID: -5917986698307582923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_11
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 41
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0da2cfbbca151cfd0800000000000000
+      internalID: -2323486130416375088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 9
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba151ca507fa88930800000000000000
+      internalID: 4145756354088358315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_13
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 9
+        width: 29
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eebc5f56581384060800000000000000
+      internalID: 6937849674975267822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_14
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 9
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc3e5122b7d8921a0800000000000000
+      internalID: -6833775399565663281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_15
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 9
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29cfa4a47ecf50670800000000000000
+      internalID: 8504481541673122962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_16
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 9
+        width: 31
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f748f4cfb0b46760800000000000000
+      internalID: 7450274021267490808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slime_Splitter_Red_Life_17
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 9
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 992d1e51b789b6a90800000000000000
+      internalID: -7319589114945088871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Slime_Splitter_Red_Life_0: -5605376400322672936
+      Slime_Splitter_Red_Life_1: -3420839802294438645
+      Slime_Splitter_Red_Life_10: -5917986698307582923
+      Slime_Splitter_Red_Life_11: -2323486130416375088
+      Slime_Splitter_Red_Life_12: 4145756354088358315
+      Slime_Splitter_Red_Life_13: 6937849674975267822
+      Slime_Splitter_Red_Life_14: -6833775399565663281
+      Slime_Splitter_Red_Life_15: 8504481541673122962
+      Slime_Splitter_Red_Life_16: 7450274021267490808
+      Slime_Splitter_Red_Life_17: -7319589114945088871
+      Slime_Splitter_Red_Life_2: 3558918303146494567
+      Slime_Splitter_Red_Life_3: 4656727823394896232
+      Slime_Splitter_Red_Life_4: 5768488158277073719
+      Slime_Splitter_Red_Life_5: -2998205894750859591
+      Slime_Splitter_Red_Life_6: -8534858778862931503
+      Slime_Splitter_Red_Life_7: -5822581653419990460
+      Slime_Splitter_Red_Life_8: 571289836398739567
+      Slime_Splitter_Red_Life_9: 6487724903114016655
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
