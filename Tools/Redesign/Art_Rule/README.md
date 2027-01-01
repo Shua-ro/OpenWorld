@@ -1,6 +1,6 @@
 # Art rule: the page that goes with every Google Flow prompt (card 99)
 
-**Status: NOT APPROVED YET (2027-01-01).** The six samples wait for the user. Card 100 starts when this line says APPROVED.
+**Status: APPROVED (user, 2027-01-01: "Approve all six").** Card 100 can start.
 
 Look: card 87, "meet in the middle" (`../Style_Critic/build_M/README.md`). All six samples are pieces from the game as it is now.
 
