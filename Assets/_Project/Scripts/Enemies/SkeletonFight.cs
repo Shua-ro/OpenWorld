@@ -99,14 +99,14 @@ public class SkeletonFight : MonoBehaviour
         else if (doing == Doing.Striking)
         {
             Show(Strike);
-            if (since >= strike) { doing = Doing.Nothing; ready = Time.time + enemy.data.touchEvery; }
+            if (since >= strike) { doing = Doing.Nothing; ready = Time.time + enemy.TouchEvery; }
         }
         else Think(hero);
     }
 
     void FixedUpdate()
     {
-        if (move != Vector2.zero) rb.MovePosition(rb.position + move * (enemy.data.walkSpeed * Time.fixedDeltaTime));
+        if (move != Vector2.zero) rb.MovePosition(rb.position + move * (enemy.WalkSpeed * Time.fixedDeltaTime));
         else rb.linearVelocity = Vector2.zero;
     }
 
@@ -145,7 +145,7 @@ public class SkeletonFight : MonoBehaviour
 
         if (sees) Face(to);
         else if (move != Vector2.zero) Face(move);
-        beat += Time.deltaTime;
+        beat += Time.deltaTime * (move != Vector2.zero && enemy.Twist == Elites.Twist.Fast ? 1.5f : 1f);
         if (move != Vector2.zero) Show(Walk + Steps[(int)(beat / stepTime) % Steps.Length]);
         else Show(beat % 1f < 0.55f ? Stand : Breath);
     }

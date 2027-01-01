@@ -20,6 +20,9 @@ public class AfterimageTrail : MonoBehaviour
     [Tooltip("Ghost colour. Alpha is how see-through the first ghost is.")]
     public Color tint = new Color(0.55f, 0.85f, 1f, 0.6f);
 
+    [Tooltip("Material of the ghosts. None = the sprite's own.")]
+    public Material look;
+
     class Ghost { public SpriteRenderer renderer; public float age; }
 
     SpriteRenderer source;
@@ -117,7 +120,7 @@ public class AfterimageTrail : MonoBehaviour
         r.flipY = from.flipY;
         r.sortingLayerID = from.sortingLayerID;
         r.sortingOrder = source.sortingOrder - 1; // behind the character
-        r.sharedMaterial = from.sharedMaterial;
+        r.sharedMaterial = look != null ? look : from.sharedMaterial;
         r.color = tint;
         r.enabled = true;
 

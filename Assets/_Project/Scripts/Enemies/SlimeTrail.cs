@@ -43,7 +43,7 @@ public class SlimeTrail : SlimeMoves
         // Blocked by a wall or a slime: the other way round.
         if (!circling || Time.time >= checkAt)
         {
-            if (circling && (Feet - checkedFrom).magnitude < enemy.data.walkSpeed * LooksBlocked * 0.25f) turn = -turn;
+            if (circling && (Feet - checkedFrom).magnitude < enemy.WalkSpeed * LooksBlocked * 0.25f) turn = -turn;
             circling = true;
             checkedFrom = Feet;
             checkAt = Time.time + LooksBlocked;

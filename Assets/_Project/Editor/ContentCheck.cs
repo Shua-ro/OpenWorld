@@ -82,6 +82,7 @@ public static class ContentCheck
             if (data.weakTo != Element.Physical && data.weakTo == data.resists) wrong(at + "weak to what it resists", data);
             if (data.touchDamage > 0f && data.touchEvery <= 0f) wrong(at + "Touch Every is 0: it would hit every frame", data);
             if (data.dropsNothing) continue;
+            if (!data.isBoss && (data.bodySize.x <= 0f || data.bodySize.y <= 0f)) wrong(at + "no Body Size: it can be an elite", data);
 
             LootTable loot = data.loot;
             if (loot.items.Length == 0 && loot.stone <= 0f) wrong(at + "its loot is empty. Meant so? Tick Drops Nothing", data);

@@ -17,6 +17,33 @@ public class Enemy : MonoBehaviour
     public float TouchDamage => data.touchDamage * (AtNight ? NightRules.Damage : 1f);
 
     /// <summary>The element of its touch.</summary>
+    /// <summary>None for an ordinary one: see <see cref="Elites"/>.</summary>
+    public Elites.Twist Twist { get; private set; }
+    bool Elite => Twist != Elites.Twist.None;
+    bool Fast => Twist == Elites.Twist.Fast;
+
+    public float FullLife => data.life * (AtNight ? NightRules.Life : 1f) * (Elite ? Elites.Life : 1f);
+    public int Exp => data.exp * (Elite ? Elites.Exp : 1);
+    public float WalkSpeed => data.walkSpeed * (Fast ? Elites.Speed : 1f);
+    /// <summary>What every pause between two of its attacks is multiplied by.</summary>
+    public float PauseTimes => Fast ? Elites.Pause : 1f;
+    public float TouchEvery => data.touchEvery * PauseTimes;
+    public bool Shielded => TryGetComponent(out Elite elite) && elite.Shielded;
+    /// <summary>The middle of its feet on the floor.</summary>
+    public Vector2 Feet => (Vector2)transform.position + Vector2.up * (data.bodyMiddle - data.bodySize.y / 2f);
+
+    /// <summary>Once, before it moves. It may still be switched off (the farm packs).</summary>
+    public void MakeElite(Elites.Twist twist)
+    {
+        if (twist == Elites.Twist.None || Elite) return;
+        Twist = twist;
+        var its = GetComponent<Health>();
+        gameObject.AddComponent<Elite>().Arm(this, its);
+        if (its.CurrentHealth <= 0f) return; // not awake yet: Health.Awake asks for the numbers itself
+        its.SetMaxHealth(FullLife, keepShare: true);
+        its.expWhenKilled = Exp;
+    }
+
     public Element TouchElement => TryGetComponent(out SlimeColour colour) ? colour.touchElement : data.touchElement;
 
     /// <summary>What a hit of this element is multiplied by: resisted, weak or neither.</summary>
@@ -51,12 +78,14 @@ public class Enemy : MonoBehaviour
         // A hurt one stays as it is, so no bar jumps in a fight.
         if (night == AtNight || health.IsDead || health.CurrentHealth < health.maxHealth) return;
         AtNight = night;
-        health.SetMaxHealth(data.life * (night ? NightRules.Life : 1f), keepShare: true);
+        health.SetMaxHealth(FullLife, keepShare: true);
     }
 
     void OnDied(Health _)
     {
         if (data.dropsNothing || data.isBoss) return; // a boss: see BossRoom
-        ItemDropper.Scatter(Loot.Roll(data.loot, Zones.Current, stoneFind: PlayerStats.StoneFind, night: AtNight), transform.position, ItemDropper.Close);
+        var drops = Loot.Roll(data.loot, Zones.Current, stoneFind: PlayerStats.StoneFind, night: AtNight);
+        if (Elite) drops.InsertRange(0, Loot.ForElite(PlayerStats.StoneFind));
+        ItemDropper.Scatter(drops, transform.position, ItemDropper.Close);
     }
 }

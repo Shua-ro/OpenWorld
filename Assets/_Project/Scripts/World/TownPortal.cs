@@ -96,6 +96,7 @@ public class TownPortal : MonoBehaviour, IClickable
 
         CameBack = goingBack && Trip != null && Trip.zone == scene.name;
         goingBack = false;
+        Elites.Seed = CameBack ? Trip.elites : Random.Range(1, int.MaxValue); // before the trip is forgotten
         if (CameBack)
         {
             goneBefore.AddRange(Trip.gone);
@@ -110,6 +111,8 @@ public class TownPortal : MonoBehaviour, IClickable
             closingDoor = Trip.door;
             Trip = null;
         }
+        foreach (var pair in here)
+            if (pair.Value is Enemy enemy && Elites.CanBe(enemy)) enemy.MakeElite(Elites.Of(Elites.Seed, pair.Key));
         if (Instance != null) Instance.arrived = true;
     }
 
@@ -285,7 +288,7 @@ public class TownPortal : MonoBehaviour, IClickable
             return;
         }
         if (GuardCap.Keeps(Zones.Current)) { Say(GuardCap.SearchFirst); return; } // a portal he opened before the fight
-        var trip = new PortalTrip { zone = Zones.Current, at = castFrom, door = view.transform.position };
+        var trip = new PortalTrip { zone = Zones.Current, at = castFrom, door = view.transform.position, elites = Elites.Seed };
         trip.gone.AddRange(goneBefore);
         trip.gone.AddRange(here.Where(h => IsGone(h.Value)).Select(h => h.Key));
         if (DungeonMap.Current != null) trip.seen = DungeonMap.Current.Seen();

@@ -93,7 +93,7 @@ public class SlimeMoves : MonoBehaviour
 
     protected virtual void FixedUpdate()
     {
-        if (move != Vector2.zero) rb.MovePosition(rb.position + move * (enemy.data.walkSpeed * Time.fixedDeltaTime));
+        if (move != Vector2.zero) rb.MovePosition(rb.position + move * (enemy.WalkSpeed * Time.fixedDeltaTime));
         else rb.linearVelocity = Vector2.zero;
     }
 

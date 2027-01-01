@@ -39,6 +39,13 @@ public static class SkeletonBuilder
             data.notes = "Touch Damage is its attack, Touch Every the pause after one (SkeletonFight).";
             (data.life, data.exp, data.touchDamage, data.touchEvery, data.knockback, data.walkSpeed) = (life, exp, damage, every, push, speed);
             data.level = 8;
+            (data.bodySize, data.bodyMiddle) = kind switch // for the elite look
+            {
+                "Warrior" => (new Vector2(1.09f, 1.28f), -0.02f),
+                "Archer" => (new Vector2(1f, 1.22f), -0.05f),
+                "Mage" => (new Vector2(1.06f, 1.38f), 0.03f),
+                _ => (new Vector2(1.72f, 2.47f), 0.58f),
+            };
             if (kind == "Mage") (data.touchElement, data.resists, data.weakTo) = (Element.Fire, Element.Fire, Element.Ice);
             data.loot.stone = stone;
             AssetDatabase.CreateAsset(data, path + ".asset");

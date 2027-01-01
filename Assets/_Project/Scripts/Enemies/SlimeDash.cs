@@ -109,7 +109,7 @@ public class SlimeDash : SlimeMoves
         End();
         Hold(false);
         dizzyUntil = Time.time + dizzy;
-        ready = dizzyUntil + pause;
+        ready = dizzyUntil + pause * enemy.PauseTimes;
         attack.cooldown = Mathf.Max(attack.cooldown, dizzy);
         SlimeStars.Over(this, dizzy);
     }

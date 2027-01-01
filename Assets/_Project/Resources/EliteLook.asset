@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e7026a9c9857b74d988bec433e75587, type: 3}
+  m_Name: EliteLook
+  m_EditorClassIdentifier: Assembly-CSharp::EliteLook
+  flat: {fileID: 2100000, guid: f4a971cdd6f6bd644b6147e814823441, type: 2}
+  plain: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  glow: {fileID: 2100000, guid: d02660537e99e1f41bfd241164ed5b97, type: 2}
+  danger: {fileID: 2100000, guid: f898834b044c5914e86db1c0b5f79a7e, type: 2}
+  bubbles:
+  - {fileID: 21300000, guid: 6138cbf6acce38a49bb70e8d890708a6, type: 3}
+  - {fileID: 21300000, guid: f5edf27efa5f8a64589a9be394095a16, type: 3}
+  - {fileID: 21300000, guid: 1e55eb2294eaea24994aa83db8a8fd26, type: 3}
+  - {fileID: 21300000, guid: e72b1544ae312774b8e14d17480a1940, type: 3}
+  - {fileID: 21300000, guid: 48ec329e4a53aab44943c0786693ba5c, type: 3}
+  - {fileID: 21300000, guid: dbd1d19cb7f975e4a9484abffd5bb3b4, type: 3}
+  - {fileID: 21300000, guid: aa9631f156f26de4ea2e9828321853f8, type: 3}
+  - {fileID: 21300000, guid: c2b6210d3e347c6448f291de87d9a0e2, type: 3}
+  - {fileID: 21300000, guid: 4cc8c8f729981654f9cf0d1d02fe3a46, type: 3}
+  - {fileID: 21300000, guid: f287295409e6dc2498db151a2112477c, type: 3}
+  - {fileID: 21300000, guid: 8952db80ae6ac0d4da9cfe0fe931d686, type: 3}
+  - {fileID: 21300000, guid: 42ee22f32b2fdb144855c39d886f2ffd, type: 3}
+  lights:
+  - {fileID: 21300000, guid: f3b4a2fae928f2245ab06635410c20ed, type: 3}
+  - {fileID: 21300000, guid: d861eabba2f1f174ca12a2232ee8551e, type: 3}
+  - {fileID: 21300000, guid: 4ecd250083a82de4ba1857c4ce5ed326, type: 3}
+  - {fileID: 21300000, guid: 151d6ccb285dbb043ac669efcfd44637, type: 3}

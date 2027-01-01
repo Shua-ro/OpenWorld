@@ -22,6 +22,7 @@ One run = 6 dungeon slimes + Old Gulper.
 | Heavy support tome (Old Gulper and Necromancer) | 10% on every win; Elda sells it for 8 silver |
 | Strength of each line | Weak 70%, Good 25%, Perfect 5% |
 | Outside at night (card 82, `NightRules`) | materials x2, stones F 82, E 16.5, D 1.5, nothing 6% |
+| Elite, 1 enemy in 60 (card 80, `Elites`) | 1 E stone, D stone 5%, on top of its own loot |
 
 Lines in version 1: damage, attack speed, crit chance, life. One of each kind per item.
 Fire resistance line (card 84; armour, shield, amulet, ring): Weak 6 to 9%, Good 10 to 14%, Perfect 15 to 18%, at most 75% together. Ice, wind and lightning resistance wait for the first enemy that deals them.

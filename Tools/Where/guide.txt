@@ -8,6 +8,7 @@ skeleton, skeletons, archer, mage, giant skeleton, bones, arrow > Assets/_Projec
 necromancer, e rank boss, summon, horde > Assets/_Project/Scripts/Enemies/Necromancer.cs; Assets/_Project/Editor/NecromancerBuilder.cs; Tools/Redesign/Necromancer/BRIEF.md
 ring, amethyst ring > Tools/Redesign/Necromancer_Ring/README.md; Assets/_Project/Editor/NecromancerBuilder.cs; Assets/_Project/Scripts/Items/LootRules.cs
 special slime, spitter, dasher, splitter, sticky > Assets/_Project/Scripts/Enemies/SlimeMoves.cs; Assets/_Project/Editor/SlimeTypesBuilder.cs; Tools/Redesign/Slime_Types/BRIEF.md
+elite, elites, champion, glowing enemy, fast, explodes, shield bubble > Assets/_Project/Scripts/Enemies/Elites.cs; Assets/_Project/Scripts/Enemies/Elite.cs; Tools/Redesign/Elite_Enemies/BRIEF.md
 boss, gulper, old gulper, giant slime > Assets/_Project/Scripts/Enemies/GiantSlime.cs; Tools/Boss_Lesson/PLAN.md; Tools/Sounds/
 dialogue, talk, lines, conversation, says, text of elda > Assets/_Project/Dialogue/Resources/Talks/; Tools/Dialogue_System/INDEX.md; Tools/Dialogue_System/RULES.md
 story, cutscene, scene order, part, chapter, flag > Assets/_Project/Story/Resources/Story/; Tools/Story_System/RULES.md; Ashford_Script.md; Clearing_Script.md

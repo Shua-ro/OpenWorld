@@ -49,7 +49,7 @@ public class Health : MonoBehaviour
 
     void Awake()
     {
-        if (TryGetComponent(out Enemy enemy) && enemy.data != null) (maxHealth, expWhenKilled, expLevel) = (enemy.data.life, enemy.data.exp, enemy.data.level);
+        if (TryGetComponent(out Enemy enemy) && enemy.data != null) (maxHealth, expWhenKilled, expLevel) = (enemy.FullLife, enemy.Exp, enemy.data.level);
         CurrentHealth = maxHealth;
     }
 

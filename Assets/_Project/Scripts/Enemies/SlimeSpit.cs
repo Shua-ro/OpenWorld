@@ -76,7 +76,7 @@ public class SlimeSpit : SlimeMoves
         else if (since >= puff + SpitShows)
         {
             Hold(false);
-            ready = Time.time + pause;
+            ready = Time.time + pause * enemy.PauseTimes;
         }
     }
 

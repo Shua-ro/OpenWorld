@@ -31,8 +31,9 @@ public class EnemyWalk : MonoBehaviour
         if (!aggro.inAggroZone || attack.inArea) return;
 
         Vector2 direction = (playerTransform.position - transform.position).normalized;
-        rb.MovePosition(rb.position + direction * enemy.data.walkSpeed * Time.fixedDeltaTime);
+        rb.MovePosition(rb.position + direction * enemy.WalkSpeed * Time.fixedDeltaTime);
 
+        if (anim != null) anim.speed = enemy.Twist == Elites.Twist.Fast ? 1.5f : 1f;
         if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
         {
             anim.SetFloat("x", direction.x);

@@ -27,6 +27,15 @@ public static class Loot
         return found.OrderByDescending(f => f.item.IsGear ? 1 + (int)f.item.Rarity : 0).ToList();
     }
 
+    /// <summary>What an elite leaves on top of its own loot: one E stone, now and then a D stone too, listed first.</summary>
+    public static List<Found> ForElite(float stoneFind)
+    {
+        var found = new List<Found>();
+        if (Chance(Elites.DStone * (1f + stoneFind))) found.Add(new Found { item = Find(ManaStones.NameOf(Grade.D)), count = 1 });
+        found.Add(new Found { item = Find(ManaStones.NameOf(Grade.E)), count = 1 });
+        return found;
+    }
+
     /// <summary>How often an empty roll gets an F stone, in percent, so that <see cref="LootRules.Nothing"/> stay empty. Stone find comes on top:
     /// with it fewer stay empty.</summary>
     public static float FillChance(LootTable table, string zone, bool night = false)

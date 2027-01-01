@@ -25,6 +25,8 @@ MonoBehaviour:
   resists: 1
   weakTo: 2
   walkSpeed: 1
+  bodySize: {x: 1.06, y: 1.38}
+  bodyMiddle: 0.03
   dropsNothing: 0
   loot:
     items: []

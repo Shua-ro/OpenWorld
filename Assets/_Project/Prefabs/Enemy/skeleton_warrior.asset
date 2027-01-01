@@ -21,17 +21,16 @@ MonoBehaviour:
   touchDamage: 22
   touchEvery: 1.2
   knockback: 3
+  touchElement: 0
+  resists: 0
+  weakTo: 0
   walkSpeed: 1.5
+  bodySize: {x: 1.09, y: 1.28}
+  bodyMiddle: -0.02
   dropsNothing: 0
   loot:
     items: []
     stone: 50
-    gear: 6
-    rarity:
-      magic: 20.5
-      rare: 1.5
-    ownGrade: 0
-    grade: 0
     unique: 
     uniqueChance: 0
     uniqueBy: 0

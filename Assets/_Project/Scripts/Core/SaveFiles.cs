@@ -59,6 +59,7 @@ public class PortalTrip
     public List<string> gone = new();   // killed enemies and taken items, see TownPortal.Key
     public List<int> seen = new();      // DungeonMap
     public List<string> flags = new();  // of that visit: cleared if he never goes back
+    public int elites;                  // Elites.Seed: the same ones when he is back
 }
 
 /// <summary>

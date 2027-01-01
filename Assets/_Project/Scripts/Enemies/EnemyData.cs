@@ -36,6 +36,11 @@ public class EnemyData : ScriptableObject
     [Header("Walking (EnemyWalk)")]
     public float walkSpeed = 1f;
 
+    [Header("Its body, for the elite look (tiles)")]
+    public Vector2 bodySize;
+    [Tooltip("Height of the body's middle above the root.")]
+    public float bodyMiddle;
+
     [Header("Loot")]
     [Tooltip("On purpose: a table without anything in it counts as a mistake.")]
     public bool dropsNothing;

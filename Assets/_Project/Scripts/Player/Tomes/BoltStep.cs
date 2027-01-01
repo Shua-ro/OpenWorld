@@ -133,7 +133,7 @@ public class BoltStep : Tome
                 {
                     Health enemy = PlayerSkills.EnemyBody(c);
                     if (enemy == null || enemy.IsDead || marked.Count >= Marks || marked.Contains(c)) continue;
-                    if (enemy.CurrentHealth <= hero.Skills.NormalHit(enemy, times, element)) marked.Add(c);
+                    if (!(enemy.TryGetComponent(out Enemy foe) && foe.Shielded) && enemy.CurrentHealth <= hero.Skills.NormalHit(enemy, times, element)) marked.Add(c);
                 }
             }
         }

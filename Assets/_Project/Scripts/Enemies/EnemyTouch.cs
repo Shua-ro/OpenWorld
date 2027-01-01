@@ -39,10 +39,10 @@ public class EnemyTouch : MonoBehaviour
         // The name to show is the enemy's own, not this box's.
         if (health == null || !health.TakeDamage(enemy.TouchDamage, myCollider.bounds.center, enemy.name, enemy.TouchElement))
         {
-            if (health != null && health.Dodged) cooldown = enemy.data.touchEvery; // dodged by luck: this attack is over
+            if (health != null && health.Dodged) cooldown = enemy.TouchEvery; // dodged by luck: this attack is over
             return;
         }
-        cooldown = enemy.data.touchEvery;
+        cooldown = enemy.TouchEvery;
 
         PlayerMovement movement = other.GetComponentInParent<PlayerMovement>();
         if (movement == null) return;
