@@ -40,7 +40,7 @@ Google Flow, shuaaroramirez account (the user's choice), project "Jan 01 - 23:53
 
 Not tested: Unity, the evening look, smaller screens.
 
-## Bram, Tilly, Bertram and the innkeeper (all 15 drawn, NOT approved yet)
+## Bram, Tilly, Bertram and the innkeeper (APPROVED by the user, 2027-01-02: "yes, all good")
 Asked by the user (2027-01-02, through the Orchestrator): "we need a tweak on those portraits like mc and elda which was closeup portraits zoomed out", then all at once.
 - `cut/town/<Person>_<face>.png`: 15 faces, 96x96, shown whole at 3 screen pixels. `Town_All_15.png`: all. `Town_In_The_Box.png`: one of each in the talk box (all lines are made up).
 - `town_wide.py` makes them, same way as Elda: close-up from `../Town_Portraits/faces/`, 0 changed pixels in all 15, on a body from `source/body_town/`.
@@ -56,7 +56,6 @@ Asked by the user (2027-01-02, through the Orchestrator): "we need a tweak on th
 | inn_side | calm, curious, smile |
 
 - Flow got two pictures per body: the close-up on green (`source/Guide_Town_*.png`, Bram's side `Guide_One_Bram_Side.png`) and the old chest-up portrait for the clothes. Prompts are under the pictures in Flow. A body drawn only for Tilly's surprised face came out in another style and is not used.
-- Colours: the person's 44; from the collar down also 20 from the old portrait (steel, leather, apron). A screenshot of Flow shows Display P3 colours; the script turns them back to sRGB.
+- Colours: the person's 44; from the collar down also 20 from the old portrait (steel, leather, apron). A screenshot of Flow shows Display P3 colours; the script can turn them back to sRGB (flag in `BODY`, off for the downloads).
 - Tilly's shield from the old portrait is left out, so that her armour shows. Bertram's wide shoulder touches the frame.
-- **The bodies are screen reads.** For the final art download the 7 from Flow (ask the user first), put the new grid in `BODY` and the screen read flag to False.
-- The question is on the dashboard: `Tools/Dashboard/choices/wide-town.json`; delete it after the answer.
+- **The bodies are the originals** (`source/body_town/<body>.jpg`, 1024x1024), downloaded from Flow on 2027-01-02 with the user's yes. Final art. The look is the approved one, with cleaner edges.

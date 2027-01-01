@@ -1,16 +1,16 @@
-"""Puts the APPROVED close-ups of Bram, Tilly, Bertram and the innkeeper, every pixel unchanged, on a wide body that faces the same way (source/body_town/). Saves cut/town/ (96x96), Town_All_15.png and Town_In_The_Box.png. py -3.14 -B Tools/Redesign/Wide_Portraits/town_wide.py"""
+"""Puts the APPROVED close-ups of Bram, Tilly, Bertram and the innkeeper, every pixel unchanged, on a wide body that faces the same way (source/body_town/, the originals from Flow, 1024x1024). Saves cut/town/ (96x96), Town_All_15.png and Town_In_The_Box.png. py -3.14 -B Tools/Redesign/Wide_Portraits/town_wide.py"""
 import os,json
 from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__)); src=open(os.path.join(H,"cut.py"),encoding="utf8").read(); exec(src[:src.index("def phase(")])
 TOWN=os.path.join(H,"..","Town_Portraits"); SETS=json.load(open(os.path.join(TOWN,"colours.json")))
 # body: picture pixels per drawn pixel, picture pixel where the close-up's left top corner falls, column and row where the close-up starts, whether it is a screen read (its colours are Display P3 and are turned back to sRGB), faces
-BODY={"bram_side":(5.92,179.5,140.0,26,20,True,"Bram_calm Bram_puzzled"),
- "bram_front":(6.3,151.0,112.5,24,20,True,"Bram_firm Bram_fond"),
- "tilly_front":(6.2,146.5,104.0,24,20,True,"Tilly_calm Tilly_flat Tilly_happy Tilly_surprised"),
- "tilly_side":(5.94,165.0,130.5,26,20,True,"Tilly_proud"),
- "bertram_right":(6.54,156.0,121.5,24,22,True,"Bertram_calm Bertram_approving"),
- "bertram_left":(6.31,140.5,139.0,24,22,True,"Bertram_appraising"),
- "inn_side":(6.51,154.5,105.5,25,20,True,"Innkeeper_calm Innkeeper_curious Innkeeper_smile")}
+BODY={"bram_side":(10.053,302.5,235.8,26,20,False,"Bram_calm Bram_puzzled"),
+ "bram_front":(10.611,257.6,191.5,24,20,False,"Bram_firm Bram_fond"),
+ "tilly_front":(10.502,246.1,174.2,24,20,False,"Tilly_calm Tilly_flat Tilly_happy Tilly_surprised"),
+ "tilly_side":(10.012,278.9,221.3,26,20,False,"Tilly_proud"),
+ "bertram_right":(11.016,264.4,206.2,24,22,False,"Bertram_calm Bertram_approving"),
+ "bertram_left":(10.632,238.0,235.5,24,22,False,"Bertram_appraising"),
+ "inn_side":(11.0,261.1,178.3,25,20,False,"Innkeeper_calm Innkeeper_curious Innkeeper_smile")}
 OLD={"Bram":"Party/Bram_Calm","Tilly":"Party/Tilly_Calm","Bertram":"Bertram/Bertram_Portrait","Innkeeper":"Innkeeper/Innkeeper_Calm"}
 def colours(who,_c={}):
     """The 44 of the close-ups and the 20 main ones of the clothes in the old chest-up portrait: steel, apron and dress hardly show in a close-up."""
@@ -37,7 +37,7 @@ def srgb(c):
     r,g,b=[v/255/12.92 if v<=10 else ((v/255+.055)/1.055)**2.4 for v in c]; L=(1.2249*r-.2247*g,-.042*r+1.0419*g,-.0197*r-.0786*g+1.0979*b)
     return tuple(round(255*(12.92*v if v<=.0031308 else 1.055*v**(1/2.4)-.055)) for v in (min(1,max(0,v)) for v in L))
 def body(b,who):
-    k,x0,y0,OX,OY,s,_=BODY[b]; im=Image.open(os.path.join(H,"source","body_town",b+".png")).convert("RGB"); p=im.load(); W,T=im.size; o=Image.new("RGBA",(96,96)); q=o.load(); L=colours(who)
+    k,x0,y0,OX,OY,s,_=BODY[b]; im=Image.open(os.path.join(H,"source","body_town",b+".jpg")).convert("RGB"); p=im.load(); W,T=im.size; o=Image.new("RGBA",(96,96)); q=o.load(); L=colours(who)
     for y in range(96):
         for x in range(96):
             X=x0+(x-OX)*k; Y=y0+(y-OY)*k
