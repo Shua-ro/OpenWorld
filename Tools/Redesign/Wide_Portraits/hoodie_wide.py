@@ -42,7 +42,7 @@ def body(b):
             Y=min(Y,T-1-k); v=[p[int(X+a*k),int(Y+c*k)] for a in(.35,.5,.65) for c in(.35,.5,.65)]; c=tuple(sorted(t)[4] for t in zip(*v))
             if c[1]>max(c[0],c[2])+40: continue
             if c[1]>max(c[0],c[2])+8: c=(c[0],(c[0]+c[2])//2,c[2])
-            l=lab(c); q[x,y]=min([t for t in F+C if t[1][0]<=t[1][2]] if y>OY+48 else F+C if y>=OY+34 else [t for t in F if y>OY+2 and OX<x<OX+47 or y>OY+26 or t[1][0]<=t[1][2]],key=lambda t:sum((u-v)**2*w for u,v,w in zip(t[0],l,(1,2,2))))[1]+(255,)
+            l=lab(c); q[x,y]=min([t for t in F+C if t[1][0]<=t[1][2]] if y>OY+62 else F+C if y>=OY+34 else [t for t in F if y>OY+2 and OX<x<OX+47 or y>OY+26 or t[1][0]<=t[1][2]],key=lambda t:sum((u-v)**2*w for u,v,w in zip(t[0],l,(1,2,2))))[1]+(255,)
     return biggest(o)
 def make(b,n):
     OX,OY=BODY[b][3:5]; t=body(b); g=close(n).load(); q=t.load()
