@@ -1,17 +1,17 @@
 # Card 81: how guild bounties and the ranks above C work
 
-State 2027-01-02: being settled, one question at a time. Nothing decided yet. No pictures and no build until the user calls the system final.
+State 2027-01-02: being settled, one question at a time. Question 1 is answered. No pictures and no build until the user calls the system final.
 
 Builds on card 105 (`Tools/Redesign/World_Map/SYSTEM.md`), which settles gates, the clerk's map and the way from D to C Rank. This card does not change any of that.
 
 ## The system
 
-Nothing decided yet.
+- A bounty is a named monster to hunt: one strong monster with its own name and a price on it, outside gates.
 
 ## Questions, in order
 
-1. What a bounty is: a named monster to hunt outside gates (suggested), small jobs, or both. **Asked, open.**
-2. Where he takes one: the clerk's map, or a board in the Guild.
+1. What a bounty is. **Answered: a named monster.**
+2. Where he takes one: a board of wanted posters in the Guild (suggested), the clerk's map, or both. **Asked, open.**
 3. How many are open, and whether they run out.
 4. What a bounty pays.
 5. Whether bounties count toward his rank.
@@ -24,6 +24,7 @@ Later answers may drop or add questions.
 
 - 2027-01-01, card 81: "Adventurer hideout: guild bounties and ranks" (the card's title)
 - 2027-01-02, asked in card 105 about bounties: "Yes, card 81"
+- 2027-01-02, question 1: "Named monster"
 
 ## Already true in the game and the scripts
 
