@@ -606,3 +606,14 @@ Checked: compiles, Console clean, 189 tests, Check Content fine; in Play on a te
 - [ ] Other window sizes; sounds by ear
 - [ ] Save and load in Play
 - [ ] Both boss fights without the dropped swords
+
+## Screen edges at a hit and at low life (card 85, 2027-01-01)
+Checked: compiles, Console clean; in Play in Ashford at night on a test save, by code: hit edge shows and ends, low edge on at low life and off above 35%.
+- [ ] Real hits by a slime, a skeleton arrow and Old Gulper: edge and jolt; no edge on a dodge
+- [ ] Many slimes at once: no flicker, enemies at the edge still visible
+- [ ] By day on the road (never seen): is the low edge strong enough (0.6 + 0.2)
+- [ ] Potion, altar, loading a save at low life
+- [ ] Die at low life: death screen clean, no edge after waking
+- [ ] Bag, map, pause menu, talk and story scene at low life
+- [ ] Cave and town; 1280x720 and 2560x1440; grid_check.py at 1080p
+- [ ] Old Gulper red marks still clear at low life
