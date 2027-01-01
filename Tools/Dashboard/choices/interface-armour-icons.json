@@ -1,0 +1,14 @@
+{
+  "question": "Card 100: which armour icons?",
+  "chat": "Card 100: interface",
+  "options": [
+    {
+      "label": "1: same size",
+      "file": "Tools/Redesign/Interface/Armour_Icons.png"
+    },
+    {
+      "label": "2: smaller (my pick)",
+      "file": "Tools/Redesign/Interface/Armour_Icons.png"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "question": "Card 100: which box?",
+  "chat": "Card 100: interface",
+  "options": [
+    {
+      "label": "A: dark everywhere",
+      "file": "Tools/Redesign/Interface/Box_A.png"
+    },
+    {
+      "label": "B: paper everywhere",
+      "file": "Tools/Redesign/Interface/Box_B.png"
+    },
+    {
+      "label": "C: one frame, dark over the game, paper where you read (my pick)",
+      "file": "Tools/Redesign/Interface/Box_C.png"
+    }
+  ]
+}
