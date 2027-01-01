@@ -5,13 +5,13 @@ using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Tools > OpenWorld > Add Pixel Perfect Camera
-/// Adds URP's Pixel Perfect Camera to the main camera, set up for 32 pixels-per-unit art.
+/// Adds URP's Pixel Perfect Camera to the main camera, set up for 32 pixels-per-unit art on one fixed pixel grid.
 /// Undo-able (Ctrl+Z). Save the scene afterwards.
 /// </summary>
 public static class PixelPerfectSetup
 {
     const int AssetsPPU = 32;
-    const int RefWidth = 640, RefHeight = 360;
+    const int RefWidth = 480, RefHeight = 270; // 4 screen pixels per art pixel at 1080p (card 86)
 
     [MenuItem("Tools/OpenWorld/Add Pixel Perfect Camera")]
     static void Add()
@@ -41,6 +41,10 @@ public static class PixelPerfectSetup
         ppc.assetsPPU = AssetsPPU;
         ppc.refResolutionX = RefWidth;
         ppc.refResolutionY = RefHeight;
+        ppc.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture; // drawn once per art pixel, then enlarged
+        var hidden = new SerializedObject(ppc); // the filter has no property
+        hidden.FindProperty("m_FilterMode").intValue = (int)PixelPerfectCamera.PixelPerfectFilterMode.Point;
+        hidden.ApplyModifiedProperties();
 
         EditorSceneManager.MarkSceneDirty(cam.gameObject.scene);
     }
