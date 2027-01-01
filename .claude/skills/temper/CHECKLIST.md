@@ -687,3 +687,17 @@ Brief: `Tools/Redesign/Basic_Tome/BRIEF.md`. Seen once by code: the drop, the sp
 - [ ] Heavy in each (1.4x and slower swing; 2.1x, 1 s + 3.9 s); both on the hotbar
 - [ ] Tooltips, Stats tab with Ember Cut in the spot, grey lines on Craft and tooltip, buying Bolt Step from Elda
 - [ ] Playtest: too strong in Old Gulper's dungeon? Is the plain sword still used?
+
+## One interface style (card 100, 2027-01-01)
+
+Brief: `Tools/Redesign/Interface/BRIEF.md`. Seen once at 1920x1080: the play screen in Ashford at night (life bar, map, date box, near tip, slots), the bag with a tooltip. Compiles, the 212 Edit Mode tests pass.
+
+- [ ] Dungeon: boss bar and name, a spoken line (subtitle) clear of it, a tip, the date box; life bar area no brighter than about 50 of 255 in the dark
+- [ ] Ashford by day: is the dark box calm there too?
+- [ ] Bag tooltip with better and worse lines, Stats with a breakdown, Craft (buttons, arrows, question), Bonds, Quests (tabs, list, Follow)
+- [ ] Trade with Bertram: both windows, plates, Forge tab, the question before selling
+- [ ] A talk with choices (name tab, face frames, arrow), a thought, the name entry
+- [ ] Skill tree (points box, Reset, help), world map, pause menu, settings, keys, skip question and corner hint, affinity gain box, points hint under the life bar
+- [ ] Every line exactly 1 dot and sharp; no text touches or leaves its box; "EQUIPMENT" stands close over the head slot
+- [ ] Other window sizes (1280x720, 2560x1440)
+- [ ] Armour and the ring on the ground: armour is about 1.2 times as large as before; do name and light sit right?
