@@ -26,16 +26,16 @@ Google Flow, shuaaroramirez account (the user's choice), project "Jan 01 - 23:53
 - Colours: the 44 of her close-ups and two teals for the jacket. No pixel painted by hand; up to 3 rows at the lower edge repeat the last one.
 - A picture gets into Flow without the Windows file window: show it in a local browser tab, take a screenshot, drop it on the page. Flow's settings go back to 16:9 on a new visit.
 
-**The bodies are read from the screen**, 6 to 7 screen pixels per drawn pixel. For the final art, download the 7 bodies from Flow (ask the user first) and measure GRID again.
+**The bodies are the originals** (`source/body/<body>.jpg`, 1024x1024), downloaded from Flow on 2027-01-02 with the user's yes; GRID was measured again on them and the colours are taken as they are. They replaced the screen reads; the 15 portraits look the same, a little cleaner.
 
 ## Known
 - The steel is a bit more teal in the side armour than in the front armour.
 - Her head stands lower in the frame than his, because of the hat.
 
 ## Still to do
-1. Final art from downloads: ask the user first.
-2. The hero in `Approved_In_The_Box.png` and `Beside_Hero.png` is his old version. The cape chat reports it refused and his 16 faces drawn whole instead (`../Hero_Cape/Whole_Faces.png`, about 101 drawn pixels across, hers 96), not approved yet: put the two side by side once he is.
-3. Everyone else who talks is still close, so they look larger beside these two: not decided.
-4. Build: as in "build" of `../Elda_Portraits/BRIEF.md`, with 96x96 at 3 screen pixels. Not written out yet.
+1. Everyone else who talks is still close, so they look larger beside these two: not decided.
+2. Build: as in "build" of `../Elda_Portraits/BRIEF.md`, with 96x96 at 3 screen pixels. Not written out yet.
+
+`Beside_Hero.png` and `Approved_In_The_Box.png` show her with the hero's final faces (`../Hero_Cape/final/`).
 
 Not tested: Unity, the evening look, smaller screens.
