@@ -60,12 +60,13 @@ Measure the final cut with `../Style_Critic/measure.py`; limits for a person are
 
 Prompts of these three: in Flow, under each picture.
 
-### Drawn whole from the approved faces (2027-01-02, all 16 drawn; the user said "Yes, draw them" to the test, the full set is not approved yet)
+### Drawn whole from the approved faces (2027-01-02, 15 APPROVED by the user; `confused` drawn again, waiting for the yes)
 User on the pasted version below: "the body does not match that angle", "just generate new one with that as reference", "why also the top of the head is flat??". And: "if the face is facing forward every is facing forward".
 
 - `Whole_Faces.png` shows all 16 beside today's close-ups, `Whole_In_The_Box.png` one of each direction in the talk box. Pictures: `source/Whole_<name>.png`, 606x606, READ FROM THE SCREEN, green background, one drawn pixel about 6 screen pixels (about 101 across). Made into sheets by `whole.py`.
 - **Head and body always face the same way.** Forward (neck, both shoulders, cloak opening and steel in the middle): `resolute`, `sorrow`, `stunned`, `proud`, `frozen_smile`. Turned left: `wonder`, `awkward`. Turned right: the other nine.
 - Flow, same project, Nano Banana 3, square, 0 credits. One lead picture per direction: "Zfront resolute" (version 2), "Zright serious", "Draw pixel art portrait man" (`wonder`, left). Every other face: attach the lead and the approved close-up pair ("Close_<upper>_<lower>.jpg") and ask to change only the face. `scared` is version 2 (smaller mouth).
+- User on the 16: "yupp, one tiny change the confused face looked more like annoyed not clueless". `confused` is now blank and clueless (one eyebrow up, open eyes, small open mouth), so it no longer follows today's close-up: `Whole_Confused.png` (before, now, and its neighbours). In Flow: "Man changing facial expression", version 2.
 - The faces are redrawn after the approved ones, not pixel copies. Cloak and steel stay in place within a direction, so nothing jumps when only his face changes.
 - One face per SQUARE picture: two side by side cut the cloak off and press the head flat. Do NOT attach the pasted version, Flow copies its body.
 - The large shoulder touches the picture's edge a little in the two turned directions.
@@ -121,7 +122,7 @@ Today the worn leather set (F Rank) gives 4% vest, 3% trousers, 2% cap. These ar
 - `RankStory.WearsArmour` looks at the Chest slot: the new vest counts, which is right.
 
 ## Next
-1. The user says yes or no to the 16 wide faces drawn whole (`Whole_Faces.png`), and to the small figure, the icons and the stats.
+1. The user says yes or no to the new `confused` face (the other 15 wide faces are approved), and to the small figure, the icons and the stats.
 2. Elda's wide faces are another job: `../Wide_Portraits/BRIEF.md`. Use the same size for both.
 3. All movements of the small figure. `Body_Boots.png` has 17 columns and 4 rows (idle, walk, swing) and there is a drinking sheet; only three standing views exist with the cloak. `HeroOutfits` needs every one of his pictures in the new look, cut the same. The cloak must stay clear of the sword arm.
 4. Classic portraits: not answered whether they get the cape too.

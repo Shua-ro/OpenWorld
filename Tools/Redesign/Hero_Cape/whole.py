@@ -3,9 +3,9 @@ import os,sys,glob
 from PIL import Image,ImageDraw
 H=os.path.dirname(os.path.abspath(__file__)); F=os.path.join(H,"..","Hero_Portraits","final_B")
 NAMES="resolute sorrow stunned proud frozen_smile wonder awkward serious deadpan half_smile uneasy tired puzzled shocked confused scared".split()
-READS=dict(resolute="xx27ci",sorrow="408esn",stunned="pbph08",proud="mnedat",frozen_smile="ija2b6",awkward="0su3uu",serious="v3exmj",deadpan="q2ybh7",half_smile="po4zkq",uneasy="s5ql43",tired="i434vw",puzzled="56n0xm",shocked="m4pwkx",confused="m0w2ek",scared="ppkg0m")
+READS=dict(resolute="xx27ci",sorrow="408esn",stunned="pbph08",proud="mnedat",frozen_smile="ija2b6",awkward="0su3uu",serious="v3exmj",deadpan="q2ybh7",half_smile="po4zkq",uneasy="s5ql43",tired="i434vw",puzzled="56n0xm",shocked="m4pwkx",confused="z2gvnz",scared="ppkg0m")
 path=lambda n:os.path.join(H,"source",f"Whole_{n}.png")
-if len(sys.argv)>1:
+if __name__=="__main__" and len(sys.argv)>1:
     for n,k in READS.items(): Image.open(glob.glob(os.path.join(sys.argv[1],f"*-{k}.jpg"))[0]).convert("RGB").crop((16,145,622,751)).save(path(n))
 def clear(t,back=None):
     """Takes the green away; what is left keeps its colour."""
