@@ -123,11 +123,11 @@ public static class Talks
         }
         // A name must be in the new set; the classic set only takes its place.
         if (!all.TryGetValue(whose + "_" + name, out var face)) return null;
-        if (GameSettings.NewPortraits && wides[whose].Count > 0 && StoryFlags.Shown(wideSince[whose]))
+        if (GameSettings.NewPortraits && wides[whose].Count > 0 && (string.IsNullOrEmpty(wideSince[whose]) || StoryFlags.Shown(wideSince[whose])))
         {
             if (wides[whose].TryGetValue(face.name, out var wide)) return wide;
             // Not drawn wide: the nearest one, never the close-up (it would jump in size, and he would be back in his hoodie).
-            return wides[whose].TryGetValue(whose + "_" + (Nearest.TryGetValue(whose + "_" + name, out string near) ? near : whose == "Elda" ? "unimpressed" : "serious"), out wide) ? wide : face;
+            return wides[whose].TryGetValue(whose + "_" + (Nearest.TryGetValue(whose + "_" + name, out string near) ? near : whose == "Elda" ? "unimpressed" : whose == "Swordsman" ? "serious" : "calm"), out wide) ? wide : face;
         }
         return !GameSettings.NewPortraits && classics[whose].TryGetValue(face.name, out var old) ? old : face;
     }

@@ -274,12 +274,14 @@ public static class RankBuilder
     }
 
     /// <summary>Elda's points for listening on the ride, as much as for her first evening. Added once; the asset is changed by hand after that.</summary>
-    static void RidePoints()
+    static void RidePoints() => ListenPoints(RankStory.RideCounts, "Listened to her on the ride");
+
+    internal static void ListenPoints(string scene, string words)
     {
         var elda = AssetDatabase.LoadAssetAtPath<AffinityData>("Assets/_Project/Resources/Affinity/Elda.asset");
-        string flag = Affinity.ListenedFlag(Affinity.Elda, RankStory.RideCounts);
+        string flag = Affinity.ListenedFlag(Affinity.Elda, scene);
         if (elda == null || elda.rewards.Any(r => r.flag == flag)) return;
-        elda.rewards = elda.rewards.Append(new AffinityData.Reward { flag = flag, points = 50, words = "Listened to her on the ride" }).ToArray();
+        elda.rewards = elda.rewards.Append(new AffinityData.Reward { flag = flag, points = 50, words = words }).ToArray();
         EditorUtility.SetDirty(elda);
     }
 

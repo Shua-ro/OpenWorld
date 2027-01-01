@@ -60,6 +60,38 @@ public class ArmourPromiseTests
     }
 
     [Test]
+    public void TheTownIsWideFromTheStart()
+    {
+        if (!GameSettings.NewPortraits) return;
+        StoryFlags.Load(null);
+        foreach (string who in new[] { "Bram", "Tilly", "Bertram", "Innkeeper" })
+        {
+            var file = Resources.Load<TalkFaces>("Talks/Faces/" + who);
+            Assert.IsNotEmpty(file.wide, who);
+            foreach (var face in file.faces)
+            {
+                Sprite shown = Talks.FaceOf(Talks.Somebody(who), face.name.Substring(who.Length + 1));
+                Assert.AreEqual(who + "_Wide_Faces", shown.texture.name, face.name);
+                if (file.wide.Any(w => w.name == face.name)) Assert.AreEqual(face.name, shown.name);
+            }
+        }
+    }
+
+    [Test]
+    public void ListeningAtTheShopCountsForItself()
+    {
+        string listened = Affinity.ListenedFlag(Affinity.Elda, ArmourPromiseScene.Counts), skipped = Affinity.SkippedFlag(Affinity.Elda, ArmourPromiseScene.Counts);
+        Assert.AreNotEqual(Affinity.SkippedFlag(Affinity.Elda, RankStory.RideCounts), skipped);
+        var elda = Resources.Load<AffinityData>("Affinity/Elda");
+        Assert.AreEqual(50, elda.rewards.Single(r => r.flag == listened).points);
+        int before = Affinity.Of(elda);
+        StoryFlags.Set(skipped);
+        Assert.AreEqual(before, Affinity.Of(elda));
+        StoryFlags.Set(listened);
+        Assert.AreEqual(before + 50, Affinity.Of(elda));
+    }
+
+    [Test]
     public void ItComesAfterTheGate()
     {
         var part = Story.Parts.Single(p => p.id == "AsInEarned_Armour");

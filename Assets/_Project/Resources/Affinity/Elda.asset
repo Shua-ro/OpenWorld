@@ -43,6 +43,9 @@ MonoBehaviour:
   - flag: Affinity_Elda_Ride_Listened
     points: 50
     words: Listened to her on the ride
+  - flag: Affinity_Elda_Promise_Listened
+    points: 50
+    words: Listened to her at the counter
   perks:
   - points: 200
     name: Her prices

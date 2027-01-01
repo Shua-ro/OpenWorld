@@ -31,6 +31,7 @@ public static class ArmourPromiseBuilder
         EldaArtBuilder.Slice(Shop + "Armour_On_Counter.png", new() { ("Armour_On_Counter", new Rect(0, 0, 55, 15)) }, SpriteAlignment.BottomCenter, new Vector2(0.5f, 0f));
         EldaArtBuilder.Slice(DreamTo, Enumerable.Range(0, 24).Select(i => ($"Dream_Hood_{i:00}", new Rect(i % 6 * 320, (3 - i / 6) * 180, 320, 180))).ToList(), SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
         RankBuilder.Quest();
+        RankBuilder.ListenPoints(ArmourPromiseScene.Counts, "Listened to her at the counter");
         foreach (var piece in Pieces) MakeItem(piece);
         EldaArtBuilder.BuildWideFaces();
         MapSorting.InScene("Assets/_Project/Scenes/UI.unity", scene =>

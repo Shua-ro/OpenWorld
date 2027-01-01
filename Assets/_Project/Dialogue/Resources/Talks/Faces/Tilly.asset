@@ -22,5 +22,10 @@ MonoBehaviour:
   - {fileID: 874707206, guid: e622d4dc9a86c5b42b46d2cd3121beba, type: 3}
   - {fileID: 1510338396, guid: 65a6f8acf283f0f4397450e3f55c7fb5, type: 3}
   - {fileID: 1405965203, guid: f2884d4572cce2a49806294cc08ba879, type: 3}
-  wide: []
+  wide:
+  - {fileID: 1891104498, guid: f50f5492d68485e4aa93fe9599abb9b5, type: 3}
+  - {fileID: 2050996260, guid: f50f5492d68485e4aa93fe9599abb9b5, type: 3}
+  - {fileID: -721713552, guid: f50f5492d68485e4aa93fe9599abb9b5, type: 3}
+  - {fileID: -805246543, guid: f50f5492d68485e4aa93fe9599abb9b5, type: 3}
+  - {fileID: 1513503102, guid: f50f5492d68485e4aa93fe9599abb9b5, type: 3}
   wideSince: 

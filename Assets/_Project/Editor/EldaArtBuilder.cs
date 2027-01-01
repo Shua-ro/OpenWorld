@@ -58,6 +58,9 @@ public static class EldaArtBuilder
         ("Innkeeper", new[] { "calm", "curious", "smile" }),
     };
     static string TownSheet(string folder, string person) => folder + person + "_Close_Faces.png";
+    // The same faces wide, shown from the start.
+    const string TownWideSource = "Tools/Redesign/Wide_Portraits/final/";
+    static string TownWide(string folder, string person) => folder + person + "_Wide_Faces.png";
     // In the sheet's order: four on top, four below.
     static readonly string[] HeroFaces = { "serious", "shocked", "confused", "awkward_laugh", "frozen_smile", "resolute", "soft_smile", "afraid" };
     // The 12 of the calm Elda and his (Tools/Redesign/rig/faces_12.py), six and six; the names go by the tables in Elda_Portrait_Handoff.md.
@@ -218,10 +221,11 @@ public static class EldaArtBuilder
         Debug.Log("[Faces] The close-up faces of Elda and the town are installed.");
     }
 
-    /// <summary>The wide portraits of him and Elda.</summary>
+    /// <summary>The wide portraits of him, Elda and the town people.</summary>
     internal static void BuildWideFaces()
     {
         foreach (var (person, path, _) in Wide) CutClose(WideSource + Path.GetFileName(path), path, person, person == "Elda" ? EldaCloseFaces : CloseFaces);
+        foreach (var (person, faces) in TownCloseFaces) CutClose(TownWide(TownWideSource, person), TownWide(TownClose, person), person, faces);
         RefreshTalkFaces();
     }
 
@@ -252,7 +256,7 @@ public static class EldaArtBuilder
             var added = close.Values.Where(c => c.name.Split('_')[0] == person.Key && person.All(f => f.name != c.name));
             file.faces = person.Select(f => close.TryGetValue(f.name, out var c) ? c : f).Concat(added).OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray();
             file.classic = classic.Where(f => f.name.Split('_')[0] == person.Key).Concat(person.Where(f => close.ContainsKey(f.name))).OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray();
-            foreach (var (_, wide, since) in Wide.Where(w => w.person == person.Key))
+            foreach (var (_, wide, since) in Wide.Concat(TownCloseFaces.Select(t => (t.person, TownWide(TownClose, t.person), ""))).Where(w => w.person == person.Key))
                 (file.wide, file.wideSince) = (AssetDatabase.LoadAllAssetsAtPath(wide).OfType<Sprite>().OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray(), since);
             EditorUtility.SetDirty(file);
         }

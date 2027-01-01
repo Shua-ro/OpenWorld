@@ -18,5 +18,8 @@ MonoBehaviour:
   - {fileID: -2046219158, guid: 4adaeec5fa84f334a8f30205476c66b1, type: 3}
   classic:
   - {fileID: -1419766984, guid: 5a6c2b28ebec7de438c0457584f2e0f1, type: 3}
-  wide: []
+  wide:
+  - {fileID: -28027177, guid: bee3f6d4aec882a4681b129b558ab063, type: 3}
+  - {fileID: 1470123520, guid: bee3f6d4aec882a4681b129b558ab063, type: 3}
+  - {fileID: 647630193, guid: bee3f6d4aec882a4681b129b558ab063, type: 3}
   wideSince: 

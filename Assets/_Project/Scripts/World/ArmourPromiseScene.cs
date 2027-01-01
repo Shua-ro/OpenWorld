@@ -13,6 +13,8 @@ public class ArmourPromiseScene : StoryScene
 {
     /// <summary>He wears her armour: his look (<see cref="HeroOutfits"/>) and his wide portraits.</summary>
     public const string Dressed = "AsInEarned_Dressed";
+    /// <summary>The scene counts for Elda's affinity by itself (<see cref="Affinity.ListenedFlag"/>).</summary>
+    public const string Counts = "Promise";
 
     /// <summary>What she gives him, each with its one fixed line.</summary>
     public static readonly (string item, LineKind line, int value)[] Gifts =
@@ -68,11 +70,12 @@ public class ArmourPromiseScene : StoryScene
             Waypoint.MovePlayer(shop.street.arriveSpot);
             yield return ScreenFade.To(0f, 0.3f);
         }
-        yield return Skippable(Play(), "AsInEarned_1_Skip");
+        yield return Skippable(Play(), "AsInEarned_1_Skip", costs: Affinity.Elda, scene: Counts);
         if (!Skipped) yield return ScreenFade.To(1f, 0.8f);
         PutOn();
         StoryFlags.Set(Dressed);
         StoryFlags.Set(RankStory.Earned);
+        if (!StoryFlags.Has(Affinity.SkippedFlag(Affinity.Elda, Counts))) StoryFlags.Set(Affinity.ListenedFlag(Affinity.Elda, Counts)); // shown outside
         if (!Zones.Travel(shop.street.zone, shop.street.arriveAt, hidden)) // else control comes back when this zone goes
         {
             Waypoint.Show(hidden);

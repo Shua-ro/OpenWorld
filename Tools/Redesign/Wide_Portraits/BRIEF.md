@@ -34,7 +34,7 @@ Google Flow, shuaaroramirez account (the user's choice), project "Jan 01 - 23:53
 
 ## Still to do
 1. The four town people: see the last part. Anyone else who talks is still close: not decided.
-2. DONE 2027-01-02 for Elda and the hero: from the armour scene on (`TalkFaces.wide`, `wideSince`; `EldaArtBuilder.BuildWideFaces`). Faces not drawn wide: `Talks.Nearest`. The town people are not built in.
+2. DONE 2027-01-02 for Elda and the hero: from the armour scene on (`TalkFaces.wide`, `wideSince`; `EldaArtBuilder.BuildWideFaces`). Faces not drawn wide: `Talks.Nearest`. The town people too, from the start of the game: `town_sheets.py` makes their sheets in `final/`.
 
 `Beside_Hero.png` and `Approved_In_The_Box.png` show her with the hero's final faces (`../Hero_Cape/final/`).
 
