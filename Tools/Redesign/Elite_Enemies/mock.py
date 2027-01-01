@@ -1,5 +1,5 @@
-"""Card 80: three looks for elite enemies, from the game's own sprites on the dungeon floor (1 art pixel = 4 screen pixels, as in the game at 1080p).
-Run: python mock.py   (needs Pillow). Writes A, B and C .png"""
+"""Card 80: the looks for elite enemies, from the game's own sprites on the dungeon floor (1 art pixel = 4 screen pixels, as in the game at 1080p).
+Run: python mock.py   (needs Pillow). Writes A, B, C and D .png"""
 import os, random
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, ImageEnhance
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, '..', '..', '..', ''); ART = R + 'Assets/_Project/Art/'
@@ -51,6 +51,7 @@ def elite(o, s, x, y, twist, c, look):
         for i, a in ((3, 45), (2, 80), (1, 130)): put(o, ghost(s, c, a), x - i * 7, y, False)
     body = warm(s, c, .42) if look == 'C' else s
     put(o, body, x, y)
+    if look == 'D': put(o, ghost(s, c, 64), x, y, False)            # a thin coat of the colour: 25%
     if look != 'C': r = rim(s, c); o.alpha_composite(r, (int(x - w / 2) - 3, int(y - h) - 3))
     d = ImageDraw.Draw(o)
     if twist == 'burst':                                        # embers rise from it
@@ -66,6 +67,7 @@ def scene(look, name):
     for i, (t, k) in enumerate((('fast', 'FAST'), ('burst', 'EXPLODES'), ('shield', 'SHIELDED'))):
         x = 145 + i * 95
         elite(o, SLIME, x, 74, t, col[i], look); elite(o, BONES, x, 152, t, col[i], look)
+    if look == 'D': elite(o, RED, 374, 74, 'burst', FIRE, look); elite(o, RED, 374, 110, 'fast', LIME, look)
     put(o, SLIME, 62, 74); put(o, BONES, 62, 152); put(o, SMALL, 28, 78); put(o, HERO, 22, 152)
     big = o.resize((W * Z, HH * Z), 0); f = Image.new('RGBA', (W, 24), (16, 18, 28, 255)); d = ImageDraw.Draw(f); d.fontmode = '1'
     d.text((8, 16), name, (255, 255, 255), FONT, 'ls')
@@ -74,5 +76,5 @@ def scene(look, name):
     out = Image.new('RGB', (W * Z, (HH + 42) * Z)); out.paste(f.resize((W * Z, 24 * Z), 0).convert('RGB'), (0, 0)); out.paste(g.resize((W * Z, 18 * Z), 0).convert('RGB'), (0, 24 * Z)); out.paste(big.convert('RGB'), (0, 42 * Z))
     return out
 
-for l, f, n in (('A', 'A_One_Gold.png', 'A: every elite glows gold'), ('B', 'B_Colour_Per_Twist.png', 'B: the colour says the twist'), ('C', 'C_Glowing_Body.png', 'C: the body itself glows')):
+for l, f, n in (('A', 'A_One_Gold.png', 'A: every elite glows gold'), ('B', 'B_Colour_Per_Twist.png', 'B: the colour says the twist'), ('C', 'C_Glowing_Body.png', 'C: the body itself glows'), ('D', 'D_Edge_And_Body.png', 'D: coloured edge and a light tint on the body')):
     scene(l, n).save(os.path.join(H, f))

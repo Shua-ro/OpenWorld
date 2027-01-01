@@ -1,10 +1,10 @@
 # Elite enemies (card 80)
 
 STATUS 2027-01-01: all picks are in, ready to build. Nothing built.
-Pictures (made by `mock.py`): `B_Colour_Per_Twist.png` (picked), `A_One_Gold.png` and `C_Glowing_Body.png` (not picked). The game's pictures are in `cut/` (made by `art.py`).
+Pictures (made by `mock.py`): `D_Edge_And_Body.png` (picked; at its right edge two red slimes, to see that their own colour stays readable). `A_One_Gold.png`, `B_Colour_Per_Twist.png` and `C_Glowing_Body.png` were not picked. The game's pictures are in `cut/` (made by `art.py`).
 
 ## Decided by the user, 2027-01-01
-- Look B: the colour says the twist. Green = fast, orange = explodes, pale blue = shielded.
+- Look D, B and C together: a coloured edge and light on the floor, and a light tint on the body, weak enough that a slime's own colour (its element) still shows. Green = fast, orange = explodes, pale blue = shielded. (Picked last, after B in the chat and C on the dashboard.)
 - 1 enemy in 60 is an elite: about 4 in each dungeon, 1 on the road.
 - Loot: always one E stone on top of the enemy's normal loot, and in 5% also a D stone.
 - Shield: a bubble that breaks after 5 hits. Every hit counts as one, strong or weak. Once broken it stays broken.
@@ -69,6 +69,7 @@ One component, added by `MakeElite`. Everything is made in `Start`, so after `Hi
 
 **The glow, for all three**
 - Edge: 4 SpriteRenderers "Edge", material `flat`, the twist's colour, one game pixel (1/32 tile in the world, so divide by the scale) left, right, up and down. Order = body - 1, same layer. In LateUpdate they copy the body's `sprite`, `flipX` and `enabled`. The body is the first SpriteRenderer that is not "Shadow" or "InTheDark".
+- Tint: one SpriteRenderer "Tint" exactly over the body, material `flat`, the twist's colour with alpha 0.25, order = body + 2 (`InTheDark` is + 1), same layer. It copies the body like the edges do. Do not change the body's own colour or material: `HitFeedback` puts those back after every flash.
 - Light on the floor: `Light_n`, material `glow`, the colour with alpha 0.3, middle at the body's feet, layer `FrontObjects` as in `DungeonLook.cs:155`. Over the floor, under every figure. NOT a child of the enemy: its `SortingGroup` (layer Players) would lift the light over the figures behind it. Parent = the enemy's parent; it follows in LateUpdate, is hidden in OnDisable, shown in OnEnable (`FarAsleep` switches far enemies off) and destroyed in OnDestroy.
 - Everything made here is scaled back to 1 (large slimes have scale 1.6), or its pixels are too big.
 
@@ -83,8 +84,8 @@ One component, added by `MakeElite`. Everything is made in `Start`, so after `Hi
 
 **Shield**
 - `health.Defence = (amount, element) => ...`: while the bubble holds, count one and return 0 (`TakeDamage` then returns false, so no damage, hop, crit or life steal). The fifth hit breaks it and does no damage itself. Then `Defence = null`.
-- Bubble: `Bubble_n`, material `plain` (`flat` would cut off the see-through middle), pale blue, order = body + 2 (`InTheDark` is + 1), a child of the enemy. Picture 1 whole, 2 after 2 hits, 3 after 4 hits.
-- Each hit: `PixelFx.Star` at the bubble's edge towards the hero, and `Sound.Steel`. Breaking: `SlimeSplash.Show` in three pale blues, and `Sound.StoneCut`. The blue edge and light stay, so it is still seen as an elite.
+- Bubble: `Bubble_n`, material `plain` (`flat` would cut off the see-through middle), pale blue, order = body + 3 (over the tint), a child of the enemy. Picture 1 whole, 2 after 2 hits, 3 after 4 hits.
+- Each hit: `PixelFx.Star` at the bubble's edge towards the hero, and `Sound.Steel`. Breaking: `SlimeSplash.Show` in three pale blues, and `Sound.StoneCut`. The blue edge, tint and light stay, so it is still seen as an elite.
 - `Enemy.Shielded`: true while it holds. `Tomes/BoltStep.cs:136` must not mark a shielded one as a sure kill.
 
 ## 4. Checks, tests, a tool
@@ -94,7 +95,7 @@ One component, added by `MakeElite`. Everything is made in `Start`, so after `Hi
 
 ## 5. Done when
 - All edit-mode tests pass, Check Content is clean, the Console is clean.
-- One short Play check on a test save, with the menu: a fast, an exploding and a shielded one in the Gulper dungeon, and one skeleton in the E Rank Gate. Picture of each, beside `B_Colour_Per_Twist.png`. One kill of each: loot, EXP, the burst.
+- One short Play check on a test save, with the menu: a fast, an exploding and a shielded one in the Gulper dungeon, and one skeleton in the E Rank Gate. Picture of each, beside `D_Edge_And_Body.png`. One kill of each: loot, EXP, the burst.
 - Updated: `ARCHITECTURE.md` (enemies; "How to add" an enemy: set `bodySize`, and a new way to walk or fight asks `enemy.WalkSpeed` and `enemy.TouchEvery`, not the data), `Loot_Proposal.md` (a row in Randomness: "Elite, 1 enemy in 60: 1 E stone, D stone 5%, on top of its own loot"), `Tools/Where/guide.txt`, card 80 in `Playtest_Cards.md`, and the untested rest in `.claude/skills/temper/CHECKLIST.md`.
 
 ## Do not touch
@@ -103,7 +104,7 @@ One component, added by `MakeElite`. Everything is made in `Start`, so after `Hi
 
 ## For the Temper checklist
 - Elites in the farm packs and at night (a large slime then has 2,188 life); out by town portal and back: the same elites, the dead ones stay away
-- Glow on grass by day and at night, at a torch, on a red and a green slime; a fast archer or mage that backs off; a shielded giant
+- Edge, tint and light on grass by day and at night, at a torch; are a red, a green and a blue slime still told apart under each tint; the pale hit flash under the tint; a fast archer or mage that backs off; a shielded giant
 - A burst beside a wall, in a doorway, in a crowd, two bursts in a row, while he dies, while he leaves the zone
 - Every tome, Whirlwind, Riposte and Bolt Step on a shield
 - Frame rate with a full screen of slimes and a fast elite
