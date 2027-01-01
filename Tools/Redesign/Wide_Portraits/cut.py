@@ -10,7 +10,7 @@ def rgb(c): return tuple(int(c.lstrip("#")[i:i+2],16) for i in(0,2,4)) if isinst
 SET=json.load(open("Tools/Redesign/Elda_Portraits/colours.json")); SET=[rgb(c) for c in (SET if isinstance(SET,list) else [c for v in SET.values() for c in (v if isinstance(v,list) and not isinstance(v[0],int) else [v])])]+[(54,91,96),(46,78,85)]  # the 44 of her close-ups and two teals for the jacket, which hardly shows there
 LAB=[(lab(c),c) for c in SET]
 CALM=.80  # the screen read makes colours stronger than they are; measured against the close-ups
-WEAK=("commanding",)  # read from a normal screenshot, whose colours are already right
+WEAK=()  # read from a normal screenshot, whose colours are already right
 def fixed(c,k=CALM):
     """The nearest colour of the set."""
     l=lab(c); l=(l[0],l[1]*k,l[2]*k); return min(LAB,key=lambda t:sum((u-v)**2*w for u,v,w in zip(t[0],l,(1,2,2))))[1]
@@ -34,6 +34,6 @@ if __name__=="__main__":
         x,y=30+i%5*380,70+i//5*410; text(page,(x+6,y-60),n.replace("_"," "),(240,230,210),k=3); portrait(page,x,y,w.crop((12,16,84,88)).resize((288,288),0),False,(47,73,123))
     page.save(os.path.join(H,"All_15_Wide.png"))
     scene=Image.open("Tools/Redesign/Pixel_Setup/town_day_B.png").convert("RGB").crop((0,1090,1920,2120)); wide=lambda p:Image.open(p).convert("RGBA").crop((12,16,84,88)).resize((288,288),0)
-    hero=wide("Tools/Redesign/Hero_Cape/cut/Wide_half_smile.png"); L=[("unimpressed","What are you staring at?"),("commanding","Do not touch anything."),("armour_dry","That strap is held on by hope.")]; o=Image.new("RGB",(1920,3*350-10),(20,18,24))
+    hero=Image.open("Tools/Redesign/Hero_Cape/cut/approved/half_smile.png").convert("RGBA").resize((288,288),0); L=[("sad","I should have told you."),("commanding","Do not touch anything."),("armour_dry","That strap is held on by hope.")]; o=Image.new("RGB",(1920,3*350-10),(20,18,24))
     for i,(n,l) in enumerate(L): w=Image.new("RGB",(1920,1080)); w.paste(scene,(0,0)); o.paste(box(w,"Elda",l,wide(os.path.join(H,"cut",f"Elda_wide_{n}.png")),other=hero).crop((0,690,1920,1030)),(0,i*350))
     o.save(os.path.join(H,"In_The_Box.png"))
