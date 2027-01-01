@@ -12,6 +12,8 @@ Elda is 64x78 drawn pixels, the hero about 72x82. Both are shown at 4 screen pix
 ## How it was made
 Google Flow, academic account, own project "Jan 01 - 23:43", Nano Banana 2.1, first try, 0 credits. Nano Banana 3 was at its usage limit. Two pictures were attached: her portrait from `Npc/Elda/Elda_Expressions.png` (unimpressed) and the wide hero. The prompt is under the picture in Flow. It drew both people on one sheet so that they get the same size; the hero on it (`source/Flow_1_Hero_screen.png`, calm face) was only for that and is not used.
 
+**Next pictures: use the shuaaroramirez account in Flow** (user, 2027-01-01), the one the cape chat uses. This test was already drawn in the academic one.
+
 **Read from the screen: a preview.** For final art download it from Flow (ask the user first) and cut it again; measure the grid again too.
 
 ## If the answer is "both wide"
