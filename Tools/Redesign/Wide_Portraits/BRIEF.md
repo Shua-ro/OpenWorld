@@ -64,7 +64,7 @@ Asked by the user (2027-01-02, through the Orchestrator): "we need a tweak on th
 User (2027-01-02, through the Orchestrator): "make him a wide hoodie version". For talks BEFORE the armour scene; after it his cape set stays (`../Hero_Cape/final/`).
 
 - `cut/hoodie/<name>.png`: 16 faces, 96x96, shown at 3 screen pixels. `Hoodie_All_16.png`: all. `Hoodie_In_The_Box.png`: in the talk box with Elda, Bram, Tilly and Bertram (lines made up). Made by `hoodie_wide.py`.
-- His approved close-ups (`../Hero_Portraits/final_B/`) lie on top unchanged: 0 changed pixels in 15. **`scared` is the exception:** face, hair and neck are unchanged, but his old hood stood higher than on the body and stuck out, so the cloth beside face and neck comes from the drawing.
+- His approved close-ups (`../Hero_Portraits/final_B/`) lie on top unchanged: 0 changed pixels in 14. Two exceptions. **`confused`:** the close-up looks annoyed; on the cape set the user had it made clueless, and noticed the old one here ("i believe the confused face got changed?"). So eyes, brows and mouth come from `../Hero_Cape/final/Swordsman_Wide_confused.png`, the rest is the close-up (`Hoodie_Confused.png`: before, now, cape). **`scared`:** face, hair and neck are unchanged, but his old hood stood higher than on the body and stuck out, so the cloth beside face and neck comes from the drawing.
 - Five bodies (`source/body_hoodie/`), head and body face the same way:
 
 | Body | Faces |
