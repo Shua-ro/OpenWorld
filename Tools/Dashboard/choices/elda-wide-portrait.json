@@ -1,8 +1,0 @@
-{
-  "question": "Should Elda get wide portraits too?",
-  "chat": "Wide Elda test (card 102)",
-  "options": [
-    {"label": "Both wide", "file": "Tools/Redesign/Wide_Portraits/Both_Wide.png"},
-    {"label": "Only the hero wide", "file": "Tools/Redesign/Wide_Portraits/Only_Hero_Wide.png"}
-  ]
-}
