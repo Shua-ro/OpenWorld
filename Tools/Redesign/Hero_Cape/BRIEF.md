@@ -1,6 +1,6 @@
 # The hero's armour and large cape (card 102): design, NOT READY TO BUILD
 
-**State 2027-01-01: cape type B (wrapped cloak) PICKED by the user ("this type of cape"), picture `source/Flow_1_Cape_B.webp`. The armour in it is REFUSED ("but why isnt he wearing armour?"): it looks like normal clothes.** Both new armours are drawn on the same man and cloak, `Armour_1_and_2.png`. **Armour 2, the steel chest, PICKED by the user 2027-01-01 ("Steel chest").** Don't build from this yet.
+**State 2027-01-01: cape type B (wrapped cloak) PICKED by the user ("this type of cape"), picture `source/Flow_1_Cape_B.webp`. The armour in it is REFUSED ("but why isnt he wearing armour?"): it looks like normal clothes.** Both new armours are drawn on the same man and cloak, `Armour_1_and_2.png`. **Armour 2, the steel chest, PICKED by the user 2027-01-01 ("Steel chest").** **Wide portraits PICKED ("Yes, draw them", 2027-01-01); all 16 faces are drawn, see "The 16 wide faces".** Don't build from this yet.
 
 Flow: made in the user's shuaaroramirez account, project "Jan 01 - 16:45" (the user chose it), 0 credits. The academic account was refused ("unusual activity", then a usage limit). Don't change Flow's page with scripts. Armour 1 is an edit of armour 2, so both are in one picture's history. The files in `source/` named `_screen` were read from the screen at small size: good for choosing, not for cutting sprites.
 
@@ -49,16 +49,27 @@ Start of both:
 - **1. Plated leather:** The vest becomes a thick, stiff armoured vest of hardened black leather, covered with rows of overlapping dark steel plates held by small rivets, with a raised stiff collar, thick edges, and strong side straps with steel buckles. The trousers get hardened leather plates with steel rims strapped over the thighs and knees.
 - **2. Steel chest:** The vest becomes a fitted breastplate of dull dark steel in three smooth overlapping pieces, worn over a thick black leather vest whose edge shows at the neck, arms and waist, held by leather straps with steel buckles, with short overlapping steel strips over the hips. The trousers get smooth dark steel plates strapped over the thighs and knees.
 
-## Portrait and small figure (drawn 2027-01-01, not approved yet)
+## Portrait and small figure (drawn 2027-01-01; the wider portrait is picked, the small figure is not approved yet)
 Same Flow project, 0 credits. Previews: `Portrait_In_The_Box.png`, `Small_Figure.png`, made by `preview.py`; the cut pictures are in `cut/`. **These are previews read from the screen. For the final art, download the pictures from Flow (ask the user first) and cut them again.**
 
 - **Portrait 1, close** (`source/Flow_4_Close_Cape_screen.png`): the four faces of today's sheet, unchanged, with cloak in place of hoodie. Same frame and pixel size as today (48 drawn pixels). Little of the cape shows. `serious`, `deadpan`, `half_smile` and `resolute` are there; 12 faces are missing.
-- **Portrait 2, wider** (`source/Flow_5_Bust_Cape_screen.png`, suggested): down to the chest, the whole cloak and some steel show. Only `serious` (my mouse pointer is in that screen read) and `half_smile`; 14 faces are missing. It has about 72 drawn pixels across, finer than today's 48, so the two do not match in pixel size. Ask Flow for 48 if this one is picked, and look whether the face still reads.
+- **Portrait 2, wider, PICKED** (`source/Flow_5_Bust_Cape_screen.png`, the first try; the real set is below): down to the chest, the whole cloak and some steel show. Keep `cut/Wide_serious.png` and `cut/Wide_half_smile.png`: `../Wide_Portraits/preview.py` reads them.
 - **Small figure** (`source/Flow_6_Small_Figure_screen.png`): front, side, back at his real size, 38 pixels high without the shadow. The cloak is about as wide as his hair.
 
 Measure the final cut with `../Style_Critic/measure.py`; limits for a person are in `../Art_Rule/README.md`.
 
 Prompts of these three: in Flow, under each picture.
+
+### The 16 wide faces (drawn 2027-01-01, not approved yet)
+`Wide_Faces.png` shows all. Cut pictures, 96x96 with a clear background: `cut/wide/<name>.png`, same names as today's set. Made by `wide.py` from `source/Wide_*.png`.
+
+- Flow, same project, Nano Banana 3, 0 credits. First one sheet with `serious` and `deadpan` ("Redrawing man portraits side by ..."), then seven sheets made from it, where only the face changes. Cloak, hair and steel are the same on all 16, so nothing jumps when his face changes. In the sheets the right portrait stands 303 screen pixels from the left one.
+- `scared` (blue skin) and `frozen_smile` (pale skin) follow the approved close-ups.
+- **Open: how large to show them** (dashboard: `hero-wide-size`). The same pictures, no new drawing:
+  1. `Size_1.png`: all 96 pixels, 3 screen pixels each at 1080p. Whole cape and steel; his face is smaller than in the first wide picture, and his pixels are finer than Elda's.
+  2. `Size_2.png` (suggested): the part (14,0) to (86,72), 4 screen pixels each, the same as Elda's wide picture. The face reads better; the steel and the tips of the shoulders are cut off.
+- The size of one drawn pixel is ASSUMED (99 rows, as asked in the prompt); the screen read is too small to measure it (`pitch.py` gives no clear answer). Measure it on the download, and take today's colours then: the screen read is duller and has green specks at the edges.
+- `half_smile` and `awkward` differ little at this size, `shocked` and `stunned` mostly in the mouth.
 
 ## Items and outfit (user, 2027-01-01, through the Orchestrator: "Yes, both")
 The vest, trousers and cape are real items with stats, in this design, AND the scene switches his figure to the new look. The look is a story outfit (`HeroOutfits`, one more `Outfit` with the scene's flag, built by `HeroOutfitBuilder`): it does not follow what he has equipped, so taking the vest off does not change the figure.
@@ -89,8 +100,8 @@ Today the worn leather set (F Rank) gives 4% vest, 3% trousers, 2% cap. These ar
 - `RankStory.WearsArmour` looks at the Chest slot: the new vest counts, which is right.
 
 ## Next
-1. The user picks the portrait (dashboard: `hero-cape-portrait`) and says yes or no to the small figure, the icons and the stats.
-2. Draw the missing faces in the picked frame, a few per sheet, each time attached to the picked picture.
+1. The user picks the size of the wide portraits (dashboard: `hero-wide-size`) and says yes or no to the 16 faces, the small figure, the icons and the stats.
+2. Elda's wide faces are another job: `../Wide_Portraits/BRIEF.md`. Use the same size for both.
 3. All movements of the small figure. `Body_Boots.png` has 17 columns and 4 rows (idle, walk, swing) and there is a drinking sheet; only three standing views exist with the cloak. `HeroOutfits` needs every one of his pictures in the new look, cut the same. The cloak must stay clear of the sword arm.
 4. Classic portraits: not answered whether they get the cape too.
 5. Ask the user for the downloads from Flow and cut everything again. Then write the build steps here.
