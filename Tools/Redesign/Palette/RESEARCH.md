@@ -22,7 +22,7 @@
 
 ## The test (`research_day.png`, `research_evening.png`, `research_boss.png`)
 - **Resurrect 64 as a filter:** 36-46 colours, but pink paving, green spots under the lamp, a greenish face, and Old Gulper melts into the floor. Rejected.
-- **One pixel size alone:** small change in a still picture; the lamp light stays smooth. The hero's eyes break, because he is drawn at 48 and the world at 32: he needs a proper redraw or another base size (card 86).
+- **One pixel size alone:** small change in a still picture; the lamp light stays smooth. (Corrected: the hero's broken eyes in these test pictures came from my sampling, one pixel off. In the game he has the same pixel size as the town.)
 - Endesga 32 was not tested. It has half the colours, so the same fault is likely.
 
 ## Direction that should work
@@ -32,4 +32,4 @@
 4. **Outliers** redone in the palette.
 
 Needs card 86 (one pixel size) with it. "Pictures moving" may also come from the motion (the hero is a cut-out puppet): cards 86 and 88. Stills cannot show that; not checked here.
-Steps 1 to 4 are a conclusion, not yet shown in a picture.
+Shown since then in `A_soft.png`, `B_strong.png`, `C_day_strong_night_soft.png`; how to build: `BRIEF.md`.
