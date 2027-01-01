@@ -238,6 +238,34 @@ def month_start(now):
     if m > now: m = (m.replace(day=1) - timedelta(days=1)).replace(day=25)
     return m
 
+PARSED = {}  # log path -> (its time and size when read, what it held); the --watch loop re-reads only changed logs
+
+def read_log(f, main):
+    """One log file: its title, the last reply (time, context size) and every reply's usage."""
+    st = os.stat(f)
+    stamp = st.st_mtime_ns, st.st_size
+    if f in PARSED and PARSED[f][0] == stamp: return PARSED[f][1]
+    title, last, size, msgs = '', None, 0, {}
+    with open(f, encoding='utf-8', errors='replace') as fh:
+        for line in fh:
+            if '"usage"' not in line and 'itle"' not in line: continue
+            try: d = json.loads(line)
+            except ValueError: continue
+            if not isinstance(d, dict): continue
+            title = d.get('customTitle') or d.get('aiTitle') or title
+            m = d.get('message')
+            u = m.get('usage') if isinstance(m, dict) else None
+            if not u or not d.get('timestamp') or m.get('model') == '<synthetic>': continue
+            t = datetime.fromisoformat(d['timestamp'].replace('Z', '+00:00'))
+            i, o = u.get('input_tokens', 0), u.get('output_tokens', 0)
+            r, n = u.get('cache_read_input_tokens', 0), u.get('cache_creation_input_tokens', 0)
+            h = (u.get('cache_creation') or {}).get('ephemeral_1h_input_tokens', 0)
+            if main and not d.get('isSidechain') and (not last or t >= last): last, size = t, i + r + n + o
+            w = next((v for k, v in WEIGHT.items() if k in (m.get('model') or '')), 1.0)
+            msgs[m.get('id')] = t, i + o + r + n, w * (i + 1.25 * (n - h) + 2 * h + .05 * r + 5 * o)
+    PARSED[f] = stamp, (title, last, size, msgs)
+    return PARSED[f][1]
+
 def chats():
     now = datetime.now(timezone.utc)
     end = RESET + timedelta(weeks=-(-(now - RESET) // timedelta(weeks=1)))
@@ -249,27 +277,10 @@ def chats():
         parts = os.path.relpath(f, LOGS).split(os.sep)
         key = (parts[0], parts[1].removesuffix('.jsonl'))  # a subagent's log counts for its chat
         c = out.setdefault(key, {'title': '', 'last': None, 'size': 0, 'msgs': {}})
-        main, title = len(parts) == 2, ''
-        with open(f, encoding='utf-8', errors='replace') as fh:
-            for line in fh:
-                if '"usage"' not in line and 'itle"' not in line: continue
-                try: d = json.loads(line)
-                except ValueError: continue
-                if not isinstance(d, dict): continue
-                title = d.get('customTitle') or d.get('aiTitle') or title
-                m = d.get('message')
-                u = m.get('usage') if isinstance(m, dict) else None
-                if not u or not d.get('timestamp') or m.get('model') == '<synthetic>': continue
-                t = datetime.fromisoformat(d['timestamp'].replace('Z', '+00:00'))
-                i, o = u.get('input_tokens', 0), u.get('output_tokens', 0)
-                r, n = u.get('cache_read_input_tokens', 0), u.get('cache_creation_input_tokens', 0)
-                h = (u.get('cache_creation') or {}).get('ephemeral_1h_input_tokens', 0)
-                if main and not d.get('isSidechain') and (not c['last'] or t >= c['last']):
-                    c['last'], c['size'] = t, i + r + n + o
-                if since <= t:
-                    w = next((v for k, v in WEIGHT.items() if k in (m.get('model') or '')), 1.0)
-                    c['msgs'][m.get('id')] = t, i + o + r + n, w * (i + 1.25 * (n - h) + 2 * h + .05 * r + 5 * o)
-        if main: c['title'] = title
+        main = len(parts) == 2
+        title, last, size, msgs = read_log(f, main)
+        c['msgs'].update((i, m) for i, m in msgs.items() if since <= m[0])
+        if main: c['title'], c['last'], c['size'] = title, last, size
     LOCAL.clear()
     LOCAL.update(out)
     merge_imports(out)
