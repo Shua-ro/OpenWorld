@@ -39,6 +39,11 @@ public static class EldaArtBuilder
     const string CloseSource = "Tools/Redesign/Hero_Portraits/final_B/Swordsman_Close_Faces.png", ClosePath = HeroArt + "Swordsman_Close_Faces.png";
     static readonly string[] CloseFaces = { "serious", "deadpan", "half_smile", "resolute", "puzzled", "wonder", "uneasy", "sorrow",
                                             "shocked", "awkward", "tired", "stunned", "confused", "scared", "proud", "frozen_smile" };
+    // Hers (card 93), the same cells in this order, the last one empty. For the talks only: never in AllFaces,
+    // the shop window and the Bonds page are built from that.
+    const string EldaCloseSource = "Tools/Redesign/Elda_Portraits/final/Elda_Close_Faces.png", EldaClosePath = Art + "Elda_Close_Faces.png";
+    static readonly string[] EldaCloseFaces = { "polite_smile", "unimpressed", "commanding", "determined", "sad", "cold", "anxious", "sweet_smile",
+                                                "hidden_shadow", "hidden_tears", "hidden_back", "armour_quiet", "armour_dry", "armour_smile", "armour_glare" };
     // In the sheet's order: four on top, four below.
     static readonly string[] HeroFaces = { "serious", "shocked", "confused", "awkward_laugh", "frozen_smile", "resolute", "soft_smile", "afraid" };
     // The 12 of the calm Elda and his (Tools/Redesign/rig/faces_12.py), six and six; the names go by the tables in Elda_Portrait_Handoff.md.
@@ -188,20 +193,31 @@ public static class EldaArtBuilder
         Debug.Log("[Faces] Hero faces installed.");
     }
 
-    /// <summary>One asset per person with all their faces, for the talks. New faces: cut them, add their picture to AllFaces, run this.</summary>
+    [MenuItem("Tools/OpenWorld/Build Elda Close Faces")]
+    static void BuildEldaCloseFaces()
+    {
+        File.Copy(EldaCloseSource, EldaClosePath, true);
+        Slice(EldaClosePath, EldaCloseFaces.Select((f, i) => ("Elda_" + f, new Rect(i % 4 * 96, (3 - i / 4) * 96, 96, 96))).ToList(), SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+        RefreshTalkFaces();
+        Debug.Log("[Faces] Elda's close-up faces installed.");
+    }
+
+    /// <summary>One asset per person with all their faces, for the talks. New faces: cut them, add their picture to AllFaces, run this.
+    /// Elda's close-ups are the exception: they take the place of her old faces of the same name here only, and the old ones become her classic set.</summary>
     [MenuItem("Tools/OpenWorld/Refresh Talk Faces")]
     public static void RefreshTalkFaces()
     {
         Directory.CreateDirectory(TalkFacesFolder);
         AssetDatabase.Refresh();
         var classic = new[] { HeroPath, Hero12 }.Concat(HeroOnes.Select(HeroOne)).SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToArray();
+        var close = AssetDatabase.LoadAllAssetsAtPath(EldaClosePath).OfType<Sprite>().ToDictionary(s => s.name); // empty until they are cut
         foreach (var person in AllFaces().Values.GroupBy(f => f.name.Split('_')[0]))
         {
             string path = TalkFacesFolder + person.Key + ".asset";
             var file = AssetDatabase.LoadAssetAtPath<TalkFaces>(path);
             if (file == null) { file = ScriptableObject.CreateInstance<TalkFaces>(); AssetDatabase.CreateAsset(file, path); }
-            file.faces = person.OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray();
-            file.classic = classic.Where(f => f.name.Split('_')[0] == person.Key).OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray();
+            file.faces = person.Select(f => close.TryGetValue(f.name, out var c) ? c : f).OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray();
+            file.classic = classic.Where(f => f.name.Split('_')[0] == person.Key).Concat(person.Where(f => close.ContainsKey(f.name))).OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray();
             EditorUtility.SetDirty(file);
         }
         AssetDatabase.SaveAssets();
