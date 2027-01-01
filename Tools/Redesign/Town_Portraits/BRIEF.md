@@ -1,6 +1,6 @@
 # Close-up portraits for Bertram, Bram, Tilly and the innkeeper in the talks (card 97): build brief
 
-User, 2027-01-01: "also do for other portraits, like blacksmith since we can talk to him, bram, tilly, shopinkeeper". Bertram is the blacksmith. **Drawn, waiting for the user's yes: build only after it.** Build after card 93 (Elda), it uses her code. Read the memory note `unity-automation` first. One Unity user at a time. Commit, no push.
+User, 2027-01-01: "also do for other portraits, like blacksmith since we can talk to him, bram, tilly, shopinkeeper". Bertram is the blacksmith. **All 15 faces are drawn and approved (user, 2027-01-01: "Yes, all right"): build them.** Build after card 93 (Elda), it uses her code. Read the memory note `unity-automation` first. One Unity user at a time. Commit, no push.
 
 ## The pictures
 One file per person in `final/`, cells of 96x96, 4 columns, no gaps, 48x48 drawn pixels per face (2x2 each). One by one in `faces/`. In the talk box: `In_The_Box.png`.
