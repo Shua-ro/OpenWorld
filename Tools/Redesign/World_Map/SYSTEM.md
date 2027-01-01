@@ -6,7 +6,7 @@ User, 2027-01-02: "finalize the system first". The map art waits until the syste
 
 From the card: the clerk opens the map near Ashford, fog covers locked regions, gates are icons, a click shows the details, then enter or not.
 
-1. **New gates keep appearing** (user, 2027-01-02: "New ones appear"). About three are open near Ashford at a time. A cleared one closes for good; a new one opens somewhere else a day or so later. Built from a few dungeon layouts with changing enemies, boss and rank. Handmade story gates among them: not chosen, possible later.
+1. **Both: new gates keep appearing, and now and then there is a handmade story gate** (user's pick, 2027-01-02). About three are open near Ashford at a time. A cleared one closes for good; a new one opens somewhere else a day or so later. Built from a few dungeon layouts with changing enemies, boss and rank. A story gate has its own place, name and boss.
 
 ## Already true in the game and the scripts
 
