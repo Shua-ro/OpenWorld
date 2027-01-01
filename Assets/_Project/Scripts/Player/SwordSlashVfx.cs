@@ -12,7 +12,7 @@ using UnityEngine;
 /// </summary>
 public class SwordSlashVfx
 {
-    const int Size = 64;          // texture size in pixels (2 units at 32 PPU)
+    readonly int Size; // texture size in pixels (64 = 2 units at 32 PPU)
     const float PixelsPerUnit = 32f;
 
     // Shape, in pixels / degrees.
@@ -22,7 +22,7 @@ public class SwordSlashVfx
 
     readonly SpriteRenderer renderer;
     readonly Texture2D texture;
-    readonly Color32[] pixels = new Color32[Size * Size];
+    readonly Color32[] pixels;
 
     float duration, elapsed;
     bool playing, reverse;
@@ -30,8 +30,10 @@ public class SwordSlashVfx
     float radius, width; // of the slash being shown
     Color32 body, rim, inner, highlight;
 
-    public SwordSlashVfx(Transform owner, SpriteRenderer ownerRenderer)
+    public SwordSlashVfx(Transform owner, SpriteRenderer ownerRenderer, int size = 64)
     {
+        Size = size;
+        pixels = new Color32[size * size];
         texture = new Texture2D(Size, Size, TextureFormat.RGBA32, false)
         {
             filterMode = FilterMode.Point,

@@ -28,9 +28,10 @@ public class BasicAttack : MonoBehaviour
     {
         get
         {
-            var tome = Tome;
             var caster = SkillCaster.Instance;
-            return tome != null && caster != null && caster.Movement.HasWeapon && caster.SecondsLeft(tome) <= 0f ? tome : null;
+            if (Tome == null || caster == null || !caster.Movement.HasWeapon) return null;
+            var own = caster.Own(Item);
+            return own.Holds || caster.SecondsLeft(own) <= 0f && own.CanStart ? own : null;
         }
     }
 

@@ -111,6 +111,7 @@ public class CharacterStatsView : MonoBehaviour
         combat = PlayerCombatStats.Instance;
         if (stats != null) stats.Changed += Redraw;
         if (combat != null) combat.StatsChanged += Redraw;
+        if (BasicAttack.Instance != null) BasicAttack.Instance.Slots.SlotChanged += SpotChanged;
         Redraw();
     }
 
@@ -118,10 +119,13 @@ public class CharacterStatsView : MonoBehaviour
     {
         if (stats != null) stats.Changed -= Redraw;
         if (combat != null) combat.StatsChanged -= Redraw;
+        if (BasicAttack.Instance != null) BasicAttack.Instance.Slots.SlotChanged -= SpotChanged;
         hovered = -1;
         explained = null;
         breakdown.gameObject.SetActive(false);
     }
+
+    void SpotChanged(int slot) => Redraw();
 
     /// <summary>The pointer or focus entered (or left) a + button.</summary>
     public void Preview(int attribute, bool on)
@@ -214,7 +218,9 @@ public class CharacterStatsView : MonoBehaviour
                 if (stats.SwingPower != 1f) lines.Add(("Sword swing", $"x{stats.SwingPower:0.#}"));
                 if (str > 0) lines.Add(($"Strength {str}", "+" + Percent(PlayerStats.StrDamage * str)));
                 if (stats.Gear.damage > 0f) lines.Add(("Gear", $"+{Mathf.RoundToInt(stats.Gear.damage * 100f)}%"));
-                Element hit = stats.HitElement(stats.Gear);
+                if (PlayerStats.Cutting != null && Support.PowerOf(BasicAttack.Item) != 1f)
+                    lines.Add((PlayerStats.Cutting.label, $"x{Support.PowerOf(BasicAttack.Item):0.##}"));
+                Element hit = stats.BasicElement(stats.Gear);
                 if (hit != Element.Physical) lines.Add(($"{hit} gear", "+" + Percent(stats.Gear.Matching(hit))));
                 if (Tree(Mod.Damage) > 0f) lines.Add(("Skills", $"+{Mathf.RoundToInt(Tree(Mod.Damage) * 100f)}%"));
                 if (skills != null && skills.NormalHitFactor < 1f) lines.Add(("All In", "-10%"));

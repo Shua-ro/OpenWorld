@@ -16,7 +16,8 @@ public class ClearingScene : StoryScene, IClickable
 {
     public const string Awake_ = "Clearing_Awake", FirstSlime = "Clearing_FirstSlime", Slimes = "Clearing_Slimes", Done = "Clearing_Done", ScreenSeen = "Clearing_Screen", SwordId = "ArrivalSword";
     const string ScreenComes = "Clearing_ScreenComes"; // set before the slimes die, so older saves that are past them don't get the blue screen
-    const string Moved = "Tip_Move", Dashed = "Tip_Dash", Attacked = "Tip_Attack", Levelled = "Tip_Level", Skilled = "Tip_Skill";
+    const string Moved = "Tip_Move", Dashed = "Tip_Dash", Attacked = "Tip_Attack", Levelled = "Tip_Level", Skilled = "Tip_Skill", TomeTold = "Tip_Tome";
+    public const string TomeId = "ClearingTome";
 
     [Header("Night")]
     public Light2D sky;
@@ -40,6 +41,15 @@ public class ClearingScene : StoryScene, IClickable
     public SpriteRenderer rock;
     public Sprite rockEmpty;
     public EnemyGroup firstGroup, restGroup;
+
+    [Header("The tome the last slime drops")]
+    public ItemPickup tome; // switched off until then
+    const float TomeTipStays = 6f;
+    Item tomeItem; // kept: the object goes when it is picked up
+    Vector3 lastSlime;
+    bool slimeSeen;
+    float tomeToldAt = -1f;
+    static bool TomeTaken => Has("Taken_" + TomeId);
 
     [Header("The blue screen at level 2")]
     public LevelScreen levelScreen;
@@ -88,6 +98,7 @@ public class ClearingScene : StoryScene, IClickable
         // Saves from before this scene, when Elda was here.
         if (Has("SlimesCleared") || Has("Arrival_Done") || Has("Place_Village") || Has("Place_DGrade")) Finish();
         else if (Has("Played_Elda_Arrival")) StoryFlags.Set(Awake_);
+        if (tome != null) tomeItem = tome.item;
         if (!Has(Slimes)) StoryFlags.Set(ScreenComes);
         else if (!Has(ScreenComes)) StoryFlags.Set(ScreenSeen);
 
@@ -278,6 +289,7 @@ public class ClearingScene : StoryScene, IClickable
 
         BarTheWay();
         WakeSlimes();
+        DropTome();
         // Three slimes are exactly level 2; whatever happened to one of them, he must get there.
         var exp = Hero.Experience;
         if (Has(Slimes) && !Has(Done) && exp.currentLevel < 2) exp.AddExperience(Mathf.CeilToInt(exp.requiredExp - exp.currentExp));
@@ -339,6 +351,48 @@ public class ClearingScene : StoryScene, IClickable
     static void SetPart(Component part, bool asleep)
     {
         foreach (var c in part.GetComponents<Collider2D>()) c.enabled = !asleep;
+    }
+
+    // ------------------------------------------------------------ the tome
+
+    void DropTome()
+    {
+        if (tome == null || TomeTaken || Has(Done)) return;
+        if (!Has(Slimes))
+        {
+            foreach (var slime in GetComponentsInChildren<Health>()) // the one that is left when the others are gone
+                if (!slime.IsDead) { lastSlime = slime.transform.position; slimeSeen = true; }
+            return;
+        }
+        if (tome.gameObject.activeSelf) return;
+        if (slimeSeen) tome.transform.position = Landing();
+        tome.gameObject.SetActive(true); // after a load it just lies where the scene has it
+        if (slimeSeen) tome.HopFrom(lastSlime);
+    }
+
+    // 1 to 2 tiles from him on free ground, toward where the slime died.
+    Vector3 Landing()
+    {
+        Vector2 from = Hero.transform.position;
+        Vector2 way = (Vector2)lastSlime - from;
+        float first = way.sqrMagnitude > 0.01f ? Mathf.Atan2(way.y, way.x) * Mathf.Rad2Deg : -90f;
+        float far = Mathf.Clamp(way.magnitude, 1.2f, 1.8f);
+        for (int i = 0; i < 8; i++)
+        {
+            float a = (first + (i % 2 == 0 ? 1 : -1) * ((i + 1) / 2) * 45f) * Mathf.Deg2Rad;
+            Vector2 at = from + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * far;
+            if (Free(from, at)) return new Vector3(at.x, at.y, tome.transform.position.z);
+        }
+        return tome.transform.position;
+    }
+
+    static bool Free(Vector2 from, Vector2 at)
+    {
+        foreach (var hit in Physics2D.LinecastAll(from, at))
+            if (!hit.collider.isTrigger && !hit.collider.CompareTag("Player") && !hit.collider.CompareTag("Enemy")) return false;
+        foreach (var c in Physics2D.OverlapCircleAll(at, 0.3f))
+            if (!c.isTrigger && !c.CompareTag("Player") && !c.CompareTag("Enemy")) return false;
+        return true;
     }
 
     // ------------------------------------------------------------ level 2: the blue screen
@@ -447,6 +501,8 @@ public class ClearingScene : StoryScene, IClickable
             else if (!Has(Dashed)) TipBox.Show(new[] { GameInput.DashKey }, GameInput.DashWords);
             else TipBox.Hide();
         }
+        else if (tome != null && !TomeTaken && !Has(Done)) TipBox.Show(null, "Walk up to the book to pick it up");
+        else if (TomeTipRuns()) TipBox.Show(new[] { GameInput.AttackKey }, "Ember Cut is your attack now");
         else if (!Has(Levelled))
         {
             if (bag) TipBox.Show(null, "Spend your points, then close the window");
@@ -457,6 +513,26 @@ public class ClearingScene : StoryScene, IClickable
             if (tree) TipBox.Show(null, "Choose a skill, then close the skill tree");
             else TipBox.Show(new[] { GameInput.SkillsKey }, "Spend your skill point");
         }
+    }
+
+    // Until he has attacked once, or for a few seconds.
+    bool TomeTipRuns()
+    {
+        if (tomeItem == null || Has(TomeTold) || Has(Done)) return false;
+        if (tomeToldAt < 0f) tomeToldAt = Time.time;
+        bool spot = BasicAttack.Item != null && BasicAttack.Item.itemName == tomeItem.itemName;
+        bool attacked = GameInput.AttackPressed && !GamePause.IsPaused && Time.time - tomeToldAt > 0.5f;
+        if (spot && !attacked && Time.time - tomeToldAt < TomeTipStays) return true;
+        StoryFlags.Set(TomeTold);
+        return false;
+    }
+
+    // He can't leave without it.
+    void TakeTome()
+    {
+        if (tome == null || TomeTaken) return;
+        tome.gameObject.SetActive(true);
+        if (Hero.TryGetComponent(out PlayerInteractor hands)) hands.PickUp(tome, true);
     }
 
     // ------------------------------------------------------------ the warp stone
@@ -477,6 +553,7 @@ public class ClearingScene : StoryScene, IClickable
     {
         Running = true;
         TipBox.Hide();
+        TakeTome();
         GamePause.Request(this);
         if (Hero.Movement != null) Hero.Movement.Halt(false);
         yield return Say("Clearing_Stone");

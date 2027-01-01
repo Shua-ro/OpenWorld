@@ -82,9 +82,13 @@ public class PlayerMovement : MonoBehaviour
     readonly HashSet<Health> cutEnemies = new HashSet<Health>();
     bool IsSwinging => sword.IsSwinging;
     bool IsDashing => dashTimer > 0f;
+    Vector2 flashFrom, flashTo; // Bolt Step: he is carried there
+    float flashTime, flashAge;
+    System.Action flashArrived;
+    bool IsFlashing => flashArrived != null;
     bool IsKnockedBack => knockbackTimer > 0f;
     /// <summary>In the middle of a swing, a dash or being pushed.</summary>
-    public bool IsBusy => IsSwinging || IsDashing || IsKnockedBack;
+    public bool IsBusy => IsSwinging || IsDashing || IsKnockedBack || IsFlashing;
 
     // ------------------------------------------------------------------ setup
 
@@ -159,6 +163,17 @@ public class PlayerMovement : MonoBehaviour
         }
 
         sword.PhysicsStep();
+        if (IsFlashing)
+        {
+            flashAge += dt;
+            rb.linearVelocity = Vector2.zero;
+            rb.position = Vector2.Lerp(flashFrom, flashTo, flashAge / flashTime); // walls were asked before, enemies are passed
+            if (flashAge < flashTime) return;
+            var arrived = flashArrived;
+            flashArrived = null;
+            arrived();
+            return;
+        }
         if (IsKnockedBack)
         {
             knockbackTimer -= dt;
@@ -287,7 +302,7 @@ public class PlayerMovement : MonoBehaviour
 
     int DashCharges => PlayerSkills.Instance != null && PlayerSkills.Instance.Has(Power.TwinDash) ? 2 : 1;
 
-    bool CanDash() => !IsDashing && !IsKnockedBack && (dashCooldownTimer <= 0f || dashesUsed < DashCharges);
+    bool CanDash() => !IsDashing && !IsKnockedBack && !IsFlashing && (dashCooldownTimer <= 0f || dashesUsed < DashCharges);
 
     /// <summary>A dash that is always ready, this way whatever keys are down, and nothing can hurt him until it is over (<see cref="WaveLesson"/>).</summary>
     public void DashThrough(Vector2 way)
@@ -353,7 +368,30 @@ public class PlayerMovement : MonoBehaviour
     public bool Spinning { get; set; }
     /// <summary>From pressing a tome until its move is over. A hit hurts him then, but doesn't push him or stop the skill.</summary>
     public bool InSkill => sword.IsSkill || SkillCaster.Instance != null && !SkillCaster.Instance.IsFree;
-    public bool CanUseSkill => HasWeapon && !IsSwinging && !IsDashing && !IsKnockedBack;
+    public bool CanUseSkill => HasWeapon && !IsSwinging && !IsDashing && !IsKnockedBack && !IsFlashing;
+
+    /// <summary>Carried to that spot. Costs no dash and nothing of the dash happens; nothing hurts him on the way.</summary>
+    public void Flash(Vector2 to, float seconds, System.Action arrived)
+    {
+        attackBufferTimer = 0f;
+        mouseWalk.Struck();
+        flashFrom = rb.position;
+        flashTo = to;
+        flashTime = seconds;
+        flashAge = 0f;
+        flashArrived = arrived;
+        if (health != null) health.MakeInvulnerable(seconds + 0.1f);
+    }
+
+    public void StopFlash() => flashArrived = null;
+
+    /// <summary>A sword swing changed by a basic attack tome. False if he can't swing now.</summary>
+    public bool CutSwing(BasicCut cut)
+    {
+        if (!CanSwing()) return false;
+        StartSwing(cut: cut);
+        return true;
+    }
     /// <summary>A swing toward the mouse whose cut is <paramref name="strike"/>. A dash before the cut cancels it. Lunge: tiles he jumps forward with it.</summary>
     public bool SwingSkill(System.Action<Vector2> strike, float lunge = 0f)
     {
@@ -369,19 +407,19 @@ public class PlayerMovement : MonoBehaviour
     {
         var tome = BasicAttack.ReadyTome;
         if (tome == null) { if (CanSwing()) StartSwing(); return; }
-        if (!CanUseSkill || !sword.Rested || !SkillCaster.Instance.IsFree) return; // the buffer waits
+        if (tome.Holds || !CanUseSkill || !sword.Rested || !SkillCaster.Instance.IsFree) return; // the buffer waits
         attackBufferTimer = 0f;
         SkillCaster.Instance.Press(BasicAttack.Item, GameKey.Attack);
     }
 
-    bool CanSwing() => HasWeapon && !IsSwinging && !IsDashing && !IsKnockedBack && sword.Rested && SkillSpeed == 1f && !Spinning;
+    bool CanSwing() => HasWeapon && !IsSwinging && !IsDashing && !IsKnockedBack && !IsFlashing && sword.Rested && SkillSpeed == 1f && !Spinning;
 
-    void StartSwing(System.Action<Vector2> skill = null, float lunge = 0f)
+    void StartSwing(System.Action<Vector2> skill = null, float lunge = 0f, BasicCut cut = null)
     {
         attackBufferTimer = 0f;
         mouseWalk.Struck();
         Vector2 aim = sword.aimWithMouse ? DirectionToMouse() : lastDirection;
-        sword.Begin(aim == Vector2.zero ? lastDirection : aim, skill, lunge);
+        sword.Begin(aim == Vector2.zero ? lastDirection : aim, skill, lunge, cut);
     }
 
     Vector2 DirectionToMouse()
@@ -494,7 +532,7 @@ public class PlayerMovement : MonoBehaviour
     /// </summary>
     public void ApplyKnockback(Vector2 knockbackVelocity)
     {
-        if (IsDashing || InSkill || (health != null && health.IsDead)) return;
+        if (IsDashing || IsFlashing || InSkill || (health != null && health.IsDead)) return;
         if (IsSwinging) sword.End();
 
         rb.linearVelocity = knockbackVelocity;
@@ -510,6 +548,7 @@ public class PlayerMovement : MonoBehaviour
         anim.speed = normalAnimSpeed;
         knockbackTimer = dashTimer = dashCooldownTimer = 0f;
         sword.Rest();
+        StopFlash();
         attackBufferTimer = dashBufferTimer = 0f;
         dashesUsed = 0;
         sprinting = cutting = strikesOn = false;

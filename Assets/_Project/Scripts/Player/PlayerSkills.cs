@@ -334,6 +334,9 @@ public class PlayerSkills : MonoBehaviour
         return third;
     }
 
+    /// <summary>What the swing that runs is multiplied by (Third Strike).</summary>
+    public float SwingBonus => swingBonus;
+
     /// <summary>The sword touched an enemy. Once per swing: a knocked back enemy can leave the hitbox and come back.</summary>
     public void SwingHit(Health enemy)
     {

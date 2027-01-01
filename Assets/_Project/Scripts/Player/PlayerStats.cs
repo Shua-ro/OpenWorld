@@ -120,6 +120,14 @@ public class PlayerStats : MonoBehaviour
     /// <summary>The one damage type of every hit with this gear: the weapon's element, else the hero's, else physical.</summary>
     public Element HitElement(GearBonus gear) => gear.element != Element.Physical ? gear.element : element;
 
+    /// <summary>Does a line for this element do anything with this gear on: the sword's hits, or the tome's in the Basic attack spot.</summary>
+    public bool Counts(Element needs, GearBonus gear) => needs == HitElement(gear) || BasicAttack.Tome?.element == needs;
+
+    /// <summary>The tome in the Basic attack spot that changes the swing itself (Ember Cut). Null = the plain sword.</summary>
+    public static Tome Cutting => BasicAttack.Tome as EmberCut;
+    /// <summary>Of the basic attack's hits.</summary>
+    public Element BasicElement(GearBonus gear) => Cutting?.element ?? HitElement(gear);
+
     // Lines for another element than the hit's do nothing.
     float DamageMultiplier(int str, GearBonus gear, Element hit) =>
         1f + StrDamage * str + Tree(Mod.Damage) + gear.damage + gear.Matching(hit);
@@ -187,12 +195,18 @@ public class PlayerStats : MonoBehaviour
         var skills = PlayerSkills.Instance;
         float less = skills != null ? skills.DamageFactor : 1f;
         float normal = skills != null ? skills.NormalHitFactor : 1f;
-        float full = weaponDamage * DamageMultiplier(str, gear, HitElement(gear)) * less;
+        float slower = 1f;
+        float full = weaponDamage * DamageMultiplier(str, gear, BasicElement(gear)) * less;
+        if (Cutting != null)
+        {
+            full *= Support.PowerOf(BasicAttack.Item);
+            slower = Support.WaitOf(BasicAttack.Item);
+        }
         full *= SwingPower;
         s.damage = full * normal;
 
         float swing = movement != null ? movement.sword.SwingSeconds + movement.sword.swingRecovery : 0f;
-        if (swing > 0f) s.attacksPerSecond = s.attackSpeed / swing;
+        if (swing > 0f) s.attacksPerSecond = s.attackSpeed / swing / slower;
         s.damagePerSecond = full * s.attacksPerSecond * ((1f - s.crit) * normal + s.crit * s.critDamage);
         return s;
     }

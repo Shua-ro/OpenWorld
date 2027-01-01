@@ -59,11 +59,17 @@ public class PlayerInteractor : MonoBehaviour
     }
 
     // As many as fit; the rest stays on the ground. True if all of it went.
-    bool PickUp(ItemPickup pickup, bool silent = false)
+    public bool PickUp(ItemPickup pickup, bool silent = false)
     {
         var hotbar = HotbarManager.Instance;
         string refused = null;
         int before = pickup.count;
+        // A basic attack tome goes straight into its spot if that is empty.
+        if (pickup.count > 0 && Tome.Of(pickup.item) is { basic: true } && BasicAttack.Instance != null && BasicAttack.Item == null)
+        {
+            BasicAttack.Instance.Slots.Set(0, pickup.item, 1);
+            pickup.count--;
+        }
         while (pickup.count > 0 && refused == null)
         {
             if (hotbar.TooManyPotions(pickup.item)) refused = "You can carry " + HotbarManager.MaxPotions + " potions";

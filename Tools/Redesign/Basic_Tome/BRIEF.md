@@ -1,6 +1,6 @@
 # A tome that replaces the basic attack (card 78)
 
-STATUS 2027-01-01: all picks are in, ready to build. Nothing built. All numbers below are calculated from the code, none was played.
+STATUS 2027-01-01: built (card 78 in Check). All numbers below are calculated from the code, none was played.
 Pictures: `Concepts.png` (`mock.py`), `Icons.png` (`icons.py`).
 
 ## Decided by the user, 2027-01-01

@@ -17,6 +17,7 @@ public static class Trade
         new("Health Potion", 0, 10), // no more than he may carry: see TradeWindow
         new("TomeCrescentWave", 0, 400),
         new("TomeWhirlwind", 0, 400),
+        new("TomeBoltStep", 0, 400),
         new("SupportHeavy", 0, 800),
         new("SlimeCore", 5, 0),
         new("SwallowedIron", 50, 0),

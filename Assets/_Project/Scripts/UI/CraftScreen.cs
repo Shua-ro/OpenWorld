@@ -470,19 +470,22 @@ public class CraftScreen : MonoBehaviour, IScrollHandler
 
         // As in the tooltip: a line for another element than the hits have with this on does nothing.
         var stats = PlayerStats.Instance;
-        Element hit = stats != null ? stats.HitElement(equipment.BonusWith(picked)) : picked.Element;
+        GearBonus with = stats != null ? equipment.BonusWith(picked) : default;
         for (int i = 0; i < lines.Length; i++)
         {
             lines[i].root.SetActive(i < picked.Lines.Count);
-            if (i < picked.Lines.Count) ShowLine(lines[i], picked.Lines[i], i, hit);
+            if (i < picked.Lines.Count) {
+                Element? needs = Gear.Needs(picked.Lines[i].kind);
+                bool unused = needs != null && (stats != null ? !stats.Counts(needs.Value, with) : needs != picked.Element);
+                ShowLine(lines[i], picked.Lines[i], i, unused);
+            }
         }
         ShowLower();
     }
 
-    void ShowLine(LineRow to, ItemLine line, int index, Element hit)
+    void ShowLine(LineRow to, ItemLine line, int index, bool unused)
     {
-        Element? needs = Gear.Needs(line.kind);
-        bool unused = needs != null && needs != hit, perfect = line.strength == LineStrength.Perfect;
+        bool perfect = line.strength == LineStrength.Perfect;
         Color32 color = unused ? Off : RarityLook.OnPaper(perfect ? Rarity.Rare : Rarity.Magic);
         to.words.text = Gear.Words(line);
         to.words.color = color;

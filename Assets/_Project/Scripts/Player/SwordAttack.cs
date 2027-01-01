@@ -28,7 +28,8 @@ public class SwordAttack
     Rigidbody2D rb;
     Animator anim;
     Collider2D swordCollider;
-    SwordSlashVfx slashVfx;
+    SwordSlashVfx slashVfx, cutVfx, shownVfx; // the sword's, a basic attack tome's, and the one showing
+    BasicCut cut; // this swing is a basic attack tome's
     float normalAnimSpeed = 1f;
 
     float swingRecoveryTimer;
@@ -65,13 +66,15 @@ public class SwordAttack
     public void Ready()
     {
         slashVfx = new SwordSlashVfx(hero.transform, hero.GetComponent<SpriteRenderer>());
+        cutVfx = new SwordSlashVfx(hero.transform, hero.GetComponent<SpriteRenderer>(), 96) { outerRadius = 44f, thickness = 15f, arcDegrees = 160f };
         SetHitboxEnabled(false);
     }
 
     /// <summary>Faces the aim (the body uses the nearest of 4 directions) and keeps facing there for the whole swing.
     /// skill: called at the cut instead of the sword's own hit. lunge: tiles he jumps forward with it.</summary>
-    public void Begin(Vector2 aim, Action<Vector2> skill, float lunge)
+    public void Begin(Vector2 aim, Action<Vector2> skill, float lunge, BasicCut basic = null)
     {
+        cut = basic;
         skillStrike = skill;
         skillLunge = lunge;
         hero.Face(aim);
@@ -79,6 +82,7 @@ public class SwordAttack
         // Pictures and hitbox go by our own three times, sped up by attack speed, not by the clip's.
         swingState = Animator.StringToHash("Sword_Swing_" + hero.Looks);
         swingSpeed = PlayerStats.Instance != null ? PlayerStats.Instance.AttackSpeed : 1f;
+        if (cut != null) swingSpeed /= cut.slower;
         swingAim = aim.normalized;
         swingAge = 0f;
         swingPicture = -1;
@@ -116,7 +120,7 @@ public class SwordAttack
         return true;
     }
 
-    public void TickSlash(float dt) => slashVfx?.Tick(dt);
+    public void TickSlash(float dt) { slashVfx?.Tick(dt); cutVfx?.Tick(dt); }
 
     /// <summary>The next swing may start at once.</summary>
     public void Rest() => swingRecoveryTimer = 0f;
@@ -136,13 +140,39 @@ public class SwordAttack
             skillStrike(swingAim);
             return;
         }
+        if (cut != null) { Cut(); return; }
         SetHitboxEnabled(true);
 
         // The slash effect and hitbox point at the exact aim angle.
         bool heavy = PlayerSkills.Instance != null && PlayerSkills.Instance.StartSwing();
         Sfx.Play(heavy ? Sound.HeavySwing : Sound.Swing);
         float shown = swingWindUp > 0f ? swingHit + SlashStays : SwingSeconds;
+        shownVfx = slashVfx;
         slashVfx?.Play(swingAim, CurrentSlashColor(), shown / swingSpeed, heavy);
+    }
+
+    static readonly Color32[] CutSparks = { new(255, 210, 120, 255), new(238, 110, 32, 255), new(190, 60, 20, 255) };
+
+    // A basic attack tome: everything in the arc is hit once, the sword's own hitbox stays off.
+    void Cut()
+    {
+        hitSteps = 1; // nothing to wait for
+        var skills = PlayerSkills.Instance;
+        bool heavy = skills != null && skills.StartSwing();
+        Sfx.Play(heavy ? Sound.HeavySwing : Sound.Swing);
+        shownVfx = cutVfx;
+        cutVfx.Play(swingAim, cut.color, (swingHit + SlashStays) / swingSpeed, heavy);
+
+        var caster = SkillCaster.Instance;
+        if (caster == null) return;
+        caster.HitAround(cut.reach, cut.times * (skills != null ? skills.SwingBonus : 1f), swingAim, cut.halfAngle, 1f, 0.8f, cut.element);
+        float middle = Mathf.Atan2(swingAim.y, swingAim.x);
+        for (int i = 0; i < 6; i++)
+        {
+            float a = middle + UnityEngine.Random.Range(-cut.halfAngle, cut.halfAngle) * Mathf.Deg2Rad;
+            caster.Fx.Sparks(caster.Middle + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * 1.3f, 1, 2f, 0.3f, CutSparks);
+        }
+        caster.Fx.Flash(caster.Middle + swingAim * 0.6f, new Color(1f, 0.6f, 0.25f), 3f, 0.7f, 0.12f);
     }
 
     const float SlashStays = 0.06f;  // the slash fades out after the cut
@@ -200,12 +230,14 @@ public class SwordAttack
     {
         swingAge = -1f;
         skillStrike = null;
+        cut = null;
         struck = false;
         stepLeft = 0f;
         swingRecoveryTimer = swingRecovery / swingSpeed;
         anim.speed = normalAnimSpeed; // never leave walking sped up
         SetHitboxEnabled(false); // safety: never leave the hitbox on
         slashVfx?.Stop();
+        cutVfx?.Stop();
         hero.NewPose();          // UpdateAnimator picks the right walk/idle pose this frame
     }
 
@@ -213,7 +245,7 @@ public class SwordAttack
     public float SwingSeconds => swingWindUp + swingHit + swingFollowThrough;
 
     /// <summary>Recolours the slash being shown (gold on a crit).</summary>
-    public void TintSlash(Color color) => slashVfx?.Recolor(color);
+    public void TintSlash(Color color) => shownVfx?.Recolor(color);
 
     void SetHitboxEnabled(bool on)
     {

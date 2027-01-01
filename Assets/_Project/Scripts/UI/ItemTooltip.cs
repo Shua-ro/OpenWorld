@@ -171,7 +171,15 @@ public class ItemTooltip : MonoBehaviour
         var held = Support.In(item).ToList();
         string[] parts = tome.Words(Support.PowerOf(item)).Split('\n');
         for (int i = 0; i < parts.Length; i++) Row(parts[i], i == 1 && held.Count > 0 ? better : (Color)Ink);
-        Row("Ready again after", Soft, $"{tome.cooldown * Support.WaitOf(item):0.##} s", held.Count > 0 ? worse : (Color)Ink);
+        float wait = Support.WaitOf(item);
+        if (tome is BoltStep)
+        {
+            Row("Kills it within 1 s", Soft, "ready at once", Ink);
+            Row("Otherwise", Soft, $"{tome.WaitSeconds(wait) - 1f:0.##} s", held.Count > 0 ? worse : (Color)Ink);
+        }
+        else if (tome.cooldown > 0f) Row("Ready again after", Soft, $"{tome.WaitSeconds(wait):0.##} s", held.Count > 0 ? worse : (Color)Ink);
+        else if (wait > 1f) Row($"Swings {(wait - 1f) * 100f:0}% slower", worse);
+        else Row("Always ready", Soft);
         if (held.Count == 0)
         {
             Row("Put it on the bar and press its key,", Soft);
@@ -203,7 +211,8 @@ public class ItemTooltip : MonoBehaviour
             nameText.text = $"Put {page.label} into {item.Label}";
             float power = Support.PowerOf(item), wait = Support.WaitOf(item);
             Row(tome.damageWords, Soft, $"{tome.damage * power:0.##}x > {tome.damage * (power + page.damage):0.##}x", better);
-            Row("Ready again after", Soft, $"{tome.cooldown * wait:0.##} s > {tome.cooldown * (wait + page.wait):0.##} s", worse);
+            if (tome.cooldown > 0f) Row("Ready again after", Soft, $"{tome.WaitSeconds(wait):0.##} s > {tome.WaitSeconds(wait + page.wait):0.##} s", worse);
+            else Row($"Swings {(wait + page.wait - 1f) * 100f:0}% slower", worse);
             Row("Click to put it in", Soft);
         }
         Fit();
@@ -268,7 +277,7 @@ public class ItemTooltip : MonoBehaviour
         {
             bool perfect = line.strength == LineStrength.Perfect;
             Element? needs = Gear.Needs(line.kind);
-            bool unused = needs != null && needs != hit;
+            bool unused = needs != null && (known ? !stats.Counts(needs.Value, with) : needs != hit);
             Color color = unused ? Off : RarityLook.OnPaper(perfect ? Rarity.Rare : Rarity.Magic);
             if (!detailed) { Row(Gear.Words(line) + (perfect ? "  PERFECT" : ""), color); continue; }
             Row(Gear.Words(line), color, Gear.StrengthWords(line), color);

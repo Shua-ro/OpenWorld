@@ -63352,6 +63352,8 @@ MonoBehaviour:
   divider: {fileID: 21300000, guid: dbf498002cd85814cbb79a5b2bcf0972, type: 3}
   font: {fileID: 11400000, guid: c4b9d06125ad3fd42880608b836ca83a, type: 2}
   plateSize: {x: 208, y: 96}
+  closesAfter: 0
+  lift: 0
 --- !u!114 &569449104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63576,6 +63578,7 @@ MonoBehaviour:
   rockEmpty: {fileID: -519743045, guid: e6bf56c57cfb50847824fc82db0d9313, type: 3}
   firstGroup: {fileID: 95780571}
   restGroup: {fileID: 797610346}
+  tome: {fileID: 945728361}
   levelScreen: {fileID: 569449104}
   screenBox: {fileID: 569449103}
   screenTitle: LEVEL UP
@@ -63613,6 +63616,7 @@ Transform:
   - {fileID: 797610347}
   - {fileID: 601010830}
   - {fileID: 812206738}
+  - {fileID: 945728362}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &569450560
@@ -106411,6 +106415,87 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7398972135883243230, guid: 1a0948f0cb6ca22439ba840cedff3da3, type: 3}
   m_PrefabInstance: {fileID: 945168044}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &945728360
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 569449106}
+    m_Modifications:
+    - target: {fileID: 854991543839523963, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+      propertyPath: m_Name
+      value: ClearingTomeItem
+      objectReference: {fileID: 0}
+    - target: {fileID: 854991543839523963, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4559997755713461311, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 20.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4559997755713461311, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 19.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4559997755713461311, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4559997755713461311, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4559997755713461311, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4559997755713461311, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4559997755713461311, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4559997755713461311, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4559997755713461311, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4559997755713461311, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4839498502535161473, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+      propertyPath: onceId
+      value: ClearingTome
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+--- !u!114 &945728361 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4839498502535161473, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+  m_PrefabInstance: {fileID: 945728360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 843abbc8a792799408d0a809b92592f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
+--- !u!4 &945728362 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4559997755713461311, guid: db4d1a3801171a24fb1c61457a8764e1, type: 3}
+  m_PrefabInstance: {fileID: 945728360}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &946603264
 PrefabInstance:

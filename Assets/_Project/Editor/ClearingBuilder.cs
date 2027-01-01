@@ -23,6 +23,20 @@ public static class ClearingBuilder
 
     static Dictionary<string, Vector3> kept;
 
+    // The tome the last slime drops: switched off near the slimes until then. Public: it was added to the built scene by itself.
+    public static void PlaceTome(ClearingScene s)
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Resources/Items/Tomes/TomeEmberCut.prefab");
+        var tome = (GameObject)PrefabUtility.InstantiatePrefab(prefab, s.transform);
+        tome.name = "ClearingTomeItem";
+        tome.transform.position = s.spawn.position + new Vector3(0f, -11.6f);
+        s.tome = tome.GetComponentInChildren<ItemPickup>(true);
+        s.tome.onceId = ClearingScene.TomeId;
+        tome.SetActive(false);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(s.tome);
+        EditorUtility.SetDirty(s);
+    }
+
     [MenuItem("Tools/OpenWorld/Build Clearing")]
     static void Build()
     {
@@ -89,6 +103,7 @@ public static class ClearingBuilder
         // ---- one slime, then two more
         s.firstGroup = Slimes(root, "FirstSlime", ClearingScene.FirstSlime, ("Slime_First", home + new Vector3(0f, -6.6f)));
         s.restGroup = Slimes(root, "MoreSlimes", ClearingScene.Slimes, ("Slime_Left", home + new Vector3(-1.4f, -12.2f)), ("Slime_Right", home + new Vector3(0.9f, -13f)));
+        PlaceTome(s);
 
         Packs();
 

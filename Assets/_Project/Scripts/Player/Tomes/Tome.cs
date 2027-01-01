@@ -7,7 +7,7 @@ using UnityEngine;
 public abstract class Tome
 {
     /// <summary>One of each. The hero gets his own (SkillCaster), so nothing that runs outlives him.</summary>
-    public static Tome[] Make() => new Tome[] { new ChargedSlash(), new CrescentWave(), new Whirlwind() };
+    public static Tome[] Make() => new Tome[] { new ChargedSlash(), new CrescentWave(), new Whirlwind(), new EmberCut(), new BoltStep() };
 
     /// <summary>Only for the words, the cooldown and the colour.</summary>
     public static readonly Tome[] All = Make();
@@ -20,6 +20,21 @@ public abstract class Tome
     public string damageWords = "Damage";
     public float cooldown;
     public Color32 color;
+
+    /// <summary>Of its hits. Null = the sword's.</summary>
+    public Element? element;
+    /// <summary>Made for the Basic attack spot.</summary>
+    public bool basic;
+    /// <summary>False: it can't do anything now, so from the Basic attack spot the sword swings.</summary>
+    public virtual bool CanStart => true;
+    /// <summary>What he is told when its key is pressed and it can't start.</summary>
+    public virtual string CannotStart => "Not now";
+    /// <summary>The attack button waits a moment for it.</summary>
+    public virtual bool Holds => false;
+    /// <summary>Seconds until ready again, with this much more wait from support tomes.</summary>
+    public virtual float WaitSeconds(float wait) => cooldown * wait;
+    /// <summary>Every frame, running or not.</summary>
+    public virtual void Update() { }
 
     /// <summary>For the tooltip, one row per line; the second says the damage.</summary>
     public abstract string Words(float power);

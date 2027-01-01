@@ -26,6 +26,7 @@ Carved text: **ANSWERS WAIT AT THE END.**
 **4. The sword.** The player gets control. No dialogue, only tips: Move, Dash (on the way to the sword), Pick up, Equip. A basic sword is stuck in a rock.
 
 **5. The slimes.** On the path down. No dialogue, only tips: Attack (one slime first), then a few more slimes until he levels up, then Level up and Skill points.
+The last slime drops the tome Ember Cut (user, 2027-01-01).
 
 **5b. The blue screen (added and LOCKED by the user 2026-12-23).** The last of the three slimes takes him to level 2. A blue, see-through screen like in a manhwa pops up in front of him, floating in the air. His little sprite jumps back in shock, and his portrait is shocked too.
 > (...!)

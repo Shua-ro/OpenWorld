@@ -32,7 +32,7 @@ public class SkillCaster : MonoBehaviour
     void OnDestroy() { foreach (var tome in tomes) tome.Stop(); if (Instance == this) Instance = null; }
 
     /// <summary>1 = just used, 0 = ready.</summary>
-    public float CooldownShare(Tome tome) => Mathf.Clamp01(SecondsLeft(tome) / (waits.TryGetValue(tome.item, out float all) ? all : tome.cooldown));
+    public float CooldownShare(Tome tome) => SecondsLeft(tome) <= 0f ? 0f : Mathf.Clamp01(SecondsLeft(tome) / (waits.TryGetValue(tome.item, out float all) ? all : tome.cooldown));
     public float SecondsLeft(Tome tome) => readyAt.TryGetValue(tome.item, out float at) ? Mathf.Max(0f, at - Time.time) : 0f;
 
     void Update()
@@ -52,9 +52,19 @@ public class SkillCaster : MonoBehaviour
         Running?.Tick(Time.deltaTime);
         if (heldKey != GameKey.None && !GameInput.IsHeld(heldKey)) Running?.Release();
         Movement.Spinning = Running is { Spins: true };
+        foreach (var tome in tomes) tome.Update();
     }
 
     Tome Running => System.Array.Find(tomes, t => t.Running);
+
+    /// <summary>His own copy of this item's tome, with its support tomes counted.</summary>
+    public Tome Own(Item item)
+    {
+        Tome tome = System.Array.Find(tomes, t => t.item == item.itemName);
+        tome.Power = Support.PowerOf(item);
+        tome.Wait = Support.WaitOf(item);
+        return tome;
+    }
 
     /// <summary>No tome runs now.</summary>
     public bool IsFree => Running == null;
@@ -66,6 +76,7 @@ public class SkillCaster : MonoBehaviour
         if (Running != null) return false;
         if (!Movement.HasWeapon) { Refuse("You need a sword"); return false; }
         if (SecondsLeft(tome) > 0f) { Refuse("Not ready"); return false; }
+        if (Movement.CanUseSkill && !tome.CanStart) { early.item = null; Refuse(tome.CannotStart); return false; }
         if (!Movement.CanUseSkill)
         {
             if (early.item != item) early = (item, key, Time.time + Mathf.Max(Movement.inputBufferTime, Movement.knockbackDuration + 0.05f));
@@ -89,9 +100,15 @@ public class SkillCaster : MonoBehaviour
     /// <summary>It really happens: the cooldown starts.</summary>
     public void Used(Tome tome)
     {
-        waits[tome.item] = tome.cooldown * tome.Wait;
-        readyAt[tome.item] = Time.time + waits[tome.item];
+        SetWait(tome, tome.WaitSeconds(tome.Wait));
         Skills.StartSkillHit();
+    }
+
+    /// <summary>Ready again after this many seconds from now.</summary>
+    public void SetWait(Tome tome, float seconds)
+    {
+        waits[tome.item] = seconds;
+        readyAt[tome.item] = Time.time + seconds;
     }
 
     public Vector2 Middle => (Vector2)transform.position;
@@ -99,7 +116,7 @@ public class SkillCaster : MonoBehaviour
     public Vector2 Feet => TryGetComponent(out Collider2D body) ? (Vector2)body.bounds.center - Middle : Vector2.zero;
 
     /// <summary>Hits everything within reach. times: how many normal swings. halfAngle: to each side of the aim. Returns how many.</summary>
-    public int HitAround(float reach, float times, Vector2 aim, float halfAngle, float push, float burst)
+    public int HitAround(float reach, float times, Vector2 aim, float halfAngle, float push, float burst, Element? element = null)
     {
         var hit = new HashSet<Health>();
         foreach (var c in Physics2D.OverlapCircleAll(Middle, reach))
@@ -109,17 +126,17 @@ public class SkillCaster : MonoBehaviour
             // To the nearest point of the body, so a big enemy is hit by its edge.
             Vector2 to = c.ClosestPoint(Middle) - Middle;
             if (to.sqrMagnitude > 0.04f && Vector2.Angle(aim, to) > halfAngle) continue;
-            if (hit.Add(enemy)) Strike(enemy, times, push, burst);
+            if (hit.Add(enemy)) Strike(enemy, times, push, burst, element);
         }
         return hit.Count;
     }
 
     /// <summary>burst: how big the star on the enemy is.</summary>
-    public void Strike(Health enemy, float times, float push, float burst)
+    public void Strike(Health enemy, float times, float push, float burst, Element? element = null)
     {
         Vector2 at = enemy.TryGetComponent(out Collider2D body) ? (Vector2)body.bounds.center : (Vector2)enemy.transform.position;
         if (enemy.TryGetComponent(out HitFeedback feel)) feel.PushNext(push);
-        Skills.SkillHit(enemy, times);
+        Skills.SkillHit(enemy, times, element);
         SkillShow.Play("Spark", at, Random.insideUnitCircle, burst, 0.2f, order: 141);
     }
 
