@@ -9,11 +9,11 @@ For a Sonnet chat. **The user picked setup B on 2027-01-01: "B: grid fixed, came
 | Step | When |
 |---|---|
 | 1. One size: skeletons, arrow, Necromancer | **Now, first.** The user sees the new size before the commit |
-| 1. Portal, gate ground, mana stones, large slimes | **Now: only the list and pictures.** The redraw waits for card 87's palette, so nothing is drawn twice. Until then they look uneven on the grid |
+| 1. Portal, gate ground, mana stones, large slimes | **Now: only the list and pictures.** The redraw is its own job (card 87 brings no new palette). Until then they look uneven on the grid |
 | 2. The grid and the nearer view | **Now**, after the skeletons |
 | 3. Movement | **Now** |
 | 4. Camera moves in scenes | **Now** |
-| 5. Light in hard steps | **Wait for card 87** (the user picks 3 or 5 steps, and the colours). Until then the light should sit on the grid (one colour per art pixel), but still fade softly |
+| 5. Light in hard steps | **Dropped** (user, card 87: keep today's colours and light) |
 | 6. Compression | **Now** |
 | Check of rooms, story scenes and boss fights | **Now**, right after step 2 |
 
@@ -27,12 +27,7 @@ For a Sonnet chat. **The user picked setup B on 2027-01-01: "B: grid fixed, came
 2. **The grid.** In `Editor/PixelPerfectSetup.cs` set `gridSnapping = UpscaleRenderTexture`, the base view 480x270 (`RefWidth`, `RefHeight`), and the filter mode to Point. Run it on the main camera in `Bootstrap`. The HUD is mostly an overlay canvas at 640x360 and should not change; one canvas in `UI.unity` is drawn in the world (render mode 2), so check that one.
 3. **Movement.** `CameraFollow` glides softly, so the hero may tremble by one pixel against the ground. If he does, round the camera's place to 1/32 after following, keeping the unrounded place for the next frame.
 4. **Camera moves in scenes.** `StoryScene.cs` (about lines 231 to 253) switches the pixel camera off and zooms smoothly, which breaks the grid. Remove the zoom or make it one whole step.
-5. **WAIT for card 87. Light in hard steps** (3 or 5 steps, by the user's pick: strong is 3, soft is 5, or 3 by day and 5 in the evening; look, colours and build details: `../Palette/BRIEF.md`; rules for the grid: `FOR_CARD_87.md`).
-   - `m_LightRenderTextureScale` in `Assets/Settings/Renderer2D.asset` from 0.5 to 1. At 0.5 the light is drawn at half size, so its edges cannot sit on the art pixels.
-   - Almost all town lights are point lights with a smooth falloff, which has no steps. Two ways, test both on one lamp and keep the better: a stepped light picture (Sprite light, Point filter, 32 pixels per tile), or rounding the light amount in the sprite shader. Overlapping lamps add up; only the second way keeps the steps clean there.
-   - Dark corners (vignette) and bloom are smooth too: switch them off in `Editor/MapLook.cs` (`Day`, `Night`), unless 87 draws them in steps.
-   - Cloud shadows and mist: hard edges, and they move by whole art pixels.
-   - Smooth light pictures at 8 per tile (`EldaShop/Light_*`, Bilinear) need stepped ones at 32, or the same rounding.
+5. **DROPPED (user, card 87: "keep today's colours and light"). No palette and no hard light steps, ever.** The light must look as it does today; if putting it on the pixel grid ever changes it visibly, leave it or show the user first.
 6. **Compression.** Set the 30 pictures marked `1` in `textures.csv` to None.
 
 ## Less is seen: check this after step 2

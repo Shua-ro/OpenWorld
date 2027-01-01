@@ -553,3 +553,13 @@ Checked: inn and trade tests; in Play with a test save: Bertram's Rusty Sword bo
 - [ ] By hand: spend everything at Elda and at Bertram, try the counter, earn 5 (farm, sell), come back, pay and sleep
 - [ ] Nothing to sell and 0 bronze: the tip says "Sell something to Elda", is farming obvious enough?
 - [ ] Save and load with under 5 bronze at the inn
+
+## One pixel grid, camera nearer (card 86, 2027-01-01)
+Checked: compiles, Console clean; `grid_check.py` 100% in town, gate, shop, dungeon at 1080p, in town at 720p, 1440p and on Low; story scenes with talk played once by "start from" flags; walking positions logged, no back-and-forth.
+- [ ] Fights with the smaller view (15 x 8.4 tiles): skeletons see him from 8.5 x 5.5 tiles, archers reach 6.5, mages 7, so shots can start outside the picture; the Necromancer is half out of it from the doorway; Old Gulper's marks and body can be partly outside
+- [ ] Bigger skeletons (1.5 times): body boxes, doorways, reach, packs, the Necromancer's wall stands tighter, arrows and fire land where shown
+- [ ] Walk in every place: nothing trembles or shimmers; shake still looks right
+- [ ] Rooms now scroll (shops, inn): counters, beds, doors and talks can all be reached
+- [ ] Not seen in play: scenes that start by walking up or pressing a key (square memories, guards and cap, boots, inn counter and bed, notice, Gulper's door and after-scene)
+- [ ] The clearing mist without the zoom
+- [ ] Title screen, world map, death screen and level screen on the grid
