@@ -1,6 +1,6 @@
 # The hero's armour and large cape (card 102): design, NOT READY TO BUILD
 
-**State 2027-01-01: cape type B (wrapped cloak) PICKED by the user ("this type of cape"), picture `source/Flow_1_Cape_B.webp`. The armour in it is REFUSED ("but why isnt he wearing armour?"): it looks like normal clothes.** Both new armours are drawn on the same man and cloak, `Armour_1_and_2.png`. **Armour 2, the steel chest, PICKED by the user 2027-01-01 ("Steel chest").** **Wide portraits PICKED ("Yes, draw them", 2027-01-01); all 16 faces are drawn, see "The 16 wide faces".** Don't build from this yet.
+**State 2027-01-01: cape type B (wrapped cloak) PICKED by the user ("this type of cape"), picture `source/Flow_1_Cape_B.webp`. The armour in it is REFUSED ("but why isnt he wearing armour?"): it looks like normal clothes.** Both new armours are drawn on the same man and cloak, `Armour_1_and_2.png`. **Armour 2, the steel chest, PICKED by the user 2027-01-01 ("Steel chest").** **Wide portraits PICKED ("Yes, draw them", 2027-01-01); but with his APPROVED classic faces, not new ones, see "The 16 wide faces".** Don't build from this yet.
 
 Flow: made in the user's shuaaroramirez account, project "Jan 01 - 16:45" (the user chose it), 0 credits. The academic account was refused ("unusual activity", then a usage limit). Don't change Flow's page with scripts. Armour 1 is an edit of armour 2, so both are in one picture's history. The files in `source/` named `_screen` were read from the screen at small size: good for choosing, not for cutting sprites.
 
@@ -60,7 +60,10 @@ Measure the final cut with `../Style_Critic/measure.py`; limits for a person are
 
 Prompts of these three: in Flow, under each picture.
 
-### The 16 wide faces (drawn 2027-01-01, not approved yet)
+### The 16 wide faces (drawn 2027-01-01, NOT WANTED: do not build from them)
+**User, 2027-01-01: "those faces are already approved it was unneeded to create a new set of face".** The approved wide faces are the classic ones in the game: `Assets/_Project/Art/Character/Portraits/Swordsman_Faces.png`, `Swordsman_Expressions.png`, `Swordsman_proud.png`, `Swordsman_scared.png`; the `classic` list in `Talks/Faces/Swordsman.asset` has one for each of the 16 names. Plan, waiting for the user's yes: draw the cloak and steel ONCE on that body in place of the hoodie, and keep every head and face as it is. The sheets have cells of 400 and 448 pixels, so the cloak must be fitted to both.
+
+What follows is about the unwanted set; the question of its size is dropped.
 `Wide_Faces.png` shows all. Cut pictures, 96x96 with a clear background: `cut/wide/<name>.png`, same names as today's set. Made by `wide.py` from `source/Wide_*.png`.
 
 - Flow, same project, Nano Banana 3, 0 credits. First one sheet with `serious` and `deadpan` ("Redrawing man portraits side by ..."), then seven sheets made from it, where only the face changes. Cloak, hair and steel are the same on all 16, so nothing jumps when his face changes. In the sheets the right portrait stands 303 screen pixels from the left one.
@@ -100,8 +103,8 @@ Today the worn leather set (F Rank) gives 4% vest, 3% trousers, 2% cap. These ar
 - `RankStory.WearsArmour` looks at the Chest slot: the new vest counts, which is right.
 
 ## Next
-1. The user picks the size of the wide portraits (dashboard: `hero-wide-size`) and says yes or no to the 16 faces, the small figure, the icons and the stats.
+1. Wide portraits: the cloak on the approved classic faces (see above). The user says yes or no to the small figure, the icons and the stats.
 2. Elda's wide faces are another job: `../Wide_Portraits/BRIEF.md`. Use the same size for both.
 3. All movements of the small figure. `Body_Boots.png` has 17 columns and 4 rows (idle, walk, swing) and there is a drinking sheet; only three standing views exist with the cloak. `HeroOutfits` needs every one of his pictures in the new look, cut the same. The cloak must stay clear of the sword arm.
-4. Classic portraits: not answered whether they get the cape too.
+4. The classic portraits get the cape through step 1.
 5. Ask the user for the downloads from Flow and cut everything again. Then write the build steps here.
