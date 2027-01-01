@@ -44,10 +44,10 @@ public static class EldaArtBuilder
     const string EldaCloseSource = "Tools/Redesign/Elda_Portraits/final/Elda_Close_Faces.png", EldaClosePath = Art + "Elda_Close_Faces.png";
     static readonly string[] EldaCloseFaces = { "polite_smile", "unimpressed", "commanding", "determined", "sad", "cold", "anxious", "sweet_smile",
                                                 "hidden_shadow", "hidden_tears", "hidden_back", "armour_quiet", "armour_dry", "armour_smile", "armour_glare" };
-    // The wide ones with his cape (card 102), his and hers in the orders above: from the armour scene on, with the new portraits only.
+    // The wide ones (card 102) in the orders above, with the new portraits only: his with the cape from the armour scene on, hers from the start.
     const string WideSource = "Tools/Redesign/Hero_Cape/armour/";
     static readonly (string person, string path, string since)[] Wide =
-        { ("Swordsman", HeroArt + "Swordsman_Wide_Faces.png", ArmourPromiseScene.Dressed), ("Elda", Art + "Elda_Wide_Faces.png", RankStory.Earned) };
+        { ("Swordsman", HeroArt + "Swordsman_Wide_Faces.png", ArmourPromiseScene.Dressed), ("Elda", Art + "Elda_Wide_Faces.png", "") };
     // The town's (card 97), the same cells. A name AllFaces lacks is a new face, drawn only as a close-up.
     const string TownCloseSource = "Tools/Redesign/Town_Portraits/final/", TownClose = "Assets/_Project/Art/Npc/Close/";
     static readonly (string person, string[] faces)[] TownCloseFaces =

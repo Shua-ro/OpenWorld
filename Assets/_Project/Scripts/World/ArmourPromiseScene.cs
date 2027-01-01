@@ -43,7 +43,6 @@ public class ArmourPromiseScene : StoryScene
         pieces.enabled = Due;
         if (!Due) return;
         Talks.Prepare("AsInEarned_1");
-        StoryFlags.Early.Add(RankStory.Earned); // her wide portraits
         if (Missing() == 0) Running = playing = true; // before the screen fades in
     }
 

@@ -44,7 +44,7 @@ public class ArmourPromiseTests
         var armour = list.outfits.Single(o => o.name == "Armour");
         Person him = Talks.Somebody("You"), her = Talks.Somebody("Elda");
         StoryFlags.Load(new[] { BootsScene.BootsOn });
-        Sprite close = Talks.FaceOf(him, "serious"), hers = Talks.FaceOf(her, "sad");
+        Sprite hoodie = Talks.FaceOf(him, "serious"), hers = Talks.FaceOf(her, "sad");
         StoryFlags.Early.Add(ArmourPromiseScene.Dressed);
         Assert.AreEqual(armour.pictures[0], HeroOutfits.Dress(list.plain[0]), "while the scene plays");
         StoryFlags.Load(new[] { BootsScene.BootsOn });
@@ -52,8 +52,8 @@ public class ArmourPromiseTests
         StoryFlags.Load(new[] { BootsScene.BootsOn, ArmourPromiseScene.Dressed, RankStory.Earned });
         Assert.AreEqual(armour.pictures[0], HeroOutfits.Dress(list.plain[0]));
         if (!GameSettings.NewPortraits) return; // classic stays classic
-        Assert.AreNotEqual(close.texture, Talks.FaceOf(him, "serious").texture);
-        Assert.AreNotEqual(hers.texture, Talks.FaceOf(her, "sad").texture);
+        Assert.AreNotEqual(hoodie.texture, Talks.FaceOf(him, "serious").texture);
+        Assert.AreEqual("Elda_Wide_Faces", hers.texture.name, "hers are wide from the start");
         foreach (var (who, file) in new[] { (him, "Swordsman"), (her, "Elda") })
             foreach (var face in Resources.Load<TalkFaces>("Talks/Faces/" + file).faces)
                 StringAssert.EndsWith("_Wide_Faces", Talks.FaceOf(who, face.name.Substring(file.Length + 1)).texture.name, face.name);
