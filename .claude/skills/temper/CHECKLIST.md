@@ -735,8 +735,24 @@ Brief: `Tools/Redesign/Emotes/BRIEF.md`. `@emote` in the talk files, `Dialogue/E
 
 - [ ] Skip a scene with Esc while a bubble is up; click fast through the lines; does a bubble stay over the black?
 - [ ] At other window sizes and full screen: sharp pixels, right over the head
-- [ ] `heart` and `sleep` have no place yet: see them when card 102 puts the heart in (it beats, and is not too much)
+- [ ] `sleep` has no place yet. The `heart` is in card 102, at "...Thanks."
 - [ ] `Emote.Show` from a scene script; somebody who walks while his bubble is up; somebody at the upper edge of the picture
 - [ ] The redrawn question mark and dots in the game (only the new sweat drop was seen)
 - [ ] The inn and the first meeting with Elda, played up to the bubble
 - [ ] Playtest: are 10 bubbles too many, is one in the wrong place?
+
+## The armour promise and the wide portraits (card 102, 2027-01-02)
+
+Brief: `Tools/Redesign/Hero_Cape/BRIEF.md`, `DECISIONS.md`; portraits: `Tools/Redesign/Wide_Portraits/BRIEF.md`. Seen in Play on a test save: the whole scene with new and with classic portraits, the full bag (2 pieces, 1 piece, then it starts), skipping it, the worn items, the cape's slot and tooltip, his look in town. Skipping: heart beside Esc, the warning, no points; watching: +50 outside. Bram, Tilly, Bertram and the innkeeper wide in a talk each.
+
+- [ ] Come from the gate by playing, not by a test save; the quest line before and after
+- [ ] Walk, dash, swing in all four directions, drink a potion and die with the cape; at night and in a dungeon
+- [ ] Take the cape off and on, drag it, sell it (0) and break it down (refused, with the reason); the Stats and Craft tabs; the look stays when he takes it off: is that right for the player?
+- [ ] The Bonds page after watching and after skipping ("Listened to her at the counter"); "Don't show this again"; a save where the ride was skipped
+- [ ] Every face of the four town people in its own scene, at the inn, in Bertram's shop and in the gate; before the armour scene his close-up stands beside their wide ones: is that all right?
+- [ ] Save and load after the scene; close the game in the middle of it: it starts again, he wears his old things
+- [ ] Other talks after it with Elda and with the town people: the two kinds of portraits beside each other, a face that is not drawn wide
+- [ ] Open the bag, trade and talk to Elda while the tip about the full bag is up; leave the shop with the tip up
+- [ ] By ear: the bell, the buckle, the door; the dream at other window sizes
+- [ ] The Inventory UI built again from nothing: the cape's slot is there and not over the basic attack
+- [ ] Playtest: is the heart at "...Thanks." too much, is the silence after his question too long, is the dream clear?
