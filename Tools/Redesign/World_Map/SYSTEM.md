@@ -1,6 +1,6 @@
 # Card 105: how the Guild map and its gates work
 
-State 2027-01-02: all nine questions answered by the user; waits for the user to call the whole system final. Until then no map art and no build. Points marked (s) were suggested along with an answer and not asked apart.
+FINAL, user 2027-01-02: "start build". Points marked (s) were suggested along with an answer and not asked apart.
 
 ## The system
 
@@ -13,6 +13,7 @@ State 2027-01-02: all nine questions answered by the user; waits for the user to
 **Gates**
 - New gates keep appearing, about three open at a time. Now and then one is a handmade story gate with its own place, name and boss.
 - The others are built from a few dungeon layouts with changing enemies, boss and rank.
+- Place: a random pick from about 12 to 15 spots chosen by hand around Ashford. A gate keeps its spot until it is cleared, also after loading; a new one never opens on a taken spot or where one was just cleared (s). Story gates have fixed places (s).
 - As a D Rank he mostly gets E gates, because a gate is meant for four adventurers of its rank and he is alone. F now and then, D rarely. He may go into a D gate alone; its details say it is meant for four.
 - Now and then a C gate shows, locked until he is C Rank. After that he mostly gets D gates (s).
 
@@ -53,6 +54,7 @@ State 2027-01-02: all nine questions answered by the user; waits for the user to
 8. Fog: "Rank and story"
 9. Where: "at clerks, each city should have their adventurers guild and have one clerk"
 10. Bounties: "Yes, card 81"
+11. Places: "no chosen spots but random at the same time is fine start build", read as: chosen spots, picked at random
 
 Questions on this card go in the chat, not on the dashboard ("just write it here").
 
