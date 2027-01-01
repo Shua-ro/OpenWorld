@@ -4,7 +4,7 @@ The hero gets wide portraits so that his cape shows. The user picked "Both wide"
 
 **Rule from the user (2027-01-02), shown on a picture of the hero:** the close-up face stays; everything else must fit it. "If the portrait is looking forward, then make the damn body forward". Refused: a front face on a side-turned skull and body. Also missed by the user: the seven front faces, when they were all turned to the side.
 
-**New set, waiting for the user's yes:**
+**APPROVED set (user, 2027-01-02: "it lookd good to me"):**
 - `cut/approved/<name>.png`: 15 faces, 96x96, shown whole at 3 screen pixels (1920x1080), as the hero's. `Approved_Wide.png`: all. `Approved_In_The_Box.png`: three in the talk box beside the hero (the line under "sad" is made up).
 - `approved_wide.py` makes them: the 48x48 close-up from `../Elda_Portraits/faces/` goes whole on a body from `source/body/`. Checked: 0 changed close-up pixels in all 15.
 
@@ -18,7 +18,7 @@ The hero gets wide portraits so that his cape shows. The user picked "Both wide"
 | front_armour | armour_dry, armour_glare |
 | side_armour | armour_quiet, armour_smile |
 
-**Older set, replaced if the user says yes to the new one:** `All_15_Wide.png`, `In_The_Box.png`, `cut/Elda_wide_<name>.png`, `cut.py`, `source/screen/` (redrawn faces, all turned to the side, 4 screen pixels). The user said "it's good" to it on 2027-01-02, then missed the front faces. `source/screen/front/` was refused. `preview.py` made the first test. `cut.py` is still needed: the new script uses its colours.
+**Older set, REPLACED, do not use:** `All_15_Wide.png`, `In_The_Box.png`, `cut/Elda_wide_<name>.png`, `cut.py`, `source/screen/` (redrawn faces, all turned to the side, 4 screen pixels). The user said "it's good" to it on 2027-01-02, then missed the front faces. `source/screen/front/` was refused. `preview.py` made the first test. `cut.py` is still needed: the new script uses its colours.
 
 ## How it was made
 Google Flow, shuaaroramirez account (the user's choice), project "Jan 01 - 23:53", Nano Banana 3, 1:1, 0 credits. One picture per body: the close-up on green (`source/Guide_One_*.png`), prompt "zoom out, finish the same portrait, body faces the same way". Flow kept the close-up almost exactly, so the unchanged one fits on top. Prompts are under the pictures in Flow.
@@ -33,8 +33,8 @@ Google Flow, shuaaroramirez account (the user's choice), project "Jan 01 - 23:53
 - Her head stands lower in the frame than his, because of the hat.
 
 ## Still to do
-1. The user says yes or names what to change.
-2. Final art from downloads.
+1. Final art from downloads: ask the user first.
+2. The hero in `Approved_In_The_Box.png` and `Beside_Hero.png` is his old version. The cape chat reports it refused and his 16 faces drawn whole instead (`../Hero_Cape/Whole_Faces.png`, about 101 drawn pixels across, hers 96), not approved yet: put the two side by side once he is.
 3. Everyone else who talks is still close, so they look larger beside these two: not decided.
 4. Build: as in "build" of `../Elda_Portraits/BRIEF.md`, with 96x96 at 3 screen pixels. Not written out yet.
 
