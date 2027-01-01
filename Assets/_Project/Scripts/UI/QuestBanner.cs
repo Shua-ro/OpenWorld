@@ -7,11 +7,12 @@ using UnityEngine.UI;
 /// <summary>
 /// "Completed" in the middle of the screen when a quest is finished: a dark band with gold ornaments, the title large, the reward
 /// (Tools/Redesign/Quest_Banner). A quest without <see cref="QuestData.banner"/> gets a small notice. It waits until he is free:
-/// no scene, talk, pause or journey. It only shows: <see cref="QuestRewards"/> pays.
+/// no scene, talk, pause or journey, and until no <see cref="GainBox"/> or level-up is there; what comes in between hides it, and it goes on after.
+/// While it shows, GainBox and the tip over the hero wait. It only shows: <see cref="QuestRewards"/> pays.
 /// </summary>
 public class QuestBanner : MonoBehaviour
 {
-    const float FadeIn = 0.45f, Stays = 3.6f, FadeOut = 0.6f, FreeFor = 0.6f;
+    const float FadeIn = 0.45f, Stays = 3.6f, FadeOut = 0.6f, FreeFor = 0.6f, Back = 0.25f;
     static readonly Color32 Gold = new(255, 206, 92, 255), GoldDeep = new(184, 128, 52, 255), Cream = new(245, 236, 226, 255), Dark = new(20, 16, 26, 210);
 
     static QuestBanner instance;
@@ -19,6 +20,12 @@ public class QuestBanner : MonoBehaviour
 
     readonly Queue<QuestData> waiting = new();
     GameObject shown;
+
+    /// <summary>It is there, or hidden for a moment by something else.</summary>
+    public static bool Showing => instance != null && instance.shown != null;
+
+    /// <summary>It is there or comes next: nothing else may begin in its place.</summary>
+    public static bool TakesPlace => Showing || (instance != null && instance.waiting.Count > 0 && Free);
 
     public static void Make()
     {
@@ -49,7 +56,7 @@ public class QuestBanner : MonoBehaviour
     }
 
     static bool Free => Player.Instance != null && !StoryScene.HandsOff && !Prologue.Playing && !GamePause.IsPaused
-        && DialogueSystem.Instance != null && !DialogueSystem.Instance.IsOpen && !RespawnManager.IsDying && !Zones.Travelling;
+        && DialogueSystem.Instance != null && !DialogueSystem.Instance.IsOpen && !RespawnManager.IsDying && !Zones.Travelling && !ScreenFade.IsDark;
 
     IEnumerator Run()
     {
@@ -58,7 +65,7 @@ public class QuestBanner : MonoBehaviour
         {
             yield return null;
             free = Free ? free + Time.unscaledDeltaTime : 0f;
-            if (waiting.Count == 0 || free < FreeFor) continue;
+            if (waiting.Count == 0 || free < FreeFor || GainBox.Current != null || LevelUpEffect.Playing) continue;
             yield return Play(waiting.Dequeue());
             free = 0f;
         }
@@ -71,10 +78,12 @@ public class QuestBanner : MonoBehaviour
         shown = root.gameObject;
         var group = shown.AddComponent<CanvasGroup>();
         Sfx.Play(quest.banner ? Sound.QuestDone : Sound.Pickup);
+        float seen = 1f; // back in softly after something hid it
         for (float t = 0f; t < FadeIn + Stays + FadeOut; )
         {
-            bool hidden = GamePause.IsPaused;
-            group.alpha = hidden ? 0f : Mathf.Clamp01(Mathf.Min(t / FadeIn, (FadeIn + Stays + FadeOut - t) / FadeOut));
+            bool hidden = !Free;
+            seen = hidden ? 0f : Mathf.MoveTowards(seen, 1f, Time.unscaledDeltaTime / Back);
+            group.alpha = Mathf.Clamp01(Mathf.Min(seen, t / FadeIn, (FadeIn + Stays + FadeOut - t) / FadeOut));
             // It settles into place from a little larger.
             root.localScale = Vector3.one * (1f + 0.12f * Mathf.Pow(1f - Mathf.Clamp01(t / FadeIn), 2f));
             yield return null;
@@ -93,7 +102,7 @@ public class QuestBanner : MonoBehaviour
         root.anchorMin = root.anchorMax = new Vector2(0.5f, 1f);
         root.pivot = new Vector2(0.5f, 0.5f);
         root.sizeDelta = new Vector2(640f, high);
-        root.anchoredPosition = new Vector2(0f, -(big ? 60f : 44f) - high / 2f);
+        root.anchoredPosition = new Vector2(0f, -60f - high / 2f); // under the tips and GainBox
 
         Band(root, 0f, high, Dark);
         Band(root, 0f, 1f, GoldDeep);

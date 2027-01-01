@@ -20,7 +20,6 @@ public class BootsScene : StoryScene
     public SpriteRenderer boots;
     [Tooltip("So near to his place before the counter, and it begins.")]
     public float near = 2.4f;
-    public string questTitle = "Nine Days Late";
 
     bool playing; // Running is for all story scenes
 
@@ -46,7 +45,6 @@ public class BootsScene : StoryScene
         shop.elda.look = Vector2.zero;
         StoryFlags.Set(Over);
         GiveBack();
-        GainBox.Quest(questTitle);
     }
 
     // Before the counter, not behind it with her.

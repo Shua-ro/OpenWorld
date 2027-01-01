@@ -15,7 +15,6 @@ public class InnBedScene : StoryScene, IClickable
     public Rect reach;
     public SpriteRenderer bed, blanket, sleeper;
     public Sprite bedMade, bedSlept, eyesClosed;
-    public string questTitle = "A Place to Stay";
 
     readonly List<SpriteRenderer> hidden = new List<SpriteRenderer>();
     bool playing, tip, first, justUp; // first: the night of the story. justUp: not asked again before he has stepped away from the bed
@@ -96,7 +95,6 @@ public class InnBedScene : StoryScene, IClickable
         justUp = true;
         GiveControl();
         SaveGame.Instance.Soon();
-        if (first) GainBox.Quest(questTitle);
     }
 
     void OnEnable() => Clickables.Add(this);

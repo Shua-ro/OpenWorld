@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// A small box at the top of the screen: a new title, a finished quest, or somebody likes him more. One after the other, never stops the game,
+/// A small box at the top of the screen: a new title, or somebody likes him more (a finished quest has <see cref="QuestBanner"/>, which goes first). One after the other, never stops the game,
 /// and waits while the screen is black. Makes itself the first time.
 /// </summary>
 public class GainBox : MonoBehaviour
@@ -47,9 +47,6 @@ public class GainBox : MonoBehaviour
     public static void Title(Titles.Title title) =>
         Add(new Gain { name = "New title", words = title.name, amount = title.words, from = -1f });
 
-    /// <summary>A quest is over.</summary>
-    public static void Quest(string title) => Add(new Gain { name = "Quest complete", words = title, amount = "", from = -1f });
-
     public static void Affinity(AffinityData person, int before, int gained)
     {
         int points = before + gained, step = global::Affinity.StepAt(person, points);
@@ -81,7 +78,7 @@ public class GainBox : MonoBehaviour
         float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
         if (now == null)
         {
-            if (waiting.Count == 0) return;
+            if (waiting.Count == 0 || QuestBanner.TakesPlace) return;
             if ((waiting.Peek().wait -= dt) > 0f) return;
             now = waiting.Dequeue();
             age = 0f;
@@ -106,13 +103,12 @@ public class GainBox : MonoBehaviour
         amount.text = now.amount;
         amount.color = person ? Rose : Cream;
         words.text = now.words;
-        // A title has no face: its rows stand in the middle, three or (a quest) two.
-        float down = person || now.amount != "" ? 0f : 6f;
+        // A title has no face: its three rows stand in the middle.
         foreach (var t in new[] { title, amount, words }) t.alignment = person ? t == amount ? TextAlignmentOptions.Right : TextAlignmentOptions.Left : TextAlignmentOptions.Center;
         float left = person ? 46f : 6f, wide = Wide - left - 6f;
-        PixelUI.Place(title.rectTransform, left, person ? 3f : 1f + down, wide, 14f);
+        PixelUI.Place(title.rectTransform, left, person ? 3f : 1f, wide, 14f);
         PixelUI.Place(amount.rectTransform, left, person ? 3f : 26f, wide, 14f);
-        PixelUI.Place(words.rectTransform, left, person ? 25f : 13f + down, wide, 14f);
+        PixelUI.Place(words.rectTransform, left, person ? 25f : 13f, wide, 14f);
         words.color = person ? Cream : Gold;
         title.color = person ? Gold : (Color)Edge;
     }

@@ -571,3 +571,11 @@ Checked: all 179 tests and Check Talks (0 errors) before the New game card went 
 - [ ] Switch in the pause menu in the middle of a game, then talk; still set after a restart
 - [ ] 1280x720 and 2560x1440: pixels even and sharp
 - [ ] Blue behind Elda and the others too with New: is that wanted?
+
+## Nothing covers the quest notice (card 94, 2027-01-01)
+Checked in Play in Old Gulper's dungeon, notices started by code: portal tip, a new title and a level-up take turns with the large and the small notice; cut by a scene for 2 s, it comes back and ends. No picture of the large one fully shown was taken.
+- [ ] Beat Old Gulper and take the cap at once: the banner is readable, the portal tip comes after it
+- [ ] A Place to Stay and Nine Days Late in normal play: one notice each, no "Quest complete" box
+- [ ] A talk, the bag, an altar or dying in the middle of the notice: it goes on afterwards and is not lost
+- [ ] Affinity after Old Gulper still comes, after the banner
+- [ ] 1280x720 and 2560x1440: the key tip does not touch the small notice

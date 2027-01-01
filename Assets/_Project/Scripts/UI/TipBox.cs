@@ -151,7 +151,8 @@ public class TipBox : MonoBehaviour
             Vector2 screen = new Vector2(Screen.width, Screen.height) / scaler.scaleFactor, half = box.sizeDelta / 2f;
             box.anchoredPosition = new Vector2(Mathf.Round(Mathf.Clamp(at.x, half.x, screen.x - half.x)), Mathf.Round(Mathf.Clamp(at.y, 0f, screen.y - box.sizeDelta.y)));
         }
-        group.alpha = Mathf.MoveTowards(group.alpha, wanted ? 1f : 0f, Time.unscaledDeltaTime / FadeTime);
+        bool show = wanted && !(follows && QuestBanner.Showing); // the near one would lie on the banner
+        group.alpha = Mathf.MoveTowards(group.alpha, show ? 1f : 0f, Time.unscaledDeltaTime / FadeTime);
     }
 
     static void Place(RectTransform r, float x, float width, float height)

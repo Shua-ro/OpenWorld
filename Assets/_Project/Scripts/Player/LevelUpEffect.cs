@@ -40,10 +40,15 @@ public class LevelUpEffect : MonoBehaviour
     Vector3 labelHome;
     float time = -1f;
 
+    static LevelUpEffect instance;
+
     public bool IsPlaying => time >= 0f;
+    /// <summary>The hero's own burst is on the screen.</summary>
+    public static bool Playing => instance != null && instance.IsPlaying;
 
     void Awake()
     {
+        instance = this;
         player = GetComponentInParent<Player>();
         hero = player.GetComponent<SpriteRenderer>();
         lightFrames = Slice(lightSheet);
