@@ -728,3 +728,15 @@ Brief: `Tools/Redesign/Elite_Enemies/BRIEF.md`. Seen on a test save with the her
 - [ ] Every tome, Whirlwind, Riposte and Bolt Step on a shield
 - [ ] Frame rate with a full screen of slimes and a fast elite
 - [ ] Playtest: are 4 in a dungeon enough to notice? Is the shielded giant too long a fight? A fast one's ghosts on a skeleton: too thick?
+
+## Speech bubble emotes (card 104, 2027-01-02)
+
+Brief: `Tools/Redesign/Emotes/BRIEF.md`. `@emote` in the talk files, `Dialogue/Emote.cs`. Seen once each in Play on a test save, all 10; the inn and the first meeting with the talk started directly.
+
+- [ ] Skip a scene with Esc while a bubble is up; click fast through the lines; does a bubble stay over the black?
+- [ ] At other window sizes and full screen: sharp pixels, right over the head
+- [ ] `heart` and `sleep` have no place yet: see them when card 102 puts the heart in (it beats, and is not too much)
+- [ ] `Emote.Show` from a scene script; somebody who walks while his bubble is up; somebody at the upper edge of the picture
+- [ ] The redrawn question mark and dots in the game (only the new sweat drop was seen)
+- [ ] The inn and the first meeting with Elda, played up to the bubble
+- [ ] Playtest: are 10 bubbles too many, is one in the wrong place?
