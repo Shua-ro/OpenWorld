@@ -61,25 +61,26 @@ def pick_sections(page=PICK):
     return out
 
 # done lines are only hidden, in this browser; a line with new takes counts as new again
-VOICE = """const lines=[...document.querySelectorAll('section[data-line]')]
+VOICE = """const lines=[...document.querySelectorAll('section[data-q],section[data-line]')]
 if(lines.length){
-  const key=s=>s.dataset.line+'|'+[...s.querySelectorAll('audio')].map(a=>a.src.split('/').pop()).join(',')
+  const key=s=>(s.dataset.line||s.dataset.q)+'|'+[...s.querySelectorAll('audio,img')].map(a=>a.src.split('/').pop()).join(',')
   const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return []}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   const done=new Set(load('done'));let show=false
   const $=id=>document.getElementById(id)
   function draw(){
-    let left=0,gone=0,picked=0
+    let left=0,gone=0,picked=0,takes=0
     lines.forEach(s=>{const d=done.has(key(s));d?gone++:left++;s.hidden=d&&!show;s.classList.toggle('done',d)
-      if(!d&&s.querySelector('input:checked'))picked++
+      if(!d&&s.dataset.line){takes++;if(s.querySelector('input:checked'))picked++}
       s.querySelector('.mark').textContent=d?'Undo done':'Done'})
-    $('count').textContent=left+' to pick, '+picked+' chosen'
+    document.querySelectorAll('.group-of').forEach(g=>g.hidden=![...g.querySelectorAll('section[data-q]')].some(s=>!s.hidden))
+    if($('count')){$('count').textContent=takes+' to pick, '+picked+' chosen';$('alldone').hidden=!takes}
     $('showdone').textContent=(show?'Hide done':'Show done')+' ('+gone+')';$('showdone').hidden=!gone
-    $('alldone').hidden=!left;$('empty').hidden=!!left||show
+    $('empty').hidden=!!left||show
   }
   const mark=(list,on)=>{list.forEach(s=>{on?done.add(key(s)):done.delete(key(s));if(on)s.querySelectorAll('input').forEach(i=>i.checked=false)});save('done',[...done]);draw()}
   lines.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='mark soft';b.onclick=()=>mark([s],!done.has(key(s)));s.append(b)
     s.addEventListener('change',draw)})
-  $('alldone').onclick=()=>mark(lines,true)
+  if($('alldone'))$('alldone').onclick=()=>mark(lines.filter(s=>s.dataset.line),true)
   $('donepicked').onclick=()=>mark(lines.filter(s=>s.querySelector('input:checked')),true)
   $('showdone').onclick=()=>{show=!show;draw()}
   draw()
@@ -92,23 +93,25 @@ def choices_html():
     for head, want in (('Layouts and other choices', True), ('Voices', False)):
         part = ''.join(choice_html(n, *c) for n, c in enumerate(found)
                        if (image[n] or not any(p for _, p in c[3])) == want)
-        if part: body += f'<h2>{head}</h2>{part}'
+        if part: body += f'<div class="group-of"><h2>{head}</h2>{part}</div>'
     takes = pick_sections()
     if takes:
         body += ('<div class="head"><h2>Voice takes</h2><span id="count" role="status"></span>'
-                 '<button type="button" class="soft" id="showdone"></button><button type="button" class="soft" id="alldone">Mark all done</button></div>'
+                 '<button type="button" class="soft" id="alldone">Mark all done</button></div>'
                  '<p class="n">Play, pick a take on each line, copy your picks into the chat, then mark them done to clear them from this page.</p>'
-                 f'{takes}<p id="empty" class="n" hidden>All voice lines are done.</p>')
+                 f'{takes}')
     if found or takes:
-        body += ('<div class="bar"><button onclick="copyPicks()">Copy my picks</button>'
-                 + ('<button type="button" class="soft" id="donepicked">Mark picked as done</button>' if takes else '')
+        body += ('<p id="empty" class="n" hidden>Everything here is done.</p>'
+                 '<div class="bar"><button onclick="copyPicks()">Copy my picks</button>'
+                 '<button type="button" class="soft" id="donepicked">Mark picked as done</button>'
+                 '<button type="button" class="soft" id="showdone"></button>'
                  + ' <span id="s" role="status"></span><textarea id="o"></textarea></div>')
     else:
         body = '<h2>Nothing to pick</h2><p class="n">When a chat needs you to choose a picture or a voice take, it shows up here.</p>'
     return body
 
 SCRIPT = '''function copyPicks(){
-  const out=[...document.querySelectorAll('section[data-q],section[data-line]:not([hidden])')].map(s=>{const c=s.querySelector('input:checked');return c?(s.dataset.q||s.dataset.line)+' => '+c.value:null}).filter(Boolean)
+  const out=[...document.querySelectorAll('section[data-q]:not([hidden]),section[data-line]:not([hidden])')].map(s=>{const c=s.querySelector('input:checked');return c?(s.dataset.q||s.dataset.line)+' => '+c.value:null}).filter(Boolean)
   const t=out.length?'My picks:\\n'+out.join('\\n'):'My picks: none'
   const o=document.getElementById('o'),s=document.getElementById('s')
   navigator.clipboard.writeText(t).then(()=>s.textContent='Copied '+out.length,()=>{o.style.display='block';o.value=t;o.select();s.textContent='Press Ctrl+C'})
@@ -446,7 +449,7 @@ section section{background:#edf1ea;border-radius:14px;padding:14px 18px;margin:1
 .t{display:flex;flex-wrap:wrap;gap:16px}img{display:block;max-width:440px;max-height:320px;border-radius:14px}audio{display:block}
 textarea{width:100%;height:120px;display:none}button{font:inherit;font-weight:600;background:#1f4d36;color:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
 section[data-line]{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;position:relative;background:#f7f9f5;border:1px solid #e2e7df}
-section[hidden]{display:none}section[data-line] h3,section[data-line] .w{grid-column:1/-1;margin:0}section[data-line] h3{font-size:.75rem;color:#5b6a60;padding-right:100px}.w{font-size:1.05rem;font-weight:600}
+section[hidden],.group-of[hidden]{display:none}section[data-q]{position:relative}section[data-q] h3{padding-right:100px}section[data-line] h3,section[data-line] .w{grid-column:1/-1;margin:0}section[data-line] h3{font-size:.75rem;color:#5b6a60;padding-right:100px}.w{font-size:1.05rem;font-weight:600}
 section[data-line] .t{display:block;background:#fff;border:2px solid #e2e7df;border-radius:14px;padding:10px}section[data-line] .t:has(input:checked){border-color:#1f4d36;background:#e3eee5}
 section[data-line] .t label{display:block;margin:0 0 6px;padding:2px 0;background:none;color:#16211a}section[data-line] input{accent-color:#1f4d36;width:18px;height:18px;vertical-align:middle;margin-right:6px}
 section[data-line] audio{width:100%;height:36px}section[data-line] small{margin-top:4px}

@@ -18,7 +18,7 @@ To ask the user to pick, write one file per question: `Tools/Dashboard/choices/<
 - `question`: one line.
 - `file`: path from the repo root (or a full path). Images (png, jpg, gif, webp) show under "Layouts"; sound (mp3, wav, ogg) gets a play button under "Voices". `file` may be left out for a text-only option.
 - One question per file. Several spoken lines = several files.
-- The user picks, presses "Copy my picks" and pastes into the chat. Then that chat deletes its file.
+- The user picks, presses "Copy my picks" and pastes into the chat. "Done" (or "Mark picked as done") hides it in that browser; "Show done" brings it back. Then that chat deletes its file.
 
 The 5-hour ring is an estimate from this PC's logs. If its reset time differs from the app's (use elsewhere starts a window unseen here), a chat sets the real one: `python ~/.claude/usage-watch/watch.py --real 17:00`.
 
