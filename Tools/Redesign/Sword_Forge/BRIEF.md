@@ -27,7 +27,7 @@ What speaks for the recommendations:
 - Bertram's price list for gear stays, but there is little left to sell him.
 
 ## Shop screen, with card 91
-Card 91 draws tabs Buy and Sell on the left panel. This card adds a third, Forge, at Bertram only. Canvas units (640x360): Buy 125, Sell 163, Forge 204, y 132, height 21, widths 35, 38, 44. Elda keeps card 91's two tabs. If card 91 ends without tabs (its idea B), this card brings Buy and Forge itself. With C there is no Forge tab.
+Card 91 draws tabs Buy and Sell on the left panel. This card adds a third, Forge, at Bertram only. Canvas units (640x360): Buy 125, Sell 163, Forge 204, y 132, height 21, widths 35, 38, 44. Elda keeps card 91's two tabs. Layout A (the offer) was picked for card 91 on 2027-01-01, so the tabs are certain: `../Shop_Selling/BRIEF.md`. With C there is no Forge tab.
 
 ---
 # BUILD BRIEF for Sonnet
@@ -60,6 +60,7 @@ Only when the merchant forges (new bool on `Merchant`, true for Bertram). Places
 - Middle panel: sword with the sign in its corner, name, new damage line, "Its lines stay", costs, button "Forge". When refused, the reason stands above the button, which is grey.
 - A sword that has an element asks first: "Replace Ice with Fire?", Yes and No.
 - In the bag only weapons and shards are bright. Here a click never sells, Ctrl + click neither.
+- Opening the Forge tab empties card 91's offer. Offered things stay in the bag until Sell, so otherwise one sword could be in the offer and in the forge at once. Test: offer a sword, open Forge, go back to Sell: the offer is empty and the sword is still in the bag.
 - Empty: "Click a sword in your bag".
 - Success: sound of the crafting tab, sign flashes once.
 - The element sign also shows in the corner of every sword's slot in the bag and when worn.
