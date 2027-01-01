@@ -144,7 +144,7 @@ public class Merchant
     public bool Buy(Item item, int count, ItemSlots into)
     {
         long cost = (long)Asks(item) * count;
-        if (cost <= 0 || cost > InnStay.Spendable || into.RoomFor(item) < count) return false;
+        if (cost <= 0 || cost > Money.Amount || into.RoomFor(item) < count) return false;
         if (!item.IsGear) into.TryAdd(item, count);
         else for (int i = 0; i < count; i++) into.TryAdd(item.Copy()); // every piece of gear is its own
         Money.Add(-cost);
@@ -155,6 +155,6 @@ public class Merchant
     public int MostOf(Item item, ItemSlots into)
     {
         int each = Asks(item);
-        return each <= 0 ? 0 : (int)Math.Min(InnStay.Spendable / each, into.RoomFor(item));
+        return each <= 0 ? 0 : (int)Math.Min(Money.Amount / each, into.RoomFor(item));
     }
 }

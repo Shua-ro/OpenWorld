@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine;
 
-/// <summary>"A Place to Stay": the inn's lock, the 5 bronze kept for the room, the order of the steps and the words.</summary>
+/// <summary>"A Place to Stay": the inn's lock, no bronze held back in the shops, the order of the steps and the words.</summary>
 public class InnTests
 {
     long before;
@@ -26,21 +26,14 @@ public class InnTests
     }
 
     [Test]
-    public void NoTradeTakesTheRoomsBronze()
+    public void HeCanSpendEveryBronzeBeforeTheRoomIsPaid()
     {
-        Money.Set(12);
         var sword = ItemLookup.FindItem("Sword Level 1"); // 10 bronze
-        Assert.AreEqual(12, InnStay.Spendable, "before the boots");
         StoryFlags.Set(BootsScene.BootsOn);
-        Assert.AreEqual(7, InnStay.Spendable);
-        Assert.AreEqual(0, Trade.Bertram.MostOf(sword, new ItemSlots(1, 32)));
-        Assert.IsFalse(Trade.Bertram.Buy(sword, 1, new ItemSlots(1, 32)));
-        Assert.AreEqual(12, Money.Amount);
-        Money.Set(3);
-        Assert.AreEqual(0, InnStay.Spendable);
-        StoryFlags.Set(InnStay.Taken);
-        Money.Set(12);
-        Assert.IsTrue(Trade.Bertram.Buy(sword, 1, new ItemSlots(1, 32)), "the room is paid");
+        Money.Set(10);
+        Assert.AreEqual(1, Trade.Bertram.MostOf(sword, new ItemSlots(1, 32)));
+        Assert.IsTrue(Trade.Bertram.Buy(sword, 1, new ItemSlots(1, 32)));
+        Assert.AreEqual(0, Money.Amount);
     }
 
     [Test]

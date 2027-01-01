@@ -547,3 +547,9 @@ Checked: all tests; in Play with a test save, by code: EXP of a warrior at three
 - [ ] Skeleton packs: warrior 3 hits, archer and mage 2, giant about 7; deadly but fair, potions enough, not a slog
 - [ ] The necromancer with 18,000 life: length of the fight, fire 75 and bone hands 100, is his chant still breakable
 - [ ] Old Gulper: his fight was not changed, but the hero is about a level lower there
+
+## All money can be spent before the room is paid (card 76, 2027-01-01)
+Checked: inn and trade tests; in Play with a test save: Bertram's Rusty Sword bought with the last 10 bronze (window driven from code); at the counter 3 bronze refused, 5 paid.
+- [ ] By hand: spend everything at Elda and at Bertram, try the counter, earn 5 (farm, sell), come back, pay and sleep
+- [ ] Nothing to sell and 0 bronze: the tip says "Sell something to Elda", is farming obvious enough?
+- [ ] Save and load with under 5 bronze at the inn

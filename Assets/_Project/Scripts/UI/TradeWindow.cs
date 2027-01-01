@@ -248,9 +248,9 @@ public class TradeWindow : MonoBehaviour
         if (price <= 0) return;
 
         amount.text = count.ToString();
-        bool poor = Buying && InnStay.Spendable < price;
+        bool poor = Buying && Money.Amount < price;
         bool enough = Buying && IsPotion(item) && HotbarManager.Instance.PotionsLeft == 0;
-        total.text = enough ? $"{HotbarManager.MaxPotions} is the most" : poor ? Money.Amount >= price ? "Keep 5 for a room" : "Too expensive" : most == 0 ? "Bag is full" : $"Total {Money.Coins((long)price * count)}";
+        total.text = enough ? $"{HotbarManager.MaxPotions} is the most" : poor ? "Too expensive" : most == 0 ? "Bag is full" : $"Total {Money.Coins((long)price * count)}";
         total.color = most == 0 ? Red : Ink;
         confirm.text.text = Buying ? "Buy" : "Sell";
         all.text.text = Buying ? "Max" : "All";

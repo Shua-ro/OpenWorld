@@ -33,5 +33,5 @@
 
 ## For the builder
 
-- The shop must not let him drop below 5 bronze until the room is paid.
+- The shops hold nothing back for the room: he may spend it all and earn the 5 again (card 76, 2027-01-01).
 - The save point thought only works if the old game saved at inns. Cut it if not.

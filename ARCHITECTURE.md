@@ -372,7 +372,7 @@ A zone of its own like Elda's, one camera view. **Tools > OpenWorld > Ashford > 
 ### The inn and "A Place to Stay" (`Inn`, `InnUpstairs`)
 Two zones, one camera view each, built like Bertram's shop by **Tools > OpenWorld > Ashford > Build Inn** (`Editor/InnBuilder.cs`, numbers from `Tools/Redesign/Inn/BRIEF.md`; it copies the art from `final/`, builds both scenes and the door in town, and replaces everything in them). Words: `A_Place_to_Stay_Draft.md`, talks `PlaceToStay_1`, story file `PlaceToStay.txt`, quest asset `APlaceToStay`. The rules and flags are in `World/InnStay.cs`.
 - **The evening:** the first time the town loads after `NineDays_Done`, `Town` sets `PlaceToStay_Out`: the quest is up, the inn's door opens for good and the story holds the night until he has slept.
-- **Money:** from the boots until the room is paid, `InnStay.Spendable` keeps 5 bronze back from every purchase. With less than that, a tip at the counter sends him to sell something.
+- **Money:** no bronze is held back for the room, the shops take all of it (card 76). With less than 5, a tip at the counter sends him to sell something; he can leave, earn it and come back.
 - **Counter** (`World/InnCounterScene.cs`): the talk begins by itself; then "Pay 5 bronze" with F or a click. The stairs up (a `quiet` `Door`) open with `PlaceToStay_Paid`.
 - **Bed** (`World/InnBedScene.cs`): "Sleep". He is a picture in the bed (the real hero hidden beside it), black, `DayClock.Sleep()`, `PlaceToStay_Slept`. After that night the bed is his, free and at any hour ("Sleep until morning"). **Card 50 begins here: `after: PlaceToStay_Bed`.** Later the inn is just open; the innkeeper says nothing.
 
