@@ -8,7 +8,7 @@ Board: https://github.com/users/Shua-ro/projects/1/views/1 (private). It shows e
 
 | # | Card | Done when | Status |
 |---|---|---|---|
-| 96 | Long pause between voiced lines on entering the dungeon (user, 2027-01-01: "it is played two lines with a very long pause, they should be played continously only pause when a diff convo comes up") | Inside the E Rank gate the lines of one conversation follow each other with no long gap; a pause only before a different conversation | Check: built 2027-01-01, gap timed in Play (about 1.5 s around the "...", 0.3 s before Tilly's reply); not yet heard by the user |
+| 96 | Long pause between voiced lines on entering the dungeon (user, 2027-01-01: "it is played two lines with a very long pause, they should be played continously only pause when a diff convo comes up") | Inside the E Rank gate the lines of one conversation follow each other with no long gap; a pause only before a different conversation | Check: built 2027-01-01, gap timed in Play (about 1.5 s around the "...", 0.3 s before Tilly's reply); Bram's lines and the hero's replies now run on as one talk, from the cap to "...Pell."; not yet heard by the user |
 
 ## Fix now: added 2026-12-28
 

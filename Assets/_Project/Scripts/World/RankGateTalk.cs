@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// The voices heard in the E Rank dungeon while he clears it alone (card 75): subtitles with recordings, one section after another
-/// as he gets further in, without stopping play. Lines of one conversation follow each other at once; "Again" goes straight on from "Ask". Each section is heard once (a flag). Running ahead keeps the order. The boss fight
+/// as he gets further in, without stopping play. Lines of one conversation follow each other at once; a section that only carries on a conversation (GoesOn) follows without waiting for its room. Each section is heard once (a flag). Running ahead keeps the order. The boss fight
 /// and dying cut the line, which is said again afterwards. All are due before the boss: after him comes RankAfterScene. Placed by Tools > OpenWorld > World Kit > 11. Build E Rank Dungeon.
 /// </summary>
 public class RankGateTalk : StoryScene
@@ -16,6 +16,12 @@ public class RankGateTalk : StoryScene
     {
         "RankUnconfirmed_Gate_Ask", "RankUnconfirmed_Gate_Again", "RankUnconfirmed_Gate_Entrance",
         "RankUnconfirmed_Gate_Halfway", "RankUnconfirmed_Gate_Deeper", "RankUnconfirmed_Gate_Clear", "RankUnconfirmed_Gate_Harder",
+    };
+
+    // Sections of the same conversation as the one before: Tilly's answer, and all that Bram says to him about the cap.
+    static readonly string[] GoesOn =
+    {
+        "RankUnconfirmed_Gate_Again", "RankUnconfirmed_Gate_Halfway", "RankUnconfirmed_Gate_Deeper", "RankUnconfirmed_Gate_Clear",
     };
 
     [Tooltip("For each section the room whose entry makes it due.")]
@@ -40,18 +46,21 @@ public class RankGateTalk : StoryScene
     {
         if (StoryFlags.Has(RankStory.Found)) yield break; // the others are no longer in here
         Talks.Prepare("RankUnconfirmed_Gate");
+        bool said = false; // the section before was said just now
         for (int s = 0; s < Sections.Length; s++)
         {
             if (StoryFlags.Has(Heard + Sections[s])) continue;
-            bool goesOn = Sections[s] == "RankUnconfirmed_Gate_Again"; // she answers what was just said: no wait, no next room
+            bool goesOn = said && Carries(s); // no wait, no next room
             while (!goesOn && !Due(s)) yield return null;
             yield return Quiet(goesOn ? Breath : s == Sections.Length - 1 ? AfterClear : Settle); // "Harder" comes soon after his "...Pell."
             yield return Play(Talks.Get(Sections[s]));
             StoryFlags.Set(Heard + Sections[s]); // only now: left halfway, it is said again
-            bool more = s + 1 < Sections.Length && Sections[s + 1] == "RankUnconfirmed_Gate_Again";
-            if (s < Sections.Length - 2 && !more) yield return Quiet(BetweenSections);
+            said = true;
+            if (s < Sections.Length - 2 && !Carries(s + 1)) yield return Quiet(BetweenSections);
         }
     }
+
+    static bool Carries(int section) => System.Array.IndexOf(GoesOn, Sections[section]) >= 0;
 
     // So long with nothing else going on.
     IEnumerator Quiet(float seconds)
