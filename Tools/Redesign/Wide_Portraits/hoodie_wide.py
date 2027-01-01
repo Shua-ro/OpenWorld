@@ -18,7 +18,7 @@ def close(n):
         for y in range(28,48):
             s=[x for x in range(48) if q[x,y][:3] in SKIN]; [q.__setitem__((x,y),(0,0,0,0)) for x in range(48) if not s[0]<=x<=s[-1]+1]
     if n=="confused":  # the user wanted him clueless, not annoyed: eyes, brows and mouth of the approved cape face, which lies 1 right and 9 down of this one, in the colours of the close-ups
-        q=i.load(); w=Image.open(os.path.join(H,"..","Hero_Cape","final","Swordsman_Wide_confused.png")).convert("RGBA").load(); L=[(lab(c),c) for c in {c[:3] for m in ("confused","serious","wonder") for c in Image.open(os.path.join(FACES,f"Swordsman_{m}.png")).convert("RGBA").get_flattened_data() if c[3]} if c not in ((97,96,101),(56,59,67))]  # without the two greys of the hood
+        q=i.load(); w=Image.open(os.path.join(H,"..","Hero_Cape","final","Swordsman_Wide_confused.png")).convert("RGBA").load(); L=[(lab(c),c) for c in {c[:3] for m in ("confused","serious","wonder") for c in Image.open(os.path.join(FACES,f"Swordsman_{m}.png")).convert("RGBA").get_flattened_data() if c[3]} if c not in ((97,96,101),(56,59,67))]+[(lab((201,218,228)),(201,218,228))]  # without the two greys of the hood, with the pale grey of "scared" for the shade on the eye whites
         for x0,y0,x1,y1 in ((12,11,39,24),(20,33,31,40)):
             for y in range(y0,y1):
                 for x in range(x0,x1):
