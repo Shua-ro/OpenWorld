@@ -8,8 +8,8 @@ From the card: the clerk opens the map near Ashford, fog covers locked regions, 
 
 1. **Both: new gates keep appearing, and now and then there is a handmade story gate** (user's pick, 2027-01-02). About three are open near Ashford at a time. A cleared one closes for good; a new one opens somewhere else a day or so later. Built from a few dungeon layouts with changing enemies, boss and rank. A story gate has its own place, name and boss.
 2. **A gate above his rank is shown but locked** (user, 2027-01-02: "Shown but locked"). As a D Rank he can enter F, E and D gates. Now and then a C gate shows with a lock, until he is C Rank.
-3. **REOPENED, see 3b below.** Was: **Only D gates count towards the ten for C Rank**, from the day he registers (user, 2027-01-02: "Only D gates"). F and E gates still give loot and money. The two gates from before do not count.
-4. **The posted rank is sometimes wrong** (user, 2027-01-02: "Yes, sometimes"). About one gate in ten is one rank higher than posted. The details hold a hint, such as "Last party: 1 of 4 back" on an E gate. He learns the true rank inside. The posted rank decides whether he may enter; the true rank decides what it counts as, so an E gate that is really D counts towards the ten. A D gate that is really C counts too (suggested with this rule, not asked apart).
+3. **E and D gates count towards the ten for C Rank, a D gate counts double** (user, 2027-01-02: "E and D, D double"; replaces "Only D gates", because of rule 7). Counted from the day he registers, so the two gates from before do not count. F gates count for nothing but still give loot and money.
+4. **The posted rank is sometimes wrong** (user, 2027-01-02: "Yes, sometimes"). About one gate in ten is one rank higher than posted. The details hold a hint, such as "Last party: 1 of 4 back" on an E gate. He learns the true rank inside. The posted rank decides whether he may enter; the true rank decides what it counts as, so an E gate that is really D counts double. A D gate that is really C counts double too (suggested, not asked apart).
    Details shown: name, posted rank, state, enemies seen, last party, mana stones, what the Guild pays (suggested, no objection).
 5. **Entering is a short ride, then the gate** (user, 2027-01-02: "Short ride, then gate"). The map closes, he rides past for about three seconds (a key skips it), then he stands before the gate in the open, can use his bag, and walks in himself. Reuse the ride (`AshfordRide`) and the gate place (`AshfordGate`) of Rank Unconfirmed. "Not now" closes only the details: he is back on the map and the gate stays open.
 6. **A gate left before the boss is dead stays open and refills** (user, 2027-01-02: "Stays open, refills"). Enemies and boss are back on a new visit, opened chests stay open; a trip through his town portal is still the same visit.
@@ -35,7 +35,6 @@ Ask them in the chat only, not on the dashboard (user, 2027-01-02: "just write i
 4. Answered
 5. Answered
 6. Answered
-3b. Reopened by decision 7: with mostly E gates, what counts towards the ten
 7. What the fog hides, and what lifts it (asked: his rank, the story or both; not answered yet)
 8. When the clerk gives the map (card 103), and whether it also opens anywhere else
 9. What belongs to card 81 (bounties, ranks) and not here
