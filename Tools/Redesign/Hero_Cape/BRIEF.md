@@ -1,6 +1,6 @@
 # The hero's armour and large cape (card 102): design, NOT READY TO BUILD
 
-**State 2027-01-01: cape type B (wrapped cloak) PICKED by the user ("this type of cape"), picture `source/Flow_1_Cape_B.webp`. The armour in it is REFUSED ("but why isnt he wearing armour?"): it looks like normal clothes.** Both new armours are drawn on the same man and cloak, waiting for the pick: `Armour_1_and_2.png` (1 plated leather, 2 steel chest). Don't build from this yet.
+**State 2027-01-01: cape type B (wrapped cloak) PICKED by the user ("this type of cape"), picture `source/Flow_1_Cape_B.webp`. The armour in it is REFUSED ("but why isnt he wearing armour?"): it looks like normal clothes.** Both new armours are drawn on the same man and cloak, `Armour_1_and_2.png`. **Armour 2, the steel chest, PICKED by the user 2027-01-01 ("Steel chest").** Don't build from this yet.
 
 Flow: made in the user's shuaaroramirez account, project "Jan 01 - 16:45" (the user chose it), 0 credits. The academic account was refused ("unusual activity", then a usage limit). Don't change Flow's page with scripts. Armour 1 is an edit of armour 2, so both are in one picture's history. The files in `source/` named `_screen` were read from the screen at small size: good for choosing, not for cutting sprites.
 
@@ -49,9 +49,20 @@ Start of both:
 - **1. Plated leather:** The vest becomes a thick, stiff armoured vest of hardened black leather, covered with rows of overlapping dark steel plates held by small rivets, with a raised stiff collar, thick edges, and strong side straps with steel buckles. The trousers get hardened leather plates with steel rims strapped over the thighs and knees.
 - **2. Steel chest:** The vest becomes a fitted breastplate of dull dark steel in three smooth overlapping pieces, worn over a thick black leather vest whose edge shows at the neck, arms and waist, held by leather straps with steel buckles, with short overlapping steel strips over the hips. The trousers get smooth dark steel plates strapped over the thighs and knees.
 
+## Portrait and small figure (drawn 2027-01-01, not approved yet)
+Same Flow project, 0 credits. Previews: `Portrait_In_The_Box.png`, `Small_Figure.png`, made by `preview.py`; the cut pictures are in `cut/`. **These are previews read from the screen. For the final art, download the pictures from Flow (ask the user first) and cut them again.**
+
+- **Portrait 1, close** (`source/Flow_4_Close_Cape_screen.png`): the four faces of today's sheet, unchanged, with cloak in place of hoodie. Same frame and pixel size as today (48 drawn pixels). Little of the cape shows. `serious`, `deadpan`, `half_smile` and `resolute` are there; 12 faces are missing.
+- **Portrait 2, wider** (`source/Flow_5_Bust_Cape_screen.png`, suggested): down to the chest, the whole cloak and some steel show. Only `serious` (my mouse pointer is in that screen read) and `half_smile`; 14 faces are missing. It has about 72 drawn pixels across, finer than today's 48, so the two do not match in pixel size. Ask Flow for 48 if this one is picked, and look whether the face still reads.
+- **Small figure** (`source/Flow_6_Small_Figure_screen.png`): front, side, back at his real size, 38 pixels high without the shadow. The cloak is about as wide as his hair.
+
+Measure the final cut with `../Style_Critic/measure.py`; limits for a person are in `../Art_Rule/README.md`.
+
+Prompts of these three: in Flow, under each picture.
+
 ## Next
-1. Armour 1 and 2 on cape B: show both, the user picks; put the choice on the dashboard.
-2. Small figure in the picked cape: attach `source/Guide_Small.png` (front, side, back from the game) and `../Art_Rule/Art_Rule_Samples.png`, then measure it as `../Art_Rule/README.md` says. The cape must stay clear of the sword arm.
-3. Portrait in the picked cape: attach `source/Guide_Face.png` (his `serious` face from the New set). No pixel cleanup on portraits.
-4. All 16 faces of a set need the new outfit. Two sets exist: New (`../Hero_Portraits/final_B/`) and Classic. Not answered: which one first.
+1. The user picks the portrait (dashboard: `hero-cape-portrait`) and says yes or no to the small figure.
+2. Draw the missing faces in the picked frame, a few per sheet, each time attached to the picked picture.
+3. All movements of the small figure. `Body_Boots.png` has 17 columns and 4 rows (idle, walk, swing) and there is a drinking sheet; only three standing views exist with the cloak. The cloak must stay clear of the sword arm.
+4. Classic portraits: not answered whether they get the cape too. New ones were done first because they are what the game shows by default.
 5. Item pictures for vest, trousers and cape, then the build steps here.
