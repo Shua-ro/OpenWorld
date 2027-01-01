@@ -60,7 +60,7 @@ Measure the final cut with `../Style_Critic/measure.py`; limits for a person are
 
 Prompts of these three: in Flow, under each picture.
 
-### Drawn whole from the approved faces (2027-01-02, 15 APPROVED by the user; `confused` drawn again, waiting for the yes)
+### Drawn whole from the approved faces (2027-01-02, all 16 APPROVED by the user)
 User on the pasted version below: "the body does not match that angle", "just generate new one with that as reference", "why also the top of the head is flat??". And: "if the face is facing forward every is facing forward".
 
 - `Whole_Faces.png` shows all 16 beside today's close-ups, `Whole_In_The_Box.png` one of each direction in the talk box. Pictures: `source/Whole_<name>.png`, 606x606, READ FROM THE SCREEN, green background, one drawn pixel about 6 screen pixels (about 101 across). Made into sheets by `whole.py`.
@@ -70,7 +70,7 @@ User on the pasted version below: "the body does not match that angle", "just ge
 - The faces are redrawn after the approved ones, not pixel copies. Cloak and steel stay in place within a direction, so nothing jumps when only his face changes.
 - One face per SQUARE picture: two side by side cut the cloak off and press the head flat. Do NOT attach the pasted version, Flow copies its body.
 - The large shoulder touches the picture's edge a little in the two turned directions.
-- Next: after the yes, ask the user for the downloads from Flow, then cut them to clean pixels on a clear background.
+- Next: ask the user for the downloads from Flow, then cut them to clean pixels on a clear background.
 
 ### The approved faces pasted on a body (2027-01-02, REFUSED, do not build from it)
 User: "those faces are already approved it was unneeded to create a new set of face", "maybe use those but turn them wide". He means the 16 close-ups in the game (`../Hero_Portraits/final_B/`), not the classic hoodie portraits.
@@ -122,7 +122,7 @@ Today the worn leather set (F Rank) gives 4% vest, 3% trousers, 2% cap. These ar
 - `RankStory.WearsArmour` looks at the Chest slot: the new vest counts, which is right.
 
 ## Next
-1. The user says yes or no to the new `confused` face (the other 15 wide faces are approved), and to the small figure, the icons and the stats.
+1. The 16 wide faces are approved; the user still says yes or no to the small figure, the icons and the stats.
 2. Elda's wide faces are another job: `../Wide_Portraits/BRIEF.md`. Use the same size for both.
 3. All movements of the small figure. `Body_Boots.png` has 17 columns and 4 rows (idle, walk, swing) and there is a drinking sheet; only three standing views exist with the cloak. `HeroOutfits` needs every one of his pictures in the new look, cut the same. The cloak must stay clear of the sword arm.
 4. Classic portraits: not answered whether they get the cape too.
