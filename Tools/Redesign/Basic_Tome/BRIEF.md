@@ -7,6 +7,7 @@ Pictures: `Concepts.png` (`mock.py`), `Icons.png` (`icons.py`).
 - **First build: Ember Cut (fire) and Bolt Step (lightning).** Ice and wind come later, once these feel good.
 - **Ember Cut comes from the last slime in the clearing**, for everyone. This adds one step to the locked clearing script.
 - **Bolt Step flashes to any enemy.** A small spark marks those that one hit kills. Killed within 1 s: ready again at once. Still alive after 1 s: 3 s wait.
+- **Gear must match the tome:** "+% fire damage" lines on the sword or armour help Ember Cut, lightning lines help Bolt Step. Fire lines do nothing for Bolt Step, also on a fire sword.
 - Earlier, on the card: fire is a bit larger than the normal attack and scales with fire damage.
 
 ## Decided here, not asked (the user may change them)
@@ -34,7 +35,7 @@ Pictures: `Concepts.png` (`mock.py`), `Icons.png` (`icons.py`).
 
 ## Together with the other cards
 - **Card 83, Heavy:** built. Section 3 below is the only new rule.
-- **Card 84, resistance:** build it FIRST. It may let enemies resist one element, so both cards need a hit to carry its element. Use what 84 built in `PlayerSkills.Hit` and `PlayerStats`; do not add a second way. If 84 isn't built or left that out, build section 1 as written. Read `Tools/Redesign/Resistance/BRIEF.md` before starting.
+- **Card 84, resistance:** build it FIRST. It may let enemies resist one element, so both cards need a hit to carry its element. Use what 84 built in `PlayerSkills.Hit` and `PlayerStats`; do not add a second way. Its brief has all of section 1 (optional element, `DamageAs`, `NormalHit`) in its section 4, so section 1 here should only need checking. Read `Tools/Redesign/Resistance/BRIEF.md` before starting.
 - If enemies resist fire, Ember Cut is weak against them. That is intended: he swaps the tome.
 
 ---
