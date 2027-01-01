@@ -3,12 +3,13 @@ using UnityEngine;
 
 /// <summary>
 /// The voices heard in the E Rank dungeon while he clears it alone (card 75): subtitles with recordings, one section after another
-/// as he gets further in, without stopping play. Each section is heard once (a flag). Running ahead keeps the order. The boss fight
+/// as he gets further in, without stopping play. Lines of one conversation follow each other at once; "Again" goes straight on from "Ask". Each section is heard once (a flag). Running ahead keeps the order. The boss fight
 /// and dying cut the line, which is said again afterwards. All are due before the boss: after him comes RankAfterScene. Placed by Tools > OpenWorld > World Kit > 11. Build E Rank Dungeon.
 /// </summary>
 public class RankGateTalk : StoryScene
 {
-    const float Settle = 2f, BetweenSections = 6f, AfterClear = 4f, Breath = 0.7f, Beat = 1.3f;
+    // Breath and Reading are the silence after a line, as in DungeonStory: a recording brings 0.1 s of its own.
+    const float Settle = 2f, BetweenSections = 6f, AfterClear = 4f, Breath = 0.15f, Reading = 0.5f;
     const string Heard = "Heard_";
 
     static readonly string[] Sections =
@@ -42,11 +43,13 @@ public class RankGateTalk : StoryScene
         for (int s = 0; s < Sections.Length; s++)
         {
             if (StoryFlags.Has(Heard + Sections[s])) continue;
-            while (!Due(s)) yield return null;
-            yield return Quiet(s == Sections.Length - 1 ? AfterClear : Settle); // "Harder" comes soon after his "...Pell."
+            bool goesOn = Sections[s] == "RankUnconfirmed_Gate_Again"; // she answers what was just said: no wait, no next room
+            while (!goesOn && !Due(s)) yield return null;
+            yield return Quiet(goesOn ? Breath : s == Sections.Length - 1 ? AfterClear : Settle); // "Harder" comes soon after his "...Pell."
             yield return Play(Talks.Get(Sections[s]));
             StoryFlags.Set(Heard + Sections[s]); // only now: left halfway, it is said again
-            if (s < Sections.Length - 2) yield return Quiet(BetweenSections);
+            bool more = s + 1 < Sections.Length && Sections[s + 1] == "RankUnconfirmed_Gate_Again";
+            if (s < Sections.Length - 2 && !more) yield return Quiet(BetweenSections);
         }
     }
 
@@ -71,8 +74,7 @@ public class RankGateTalk : StoryScene
                 i--;
                 continue;
             }
-            bool silence = talk.lines[i].text == "..." || (i + 1 < talk.lines.Count && talk.lines[i + 1].text.StartsWith("..."));
-            yield return new WaitForSeconds(silence ? Beat : Breath);
+            yield return new WaitForSeconds(Sfx.Recording(talk.id, i) != null ? Breath : Reading);
         }
     }
 

@@ -13,7 +13,7 @@ public class Subtitle : MonoBehaviour
     const float Bottom = 74f, OverBoss = 86f, SideRoom = 8f, HeightRoom = 4f, FadeTime = 0.2f; // clear of the bars and the hotbar
     static readonly Color32 Plate = new(14, 16, 24, 170), Ink = new(245, 236, 226, 255);
 
-    const float ShortestTime = 1.5f, TimePerLetter = 0.05f; // without a recording
+    const float ShortestTime = 1.5f, TimePerLetter = 0.05f, SilentTime = 0.8f; // without a recording; SilentTime: "..."
 
     static Subtitle instance;
 
@@ -45,10 +45,11 @@ public class Subtitle : MonoBehaviour
         if (talk.alone && l.IsThought) words = words[1..^1];
         string name = l.person.IsHero ? HeroName.Speaker : l.unknown ? "???" : l.person.shows;
         string shown = talk.alone || name == "" ? words : $"<color=#{ColorUtility.ToHtmlStringRGB(l.person.colour)}>{name}</color>  {words}";
-        Say(Sfx.Recording(talk.id, line), shown, words.Length, l.IsThought);
+        float read = l.text == "..." ? SilentTime : ShortestTime + TimePerLetter * words.Length;
+        Say(Sfx.Recording(talk.id, line), shown, read, l.IsThought);
     }
 
-    static void Say(AudioClip voice, string text, int letters, bool thought)
+    static void Say(AudioClip voice, string text, float read, bool thought)
     {
         if (instance == null)
         {
@@ -58,7 +59,7 @@ public class Subtitle : MonoBehaviour
         }
         if (voice == null) Sfx.Hush();
         Sfx.Say(voice, thought);
-        instance.left = voice == null ? ShortestTime + TimePerLetter * letters : 0f;
+        instance.left = voice == null ? read : 0f;
         instance.words.text = text;
         var size = instance.words.GetPreferredValues(text);
         // Even numbers, so the middle falls on a whole pixel.
