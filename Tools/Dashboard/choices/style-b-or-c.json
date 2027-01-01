@@ -1,0 +1,9 @@
+{
+  "question": "Style of the game: B crisp, C ink, or today's look? (each picture: today above, new below)",
+  "chat": "Style critic, card 87",
+  "options": [
+    {"label": "B: quiet world, crisp (recommended)", "file": "Tools/Redesign/Style_Critic/trial_B2/Today_And_B_houses.png"},
+    {"label": "C: ink and shadow", "file": "Tools/Redesign/Style_Critic/trial_C/Today_And_Ink.png"},
+    {"label": "Keep today's look"}
+  ]
+}

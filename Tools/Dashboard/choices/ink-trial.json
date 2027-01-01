@@ -1,9 +1,0 @@
-{
-  "question": "Ink and shadow (direction C), trial picture of the south gate: what now?",
-  "chat": "Style critic, card 87",
-  "options": [
-    {"label": "C: go on with ink and shadow", "file": "Tools/Redesign/Style_Critic/trial_C/Today_And_Ink.png"},
-    {"label": "B: show the quiet world again, crisp this time"},
-    {"label": "Keep today's look", "file": "Tools/Redesign/Style_Critic/trial_C/today.png"}
-  ]
-}
