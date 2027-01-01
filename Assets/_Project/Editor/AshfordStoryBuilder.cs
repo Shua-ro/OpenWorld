@@ -375,6 +375,7 @@ public static class AshfordStoryBuilder
         NineDaysBuilder.InShop(s, counter);
 
         RankBuilder.InShop(shop);
+        ArmourPromiseBuilder.InShop(shop);
     }
 
     // The 16 frames "Ledger_00_before.png" and on, in the folder LedgerCloseup. None there yet: an empty slot, and the scene leaves it out.

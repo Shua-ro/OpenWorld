@@ -26,6 +26,8 @@ public class Item
     public float heals;
     [Tooltip("A skill tome: its number in the hotbar uses the class of the same name in Player/Tomes.")]
     public bool isTome;
+    [Tooltip("Given by somebody in the story: merchants pay nothing for it and it can't be broken down.")]
+    public bool gift;
     [TextArea, Tooltip("Uniques: what is special about it, for the tooltip. The effect itself is on the Weapon.")]
     public string effect;
     [Tooltip("Uniques: the quote at the bottom of the tooltip.")]
@@ -43,7 +45,7 @@ public class Item
     static readonly string[] NoSupports = new string[0];
 
     public bool IsGear => equipSlot != EquipSlot.None;
-    public bool IsArmour => equipSlot == EquipSlot.Head || equipSlot == EquipSlot.Chest || equipSlot == EquipSlot.Legs;
+    public bool IsArmour => equipSlot == EquipSlot.Head || equipSlot == EquipSlot.Chest || equipSlot == EquipSlot.Legs || equipSlot == EquipSlot.Cape;
     public Rarity Rarity => rarity;
     public Element Element => element;
     public string Title => title;
@@ -92,7 +94,8 @@ public class Item
     }
 }
 
-public enum EquipSlot { None, Head, Chest, Legs, Weapon, Shield, Ring, Amulet }
+// Save files store these numbers too: only add at the end.
+public enum EquipSlot { None, Head, Chest, Legs, Weapon, Shield, Ring, Amulet, Cape }
 
 // Save files store the numbers of the four below: only add at the end, never reorder.
 public enum Rarity { Common = 0, Magic = 1, Rare = 2, Unique = 3 }

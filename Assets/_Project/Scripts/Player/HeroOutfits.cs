@@ -24,7 +24,7 @@ public class HeroOutfits : ScriptableObject
     Dictionary<Sprite, int> numbers; // of every picture, plain or not
 
     /// <summary>What he wears now. Null = as he came, in his socks.</summary>
-    public Outfit Worn => Array.FindLast(outfits, o => StoryFlags.Has(o.sinceFlag));
+    public Outfit Worn => Array.FindLast(outfits, o => StoryFlags.Shown(o.sinceFlag));
 
     /// <summary>This picture of him in what he wears now. A picture that isn't in the list stays as it is.</summary>
     public static Sprite Dress(Sprite picture)

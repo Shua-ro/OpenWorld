@@ -1,0 +1,10 @@
+# The quest "As in Earned" (card 102): Elda pays her promise. Words: Armour_Promise_Script.md. The guild quest (card 103) comes after: AsInEarned_Armour
+
+== AsInEarned_Armour: Elda gives him a vest, trousers and a cape. "Why are you being this nice to me?"
+after: RankUnconfirmed_Leave
+place: EldaShop 10 2.2
+from: Village 14 12
+time: clock
+plays: ArmourPromiseScene
+done: AsInEarned_Met
+flags: AsInEarned_Dressed

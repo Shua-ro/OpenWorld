@@ -1,4 +1,6 @@
-# The hero's armour and large cape (card 102): design, NOT READY TO BUILD
+# The hero's armour and large cape (card 102): BUILT 2027-01-02
+
+**Built** with the pictures in `armour/`, made by `small.py` (small figure), `icons_final.py` (icons) and `scene_art.py` (pieces on the counter, empty slot, dream, portrait sheets), from the pictures read from the screen; nothing more was downloaded from Flow. Design choices by an Opus critic (the user's wish): see `DECISIONS.md`. What follows is the design as it was written before.
 
 **State 2027-01-01: cape type B (wrapped cloak) PICKED by the user ("this type of cape"), picture `source/Flow_1_Cape_B.webp`. The armour in it is REFUSED ("but why isnt he wearing armour?"): it looks like normal clothes.** Both new armours are drawn on the same man and cloak, `Armour_1_and_2.png`. **Armour 2, the steel chest, PICKED by the user 2027-01-01 ("Steel chest").** **Wide portraits PICKED ("Yes, draw them", 2027-01-01); made from his 16 approved close-up faces, see "The approved faces, wide".** Don't build from this yet.
 

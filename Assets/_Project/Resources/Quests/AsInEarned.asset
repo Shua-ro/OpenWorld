@@ -27,7 +27,7 @@ MonoBehaviour:
   stone: 0
   banner: 0
   steps:
-  - text: Meet Elda at the shop
+  - text: Meet Elda for her promise
     goals:
     - flag: AsInEarned_Met
       target: Elda

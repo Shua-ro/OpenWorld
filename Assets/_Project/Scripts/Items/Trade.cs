@@ -46,7 +46,7 @@ public static class Trade
     // Common, Magic, Rare. Uniques never; grades above D wait until they drop.
     static int PaysForGear(Item item)
     {
-        if (!item.IsGear || item.Rarity > Rarity.Rare) return 0;
+        if (!item.IsGear || item.gift || item.Rarity > Rarity.Rare) return 0;
         int[] pays = item.grade switch
         {
             Grade.F => new[] { 1, 2, 10 },

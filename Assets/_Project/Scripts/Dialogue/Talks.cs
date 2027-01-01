@@ -10,7 +10,8 @@ public static class Talks
 {
     static readonly Dictionary<string, TalkParser.File> files = new();
     static readonly Dictionary<string, Dictionary<string, Sprite>> faces = new();
-    static readonly Dictionary<string, Dictionary<string, Sprite>> classics = new();
+    static readonly Dictionary<string, Dictionary<string, Sprite>> classics = new(), wides = new();
+    static readonly Dictionary<string, string> wideSince = new();
     static Dictionary<string, Person> people;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -22,6 +23,8 @@ public static class Talks
         files.Clear();
         faces.Clear();
         classics.Clear();
+        wides.Clear();
+        wideSince.Clear();
         people = null;
     }
 
@@ -96,6 +99,15 @@ public static class Talks
     static Dictionary<string, Sprite> ByName(Sprite[] pictures) =>
         (pictures ?? System.Array.Empty<Sprite>()).Where(f => f != null).ToDictionary(f => f.name);
 
+    static readonly Dictionary<string, string> Nearest = new()
+    {
+        { "Swordsman_soft_smile", "half_smile" }, { "Swordsman_smile", "half_smile" }, { "Swordsman_awkward_laugh", "awkward" }, { "Swordsman_focus", "resolute" },
+        { "Swordsman_disgust", "uneasy" }, { "Swordsman_suspicious", "uneasy" }, { "Swordsman_afraid", "scared" },
+        { "Elda_embarrassed", "anxious" }, { "Elda_stunned", "anxious" }, { "Elda_shocked", "anxious" }, { "Elda_scared", "anxious" }, { "Elda_worried", "anxious" },
+        { "Elda_teasing", "polite_smile" }, { "Elda_shop_smile", "polite_smile" }, { "Elda_reluctant_smile", "polite_smile" }, { "Elda_upset", "sad" },
+        { "Elda_furious", "commanding" }, { "Elda_hidden_turned", "hidden_back" },
+    };
+
     /// <summary>A face of this person, or null.</summary>
     public static Sprite FaceOf(Person person, string name)
     {
@@ -106,9 +118,17 @@ public static class Talks
             var file = Resources.Load<TalkFaces>("Talks/Faces/" + whose);
             faces[whose] = all = ByName(file == null ? null : file.faces);
             classics[whose] = ByName(file == null ? null : file.classic);
+            wides[whose] = ByName(file == null ? null : file.wide);
+            wideSince[whose] = file == null ? null : file.wideSince;
         }
         // A name must be in the new set; the classic set only takes its place.
         if (!all.TryGetValue(whose + "_" + name, out var face)) return null;
+        if (GameSettings.NewPortraits && wides[whose].Count > 0 && StoryFlags.Shown(wideSince[whose]))
+        {
+            if (wides[whose].TryGetValue(face.name, out var wide)) return wide;
+            // Not drawn wide: the nearest one, never the close-up (it would jump in size, and he would be back in his hoodie).
+            return wides[whose].TryGetValue(whose + "_" + (Nearest.TryGetValue(whose + "_" + name, out string near) ? near : whose == "Elda" ? "unimpressed" : "serious"), out wide) ? wide : face;
+        }
         return !GameSettings.NewPortraits && classics[whose].TryGetValue(face.name, out var old) ? old : face;
     }
 }

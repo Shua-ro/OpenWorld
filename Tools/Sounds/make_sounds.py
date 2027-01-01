@@ -440,6 +440,8 @@ SOUNDS = {
  "Page": ("Story", "The ledger: a cover and paper", -28, 1, lambda r: [
     noise(swell(.5, .08, .12), low=[(0, 2500), (.2, 6000)], high=900, grain=9000),
     noise(hit(.7, .06), low=[(0, 1800), (.06, 500)], at=.2), tone([(0, 170), (.06, 100)], hit(.6, .08), "triangle", 900, .2)]),
+ "ShopBell": ("Story", "The little bell over Elda's door, as he leaves", -28, 1, lambda r:
+    bell(2093, .5, .9) + bell(2637, .28, .7, .11) + bell(2093, .2, .6, .27) + [noise(hit(.15, .02), low=7000, high=2500)]),
  "CaveAir": ("After the boss", "The quiet cave, round and round", -46, 1, cave_air),
  "Drip": ("After the boss", "Water drips now and then", -35, len(DRIPS), drip),
  "Achievement": ("After the boss", "The achievement card slides in", -24, 1, achievement),

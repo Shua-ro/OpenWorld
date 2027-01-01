@@ -24,6 +24,7 @@ public static class HeroOutfitBuilder
     static readonly (string name, string flag, string source)[] Outfits =
     {
         ("Boots", BootsScene.BootsOn, "Tools/Redesign/Hero_Boots/B/"),
+        ("Armour", ArmourPromiseScene.Dressed, "Tools/Redesign/Hero_Cape/armour/"), // Elda's, with the cape
     };
 
     [MenuItem("Tools/OpenWorld/Build Hero Outfits")]

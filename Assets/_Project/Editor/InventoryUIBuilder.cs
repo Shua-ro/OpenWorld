@@ -151,7 +151,7 @@ public static partial class InventoryUIBuilder
 
         var equipSlots = NewRect("EquipSlots", equipPanel);
         Stretch(equipSlots);
-        // Order must match EquipSlot: Head, Chest, Legs, Weapon, Shield, Ring, Amulet.
+        // Order must match EquipSlot: Head, Chest, Legs, Weapon, Shield, Ring, Amulet, Cape.
         Slot("Head", equipSlots, 70, 18, "head");
         Slot("Chest", equipSlots, 14, 104, "chest");
         Slot("Legs", equipSlots, 126, 104, "legs");
@@ -159,6 +159,7 @@ public static partial class InventoryUIBuilder
         Slot("Shield", equipSlots, 126, 62, "shield");
         Slot("Ring", equipSlots, 32, 146, "ring");
         Slot("Amulet", equipSlots, 108, 146, "amulet");
+        CapeSlot(equipSlots);
 
         var levelLine = Label("Level", equipPanel, "LEVEL 1", 0, 186, 176, 16, 9, Ink, TextAlignmentOptions.Center);
         var statsView = root.AddComponent<InventoryStatsView>();
@@ -835,7 +836,7 @@ public static partial class InventoryUIBuilder
         ImportSprite(BoxArt + "Bar_Back.png", 2);
         foreach (var flat in new[] { "Life_Fill", "Boss_Fill", "Exp_Fill", "Cross" }) ImportSprite(BoxArt + flat + ".png", 0);
         Sprite("Arrow_Icon", 0); Sprite("Portal_Icon", 0);
-        foreach (var h in new[] { "head", "chest", "legs", "weapon", "shield", "ring", "amulet", "basic", "potion" })
+        foreach (var h in new[] { "head", "chest", "legs", "weapon", "shield", "ring", "amulet", "cape", "basic", "potion" })
             Sprite("Hints/hint_" + h, 0);
         foreach (string element in Elements) Sprite("Elements/Element_" + element, 0);
     }
@@ -1006,6 +1007,14 @@ public static partial class InventoryUIBuilder
         grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
         grid.constraintCount = columns;
         return r;
+    }
+
+    /// <summary>The newest slot, upper right over Shield; the one over Weapon is the basic attack (ControlsHudBuilder). Also put into the finished window by ArmourPromiseBuilder.</summary>
+    internal static void CapeSlot(Transform equipSlots)
+    {
+        Sprite("Hints/hint_cape", 0);
+        if (equipSlots.Find("Cape") is { } old) Object.DestroyImmediate(old.gameObject);
+        Slot("Cape", equipSlots, 126, 20, "cape");
     }
 
     /// <summary>A slot button: background, optional silhouette, icon and count (what SlotGridView expects).</summary>

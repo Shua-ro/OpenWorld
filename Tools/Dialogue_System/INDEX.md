@@ -3,6 +3,18 @@
 Written by Unity, don't edit. The id without its last part is the file: `Assets/_Project/Dialogue/Resources/Talks/Ashford/Ashford_5.txt` has `Ashford_5_Tea`.
 Row: id | who | lines | how, conditions, flags it sets
 
+## AsInEarned_1: Elda's shop. After the gate
+AsInEarned_1_Armour | Elda | 1 |
+AsInEarned_1_Well | Elda | 1 |
+AsInEarned_1_Fits | You, Elda | 7 |
+AsInEarned_1_Else | Elda, You | 2 |
+AsInEarned_1_Nice | You | 1 |
+AsInEarned_1_Okay | You | 1 |
+AsInEarned_1_Why | Elda | 1 |
+AsInEarned_1_Dream | Elda | 1 | subtitle, goes on by itself
+AsInEarned_1_Stopped | Elda | 1 |
+AsInEarned_1_Skip | Narrator | 1 | skip text
+
 ## Ashford_1: Ashford, the square. First evening, the player walks: well, bakery, lamp, then the memory
 Ashford_1_Well | You | 3 |
 Ashford_1_Bakery | You | 2 |

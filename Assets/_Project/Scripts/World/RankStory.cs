@@ -7,7 +7,7 @@ public static class RankStory
     public const string Rode = "RankUnconfirmed_Rode", Arrived = "RankUnconfirmed_Arrived";
     /// <summary>He has been inside the gate; the three have found him there after the fight; they have ridden off, and the quest is over.</summary>
     public const string Entered = "RankUnconfirmed_Entered", Found = "RankUnconfirmed_Found", Done = "RankUnconfirmed_Done";
-    /// <summary>The next quest, "As in Earned": he has met Elda at the shop. That part is not written yet.</summary>
+    /// <summary>The next quest, "As in Earned": Elda has paid her promise (<see cref="ArmourPromiseScene"/>). The guild quest (card 103) must not begin before.</summary>
     public const string Earned = "AsInEarned_Met";
     /// <summary>The zone before the magic gate.</summary>
     public const string GateZone = "AshfordGate";

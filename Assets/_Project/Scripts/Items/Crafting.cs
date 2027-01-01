@@ -97,6 +97,7 @@ public static class Crafting
     public static Item BreaksInto(Item gear, out string why)
     {
         why = gear == null ? "Choose a piece of gear"
+            : gear.gift ? "A gift can't be broken down"
             : gear.Rarity == Rarity.Unique ? "Uniques can't be broken down"
             : gear.Rarity == Rarity.Common ? "Common gear gives nothing" : null;
         return why != null ? null : ItemLookup.FindItem(ManaStones.NameOf(gear.Rarity == Rarity.Rare ? LootRules.RareBreaksInto : LootRules.MagicBreaksInto));

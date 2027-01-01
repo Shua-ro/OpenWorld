@@ -240,7 +240,7 @@ public static class RankBuilder
         else EditorUtility.SetDirty(place);
     }
 
-    static void Quest()
+    internal static void Quest()
     {
         var quest = AssetDatabase.LoadAssetAtPath<QuestData>(QuestPath);
         bool fresh = quest == null;
@@ -262,13 +262,13 @@ public static class RankBuilder
         if (fresh) AssetDatabase.CreateAsset(quest, QuestPath);
         else EditorUtility.SetDirty(quest);
 
-        // The next one begins there. What happens in the shop is not written yet.
+        // The next one begins there: ArmourPromiseScene (ArmourPromiseBuilder).
         var next = AssetDatabase.LoadAssetAtPath<QuestData>(EarnedPath);
         fresh = next == null;
         if (fresh) next = ScriptableObject.CreateInstance<QuestData>();
         (next.id, next.title, next.kind, next.order) = ("AsInEarned", "As in Earned", QuestData.Kind.Main, 50);
         next.startsWith = new[] { RankStory.Done };
-        next.steps = new[] { Step("Meet Elda at the shop", RankStory.Earned, "Elda", "EldaShop") };
+        next.steps = new[] { Step("Meet Elda for her promise", RankStory.Earned, "Elda", "EldaShop") };
         if (fresh) AssetDatabase.CreateAsset(next, EarnedPath);
         else EditorUtility.SetDirty(next);
     }

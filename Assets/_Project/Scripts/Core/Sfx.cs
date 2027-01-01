@@ -18,6 +18,7 @@ public enum Sound
     BossDoor,
     BossRoar, BossInhale, BossChomp, BossGeyser,
     CaveAir, Drip, Achievement, QuestDone,
+    ShopBell,
 }
 
 /// <summary>

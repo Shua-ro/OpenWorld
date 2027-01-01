@@ -44,6 +44,10 @@ public static class EldaArtBuilder
     const string EldaCloseSource = "Tools/Redesign/Elda_Portraits/final/Elda_Close_Faces.png", EldaClosePath = Art + "Elda_Close_Faces.png";
     static readonly string[] EldaCloseFaces = { "polite_smile", "unimpressed", "commanding", "determined", "sad", "cold", "anxious", "sweet_smile",
                                                 "hidden_shadow", "hidden_tears", "hidden_back", "armour_quiet", "armour_dry", "armour_smile", "armour_glare" };
+    // The wide ones with his cape (card 102), his and hers in the orders above: from the armour scene on, with the new portraits only.
+    const string WideSource = "Tools/Redesign/Hero_Cape/armour/";
+    static readonly (string person, string path, string since)[] Wide =
+        { ("Swordsman", HeroArt + "Swordsman_Wide_Faces.png", ArmourPromiseScene.Dressed), ("Elda", Art + "Elda_Wide_Faces.png", RankStory.Earned) };
     // The town's (card 97), the same cells. A name AllFaces lacks is a new face, drawn only as a close-up.
     const string TownCloseSource = "Tools/Redesign/Town_Portraits/final/", TownClose = "Assets/_Project/Art/Npc/Close/";
     static readonly (string person, string[] faces)[] TownCloseFaces =
@@ -214,6 +218,13 @@ public static class EldaArtBuilder
         Debug.Log("[Faces] The close-up faces of Elda and the town are installed.");
     }
 
+    /// <summary>The wide portraits of him and Elda.</summary>
+    internal static void BuildWideFaces()
+    {
+        foreach (var (person, path, _) in Wide) CutClose(WideSource + Path.GetFileName(path), path, person, person == "Elda" ? EldaCloseFaces : CloseFaces);
+        RefreshTalkFaces();
+    }
+
     // A sheet of 96 cells, four across, as many rows as the faces need.
     static void CutClose(string source, string path, string person, string[] faces)
     {
@@ -241,6 +252,8 @@ public static class EldaArtBuilder
             var added = close.Values.Where(c => c.name.Split('_')[0] == person.Key && person.All(f => f.name != c.name));
             file.faces = person.Select(f => close.TryGetValue(f.name, out var c) ? c : f).Concat(added).OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray();
             file.classic = classic.Where(f => f.name.Split('_')[0] == person.Key).Concat(person.Where(f => close.ContainsKey(f.name))).OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray();
+            foreach (var (_, wide, since) in Wide.Where(w => w.person == person.Key))
+                (file.wide, file.wideSince) = (AssetDatabase.LoadAllAssetsAtPath(wide).OfType<Sprite>().OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray(), since);
             EditorUtility.SetDirty(file);
         }
         AssetDatabase.SaveAssets();

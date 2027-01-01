@@ -1,6 +1,6 @@
 # AS IN EARNED: Elda pays her promise (the armour scene at the shop)
 
-**LOCKED by the user 2027-01-01. Not built.** Comes after `After_The_Gate_Script.md`.
+**LOCKED by the user 2027-01-01. Built 2027-01-02 (`ArmourPromiseScene`, `Talks/AsInEarned/AsInEarned_1.txt`; the summary for skipping it was added by the build).** Comes after `After_The_Gate_Script.md`.
 
 **NEW QUEST: As in Earned**
 

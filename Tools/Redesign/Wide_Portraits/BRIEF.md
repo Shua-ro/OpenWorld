@@ -34,7 +34,7 @@ Google Flow, shuaaroramirez account (the user's choice), project "Jan 01 - 23:53
 
 ## Still to do
 1. The four town people: see the last part. Anyone else who talks is still close: not decided.
-2. Build: as in "build" of `../Elda_Portraits/BRIEF.md`, with 96x96 at 3 screen pixels. Not written out yet.
+2. DONE 2027-01-02 for Elda and the hero: from the armour scene on (`TalkFaces.wide`, `wideSince`; `EldaArtBuilder.BuildWideFaces`). Faces not drawn wide: `Talks.Nearest`. The town people are not built in.
 
 `Beside_Hero.png` and `Approved_In_The_Box.png` show her with the hero's final faces (`../Hero_Cape/final/`).
 

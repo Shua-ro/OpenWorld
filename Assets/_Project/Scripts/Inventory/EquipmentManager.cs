@@ -2,13 +2,13 @@ using UnityEngine;
 using UnityEngine.Serialization;
 
 /// <summary>
-/// The equipment panel (helmet, armour, greaves, sword, shield, ring, amulet).
+/// The equipment panel (helmet, armour, greaves, sword, shield, ring, amulet, cape).
 /// When a slot changes it tells PlayerCombatStats the weapon and PlayerStats what
 /// all lines add up to, once, instead of checking every physics step.
 /// </summary>
 public class EquipmentManager : MonoBehaviour
 {
-    [Tooltip("Parent of the slot buttons, in EquipSlot order: Head, Chest, Legs, Weapon, Shield, Ring, Amulet")]
+    [Tooltip("Parent of the slot buttons, in EquipSlot order: Head, Chest, Legs, Weapon, Shield, Ring, Amulet, Cape")]
     public Transform equipment;
     public InventoryManager inventoryManager;
     public HotbarManager hotbarManager;

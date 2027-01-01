@@ -40,4 +40,7 @@ RankUnconfirmed_Ride | The four ride to the gate. Elda promises him a set of arm
 RankUnconfirmed_Arrive | They get down before the magic gate, Elda gives everybody a role, Bram and Tilly go in | AshfordGate, by the clock | RankGatePlace | - | RankUnconfirmed_Arrived | RankUnconfirmed_Boss
 RankUnconfirmed_Boss | He clears the E Rank gate alone. The fight with the Necromancer | ERankGate, by the clock | the player | - | Boss_Necromancer | RankUnconfirmed_After
 RankUnconfirmed_After | Elda, Bram and Tilly come into the boss room. Words: After_The_Gate_Script.md | ERankGate, by the clock | RankAfterScene | - | RankUnconfirmed_Found | RankUnconfirmed_Leave
-RankUnconfirmed_Leave | Out of the gate. Bram and Tilly ride off, then Elda: "Come to the shop and find out" | AshfordGate, by the clock | RankGatePlace | - | RankUnconfirmed_Done | (end)
+RankUnconfirmed_Leave | Out of the gate. Bram and Tilly ride off, then Elda: "Come to the shop and find out" | AshfordGate, by the clock | RankGatePlace | - | RankUnconfirmed_Done | AsInEarned_Armour
+
+## AsInEarned
+AsInEarned_Armour | Elda gives him a vest, trousers and a cape. "Why are you being this nice to me?" | EldaShop, by the clock | ArmourPromiseScene | - | AsInEarned_Met | (end)

@@ -912,7 +912,7 @@ public class EldaShopScene : StoryScene, IClickable
     }
 
     // One hand on the counter: her body stays behind it, her arm lies on it.
-    void Lean(bool on)
+    internal void Lean(bool on)
     {
         Pose(on ? leanBody : null);
         herShadow.gameObject.SetActive(false); // the counter hides it

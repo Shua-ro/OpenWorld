@@ -1,0 +1,45 @@
+# Elda pays her promise, LOCKED: Armour_Promise_Script.md (ArmourPromiseScene)
+place: Elda's shop
+time: After the gate
+
+== Armour
+Elda unimpressed: Your armour. Vest, trousers, cape.
+
+== Well
+Elda commanding: Well? Try it on.
+
+== Fits
+You serious: It fits.
+You uneasy: ...Thanks.
+@emote heart
+Elda polite_smile: I am glad.
+@before polite_smile 1.4
+You puzzled: What's the cape for?
+Elda unimpressed: Nights on the road are cold.
+You confused: Am I going somewhere?
+Elda polite_smile: Adventurers usually do.
+
+== Else
+Elda unimpressed: Was there something else?
+You awkward: ...No.
+
+== Nice
+You serious: Why are you being this nice to me?
+
+== Okay
+You sorrow: ...Okay.
+
+== Why
+Elda hidden_shadow: (Why, indeed.)
+
+== Dream
+@subtitle alone
+@auto 1.8
+Elda: (I called to him. He did not turn.)
+
+== Stopped
+Elda sad: (This time he stopped.)
+
+== Skip
+@summary
+Narrator: Elda gives you the armour she promised: a vest, trousers and a cape. At the door you ask why she is being this nice to you. She doesn't answer.
