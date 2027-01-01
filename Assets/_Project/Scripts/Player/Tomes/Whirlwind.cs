@@ -17,8 +17,10 @@ public class Whirlwind : Tome
     public Whirlwind()
     {
         item = "TomeWhirlwind"; label = "Whirlwind"; cooldown = 8f; color = new Color32(140, 220, 130, 255);
-        words = "Spin while walking. Hits all around\n4 times, 0.8x a normal swing each";
+        damage = Damage; damageWords = "Damage, each hit";
     }
+
+    public override string Words(float power) => $"Spin while walking. Hits all around\n{Hits} times, {Damage * power:0.##}x a normal swing each";
 
     public override bool Running => running;
     public override bool Spins => running;
@@ -59,7 +61,7 @@ public class Whirlwind : Tome
         Sfx.Play(Sound.HeavySwing);
         hero.Skills.StartSkillHit();
         bool last = left == 0; // throws them out
-        if (hero.HitAround(Reach, Damage, Vector2.right, 180f, last ? 3.5f : 0.4f, 0.8f) > 0) CameraFollow.Shake(last ? 0.14f : 0.06f, 0.15f);
+        if (hero.HitAround(Reach, Damage * Power, Vector2.right, 180f, last ? 3.5f : 0.4f, 0.8f) > 0) CameraFollow.Shake(last ? 0.14f : 0.06f, 0.15f);
     }
 
     public override void Stop()

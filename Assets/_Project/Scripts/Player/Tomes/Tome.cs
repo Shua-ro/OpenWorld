@@ -16,9 +16,16 @@ public abstract class Tome
 
     public string item;   // the item's name: in save files, never rename
     public string label;
-    public string words;  // for the tooltip, one row per line. Damage is in normal sword swings
+    public float damage;  // the number the tooltip is about, in normal sword swings
+    public string damageWords = "Damage";
     public float cooldown;
     public Color32 color;
+
+    /// <summary>For the tooltip, one row per line; the second says the damage.</summary>
+    public abstract string Words(float power);
+
+    /// <summary>Of the copy he uses (its support tomes): how much its damage and its cooldown are multiplied by.</summary>
+    public float Power = 1f, Wait = 1f;
 
     /// <summary>Set before anything below is called.</summary>
     public SkillCaster hero;

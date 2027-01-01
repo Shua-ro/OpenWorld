@@ -14,7 +14,7 @@ public class TradeTests
     public void EveryPricedItemExists()
     {
         foreach (var p in Trade.Elda.prices) Assert.NotNull(ItemLookup.FindItem(p.item), p.item);
-        Assert.AreEqual(6, Trade.Elda.Wares().Count);
+        Assert.AreEqual(7, Trade.Elda.Wares().Count);
     }
 
     [Test]
@@ -178,7 +178,7 @@ public class TradeTests
         var decided = new (string item, int pays, int asks)[]
         {
             (ManaStones.NameOf(Grade.F), 1, 2), (ManaStones.NameOf(Grade.E), 10, 20), (ManaStones.NameOf(Grade.D), 200, 400), ("Health Potion", 0, 10),
-            ("TomeCrescentWave", 0, 400), ("TomeWhirlwind", 0, 400), ("SlimeCore", 5, 0), ("SwallowedIron", 50, 0),
+            ("TomeCrescentWave", 0, 400), ("TomeWhirlwind", 0, 400), ("SupportHeavy", 0, 800), ("SlimeCore", 5, 0), ("SwallowedIron", 50, 0),
         };
         Assert.AreEqual(decided.Length, Trade.Elda.prices.Length);
         foreach (var (name, pays, asks) in decided)

@@ -44,6 +44,7 @@ public class ItemTooltip : MonoBehaviour
     int stonesHad;      // and how many of this stone it says there are
     float hoverTime;
     int used;           // rows filled so far
+    Item filledHand;    // the support tome on the mouse when the box was filled
     float nextY;
 
     void Start()
@@ -75,8 +76,9 @@ public class ItemTooltip : MonoBehaviour
     void Update()
     {
         Item item = ItemUnderPointer();
-        bool holding = InventoryManager.Instance != null && !InventoryManager.Instance.Hand.IsEmpty;
-        if (item == null || holding)
+        Item hand = InventoryManager.Instance != null ? InventoryManager.Instance.Hand.Item : null;
+        // Nothing while he holds something; but a support tome over a skill tome says what would happen.
+        if (item == null || hand != null && (Support.Of(hand) == null || Tome.Of(item) == null))
         {
             hovered = null;
             box.gameObject.SetActive(false);
@@ -85,14 +87,16 @@ public class ItemTooltip : MonoBehaviour
 
         bool details = GameInput.DetailsHeld;
         int have = ManaStones.GradeOf(item) != null ? Have(item) : 0;
-        if (item != hovered || shownIn != filledIn || details != detailed || have != stonesHad)
+        if (item != hovered || shownIn != filledIn || details != detailed || have != stonesHad || hand != filledHand)
         {
+            filledHand = hand;
             filledIn = shownIn;
             if (item != hovered) hoverTime = 0f;
             hovered = item;
             detailed = details;
             stonesHad = have;
-            Fill(item);
+            if (hand != null) FillPutting(item, Support.Of(hand));
+            else Fill(item);
         }
 
         hoverTime += Time.unscaledDeltaTime;
@@ -134,10 +138,14 @@ public class ItemTooltip : MonoBehaviour
         if (item.IsGear) FillGear(item);
         else if (Tome.Of(item) is { } tome)
         {
-            foreach (string part in tome.words.Split('\n')) Row(part, Ink);
-            Row("Ready again after", Soft, $"{tome.cooldown:0.#} s", Ink);
-            Row("Put it on the bar and press its key,", Soft);
-            Row($"or in the Basic attack spot: {GameInput.AttackKey}", Soft);
+            FillTome(item, tome);
+            more = false;
+        }
+        else if (Support.Of(item) is { } page)
+        {
+            Row(Percent(page) + " damage", better);
+            Row($"The skill takes {page.wait * 100f:0}% longer", worse);
+            Row("Drop it on a skill tome", Soft);
             more = false;
         }
         else if (ManaStones.GradeOf(item) != null) FillStone(item);
@@ -150,6 +158,54 @@ public class ItemTooltip : MonoBehaviour
         else if (detailed) Row("No use yet.", Ink); // materials and cores: nothing in the game takes them so far
         if (more && !detailed) Row($"Hold {GameInput.DetailsKey} for details", Off);
         if (TradeWindow.SaysOfPrice(shownIn, item, out string who, out string coins)) Row(who, Soft, coins, Ink);
+        Fit();
+    }
+
+    static readonly Color32 Violet = new Color32(110, 70, 170, 255);
+
+    static string Percent(Support s) => $"+{s.damage * 100f:0}%";
+
+    // A skill tome. With a support tome in it: the new numbers, and how to take it out.
+    void FillTome(Item item, Tome tome)
+    {
+        var held = Support.In(item).ToList();
+        string[] parts = tome.Words(Support.PowerOf(item)).Split('\n');
+        for (int i = 0; i < parts.Length; i++) Row(parts[i], i == 1 && held.Count > 0 ? better : (Color)Ink);
+        Row("Ready again after", Soft, $"{tome.cooldown * Support.WaitOf(item):0.##} s", held.Count > 0 ? worse : (Color)Ink);
+        if (held.Count == 0)
+        {
+            Row("Put it on the bar and press its key,", Soft);
+            Row($"or in the Basic attack spot: {GameInput.AttackKey}", Soft);
+            return;
+        }
+        foreach (Support s in held) Row("Holds: " + s.label, Violet, Percent(s) + " damage", better);
+        if (InventoryManager.Instance != null && InventoryManager.Instance.IsOpen && !TradeWindow.IsOpen)
+            Row($"Right click: take {held[^1].label} out", Soft);
+    }
+
+    // A support tome on the mouse, over a skill tome.
+    void FillPutting(Item item, Support page)
+    {
+        used = 0;
+        nextY = FirstRow;
+        rule.gameObject.SetActive(false);
+        elementIcon.gameObject.SetActive(false);
+        Tome tome = Tome.Of(item);
+        nameText.color = RarityLook.OnPaper(item.Rarity);
+        typeText.text = item.itemType;
+        if (item.Supports.Count >= Support.Places || item.Supports.Contains(page.item))
+        {
+            nameText.text = item.Label;
+            foreach (Support s in Support.In(item)) Row("Already holds " + s.label, worse);
+        }
+        else
+        {
+            nameText.text = $"Put {page.label} into {item.Label}";
+            float power = Support.PowerOf(item), wait = Support.WaitOf(item);
+            Row(tome.damageWords, Soft, $"{tome.damage * power:0.##}x > {tome.damage * (power + page.damage):0.##}x", better);
+            Row("Ready again after", Soft, $"{tome.cooldown * wait:0.##} s > {tome.cooldown * (wait + page.wait):0.##} s", worse);
+            Row("Click to put it in", Soft);
+        }
         Fit();
     }
 

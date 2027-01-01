@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 /// <summary>
 /// A fixed number of item slots with stack counts: the data behind the
@@ -138,8 +139,16 @@ public class ItemSlots
     /// </summary>
     public bool ClickWithHand(int index, HeldItem hand)
     {
-        if (!hand.IsEmpty && !Takes(hand.Item)) return false;
         Item slotItem = items[index];
+        // A support tome onto a skill tome goes in, one of the stack.
+        if (Support.Of(hand.Item) != null && Tome.Of(slotItem) != null)
+        {
+            if (!Support.CanTake(slotItem, hand.Item)) return false;
+            Set(index, slotItem.WithSupports(slotItem.Supports.Append(hand.Item.itemName)), counts[index]);
+            hand.Set(hand.Item, hand.Count - 1);
+            return true;
+        }
+        if (!hand.IsEmpty && !Takes(hand.Item)) return false;
 
         if (!hand.IsEmpty && SameItem(slotItem, hand.Item))
         {

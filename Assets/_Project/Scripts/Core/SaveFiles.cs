@@ -17,7 +17,8 @@ public class SaveData
         public string title;
         public List<ItemLine> lines;
 
-        public static Roll Of(Item item) => new Roll { rarity = (int)item.Rarity, element = (int)item.Element, title = item.Title, lines = new List<ItemLine>(item.Lines) };
+        public List<string> supports; // a skill tome's support tomes; older files: null
+        public static Roll Of(Item item) => new Roll { rarity = (int)item.Rarity, element = (int)item.Element, title = item.Title, lines = new List<ItemLine>(item.Lines), supports = new List<string>(item.Supports) };
     }
 
     [Serializable] public struct Stack { public int slot; public string item; public int count; public Roll roll; }

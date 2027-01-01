@@ -33,6 +33,10 @@ MonoBehaviour:
       chance: 100
       count: 1
       onlyIn: 
+    - item: SupportHeavy
+      chance: 10
+      count: 1
+      onlyIn: 
     stone: 0
     unique: 
     uniqueChance: 0

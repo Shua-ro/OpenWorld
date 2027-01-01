@@ -37,7 +37,10 @@ public class Item
     [SerializeField, HideInInspector] string title; // a Rare's own name
     [SerializeField, HideInInspector] List<ItemLine> lines = new();
 
+    [SerializeField, HideInInspector] List<string> supports; // a skill tome: the item names of the support tomes in it
+
     static readonly ItemLine[] NoLines = new ItemLine[0];
+    static readonly string[] NoSupports = new string[0];
 
     public bool IsGear => equipSlot != EquipSlot.None;
     public bool IsArmour => equipSlot == EquipSlot.Head || equipSlot == EquipSlot.Chest || equipSlot == EquipSlot.Legs;
@@ -77,6 +80,16 @@ public class Item
     }
 
     public Item Copy() => With(rarity, title, lines);
+
+    public IReadOnlyList<string> Supports => supports != null ? supports : NoSupports;
+
+    /// <summary>A copy that holds these support tomes.</summary>
+    public Item WithSupports(IEnumerable<string> names)
+    {
+        Item copy = Copy();
+        copy.supports = new List<string>(names);
+        return copy;
+    }
 }
 
 public enum EquipSlot { None, Head, Chest, Legs, Weapon, Shield, Ring, Amulet }

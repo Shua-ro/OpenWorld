@@ -1,6 +1,6 @@
 # Support tomes: a page that makes a skill tome stronger (card 83)
 
-STATUS 2027-01-01: all picks are in, ready to build. Nothing built. All numbers are calculated from the files, not played.
+STATUS 2027-01-01: BUILT, card 83 is on Check. The numbers in the table are calculated; only Whirlwind was tried in Play.
 
 ## Decided by the user, 2027-01-01
 - **What:** a support tome is attached to a skill tome and raises its damage. Later there are a few kinds, each with a price, like support gems in Path of Exile.

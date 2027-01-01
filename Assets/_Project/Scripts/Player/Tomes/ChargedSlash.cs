@@ -12,8 +12,10 @@ public class ChargedSlash : Tome
     public ChargedSlash()
     {
         item = "TomeChargedSlash"; label = "Charged Slash"; cooldown = 6f; color = new Color32(250, 196, 84, 255);
-        words = "Hold to charge, let go to cut.\nFully charged: 4x a normal swing";
+        damage = FullCharge; damageWords = "Damage, full charge";
     }
+
+    public override string Words(float power) => $"Hold to charge, let go to cut.\nFully charged: {FullCharge * power:0.##}x a normal swing";
 
     public override bool Running => charge >= 0f;
 
@@ -54,7 +56,8 @@ public class ChargedSlash : Tome
     {
         float share = Mathf.Clamp01(charge / ChargeSeconds);
         Stop();
-        hero.Movement.SwingSkill(aim => Cut(aim, share), share * Lunge);
+        float power = Power; // the cut lands later
+        hero.Movement.SwingSkill(aim => Cut(aim, share, power), share * Lunge);
     }
 
     public override void Stop()
@@ -64,7 +67,7 @@ public class ChargedSlash : Tome
         hero.Movement.SkillSpeed = 1f;
     }
 
-    void Cut(Vector2 aim, float share)
+    void Cut(Vector2 aim, float share, float power)
     {
         hero.Used(this);
         bool strong = share >= 1f;
@@ -74,7 +77,7 @@ public class ChargedSlash : Tome
         hero.Fx.Sparks(front, strong ? 34 : 10, strong ? 9f : 5f, 0.45f, BossFx.Embers);
         hero.Fx.Flash(front, color, 2f + 3.5f * share, 1f + 1.6f * share, 0.25f);
         if (strong) { Sfx.Play(Sound.Slam); CameraFollow.Shake(0.1f, 0.18f); }
-        int hits = hero.HitAround(size * 1.5f, Mathf.Lerp(WeakCharge, FullCharge, share), aim, ChargeArc / 2f, strong ? 4f : 1.5f, 1f + share);
+        int hits = hero.HitAround(size * 1.5f, Mathf.Lerp(WeakCharge, FullCharge, share) * power, aim, ChargeArc / 2f, strong ? 4f : 1.5f, 1f + share);
         if (hits == 0 || !strong) return;
         CameraFollow.Shake(0.22f, 0.3f);
         if (PlayerStats.Instance != null) PlayerStats.Instance.Freeze(0.13f);

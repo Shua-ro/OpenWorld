@@ -17,8 +17,11 @@ public class BasicAttack : MonoBehaviour
 
     SlotGridView view;
 
+    /// <summary>What lies in the spot: this copy, with its support tome.</summary>
+    public static Item Item => Instance != null && Instance.Slots != null ? Instance.Slots.GetItem(0) : null;
+
     /// <summary>The tome in the spot, ready or not. Null = the sword.</summary>
-    public static Tome Tome => Instance != null && Instance.Slots != null ? Tome.Of(Instance.Slots.GetItem(0)) : null;
+    public static Tome Tome => Tome.Of(Item);
 
     /// <summary>What the attack button does now: this tome, or null for a swing of the sword.</summary>
     public static Tome ReadyTome
@@ -38,6 +41,7 @@ public class BasicAttack : MonoBehaviour
         Slots = new ItemSlots(1, 1);
         view = new SlotGridView(SlotGridView.ChildrenOf(slotRow), _ => Clicked(), hand: inventoryManager.Hand);
         Slots.SlotChanged += i => view.Refresh(Slots, i);
+        view.RightClicked = _ => inventoryManager.TakeSupportOut(Slots, 0);
         view.RefreshAll(Slots);
     }
 
@@ -47,8 +51,9 @@ public class BasicAttack : MonoBehaviour
     {
         if (GameInput.MoveStackModifier) { Slots.MoveStackTo(0, inventoryManager.AddItem); return; }
         var hand = inventoryManager.Hand;
-        if (!hand.IsEmpty && Tome.Of(hand.Item) == null) { Sfx.Play(Sound.Refused); return; }
-        Slots.ClickWithHand(0, hand);
+        bool page = Support.Of(hand.Item) != null && Tome.Of(Slots.GetItem(0)) != null;
+        if (!hand.IsEmpty && Tome.Of(hand.Item) == null && !page) { Sfx.Play(Sound.Refused); return; }
+        if (!Slots.ClickWithHand(0, hand)) Sfx.Play(Sound.Refused);
     }
 
     // The empty spot says what it is for.

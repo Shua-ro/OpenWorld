@@ -54,6 +54,7 @@ public class HotbarManager : MonoBehaviour
     void Start()
     {
         view = new SlotGridView(SlotGridView.ChildrenOf(slotRow), OnSlotClicked, slotIcons, inventoryManager.Hand);
+        view.RightClicked = index => inventoryManager.TakeSupportOut(Slots, index);
         potionView = new SlotGridView(SlotGridView.ChildrenOf(potionRow), OnPotionClicked, hand: inventoryManager.Hand);
         MakePotionHint();
         gameObject.AddComponent<TomeCooldowns>().Begin(this);

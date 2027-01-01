@@ -9,6 +9,10 @@ Damage is in normal sword swings, so better gear makes every skill stronger. The
 | Crescent Wave | A flying cut through all enemies in a line, 1.8x | 5 s |
 | Whirlwind | Spin while walking, 4 hits all around, 0.8x each, the last throws them out | 8 s |
 
+## Support tomes (card 83, built)
+A loose page put into a skill tome. It belongs to that one copy. Drop it on the tome in the bag, on the bar or in the Basic attack spot; right click takes it out, free.
+Heavy: +40% damage, 30% longer until ready. One place in every skill tome.
+
 ## Ideas, not built (the user picks)
 | Skill | What it does | Cooldown |
 |---|---|---|

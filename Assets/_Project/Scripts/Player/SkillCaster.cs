@@ -14,10 +14,11 @@ public class SkillCaster : MonoBehaviour
     static readonly Color32 Refused = new Color32(220, 220, 225, 255);
 
     readonly Dictionary<string, float> readyAt = new Dictionary<string, float>();
+    readonly Dictionary<string, float> waits = new Dictionary<string, float>(); // how long that cooldown is
     readonly Tome[] tomes = Tome.Make();
     SkillRingVfx ring;
     BossFx fx;
-    (string item, GameKey key, float until) early; // pressed while he was pushed, swinging or dashing: it still happens, like an early swing or dash
+    (Item item, GameKey key, float until) early; // pressed while he was pushed, swinging or dashing: it still happens, like an early swing or dash
     GameKey heldKey; // of the tome that runs: letting go of it may do something
 
     void Awake()
@@ -31,7 +32,7 @@ public class SkillCaster : MonoBehaviour
     void OnDestroy() { foreach (var tome in tomes) tome.Stop(); if (Instance == this) Instance = null; }
 
     /// <summary>1 = just used, 0 = ready.</summary>
-    public float CooldownShare(Tome tome) => Mathf.Clamp01(SecondsLeft(tome) / tome.cooldown);
+    public float CooldownShare(Tome tome) => Mathf.Clamp01(SecondsLeft(tome) / (waits.TryGetValue(tome.item, out float all) ? all : tome.cooldown));
     public float SecondsLeft(Tome tome) => readyAt.TryGetValue(tome.item, out float at) ? Mathf.Max(0f, at - Time.time) : 0f;
 
     void Update()
@@ -44,7 +45,7 @@ public class SkillCaster : MonoBehaviour
         {
             var slots = HotbarManager.Instance.Slots;
             for (int i = 0; i < slots.Count; i++)
-                if (GameInput.HotbarSlotDown(i) && Tome.Of(slots.GetItem(i)) is { } tome) Press(tome.item, GameInput.HotbarKey(i));
+                if (GameInput.HotbarSlotDown(i) && Tome.Of(slots.GetItem(i)) != null) Press(slots.GetItem(i), GameInput.HotbarKey(i));
         }
         if (early.item != null && Time.time > early.until) early.item = null;
         if (early.item != null && Running == null && Movement.CanUseSkill) Press(early.item, early.key);
@@ -59,9 +60,9 @@ public class SkillCaster : MonoBehaviour
     public bool IsFree => Running == null;
 
     /// <summary>The tome's key goes down. False if it can't be used now. key: the one to hold on, for tomes that charge.</summary>
-    public bool Press(string item, GameKey key = GameKey.None)
+    public bool Press(Item item, GameKey key = GameKey.None)
     {
-        Tome tome = System.Array.Find(tomes, t => t.item == item);
+        Tome tome = System.Array.Find(tomes, t => t.item == item.itemName);
         if (Running != null) return false;
         if (!Movement.HasWeapon) { Refuse("You need a sword"); return false; }
         if (SecondsLeft(tome) > 0f) { Refuse("Not ready"); return false; }
@@ -73,6 +74,8 @@ public class SkillCaster : MonoBehaviour
 
         early.item = null;
         heldKey = GameKey.None;
+        tome.Power = Support.PowerOf(item);
+        tome.Wait = Support.WaitOf(item);
         if (!tome.Press()) return false;
         heldKey = key;
         return true;
@@ -86,7 +89,8 @@ public class SkillCaster : MonoBehaviour
     /// <summary>It really happens: the cooldown starts.</summary>
     public void Used(Tome tome)
     {
-        readyAt[tome.item] = Time.time + tome.cooldown;
+        waits[tome.item] = tome.cooldown * tome.Wait;
+        readyAt[tome.item] = Time.time + waits[tome.item];
         Skills.StartSkillHit();
     }
 

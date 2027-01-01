@@ -19,6 +19,7 @@ One run = 6 dungeon slimes + Old Gulper.
 | Old Gulper, every win | 3 F, 2 E, 1 Swallowed Iron, D stone 12% |
 | Old Gulper's Unique | 0.5% (certain after 200 wins without it) |
 | Necromancer, every win | 2 F, 1 E |
+| Heavy support tome (Old Gulper and Necromancer) | 10% on every win; Elda sells it for 8 silver |
 | Strength of each line | Weak 70%, Good 25%, Perfect 5% |
 | Outside at night (card 82, `NightRules`) | materials x2, stones F 82, E 16.5, D 1.5, nothing 6% |
 

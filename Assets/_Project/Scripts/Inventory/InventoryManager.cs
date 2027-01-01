@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -45,6 +46,7 @@ public class InventoryManager : MonoBehaviour
     void Start()
     {
         view = new SlotGridView(SlotGridView.ChildrenOf(slotRow), OnSlotClicked, hand: Hand);
+        view.RightClicked = index => TakeSupportOut(Slots, index);
         Slots.SlotChanged += index => view.Refresh(Slots, index);
         view.RefreshAll(Slots);
 
@@ -165,7 +167,14 @@ public class InventoryManager : MonoBehaviour
             return;
         }
 
-        Slots.ClickWithHand(index, Hand);
+        if (!Slots.ClickWithHand(index, Hand)) Sfx.Play(Sound.Refused);
+    }
+
+    /// <summary>Right click on a skill tome (bag, bar, Basic attack spot): its support tome goes back to the bag.</summary>
+    public void TakeSupportOut(ItemSlots from, int index)
+    {
+        if (!IsOpen || TradeWindow.IsOpen || !Hand.IsEmpty || !Support.In(from.GetItem(index)).Any()) return;
+        Sfx.Play(Support.TakeOut(from, index, Slots) ? Sound.Page : Sound.Refused);
     }
 
     void RefreshHeldIcon()

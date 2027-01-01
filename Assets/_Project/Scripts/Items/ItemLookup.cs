@@ -43,7 +43,8 @@ public static class ItemLookup
     public static Item Make(string itemName, SaveData.Roll roll)
     {
         Item item = FindItem(itemName);
-        if (item == null || !item.IsGear) return item;
+        if (item == null) return null;
+        if (!item.IsGear) return item.isTome && roll.supports is { Count: > 0 } ? item.WithSupports(roll.supports) : item;
         return item.Rarity == Rarity.Unique ? item.Copy() : item.With((Rarity)roll.rarity, roll.title, roll.lines).WithElement((Element)roll.element);
     }
 

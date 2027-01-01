@@ -371,7 +371,7 @@ public class PlayerMovement : MonoBehaviour
         if (tome == null) { if (CanSwing()) StartSwing(); return; }
         if (!CanUseSkill || !sword.Rested || !SkillCaster.Instance.IsFree) return; // the buffer waits
         attackBufferTimer = 0f;
-        SkillCaster.Instance.Press(tome.item, GameKey.Attack);
+        SkillCaster.Instance.Press(BasicAttack.Item, GameKey.Attack);
     }
 
     bool CanSwing() => HasWeapon && !IsSwinging && !IsDashing && !IsKnockedBack && sword.Rested && SkillSpeed == 1f && !Spinning;

@@ -59,6 +59,8 @@ public static class ContentCheck
         }
         foreach (var tome in Tome.All)
             if (ItemLookup.FindItem(tome.item) is not { isTome: true }) wrong($"Tome {tome.label}: no item '{tome.item}' with Is Tome on", null);
+        foreach (var support in Support.All)
+            if (ItemLookup.FindItem(support.item) is not { isTome: false }) wrong($"Support tome {support.label}: no item '{support.item}' with Is Tome off", null);
     }
 
     static void Enemies(Action<string, Object> wrong)

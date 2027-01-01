@@ -8,13 +8,19 @@ using UnityEngine.EventSystems;
 /// decided in one place. Let go outside the window it falls on the ground (<see cref="DropOutside"/>), anywhere else it goes back.
 /// <see cref="SlotGridView"/> puts it on its slots.
 /// </summary>
-public class SlotDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class SlotDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     HeldItem hand;
-    Action click;
+    Action click, rightClick;
     bool dragging;
 
-    public void Begin(HeldItem held, Action onClick) => (hand, click) = (held, onClick);
+    public void Begin(HeldItem held, Action onClick, Action onRight) => (hand, click, rightClick) = (held, onClick, onRight);
+
+    // The Button only hears the left one.
+    public void OnPointerClick(PointerEventData e)
+    {
+        if (e.button == PointerEventData.InputButton.Right) rightClick();
+    }
 
     static bool BagIsOpen => InventoryManager.Instance != null && InventoryManager.Instance.IsOpen;
 

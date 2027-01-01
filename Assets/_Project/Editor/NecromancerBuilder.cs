@@ -102,7 +102,7 @@ public static class NecromancerBuilder
         data = ScriptableObject.CreateInstance<EnemyData>();
         data.notes = "18000: about 15 seconds of steady hits at level 10, half as long as Old Gulper. The skeletons he raises are frail and give no EXP and no loot. EXP: his rank (ExpRules).";
         (data.life, data.isBoss, data.level, data.rank) = (18000f, true, 10, Grade.E);
-        data.loot.items = new[] { Drop("ManaStoneFGrade", 100f, 2), Drop("ManaStoneEGrade", 100f, 1) };
+        data.loot.items = new[] { Drop("ManaStoneFGrade", 100f, 2), Drop("ManaStoneEGrade", 100f, 1), Drop("SupportHeavy", 10f, 1) };
         AssetDatabase.CreateAsset(data, path);
         return data;
     }
