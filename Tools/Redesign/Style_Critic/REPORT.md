@@ -1,6 +1,6 @@
 # Style critic: does our art hold together? (card 87, 2027-01-01)
 
-**Direction A was picked on 2027-01-01, after trial pictures of all three: build from `trial_A/BRIEF.md`.** Before that: direction B was picked. Its trial screen (`trial/README.md`) was **stopped the same day: "Not better than today: stop"**. The reason was the blurriness, not the idea. Do not build B from it. Crisp pictures since then: B in `trial_B2/README.md` and C in `trial_C/README.md` (user: "no need for it"), A in `trial_A/README.md`, picked.
+**Direction A was picked on 2027-01-01, after trial pictures of all three: brief in `trial_A/BRIEF.md`. On hold: "meet in the middle" (`trial_M/README.md`) is waiting for the answer.** Before that: direction B was picked. Its trial screen (`trial/README.md`) was **stopped the same day: "Not better than today: stop"**. The reason was the blurriness, not the idea. Do not build B from it. Crisp pictures since then: B in `trial_B2/README.md` and C in `trial_C/README.md` (user: "no need for it"), A in `trial_A/README.md`, picked.
 
 Looked at: real game screenshots of 2026-12-24 to 2026-12-31, and the sprite files. Critique only, no new art. [M] = measured (`measure.py`), the rest is judgement. Not repeated here: light, pixel grid, motion (`../Pixel_Setup`, `../Palette`, `../Game_Feel`).
 
