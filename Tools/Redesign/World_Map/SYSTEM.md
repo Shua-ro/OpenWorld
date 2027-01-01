@@ -9,6 +9,8 @@ From the card: the clerk opens the map near Ashford, fog covers locked regions, 
 1. **Both: new gates keep appearing, and now and then there is a handmade story gate** (user's pick, 2027-01-02). About three are open near Ashford at a time. A cleared one closes for good; a new one opens somewhere else a day or so later. Built from a few dungeon layouts with changing enemies, boss and rank. A story gate has its own place, name and boss.
 2. **A gate above his rank is shown but locked** (user, 2027-01-02: "Shown but locked"). As a D Rank he can enter F, E and D gates. Now and then a C gate shows with a lock, until he is C Rank.
 3. **Only D gates count towards the ten for C Rank**, from the day he registers (user, 2027-01-02: "Only D gates"). F and E gates still give loot and money. The two gates from before do not count.
+4. **The posted rank is sometimes wrong** (user, 2027-01-02: "Yes, sometimes"). About one gate in ten is one rank higher than posted. The details hold a hint, such as "Last party: 1 of 4 back" on an E gate. He learns the true rank inside. The posted rank decides whether he may enter; the true rank decides what it counts as, so an E gate that is really D counts towards the ten. A D gate that is really C counts too (suggested with this rule, not asked apart).
+   Details shown: name, posted rank, state, enemies seen, last party, mana stones, what the Guild pays (suggested, no objection).
 
 ## Already true in the game and the scripts
 
@@ -26,7 +28,7 @@ Ask them in the chat only, not on the dashboard (user, 2027-01-02: "just write i
 1. Answered
 2. Answered
 3. Answered
-4. What a gate's details show, and whether the posted rank can be wrong
+4. Answered
 5. What entering does, and what refusing does
 6. What clearing, dying and leaving early do to a gate
 7. What the fog hides, and what lifts it
