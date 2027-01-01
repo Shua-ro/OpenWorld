@@ -1,0 +1,12 @@
+{
+  "question": "Can the Iron Sword be bought after Old Gulper?",
+  "chat": "Swords and forge, card 92",
+  "options": [
+    {
+      "label": "Yes, for 6 silver (recommended)"
+    },
+    {
+      "label": "No, it stays the reward of the first win"
+    }
+  ]
+}

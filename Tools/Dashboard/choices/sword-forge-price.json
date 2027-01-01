@@ -1,0 +1,15 @@
+{
+  "question": "What does forging cost, if A is picked? (about 18 shards of mixed kinds and 360 bronze fall in one full clear)",
+  "chat": "Swords and forge, card 92",
+  "options": [
+    {
+      "label": "F Rank 2 shards + 20 bronze, E 3 + 50, D 5 + 200 (recommended)"
+    },
+    {
+      "label": "Twice as much"
+    },
+    {
+      "label": "Shards only, no money"
+    }
+  ]
+}
