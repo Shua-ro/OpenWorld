@@ -1,5 +1,7 @@
 # The hero's portraits in real pixel art (card 89): build brief
 
+**Replaced by card 90 (2027-01-01): the user picked the close-ups (style B), not C. Built.** The faces in the game are `final_B/`, shown in talk boxes under Settings > Portraits: New; `proud` and `scared` were redrawn on the way. The New game card and the shops keep the classic art. Everything below is about style C, which is not in the game.
+
 **Style C, like his small figure: picked by the user on 2027-01-01.** All 16 faces the talks use are drawn. **The user said yes to all of them on 2027-01-01: build them.** Goal pictures: `C_All_16.png`, `C_In_The_Box.png`. Why: `RESEARCH.md`. Read the memory note `unity-automation` first. One commit per step, no push.
 
 Styles A and B are kept in `Backup_Portraits/` (not in git; its README says how to switch).

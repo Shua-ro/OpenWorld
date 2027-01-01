@@ -563,3 +563,11 @@ Checked: compiles, Console clean; `grid_check.py` 100% in town, gate, shop, dung
 - [ ] Not seen in play: scenes that start by walking up or pressing a key (square memories, guards and cap, boots, inn counter and bed, notice, Gulper's door and after-scene)
 - [ ] The clearing mist without the zoom
 - [ ] Title screen, world map, death screen and level screen on the grid
+
+## Portraits setting and close-up faces (card 90, 2027-01-01)
+Checked: all 179 tests and Check Talks (0 errors) before the New game card went back to the classic face; in Play at 1920x1080 that card, the switch in Settings on the title, and one talk (`proud` with its stars, Elda opposite) in New and Classic.
+- [ ] The other 15 new faces in the talk box, and the fade from one to the next
+- [ ] A thought (the small window), a talk in `@dark`, and an unknown speaker's black shape, with New
+- [ ] Switch in the pause menu in the middle of a game, then talk; still set after a restart
+- [ ] 1280x720 and 2560x1440: pixels even and sharp
+- [ ] Blue behind Elda and the others too with New: is that wanted?
