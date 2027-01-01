@@ -1,6 +1,6 @@
 # Swords are bought, elements are forged on (card 92)
 
-STATUS 2027-01-01: three picks answered, two open. Nothing built. The user: "make it that swords dont drop unless its pre made reward. it should be bought in blacksmith, so we need a way to put like element modifier on the weapons".
+STATUS 2027-01-01: ready to build; only the price is not confirmed. Nothing built. The user: "make it that swords dont drop unless its pre made reward. it should be bought in blacksmith, so we need a way to put like element modifier on the weapons".
 Picture: `B_Forge_Money.png` (made by `mock.py`).
 
 ## Decided by the user, 2027-01-01
@@ -8,9 +8,10 @@ Picture: `B_Forge_Money.png` (made by `mock.py`).
 - What it does: "As today: nothing by itself, only its '+% fire damage' lines count". No weakness, no resistance.
 - Iron Sword after Old Gulper: "Yes, for 6 silver". Replaces the decision of 2026-12-28.
 
-## Open, on the dashboard
-- Who the blacksmith is. This brief is written for Bertram.
-- The price of forging. Proposed: F Rank 50, E 100, D 250 bronze.
+- The blacksmith: "Bertram", in his shop.
+
+## Not confirmed yet, on the dashboard
+- The price of forging. Build with the proposal, F Rank 50, E 100, D 250 bronze, unless another one is picked: three numbers in `LootRules`.
 
 ## How it is today (read from the code)
 - Swords are the ONLY gear ordinary enemies drop (`ItemLookup.GearOf`: weapons only). Taking them out empties the gear row of every enemy.
@@ -25,7 +26,7 @@ Picture: `B_Forge_Money.png` (made by `mock.py`).
 
 ---
 # BUILD BRIEF for Sonnet
-Build after card 91 (`../Shop_Selling/BRIEF.md`), in the same `TradeWindow`. Before starting: smith and price answered, Unity free. No new art.
+Build after card 91 (`../Shop_Selling/BRIEF.md`), in the same `TradeWindow`. Before starting: card 91 built, Unity free. No new art.
 
 ## 1. No swords from enemies
 - `LootTable`: take out `gear`, `rarity`, `ownGrade`, `grade`, `GradeIn`, and `Not(gear)` in `EmptyIn`. `Loot.Roll`: only the Unique is left of that part. F stones fill the gap by themselves, 20% of ordinary kills still give nothing.
@@ -38,7 +39,7 @@ Build after card 91 (`../Shop_Selling/BRIEF.md`), in the same `TradeWindow`. Bef
 `Trade.Bertram`: add `new("Sword Level 3", 0, 600)`; correct the comment above it and `TradeTests` line 242.
 
 ## 3. Forging
-- `LootRules`: price by the sword's Rank (see Open). Ranks above D: refused.
+- `LootRules`: price by the sword's Rank (see "Not confirmed yet"). Ranks above D: refused.
 - New `Items/Forging.cs`, no UI, same pattern as `Crafting`: `PlanFor(Item sword, Element to)` gives the price and `why`; `Forge(...)` checks again, takes the money, puts `sword.WithElement(to)` in the same place, saves at once.
 - Refused, nothing spent: not a weapon; Unique ("Uniques can't be forged"); already this element; too little money.
 - Rarity, name and lines stay. Another element later costs the same again. No way back to physical.
@@ -62,9 +63,6 @@ Only when the merchant forges (new bool on `Merchant`, true for Bertram). Canvas
 - `ContentCheck` and all tests pass. One short Play check: buy an Iron Sword, forge Fire on it, hit something.
 - Updated: `Loot_Proposal.md` (drops, times), `ARCHITECTURE.md` (loot), `Tools/Where/guide.txt`, `.claude/skills/temper/CHECKLIST.md`.
 - For the playtest: Old Gulper without the dungeon's dropped swords.
-
-## If the smith is not Bertram
-Odette: same tab, opened by talking to her at the anvil; her figure, portrait and greeting need approval first. A new smith: room, person and shop front first, a card of its own.
 
 ## Sources
 - Path of Exile 2, runes put an element on a weapon: https://www.poe2wiki.net/wiki/Rune
