@@ -1,0 +1,45 @@
+# The hero's armour and large cape (card 102): design, NOT READY TO BUILD
+
+**State 2027-01-01, about 23:15: three designs written, no picture made yet.** Google Flow refused twice: first "unusual activity", then "You've reached your usage limit. Please try again later". Nothing is picked or approved. Don't build from this yet.
+
+Scene: `Armour_Promise_Script.md` (vest, trousers, cape from Elda).
+
+## What the user asked for
+- "the look shold be good the cape is large and look for designs of a good cape in manhwas"
+- "not too flashy armour", then "no the armour should also look good"
+
+So the cape is the biggest shape. The armour has a good cut, good material and a few fine details, but no gold, shoulder plates, gems, glow or emblem.
+
+## What good manhwa capes have in common (image search, 2027-01-01)
+Seen as small search pictures only. For ideas; no character or costume is copied.
+- **One big dark shape** from the shoulders to the ankles, wider at the bottom, with a few long folds.
+- **Something heavy at the shoulders:** a fur collar, a stiff high collar, or cloth wrapped over one side. In a talk portrait this is the only part that shows, so it matters most.
+- **A second colour inside**, seen only at the edges.
+- **Plain dark clothes under it.**
+
+## Three designs
+| | Cape | Lining | Shows in a close-up as |
+|---|---|---|---|
+| **A. Wolf fur** (suggested) | near-black wool, thick grey-brown fur over both shoulders | muted dark teal, Elda's colour | fur around the neck |
+| **B. Wrapped cloak** | dark navy, one side thrown over the other shoulder, worn hem | none | big folds across the chest |
+| **C. High collar** | black, stiff collar up to the jaw, dull steel clasp | dark wine red | collar points beside the face |
+
+Why A: it fits "Nights on the road are cold", it is easy to recognise in a small portrait, and the teal is a quiet sign of who gave it. B's risk: dark navy lies close to his hair. C's risk: it looks the most like a noble or a villain.
+
+The same armour in all three: sleeveless charcoal leather vest with a slanted row of small steel buckles and fine stitching, black high-necked long-sleeved shirt, plain belt, slim black trousers, his brown boots.
+
+## Prompts (Nano Banana 3, 16:9)
+Attach `../Swordsman_Hoodie_Full.png`. Put the cape text of A, B or C where it says [CAPE].
+
+> Redraw the same young man from the attached image in a new outfit, in the same pixel art style: same face, same messy dark navy hair, same tired half-closed eyes, same calm cold expression, same body proportions, same square pixels, thin dark outline and flat tones. Show him twice side by side on one row, full body, feet on the same line, wide empty space between: on the left from the front, on the right from behind. New outfit: [CAPE] Under it a well cut sleeveless dark charcoal leather vest, closed at the front with a slanted row of small steel buckles, fine stitching along the seams, over a black high-necked long-sleeved shirt; one plain belt; slim black trousers; brown leather boots. The armour is elegant and practical, not flashy: no gold, no shoulder plates, no gems, no glow, no emblem. No weapon. The cape is the biggest shape of the picture. 3 to 4 flat tones per material, large calm areas, few details, light from the upper left. Flat bright green background, no shadow on the ground, no text, no border.
+
+- **A:** a very large, heavy, near-black wool cape that falls from both shoulders to his ankles and spreads wide behind him in a few long clean folds, with a broad thick dark grey-brown wolf fur collar lying over both shoulders, and a muted dark teal lining that shows at the inner edges. The cape is open at the front and held by one leather strap with a small dull steel clasp.
+- **B:** a very large, heavy, dark navy wool cloak that reaches his ankles, one side thrown across his chest and over the opposite shoulder in a few big soft folds, piled loosely around the neck, no hood, the hem a little worn, the other arm free.
+- **C:** a very large, heavy, black wool cape that falls from both shoulders to his ankles and spreads wide behind him in a few long clean folds, with a stiff high collar standing up to his jaw and open at the front, held by one small dull steel clasp, and a dark wine red lining that shows inside the collar and at the edges.
+
+## Next
+1. Make A, B and C when Flow works again. Show them together; put the pick on the dashboard.
+2. Small figure in the picked cape: attach `source/Guide_Small.png` (front, side, back from the game) and `../Art_Rule/Art_Rule_Samples.png`, then measure it as `../Art_Rule/README.md` says. The cape must stay clear of the sword arm.
+3. Portrait in the picked cape: attach `source/Guide_Face.png` (his `serious` face from the New set). No pixel cleanup on portraits.
+4. All 16 faces of a set need the new outfit. Two sets exist: New (`../Hero_Portraits/final_B/`) and Classic. Not answered: which one first.
+5. Item pictures for vest, trousers and cape, then the build steps here.
