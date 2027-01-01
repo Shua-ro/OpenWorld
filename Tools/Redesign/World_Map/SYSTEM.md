@@ -15,6 +15,7 @@ From the card: the clerk opens the map near Ashford, fog covers locked regions, 
 6. **A gate left before the boss is dead stays open and refills** (user, 2027-01-02: "Stays open, refills"). Enemies and boss are back on a new visit, opened chests stay open; a trip through his town portal is still the same visit.
    Suggested with it, no objection: with the boss dead the gate is cleared, he can still loot, and it closes for good once he walks out; the Guild pays at the clerk's desk. Dying works as now (up at the start, or in the boss room if the boss did it) and the gate stays open.
 7. **He mostly gets E gates** (user, 2027-01-02: "since D rank dungeons are supposed to be cleared with 4 D ranks, he will mostly be assigned with E, Drank is a bit hard for him as he is alone"). A D gate is meant for four D Ranks, so it is rare on his map and hard for him alone.
+8. **Rank and story lift the fog** (user, 2027-01-02: "Rank and story"). At first only the land around Ashford is clear. At C Rank the clerk lifts it from the rest of the Caldmere Empire as she stamps his new card. The story opens the other lands; which part opens which land waits for the main quest. Under fog the land is faintly seen with its name, but no gates show. After C Rank he would mostly get D gates, as he mostly gets E now (suggested, not asked apart).
 
 ## Already true in the game and the scripts
 
@@ -35,6 +36,6 @@ Ask them in the chat only, not on the dashboard (user, 2027-01-02: "just write i
 4. Answered
 5. Answered
 6. Answered
-7. What the fog hides, and what lifts it (asked: his rank, the story or both; not answered yet)
+7. Answered (rule 8)
 8. When the clerk gives the map (card 103), and whether it also opens anywhere else
 9. What belongs to card 81 (bounties, ranks) and not here
