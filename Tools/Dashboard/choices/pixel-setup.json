@@ -1,9 +1,0 @@
-{
-  "question": "Which pixel setup? (top of each picture = today; B recommended)",
-  "chat": "Pixel setup (card 86)",
-  "options": [
-    {"label": "A: grid fixed, same view", "file": "Tools/Redesign/Pixel_Setup/gate_day_A.png"},
-    {"label": "B: grid fixed, camera nearer", "file": "Tools/Redesign/Pixel_Setup/gate_day_B.png"},
-    {"label": "C: redraw everything coarser (rough stand-in)", "file": "Tools/Redesign/Pixel_Setup/gate_day_C.png"}
-  ]
-}

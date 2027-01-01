@@ -1,6 +1,6 @@
-# For card 87: what the combined picture must keep to (setup B, provisional)
+# For card 87: what the combined picture must keep to (setup B)
 
-The user has not picked A, B or C yet.
+The user picked setup B on 2027-01-01.
 
 ## Size
 
