@@ -1,7 +1,7 @@
 # Brief: the hero's new walk (card 88, first part)
 
 For a Sonnet chat. **Wait for the user's pick: soft, strong, or today's.** Why: `RESEARCH.md`. Goal: `walk/Soft.gif`, `walk/Strong.gif` (today above, new below).
-Also wait for card 86 (pixel setup) and card 87 (palette): the clips assume setup B and keep his present colours.
+Build it after card 86 (setup B, chosen). Card 87 (palette) is open: the clips keep his present colours.
 
 ## What is ready
 
