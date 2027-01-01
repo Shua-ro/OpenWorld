@@ -1,15 +1,13 @@
 {
-  "question": "What does forging cost, if A is picked? (about 18 shards of mixed kinds and 360 bronze fall in one full clear)",
+  "question": "What does forging an element onto a sword cost? (a full dungeon clear gives about 360 bronze in stones)",
   "chat": "Swords and forge, card 92",
   "options": [
     {
-      "label": "F Rank 2 shards + 20 bronze, E 3 + 50, D 5 + 200 (recommended)"
+      "label": "F Rank 50 bronze, E 1 silver, D 2 silver 50 bronze (recommended)",
+      "file": "Tools/Redesign/Sword_Forge/B_Forge_Money.png"
     },
     {
-      "label": "Twice as much"
-    },
-    {
-      "label": "Shards only, no money"
+      "label": "More: F 1 silver, E 2 silver 50 bronze, D 6 silver"
     }
   ]
 }
