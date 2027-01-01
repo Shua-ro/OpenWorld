@@ -494,7 +494,7 @@ const folds=[...document.querySelectorAll('.fold')],name=b=>b.firstChild.textCon
 folds.forEach(b=>{if(shut.has(name(b)))b.click();b.addEventListener('click',()=>{b.getAttribute('aria-expanded')==='true'?shut.delete(name(b)):shut.add(name(b));keep('shut',[...shut])})})
 const fa=document.getElementById('foldall');if(fa&&folds.every(b=>shut.has(name(b))))fa.textContent='Unfold all'
 setInterval(()=>{const typing=document.getElementById('real');if(typing&&(document.getElementById('calbox').open||typing.value||typing===document.activeElement))return
-if(!document.querySelector('section input[type=radio]:not([name=view]):checked')&&![...document.querySelectorAll('audio')].some(a=>!a.paused)){sessionStorage.setItem('quiet','1');location.reload()}},60000)
+if(!document.querySelector('section input[type=radio]:not([name=view]):checked')&&![...document.querySelectorAll('audio')].some(a=>!a.paused)){sessionStorage.setItem('quiet','1');location.reload()}},20000)
 // your real figure: kept in this browser as a percent-per-unit rate, so it carries into later weeks
 const cal=document.getElementById('cal')
 if(cal){
@@ -511,7 +511,7 @@ if(cal){
     keep('rate',(100-v)/week);location.reload()}
   document.getElementById('uncal').onclick=()=>{keep('rate',0);location.reload()}
 }
-// the villa app's motion: cards rise one after another and figures count up. Not replayed by the minute refresh.
+// the villa app's motion: cards rise one after another and figures count up. Not replayed by the automatic refresh.
 const quiet=sessionStorage.getItem('quiet');sessionStorage.removeItem('quiet')
 if(!quiet&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.documentElement.classList.add('intro')
@@ -536,7 +536,7 @@ def main():
         with open(path + '.tmp', 'w', encoding='utf-8') as fh:
             fh.write(f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} - OpenWorld dashboard</title><style>{style}</style>'
                      f'<div class="app"><aside>{nav}{five_hour_ring()}</aside><main><h1>{title}</h1>'
-                     f'<p class="n">Updated {datetime.now():%a %H:%M}. Refreshes every minute while the Dashboard window is open.</p>'
+                     f'<p class="n">Updated {datetime.now():%a %H:%M}. Refreshes about every 20 seconds while the Dashboard window is open.</p>'
                      f'{body}</main></div><script>{REFRESH}</script>')
         os.replace(path + '.tmp', path)  # a reloading browser never sees half a page
 
@@ -545,11 +545,14 @@ def watch():
     print(OUT)
     if '--open' in sys.argv: os.startfile(OUT)
     if '--watch' not in sys.argv: return
-    print('Refreshing every minute. Close this window to stop.')
+    print('Refreshing about every 20 seconds. Close this window to stop.')
+    took = 0
     while True:
-        time.sleep(60)
+        time.sleep(max(1, 20 - took))  # a rebuild every 20 s, its own time counted in
+        start = time.monotonic()
         try: main()
         except Exception as err: print(f'{datetime.now():%H:%M} not refreshed: {err!r}')
+        took = time.monotonic() - start
 
 if __name__ == '__main__':
     try: watch()

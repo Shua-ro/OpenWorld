@@ -1,6 +1,6 @@
 # Dashboard: how a chat puts a choice on the page
 
-Make the page: double-click `Dashboard.cmd` here, or run `python Tools/Dashboard/dashboard.py --open`. It reads only local files. `Dashboard.cmd` keeps refreshing every minute while its window is open.
+Make the page: double-click `Dashboard.cmd` here, or run `python Tools/Dashboard/dashboard.py --open`. It reads only local files. `Dashboard.cmd` keeps refreshing about every 20 seconds while its window is open (the page does not reload while a pick is ticked or a take is playing).
 
 To ask the user to pick, write one file per question: `Tools/Dashboard/choices/<short-name>.json`
 
