@@ -329,6 +329,15 @@ def lim(units, digits=1):
     """A figure that is a percent of the weekly limit; the page redoes it if you typed the app's real number."""
     return f'<span class="lim" data-u="{units:.0f}" data-d="{digits}">{units * PCT_PER_UNIT:.{digits}f}%</span>'
 
+def split(values, tenths=1000):
+    """Shares in tenths of a percent, by size; the largest remainders round up, so they add up to `tenths`."""
+    whole = sum(values)
+    if not whole: return [0] * len(values)
+    exact = [tenths * v / whole for v in values]
+    out = [int(x) for x in exact]
+    for i in sorted(range(len(out)), key=lambda i: out[i] - exact[i])[:tenths - sum(out)]: out[i] += 1
+    return out
+
 def chats_html():
     rows, start, end = chats()
     month_tokens = sum(r[9] for r in rows)
@@ -339,51 +348,49 @@ def chats_html():
     keep = open_chats()
     every, known = rows, {**IMPORTED, **(keep or {})}
     if keep is not None: rows = [r for r in rows if r[6] in keep and not keep[r[6]][0]]
-    spent_all = sum(r[5] for r in every) or 1
-    def share(units): return f'{100 * units / spent_all:.1f}%'  # of today's use, so the column adds to 100
     def tok(n): return f'{n / 1e9:.2f}B' if n >= 1e9 else f'{n / 1e6:.1f}M' if n >= 1e6 else f'{n / 1e3:.0f}k'
     def kind(r): return group(r[1], known.get(r[6], (False, False))[1])
     def table(rows):
         top = max((r[4] for r in rows), default=0) or 1
         body = ''
-        for name in GROUPS:
-            part = [r for r in rows if kind(r) == name]
-            if not part: continue
+        parts = [(n, sorted((r for r in rows if kind(r) == n), key=lambda r: -r[4])) for n in GROUPS]
+        parts = [(n, part) for n, part in parts if part]
+        gone = sum(r[7] for r in every) - sum(r[7] for r in rows)  # this week's tokens of chats not listed
+        shares = split([sum(r[7] for r in part) for _, part in parts] + [gone])  # of the week's tokens
+        for (name, part), share in zip(parts, shares):
             body += (f'<tbody><tr class="group"><th colspan="3" scope="rowgroup"><button type="button" class="fold" aria-expanded="true">'
                      f'{name} <span>{len(part)}</span></button></th>'
                      f'<td class="num">{lim(sum(r[4] for r in part))}</td>'
-                     f'<td class="num">{share(sum(r[5] for r in part))}</td><td class="num">{tok(sum(r[7] for r in part))}</td></tr>')
-            for last, title, proj, size, use, spent, _, week_tok, day_tok, _, _ in sorted(part, key=lambda r: -r[4]):
+                     f'<td class="num">{share / 10:.1f}%</td><td class="num">{tok(sum(r[7] for r in part))}</td></tr>')
+            for (last, title, proj, size, use, _, _, week_tok, day_tok, _, _), own in zip(part, split([r[7] for r in part], share)):
                 other = '' if proj == 'OpenWorld' else f'<small>{e(proj)}</small>'
                 long = '<em>long</em> ' if size > 200_000 else ''
                 body += (f'<tr><td>{e(title)}{other}</td><td class="when">{last.astimezone():%a %H:%M}</td>'
                          f'<td class="num">{long}{size // 1000}k</td>'
                          f'<td class="num"><i style="width:{60 * use / top:.0f}px"></i>{lim(use)}</td>'
-                         f'<td class="num">{share(spent)}</td><td class="num">{tok(week_tok)}<small>{tok(day_tok)} today</small></td></tr>')
+                         f'<td class="num">{own / 10:.1f}%</td><td class="num">{tok(week_tok)}<small>{tok(day_tok)} today</small></td></tr>')
             body += '</tbody>'
-        gone = sum(r[5] for r in every) - sum(r[5] for r in rows)  # used today by chats not listed
         if gone:
-            body += f'<tbody><tr><td colspan="4">Closed chats</td><td class="num">{share(gone)}</td><td></td></tr></tbody>'
+            body += f'<tbody><tr><td colspan="4">Closed chats</td><td class="num">{shares[-1] / 10:.1f}%</td><td></td></tr></tbody>'
         return ('<div class="scroll"><table><thead><tr><th>Chat</th><th>Last active</th><th class="num">Size</th>'
-                f'<th class="num">Week (of limit)</th><th class="num">Share of today</th><th class="num">Tokens this week</th></tr></thead>{body}</table></div>')
-    def period(rows, units, tokens, when, of_limit):
-        total = sum(r[units] for r in rows) or 1
-        def cells(part):
+                f'<th class="num">Week (of limit)</th><th class="num">Share of week</th><th class="num">Tokens this week</th></tr></thead>{body}</table></div>')
+    def period(rows, units, tokens, when, of_limit, name_of):
+        def cells(part, share):
             used = sum(r[units] for r in part)
             limit = f'<td class="num">{lim(used)}</td>' if of_limit else ''
-            return f'<td class="num">{100 * used / total:.1f}%</td>{limit}<td class="num">{tok(sum(r[tokens] for r in part))}</td>'
+            return f'<td class="num">{share / 10:.1f}%</td>{limit}<td class="num">{tok(sum(r[tokens] for r in part))}</td>'
         body = ''
-        for name in GROUPS:
-            part = sorted((r for r in rows if kind(r) == name), key=lambda r: -r[units])
-            if not part: continue
+        parts = [(n, sorted((r for r in rows if kind(r) == n), key=lambda r: -r[units])) for n in GROUPS]
+        parts = [(n, part) for n, part in parts if part]
+        for (name, part), share in zip(parts, split([sum(r[units] for r in part) for _, part in parts])):
             body += (f'<tbody><tr class="group"><th colspan="3" scope="rowgroup"><button type="button" class="fold" aria-expanded="true">'
-                     f'{name} <span>{len(part)}</span></button></th>{cells(part)}</tr>')
+                     f'{name} <span>{len(part)}</span></button></th>{cells(part, share)}</tr>')
             body += ''.join(f'<tr><td>{e(r[1])}' + ('' if r[2] == 'OpenWorld' else f'<small>{e(r[2])}</small>')
-                            + f'</td><td class="when">{r[0].astimezone():{when}}</td><td class="num">{r[3] // 1000}k</td>{cells([r])}</tr>'
-                            for r in part) + '</tbody>'
+                            + f'</td><td class="when">{r[0].astimezone():{when}}</td><td class="num">{r[3] // 1000}k</td>{cells([r], own)}</tr>'
+                            for r, own in zip(part, split([r[units] for r in part], share))) + '</tbody>'
         limit = '<th class="num">Of weekly limit</th>' if of_limit else ''
         return ('<div class="scroll"><table><thead><tr><th>Chat</th><th>Last active</th><th class="num">Size</th>'
-                f'<th class="num">Share</th>{limit}<th class="num">Tokens</th></tr></thead>{body}</table></div>')
+                f'<th class="num">Share of {name_of}</th>{limit}<th class="num">Tokens</th></tr></thead>{body}</table></div>')
     day = 100 * today / DAY_SHARE
     week_units, today_units = week / PCT_PER_UNIT, today / PCT_PER_UNIT
     lead = 'No use yet this week.'
@@ -417,8 +424,8 @@ def chats_html():
         f'<input type="radio" name="view" id="all"><label for="all">Week ({len(every)})</label>'
         f'<input type="radio" name="view" id="month"><label for="month">Month ({len(in_month)})</label>'
         '<button type="button" id="foldall">Fold all</button>'
-        f'<div class="panel p-now">{table(rows)}</div><div class="panel p-today">{period(in_day, 5, 8, "%H:%M", True)}</div>'
-        f'<div class="panel p-all">{table(every)}</div><div class="panel p-month">{period(in_month, 10, 9, "%d %b %H:%M", False)}</div>'
+        f'<div class="panel p-now">{table(rows)}</div><div class="panel p-today">{period(in_day, 5, 8, "%H:%M", True, "today")}</div>'
+        f'<div class="panel p-all">{table(every)}</div><div class="panel p-month">{period(in_month, 10, 9, "%d %b %H:%M", False, "month")}</div>'
         '</section></div>'
         "<script>document.querySelectorAll('.fold').forEach(b=>b.onclick=()=>{"
         "const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);"
