@@ -1,24 +1,24 @@
 # Brief: the hero's new walk (card 88, first part)
 
-For a Sonnet chat. **Wait for the user's pick: soft, strong, or today's.** Why: `RESEARCH.md`. Goal: `walk/Soft.gif`, `walk/Strong.gif` (today above, new below).
-Build it after card 86 (setup B, chosen). Card 87 (palette) is open: the clips keep his present colours.
+For a Sonnet chat. **The user picked SOFT (2027-01-01).** Why: `RESEARCH.md`. Goal: `walk/Soft.gif` (today above, new below).
+Build it after card 86 (setup B, chosen). **Card 87 was answered "keep today's colours and light"**: no new palette, his navy hair stays. The sheets already have today's colours.
 
 ## What is ready
 
-`walk/` holds finished sheets in the game's own grid (96x96 cells, 17 columns, rows Down, Left, Right, Up). Only the walk, columns 3 to 8, is different; `check.py` proves it. `<pick>` is `soft` or `strong`.
+`walk/` holds finished sheets in the game's own grid (96x96 cells, 17 columns, rows Down, Left, Right, Up). Only the walk, columns 3 to 8, is different; `check.py` proves it. Use the `_soft` files; `_strong` was not chosen.
 
 | New file | Replaces in `Assets/_Project/Art/Character/Hero` |
 |---|---|
-| `Body_<pick>.png` | `Body.png` |
-| `Body_Boots_<pick>.png` | `Body_Boots.png` |
-| `Sword1/2/3_<pick>.png`, `GulpersTooth_<pick>.png` | the sword of that name; body and swords only fit together |
+| `Body_soft.png` | `Body.png` |
+| `Body_Boots_soft.png` | `Body_Boots.png` |
+| `Sword1/2/3_soft.png`, `GulpersTooth_soft.png` | the sword of that name; body and swords only fit together |
 
 ## Steps
 
 1. Did the sheets in `Assets` change since 2027-01-01? Then run `python walk.py` and `python check.py` again first.
 2. Read memory note `unity-automation`. Copy the new files over the old ones **with the old names, and leave every `.meta` alone**, so the cells and all links stay.
 3. Let Unity import. No clip, code or speed changes: same number of pictures, same times.
-4. Card 87 decided on a palette: `python walk.py palette` paints the new sheets with `Palette/openworld-64.hex`. **Tried once: his navy hair turned brown.** Do not use it until the palette has navy tones for him. The pictures outside the walk need the same colours too.
+4. Never run `walk.py` with the word `palette`: it paints him in card 87's palette, which was not chosen.
 
 ## Check in Play
 

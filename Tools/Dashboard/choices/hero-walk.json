@@ -1,9 +1,0 @@
-{
-  "question": "Which walk for the hero? (today above, new below; strong recommended)",
-  "chat": "Game feel (card 88)",
-  "options": [
-    {"label": "Soft", "file": "Tools/Redesign/Game_Feel/walk/Soft.gif"},
-    {"label": "Strong", "file": "Tools/Redesign/Game_Feel/walk/Strong.gif"},
-    {"label": "Keep today's walk (all three in one picture)", "file": "Tools/Redesign/Game_Feel/walk/All_Three.gif"}
-  ]
-}
