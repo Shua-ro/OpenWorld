@@ -676,3 +676,14 @@ Brief: `Tools/Redesign/Resistance/BRIEF.md`. Seen once: the four signs with a 7%
 - [ ] Necromancer: Grave Fire is resisted, bone hands and his skeletons' arrows are not; a skeleton mage, also a raised one
 - [ ] No test yet: `NormalHit` equals a real hit, an element passed to `Hit`, a tome hit on an enemy, the line after save and load
 - [ ] Playtest: nothing shows that an enemy resists. Is it noticed that the sword's element matters?
+
+## Basic attack tomes (card 78, 2027-01-01)
+
+Brief: `Tools/Redesign/Basic_Tome/BRIEF.md`. Seen once by code: the drop, the spot, both tips, kept after loading, one Ember Cut hit, Bolt Step mark, kill and wait.
+
+- [ ] A new game to the warp stone by hand; also leaving without the book (it goes into the spot at the stone)
+- [ ] Ember Cut: hits at 1.4 tiles, holding the button repeats, Third Strike, he is still pushed, a dash before the cut cancels it, crit turns it gold
+- [ ] Bolt Step: never through a wall, no enemy near the mouse = sword, from the bar "No enemy near", a sword kill within 1 s clears the wait, chaining, the zigzag and ghost
+- [ ] Heavy in each (1.4x and slower swing; 2.1x, 1 s + 3.9 s); both on the hotbar
+- [ ] Tooltips, Stats tab with Ember Cut in the spot, grey lines on Craft and tooltip, buying Bolt Step from Elda
+- [ ] Playtest: too strong in Old Gulper's dungeon? Is the plain sword still used?
