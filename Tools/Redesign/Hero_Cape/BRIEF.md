@@ -60,12 +60,16 @@ Measure the final cut with `../Style_Critic/measure.py`; limits for a person are
 
 Prompts of these three: in Flow, under each picture.
 
-### Drawn whole from the approved faces (2027-01-02, test, waiting for the user's yes)
-User on the pasted version below: "the body does not match that angle", "just generate new one with that as reference", "why also the top of the head is flat??".
+### Drawn whole from the approved faces (2027-01-02, all 16 drawn; the user said "Yes, draw them" to the test, the full set is not approved yet)
+User on the pasted version below: "the body does not match that angle", "just generate new one with that as reference", "why also the top of the head is flat??". And: "if the face is facing forward every is facing forward".
 
-- One test face: `wonder`, `source/Whole_wonder.png` (606x606, read from the screen), in the talk box: `Whole_Test.png`. Flow, same project, "Draw pixel art portrait man", square, 0 credits. One drawn pixel is about 6 screen pixels there, so about 101 across.
-- How: attach the approved close-up ("Close_wonder_awkward.jpg", two faces, one above the other) and the drawing "Redrawing pixel art portraits" version 2 (body, neck, cloak, round head). One face per SQUARE picture: two side by side cut the cloak off and press the head flat. Do NOT attach the pasted version, Flow copies its body.
-- Next: the other 15 the same way; `resolute`, `sorrow`, `stunned`, `proud`, `frozen_smile` face the front and the other nine the right, so the first of each needs its own body drawing. Keep size and place the same in every picture. Then ask for the downloads.
+- `Whole_Faces.png` shows all 16 beside today's close-ups, `Whole_In_The_Box.png` one of each direction in the talk box. Pictures: `source/Whole_<name>.png`, 606x606, READ FROM THE SCREEN, green background, one drawn pixel about 6 screen pixels (about 101 across). Made into sheets by `whole.py`.
+- **Head and body always face the same way.** Forward (neck, both shoulders, cloak opening and steel in the middle): `resolute`, `sorrow`, `stunned`, `proud`, `frozen_smile`. Turned left: `wonder`, `awkward`. Turned right: the other nine.
+- Flow, same project, Nano Banana 3, square, 0 credits. One lead picture per direction: "Zfront resolute" (version 2), "Zright serious", "Draw pixel art portrait man" (`wonder`, left). Every other face: attach the lead and the approved close-up pair ("Close_<upper>_<lower>.jpg") and ask to change only the face. `scared` is version 2 (smaller mouth).
+- The faces are redrawn after the approved ones, not pixel copies. Cloak and steel stay in place within a direction, so nothing jumps when only his face changes.
+- One face per SQUARE picture: two side by side cut the cloak off and press the head flat. Do NOT attach the pasted version, Flow copies its body.
+- The large shoulder touches the picture's edge a little in the two turned directions.
+- Next: after the yes, ask the user for the downloads from Flow, then cut them to clean pixels on a clear background.
 
 ### The approved faces pasted on a body (2027-01-02, REFUSED, do not build from it)
 User: "those faces are already approved it was unneeded to create a new set of face", "maybe use those but turn them wide". He means the 16 close-ups in the game (`../Hero_Portraits/final_B/`), not the classic hoodie portraits.
@@ -117,7 +121,7 @@ Today the worn leather set (F Rank) gives 4% vest, 3% trousers, 2% cap. These ar
 - `RankStory.WearsArmour` looks at the Chest slot: the new vest counts, which is right.
 
 ## Next
-1. The user says yes or no to the approved faces made wide (see above), and to the small figure, the icons and the stats.
+1. The user says yes or no to the 16 wide faces drawn whole (`Whole_Faces.png`), and to the small figure, the icons and the stats.
 2. Elda's wide faces are another job: `../Wide_Portraits/BRIEF.md`. Use the same size for both.
 3. All movements of the small figure. `Body_Boots.png` has 17 columns and 4 rows (idle, walk, swing) and there is a drinking sheet; only three standing views exist with the cloak. `HeroOutfits` needs every one of his pictures in the new look, cut the same. The cloak must stay clear of the sword arm.
 4. Classic portraits: not answered whether they get the cape too.
