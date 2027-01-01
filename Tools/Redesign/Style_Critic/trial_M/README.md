@@ -1,6 +1,6 @@
 # Meet in the middle (card 87, 2027-01-01)
 
-Asked for by the user, who likes the clearing's design but misses cohesion. **Waiting for the answer.** Look at `Both_Places.png` first, then `Today_And_Middle_street.png`, `_field.png`, `_road.png`. Pictures only: Unity was not opened, nothing in `Assets/` changed. Made by `meet.py`.
+Asked for by the user, who likes the clearing's design but misses cohesion. **Picked and built: `../build_M/README.md`.** Look at `Both_Places.png` first, then `Today_And_Middle_street.png`, `_field.png`, `_road.png`. Pictures only: Unity was not opened, nothing in `Assets/` changed. Made by `meet.py`.
 
 ## The idea
 - **The clearing keeps its design.** Trees, bushes, stones and the warp stone get the people's dark line in place of the brown one; slimes get the line and about a fifth less colour strength. Ground has no line.

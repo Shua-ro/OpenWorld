@@ -1,6 +1,8 @@
 # Build brief: everything follows Ashford (card 87)
 
 Picked by the user on 2027-01-01 from `Today_And_A_road.png` and `Today_And_A_field.png`. Nothing is built yet. Ashford, rooms, dungeon and people stay as they are; layouts and walking space stay too.
+**Not built:** the user picked "meet in the middle" instead (`../build_M/README.md`).
+
 
 ## The rule
 - One dark line, 1 px, around trees, things and monsters. Ground has no line.

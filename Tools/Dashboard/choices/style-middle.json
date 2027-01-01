@@ -1,9 +1,0 @@
-{
-  "question": "Style of the game: meet in the middle, everything like Ashford, or today's look? (today above, new below)",
-  "chat": "Style critic, card 87",
-  "options": [
-    {"label": "Meet in the middle (recommended)", "file": "Tools/Redesign/Style_Critic/trial_M/Both_Places.png"},
-    {"label": "Everything follows Ashford (picked before)", "file": "Tools/Redesign/Style_Critic/trial_A/Today_And_A_road.png"},
-    {"label": "Keep today's look"}
-  ]
-}

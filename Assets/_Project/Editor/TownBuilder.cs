@@ -147,7 +147,7 @@ public static class TownBuilder
 
             town.sky = scene.GetRootGameObjects().Select(g => g.GetComponent<Light2D>()).First(l => l != null && l.lightType == Light2D.LightType.Global);
             DungeonBuilder.SetLayers(town.sky, SortingLayer.layers);
-            town.dayColor = MapLook.SunColor;
+            town.dayColor = MapLook.SunColor * new Color(1.07f, 1.04f, 1.01f); // a little brighter and warmer, to go with the clearing (card 87)
             town.sky.color = town.dayColor;
             var (day, night) = MapLook.Filters();
             town.look = MapLook.Look(scene, day, night);
