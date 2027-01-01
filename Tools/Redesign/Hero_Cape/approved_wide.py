@@ -1,13 +1,28 @@
-"""Turns the hero's 16 APPROVED close-up faces wide: face pixels unchanged, top of the hair, cloak and steel from the drawing in cut/wide/serious.png. Saves cut/approved/ and Approved_Wide.png. py -3.14 -B Tools/Redesign/Hero_Cape/approved_wide.py"""
+"""Turns the hero's 16 APPROVED close-up faces wide: face pixels unchanged, top of the hair, cloak and steel from a drawing that faces the same way (turned right, front, turned left). Saves cut/approved/ and Approved_Wide.png. py -3.14 -B Tools/Redesign/Hero_Cape/approved_wide.py"""
 import os
 from PIL import Image,ImageDraw
 H=os.path.dirname(os.path.abspath(__file__)); F=os.path.join(H,"..","Hero_Portraits","final_B")
 NAMES="serious deadpan half_smile resolute puzzled wonder uneasy sorrow shocked awkward tired stunned confused scared proud frozen_smile".split()
-OX,OY=33,11  # where the 48x48 face sits: its eyes and chin fall on those of the drawing
+OY=11  # the face's top row; its eyes and chin fall on those of the drawing
+FRONT_FACES="resolute sorrow stunned proud frozen_smile".split(); LEFT_FACES="wonder awkward".split()
+# per direction: picture, screen pixel where it starts, drawn pixels to shift, left edge of the face, columns with steel
+ANGLES={"right":("Wide_serious_deadpan",0,6,33,(36,68)),"front":("Body_front_left",0,5,27,(26,66)),"left":("Body_front_left",303,1,15,(15,51))}
+way=lambda n:"front" if n in FRONT_FACES else "left" if n in LEFT_FACES else "right"
 HAIR=[(30,37,50),(39,45,64),(53,64,83),(85,102,123)]; HOOD=[(97,96,101),(56,59,67),(136,136,138)]
 CLOAK=[(24,26,36),(34,42,74),(47,59,96),(65,82,129)]; STEEL=[(24,26,36),(42,43,51),(74,78,88),(116,121,132),(169,173,179)]
 near=lambda c,row:min(row,key=lambda t:sum((a-b)**2 for a,b in zip(c,t)))
-W=Image.open(os.path.join(H,"cut","wide","serious.png")).convert("RGBA"); w=W.load()
+src=open(os.path.join(H,"preview.py"),encoding="utf8").read(); exec(src[src.index("green=lambda"):src.index("def parts")])
+def setup(a):
+    """Makes one direction current: its drawing w, where the face goes, the body without the head."""
+    global w,OX,CH,SX,BODY,FRONT
+    name,ox,dx,OX,SX=ANGLES[a]; q=cut(name,340/99,ox,0); q=q.crop((0,q.height-96,90,q.height)); z=q.load()
+    if a!="left":
+        for x in range(87 if a=="front" else 86,90):
+            for y in range(96): z[x,y]=(0,0,0,0)
+    else:
+        for x in range(6):
+            for y in range(96): z[x,y]=(0,0,0,0)
+    t=Image.new("RGBA",(96,96)); t.paste(q,(dx,0)); w=t.load(); CH={"right":61,"front":51,"left":38}[a]; BODY,FRONT=body()
 blue=lambda c:c[3] and c[2]>c[0]+14 and c[2]>c[1]+8
 def body():
     """Cloak and steel without the head; where his neck was, the dark inside of the cloak."""
@@ -16,11 +31,10 @@ def body():
         xs=[x for x in range(96) if w[x,y][3]]
         for x in xs:
             c=w[x,y]; e=min(x-xs[0],xs[-1]-x)
-            if y<62 and c[0]>c[2]+8 or y<50 and not blue(c) and 38<x<80: q[x,y]=CLOAK[0]+(255,) if y>46 and 42<x<74 else (0,0,0,0); continue
-            steel=y>74 and 36<x<68 and c[2]-c[0]<30; q[x,y]=(CLOAK[0] if e==0 else near(c[:3],STEEL if steel else CLOAK))+(255,)
+            if y<62 and c[0]>c[2]+8 or y<50 and not blue(c) and CH-23<x<CH+19: q[x,y]=CLOAK[0]+(255,) if y>46 and CH-19<x<CH+13 else (0,0,0,0); continue
+            steel=y>74 and SX[0]<x<SX[1] and c[2]-c[0]<30; q[x,y]=(CLOAK[0] if e==0 else near(c[:3],STEEL if steel else CLOAK))+(255,)
             if blue(c): front.add((x,y))
     return o,front
-BODY,FRONT=body()
 def head(f):
     """The face without the hoodie: below the ears only skin and what it encloses stays."""
     p=f.load(); skin=lambda c:c[3] and c[:3] not in HAIR and c[:3] not in HOOD
@@ -58,12 +72,12 @@ def crown(t):
             if y<OY or not q[x,y][3] and OX<=x<OX+48:
                 q[x,y]=(HAIR[0] if x in(xs[0],xs[-1]) or not w[x,y-1][3] else near(w[x,y][:3],HAIR))+(255,)
 def make(n):
-    f=trim(head(Image.open(os.path.join(F,f"Swordsman_{n}.png")).convert("RGBA").resize((48,48),0))); t=BODY.copy(); crown(t); t.alpha_composite(f,(OX,OY)); q=t.load(); b=BODY.load()
+    setup(way(n)); f=trim(head(Image.open(os.path.join(F,f"Swordsman_{n}.png")).convert("RGBA").resize((48,48),0))); t=BODY.copy(); crown(t); t.alpha_composite(f,(OX,OY)); q=t.load(); b=BODY.load()
     for x,y in FRONT:
         if y>=OY+44: q[x,y]=CLOAK[1]+(255,) if y==OY+44 and q[x,y-1][3] and q[x,y-1][0]>q[x,y-1][2] else b[x,y]
     for _ in range(4):  # loose hair pixels sticking out sideways
         for y in range(OY-2,OY+30):
-            for x in range(26,86):
+            for x in range(1,95):
                 if q[x,y][3] and q[x,y][:3] in HAIR and not q[x,y-1][3] and not q[x,y+1][3] and not(q[x-1,y][3] and q[x+1,y][3]): q[x,y]=(0,0,0,0)
     return t
 if __name__=="__main__":
@@ -75,7 +89,7 @@ if __name__=="__main__":
     S.save(os.path.join(H,"Approved_Wide.png"))
     os.chdir(os.path.join(H,"..","..","..")); src=open("Tools/Redesign/Dialogue_Polish/mock.py",encoding="utf8").read(); exec(src[:src.index("def pairs(")].replace("back=(48,52,80)","back=(47,73,123)"))
     get=lambda a:Image.open(os.path.join(H,a)).convert("RGBA"); scene=Image.open("Tools/Redesign/Pixel_Setup/town_day_B.png").convert("RGB").crop((0,1090,1920,2120))
-    rows=[(get("../Hero_Portraits/final_B/Swordsman_half_smile.png"),"You","Today."),(get("cut/approved/half_smile.png"),"You","Wide: half smile."),(get("../Wide_Portraits/cut/Elda_wide_calm.png").crop((12,15,84,87)),"Elda","Elda, wide."),(get("cut/approved/serious.png"),"You","Wide: serious."),(get("cut/approved/scared.png"),"You","Wide: scared.")]
+    rows=[(get(f"cut/approved/{n}.png"),"You",l) for n,l in(("half_smile","Half smile: turned to the right."),("resolute","Resolute: to the front."),("awkward","Awkward: turned to the left."),("proud","Proud: to the front."))]
     o=Image.new("RGB",(1000,len(rows)*330),(20,18,24))
     for i,(f,who,l) in enumerate(rows):
         w2=Image.new("RGB",(1920,1080)); w2.paste(scene,(0,0)); w2=box(w2,who,l,f.resize((288,288),0)); o.paste(w2.crop((0,705,1000,1030)),(0,i*330))

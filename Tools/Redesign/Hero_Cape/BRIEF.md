@@ -63,10 +63,11 @@ Prompts of these three: in Flow, under each picture.
 ### The approved faces, wide (made 2027-01-02, waiting for the user's yes)
 User: "those faces are already approved it was unneeded to create a new set of face", "maybe use those but turn them wide". He means the 16 close-ups in the game (`../Hero_Portraits/final_B/`), not the classic hoodie portraits.
 
-- `Approved_Wide.png` shows all 16, `Approved_In_The_Box.png` a few in the talk box beside Elda. Cut pictures, 96x96, clear background: `cut/approved/<name>.png`. Made by `approved_wide.py`; no download from Flow is needed for these.
-- Every face keeps its approved pixels (checked: no skin, eye or mouth pixel in the face changed). The hoodie is taken off; the top of the hair, the cloak and the steel come from `cut/wide/serious.png`, in the face sheet's hair colours and the small figure's cloak and steel colours.
+- `Approved_Wide.png` shows all 16, `Approved_In_The_Box.png` one of each direction in the talk box. Cut pictures, 96x96, clear background: `cut/approved/<name>.png`. Made by `approved_wide.py`; no download from Flow is needed for these.
+- Every face keeps its approved pixels (checked: no skin, eye or mouth pixel in the face changed). The hoodie is taken off; the top of the hair, the cloak and the steel come from a drawing that faces the same way, in the face sheet's hair colours and the small figure's cloak and steel colours.
+- **Three bodies, so that head and body face the same way** (user: "the body does not match that angle"). To the front: `resolute`, `sorrow`, `stunned`, `proud`, `frozen_smile`. Turned left: `wonder`, `awkward`. Turned right: the other nine. Front and left are in `source/Body_front_left.png` (Flow, same project, "Redraw pixel art character sheet", made from the first wide sheet, 0 credits), right in `source/Wide_serious_deadpan.png`.
 - The sides of the hair were cut straight in the close-ups; they are trimmed to an uneven edge, 0 to 6 pixels.
-- Shown at 3 screen pixels per drawn pixel at 1080p (the close-ups: 6, Elda's wide one: 4). The body is the same on all 16; only the head turns.
+- Shown at 3 screen pixels per drawn pixel at 1080p (the close-ups: 6, Elda's wide one: 4). 
 
 ### The 16 redrawn faces (2027-01-01, NOT WANTED: do not build from them)
 What follows is about the unwanted set; the question of its size is dropped.
