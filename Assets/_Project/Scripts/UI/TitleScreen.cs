@@ -91,35 +91,12 @@ public class TitleScreen : MonoBehaviour
         labelHome = Array.ConvertAll(mainLabels, l => ((RectTransform)l.text.transform.parent).anchoredPosition);
         markerHome = marker.anchoredPosition;
         lift = new float[cards.Length];
-        skies = new Sprite[cards.Length];
-        DrawFaces();
-    }
-
-    Sprite[] skies; // the sunset behind each card's classic portrait
-
-    /// <summary>The portraits on the class cards, as <see cref="GameSettings.NewPortraits"/> says.</summary>
-    public void DrawFaces()
-    {
         for (int i = 0; i < cards.Length; i++)
         {
             var entry = classes.entries[i];
-            bool classic = !GameSettings.NewPortraits && entry.classicPortrait != null;
-            var face = classic ? entry.classicPortrait : entry.portrait;
-            cards[i].window.SetActive(face != null);
-            cards[i].portrait.sprite = face;
-            // The classic one stands in the sunset; the close-up is whole, 2 units for each of its drawn pixels, on a blue mat.
-            bool close = !classic && entry.classicPortrait != null;
-            var r = cards[i].portrait.rectTransform;
-            r.sizeDelta = Vector2.one * (close ? 96f : 108f);
-            r.anchoredPosition = close ? new Vector2(4f, -11f) : new Vector2(-2f, -10f);
-            if (cards[i].window.transform.Find("Sky") is Transform sky)
-            {
-                var image = sky.GetComponent<Image>();
-                if (skies[i] == null) skies[i] = image.sprite;
-                image.sprite = close ? null : skies[i];
-                image.color = close ? new Color32(47, 73, 123, 255) : Color.white;
-            }
-            cards[i].mark.Set(face != null ? "" : "?", cards[i].mark.text.color);
+            cards[i].window.SetActive(entry.portrait != null);
+            cards[i].portrait.sprite = entry.portrait;
+            cards[i].mark.Set(entry.portrait != null ? "" : "?", cards[i].mark.text.color);
         }
     }
 

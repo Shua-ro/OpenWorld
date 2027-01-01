@@ -202,7 +202,6 @@ public class GameMenu : MonoBehaviour
         Sfx.Play(Sound.Click);
         settingsPanel.SetActive(false);
         if (!OnTitle) pausePanel.SetActive(true);
-        else title.DrawFaces(); // the class cards show the chosen portraits
         chooser.Begin(cameFrom);
         Draw();
     }

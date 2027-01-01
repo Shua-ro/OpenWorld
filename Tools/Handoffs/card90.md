@@ -3,9 +3,7 @@
 Committed in c2cdae8, not pushed. On the GitHub board under Check. Unity is stopped and free.
 
 ## The face on the New game card
-Done in c2cdae8: the close-up is whole (2 units per drawn pixel) on a blue mat; Classic fits as before. Seen in Play at 1920x1080. The shop (`TradeWindow`) does not use the hero's faces.
-
-**Open, ask the user:** the user said "close up for dialogues but the old design like in the shop should stay". Should the New game card keep the close-up, or always show the classic picture? (Classic: in `TitleScreen.DrawFaces`, always use `classicPortrait`.)
+The user decided: **use classic**. The card always shows the classic picture, whatever the setting; the close-ups are for talk boxes only, and the shop keeps the old art.
 
 ## Not written yet
 Auto mode blocked the script that would have written these; the user was asked to allow it and has not answered:

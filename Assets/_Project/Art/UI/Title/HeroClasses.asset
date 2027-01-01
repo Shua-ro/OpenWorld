@@ -17,8 +17,7 @@ MonoBehaviour:
     title: Swordsman
     weapon: Sword
     sentence: A gamer, pulled into the game he knows.
-    portrait: {fileID: 1781732412, guid: 0c7f27e02941f5840bb38f86bdf05e14, type: 3}
-    classicPortrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
+    portrait: {fileID: -406148010, guid: 404cad3bb9802de479eeb753e2e9ba6d, type: 3}
     savePicture: {fileID: 21300000, guid: 9bc2aae68c07b594c92a3b73f4545354, type: 3}
     accent: {r: 0.7294118, g: 0.74509805, b: 1, a: 1}
     playable: 1
@@ -27,7 +26,6 @@ MonoBehaviour:
     weapon: 
     sentence: 
     portrait: {fileID: 0}
-    classicPortrait: {fileID: 0}
     savePicture: {fileID: 0}
     accent: {r: 0.8862745, g: 0.5882353, b: 0.3764706, a: 1}
     playable: 0
@@ -36,7 +34,6 @@ MonoBehaviour:
     weapon: 
     sentence: 
     portrait: {fileID: 0}
-    classicPortrait: {fileID: 0}
     savePicture: {fileID: 0}
     accent: {r: 1, g: 0.6666667, b: 0.3764706, a: 1}
     playable: 0
@@ -45,7 +42,6 @@ MonoBehaviour:
     weapon: 
     sentence: 
     portrait: {fileID: 0}
-    classicPortrait: {fileID: 0}
     savePicture: {fileID: 0}
     accent: {r: 0.9411765, g: 0.8392157, b: 0.54901963, a: 1}
     playable: 0

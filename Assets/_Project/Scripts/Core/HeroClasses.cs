@@ -13,7 +13,6 @@ public class HeroClasses : ScriptableObject
         public Hero hero;
         public string title, weapon, sentence;
         public Sprite portrait;         // on the card; empty = a question mark
-        public Sprite classicPortrait;  // shown instead when the player chose the classic portraits; empty = there is only one
         public Sprite savePicture;      // behind a save of this class; empty = the sunset
         public Color accent = Color.white; // edge of the chosen save
         public bool playable;           // false: "Coming later"
