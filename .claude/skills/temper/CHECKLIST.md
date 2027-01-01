@@ -715,3 +715,16 @@ Brief: `Tools/Redesign/Slime_Types/BRIEF.md`. Seen once each in the dungeon on a
 - [ ] At night outside: life x 2.5, hits x 2, also for the small ones
 - [ ] A red one of each against fire resistance
 - [ ] Playtest: are two special ones in a pack too much for levels 2 to 4? Is the Spitter noticed in time? Is the Sticky understood without a tip? Is the dungeon now too long?
+
+## Elite enemies (card 80, 2027-01-02)
+
+Brief: `Tools/Redesign/Elite_Enemies/BRIEF.md`. Seen on a test save with the hero unhurtable: 9 elites chosen by themselves in the Gulper dungeon, 3 in the E Rank Gate; edge, tint, light and bubble on slimes and on warrior, archer and giant; elites of each twist killed by code, not with the sword; the burst's circle seen; its E stone went into the bag. 246 Edit Mode tests pass.
+
+- [ ] Fight one of each with real attacks: sword hits on a shield (star, sound, cracks in the bubble), its breaking, a fast one chasing, the burst hurting and pushing the hero, a dash through it
+- [ ] Not seen: a mage, the special slimes, a large slime, an elite on the road and in the farm packs
+- [ ] At night (a large slime then has 2,188 life); out by town portal and back: the same elites, the dead ones stay away; save and load with the portal open
+- [ ] Edge, tint and light on grass by day and at night, at a torch; are a red, a green and a blue slime still told apart; the pale hit flash under the tint; a fast archer or mage that backs off
+- [ ] A burst beside a wall, in a doorway, in a crowd, two in a row, while he dies, while he leaves the zone
+- [ ] Every tome, Whirlwind, Riposte and Bolt Step on a shield
+- [ ] Frame rate with a full screen of slimes and a fast elite
+- [ ] Playtest: are 4 in a dungeon enough to notice? Is the shielded giant too long a fight? A fast one's ghosts on a skeleton: too thick?
