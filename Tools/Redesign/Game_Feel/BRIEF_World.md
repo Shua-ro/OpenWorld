@@ -5,7 +5,7 @@ Build after card 86 (setup B). Today's colours and light stay. All numbers are i
 
 | | Soft (not chosen) | **Strong (build this)** |
 |---|---|---|
-| Slimes breathe | rest, sunk (2 s a breath) | rest, sunk, rest, raised |
+| Slimes breathe | rest, sunk (1 s a breath) | rest, sunk, rest, raised |
 | Plants sway | 1 pixel, one gust in 2 s | up to 2 pixels, and back |
 | Plants at his feet | give way 1 pixel | 2 pixels |
 | Step dust | 3 small bits | 5 bits, higher |
@@ -16,7 +16,7 @@ Build after card 86 (setup B). Today's colours and light stay. All numbers are i
 
 1. **Slimes.** `world/Slime_<size>_<colour>_Life.png`: cells of 32, rows as in the game's sheets (Down, Right, Up, Left), columns: 0 rest, 1 sunk, 2 raised, 3 blink, 4 hit, 5 rebound. Made by `slimes.py`, no new colours, feet never move.
    - Import like `Slime_Medium_Blue.png` (32 pixels per unit, Point, no compression, same pivot).
-   - The idle clips (`Animations/slime*`) have one picture: add the breath (columns 0, 1, 0, 2), 0.5 s a picture, and a blink now and then. Each slime starts at another moment, or the pack breathes as one.
+   - The idle clips (`Animations/slime*`) have one picture: add the breath (columns 0, 1, 0, 2), 0.25 s a picture, so one breath a second as in the clip, and a blink now and then. Each slime starts at another moment, or the pack breathes as one.
    - The large slimes use the medium pictures at another scale: nothing extra to draw.
 2. **Hit** (`HitFeedback.cs`). Column 4 during the freeze and 0.04 s after, 5 for 0.08 s, 1 for 0.08 s, then the clip goes on. The Animator must not write over it: pause it meanwhile. Enemies without these pictures keep what they have.
    - **Flash:** today red is multiplied with the sprite, which turns a blue slime nearly black. Use `Flash(pale, solid: true)` with (255, 244, 214) for about 0.1 s. Crits stay gold.
