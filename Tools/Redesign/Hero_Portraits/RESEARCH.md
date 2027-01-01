@@ -1,6 +1,6 @@
 # The hero's portraits (card 89): research, 2027-01-01
 
-Question: are the portraits moving in the right direction, and should they become pixel art? Answer: **yes to pixel art. Keep his design, size and framing; replace the way he is coloured and posed.** No mockups yet; the user decides first.
+Question: are the portraits moving in the right direction, and should they become pixel art? Answer: **yes to pixel art. Keep his design, size and framing; replace the way he is coloured and posed.** The three directions are in `BRIEF.md`.
 
 ## What is wrong now (measured, `0_Why_Not_Pixel.png`)
 1. Too many colours. One face, sampled to its 96x96 drawn pixels, has about 2,000 colours. His small sprite (standing, boots) has 20; Bertram's portrait has 47. Cheek, hair and eye are soft gradients, which reads as a shrunk painting.
@@ -20,4 +20,4 @@ What is already right: 96x96 at 3 screen pixels per drawn pixel (1920x1080) is t
 - 2026-12-23: the user refused three redrawn or recoloured tries and wanted the original sheet. Going to real pixel art reopens that, so it needs the user's yes.
 - Keep: tired eyes, navy hair, gray hoodie, cold and laid-back, small smiles, semi-anime, the quieter version of comedic faces.
 - Elda, the innkeeper and the others must follow later, or he will look out of place beside them. Not part of this card.
-- The final colours wait for the palette of card 87.
+- Colours: the user kept today's (card 87), so the faces use those of his small figure.
