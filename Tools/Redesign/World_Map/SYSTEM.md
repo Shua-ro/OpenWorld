@@ -16,6 +16,8 @@ From the card: the clerk opens the map near Ashford, fog covers locked regions, 
    Suggested with it, no objection: with the boss dead the gate is cleared, he can still loot, and it closes for good once he walks out; the Guild pays at the clerk's desk. Dying works as now (up at the start, or in the boss room if the boss did it) and the gate stays open.
 7. **He mostly gets E gates** (user, 2027-01-02: "since D rank dungeons are supposed to be cleared with 4 D ranks, he will mostly be assigned with E, Drank is a bit hard for him as he is alone"). A D gate is meant for four D Ranks, so it is rare on his map and hard for him alone.
 8. **Rank and story lift the fog** (user, 2027-01-02: "Rank and story"). At first only the land around Ashford is clear. At C Rank the clerk lifts it from the rest of the Caldmere Empire as she stamps his new card. The story opens the other lands; which part opens which land waits for the main quest. Under fog the land is faintly seen with its name, but no gates show. After C Rank he would mostly get D gates, as he mostly gets E now (suggested, not asked apart).
+9. **The map opens only at a clerk; every city has its own Adventurers Guild with one clerk** (user, 2027-01-02: "at clerks, each city should have their adventurers guild and have one clerk"). It starts after the registration scene (card 103): talking to the clerk again opens it. The altars' map stays as it is.
+   Suggested, not asked apart: each clerk's map opens on the land around her own city, the card and the count are the same everywhere, and any clerk pays. For now only Ashford's Guild is needed.
 
 ## Already true in the game and the scripts
 
@@ -37,5 +39,5 @@ Ask them in the chat only, not on the dashboard (user, 2027-01-02: "just write i
 5. Answered
 6. Answered
 7. Answered (rule 8)
-8. When the clerk gives the map (card 103), and whether it also opens anywhere else
+8. Answered (rule 9)
 9. What belongs to card 81 (bounties, ranks) and not here
