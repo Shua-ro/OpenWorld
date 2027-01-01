@@ -16,6 +16,7 @@ MonoBehaviour:
   lootGrade: 0
   stoneFloor: 0
   isRoom: 1
+  offMap: 0
   at: {x: 0, y: 0}
   picture: {fileID: 0}
   altar: 

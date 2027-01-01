@@ -15,13 +15,12 @@ In the real game at noon and at 21:30: street, square, castle gate, forest road,
 
 ## Not checked, or still different
 - Not checked: fights, the dungeon with the new lines, story scenes in Ashford, dawn and dusk.
-- The place at the magic gate (`GatePlace`, `AshfordGate.unity`) and the ride (`AshfordRide.unity`) keep the old olive grass.
 - Small trees in Ashford are bushes now; the large tree is taller and hides people behind it more.
 - Old Gulper, skeletons and the houses are as before.
 
-## Next: the magic gate and the ride (the user said yes, 2027-01-01; not in the game yet)
-Waits until card 90 is done with Unity.
-1. `py -B make_gate.py <folder>` only makes pictures to look at (done, they look right). Without a folder it writes the sources in `Tools/Redesign/Rank_Unconfirmed/final` and `Tools/Redesign/Ride/final`.
-2. Copy `Gate_Place_Ground.png` and `Gate_Ground.png` to `Assets/_Project/Art/World/GatePlace` (the menu below copies only the ride's road).
-3. `RankBuilder.cs`: give both `dayColor` lines the same extra light as `TownBuilder.cs`, or leave them and compare the grass on screen with the clearing (117,137,51).
-4. Unity: Tools > OpenWorld > Ashford > Build Ride To The Gate. Then look at both places by day and in the evening, with a throw-away save, and at the trees there (they use Ashford's new tree pictures).
+## The magic gate and the ride (built 2027-01-01)
+Pictures: `Game_Gate_And_Ride_Before_After.png`.
+- Ground of both places in the clearing's grass and road colours, with its flowers. The dead grey ground around the gate stays, nothing blooms there. The trees are Ashford's new ones. No extra daylight is needed here. Layout is the same.
+- Again: `py -B make_gate.py` (originals from commit d34bcba; writes the sources in `Tools/Redesign/Rank_Unconfirmed/final` and `Tools/Redesign/Ride/final`), copy the two gate pictures to `Assets/_Project/Art/World/GatePlace`, then Tools > OpenWorld > Ashford > Build Ride To The Gate. Pictures: `shots_gate.sh start`, `ride after`, `gate after`, `stop`.
+- Checked in the real game at noon and at 21:30, no errors in the console. On screen: grass (122,142,53), clearing (117,137,51); road (161,108,68), clearing (151,104,67).
+- The hero is missing in the gate pictures because the test jumped out of the ride, where he is hidden. The whole scene from the yard to the gate was not played through.
