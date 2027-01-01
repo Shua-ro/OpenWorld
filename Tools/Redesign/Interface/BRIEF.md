@@ -64,10 +64,10 @@ Give `Slot()` a `dark` argument, default false.
 - **Bar slots** (hotbar, potions, portal): stay 8 from the edges. They are scaled by 2/3, so in `Small()` set `pixelsPerUnitMultiplier = HudSize` on the slot and its `highlight`: then the line is exactly 1 dot. The highlight becomes `Slot_Gold`, colour white (`HotbarManager` only changes its alpha). Keep the icon sizes as they are now: the pictures draw the potion a little larger.
 - **Bag window:** title 154,-11 140x22, text centred. Close 422,8 18x18, cross 5,5 8x8. Tabs: x as now, y 27, 58x24, text centred over the whole tab. `InventoryTabs.inactiveText` 76,56,44. The gold number on a tab stays.
 - **Trade:** plates 117 from the top, 100x22. Close 609,133 18x18.
-- **Skill tree:** title 140x22, 8 from the top. `Points` and `Help`: `Box_Dark` in place of `Ink` + `Inset`; "points to spend" keeps its gold fill, inset 2. `Points` text is 62,46,38 on gold: on dark it must be cream. Check where `SkillTreeScreen` sets it.
+- **Skill tree:** title 140x22, 8 from the top. `Points` and `Help`: `Box_Dark` in place of `Ink` + `Inset`; "points to spend" keeps its gold fill, inset 2. `SkillTreeScreen.cs:269` already sets the right text colours.
 - **World map:** title 250,8 140x22 (move `TitleText` along). Close 18x18, cross 8x8.
 - **`Arrow_Icon`** is 8x8: draw it 8x8, also the talk arrows (now 10x10).
-- **Talk:** `NameTab` is one `Box_Dark`, 18 high, without `Fill`. `DialogueSystem` sets its width per line: look there before changing its parts. `Line` in the face frames goes; the frame is enough.
+- **Talk:** `NameTab` is one `Box_Dark`, 18 high, without `Fill`. `DialogueSystem.cs:311` sets only its width and place per line, so the height stays as built. `Line` in the face frames goes; the frame is enough.
 - **Name entry:** field and keys keep their shapes; line colour 150,122,102.
 
 `Img` and `Sliced` are shared: after the change, search for every old name in the table (`Assets/_Project --include=*.cs`) until none is left.
@@ -102,7 +102,7 @@ Keep their sizes, texts, timing and sorting orders.
 
 ## Step 5: build and look
 
-Run, in this order: Build Inventory UI, Build Dialogue UI, Build World Map, the game menu's builder. Build Inventory UI also builds trade, craft, bonds, quests, controls and boss bar. Compile without errors, run the Edit Mode tests.
+Run, in this order: Build Inventory UI, Build Dialogue UI, Build World Map, Build Game Menu. Build Inventory UI also builds trade, craft, bonds, quests, controls and boss bar. Compile without errors, run the Edit Mode tests.
 
 Then real pictures at 1920x1080, next to the targets:
 
