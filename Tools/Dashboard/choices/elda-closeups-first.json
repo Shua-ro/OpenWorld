@@ -1,0 +1,8 @@
+{
+  "question": "Elda's close-ups: are these four right? (commanding gets redrawn: firmer, smaller mouth)",
+  "chat": "Design card 93",
+  "options": [
+    {"label": "Yes, draw the other 11", "file": "Tools/Redesign/Elda_Portraits/First_Four.png"},
+    {"label": "Change something (say what)"}
+  ]
+}
