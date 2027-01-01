@@ -23,6 +23,11 @@ public class SlimeLife : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => sheets.Clear();
 
+    /// <summary>A special slime is in an attack: its own pictures stay.</summary>
+    public bool Busy;
+    /// <summary>Its eyes stay shut (dizzy).</summary>
+    public bool Shut;
+
     public static SlimeLife For(GameObject owner, SpriteRenderer picture)
     {
         if (picture == null || Frames(picture.sprite) == null) return null;
@@ -66,6 +71,12 @@ public class SlimeLife : MonoBehaviour
         if (since < 0.04f) column = 4;
         else if (since < 0.12f) column = 5;
         else if (since < 0.2f) column = 1;
+        else if (Busy)
+        {
+            if (picture.sprite == shown) picture.sprite = source;
+            return;
+        }
+        else if (Shut) column = 3;
         else if (stillFor > 0.15f)
         {
             float now = Time.time + phase;
