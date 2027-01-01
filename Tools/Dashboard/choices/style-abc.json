@@ -1,0 +1,10 @@
+{
+  "question": "Style of the game: keep today's look, or A, B or C? (each picture: today above, new below)",
+  "chat": "Style critic, card 87",
+  "options": [
+    {"label": "Keep today's look, close the card (recommended)"},
+    {"label": "A: everything follows Ashford", "file": "Tools/Redesign/Style_Critic/trial_A/Today_And_A_road.png"},
+    {"label": "B: quiet world, crisp", "file": "Tools/Redesign/Style_Critic/trial_B2/Today_And_B_houses.png"},
+    {"label": "C: ink and shadow", "file": "Tools/Redesign/Style_Critic/trial_C/Today_And_Ink.png"}
+  ]
+}
