@@ -98,6 +98,20 @@ One component, added by `MakeElite`. Everything is made in `Start`, so after `Hi
 - One short Play check on a test save, with the menu: a fast, an exploding and a shielded one in the Gulper dungeon, and one skeleton in the E Rank Gate. Picture of each, beside `D_Edge_And_Body.png`. One kill of each: loot, EXP, the burst.
 - Updated: `ARCHITECTURE.md` (enemies; "How to add" an enemy: set `bodySize`, and a new way to walk or fight asks `enemy.WalkSpeed` and `enemy.TouchEvery`, not the data), `Loot_Proposal.md` (a row in Randomness: "Elite, 1 enemy in 60: 1 E stone, D stone 5%, on top of its own loot"), `Tools/Where/guide.txt`, card 80 in `Playtest_Cards.md`, and the untested rest in `.claude/skills/temper/CHECKLIST.md`.
 
+## With card 79 (the special slimes are built)
+Nothing here is written for elites, and every number can be multiplied from outside.
+- `enemy.WalkSpeed` instead of `data.walkSpeed`, and both `pause` values times `enemy.TouchEvery / data.touchEvery`. Warnings, flight and the dash itself stay the same when Fast, so they stay fair. Set in the data, or Check Content complains:
+
+| | bodySize | bodyMiddle |
+|---|---|---|
+| Spitter | 0.56 x 0.44 | 0.03 |
+| Dasher | 0.56 x 0.33 | -0.03 |
+| Splitter | 0.78 x 0.41 | 0.02 |
+| Sticky | 0.69 x 0.25 | -0.06 |
+
+- Card 79 was built first: change `SlimeMoves.FixedUpdate` (`walkSpeed`) and the `pause` lines in `SlimeSpit` and `SlimeDash` here.
+- The small ones drop nothing, so they are never elites. An elite Splitter still splits into two ordinary small ones.
+
 ## Do not touch
 - The numbers in `LootRules`, `NightRules` and the loot tables. The bosses. Scenes: elites are chosen while playing, nothing is placed.
 - Saves: tests never use the real ones.
