@@ -60,7 +60,7 @@ Asked by the user (2027-01-02, through the Orchestrator): "we need a tweak on th
 - Tilly's shield from the old portrait is left out, so that her armour shows. Bertram's wide shoulder touches the frame.
 - **The bodies are the originals** (`source/body_town/<body>.jpg`, 1024x1024), downloaded from Flow on 2027-01-02 with the user's yes. Final art. The look is the approved one, with cleaner edges.
 
-## The hero in his hoodie (16 drawn, NOT approved yet)
+## The hero in his hoodie (all 16 APPROVED by the user, 2027-01-02: "yes, all good")
 User (2027-01-02, through the Orchestrator): "make him a wide hoodie version". For talks BEFORE the armour scene; after it his cape set stays (`../Hero_Cape/final/`).
 
 - `cut/hoodie/<name>.png`: 16 faces, 96x96, shown at 3 screen pixels. `Hoodie_All_16.png`: all. `Hoodie_In_The_Box.png`: in the talk box with Elda, Bram, Tilly and Bertram (lines made up). Made by `hoodie_wide.py`.
@@ -76,5 +76,5 @@ User (2027-01-02, through the Orchestrator): "make him a wide hoodie version". F
 | left | wonder, awkward |
 
 - Flow as above, same project, 0 credits. Two pictures per body: the close-up on green (`source/Guide_Hoodie_h*.png`) and the clothes (the classic hoodie picture, later a finished body so that the hoodie stays the same).
-- **The bodies are screen reads (606x606).** After the yes: ask the user, download the 5 originals, measure the grid again, rebuild.
+- **The bodies are the originals** (`source/body_hoodie/<body>.jpg`, 1024x1024), downloaded from Flow with the user's yes. Final art.
 - Not tested: Unity, the evening look, smaller screens.
