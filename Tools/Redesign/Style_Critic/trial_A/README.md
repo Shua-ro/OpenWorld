@@ -1,6 +1,6 @@
 # Direction A, everything follows Ashford (card 87, 2027-01-01)
 
-Asked for by the user ("we havent seen the ashford rule"). **Waiting for the answer.** Look at `Today_And_A_road.png` and `Today_And_A_field.png`. Pictures only: Unity was not opened, nothing in `Assets/` changed. Made by `ashford_rule.py`; hard pixels, 0 uneven pixel blocks.
+Asked for by the user ("we havent seen the ashford rule"). **Picked on 2027-01-01; build from `BRIEF.md`.** Look at `Today_And_A_road.png` and `Today_And_A_field.png`. Pictures only: Unity was not opened, nothing in `Assets/` changed. Made by `ashford_rule.py`; hard pixels, 0 uneven pixel blocks.
 
 ## What is in the pictures
 - Ashford's own trees and bushes, grass and road colours and day colours. Ashford itself would not change.
