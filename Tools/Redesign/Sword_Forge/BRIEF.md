@@ -7,9 +7,8 @@ Picture: `B_Forge_Money.png` (made by `mock.py`).
 - Element on a sword: "B: the smith does it for money only". No shards.
 - What it does: "As today: nothing by itself, only its '+% fire damage' lines count". No weakness, no resistance.
 - Iron Sword after Old Gulper: "Yes, for 6 silver". Replaces the decision of 2026-12-28.
-
 - The blacksmith: "Bertram", in his shop.
-- The price of forging: F Rank 50, E 100, D 250 bronze ("Yes, recommended").
+- The price of forging: F Rank 100, E 250, D 600 bronze (1 silver; 2 silver 50 bronze; 6 silver). The user: "wait, higher price actually".
 
 ## How it is today (read from the code)
 - Swords are the ONLY gear ordinary enemies drop (`ItemLookup.GearOf`: weapons only). Taking them out empties the gear row of every enemy.
@@ -37,7 +36,7 @@ Build after card 91 (`../Shop_Selling/BRIEF.md`), in the same `TradeWindow`. Bef
 `Trade.Bertram`: add `new("Sword Level 3", 0, 600)`; correct the comment above it and `TradeTests` line 242.
 
 ## 3. Forging
-- `LootRules`: price by the sword's Rank (F 50, E 100, D 250 bronze). Ranks above D: refused.
+- `LootRules`: price by the sword's Rank (F 100, E 250, D 600 bronze). Ranks above D: refused.
 - New `Items/Forging.cs`, no UI, same pattern as `Crafting`: `PlanFor(Item sword, Element to)` gives the price and `why`; `Forge(...)` checks again, takes the money, puts `sword.WithElement(to)` in the same place, saves at once.
 - Refused, nothing spent: not a weapon; Unique ("Uniques can't be forged"); already this element; too little money.
 - Rarity, name and lines stay. Another element later costs the same again. No way back to physical.

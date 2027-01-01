@@ -43,7 +43,7 @@ def forge(name, shards):
     s.small(186, ['Steel Sword']); s.small(200, ['Fire damage 20'], WORD['Fire']); s.small(214, ['Its lines stay'], SOFT)
     s.small(234, ['Costs'])
     if shards: s.text(305, 250, '3 x', INK); s.pic(K.ic['Fire'], 323, 236); s.coins(320, 268, 50, INK, mid=True)
-    else: s.coins(320, 250, 100, INK, mid=True)
+    else: s.coins(320, 250, 250, INK, mid=True)
     s.flat(275, 285, 90, 'Forge', GOLD, STRIP); s.out(name)
 
 forge('B_Forge_Money.png', False)
