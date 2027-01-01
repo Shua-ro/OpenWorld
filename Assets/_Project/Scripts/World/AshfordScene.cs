@@ -105,6 +105,7 @@ public class AshfordScene : StoryScene
             StoryFlags.Set(Met); // a save made before starts this scene again
             yield return Careful(SheGoesAhead());
             crowd.Return(0.5f);
+            Music.Return(2f);
         }
         ShowTownspeople(true);
         SheWaits();
@@ -145,6 +146,7 @@ public class AshfordScene : StoryScene
         }
         yield return MakeRoom();
         crowd.Silence(crowdGoesQuiet);
+        Music.Silence(this, crowdGoesQuiet);
         yield return Wait(crowdGoesQuiet * 0.6f);
         yield return Wait(crowdGoesQuiet * 0.4f);
         yield return Memory();

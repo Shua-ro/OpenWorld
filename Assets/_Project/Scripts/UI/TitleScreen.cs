@@ -11,7 +11,7 @@ using UnityEngine.UI;
 /// </summary>
 public class TitleScreen : MonoBehaviour
 {
-    enum Page { Main, Heroes, Load }
+    enum Page { Main, Heroes, Load, Credits }
 
     /// <summary>A text and its hard shadow.</summary>
     [Serializable]
@@ -46,15 +46,16 @@ public class TitleScreen : MonoBehaviour
     [Header("Set by the builder")]
     public HeroClasses classes;
     public TitleBackdrop backdrop;
-    public GameObject mainPage, mainWords, heroesPage, loadPage;
-    public RectTransform[] mainRows;    // New game, Load game, Settings, Quit
+    public GameObject mainPage, mainWords, heroesPage, loadPage, creditsPage;
+    public RectTransform[] mainRows;    // New game, Load game, Settings, Quit, Credits
     public Label[] mainLabels;
     public RectTransform marker;        // gold bar and glow beside the chosen row
     public Card[] cards;
     public Label sentence;
     public Slot[] slots;
     public Label full;                  // "All three slots are full"
-    public RectTransform heroesBack, loadBack; // the words "Esc  Back", for the mouse
+    public RectTransform heroesBack, loadBack, creditsBack; // the words "Esc  Back", for the mouse
+    public TMP_Text credits;                   // filled from Resources/Music/CREDITS.txt
 
     static readonly Color Gold = new Color32(255, 206, 122, 255), GoldText = new Color32(255, 232, 176, 255);
     static readonly Color Cream = new Color32(250, 236, 214, 255), Soft = new Color32(214, 196, 206, 255);
@@ -90,6 +91,8 @@ public class TitleScreen : MonoBehaviour
         cardHome = Array.ConvertAll(cards, c => c.box.anchoredPosition);
         labelHome = Array.ConvertAll(mainLabels, l => ((RectTransform)l.text.transform.parent).anchoredPosition);
         markerHome = marker.anchoredPosition;
+        var words = Resources.Load<TextAsset>("Music/CREDITS");
+        if (words != null) credits.text = words.text.Replace("\r", "");
         lift = new float[cards.Length];
         for (int i = 0; i < cards.Length; i++)
         {
@@ -121,6 +124,7 @@ public class TitleScreen : MonoBehaviour
             }
             else if (page == Page.Main) MainInput();
             else if (page == Page.Heroes) HeroesInput();
+            else if (page == Page.Credits) CreditsInput();
             else LoadInput();
             MoveCards();
             yield return null;
@@ -137,6 +141,7 @@ public class TitleScreen : MonoBehaviour
         mainWords.SetActive(true);
         heroesPage.SetActive(next == Page.Heroes);
         loadPage.SetActive(next == Page.Load);
+        creditsPage.SetActive(next == Page.Credits);
         chooser.Begin(selected);
         for (int i = 0; i < lift.Length; i++) lift[i] = i == selected ? 1f : 0f;
         Draw();
@@ -146,7 +151,8 @@ public class TitleScreen : MonoBehaviour
     {
         if (page == Page.Main) DrawMain();
         else if (page == Page.Heroes) DrawHeroes();
-        else DrawLoad();
+        else if (page == Page.Load) DrawLoad();
+        else backdrop.Show(null);
     }
 
     // ------------------------------------------------------------ saves
@@ -176,6 +182,7 @@ public class TitleScreen : MonoBehaviour
         if (chooser.Selected == 1 && !AnySave) { Sfx.Play(Sound.Refused); return; }
         if (chooser.Selected == 2) { menu.OpenSettings(); mainWords.SetActive(false); return; }
         if (chooser.Selected == 3) { GameMenu.Quit(); return; }
+        if (chooser.Selected == 4) { Sfx.Play(Sound.Click); Open(Page.Credits, 0); return; }
 
         Sfx.Play(Sound.Click);
         if (chooser.Selected == 0 && FirstEmpty >= 0) { NewGame(FirstEmpty, Page.Main); return; }
@@ -195,6 +202,14 @@ public class TitleScreen : MonoBehaviour
             mainLabels[i].text.color = off ? (on ? OffChosen : Off) : on ? GoldText : Soft;
         }
         marker.anchoredPosition = markerHome + Vector2.down * (RowStep * chooser.Selected);
+    }
+
+    // Only Esc, or its words, leaves: there is nothing to choose.
+    void CreditsInput()
+    {
+        if (!GameInput.CancelPressed && !(GameInput.ClickPressed && MenuChooser.Over(creditsBack))) return;
+        Sfx.Play(Sound.Click);
+        Open(Page.Main, 4);
     }
 
     // ------------------------------------------------------------ hero cards

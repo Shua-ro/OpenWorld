@@ -22,6 +22,25 @@ public static class GameSettings
         }
     }
 
+    const int DefaultMusic = 6;
+    const string MusicKey = "MusicVolume";
+
+    /// <summary>0 (off) to 10.</summary>
+    public static int MusicVolume
+    {
+        get => music;
+        set
+        {
+            music = Mathf.Clamp(value, 0, MaxVolume);
+            PlayerPrefs.SetInt(MusicKey, music);
+            PlayerPrefs.Save();
+        }
+    }
+    static int music = DefaultMusic; // kept here: Music asks every frame
+
+    /// <summary>The music's own 0 to 1, squared like the sounds: ears make the steps sound even then.</summary>
+    public static float MusicLoudness => music * music / (float)(MaxVolume * MaxVolume);
+
     const string GraphicsKey = "HighGraphics";
     static bool high = true; // kept here: DayNightLook asks every frame
 
@@ -84,8 +103,9 @@ public static class GameSettings
         high = PlayerPrefs.GetInt(GraphicsKey, 1) != 0;
         mouse = PlayerPrefs.GetInt(ControlsKey, 0) != 0;
         newFaces = PlayerPrefs.GetInt(PortraitKey, 1) != 0;
+        music = Mathf.Clamp(PlayerPrefs.GetInt(MusicKey, DefaultMusic), 0, MaxVolume);
         float share = Volume / (float)MaxVolume;
-        AudioListener.volume = share * share; // ears: this makes the steps sound even
+        AudioListener.volume = share * share; // ears: this makes the steps sound even. The music ignores it and has its own
     }
 
     /// <summary>Asked, not remembered: Alt+Enter changes it too, and Unity itself keeps it for the next start.</summary>

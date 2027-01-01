@@ -149,6 +149,9 @@ public class Sfx : MonoBehaviour
         if (instance != null) instance.loudGoal = on ? QuietShare : 1f;
     }
 
+    /// <summary>1, or less while <see cref="Quiet"/>: the music goes down with the sounds.</summary>
+    public static float Loud => instance != null ? instance.loud : 1f;
+
     // ------------------------------------------------------------ recorded lines
 
     /// <summary>The recording of one line of a conversation (line from 0), or null: Resources/Voice/Ashford_5_Tea_1 is line 0 of Ashford_5_Tea.</summary>

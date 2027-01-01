@@ -27,7 +27,8 @@ public class GameMenu : MonoBehaviour
     public TitleScreen title;
     public GameObject pausePanel, settingsPanel;
     public Row[] pauseRows;             // Resume, Settings, menu, quit
-    public Row[] settingsRows;          // Sound, Screen, Back (the rest is added in Awake). There top and bottom are the < and >, action is the value
+    public Row[] settingsRows;          // Sound, Music, Screen, Back (the rest is added in Awake). There top and bottom are the < and >, action is the value
+    public Image[] musicPips;            // the same for the music
     public Image[] volumePips;          // each in its own box, which takes the click
     public TMP_Text pauseNote;
 
@@ -40,7 +41,7 @@ public class GameMenu : MonoBehaviour
     RectTransform[] pauseBoxes, settingsBoxes;
 
     // The settings from the top, as Awake puts them together.
-    const int SoundRow = 0, ScreenRow = 1, GraphicsRow = 2, PortraitRow = 3, WarningRow = 4, ControlsRow = 5, KeysRow = 6, BackRow = 7;
+    const int SoundRow = 0, MusicRow = 1, ScreenRow = 2, GraphicsRow = 3, PortraitRow = 4, WarningRow = 5, ControlsRow = 6, KeysRow = 7, BackRow = 8;
 
     /// <summary>The page of the keys, and the question for the control mode at a new game.</summary>
     public ControlsScreen Controls { get; private set; }
@@ -184,6 +185,8 @@ public class GameMenu : MonoBehaviour
     // ------------------------------------------------------------ settings
 
     bool OnTitle => title.gameObject.activeSelf;
+    /// <summary>The title is up.</summary>
+    public static bool AtTitle => Instance != null && Instance.OnTitle;
     public bool SettingsOpen => settingsPanel.activeSelf;
 
     public void OpenSettings()
@@ -221,11 +224,13 @@ public class GameMenu : MonoBehaviour
 
         if (chooser.Selected == SoundRow)
         {
-            int before = GameSettings.Volume, volume = before + step;
-            for (int i = 0; clicked && i < volumePips.Length; i++)
-                if (Over((RectTransform)volumePips[i].transform.parent)) volume = i + 1;
-            volume = Mathf.Clamp(volume, 0, GameSettings.MaxVolume);
+            int before = GameSettings.Volume, volume = Picked(volumePips, before + step, clicked);
             if (volume != before) { GameSettings.Volume = volume; Sfx.Play(Sound.Click); } // hear how loud it is now
+        }
+        else if (chooser.Selected == MusicRow)
+        {
+            int before = GameSettings.MusicVolume, volume = Picked(musicPips, before + step, clicked);
+            if (volume != before) { GameSettings.MusicVolume = volume; Sfx.Play(Sound.Click); }
         }
         else if (chooser.Selected == ScreenRow && (step != 0 || confirmed)) { GameSettings.ToggleFullscreen(); Sfx.Play(Sound.Click); }
         else if (chooser.Selected == GraphicsRow && (step != 0 || confirmed)) { GameSettings.HighGraphics = !GameSettings.HighGraphics; Sfx.Play(Sound.Click); }
@@ -249,15 +254,28 @@ public class GameMenu : MonoBehaviour
             settingsRows[i].top.enabled = settingsRows[i].bottom.enabled = on && i != KeysRow;
             settingsRows[i].action.color = on ? Hot : Dim;
         }
-        int volume = GameSettings.Volume;
-        for (int i = 0; i < volumePips.Length; i++) volumePips[i].color = i >= volume ? Grey : chooser.Selected == 0 ? Cyan : Dim;
-        settingsRows[SoundRow].action.text = volume == 0 ? "Off" : volume.ToString();
+        DrawPips(volumePips, SoundRow, GameSettings.Volume);
+        DrawPips(musicPips, MusicRow, GameSettings.MusicVolume);
         settingsRows[ScreenRow].action.text = GameSettings.Fullscreen ? "Fullscreen" : "Window";
         settingsRows[GraphicsRow].action.text = GameSettings.HighGraphics ? "High" : "Low";
         settingsRows[PortraitRow].action.text = GameSettings.NewPortraits ? "New" : "Classic";
         settingsRows[WarningRow].action.text = OnTitle ? "In game" : GameSettings.AffinityWarning ? "On" : "Off";
         settingsRows[ControlsRow].action.text = GameSettings.MouseMode ? "Mouse" : "WASD";
         settingsRows[KeysRow].action.text = "Change";
+    }
+
+    // The step asked for: by A and D, or a click on a pip.
+    static int Picked(Image[] pips, int volume, bool clicked)
+    {
+        for (int i = 0; clicked && i < pips.Length; i++)
+            if (Over((RectTransform)pips[i].transform.parent)) volume = i + 1;
+        return Mathf.Clamp(volume, 0, GameSettings.MaxVolume);
+    }
+
+    void DrawPips(Image[] pips, int row, int volume)
+    {
+        for (int i = 0; i < pips.Length; i++) pips[i].color = i >= volume ? Grey : chooser.Selected == row ? Cyan : Dim;
+        settingsRows[row].action.text = volume == 0 ? "Off" : volume.ToString();
     }
 
     // ------------------------------------------------------------ all

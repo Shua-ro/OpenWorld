@@ -47,6 +47,7 @@ public class CapGuardScene : StoryScene
     {
         guard.Instead = turned;
         crowd.Silence(0.8f);
+        Music.Silence(this, 0.8f);
         yield return WalkHero(heStands, 2.4f);
         Hero.Movement.Lead(Vector2.zero);
         Hero.Movement.Face(Vector2.left);
@@ -70,6 +71,7 @@ public class CapGuardScene : StoryScene
         capInHands.enabled = false;
         guard.Instead = null;
         crowd.Return(0.8f);
+        Music.Return(2f);
         StoryFlags.Set(Over);
         yield return Wait(0.2f);
         GiveBack();

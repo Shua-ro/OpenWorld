@@ -63,14 +63,16 @@ Two scenes are always loaded. On top of them sits exactly one **zone**, and trav
 - **Conversation voices:** `DialogueSystem` plays a short blip every second letter while a line types out. The speaker's row in `Talks/People.txt` picks the voice: `VoiceHero`, `VoiceElda` (also while she is still "???") or `VoiceOther` for everyone without one. Thoughts (lines that start with a bracket) are softer, people marked `silent` have none. A voice for a new character: a recipe, a name in `Sound` (`VoiceX`), and `sound X` in the row.
 - **Settings** (`Core/GameSettings.cs`): sound volume 0 to 10, in PlayerPrefs, so it belongs to the computer and not to a save slot. Fullscreen or window is remembered by Unity itself. The menu is the third panel of `GameMenu`.
 - **Graphics** High or Low (`GameSettings.HighGraphics`, PlayerPrefs; High by default): `DayNightLook` applies it at once. Low turns off Bloom (by its own runtime volume, the profile assets are never changed) and the moving things; colours and lights stay. `GameMenu` adds the row itself (a copy of Screen), so the menu builder and the Bootstrap scene know nothing of it.
-- **Music later:** one looping AudioSource of its own beside `Sfx`, with its volume in `GameSettings` and its own row in the settings. `GameSettings` now turns everything down through `AudioListener.volume`; with music, give `Sfx` and the music each their own volume instead. Boss music starts and stops where `BossRoom` plays `BossWake` and `BossDie`.
+- **Music** (`Core/Music.cs`): it makes itself like `Sfx` and looks each frame where the hero is: a boss fight, the title, or the zone (the list is in `Wanted()`; a new zone gets its line there, or it is silent). Six files, `Resources/Music/<slot>.ogg`, all levelled to -20 LUFS; `Base` in the code sets how loud under the sounds. A piece ends, rests 20 to 40 s and starts again; back in a place within 3 minutes it goes on where it was. It is silent in videos (`Prologue.Playing`) and on the death screen, half as loud in talks, and goes down with `Sfx.Quiet`. A story scene that wants silence calls `Music.Silence(this, seconds)` and `Music.Return(seconds)`.
+- **Two volumes:** the Sound setting is `AudioListener.volume`; the music's sources ignore it (`ignoreListenerVolume`) and use `GameSettings.MusicVolume`.
+- **Credits:** the title's "Credits" page shows `Resources/Music/CREDITS.txt`. Four tracks are CC-BY: their credit must stay.
 
 ## 2. Folder map
 
 ```
 Assets/_Project/Editor     Editor-only tools (ProjectOrganizer: the Organize Project Folders menu item)
 Assets/_Project/Scripts
-  Core/       Game-wide plumbing: Zones, GameInput, GamePause, CameraFollow, FrameLimiter, Sfx (sounds), GameSettings
+  Core/       Game-wide plumbing: Zones, GameInput, GamePause, CameraFollow, FrameLimiter, Sfx (sounds), Music, GameSettings
   Player/     The player: Player, PlayerMovement, SwordAttack, Experience, SwordHitbox, PlayerInteractor, SkillTree..., Tomes/ (one class each)
   Combat/     Things that fight: Health, PlayerCombatStats
   Enemies/    Enemy, EnemyData (one file per enemy), EnemyWalk, EnemyTouch, Aggro (slimes), SkeletonFight (skeletons), and the boss

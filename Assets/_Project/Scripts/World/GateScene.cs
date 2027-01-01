@@ -99,6 +99,7 @@ public class GateScene : StoryScene
         // A moment of black, in which the crowd moves aside and the guards line up.
         Hero.Movement.Face(Her.transform.position - Hero.transform.position);
         crowd.Silence(1f);
+        Music.Silence(this, 1f);
         yield return Wait(0.3f);
         yield return ScreenFade.To(1f, 0.4f);
         foreach (var g in guards) g.who.position = new Vector3(g.at.x, g.at.y, g.who.position.z);
@@ -128,6 +129,7 @@ public class GateScene : StoryScene
         Waypoint.MovePlayer(heStands);
         for (int i = 0; i < guards.Length; i++) guards[i].who.position = posts[i];
         crowd.Return(0.5f);
+        Music.Return(2f);
         StoryFlags.Set(Over); // only now: a save made before starts from the square
         yield return Wait(0.2f);
         GiveBack();

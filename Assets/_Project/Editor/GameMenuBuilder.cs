@@ -65,18 +65,11 @@ public static class GameMenuBuilder
         var settings = Panel(root, "Settings", new Color32(14, 18, 34, 200));
         menu.settingsPanel = settings.gameObject;
         Text("Name", settings, "SETTINGS", 160, 80, 320, 48, 48, Light, TextAlignmentOptions.Center);
-        var sound = SettingRow("Sound", settings, 150);
-        sound.action = Text("Value", sound.box, "", 246, 0, 38, 22, 16, Dim, TextAlignmentOptions.Right);
-        menu.volumePips = new Image[GameSettings.MaxVolume];
-        for (int i = 0; i < menu.volumePips.Length; i++)
-        {
-            var take = Rect("Step" + (i + 1), sound.box, 114 + i * 12, 0, 12, 22);
-            menu.volumePips[i] = Rect("Pip", take, 2, 6, 9, 10).gameObject.AddComponent<Image>();
-            menu.volumePips[i].raycastTarget = false;
-        }
+        var sound = VolumeRow("Sound", settings, 120, out menu.volumePips);
+        var music = VolumeRow("Music", settings, 150, out menu.musicPips);
         var screen = SettingRow("Screen", settings, 180);
         screen.action = Text("Value", screen.box, "", 116, 0, 117, 22, 16, Dim, TextAlignmentOptions.Center);
-        menu.settingsRows = new[] { sound, screen, PlateRow("Back", settings, 222, 216, 196, 22, "Back") };
+        menu.settingsRows = new[] { sound, music, screen, PlateRow("Back", settings, 222, 216, 196, 22, "Back") };
         Text("Hint", settings, "W S  Choose      A D  Change      Esc  Back", 120, 250, 400, 16, 16, Dim, TextAlignmentOptions.Center);
 
         menu.title.gameObject.SetActive(false);
@@ -133,6 +126,10 @@ public static class GameMenuBuilder
         title.loadPage = load.gameObject;
         Shade(load, "Shade_Load");
         SavedGames(title, load);
+
+        var credits = Page("Credits", panel);
+        title.creditsPage = credits.gameObject;
+        CreditsPage(title, credits);
         return title;
     }
 
@@ -181,7 +178,21 @@ public static class GameMenuBuilder
         string[] rows = { "New game", "Load game", "Settings", "Quit" };
         title.mainRows = rows.Select((r, i) => Rect("Row " + r, words, 40, 134 + i * 36, 150, 34)).ToArray();
         title.mainLabels = rows.Select((r, i) => Words(r, words, r, 44, 134 + i * 36, 140, 32, Soft, TextAlignmentOptions.Left, Ink)).ToArray();
+        // Small, under the others.
+        title.mainRows = title.mainRows.Append(Rect("Row Credits", words, 40, 134 + 4 * 36, 150, 34)).ToArray();
+        title.mainLabels = title.mainLabels.Append(Words("Credits", words, "Credits", 44, 134 + 4 * 36 + 8, 140, 16, Soft, TextAlignmentOptions.Left, Ink)).ToArray();
         Words("Hint", words, "W S  Choose     F  Confirm", 44, 328, 320, 16, Soft, TextAlignmentOptions.Left, Ink);
+    }
+
+    // Who made the music. TitleScreen puts the words in.
+    static void CreditsPage(TitleScreen title, RectTransform page)
+    {
+        Cover(page, new Color32(24, 0, 48, 210));
+        Words("Name", page, "CREDITS", 80, 40, 480, 48, Cream, TextAlignmentOptions.Center, Ink);
+        title.credits = Text("Text", page, "", 60, 108, 520, 200, 16, Soft, TextAlignmentOptions.Top);
+        title.credits.textWrappingMode = TextWrappingModes.Normal;
+        Words("Hint", page, "Esc  Back", 160, 330, 320, 16, Soft, TextAlignmentOptions.Center, Ink);
+        title.creditsBack = Rect("Back", page, 276, 326, 88, 24);
     }
 
     static void HeroCards(TitleScreen title, RectTransform page, int count)
@@ -326,6 +337,21 @@ public static class GameMenuBuilder
         row.middle.rectTransform.anchoredPosition = new Vector2(12f, 0f);
         row.top = Text("Less", row.box, "<", 97, 0, 16, 22, 16, new Color32(108, 207, 227, 255), TextAlignmentOptions.Center);
         row.bottom = Text("More", row.box, ">", 234, 0, 16, 22, 16, new Color32(108, 207, 227, 255), TextAlignmentOptions.Center);
+        return row;
+    }
+
+    // A setting with ten pips, each with its own box for the mouse.
+    static GameMenu.Row VolumeRow(string name, RectTransform parent, float y, out Image[] pips)
+    {
+        var row = SettingRow(name, parent, y);
+        row.action = Text("Value", row.box, "", 246, 0, 38, 22, 16, Dim, TextAlignmentOptions.Right);
+        pips = new Image[GameSettings.MaxVolume];
+        for (int i = 0; i < pips.Length; i++)
+        {
+            var take = Rect("Step" + (i + 1), row.box, 114 + i * 12, 0, 12, 22);
+            pips[i] = Rect("Pip", take, 2, 6, 9, 10).gameObject.AddComponent<Image>();
+            pips[i].raycastTarget = false;
+        }
         return row;
     }
 

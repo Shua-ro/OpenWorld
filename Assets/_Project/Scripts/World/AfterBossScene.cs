@@ -87,6 +87,7 @@ public class AfterBossScene : StoryScene
         Her.gameObject.SetActive(true);
         Hero.Movement.Face(inDoor - (Vector2)Hero.transform.position);
         Sfx.Air(Sound.CaveAir, 2.5f); // the small sounds of the quiet, from the opening door to the black
+        Music.Silence(this, 2.5f);
         drips = StartCoroutine(Drips());
         yield return room.OpenDoor();
         yield return Wait(1f);
@@ -170,6 +171,7 @@ public class AfterBossScene : StoryScene
         if (drips != null) StopCoroutine(drips);
         drips = null;
         Sfx.AirOff(seconds);
+        Music.Return(2f);
     }
 
     // Whatever happened before: she is gone, the door is open, he has control in the room.
