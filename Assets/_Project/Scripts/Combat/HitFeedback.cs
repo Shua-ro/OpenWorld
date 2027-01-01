@@ -2,8 +2,9 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Reusable "got hit" effect for anything with a Health: flashes red and does
-/// a small hop away from the attacker, then carries on.
+/// Reusable "got hit" effect for anything with a Health: flashes (an enemy pale, the hero red) and does
+/// a small hop away from the attacker, then carries on. A hit on an enemy also shows a star, nudges the
+/// picture, and squashes a slime (SlimeLife) and throws its drops.
 ///
 /// Add it to any enemy prefab (next to Health). No per-enemy code is needed.
 /// Drag that enemy's own movement/attack scripts into "Pause While Hit" so its AI
@@ -32,12 +33,20 @@ public class HitFeedback : MonoBehaviour
     SpriteRenderer[] renderers;
     Color[] baseColors;
     Material[] baseMaterials;
-    static Material solidMaterial; // one flat colour, see Silhouette.shader
+    static readonly System.Collections.Generic.Dictionary<Color, Material> flats = new(); // one flat colour each, see Silhouette.shader
+    static readonly Color PaleHit = new Color32(255, 244, 214, 255);
+    const float PaleTime = 0.1f;
+    bool enemy;
+    SlimeLife life; // a slime that has the pictures
+    Transform shadow; // stays on the ground while the rest hops
+    Vector3 shadowRest;
     Coroutine flashRoutine, hopRoutine;
 
     void Awake()
     {
         health = GetComponent<Health>();
+        shadow = transform.Find("Shadow");
+        if (shadow != null) shadowRest = shadow.localPosition;
         rb = GetComponent<Rigidbody2D>();
         renderers = System.Array.FindAll(GetComponentsInChildren<SpriteRenderer>(), r => r.name != "Shadow");
         baseColors = new Color[renderers.Length];
@@ -49,36 +58,73 @@ public class HitFeedback : MonoBehaviour
         }
     }
 
+    void Start()
+    {
+        enemy = TryGetComponent(out Enemy _);
+        if (enemy && renderers.Length > 0) life = SlimeLife.For(gameObject, renderers[0]);
+    }
+
     void OnEnable() => health.Damaged += OnDamaged;
     void OnDisable()
     {
         health.Damaged -= OnDamaged;
         ResetVisuals();
+        if (shadow != null) shadow.localPosition = shadowRest;
         SetPaused(false);
     }
 
     void OnDamaged(float amount, Vector2? hitFrom)
     {
+        if (enemy && hitFrom.HasValue) Impact(((Vector2)transform.position - hitFrom.Value).normalized);
         if (health.IsDead) return;
 
-        Flash(flashColor);
+        if (enemy) Flash(PaleHit, true, PaleTime);
+        else Flash(flashColor);
+        if (life != null) life.Hit();
 
         // Push and hop both 0 = flash only (e.g. the player, who has its own knockback).
         if (pushDistance <= 0f && hopHeight <= 0f) return;
 
-        Vector2 away = hitFrom.HasValue ? (Vector2)transform.position - hitFrom.Value : Vector2.zero;
+        HopFrom(hitFrom);
+    }
+
+    /// <summary>It bounces off whoever it ran into: squashes and hops back, unhurt.</summary>
+    public void Recoil(Vector2 from)
+    {
+        if (health.IsDead || !isActiveAndEnabled) return;
+        if (life != null) life.Hit();
+        HopFrom(from);
+    }
+
+    void HopFrom(Vector2? from)
+    {
+        Vector2 away = from.HasValue ? (Vector2)transform.position - from.Value : Vector2.zero;
         if (hopRoutine != null) StopCoroutine(hopRoutine);
         hopRoutine = StartCoroutine(Hop(away.sqrMagnitude > 0.0001f ? away.normalized : Vector2.zero));
     }
 
+    // Also on the killing blow.
+    void Impact(Vector2 away)
+    {
+        if (away == Vector2.zero || renderers.Length == 0 || renderers[0] == null) return;
+        Vector2 middle = renderers[0].bounds.center;
+        PixelFx.Star(middle - away * (9f / 32f) + Vector2.down * (3f / 32f));
+        CameraFollow.Nudge(away);
+        if (life != null)
+            SlimeSplash.Show(middle + away * 0.2f + Vector2.down * 0.3f, new Vector2(1.4f, 0.8f), 10,
+                TryGetComponent(out SlimeColour colour) ? colour.splash : null);
+    }
+
     /// <summary>Tint the sprite for a moment, replacing any flash already showing.
     /// Solid = the whole sprite in exactly this colour (crits: tinting a blue slime gold only makes it green).</summary>
-    public void Flash(Color color, bool solid = false)
+    public void Flash(Color color, bool solid = false) => Flash(color, solid, flashTime);
+
+    void Flash(Color color, bool solid, float seconds)
     {
         if (health.IsDead || !isActiveAndEnabled) return;
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         ResetVisuals();
-        flashRoutine = StartCoroutine(FlashFor(color, solid));
+        flashRoutine = StartCoroutine(FlashFor(color, solid, seconds));
     }
 
     /// <summary>Drop a flash that is still showing (the game may be about to pause).</summary>
@@ -89,24 +135,24 @@ public class HitFeedback : MonoBehaviour
         ResetVisuals();
     }
 
-    IEnumerator FlashFor(Color color, bool solid)
+    IEnumerator FlashFor(Color color, bool solid, float seconds)
     {
-        if (solid && solidMaterial == null)
+        Material flat = null; // the colour is the material's: swapping materials can drop the renderer's own
+        if (solid && (!flats.TryGetValue(color, out flat) || flat == null))
         {
             Shader shader = Shader.Find("OpenWorld/Silhouette");
-            if (shader != null) solidMaterial = new Material(shader);
+            if (shader != null) flats[color] = flat = new Material(shader) { color = color };
         }
-        solid &= solidMaterial != null;
-        if (solid) solidMaterial.color = color; // swapping materials can drop the renderer's own colour
+        solid &= flat != null;
 
         for (int i = 0; i < renderers.Length; i++)
         {
             if (renderers[i] == null) continue;
             renderers[i].color = solid ? Color.white : baseColors[i] * color;
-            if (solid) renderers[i].sharedMaterial = solidMaterial;
+            if (solid) renderers[i].sharedMaterial = flat;
         }
 
-        yield return new WaitForSeconds(flashTime);
+        yield return new WaitForSeconds(seconds);
         ResetVisuals();
         flashRoutine = null;
     }
@@ -149,9 +195,11 @@ public class HitFeedback : MonoBehaviour
 
             if (rb != null) rb.MovePosition(target);
             else transform.position = target;
+            if (shadow != null) shadow.localPosition = shadowRest - Vector3.up * (lift.y / transform.lossyScale.y);
         }
 
         if (rb != null) rb.linearVelocity = Vector2.zero;
+        if (shadow != null) shadow.localPosition = shadowRest;
         SetPaused(false);
         hopRoutine = null;
     }

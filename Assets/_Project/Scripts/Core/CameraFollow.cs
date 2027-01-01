@@ -23,10 +23,24 @@ public class CameraFollow : MonoBehaviour
         shakeTime = shakeLeft = seconds;
     }
 
+    static Vector2 nudgeWay;
+    static float nudgeAt = -10f;
+
+    /// <summary>The picture jumps one art pixel against a blow that goes this way, then one past, and back.</summary>
+    public static void Nudge(Vector2 away)
+    {
+        nudgeWay = new Vector2(Mathf.Round(away.x), Mathf.Round(away.y)) / Grid;
+        nudgeAt = Time.time;
+    }
+
     static float Now => shakeTime > 0f ? Mathf.Clamp01(shakeLeft / shakeTime) : 0f;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetOnPlay() => shakeSize = shakeTime = shakeLeft = 0f;
+    static void ResetOnPlay()
+    {
+        shakeSize = shakeTime = shakeLeft = 0f;
+        nudgeAt = -10f;
+    }
 
     Camera lens; // only the main camera stops at the edges of a zone, the minimap's doesn't
 
@@ -67,6 +81,8 @@ public class CameraFollow : MonoBehaviour
             shaken = Random.insideUnitCircle.normalized * (shakeSize * Now * Now);
             shakeLeft -= Time.deltaTime;
         }
+        float since = Time.time - nudgeAt;
+        if (lens != null && since < 0.08f) shaken += (Vector3)(since < 0.04f ? nudgeWay : -nudgeWay);
         MoveTo(glide, glide + shaken);
     }
 

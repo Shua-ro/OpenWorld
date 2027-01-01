@@ -1,0 +1,4292 @@
+fileFormatVersion: 2
+guid: facc3b7953e7ab444ab66facf6fedead
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6082384777179789604
+    second: Decor_Sway_0
+  - first:
+      213: 5907756544287708836
+    second: Decor_Sway_1
+  - first:
+      213: -6659344340216003762
+    second: Decor_Sway_2
+  - first:
+      213: 1909317499540095673
+    second: Decor_Sway_3
+  - first:
+      213: 7879716518494805507
+    second: Decor_Sway_4
+  - first:
+      213: 1914599933995332692
+    second: Decor_Sway_5
+  - first:
+      213: 6986884716058481405
+    second: Decor_Sway_6
+  - first:
+      213: 8348780190609415078
+    second: Decor_Sway_7
+  - first:
+      213: 4907270030287074069
+    second: Decor_Sway_8
+  - first:
+      213: 1457747813381271321
+    second: Decor_Sway_9
+  - first:
+      213: -3499856133293594971
+    second: Decor_Sway_10
+  - first:
+      213: -2045901457737079535
+    second: Decor_Sway_11
+  - first:
+      213: 6135401538533261750
+    second: Decor_Sway_12
+  - first:
+      213: 6605796163080384825
+    second: Decor_Sway_13
+  - first:
+      213: 3133450931233346319
+    second: Decor_Sway_14
+  - first:
+      213: 7324702197324747925
+    second: Decor_Sway_15
+  - first:
+      213: 5510858385850037576
+    second: Decor_Sway_16
+  - first:
+      213: -112080352725125445
+    second: Decor_Sway_17
+  - first:
+      213: 1046263330299696300
+    second: Decor_Sway_18
+  - first:
+      213: 985017764860053090
+    second: Decor_Sway_19
+  - first:
+      213: 5126490810311845859
+    second: Decor_Sway_20
+  - first:
+      213: -4021886046053166259
+    second: Decor_Sway_21
+  - first:
+      213: 5144545513046432120
+    second: Decor_Sway_22
+  - first:
+      213: 2711680628269124494
+    second: Decor_Sway_23
+  - first:
+      213: -2801910105249202476
+    second: Decor_Sway_24
+  - first:
+      213: 2435182173057681151
+    second: Decor_Sway_25
+  - first:
+      213: -1233088736599609063
+    second: Decor_Sway_26
+  - first:
+      213: 2850260271339319273
+    second: Decor_Sway_27
+  - first:
+      213: 7057417831352909748
+    second: Decor_Sway_28
+  - first:
+      213: 5385891421022345147
+    second: Decor_Sway_29
+  - first:
+      213: 6391556165601940192
+    second: Decor_Sway_30
+  - first:
+      213: 2231135201050046214
+    second: Decor_Sway_31
+  - first:
+      213: -7850141936281552426
+    second: Decor_Sway_32
+  - first:
+      213: 1497444182242517758
+    second: Decor_Sway_33
+  - first:
+      213: -9021880841333869671
+    second: Decor_Sway_34
+  - first:
+      213: 1045883649685394120
+    second: Decor_Sway_35
+  - first:
+      213: -1261880817723402323
+    second: Decor_Sway_36
+  - first:
+      213: 89106419059342786
+    second: Decor_Sway_37
+  - first:
+      213: 1042114569872575765
+    second: Decor_Sway_38
+  - first:
+      213: 660868178964890707
+    second: Decor_Sway_39
+  - first:
+      213: -4540839144801076835
+    second: Decor_Sway_40
+  - first:
+      213: -2904916350297509995
+    second: Decor_Sway_41
+  - first:
+      213: 2566510995446081759
+    second: Decor_Sway_42
+  - first:
+      213: 591436544320801402
+    second: Decor_Sway_43
+  - first:
+      213: 8703182609739785120
+    second: Decor_Sway_44
+  - first:
+      213: -7680969672586867334
+    second: Decor_Sway_45
+  - first:
+      213: 3589503429149650234
+    second: Decor_Sway_46
+  - first:
+      213: -4215965047385777763
+    second: Decor_Sway_47
+  - first:
+      213: -2090704703402506307
+    second: Decor_Sway_48
+  - first:
+      213: 8719244776619439235
+    second: Decor_Sway_49
+  - first:
+      213: 2944307594134649120
+    second: Decor_Sway_50
+  - first:
+      213: 6371778807578802207
+    second: Decor_Sway_51
+  - first:
+      213: 385127155888591930
+    second: Decor_Sway_52
+  - first:
+      213: -8566668654321973745
+    second: Decor_Sway_53
+  - first:
+      213: 8667541615970737468
+    second: Decor_Sway_54
+  - first:
+      213: 9032729041102843450
+    second: Decor_Sway_55
+  - first:
+      213: -6839927968862733240
+    second: Decor_Sway_56
+  - first:
+      213: 8163928443040977374
+    second: Decor_Sway_57
+  - first:
+      213: 2713433819491741554
+    second: Decor_Sway_58
+  - first:
+      213: -510297018090064315
+    second: Decor_Sway_59
+  - first:
+      213: -2917126158111443209
+    second: Decor_Sway_60
+  - first:
+      213: 7745278726555401363
+    second: Decor_Sway_61
+  - first:
+      213: 3417075898072127937
+    second: Decor_Sway_62
+  - first:
+      213: -1123316519067991754
+    second: Decor_Sway_63
+  - first:
+      213: 9056453330658175556
+    second: Decor_Sway_64
+  - first:
+      213: 5504332250007464643
+    second: Decor_Sway_65
+  - first:
+      213: -1175691195607189001
+    second: Decor_Sway_66
+  - first:
+      213: 2918020404658580771
+    second: Decor_Sway_67
+  - first:
+      213: -7219302457684339742
+    second: Decor_Sway_68
+  - first:
+      213: -7423705875127652161
+    second: Decor_Sway_69
+  - first:
+      213: 506726190730135446
+    second: Decor_Sway_70
+  - first:
+      213: -4186511424572573794
+    second: Decor_Sway_71
+  - first:
+      213: 4410277233564808387
+    second: Decor_Sway_72
+  - first:
+      213: -8512085823225134319
+    second: Decor_Sway_73
+  - first:
+      213: -572269586952883944
+    second: Decor_Sway_74
+  - first:
+      213: -1383219660776420733
+    second: Decor_Sway_75
+  - first:
+      213: 3346665717507669447
+    second: Decor_Sway_76
+  - first:
+      213: -5015812588263528662
+    second: Decor_Sway_77
+  - first:
+      213: 7272502200779145625
+    second: Decor_Sway_78
+  - first:
+      213: -4572749895003871489
+    second: Decor_Sway_79
+  - first:
+      213: -4239216469844466313
+    second: Decor_Sway_80
+  - first:
+      213: -3052663380364979473
+    second: Decor_Sway_81
+  - first:
+      213: 1829987439278548043
+    second: Decor_Sway_82
+  - first:
+      213: -7329768968240464595
+    second: Decor_Sway_83
+  - first:
+      213: 5760922864682248688
+    second: Decor_Sway_84
+  - first:
+      213: -6633757887774089560
+    second: Decor_Sway_85
+  - first:
+      213: 8375117944164699666
+    second: Decor_Sway_86
+  - first:
+      213: -6249754560463638738
+    second: Decor_Sway_87
+  - first:
+      213: 6377114679332749793
+    second: Decor_Sway_88
+  - first:
+      213: 1465794679273925569
+    second: Decor_Sway_89
+  - first:
+      213: 769792719817798130
+    second: Decor_Sway_90
+  - first:
+      213: -5965224507655933342
+    second: Decor_Sway_91
+  - first:
+      213: -9096993445619438131
+    second: Decor_Sway_92
+  - first:
+      213: -910274901127876637
+    second: Decor_Sway_93
+  - first:
+      213: -4214778998153366073
+    second: Decor_Sway_94
+  - first:
+      213: 3181961150700852618
+    second: Decor_Sway_95
+  - first:
+      213: 3157935070868068686
+    second: Decor_Sway_96
+  - first:
+      213: -6974882212031145006
+    second: Decor_Sway_97
+  - first:
+      213: -4930431711157357695
+    second: Decor_Sway_98
+  - first:
+      213: 3464205567807411046
+    second: Decor_Sway_99
+  - first:
+      213: 3194746925435280750
+    second: Decor_Sway_100
+  - first:
+      213: 5907867999674339182
+    second: Decor_Sway_101
+  - first:
+      213: -4905302300431738549
+    second: Decor_Sway_102
+  - first:
+      213: 79956760920928491
+    second: Decor_Sway_103
+  - first:
+      213: 2334812348630489101
+    second: Decor_Sway_104
+  - first:
+      213: 5072904647615522961
+    second: Decor_Sway_105
+  - first:
+      213: -9027284946638550870
+    second: Decor_Sway_106
+  - first:
+      213: -5032074739545124269
+    second: Decor_Sway_107
+  - first:
+      213: -8776439305511715154
+    second: Decor_Sway_108
+  - first:
+      213: -5326232170985851594
+    second: Decor_Sway_109
+  - first:
+      213: -8404049008736730809
+    second: Decor_Sway_110
+  - first:
+      213: -276890153871526787
+    second: Decor_Sway_111
+  - first:
+      213: 7395313774770910947
+    second: Decor_Sway_112
+  - first:
+      213: 5272325862673403708
+    second: Decor_Sway_113
+  - first:
+      213: 2026203096483158494
+    second: Decor_Sway_114
+  - first:
+      213: -4523535610372863583
+    second: Decor_Sway_115
+  - first:
+      213: -6895394442517513334
+    second: Decor_Sway_116
+  - first:
+      213: -6897959642939977237
+    second: Decor_Sway_117
+  - first:
+      213: -7244275323973002629
+    second: Decor_Sway_118
+  - first:
+      213: 707397192400545791
+    second: Decor_Sway_119
+  - first:
+      213: 5345242564939081894
+    second: Decor_Sway_120
+  - first:
+      213: -4571681871286256428
+    second: Decor_Sway_121
+  - first:
+      213: -4165450765296782836
+    second: Decor_Sway_122
+  - first:
+      213: 3489311540757958124
+    second: Decor_Sway_123
+  - first:
+      213: 409285916323817587
+    second: Decor_Sway_124
+  - first:
+      213: 6273893229872747297
+    second: Decor_Sway_125
+  - first:
+      213: -5771568563281405011
+    second: Decor_Sway_126
+  - first:
+      213: 6177360891393379270
+    second: Decor_Sway_127
+  - first:
+      213: 942533744052296514
+    second: Decor_Sway_128
+  - first:
+      213: -7674417363909266909
+    second: Decor_Sway_129
+  - first:
+      213: 8219779508971534103
+    second: Decor_Sway_130
+  - first:
+      213: 7154034538149330371
+    second: Decor_Sway_131
+  - first:
+      213: -973660271551364062
+    second: Decor_Sway_132
+  - first:
+      213: -3554933220701242058
+    second: Decor_Sway_133
+  - first:
+      213: -7095294948143266417
+    second: Decor_Sway_134
+  - first:
+      213: 3279960313486893619
+    second: Decor_Sway_135
+  - first:
+      213: 2188796138771445508
+    second: Decor_Sway_136
+  - first:
+      213: 7227044238102004077
+    second: Decor_Sway_137
+  - first:
+      213: 3679346142740424457
+    second: Decor_Sway_138
+  - first:
+      213: -2212243459936133474
+    second: Decor_Sway_139
+  - first:
+      213: 6621496412132859270
+    second: Decor_Sway_140
+  - first:
+      213: 6716974702554768120
+    second: Decor_Sway_141
+  - first:
+      213: 7952297509204173524
+    second: Decor_Sway_142
+  - first:
+      213: 7443674313318834673
+    second: Decor_Sway_143
+  - first:
+      213: -21704388836399198
+    second: Decor_Sway_144
+  - first:
+      213: -8855532460219654947
+    second: Decor_Sway_145
+  - first:
+      213: 4121370120158364113
+    second: Decor_Sway_146
+  - first:
+      213: 2967091166110880421
+    second: Decor_Sway_147
+  - first:
+      213: -6474307701899539294
+    second: Decor_Sway_148
+  - first:
+      213: 7783410159659036491
+    second: Decor_Sway_149
+  - first:
+      213: -2588810029536843349
+    second: Decor_Sway_150
+  - first:
+      213: 3784118219115639521
+    second: Decor_Sway_151
+  - first:
+      213: 5610679837651159003
+    second: Decor_Sway_152
+  - first:
+      213: -508311212160368613
+    second: Decor_Sway_153
+  - first:
+      213: -3089001534704437355
+    second: Decor_Sway_154
+  - first:
+      213: 3360823364181494724
+    second: Decor_Sway_155
+  - first:
+      213: -3574432021468606102
+    second: Decor_Sway_156
+  - first:
+      213: -4061443740390910340
+    second: Decor_Sway_157
+  - first:
+      213: -1331732511331023305
+    second: Decor_Sway_158
+  - first:
+      213: -1115725473148723496
+    second: Decor_Sway_159
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Decor_Sway_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 117
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4297b0f9ab8f86450800000000000000
+      internalID: 6082384777179789604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_1
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 118
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a612c1c6419cf150800000000000000
+      internalID: 5907756544287708836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_2
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 117
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e43ca64fa914593a0800000000000000
+      internalID: -6659344340216003762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_3
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 120
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b2468b56224f7a10800000000000000
+      internalID: 1909317499540095673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_4
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 118
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30e19afcc606a5d60800000000000000
+      internalID: 7879716518494805507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_5
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 120
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45437c8fe76029a10800000000000000
+      internalID: 1914599933995332692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_6
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 114
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df2954391a666f060800000000000000
+      internalID: 6986884716058481405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_7
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 114
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ab97118953dcd370800000000000000
+      internalID: 8348780190609415078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_8
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 105
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5137e2cb7102a1440800000000000000
+      internalID: 4907270030287074069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_9
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 111
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91f61bca9e5fa3410800000000000000
+      internalID: 1457747813381271321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_10
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 117
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6201ac3630e6fc0800000000000000
+      internalID: -3499856133293594971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_11
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 116
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 115a02eb67f7b93e0800000000000000
+      internalID: -2045901457737079535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_12
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 110
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b109aa4133552550800000000000000
+      internalID: 6135401538533261750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_13
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 109
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9317b0f7c908cab50800000000000000
+      internalID: 6605796163080384825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_14
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 113
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f03d74d25014c7b20800000000000000
+      internalID: 3133450931233346319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_15
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 109
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 594901d27d196a560800000000000000
+      internalID: 7324702197324747925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_16
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 111
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 845f21011808a7c40800000000000000
+      internalID: 5510858385850037576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_17
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 109
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6b485538fc17ef0800000000000000
+      internalID: -112080352725125445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_18
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 113
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca4d700a4f2158e00800000000000000
+      internalID: 1046263330299696300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_19
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 107
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 266cee3307c7bad00800000000000000
+      internalID: 985017764860053090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_20
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 103
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e721fc0b34f42740800000000000000
+      internalID: 5126490810311845859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_21
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 108
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4396e133f36f28c0800000000000000
+      internalID: -4021886046053166259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_22
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 107
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87956fb13e8156740800000000000000
+      internalID: 5144545513046432120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_23
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 106
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b0a401a23d1a520800000000000000
+      internalID: 2711680628269124494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_24
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 105
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de3b0cba9d9d19d0800000000000000
+      internalID: -2801910105249202476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_25
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 103
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff68774c8418bc120800000000000000
+      internalID: 2435182173057681151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_26
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 104
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 911f176c35033eee0800000000000000
+      internalID: -1233088736599609063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_27
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 101
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9efa69e8d982e8720800000000000000
+      internalID: 2850260271339319273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_28
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 106
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf3c45302cf0f160800000000000000
+      internalID: 7057417831352909748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_29
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 99
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb75cd436b78eba40800000000000000
+      internalID: 5385891421022345147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_30
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 101
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e259acf77e53b850800000000000000
+      internalID: 6391556165601940192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_31
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 102
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f2570f4a596fe10800000000000000
+      internalID: 2231135201050046214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_32
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 98
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d97a833081be0390800000000000000
+      internalID: -7850141936281552426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_33
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 97
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef26a89cc8df7c410800000000000000
+      internalID: 1497444182242517758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_34
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 99
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 993746ebc27dbc280800000000000000
+      internalID: -9021880841333869671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_35
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 104
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c213e753a9b38e00800000000000000
+      internalID: 1045883649685394120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_36
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 98
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da797bef416ec7ee0800000000000000
+      internalID: -1261880817723402323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_37
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 98
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd3d37e0d19c3100800000000000000
+      internalID: 89106419059342786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_38
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 98
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51d83801ea5567e00800000000000000
+      internalID: 1042114569872575765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_39
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 96
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 354cf8a7b10eb2900800000000000000
+      internalID: 660868178964890707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_40
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 85
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9971ff2bd2bbf0c0800000000000000
+      internalID: -4540839144801076835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_41
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 86
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59fea4668f9afa7d0800000000000000
+      internalID: -2904916350297509995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_42
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 85
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd8a2b307241e9320800000000000000
+      internalID: 2566510995446081759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_43
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 88
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7a0d6b4764353800800000000000000
+      internalID: 591436544320801402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_44
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 86
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a3a5ecd87ae7c870800000000000000
+      internalID: 8703182609739785120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_45
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 88
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7d49ee37c6b76590800000000000000
+      internalID: -7680969672586867334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_46
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 82
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3de28ec95a70d130800000000000000
+      internalID: 3589503429149650234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_47
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 82
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d999b156022ed75c0800000000000000
+      internalID: -4215965047385777763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_48
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 73
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db7847736235cf2e0800000000000000
+      internalID: -2090704703402506307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_49
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 79
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 384f4148deaf00970800000000000000
+      internalID: 8719244776619439235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_50
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 85
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02971e148284cd820800000000000000
+      internalID: 2944307594134649120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_51
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 84
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f18b81df01b1d6850800000000000000
+      internalID: 6371778807578802207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_52
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 78
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3498189b1f385500800000000000000
+      internalID: 385127155888591930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_53
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 77
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f064aae3f341d1980800000000000000
+      internalID: -8566668654321973745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_54
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 81
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3dd9d75d2b494870800000000000000
+      internalID: 8667541615970737468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_55
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 77
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3e2a479433ba5d70800000000000000
+      internalID: 9032729041102843450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_56
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 79
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84c7da670c1b311a0800000000000000
+      internalID: -6839927968862733240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_57
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 77
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed15a232aa91c4170800000000000000
+      internalID: 8163928443040977374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_58
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 81
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27f2654bead08a520800000000000000
+      internalID: 2713433819491741554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_59
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 75
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 546fcc2d09f0be8f0800000000000000
+      internalID: -510297018090064315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_60
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 71
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f674ccf6394487d0800000000000000
+      internalID: -2917126158111443209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_61
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 76
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39c79be27f1cc7b60800000000000000
+      internalID: 7745278726555401363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_62
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 75
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c95323cc64eb6f20800000000000000
+      internalID: 3417075898072127937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_63
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 74
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 631cf96d39d2960f0800000000000000
+      internalID: -1123316519067991754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_64
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 73
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44aa8c2325cfead70800000000000000
+      internalID: 9056453330658175556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_65
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 71
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3caeb67a401536c40800000000000000
+      internalID: 5504332250007464643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_66
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 72
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f97740361b1fafe0800000000000000
+      internalID: -1175691195607189001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_67
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 69
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32d24030914ee7820800000000000000
+      internalID: 2918020404658580771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_68
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 74
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e3de9b0aa2efcb90800000000000000
+      internalID: -7219302457684339742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_69
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 67
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb0390cc6d2b9f890800000000000000
+      internalID: -7423705875127652161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_70
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 69
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6974bd429c0480700800000000000000
+      internalID: 506726190730135446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_71
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 70
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e97bc3a5a0686e5c0800000000000000
+      internalID: -4186511424572573794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_72
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 66
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c47f9bf6c3743d30800000000000000
+      internalID: 4410277233564808387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_73
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 65
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1130701fa0ffed980800000000000000
+      internalID: -8512085823225134319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_74
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 67
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 811f9e9b7d3ee08f0800000000000000
+      internalID: -572269586952883944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_75
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 72
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38ac5111c01ddcce0800000000000000
+      internalID: -1383219660776420733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_76
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 66
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cdb50a1dbeb17e20800000000000000
+      internalID: 3346665717507669447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_77
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 66
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a27ae90a601446ab0800000000000000
+      internalID: -5015812588263528662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_78
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 66
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99100b1683e1de460800000000000000
+      internalID: 7272502200779145625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_79
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 64
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff6e69da2345a80c0800000000000000
+      internalID: -4572749895003871489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_80
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 53
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7756fecb4174b25c0800000000000000
+      internalID: -4239216469844466313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_81
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 54
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe2908a44d2c2a5d0800000000000000
+      internalID: -3052663380364979473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_82
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 53
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b44ef9d51eb656910800000000000000
+      internalID: 1829987439278548043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_83
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 56
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d785a45fd674a90800000000000000
+      internalID: -7329768968240464595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_84
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 54
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f9afcf92d8e2ff40800000000000000
+      internalID: 5760922864682248688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_85
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 56
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae9745295820f3a0800000000000000
+      internalID: -6633757887774089560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_86
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 50
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21ecfed95656a3470800000000000000
+      internalID: 8375117944164699666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_87
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 50
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2fef2207596449a0800000000000000
+      internalID: -6249754560463638738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_88
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 41
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e1ce817300108850800000000000000
+      internalID: 6377114679332749793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_89
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 47
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cba7c3ae7c875410800000000000000
+      internalID: 1465794679273925569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_90
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 53
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f1fb6f666adeaa00800000000000000
+      internalID: 769792719817798130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_91
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 52
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 262b6b75ae3473da0800000000000000
+      internalID: -5965224507655933342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_92
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 46
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcdebcdb8acf0c180800000000000000
+      internalID: -9096993445619438131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_93
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 45
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3efa15edccd0e53f0800000000000000
+      internalID: -910274901127876637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_94
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 49
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c5ba4005d81285c0800000000000000
+      internalID: -4214778998153366073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_95
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 45
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a851e9ccec8982c20800000000000000
+      internalID: 3181961150700852618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_96
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 47
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e49d6da273d33db20800000000000000
+      internalID: 3157935070868068686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_97
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 45
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2db51b9259d343f90800000000000000
+      internalID: -6974882212031145006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_98
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 49
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 183f4233b76939bb0800000000000000
+      internalID: -4930431711157357695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_99
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 43
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 663571a1c94531030800000000000000
+      internalID: 3464205567807411046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_100
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 39
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6d57d5f665065c20800000000000000
+      internalID: 3194746925435280750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_101
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 44
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6f8c7cf4a6fcf150800000000000000
+      internalID: 5907867999674339182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_102
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 43
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b491cd21c8ddcebb0800000000000000
+      internalID: -4905302300431738549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_103
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 42
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be0351c10401c1100800000000000000
+      internalID: 79956760920928491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_104
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 41
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d08d051f57be66020800000000000000
+      internalID: 2334812348630489101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_105
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 39
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1982d8c46e3966640800000000000000
+      internalID: 5072904647615522961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_106
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 40
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa8c06d6b24a8b280800000000000000
+      internalID: -9027284946638550870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_107
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 42
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352523a7faa7a2ab0800000000000000
+      internalID: -5032074739545124269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_108
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 37
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaeb23283f2d33680800000000000000
+      internalID: -8776439305511715154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_109
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 35
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63571216f0c6516b0800000000000000
+      internalID: -5326232170985851594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_110
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 37
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 741064ff3f1de5b80800000000000000
+      internalID: -8404049008736730809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_111
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 38
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d743fa04fd9482cf0800000000000000
+      internalID: -276890153871526787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_112
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 34
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e6f5c332be61a660800000000000000
+      internalID: 7395313774770910947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_113
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 33
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3fc0c820701b2940800000000000000
+      internalID: 5272325862673403708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_114
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 35
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed9dca02bf48e1c10800000000000000
+      internalID: 2026203096483158494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_115
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 40
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a945ee345c2931c0800000000000000
+      internalID: -4523535610372863583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_116
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 34
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8b7a83b943ae40a0800000000000000
+      internalID: -6895394442517513334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_117
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 34
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be1159f60468540a0800000000000000
+      internalID: -6897959642939977237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_118
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 34
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7a167389f9277b90800000000000000
+      internalID: -7244275323973002629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_119
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 32
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7a420affd21d900800000000000000
+      internalID: 707397192400545791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_120
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 21
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a8ed71eacd1e2a40800000000000000
+      internalID: 5345242564939081894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_121
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 22
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dcb3e35f8f1e80c0800000000000000
+      internalID: -4571681871286256428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_122
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 21
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c023b1539985136c0800000000000000
+      internalID: -4165450765296782836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_123
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 24
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ced8c81fb568c6030800000000000000
+      internalID: 3489311540757958124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_124
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 22
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3782d065f531ea500800000000000000
+      internalID: 409285916323817587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_125
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 24
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1231b4de6a8511750800000000000000
+      internalID: 6273893229872747297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_126
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 18
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dabdcc488f447efa0800000000000000
+      internalID: -5771568563281405011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_127
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 18
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cb84ec60056ab550800000000000000
+      internalID: 6177360891393379270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_128
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 9
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b5e0b427d841d00800000000000000
+      internalID: 942533744052296514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_129
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 15
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 322391e711efe7590800000000000000
+      internalID: -7674417363909266909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_130
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 21
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7177844c9e5821270800000000000000
+      internalID: 8219779508971534103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_131
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 20
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd344d328c384360800000000000000
+      internalID: 7154034538149330371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_132
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 14
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2244546442ddc72f0800000000000000
+      internalID: -973660271551364062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_133
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 13
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63dfdd312175aaec0800000000000000
+      internalID: -3554933220701242058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_134
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 17
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f850c4f46d2788d90800000000000000
+      internalID: -7095294948143266417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_135
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 13
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 332e3c2f682c48d20800000000000000
+      internalID: 3279960313486893619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_136
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 15
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 407f731dd7a206e10800000000000000
+      internalID: 2188796138771445508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_137
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 13
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d618a1ca17e9b4460800000000000000
+      internalID: 7227044238102004077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_138
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 17
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9072fb3a2d9af0330800000000000000
+      internalID: 3679346142740424457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_139
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 11
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e53dd4b488c41e0800000000000000
+      internalID: -2212243459936133474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_140
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 7
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68dd3b697e744eb50800000000000000
+      internalID: 6621496412132859270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_141
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 12
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f2ef0767ec773d50800000000000000
+      internalID: 6716974702554768120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_142
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 11
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d2a658937c3c5e60800000000000000
+      internalID: 7952297509204173524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_143
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 10
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f1a115895e3d4760800000000000000
+      internalID: 7443674313318834673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_144
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 9
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a7e65d29f3e2bff0800000000000000
+      internalID: -21704388836399198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_145
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 7
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddc9aa36524da1580800000000000000
+      internalID: -8855532460219654947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_146
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 8
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d1c2ffc94c023930800000000000000
+      internalID: 4121370120158364113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_147
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 10
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a21d3cf1b93d2920800000000000000
+      internalID: 2967091166110880421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_148
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 5
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2acc3bd8273a626a0800000000000000
+      internalID: -6474307701899539294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_149
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 3
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4fa4ab4d4a340c60800000000000000
+      internalID: 7783410159659036491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_150
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 5
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba9ec768ef2b21cd0800000000000000
+      internalID: -2588810029536843349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_151
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 6
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e2b87e9873e38430800000000000000
+      internalID: 3784118219115639521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_152
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 2
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd7c4afe5932ddd40800000000000000
+      internalID: 5610679837651159003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_153
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 1
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1045db45ad12f8f0800000000000000
+      internalID: -508311212160368613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_154
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 3
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5973e4d6879a125d0800000000000000
+      internalID: -3089001534704437355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_155
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 8
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cb0fd61b0b04ae20800000000000000
+      internalID: 3360823364181494724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_156
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 2
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a61159eb301156ec0800000000000000
+      internalID: -3574432021468606102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_157
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 2
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7614c2cf6ad2a7c0800000000000000
+      internalID: -4061443740390910340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_158
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 2
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7368646365cb48de0800000000000000
+      internalID: -1331732511331023305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decor_Sway_159
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 0
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8de9d12f7952480f0800000000000000
+      internalID: -1115725473148723496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Decor_Sway_0: 6082384777179789604
+      Decor_Sway_1: 5907756544287708836
+      Decor_Sway_10: -3499856133293594971
+      Decor_Sway_100: 3194746925435280750
+      Decor_Sway_101: 5907867999674339182
+      Decor_Sway_102: -4905302300431738549
+      Decor_Sway_103: 79956760920928491
+      Decor_Sway_104: 2334812348630489101
+      Decor_Sway_105: 5072904647615522961
+      Decor_Sway_106: -9027284946638550870
+      Decor_Sway_107: -5032074739545124269
+      Decor_Sway_108: -8776439305511715154
+      Decor_Sway_109: -5326232170985851594
+      Decor_Sway_11: -2045901457737079535
+      Decor_Sway_110: -8404049008736730809
+      Decor_Sway_111: -276890153871526787
+      Decor_Sway_112: 7395313774770910947
+      Decor_Sway_113: 5272325862673403708
+      Decor_Sway_114: 2026203096483158494
+      Decor_Sway_115: -4523535610372863583
+      Decor_Sway_116: -6895394442517513334
+      Decor_Sway_117: -6897959642939977237
+      Decor_Sway_118: -7244275323973002629
+      Decor_Sway_119: 707397192400545791
+      Decor_Sway_12: 6135401538533261750
+      Decor_Sway_120: 5345242564939081894
+      Decor_Sway_121: -4571681871286256428
+      Decor_Sway_122: -4165450765296782836
+      Decor_Sway_123: 3489311540757958124
+      Decor_Sway_124: 409285916323817587
+      Decor_Sway_125: 6273893229872747297
+      Decor_Sway_126: -5771568563281405011
+      Decor_Sway_127: 6177360891393379270
+      Decor_Sway_128: 942533744052296514
+      Decor_Sway_129: -7674417363909266909
+      Decor_Sway_13: 6605796163080384825
+      Decor_Sway_130: 8219779508971534103
+      Decor_Sway_131: 7154034538149330371
+      Decor_Sway_132: -973660271551364062
+      Decor_Sway_133: -3554933220701242058
+      Decor_Sway_134: -7095294948143266417
+      Decor_Sway_135: 3279960313486893619
+      Decor_Sway_136: 2188796138771445508
+      Decor_Sway_137: 7227044238102004077
+      Decor_Sway_138: 3679346142740424457
+      Decor_Sway_139: -2212243459936133474
+      Decor_Sway_14: 3133450931233346319
+      Decor_Sway_140: 6621496412132859270
+      Decor_Sway_141: 6716974702554768120
+      Decor_Sway_142: 7952297509204173524
+      Decor_Sway_143: 7443674313318834673
+      Decor_Sway_144: -21704388836399198
+      Decor_Sway_145: -8855532460219654947
+      Decor_Sway_146: 4121370120158364113
+      Decor_Sway_147: 2967091166110880421
+      Decor_Sway_148: -6474307701899539294
+      Decor_Sway_149: 7783410159659036491
+      Decor_Sway_15: 7324702197324747925
+      Decor_Sway_150: -2588810029536843349
+      Decor_Sway_151: 3784118219115639521
+      Decor_Sway_152: 5610679837651159003
+      Decor_Sway_153: -508311212160368613
+      Decor_Sway_154: -3089001534704437355
+      Decor_Sway_155: 3360823364181494724
+      Decor_Sway_156: -3574432021468606102
+      Decor_Sway_157: -4061443740390910340
+      Decor_Sway_158: -1331732511331023305
+      Decor_Sway_159: -1115725473148723496
+      Decor_Sway_16: 5510858385850037576
+      Decor_Sway_17: -112080352725125445
+      Decor_Sway_18: 1046263330299696300
+      Decor_Sway_19: 985017764860053090
+      Decor_Sway_2: -6659344340216003762
+      Decor_Sway_20: 5126490810311845859
+      Decor_Sway_21: -4021886046053166259
+      Decor_Sway_22: 5144545513046432120
+      Decor_Sway_23: 2711680628269124494
+      Decor_Sway_24: -2801910105249202476
+      Decor_Sway_25: 2435182173057681151
+      Decor_Sway_26: -1233088736599609063
+      Decor_Sway_27: 2850260271339319273
+      Decor_Sway_28: 7057417831352909748
+      Decor_Sway_29: 5385891421022345147
+      Decor_Sway_3: 1909317499540095673
+      Decor_Sway_30: 6391556165601940192
+      Decor_Sway_31: 2231135201050046214
+      Decor_Sway_32: -7850141936281552426
+      Decor_Sway_33: 1497444182242517758
+      Decor_Sway_34: -9021880841333869671
+      Decor_Sway_35: 1045883649685394120
+      Decor_Sway_36: -1261880817723402323
+      Decor_Sway_37: 89106419059342786
+      Decor_Sway_38: 1042114569872575765
+      Decor_Sway_39: 660868178964890707
+      Decor_Sway_4: 7879716518494805507
+      Decor_Sway_40: -4540839144801076835
+      Decor_Sway_41: -2904916350297509995
+      Decor_Sway_42: 2566510995446081759
+      Decor_Sway_43: 591436544320801402
+      Decor_Sway_44: 8703182609739785120
+      Decor_Sway_45: -7680969672586867334
+      Decor_Sway_46: 3589503429149650234
+      Decor_Sway_47: -4215965047385777763
+      Decor_Sway_48: -2090704703402506307
+      Decor_Sway_49: 8719244776619439235
+      Decor_Sway_5: 1914599933995332692
+      Decor_Sway_50: 2944307594134649120
+      Decor_Sway_51: 6371778807578802207
+      Decor_Sway_52: 385127155888591930
+      Decor_Sway_53: -8566668654321973745
+      Decor_Sway_54: 8667541615970737468
+      Decor_Sway_55: 9032729041102843450
+      Decor_Sway_56: -6839927968862733240
+      Decor_Sway_57: 8163928443040977374
+      Decor_Sway_58: 2713433819491741554
+      Decor_Sway_59: -510297018090064315
+      Decor_Sway_6: 6986884716058481405
+      Decor_Sway_60: -2917126158111443209
+      Decor_Sway_61: 7745278726555401363
+      Decor_Sway_62: 3417075898072127937
+      Decor_Sway_63: -1123316519067991754
+      Decor_Sway_64: 9056453330658175556
+      Decor_Sway_65: 5504332250007464643
+      Decor_Sway_66: -1175691195607189001
+      Decor_Sway_67: 2918020404658580771
+      Decor_Sway_68: -7219302457684339742
+      Decor_Sway_69: -7423705875127652161
+      Decor_Sway_7: 8348780190609415078
+      Decor_Sway_70: 506726190730135446
+      Decor_Sway_71: -4186511424572573794
+      Decor_Sway_72: 4410277233564808387
+      Decor_Sway_73: -8512085823225134319
+      Decor_Sway_74: -572269586952883944
+      Decor_Sway_75: -1383219660776420733
+      Decor_Sway_76: 3346665717507669447
+      Decor_Sway_77: -5015812588263528662
+      Decor_Sway_78: 7272502200779145625
+      Decor_Sway_79: -4572749895003871489
+      Decor_Sway_8: 4907270030287074069
+      Decor_Sway_80: -4239216469844466313
+      Decor_Sway_81: -3052663380364979473
+      Decor_Sway_82: 1829987439278548043
+      Decor_Sway_83: -7329768968240464595
+      Decor_Sway_84: 5760922864682248688
+      Decor_Sway_85: -6633757887774089560
+      Decor_Sway_86: 8375117944164699666
+      Decor_Sway_87: -6249754560463638738
+      Decor_Sway_88: 6377114679332749793
+      Decor_Sway_89: 1465794679273925569
+      Decor_Sway_9: 1457747813381271321
+      Decor_Sway_90: 769792719817798130
+      Decor_Sway_91: -5965224507655933342
+      Decor_Sway_92: -9096993445619438131
+      Decor_Sway_93: -910274901127876637
+      Decor_Sway_94: -4214778998153366073
+      Decor_Sway_95: 3181961150700852618
+      Decor_Sway_96: 3157935070868068686
+      Decor_Sway_97: -6974882212031145006
+      Decor_Sway_98: -4930431711157357695
+      Decor_Sway_99: 3464205567807411046
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

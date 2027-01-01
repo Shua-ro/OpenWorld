@@ -75,6 +75,7 @@ public class PlayerMovement : MonoBehaviour
     float attackBufferTimer, dashBufferTimer;
     Vector2 lastSpot;
     float walked;            // since the last footstep
+    UnityEngine.Tilemaps.Tilemap paths; // the meadow's paths, for the colour of the dust
     int dashesUsed;          // since the dash last recharged (Twin Dash allows two)
     bool cutting;            // Cutting Dash is running
     Vector2 cutFrom;
@@ -207,6 +208,17 @@ public class PlayerMovement : MonoBehaviour
         if (walked < stepLength) return;
         walked -= stepLength;
         Sfx.Play(Zones.StepSound);
+        PixelFx.Dust((Vector2)transform.position + Vector2.down * PlantSway.HeroFeetDown, moveInput, Ground());
+    }
+
+    // What his feet throw up: stone where the step sounds like stone, earth on the meadow's paths, else grass.
+    Color32[] Ground()
+    {
+        if (Zones.StepSound == Sound.StepStone) return PixelFx.Stone;
+        if (paths == null) paths = GameObject.Find("GroundDetail")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
+        if (paths == null) return PixelFx.Grass;
+        var tile = paths.GetTile(paths.WorldToCell((Vector2)transform.position + Vector2.down * PlantSway.HeroFeetDown));
+        return tile != null && tile is not EdgeTile ? PixelFx.Earth : PixelFx.Grass;
     }
 
     // ----------------------------------------------------------------- input

@@ -2,6 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Damages and knocks back the player while they touch this attack box, once per cooldown. The numbers are in its EnemyData.
+/// A slime doesn't push him: it bounces off him, and the screen jolts.
 /// </summary>
 public class EnemyTouch : MonoBehaviour
 {
@@ -53,6 +54,12 @@ public class EnemyTouch : MonoBehaviour
         if (direction.sqrMagnitude < 0.0001f)
             direction = Vector2.down;
 
+        if (enemy.TryGetComponent(out SlimeLife _) && enemy.TryGetComponent(out HitFeedback body))
+        {
+            body.Recoil(other.transform.position);
+            CameraFollow.Nudge(direction.normalized);
+            return;
+        }
         movement.ApplyKnockback(direction.normalized * enemy.data.knockback);
     }
 
