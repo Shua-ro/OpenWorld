@@ -1,6 +1,6 @@
 # Elda's close-up portraits (card 93): progress and what her faces show
 
-**State 2027-01-01, 16:45: no face is drawn yet.** Flow's daily quota for Nano Banana 3 (the model that drew the hero) was used up. Nothing was bought. The older models Nano Banana 2.1 and 2 Lite were offered but not tried. The build brief is written after the faces are approved.
+**State 2027-01-01, 16:50: the first four are drawn** (`First_Four.png`, sheet `source/Flow_1_...`), with the user's second Google account in Flow (project "Jan 01 - 16:45"), because the first one's daily quota was used up. The user was asked whether to draw the other 11. Redraw `commanding`: firmer brows, smaller mouth. Her eyes need a little more teal (`colours.json`).
 
 User: "create one for elda, ask the story director for her personality too be accurate". Design only: no Unity, no `Assets`.
 
@@ -38,6 +38,7 @@ Hat = black hat and teal jacket. Armour = ponytail with teal bow, steel collar.
 **Each needs its own mark at 48x48:** unimpressed = flat half-lids, symmetrical; armour_dry = one side up; armour_quiet = neutral, round eyes; cold = dark narrow eyes and shadow; commanding = raised chin and open mouth.
 
 ## For the build brief
+- **Close-ups are for the talk boxes only** (user, 2027-01-01: "we will use close up for dialogues but the old design like in the shop should stay"). Her picture in the shop window and on the Bonds page stays as it is, in both portrait settings. Both point straight at the old sprites (`Scenes/UI.unity`, `Resources/Affinity/Elda.asset`), not at `TalkFaces`: keep the old pictures, their names and their .meta, put the close-ups in a NEW file, never over an old one.
 - The Classic/New switch of card 90 already works per person: `TalkFaces.faces` is the new set, `classic` the old one, same names. `RefreshTalkFaces` in `Editor/EldaArtBuilder.cs` fills `classic` only from the hero's pictures, so hers must be added there and in `AllFaces`.
 - `Talks.FaceOf` only finds a name that is in the NEW set. Her 13 names that no line uses (`teasing`, `upset`, `shop_smile` ...) must stay in `faces` with their old picture, or they are lost in both settings.
 - The armour faces are cut by `Editor/RankBuilder.cs`, one file each.
