@@ -21,7 +21,7 @@ public static class Trade
         new("SwallowedIron", 50, 0),
     });
 
-    /// <summary>The armour shop. The Iron Sword is not for sale: it belongs to Old Gulper.</summary>
+    /// <summary>The armour shop. Swords are only bought here, and he puts elements on them (see Forging).</summary>
     public static readonly Merchant Bertram = new("Bertram", new Merchant.Price[]
     {
         new("Sword Level 1", 0, 10), // Rusty Sword
@@ -29,7 +29,8 @@ public static class Trade
         new("WornLeatherTrousers", 0, 90),
         new("WornLeatherVest", 0, 120),
         new("Sword Level 2", 0, 150), // Steel Sword
-    }, PaysForGear);
+        new("Sword Level 3", 0, 600), // Iron Sword
+    }, PaysForGear, forges: true);
 
     public static readonly Merchant[] All = { Elda, Bertram };
 
@@ -69,9 +70,11 @@ public class Merchant
     public readonly string name;
     public readonly Price[] prices;
     readonly Func<Item, int> paysFor;
+    public readonly bool forges; // his window has the Forge tab
 
     /// <param name="paysFor">What he gives, when that doesn't go by the item's name. Null = as in the prices.</param>
-    public Merchant(string name, Price[] prices, Func<Item, int> paysFor = null) => (this.name, this.prices, this.paysFor) = (name, prices, paysFor);
+    public Merchant(string name, Price[] prices, Func<Item, int> paysFor = null, bool forges = false) =>
+        (this.name, this.prices, this.paysFor, this.forges) = (name, prices, paysFor, forges);
 
     /// <summary>What he gives for one of these. 0 = he doesn't buy it.</summary>
     public int Pays(Item item) => PaysMore(PaysEverybody(item), Affinity.Prices(name).paysMore);

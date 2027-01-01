@@ -33,7 +33,7 @@ MonoBehaviour:
       onlyIn: 
     - item: ManaStoneEGrade
       chance: 100
-      count: 1
+      count: 2
       onlyIn: 
     - item: SwallowedIron
       chance: 100
@@ -44,12 +44,6 @@ MonoBehaviour:
       count: 1
       onlyIn: 
     stone: 0
-    gear: 100
-    rarity:
-      magic: 55
-      rare: 8
-    ownGrade: 1
-    grade: 2
     unique: GulpersTooth
     uniqueChance: 0.5
     uniqueBy: 200

@@ -56,7 +56,8 @@ Assets/_Project/Editor/ > Editor tools and builders, not in the game itself
 Assets/_Project/Editor/Tests/ > Automatic tests (Test Runner, Edit Mode)
 Assets/_Project/Prefabs/ > Prefabs: enemies, trees, nature
 Assets/_Project/Resources/Items/ > Item prefabs
-Assets/_Project/Resources/Places/ > One file per zone: name, loot grade, map position
+Assets/_Project/Resources/Places/ > One file per zone: name, map position
+Assets/_Project/Scripts/Items/Forging.cs > Forging: the smith puts fire, ice, wind or lightning on a sword for money (card 92)
 Assets/_Project/Resources/Sounds/ > Sound files the game plays by name
 Assets/_Project/Scenes/ > Unity scenes. Never read as text, use the Unity command line
 Assets/_Project/Art/ > Pictures: characters, enemies, items, tiles, UI, world

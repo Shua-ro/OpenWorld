@@ -73,7 +73,7 @@ public static class RankDungeonBuilder
         var place = AssetDatabase.LoadAssetAtPath<PlaceData>(PlacePath);
         bool fresh = place == null;
         if (fresh) place = ScriptableObject.CreateInstance<PlaceData>();
-        (place.label, place.lootGrade, place.stoneFloor, place.offMap) = ("E Rank Gate", Grade.E, true, true);
+        (place.label, place.stoneFloor, place.offMap) = ("E Rank Gate", true, true);
         if (fresh) AssetDatabase.CreateAsset(place, PlacePath);
         else EditorUtility.SetDirty(place);
     }

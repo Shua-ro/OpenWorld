@@ -20,6 +20,8 @@ public class SlotGridView
     readonly GameObject[] hints;
     readonly Image[] rarityFrames; // made when first needed
     readonly Transform[] slotTransforms;
+    readonly Image[] signs; // the element of a sword, made when first needed
+    static Sprite[] signSprites;
 
     // Which item each slot on screen shows, so tooltips can ask "what is under the mouse?".
     static readonly Dictionary<Transform, Item> shown = new Dictionary<Transform, Item>();
@@ -48,6 +50,7 @@ public class SlotGridView
         hints = new GameObject[slots.Count];
         rarityFrames = new Image[slots.Count];
         slotTransforms = new Transform[slots.Count];
+        signs = new Image[slots.Count];
 
         for (int i = 0; i < slots.Count; i++)
         {
@@ -124,9 +127,37 @@ public class SlotGridView
 
         RarityLook.Frame(ref rarityFrames[index], icon, hasItem ? item.Rarity : Rarity.Common);
 
+        ShowSign(index, item);
+
         TMP_Text text = countTexts[index];
         if (text != null)
             text.text = hasItem && !item.IsGear && !item.isTome && count >= 1 ? count.ToString() : "";
+    }
+
+    // Fire, ice, wind or lightning: its sign, top left. The pictures are the tooltip's.
+    void ShowSign(int index, Item item)
+    {
+        int which = item != null && item.equipSlot == EquipSlot.Weapon ? (int)item.Element - 1 : -1;
+        if (which >= 0 && (signSprites == null || signSprites.Length == 0 || signSprites[0] == null))
+        {
+            var tooltip = UnityEngine.Object.FindAnyObjectByType<ItemTooltip>(FindObjectsInactive.Include);
+            signSprites = tooltip != null ? tooltip.elementIcons : null;
+        }
+        bool on = which >= 0 && signSprites != null && which < signSprites.Length && icons[index] != null;
+        if (signs[index] == null)
+        {
+            if (!on) return;
+            var made = new GameObject("slot_element", typeof(RectTransform), typeof(Image));
+            var rect = (RectTransform)made.transform;
+            rect.SetParent(icons[index].transform.parent, false);
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = new Vector2(2f, -2f);
+            rect.sizeDelta = new Vector2(12f, 12f);
+            signs[index] = made.GetComponent<Image>();
+            signs[index].raycastTarget = false;
+        }
+        signs[index].enabled = on;
+        if (on) signs[index].sprite = signSprites[which];
     }
 
     public void Refresh(ItemSlots model, int index) => Refresh(index, model.GetItem(index), model.GetCount(index));

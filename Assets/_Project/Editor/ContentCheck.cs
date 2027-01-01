@@ -81,7 +81,7 @@ public static class ContentCheck
             if (data.dropsNothing) continue;
 
             LootTable loot = data.loot;
-            if (loot.items.Length == 0 && loot.stone <= 0f && loot.gear <= 0f) wrong(at + "its loot is empty. Meant so? Tick Drops Nothing", data);
+            if (loot.items.Length == 0 && loot.stone <= 0f) wrong(at + "its loot is empty. Meant so? Tick Drops Nothing", data);
             foreach (var drop in loot.items)
             {
                 if (ItemLookup.FindItem(drop.item) == null) wrong(at + $"there is no item '{drop.item}'", data);
@@ -91,7 +91,6 @@ public static class ContentCheck
             if (!data.isBoss)
                 foreach (var place in WorldPlaces.Files)
                     if (loot.EmptyIn(place.Scene) < LootRules.Nothing - 0.01f) wrong(at + $"drops something too often in '{place.Scene}': {LootRules.Nothing}% of kills must give nothing, and its own chances leave only {loot.EmptyIn(place.Scene):0.0}%", data);
-            if (loot.gear > 0f && loot.ownGrade && ItemLookup.GearOf(loot.grade).Count == 0) wrong(at + "there is no gear of grade " + loot.grade, data);
             if (loot.HasUnique && ItemLookup.FindItem(loot.unique) is not { Rarity: Rarity.Unique }) wrong(at + $"there is no Unique '{loot.unique}'", data);
         }
         foreach (var (grade, _) in LootRules.Stones)
@@ -111,7 +110,6 @@ public static class ContentCheck
             if (!scenes.TryGetValue(place.Scene, out string text)) { wrong(at + "there is no scene of this name in the build's scene list", place); continue; }
             if (string.IsNullOrWhiteSpace(place.label)) wrong(at + "no Label (its name for the player)", place);
             if (!text.Contains("m_TagString: RespawnPoint")) wrong(at + "its scene has no SpawnPoint (tag RespawnPoint)", place);
-            if (ItemLookup.GearOf(place.lootGrade).Count == 0) wrong(at + "there is no gear of its Loot Grade " + place.lootGrade, place);
             if (place.isRoom || place.offMap) continue;
             if (place.picture == null) wrong(at + "no Picture for the map", place);
             if (string.IsNullOrEmpty(place.altar) || !Regex.IsMatch(text, @"(m_Name|value): " + Regex.Escape(place.altar) + @"\r?\n")) wrong(at + $"its scene has no altar '{place.altar}'", place);

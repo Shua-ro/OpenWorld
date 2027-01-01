@@ -9,8 +9,6 @@ public class PlaceData : ScriptableObject
 {
     [Tooltip("What the player calls it: on the map and on the save slots.")]
     public string label;
-    [Tooltip("Grade of the gear ordinary enemies drop here.")]
-    public Grade lootGrade;
     [Tooltip("Stone floor: the hero's steps sound like it. Off = grass.")]
     public bool stoneFloor;
     [Tooltip("A room inside a place (a shop): it isn't on the map, and the rest below doesn't count.")]

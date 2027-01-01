@@ -165,7 +165,7 @@ public static class Crafting
     }
 
     // At once: quitting right after can't bring back the stones or the old item.
-    static void SaveNow()
+    internal static void SaveNow()
     {
         SaveGame save = SaveGame.Instance;
         if (save != null && !save.Save()) save.Soon();

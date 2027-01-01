@@ -79,7 +79,8 @@ public static partial class InventoryUIBuilder
         var offered = Grid("Offer", screen, 22, 156, 6, 4); // the same places: only one of the two is shown
         for (int i = 0; i < 24; i++) OfferSlot(Slot("Slot" + i, offered, 0, 0, null));
         view.offered = offered;
-        view.tabs = Tabs(screen, ("Buy", 126f, 58f), ("Sell", 188f, 58f));
+        view.tabs = Tabs(screen, ("Buy", 125f, 35f), ("Sell", 163f, 38f), ("Forge", 204f, 44f));
+        ForgeLeft(view, screen);
 
         // ---- his
         Img("BagWindow", screen, "Panel", 378, 128, 254, 190, true);
@@ -118,6 +119,9 @@ public static partial class InventoryUIBuilder
         view.total = CraftText("Total", controls, 0, 141, 110, Ink, TextAlignmentOptions.Center);
         view.confirm = Flat("Confirm", controls, 10, 157, 90, Gold, GoldEdge, Ink, "Sell");
 
+        ForgeMiddle(view, deal);
+        view.equipment = Find<EquipmentManager>(window.gameObject.scene);
+
         var hint = Group("Hint", deal);
         view.hint = hint.gameObject;
         view.hintText = Label("Text", hint, "", 0, 24, 110, 84, SmallText, Ink, TextAlignmentOptions.Center);
@@ -131,6 +135,55 @@ public static partial class InventoryUIBuilder
         question.gameObject.SetActive(false);
 
         panel.gameObject.SetActive(false);
+    }
+
+    // Bertram's Forge tab, left: the sword and the four elements. Places from Tools/Redesign/Sword_Forge/BRIEF.md.
+    static void ForgeLeft(TradeWindow view, RectTransform screen)
+    {
+        var left = Group("Forge", screen);
+        view.forgeLeft = left.gameObject;
+        view.forgeSword = Slot("Sword", left, 22, 157, null);
+        view.forgeName = CraftText("Name", left, 66, 163, 190, Ink);
+        view.forgeDamage = CraftText("Damage", left, 66, 177, 190, CraftSoft);
+        view.elements = new CraftScreen.FlatButton[Elements.Length];
+        view.elementLines = new TMP_Text[Elements.Length];
+        for (int i = 0; i < Elements.Length; i++)
+        {
+            var row = Flat(Elements[i], left, 22, 200 + i * 27, 226, Quiet, QuietStrip, RarityLook.OnPaper((Element)(i + 1)), Elements[i],
+                           TextAlignmentOptions.Left, height: 25);
+            var edge = (RectTransform)row.button.transform;
+            row.text.rectTransform.anchoredPosition += new Vector2(27, 0);
+            row.text.rectTransform.sizeDelta = new Vector2(62, row.text.rectTransform.sizeDelta.y);
+            Img("Sign", edge, "Elements/Element_" + Elements[i], 5, 4, 16, 16, false).GetComponent<Image>().raycastTarget = false;
+            view.elements[i] = row;
+            view.elementLines[i] = CraftText("Line", edge, 90, 6, 130, Ink);
+        }
+        left.gameObject.SetActive(false);
+    }
+
+    // The middle box of the Forge tab: what comes out, what it costs, and the question before it.
+    static void ForgeMiddle(TradeWindow view, RectTransform deal)
+    {
+        var made = Group("Forged", deal);
+        view.forgeDeal = made.gameObject;
+        view.forgeResult = Slot("Result", made, 37, 8, null);
+        view.resultName = CraftText("Name", made, 0, 49, 110, Ink, TextAlignmentOptions.Center);
+        view.resultDamage = CraftText("Damage", made, 0, 63, 110, Ink, TextAlignmentOptions.Center);
+        view.resultKeeps = CraftText("Keeps", made, 0, 77, 110, CraftSoft, TextAlignmentOptions.Center);
+        view.costs = CraftText("Costs", made, 0, 97, 110, Ink, TextAlignmentOptions.Center);
+        view.price = CraftText("Price", made, 0, 112, 110, Ink, TextAlignmentOptions.Center);
+        view.why = Label("Why", made, "", 5, 128, 100, 28, SmallText, CraftRed, TextAlignmentOptions.Bottom);
+        view.why.textWrappingMode = TextWrappingModes.Normal;
+        view.forge = Flat("Forge", made, 10, 157, 90, Gold, GoldEdge, Ink, "Forge");
+
+        // "No" lies where "Forge" was: a fast second click changes nothing.
+        var ask = Group("ForgeAsk", deal);
+        view.forgeAsk = ask.gameObject;
+        view.askText = Label("Text", ask, "", 0, 36, 110, 84, SmallText, Ink, TextAlignmentOptions.Center);
+        view.yes = Flat("Yes", ask, 10, 129, 90, Gold, GoldEdge, Ink, "Yes").button;
+        view.no = Flat("No", ask, 10, 157, 90, Quiet, QuietStrip, Ink, "No").button;
+        made.gameObject.SetActive(false);
+        ask.gameObject.SetActive(false);
     }
 
     /// <summary>One more tab at a merchant: one more row in the call.</summary>

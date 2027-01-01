@@ -18,18 +18,18 @@ public static class SkeletonBuilder
     static void Build()
     {
         Sprite[] arrow = Cut("Skeleton_Arrow", 1, 1, 22, 7, new Vector2(0.5f, 0.5f), 32), fire = Cut("Skeleton_Burst", 5, 1, 56, 56, new Vector2(0.5f, 0.25f), 32);
-        warrior = Make("Warrior", 96, 20f, new Vector2(0.75f, 0.9f), 300f, 15, 22f, 1.2f, 3f, 1.5f, 50f, 6f, f =>
+        warrior = Make("Warrior", 96, 20f, new Vector2(0.75f, 0.9f), 300f, 15, 22f, 1.2f, 3f, 1.5f, 50f, f =>
             (f.way, f.reach, f.windUp, f.strike) = (SkeletonFight.Way.Swing, 1f, 0.45f, 0.35f));
-        archer = Make("Archer", 96, 20f, new Vector2(0.75f, 0.9f), 200f, 22, 40f, 1.6f, 2f, 1.3f, 50f, 8f, f =>
+        archer = Make("Archer", 96, 20f, new Vector2(0.75f, 0.9f), 200f, 22, 40f, 1.6f, 2f, 1.3f, 50f, f =>
             (f.way, f.reach, f.keepAway, f.windUp, f.strike, f.shot) = (SkeletonFight.Way.Arrow, 6.5f, 2.5f, 0.9f, 0.4f, arrow));
-        mage = Make("Mage", 96, 20f, new Vector2(0.75f, 0.9f), 180f, 30, 60f, 2.2f, 2f, 1f, 60f, 8f, f =>
+        mage = Make("Mage", 96, 20f, new Vector2(0.75f, 0.9f), 180f, 30, 60f, 2.2f, 2f, 1f, 60f, f =>
             (f.way, f.reach, f.keepAway, f.windUp, f.strike, f.shot, f.area) = (SkeletonFight.Way.Fire, 7f, 3f, 1.1f, 0.5f, fire, new Vector2(0.7f, 0.45f)));
         // Every ordinary enemy gives nothing in 20% of its kills (LootRules.Nothing), so its stone can't be certain.
-        giant = Make("Giant", 144, 24f, new Vector2(1.35f, 1.125f), 900f, 60, 70f, 1.5f, 11f, 0.8f, 75f, 15f, f =>
+        giant = Make("Giant", 144, 24f, new Vector2(1.35f, 1.125f), 900f, 60, 70f, 1.5f, 11f, 0.8f, 75f, f =>
             (f.way, f.reach, f.windUp, f.strike, f.area, f.stepTime) = (SkeletonFight.Way.Slam, 1.5f, 0.95f, 0.6f, new Vector2(1.1f, 0.75f), 0.22f));
     }
 
-    static GameObject Make(string kind, int cell, float feet, Vector2 body, float life, int exp, float damage, float every, float push, float speed, float stone, float gear, System.Action<SkeletonFight> fight)
+    static GameObject Make(string kind, int cell, float feet, Vector2 body, float life, int exp, float damage, float every, float push, float speed, float stone, System.Action<SkeletonFight> fight)
     {
         string path = Prefabs + "skeleton_" + kind.ToLowerInvariant();
         var data = AssetDatabase.LoadAssetAtPath<EnemyData>(path + ".asset");
@@ -39,8 +39,7 @@ public static class SkeletonBuilder
             data.notes = "Touch Damage is its attack, Touch Every the pause after one (SkeletonFight).";
             (data.life, data.exp, data.touchDamage, data.touchEvery, data.knockback, data.walkSpeed) = (life, exp, damage, every, push, speed);
             data.level = 8;
-            (data.loot.stone, data.loot.gear) = (stone, gear);
-            data.loot.rarity = AssetDatabase.LoadAssetAtPath<EnemyData>(Prefabs + "slime.asset").loot.rarity;
+            data.loot.stone = stone;
             AssetDatabase.CreateAsset(data, path + ".asset");
         }
 

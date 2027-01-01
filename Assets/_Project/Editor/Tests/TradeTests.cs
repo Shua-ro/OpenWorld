@@ -229,7 +229,7 @@ public class TradeTests
     [Test]
     public void BertramsWaresAndPrices()
     {
-        var decided = new (string label, int asks)[] { ("Rusty Sword", 10), ("Worn Leather Cap", 60), ("Worn Leather Trousers", 90), ("Worn Leather Vest", 120), ("Steel Sword", 150) };
+        var decided = new (string label, int asks)[] { ("Rusty Sword", 10), ("Worn Leather Cap", 60), ("Worn Leather Trousers", 90), ("Worn Leather Vest", 120), ("Steel Sword", 150), ("Iron Sword", 600) };
         var wares = Trade.Bertram.Wares();
         Assert.AreEqual(decided.Length, wares.Count);
         for (int i = 0; i < decided.Length; i++)
@@ -280,6 +280,5 @@ public class TradeTests
         Assert.IsFalse(Trade.Bertram.Buy(rusty, 2, bag), "no room");
         Assert.IsTrue(bag.IsEmpty(2));
         Assert.AreEqual(1000, Money.Amount);
-        Assert.IsFalse(Trade.Bertram.Buy(ItemLookup.FindItem("Sword Level 3"), 1, bag), "the Iron Sword is not for sale");
     }
 }

@@ -8,13 +8,6 @@ using Random = UnityEngine.Random;
 /// <summary>The only place that rolls gear. The numbers are in <see cref="LootRules"/>.</summary>
 public static class Gear
 {
-    /// <summary>A new piece of gear with a random rarity. Anything that isn't gear comes back as it is.</summary>
-    public static Item Roll(Item from, LootRules.Odds odds)
-    {
-        float roll = Random.value * 100f;
-        return Roll(from, roll < odds.rare ? Rarity.Rare : roll < odds.rare + odds.magic ? Rarity.Magic : Rarity.Common);
-    }
-
     /// <summary>A new piece of gear of this rarity with random lines. Its element stays. Uniques are hand-made: their base always gives the same one.</summary>
     public static Item Roll(Item from, Rarity rarity)
     {
@@ -60,16 +53,6 @@ public static class Gear
         var rule = Rule(kind);
         var (min, max) = RangeOf(rule, strength);
         return new ItemLine { kind = kind, strength = strength, value = Random.Range(min, max + 1) };
-    }
-
-    /// <summary>A weapon as it drops: with a random element. Other gear comes back as it is.</summary>
-    public static Item RollElement(Item from)
-    {
-        if (from == null || from.equipSlot != EquipSlot.Weapon || from.Rarity == Rarity.Unique) return from;
-        float roll = Random.value * LootRules.WeaponElements.Sum(e => e.share);
-        foreach (var (element, share) in LootRules.WeaponElements)
-            if ((roll -= share) < 0f) return from.WithElement(element);
-        return from;
     }
 
     public static string RareName(EquipSlot slot) =>

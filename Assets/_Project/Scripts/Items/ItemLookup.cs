@@ -38,10 +38,6 @@ public static class ItemLookup
     /// <summary>The item on its prefab, shared by everyone who asks: gear needs Make or Gear.Roll. Null if there is no such item.</summary>
     public static Item FindItem(string itemName) => Find(itemName)?.item;
 
-    /// <summary>The bases of this grade that enemies can drop: weapons except Uniques, never armour (merchants will sell that) and never rings (a boss has his own, see BossRoom.gift). Shared, like FindItem.</summary>
-    public static List<Item> GearOf(Grade grade) =>
-        All.Select(p => p.item).Where(i => i.equipSlot == EquipSlot.Weapon && i.grade == grade && i.Rarity != Rarity.Unique && i.icon != null).ToList();
-
     /// <summary>An item from a save file or from the ground: gear is its own copy with what it had rolled.
     /// Nothing rolled (also in old saves) = Common and physical. Null if there is no such item.</summary>
     public static Item Make(string itemName, SaveData.Roll roll)

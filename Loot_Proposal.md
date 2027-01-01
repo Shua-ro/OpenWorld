@@ -3,6 +3,8 @@
 Approved 2026-12-23. Parts 1 and 2 of the build order are built (picture of part 2: `Loot_Drops_Board.png`); the numbers are in `Assets/_Project/Scripts/Items/LootRules.cs`. Picture: `Loot_Board.png`. Run counts come from a simulation, not from play testing.
 One run = 6 dungeon slimes + Old Gulper.
 
+**Changed 2027-01-01 (card 92):** no enemy drops a sword. Swords are bought from Bertram (Rusty, Steel, Iron) or are fixed rewards, Magic and Rare come only from crafting, and Bertram forges an element on a sword for money (F Rank 1 silver, E 2 silver 50 bronze, D 6 silver). See `Tools/Redesign/Sword_Forge/BRIEF.md`.
+
 ## The idea
 - **Grade (F to S)** = how strong the base item is. The zone decides it: forest F, dungeon slimes E, Old Gulper D.
 - **Rarity** = how many random lines it has: Common 0, Magic 1 to 2, Rare 3 (4 later), Unique = hand-made with its own rule.
@@ -14,9 +16,9 @@ One run = 6 dungeon slimes + Old Gulper.
 |---|---|
 | Slime: mana stone | 50% (F 93, E 6.5, D 0.5) |
 | Slime: Slime Core | 6% |
-| Slime: gear | 6% (Common 78, Magic 20.5, Rare 1.5) |
-| Boss, every win | 3 F, 1 E, 1 Swallowed Iron, D stone 12% |
-| Boss gear, every win | Unique 0.5% (certain after 200 wins without it), otherwise Rare 8%, Magic 55%, Common 37% |
+| Old Gulper, every win | 3 F, 2 E, 1 Swallowed Iron, D stone 12% |
+| Old Gulper's Unique | 0.5% (certain after 200 wins without it) |
+| Necromancer, every win | 2 F, 1 E |
 | Strength of each line | Weak 70%, Good 25%, Perfect 5% |
 
 Lines in version 1: damage, attack speed, crit chance, life. One of each kind per item.
@@ -43,12 +45,8 @@ The first boss win still gives Sword Level 3. A win on the very first try always
 ## How long it takes
 | Goal | Half of players by | 90% by |
 |---|---|---|
-| Rare sword with damage and life, crafted | run 4 | run 12 |
-| The same, waiting for a drop only | run 15 | run 53 |
-| First Rare that simply drops | run 8 | run 28 |
-| Both rolls Good or better | run 26 | run 96 |
-| Gulper's Tooth | run 34 | run 40 (guaranteed) |
-| Both rolls Perfect | about run 1,000 | 3,000 or more |
+| A bought Iron Sword made Rare with damage and life | run 9 | run 23 |
+| Gulper's Tooth | run 136 | run 200 (guaranteed) |
 
 ## Gulper's Tooth (Unique)
 Damage 38. Every 5th hit bursts in slime for double damage. "He never chewed."

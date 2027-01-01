@@ -50,11 +50,6 @@ public class GiveItemWindow : EditorWindow
 
         EditorGUILayout.Space();
         if (GUILayout.Button("Give")) Give(WithElement(chooseLines && from.IsGear ? Chosen(from) : Gear.Roll(from, rarity)));
-        if (GUILayout.Button("Give random gear (the chances of the enemy below)"))
-        {
-            var gear = names.Select(ItemLookup.FindItem).Where(i => i != null && i.IsGear && i.Rarity != Rarity.Unique && i.icon != null).ToList();
-            if (gear.Count > 0) Give(Gear.Roll(Gear.RollElement(gear[Random.Range(0, gear.Count)]), data.loot.rarity));
-        }
         EditorGUILayout.LabelField(given, EditorStyles.wordWrappedLabel);
 
         EditorGUILayout.Space();

@@ -30,16 +30,10 @@ MonoBehaviour:
       count: 2
       onlyIn: 
     - item: ManaStoneEGrade
-      chance: 60
+      chance: 100
       count: 1
       onlyIn: 
     stone: 0
-    gear: 100
-    rarity:
-      magic: 40
-      rare: 0
-    ownGrade: 0
-    grade: 0
     unique: 
     uniqueChance: 0
     uniqueBy: 0

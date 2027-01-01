@@ -22,16 +22,10 @@ public static class LootSimulation
         Kills(text, "Old Gulper (the rule that makes the Tooth certain left out)", OldGulper, "DGrade", kills);
 
         var lines = new List<ItemLine>();
-        Item sword = ItemLookup.GearOf(Grade.D)[0];
+        Item sword = ItemLookup.FindItem("Sword Level 3");
         for (int i = 0; i < kills; i++) lines.AddRange(Gear.Roll(sword, Rarity.Rare).Lines);
         text.AppendLine("Lines: " + string.Join(", ", lines.GroupBy(l => l.strength).OrderBy(g => g.Key).Select(g => $"{g.Key} {100f * g.Count() / lines.Count:0.0}%")));
 
-        var elements = new List<Element>();
-        for (int i = 0; i < kills; i++) elements.Add(Gear.RollElement(sword).Element);
-        text.AppendLine("Weapon elements: " + string.Join(", ", elements.GroupBy(e => e).OrderBy(g => g.Key).Select(g => $"{g.Key} {100f * g.Count() / kills:0.0}%")));
-
-        Runs(text, "First Rare that drops", players, i => i.Rarity == Rarity.Rare);
-        Runs(text, "Rare sword with damage and life", players, i => i.Rarity == Rarity.Rare && Wanted(i) == 2);
         Crafted(text, players);
         Runs(text, "Gulper's Tooth", players, i => i.Rarity == Rarity.Unique);
         return text.ToString();
@@ -77,8 +71,8 @@ public static class LootSimulation
 
     static int Wanted(Item item) => item.Lines.Count(l => l.kind == LineKind.Damage || l.kind == LineKind.Life);
 
-    /// <summary>A player who uses every stone for this goal: rerolls a Rare with E (4 each); without one, makes a Magic (F),
-    /// rerolls that (E) once there is a D to raise it with, and breaks down all other gear.</summary>
+    /// <summary>A player who buys an Iron Sword and uses every stone on it: makes it Magic (F), rerolls that (E) once there is a D to
+    /// raise it with, then rerolls the Rare (E).</summary>
     static void Crafted(StringBuilder text, int players)
     {
         Item f = ItemLookup.FindItem(ManaStones.NameOf(Grade.F)), e = ItemLookup.FindItem(ManaStones.NameOf(Grade.E)), d = ItemLookup.FindItem(ManaStones.NameOf(Grade.D));
@@ -87,15 +81,7 @@ public static class LootSimulation
         for (int p = 0; p < players; p++)
         {
             var have = new Dictionary<string, int> { [f.itemName] = 0, [e.itemName] = 0, [d.itemName] = 0 };
-            Item best = null;
-            void Keep(Item item)
-            {
-                if (item.Rarity == Rarity.Unique) return;
-                Item worse = item;
-                if (best == null || item.Rarity > best.Rarity || (item.Rarity == best.Rarity && Wanted(item) > Wanted(best))) { worse = best; best = item; }
-                Item stone = worse != null ? Crafting.BreaksInto(worse, out _) : null;
-                if (stone != null) have[stone.itemName]++;
-            }
+            Item best = Gear.Roll(ItemLookup.FindItem("Sword Level 3"), Rarity.Common);
             bool Use(Item stone)
             {
                 var plan = Crafting.PlanFor(best, stone, have[stone.itemName]);
@@ -105,16 +91,14 @@ public static class LootSimulation
                 return true;
             }
 
-            bool Done() => best != null && best.Rarity == Rarity.Rare && Wanted(best) == 2;
+            bool Done() => best.Rarity == Rarity.Rare && Wanted(best) == 2;
             while (!Done())
             {
                 runs[p]++;
                 var found = Enumerable.Range(0, 6).SelectMany(_ => Loot.Roll(slime, "DGrade")).Concat(Loot.Roll(gulper, "DGrade", boss: true));
                 foreach (var one in found)
-                    if (one.item.IsGear) Keep(one.item);
-                    else if (have.ContainsKey(one.item.itemName)) have[one.item.itemName] += one.count;
+                    if (have.ContainsKey(one.item.itemName)) have[one.item.itemName] += one.count;
 
-                if (best == null) continue;
                 if (best.Rarity == Rarity.Common) Use(f);
                 if (best.Rarity == Rarity.Magic && have[d.itemName] > 0)
                 {
@@ -124,7 +108,7 @@ public static class LootSimulation
                 while (best.Rarity == Rarity.Rare && !Done() && Use(e)) { }
             }
         }
-        Print(text, "The same, with crafting", runs);
+        Print(text, "A bought Iron Sword made Rare with damage and life", runs);
     }
 
     static void Print(StringBuilder text, string goal, int[] runs)

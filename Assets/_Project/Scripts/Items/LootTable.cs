@@ -21,14 +21,7 @@ public class LootTable
     [Tooltip("One mana stone, of a grade picked from LootRules.Stones.")]
     public float stone;
 
-    [Header("One piece of gear")]
-    public float gear;
-    public LootRules.Odds rarity;
-    [Tooltip("On: gear of the grade below. Off: of the place's grade.")]
-    public bool ownGrade;
-    public Grade grade;
-
-    [Header("A Unique instead of the gear")]
+    [Header("A Unique")]
     [Tooltip("Its Item Name. Empty = none.")]
     public string unique;
     public float uniqueChance;
@@ -43,11 +36,10 @@ public class LootTable
     public float EmptyIn(string zone)
     {
         static float Not(float percent) => 1f - Mathf.Clamp01(percent / 100f);
-        float empty = 100f * Not(stone) * Not(gear) * (HasUnique ? Not(uniqueChance) : 1f);
+        float empty = 100f * Not(stone) * (HasUnique ? Not(uniqueChance) : 1f);
         foreach (var drop in items) empty *= Not(ChanceOf(drop, zone));
         return empty;
     }
 
     public bool HasUnique => !string.IsNullOrEmpty(unique);
-    public Grade GradeIn(string zone) => ownGrade ? grade : WorldPlaces.GradeOf(zone);
 }

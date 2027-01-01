@@ -27,9 +27,6 @@ public static class WorldPlaces
 
     public static string NameOf(string scene) => Find(scene)?.label ?? scene;
 
-    /// <summary>How good the gear of ordinary enemies is there.</summary>
-    public static Grade GradeOf(string scene) => Find(scene)?.lootGrade ?? Grade.F;
-
     static string Flag(string scene) => "Place_" + scene;
 
     public static bool IsFound(PlaceData place) => place.startsFound || StoryFlags.Has(Flag(place.Scene));

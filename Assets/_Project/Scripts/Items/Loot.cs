@@ -20,13 +20,6 @@ public static class Loot
         if (Chance(table.stone * (1f + stoneFind))) Add(Find(AnyStone()));
 
         if (table.HasUnique && (uniqueNow || Chance(table.uniqueChance))) Add(Gear.Roll(Find(table.unique), Rarity.Unique));
-        else if (Chance(table.gear))
-        {
-            Grade grade = table.GradeIn(zone);
-            List<Item> bases = ItemLookup.GearOf(grade);
-            if (bases.Count > 0) Add(Gear.Roll(Gear.RollElement(bases[Random.Range(0, bases.Count)]), table.rarity));
-            else Debug.LogError($"[Loot] There is no gear of grade {grade}.");
-        }
 
         // Nothing: an F stone instead, just often enough. All the chances above stay as they are.
         if (found.Count == 0 && Chance(boss ? 100f : FillChance(table, zone) * (1f + stoneFind))) Add(Find(ManaStones.NameOf(Grade.F)));

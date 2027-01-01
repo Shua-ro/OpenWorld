@@ -11,9 +11,6 @@ public static class LootRules
     public const float MagicSecondLine = 50f;
     public const int RareLines = 3;
 
-    /// <summary>Rarity of a piece of gear that drops. The rest is Common.</summary>
-    [System.Serializable] public struct Odds { public float magic, rare; }
-
     // ------------------------------------------------------------ what falls. What each enemy drops is in its EnemyData
 
     /// <summary>How often an ordinary enemy drops nothing at all, whatever its table and the place: <see cref="Loot"/> fills up with F stones
@@ -106,12 +103,8 @@ public static class LootRules
 
     // ------------------------------------------------------------ elements
 
-    // The element of a weapon that drops. Uniques have their own.
-    public static readonly (Element element, float share)[] WeaponElements =
-    {
-        (Element.Physical, 60f), (Element.Fire, 10f), (Element.Ice, 10f), (Element.Wind, 10f), (Element.Lightning, 10f),
-    };
-
+    // What the smith asks to put an element on a sword, by the sword's Rank, in bronze. 0 = not a Rank he can work.
+    public static int ForgeCost(Grade rank) => rank switch { Grade.F => 100, Grade.E => 250, Grade.D => 600, _ => 0 };
     // Names: "Fine Iron Sword" for Magic, two words such as "Grim Edge" for Rare.
     public const string MagicWord = "Fine";
     public static readonly string[] RareFirst = { "Grim", "Bitter", "Hollow", "Pale", "Ashen", "Cruel", "Silent", "Storm", "Dusk", "Iron" };

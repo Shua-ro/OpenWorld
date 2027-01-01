@@ -49,10 +49,22 @@ public class TradeWindow : MonoBehaviour
     public TMP_Text questionText;
     public Button sellIt, keepIt;
 
-    static readonly Color32 Ink = new(62, 46, 38, 255), Red = new(170, 60, 60, 255), Off = new(150, 136, 126, 255), Picked = new(232, 184, 88, 255),
+    [Header("Forge, only where the merchant forges")]
+    public EquipmentManager equipment;
+    public GameObject forgeLeft, forgeDeal, forgeAsk;
+    public Transform forgeSword, forgeResult;
+    public TMP_Text forgeName, forgeDamage;
+    [Tooltip("Fire, ice, wind, lightning")]
+    public CraftScreen.FlatButton[] elements;
+    public TMP_Text[] elementLines;
+    public TMP_Text resultName, resultDamage, resultKeeps, costs, price, why, askText;
+    public CraftScreen.FlatButton forge;
+    public Button yes, no;
+
+    static readonly Color32 Soft = new(112, 90, 78, 255), Ink = new(62, 46, 38, 255), Red = new(170, 60, 60, 255), Off = new(150, 136, 126, 255), Picked = new(232, 184, 88, 255),
         PriceColor = new(255, 216, 110, 255), GoldFace = new(228, 174, 81, 255), GoldStrip = new(184, 128, 52, 255), QuietFace = new(222, 204, 188, 255), QuietStrip = new(180, 160, 144, 255), OffFace = new(176, 160, 146, 255), OffStrip = new(150, 134, 122, 255), DeepRose = new(150, 60, 92, 255);
 
-    enum Tab { Buy, Sell }
+    enum Tab { Buy, Sell, Forge }
 
     Merchant merchant = Trade.Elda;
     List<Item> stock;
@@ -68,8 +80,17 @@ public class TradeWindow : MonoBehaviour
     Color noteColor;
     int openedFrame;
 
+    const float FlashTime = 0.25f;
+    SlotGridView swordView, resultView;
+    Item pickedSword; // clicked in the bag; null = the worn one
+    Item elementFor;  // the sword the chosen element was chosen for
+    Element element = Element.Fire;
+    float flashLeft;
+    bool forgeAsking;
+
     static ItemSlots Bag => InventoryManager.Instance.Slots;
     bool Buying => tab == Tab.Buy;
+    bool AtAnvil => tab == Tab.Forge;
     Item Chosen => Buying ? ware < 0 ? null : stock[ware] : unwanted != null ? unwanted : chosenPlace < 0 ? null : Bag.GetItem(chosenPlace);
 
     void Awake()
@@ -99,6 +120,16 @@ public class TradeWindow : MonoBehaviour
         all.button.onClick.AddListener(() => SetCount(Most));
         addAll.button.onClick.AddListener(AddAll);
         confirm.button.onClick.AddListener(Confirm);
+        swordView = new SlotGridView(new[] { forgeSword }, _ => PickSword(null));
+        resultView = new SlotGridView(new[] { forgeResult }, _ => { });
+        for (int i = 0; i < elements.Length; i++)
+        {
+            var to = (Element)(i + 1);
+            elements[i].button.onClick.AddListener(() => PickElement(to));
+        }
+        forge.button.onClick.AddListener(AskForge);
+        yes.onClick.AddListener(Forge);
+        no.onClick.AddListener(() => CancelQuestion());
         sellIt.onClick.AddListener(Deal);
         keepIt.onClick.AddListener(() => CancelQuestion());
         Bag.SlotChanged += _ => Draw();
@@ -113,7 +144,10 @@ public class TradeWindow : MonoBehaviour
         portrait.sprite = Array.Find(faces, f => f.merchant == who.name).portrait;
         plate.text = who.name.ToUpperInvariant();
         open = true;
-        asking = false;
+        asking = forgeAsking = false;
+        pickedSword = elementFor = null;
+        flashLeft = 0f;
+        TabsFor(who);
         openedFrame = Time.frameCount;
         ware = chosenPlace = -1;
         unwanted = null;
@@ -138,6 +172,13 @@ public class TradeWindow : MonoBehaviour
     /// <summary>Esc while it asks means "keep it": the Rare pieces leave the offer, and the window stays. False = it asks nothing.</summary>
     public bool CancelQuestion()
     {
+        if (forgeAsking)
+        {
+            forgeAsking = false;
+            Sfx.Play(Sound.Click);
+            Draw();
+            return true;
+        }
         if (!asking) return false;
         asking = false;
         offer.TakeOutRares();
@@ -162,13 +203,21 @@ public class TradeWindow : MonoBehaviour
     void Update()
     {
         if (open && Time.frameCount != openedFrame && GameInput.InteractPressed) Close();
+        if (flashLeft <= 0f) return;
+        flashLeft -= Mathf.Min(Time.unscaledDeltaTime, 0.05f); // the frame that saves may be a long one
+        ShowFlash();
     }
 
     void Show(Tab to)
     {
-        asking = false;
+        asking = forgeAsking = false;
         tab = to;
         unwanted = null;
+        if (to == Tab.Forge)
+        {
+            offer.Clear();
+            chosenPlace = -1;
+        }
         Sfx.Play(Sound.Click);
         Draw();
     }
@@ -197,6 +246,13 @@ public class TradeWindow : MonoBehaviour
     {
         asking = false;
         Item item = Bag.GetItem(index);
+        if (AtAnvil) // never sells here, Ctrl neither
+        {
+            if (item == null) return;
+            if (item.equipSlot == EquipSlot.Weapon) PickSword(item);
+            else Sfx.Play(Sound.Refused);
+            return;
+        }
         if (item == null) { Draw(); return; }
         tab = Tab.Sell;
         unwanted = null;
@@ -318,7 +374,8 @@ public class TradeWindow : MonoBehaviour
             tabs[i].strip.color = on ? GoldStrip : QuietStrip;
         }
         wares.gameObject.SetActive(Buying);
-        offered.gameObject.SetActive(!Buying);
+        offered.gameObject.SetActive(tab == Tab.Sell);
+        forgeLeft.SetActive(AtAnvil);
 
         for (int i = 0; i < wareSlots.Count; i++)
         {
@@ -344,13 +401,14 @@ public class TradeWindow : MonoBehaviour
         bagView.RefreshAll(Bag);
         for (int i = 0; i < bagSlots.Count; i++)
         {
-            bool faded = offer.Has(i) || merchant.Pays(Bag.GetItem(i)) <= 0;
+            Item held = Bag.GetItem(i);
+            bool faded = AtAnvil ? held == null || held.equipSlot != EquipSlot.Weapon : offer.Has(i) || merchant.Pays(held) <= 0;
             var tint = new Color(1f, 1f, 1f, faded ? 0.35f : 1f);
             var icon = bagSlots[i].Find("slot_icon");
             icon.GetComponent<Image>().color = tint;
             var frame = bagSlots[i].Find("slot_rarity"); // RarityLook makes it, and colours it anew on every refresh
             if (frame != null && faded) frame.GetComponent<Image>().color *= tint;
-            Mark(bagSlots[i], offer.Has(i));
+            Mark(bagSlots[i], AtAnvil ? held != null && held == Sword : offer.Has(i));
         }
         DrawDeal();
     }
@@ -374,6 +432,9 @@ public class TradeWindow : MonoBehaviour
     {
         Item item = Chosen;
         deal.SetActive(true);
+        forgeDeal.SetActive(AtAnvil);
+        forgeAsk.SetActive(AtAnvil && forgeAsking);
+        if (AtAnvil) { DrawForge(); return; }
         int price = item == null ? 0 : Buying ? merchant.Asks(item) : merchant.Pays(item), most = Most;
         bool shown = item != null && !asking;
         icon.transform.parent.gameObject.SetActive(shown);
@@ -450,6 +511,167 @@ public class TradeWindow : MonoBehaviour
         Look(confirm, can);
         confirm.face.color = can ? GoldFace : OffFace;
         confirm.strip.color = can ? GoldStrip : OffStrip;
+    }
+
+    // ------------------------------------------------------------ Forge: see Forging
+
+    // Where he forges there are three tabs, narrower than two.
+    void TabsFor(Merchant who)
+    {
+        tabs[(int)Tab.Forge].button.gameObject.SetActive(who.forges);
+        Resize(tabs[(int)Tab.Buy], who.forges ? 125f : 126f, who.forges ? 35f : 58f);
+        Resize(tabs[(int)Tab.Sell], who.forges ? 163f : 188f, who.forges ? 38f : 58f);
+    }
+
+    static void Resize(CraftScreen.FlatButton b, float x, float w)
+    {
+        var edge = (RectTransform)b.button.transform;
+        edge.anchoredPosition = new Vector2(x, edge.anchoredPosition.y);
+        edge.sizeDelta = new Vector2(w, edge.sizeDelta.y);
+        foreach (var (rect, by) in new[] { (b.face.rectTransform, 4f), (b.strip.rectTransform, 4f), (b.text.rectTransform, 0f) })
+            rect.sizeDelta = new Vector2(w - by, rect.sizeDelta.y);
+    }
+
+    Item Worn => equipment.GetEquipped(EquipSlot.Weapon);
+
+    /// <summary>The one on the anvil: the clicked one while he still has it, else the worn one. Null = no sword in hand or picked.</summary>
+    Item Sword => pickedSword != null && PlaceOf(pickedSword) >= 0 ? pickedSword : Worn;
+
+    static int PlaceOf(Item item)
+    {
+        for (int i = 0; i < Bag.Count; i++)
+            if (Bag.GetItem(i) == item) return i;
+        return -1;
+    }
+
+    void PickSword(Item sword)
+    {
+        pickedSword = sword;
+        forgeAsking = false;
+        Sfx.Play(Sound.Click);
+        Draw();
+    }
+
+    void PickElement(Element to)
+    {
+        element = to;
+        forgeAsking = false;
+        Sfx.Play(Sound.Click);
+        Draw();
+    }
+
+    float Matching(Item sword, Element of) => equipment.BonusWith(sword).Matching(of);
+
+    // A new sword on the anvil: the first element that has a line, else the first it hasn't got.
+    Element FirstFor(Item sword)
+    {
+        Element first = Element.Physical;
+        for (var e = Element.Fire; e <= Element.Lightning; e++)
+        {
+            if (e == sword.Element) continue;
+            if (Matching(sword, e) > 0f) return e;
+            if (first == Element.Physical) first = e;
+        }
+        return first;
+    }
+
+    static string DamageOf(Item sword, Element with)
+    {
+        var data = ItemLookup.FindWeaponData(sword.itemName);
+        int damage = data != null ? data.Total : 0;
+        return with == Element.Physical ? $"Damage {damage}, no element yet" : $"{with} damage {damage}";
+    }
+
+    void DrawForge()
+    {
+        icon.transform.parent.gameObject.SetActive(false);
+        foreach (var part in new Component[] { itemName, each, note })
+            part.gameObject.SetActive(false);
+        controls.SetActive(false);
+        question.SetActive(false);
+        if (heart != null) heart.SetActive(false);
+        MakeRoom(false);
+
+        Item sword = Sword;
+        if (sword != null && sword != elementFor) (elementFor, element) = (sword, FirstFor(sword));
+        swordView.Refresh(0, sword, 1);
+        forgeName.text = sword != null ? sword.Label : "";
+        forgeName.color = RarityLook.OnPaper(sword != null ? sword.Rarity : Rarity.Common);
+        forgeDamage.text = sword != null ? DamageOf(sword, sword.Element) : "";
+        for (int i = 0; i < elements.Length; i++)
+        {
+            var e = (Element)(i + 1);
+            bool on = sword != null && e == element;
+            elements[i].face.color = on ? GoldFace : QuietFace;
+            elements[i].strip.color = on ? GoldStrip : QuietStrip;
+            elements[i].button.interactable = sword != null;
+            int percent = sword != null ? Mathf.RoundToInt(Matching(sword, e) * 100f) : 0;
+            elementLines[i].text = sword == null ? "" : percent > 0 ? $"+{percent}% line counts" : "no line for it";
+            elementLines[i].color = percent > 0 ? Ink : Soft;
+        }
+
+        hint.SetActive(sword == null);
+        if (sword == null) hintText.text = "Click a sword\nin your bag";
+        forgeDeal.SetActive(sword != null && !forgeAsking);
+        forgeAsk.SetActive(sword != null && forgeAsking);
+        if (sword == null) return;
+
+        Forging.Plan plan = Forging.PlanFor(sword, element);
+        bool other = sword.Rarity != Rarity.Unique && sword.Element != element;
+        resultView.Refresh(0, other ? sword.WithElement(element) : sword, 1);
+        resultName.text = sword.Label;
+        resultDamage.text = DamageOf(sword, other ? element : sword.Element);
+        resultDamage.color = RarityLook.OnPaper(other ? element : sword.Element);
+        resultKeeps.text = sword.Lines.Count > 0 ? "Its lines stay" : "";
+        bool priced = plan.price > 0 && other;
+        costs.text = priced ? "Costs" : "";
+        price.text = priced ? Money.Coins(plan.price) : "";
+        why.text = plan.why ?? "";
+        Look(forge, plan.Can);
+        forge.face.color = plan.Can ? GoldFace : OffFace;
+        forge.strip.color = plan.Can ? GoldStrip : OffStrip;
+        askText.text = sword.Element != Element.Physical ? $"Replace {sword.Element}\nwith {element}?" : $"No line for\n{element} yet.\nForge anyway?";
+        ShowFlash();
+    }
+
+    void AskForge()
+    {
+        Item sword = Sword;
+        if (!Forging.PlanFor(sword, element).Can) { Sfx.Play(Sound.Refused); return; }
+        if (sword.Element != Element.Physical || Matching(sword, element) <= 0f)
+        {
+            forgeAsking = true;
+            Sfx.Play(Sound.Click);
+            Draw();
+        }
+        else Forge();
+    }
+
+    void Forge()
+    {
+        forgeAsking = false;
+        Item sword = Sword;
+        bool worn = sword != null && sword == Worn;
+        int place = sword != null ? PlaceOf(sword) : -1;
+        Element to = element;
+        Item made = Forging.Forge(sword, to, put =>
+        {
+            if (worn) equipment.Replace(EquipSlot.Weapon, put);
+            else Bag.Set(place, put, 1);
+        });
+        if (made == null) { Sfx.Play(Sound.Refused); Draw(); return; }
+        pickedSword = worn ? null : made;
+        (elementFor, element) = (made, to);
+        flashLeft = FlashTime;
+        Sfx.Play(Sound.Learn);
+        Draw();
+    }
+
+    // The sign of the new element, big for a moment.
+    void ShowFlash()
+    {
+        Transform sign = forgeSword.Find("slot_element");
+        if (sign != null) sign.localScale = Vector3.one * (flashLeft > 0f ? 2f : 1f);
     }
 
     static void Look(CraftScreen.FlatButton b, bool on)
