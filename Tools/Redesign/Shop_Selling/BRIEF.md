@@ -51,6 +51,7 @@ Everything not listed stays as in `TradeWindowBuilder`.
 | Add all / Take all back | 10, 113, 90, 24 in the middle box | Quiet; only on Sell. `1` and `Max` are shown only on Buy |
 | Hint | 0, 24, 110, 84 in the middle box | SmallText, centred, 12 per line |
 
+- **Tab row:** build it from a list, so a merchant can have two or three tabs. Card 92 adds Forge at Bertram only, with narrower tabs there (Buy 125 wide 35, Sell 163 wide 38, Forge 204 wide 44). On Forge the bag never sells, and going there empties the offer. Card 92 builds that; keep `mock.py`, its pictures use it.
 - `Flat` is always 24 high: give it an optional height (face h - 4, strip at h - 4, text at h / 2 - 6).
 - **Offer place:** count top left in Cream (not for gear), money for all of it bottom right in `PriceColor`, silver above bronze as at the wares. The chosen one has the gold slot (`Picked`). The count needs a second text in the slot, "slot_held": 3, 2, 31, 15, top left, outlined like `slot_count`.
 - **Bag place in the offer:** gold slot (`Picked`), icon at 35%. Not wanted: normal slot, icon at 35%, as today. In both cases the rarity frame is at 35% too; today it stays bright.
