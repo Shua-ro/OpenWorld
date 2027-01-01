@@ -1,5 +1,7 @@
 # Style critic: does our art hold together? (card 87, 2027-01-01)
 
+**Direction B was picked on 2027-01-01.** The trial screen is in `trial/` (`trial/README.md`).
+
 Looked at: real game screenshots of 2026-12-24 to 2026-12-31, and the sprite files. Critique only, no new art. [M] = measured (`measure.py`), the rest is judgement. Not repeated here: light, pixel grid, motion (`../Pixel_Setup`, `../Palette`, `../Game_Feel`).
 
 ## Verdict

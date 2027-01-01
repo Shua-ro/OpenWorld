@@ -1,9 +1,0 @@
-{
-  "question": "Which style direction? (report: Tools/Redesign/Style_Critic/REPORT.md)",
-  "chat": "Style critic, card 87",
-  "options": [
-    {"label": "A: Ashford is the rule (small cost)"},
-    {"label": "B: Quiet world, drawn people (middle cost, one trial screen first)"},
-    {"label": "C: Ink and shadow (very large cost)"}
-  ]
-}

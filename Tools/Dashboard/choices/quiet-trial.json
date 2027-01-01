@@ -1,0 +1,9 @@
+{
+  "question": "Quiet world, trial screen at the south gate: how quiet?",
+  "chat": "Style critic, card 87",
+  "options": [
+    {"label": "Soft", "file": "Tools/Redesign/Style_Critic/trial/gate_soft.png"},
+    {"label": "Strong (recommended)", "file": "Tools/Redesign/Style_Critic/trial/gate_strong.png"},
+    {"label": "Not better than today: stop", "file": "Tools/Redesign/Style_Critic/trial/gate_today.png"}
+  ]
+}
