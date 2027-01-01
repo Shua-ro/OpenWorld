@@ -12,6 +12,8 @@ From the card: the clerk opens the map near Ashford, fog covers locked regions, 
 4. **The posted rank is sometimes wrong** (user, 2027-01-02: "Yes, sometimes"). About one gate in ten is one rank higher than posted. The details hold a hint, such as "Last party: 1 of 4 back" on an E gate. He learns the true rank inside. The posted rank decides whether he may enter; the true rank decides what it counts as, so an E gate that is really D counts towards the ten. A D gate that is really C counts too (suggested with this rule, not asked apart).
    Details shown: name, posted rank, state, enemies seen, last party, mana stones, what the Guild pays (suggested, no objection).
 5. **Entering is a short ride, then the gate** (user, 2027-01-02: "Short ride, then gate"). The map closes, he rides past for about three seconds (a key skips it), then he stands before the gate in the open, can use his bag, and walks in himself. Reuse the ride (`AshfordRide`) and the gate place (`AshfordGate`) of Rank Unconfirmed. "Not now" closes only the details: he is back on the map and the gate stays open.
+6. **A gate left before the boss is dead stays open and refills** (user, 2027-01-02: "Stays open, refills"). Enemies and boss are back on a new visit, opened chests stay open; a trip through his town portal is still the same visit.
+   Suggested with it, no objection: with the boss dead the gate is cleared, he can still loot, and it closes for good once he walks out; the Guild pays at the clerk's desk. Dying works as now (up at the start, or in the boss room if the boss did it) and the gate stays open.
 
 ## Already true in the game and the scripts
 
@@ -31,7 +33,7 @@ Ask them in the chat only, not on the dashboard (user, 2027-01-02: "just write i
 3. Answered
 4. Answered
 5. Answered
-6. What clearing, dying and leaving early do to a gate
+6. Answered
 7. What the fog hides, and what lifts it
 8. When the clerk gives the map (card 103), and whether it also opens anywhere else
 9. What belongs to card 81 (bounties, ranks) and not here
