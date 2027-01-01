@@ -10,7 +10,7 @@ public static class Talks
 {
     static readonly Dictionary<string, TalkParser.File> files = new();
     static readonly Dictionary<string, Dictionary<string, Sprite>> faces = new();
-    static readonly Dictionary<string, Dictionary<string, Sprite>> classics = new(), wides = new();
+    static readonly Dictionary<string, Dictionary<string, Sprite>> classics = new(), wides = new(), widesBefore = new();
     static readonly Dictionary<string, string> wideSince = new();
     static Dictionary<string, Person> people;
 
@@ -24,6 +24,7 @@ public static class Talks
         faces.Clear();
         classics.Clear();
         wides.Clear();
+        widesBefore.Clear();
         wideSince.Clear();
         people = null;
     }
@@ -119,15 +120,17 @@ public static class Talks
             faces[whose] = all = ByName(file == null ? null : file.faces);
             classics[whose] = ByName(file == null ? null : file.classic);
             wides[whose] = ByName(file == null ? null : file.wide);
+            widesBefore[whose] = ByName(file == null ? null : file.wideBefore);
             wideSince[whose] = file == null ? null : file.wideSince;
         }
         // A name must be in the new set; the classic set only takes its place.
         if (!all.TryGetValue(whose + "_" + name, out var face)) return null;
-        if (GameSettings.NewPortraits && wides[whose].Count > 0 && (string.IsNullOrEmpty(wideSince[whose]) || StoryFlags.Shown(wideSince[whose])))
+        var set = string.IsNullOrEmpty(wideSince[whose]) || StoryFlags.Shown(wideSince[whose]) ? wides[whose] : widesBefore[whose];
+        if (GameSettings.NewPortraits && set.Count > 0)
         {
-            if (wides[whose].TryGetValue(face.name, out var wide)) return wide;
-            // Not drawn wide: the nearest one, never the close-up (it would jump in size, and he would be back in his hoodie).
-            return wides[whose].TryGetValue(whose + "_" + (Nearest.TryGetValue(whose + "_" + name, out string near) ? near : whose == "Elda" ? "unimpressed" : whose == "Swordsman" ? "serious" : "calm"), out wide) ? wide : face;
+            if (set.TryGetValue(face.name, out var wide)) return wide;
+            // Not drawn wide: the nearest one, never the close-up (it would jump in size, and in the cape he would be back in his hoodie).
+            return set.TryGetValue(whose + "_" + (Nearest.TryGetValue(whose + "_" + name, out string near) ? near : whose == "Elda" ? "unimpressed" : whose == "Swordsman" ? "serious" : "calm"), out wide) ? wide : face;
         }
         return !GameSettings.NewPortraits && classics[whose].TryGetValue(face.name, out var old) ? old : face;
     }

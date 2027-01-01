@@ -70,3 +70,20 @@ MonoBehaviour:
   - {fileID: 451139201, guid: 7d21c0d221942fe4cadf6fa94c734c0e, type: 3}
   - {fileID: -832529815, guid: 7d21c0d221942fe4cadf6fa94c734c0e, type: 3}
   wideSince: AsInEarned_Dressed
+  wideBefore:
+  - {fileID: -398026483, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}
+  - {fileID: 1670833113, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}
+  - {fileID: 2037990564, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}
+  - {fileID: -382200246, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}
+  - {fileID: 1831758833, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}
+  - {fileID: -823663241, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}
+  - {fileID: 752082540, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}
+  - {fileID: -922238339, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}
+  - {fileID: -2048236168, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}
+  - {fileID: 1790069551, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}
+  - {fileID: -351285899, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}
+  - {fileID: -336326279, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}
+  - {fileID: 859637489, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}
+  - {fileID: -1093963489, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}
+  - {fileID: -881456959, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}
+  - {fileID: -1013010590, guid: 9821e978e566d2d49837b957f3b0aef2, type: 3}

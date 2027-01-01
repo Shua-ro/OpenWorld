@@ -61,6 +61,7 @@ Asked by the user (2027-01-02, through the Orchestrator): "we need a tweak on th
 - **The bodies are the originals** (`source/body_town/<body>.jpg`, 1024x1024), downloaded from Flow on 2027-01-02 with the user's yes. Final art. The look is the approved one, with cleaner edges.
 
 ## The hero in his hoodie (all 16 APPROVED by the user, 2027-01-02: "yes, all good")
+**In the game** since 2027-01-02 (`TalkFaces.wideBefore`; sheet `final/Swordsman_Hoodie_Wide_Faces.png` from `town_sheets.py`). Seen in Play: one plain face at the inn, `proud` with its stars. Not tested: the other faces in their own scenes, the change to the cape in the armour scene, subtitles with his face.
 User (2027-01-02, through the Orchestrator): "make him a wide hoodie version". For talks BEFORE the armour scene; after it his cape set stays (`../Hero_Cape/final/`).
 
 - `cut/hoodie/<name>.png`: 16 faces, 96x96, shown at 3 screen pixels. `Hoodie_All_16.png`: all. `Hoodie_In_The_Box.png`: in the talk box with Elda, Bram, Tilly and Bertram (lines made up). Made by `hoodie_wide.py`.

@@ -60,6 +60,17 @@ public class ArmourPromiseTests
     }
 
     [Test]
+    public void HeIsWideInHisHoodieBeforeTheArmour()
+    {
+        if (!GameSettings.NewPortraits) return;
+        StoryFlags.Load(null);
+        var file = Resources.Load<TalkFaces>("Talks/Faces/Swordsman");
+        CollectionAssert.AreEqual(file.wide.Select(f => f.name), file.wideBefore.Select(f => f.name));
+        foreach (var face in file.faces)
+            Assert.AreEqual("Swordsman_Hoodie_Wide_Faces", Talks.FaceOf(Talks.Somebody("You"), face.name.Substring("Swordsman_".Length)).texture.name, face.name);
+    }
+
+    [Test]
     public void TheTownIsWideFromTheStart()
     {
         if (!GameSettings.NewPortraits) return;

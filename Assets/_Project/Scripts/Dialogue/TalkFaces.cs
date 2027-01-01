@@ -9,4 +9,6 @@ public class TalkFaces : ScriptableObject
     /// <summary>The wide set, same names: takes the place of <see cref="faces"/> once <see cref="wideSince"/> is set (empty = always), with the new portraits only.</summary>
     public Sprite[] wide = new Sprite[0];
     public string wideSince;
+    /// <summary>Until then, wide as well: what he wore before (the hoodie). Empty = <see cref="faces"/>.</summary>
+    public Sprite[] wideBefore = new Sprite[0];
 }

@@ -74,3 +74,4 @@ MonoBehaviour:
   - {fileID: 1219816325, guid: dc686e7aeade8434fa66fc554cca6435, type: 3}
   - {fileID: 34091466, guid: dc686e7aeade8434fa66fc554cca6435, type: 3}
   wideSince: AsInEarned_Met
+  wideBefore: []
