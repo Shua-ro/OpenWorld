@@ -12,12 +12,12 @@ The user picked setup B on 2027-01-01.
 | People | paste hero, Elda and guards from their sheets **1 to 1**, never resized: their pixels are art pixels |
 | HUD | not part of this grid: 640x360, enlarged 3 times, pasted on last |
 
-**The hero does not need a redraw for his size.** His sheet is 48 per tile, but the game draws him 1.5 times bigger, in Ashford too (`heroSize: 1.5` in `Village.unity`), so he lands on 32. His eyes broke in the tests because older screenshots show him smaller. Do not use `Ashford_South/game` or `Elda_Shop/game/round1` for people.
+**The hero does not need a redraw for his size.** His sheet is 48 per tile, but the game draws him 1.5 times bigger, in Ashford too (`heroSize: 1.5` in `Village.unity`), so he lands on 32. Card 87 checked `Ashford_South/game/gate_day.png`: he is at the right size there, so it can be used for people; his eyes broke in their test because it sampled one pixel off. In `Elda_Shop/game/round1/3b_Cut.png` he is still smaller: do not use that one for people.
 
 ## Order of drawing
 
 1. Ground, things and people, flat colours, no light.
-2. Light amount at 480x270, **rounded to 3 or 4 steps before it meets the colours**. Round the light, not the finished picture, or the sprites break up too.
+2. Light amount at 480x270, **rounded to 3 or 5 steps (the user picks) before it meets the colours**. Round the light, not the finished picture, or the sprites break up too.
 3. Steps have hard edges of whole art pixels: no half-transparent rim, no blur.
 4. Two lamps that overlap: add first, then round.
 5. No smooth glow or dark corners on top. If they stay, in steps too.
