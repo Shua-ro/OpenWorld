@@ -70,7 +70,9 @@ User on the pasted version below: "the body does not match that angle", "just ge
 - The faces are redrawn after the approved ones, not pixel copies. Cloak and steel stay in place within a direction, so nothing jumps when only his face changes.
 - One face per SQUARE picture: two side by side cut the cloak off and press the head flat. Do NOT attach the pasted version, Flow copies its body.
 - The large shoulder touches the picture's edge a little in the two turned directions.
-- Next: ask the user for the downloads from Flow, then cut them to clean pixels on a clear background.
+- **FINAL PICTURES: `final/Swordsman_Wide_<name>.png`**, 96x96, clear background, shown at 3 screen pixels per pixel (288, fills the talk box frame). All: `Final_Wide.png`, in the talk box: `Final_In_The_Box.png`. Not in Assets yet.
+- Cut by `final.py` from the original downloads in `source/flow/` (1024x1024, the user said yes, 2027-01-02). One colour per drawn pixel, no repainting, one shared set of colours. The drawings are 100 to 105 pixels across, so a few rows of chest and a narrow strip of shoulder fall away.
+- Put in by hand where Flow drew off the grid: only in `scared`, the two pupils and the mouth, as the original shows them. The heads of `half_smile` and `uneasy` were drawn a little tilted and are read on their own tilted grid.
 
 ### The approved faces pasted on a body (2027-01-02, REFUSED, do not build from it)
 User: "those faces are already approved it was unneeded to create a new set of face", "maybe use those but turn them wide". He means the 16 close-ups in the game (`../Hero_Portraits/final_B/`), not the classic hoodie portraits.
@@ -126,4 +128,4 @@ Today the worn leather set (F Rank) gives 4% vest, 3% trousers, 2% cap. These ar
 2. Elda's wide faces are another job: `../Wide_Portraits/BRIEF.md`. Use the same size for both.
 3. All movements of the small figure. `Body_Boots.png` has 17 columns and 4 rows (idle, walk, swing) and there is a drinking sheet; only three standing views exist with the cloak. `HeroOutfits` needs every one of his pictures in the new look, cut the same. The cloak must stay clear of the sword arm.
 4. Classic portraits: not answered whether they get the cape too.
-5. Ask the user for the downloads from Flow and cut everything again. Then write the build steps here.
+5. The wide faces are downloaded and cut. The small figure and the icons still need their downloads (ask the user) and a clean cut. Then write the build steps here.
