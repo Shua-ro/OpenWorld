@@ -60,7 +60,14 @@ Measure the final cut with `../Style_Critic/measure.py`; limits for a person are
 
 Prompts of these three: in Flow, under each picture.
 
-### The approved faces, wide (made 2027-01-02, waiting for the user's yes)
+### Drawn whole from the approved faces (2027-01-02, test, waiting for the user's yes)
+User on the pasted version below: "the body does not match that angle", "just generate new one with that as reference", "why also the top of the head is flat??".
+
+- One test face: `wonder`, `source/Whole_wonder.png` (606x606, read from the screen), in the talk box: `Whole_Test.png`. Flow, same project, "Draw pixel art portrait man", square, 0 credits. One drawn pixel is about 6 screen pixels there, so about 101 across.
+- How: attach the approved close-up ("Close_wonder_awkward.jpg", two faces, one above the other) and the drawing "Redrawing pixel art portraits" version 2 (body, neck, cloak, round head). One face per SQUARE picture: two side by side cut the cloak off and press the head flat. Do NOT attach the pasted version, Flow copies its body.
+- Next: the other 15 the same way; `resolute`, `sorrow`, `stunned`, `proud`, `frozen_smile` face the front and the other nine the right, so the first of each needs its own body drawing. Keep size and place the same in every picture. Then ask for the downloads.
+
+### The approved faces pasted on a body (2027-01-02, REFUSED, do not build from it)
 User: "those faces are already approved it was unneeded to create a new set of face", "maybe use those but turn them wide". He means the 16 close-ups in the game (`../Hero_Portraits/final_B/`), not the classic hoodie portraits.
 
 - `Approved_Wide.png` shows all 16, `Approved_In_The_Box.png` one of each direction in the talk box. Cut pictures, 96x96, clear background: `cut/approved/<name>.png`. Made by `approved_wide.py`; no download from Flow is needed for these.
