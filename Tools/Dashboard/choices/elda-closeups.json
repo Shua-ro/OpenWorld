@@ -1,0 +1,9 @@
+{
+  "question": "Elda's 15 close-ups for the talks: build them like this?",
+  "chat": "Design card 93",
+  "options": [
+    {"label": "Yes, build them", "file": "Tools/Redesign/Elda_Portraits/All_15.png"},
+    {"label": "Yes (how they look in the talk box)", "file": "Tools/Redesign/Elda_Portraits/In_The_Box.png"},
+    {"label": "Redraw some (say which)"}
+  ]
+}
