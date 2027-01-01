@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 /// <summary>
@@ -58,7 +59,86 @@ public static class SlimeTypesBuilder
             foreach (string colour in Colours) Prefab(kind, colour, data);
         }
         AssetDatabase.SaveAssets();
+        Places();
         Debug.Log("[SlimeTypes] built.");
+    }
+
+    // ------------------------------------------------------------ places
+
+    public static readonly string[] Others = { "slime_dasher", "slime_splitter", "slime_sticky" };
+    static readonly Dictionary<string, string> Names = new()
+    {
+        { "slime_spitter", "spitting slime" }, { "slime_dasher", "dashing slime" }, { "slime_splitter", "splitting slime" }, { "slime_sticky", "sticky slime" },
+    };
+
+    static GameObject Load(string name) => AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + name + ".prefab");
+
+    /// <summary>That kind in the colour of the slime it replaces.</summary>
+    public static GameObject InColour(string kind, GameObject replaced) =>
+        Load(kind + (replaced.name.EndsWith("_green") ? "_green" : replaced.name.EndsWith("_red") ? "_red" : ""));
+
+    /// <summary>A dungeon pack of five: the slime farthest from the middle becomes a Spitter, the second farthest the next of the others. Blue.</summary>
+    public static void Special(List<Health> pack, Vector2 middle, int number)
+    {
+        var far = pack.OrderByDescending(h => ((Vector2)h.transform.position - middle).sqrMagnitude).Take(2).ToArray();
+        if (far.Length < 2) return;
+        Replace(far[0].gameObject, "slime_spitter", Load("slime_spitter"));
+        Replace(far[1].gameObject, Others[number % 3], Load(Others[number % 3]));
+    }
+
+    static void Replace(GameObject one, string kind, GameObject prefab, bool rename = true)
+    {
+        if (PrefabUtility.GetCorrespondingObjectFromSource(one) == prefab) return;
+        string name = one.name;
+        PrefabUtility.ReplacePrefabAssetOfPrefabInstance(one, prefab, new PrefabReplacingSettings { changeRootNameToAssetName = false }, InteractionMode.AutomatedAction);
+        one.name = rename ? Names[kind] : name; // the dungeon's names are what the death screen shows
+        PrefabUtility.RecordPrefabInstancePropertyModifications(one);
+    }
+
+    // The two scenes as they are now: only these slimes are swapped. The tutorial's are never touched.
+    static void Places()
+    {
+        var before = EditorSceneManager.GetSceneManagerSetup();
+
+        var scene = EditorSceneManager.OpenScene("Assets/_Project/Scenes/WorldMap.unity");
+        var farm = Object.FindObjectsByType<FarmPacks>(FindObjectsInactive.Include, FindObjectsSortMode.None).Single().transform;
+        for (int p = 0; p < farm.childCount; p++)
+        {
+            var slimes = farm.GetChild(p).Cast<Transform>().Select(t => t.gameObject).ToArray();
+            var spitter = slimes[slimes.Length - 1];
+            var other = slimes[slimes.Length - 2];
+            foreach (var (one, kind) in new[] { (spitter, "slime_spitter"), (other, Others[p % 3]) })
+            {
+                var source = PrefabUtility.GetCorrespondingObjectFromSource(one);
+                if (!source.name.StartsWith(kind)) Replace(one, kind, InColour(kind, source), rename: false); // the town portal knows them by name
+            }
+        }
+        EditorSceneManager.SaveScene(scene);
+
+        scene = EditorSceneManager.OpenScene("Assets/_Project/Scenes/DungeonScene/DGrade.unity");
+        var asleep = Object.FindObjectsByType<FarAsleep>(FindObjectsInactive.Include, FindObjectsSortMode.None).Single();
+        var all = asleep.transform.parent.GetComponentsInChildren<Enemy>(true);
+        if (all.All(e => e.name != "spitting slime")) // not placed yet
+        {
+            int at = 0, fives = 0;
+            var plan = DungeonBuilder.ReadPlan();
+            var swaps = new List<(List<Health> pack, Vector2 middle, int number)>();
+            foreach (var (middle, count) in DungeonBuilder.Packs(plan))
+            {
+                var pack = all.Skip(at).Take(count).Select(e => e.GetComponent<Health>()).ToList();
+                at += count;
+                if (pack.Any(h => h.name != "slime" || ((Vector2)h.transform.position - middle).magnitude > 5f))
+                    throw new System.Exception($"[SlimeTypes] The dungeon's slimes are not in the order of its packs (pack at {middle}). Nothing placed there.");
+                if (count == 5) swaps.Add((pack, middle, fives++));
+            }
+            if (at != all.Length) throw new System.Exception($"[SlimeTypes] {all.Length} slimes in the dungeon, the plan has {at}.");
+            foreach (var (pack, middle, number) in swaps) Special(pack, middle, number);
+            asleep.monsters = asleep.transform.parent.GetComponentsInChildren<Enemy>(true);
+            EditorUtility.SetDirty(asleep);
+            EditorSceneManager.SaveScene(scene);
+            Debug.Log($"[SlimeTypes] {swaps.Count} dungeon packs, {asleep.monsters.Length} slimes.");
+        }
+        EditorSceneManager.RestoreSceneManagerSetup(before);
     }
 
     // ------------------------------------------------------------ pictures

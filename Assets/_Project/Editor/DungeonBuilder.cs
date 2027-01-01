@@ -30,6 +30,7 @@ public static class DungeonBuilder
     const string PlanPath = "Tools/Redesign/Dungeon_Large/areas.txt";
     static readonly Vector2 Gate = new(4.5f, 3.9f), Spawn = new(4.5f, 2.4f);
     static DungeonPlan plan;
+    internal static DungeonPlan ReadPlan() => DungeonPlan.Read(PlanPath, Gate, Spawn);
 
     static readonly Color StoneLight = new Color(0.34f, 0.41f, 0.51f), ThingLight = new Color(0.80f, 0.85f, 0.93f);
     static readonly Color Torchlight = new Color(1f, 0.62f, 0.34f), AltarLight = new Color(0.35f, 0.8f, 0.9f);
@@ -320,15 +321,8 @@ public static class DungeonBuilder
         }
 
         // Packs as in Path of Exile: two in every room of the way, one in every side room, a few in the ways. None at the entrance, in the safe room or on the way to the boss.
-        int all = 0;
-        foreach (var s in plan.spots.Where(s => s.kind == "side")) all += Pack(parent, s.area.center.x, s.area.center.y, 5).Length;
-        foreach (var s in plan.spots.Where(s => s.kind == "way" && s.name is "South 1 > South 2" or "South 3 > Turn SE" or "Turn E > Middle 3" or "Middle 2 > Middle 1" or "Turn W > Turn NW" or "North 1 > North 2" or "North 3 > Turn NE")
-            .GroupBy(s => s.name).Select(g => g.OrderByDescending(s => s.area.width * s.area.height).First())) all += Pack(parent, s.area.center.x, s.area.center.y, 3).Length;
-        foreach (var s in plan.spots.Where(s => s.kind == "room" && s.name is not ("Entrance" or "Safe" or "BOSS")))
-        {
-            RectInt r = s.area;
-            all += Pack(parent, r.x + r.width * 0.28f, r.y + r.height * 0.6f, 5).Length + Pack(parent, r.x + r.width * 0.72f, r.y + r.height * 0.4f, 5).Length;
-        }
+        int all = 0, fives = 0;
+        foreach (var (at, count) in Packs(plan)) all += Pack(parent, at.x, at.y, count, count == 5 ? fives++ : -1).Length;
         var asleep = new GameObject("FarAsleep").AddComponent<FarAsleep>();
         asleep.transform.SetParent(parent, false);
         asleep.monsters = parent.GetComponentsInChildren<Enemy>(); // the boss is not here yet
@@ -346,8 +340,23 @@ public static class DungeonBuilder
         boss.door = Standing(door, boss.doorOpen);
     }
 
+    /// <summary>Where the packs are and how many each has, in the order they are built.</summary>
+    internal static IEnumerable<(Vector2 at, int count)> Packs(DungeonPlan plan)
+    {
+        foreach (var s in plan.spots.Where(s => s.kind == "side")) yield return (s.area.center, 5);
+        foreach (var s in plan.spots.Where(s => s.kind == "way" && s.name is "South 1 > South 2" or "South 3 > Turn SE" or "Turn E > Middle 3" or "Middle 2 > Middle 1" or "Turn W > Turn NW" or "North 1 > North 2" or "North 3 > Turn NE")
+            .GroupBy(s => s.name).Select(g => g.OrderByDescending(s => s.area.width * s.area.height).First())) yield return (s.area.center, 3);
+        foreach (var s in plan.spots.Where(s => s.kind == "room" && s.name is not ("Entrance" or "Safe" or "BOSS")))
+        {
+            RectInt r = s.area;
+            yield return (new Vector2(r.x + r.width * 0.28f, r.y + r.height * 0.6f), 5);
+            yield return (new Vector2(r.x + r.width * 0.72f, r.y + r.height * 0.4f), 5);
+        }
+    }
+
     // A pack: slimes in a tight spiral round its middle. A place too near a wall is passed over for the next one out.
-    static Health[] Pack(Transform parent, float x, float y, int count)
+    // five = the number of this pack among the packs of five (its special slimes, card 79), else -1.
+    static Health[] Pack(Transform parent, float x, float y, int count, int five)
     {
         var slimes = new List<Health>();
         for (int i = 0; slimes.Count < count && i < count * 6; i++)
@@ -360,6 +369,7 @@ public static class DungeonBuilder
             PrefabUtility.RecordPrefabInstancePropertyModifications(one);
             slimes.Add(one.GetComponentInChildren<Health>());
         }
+        if (five >= 0) SlimeTypesBuilder.Special(slimes, new Vector2(x, y), five);
         if (slimes.Count < count) Debug.LogWarning($"[Dungeon] The pack at {x}, {y} got {slimes.Count} of {count} slimes.");
         return slimes.ToArray();
     }

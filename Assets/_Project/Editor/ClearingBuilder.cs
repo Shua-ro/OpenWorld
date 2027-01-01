@@ -290,7 +290,7 @@ public static class ClearingBuilder
         GameObject[] Prefabs(params string[] names) => names.Select(n => AssetDatabase.LoadAssetAtPath<GameObject>(folder + n + ".prefab")).ToArray();
         var colours = Prefabs("slime_farm", "slime_farm_green", "slime_farm_red"); // less EXP than the first visit's slimes
         var large = Prefabs("slime_large", "slime_large_green", "slime_large_red");
-        int number = 0, larges = 0;
+        int number = 0, larges = 0, packs = 0;
         void Pack(string name, float x, float y, bool big, params (float x, float y)[] slimes)
         {
             var pack = new GameObject(name).transform;
@@ -299,10 +299,14 @@ public static class ClearingBuilder
             for (int i = 0; i < slimes.Length; i++)
             {
                 bool isLarge = big && i == 0;
-                var one = (GameObject)PrefabUtility.InstantiatePrefab(isLarge ? large[larges++ % large.Length] : colours[number % colours.Length], pack);
+                var prefab = isLarge ? large[larges++ % large.Length] : colours[number % colours.Length];
+                // The last one is a Spitter, the one before it one of the other special slimes (card 79).
+                if (i >= slimes.Length - 2) prefab = SlimeTypesBuilder.InColour(i == slimes.Length - 1 ? "slime_spitter" : SlimeTypesBuilder.Others[packs % 3], prefab);
+                var one = (GameObject)PrefabUtility.InstantiatePrefab(prefab, pack);
                 one.name = "Farm_Slime" + ++number;
                 one.transform.position = Place(one.name, new Vector3(slimes[i].x, slimes[i].y));
             }
+            packs++;
         }
         Pack("Pack_FieldWest", 7.7f, -95.9f, true, (7.9f, -96f), (7.1f, -98f), (9.1f, -98.1f), (10f, -95.9f), (6.1f, -95f), (7.2f, -94.2f), (8.9f, -94.1f), (5f, -96f));
         Pack("Pack_FieldEast", 31.7f, -96.5f, true, (31.9f, -96f), (34.1f, -96.1f), (32.8f, -97.9f), (31.1f, -98.2f), (32.1f, -94.1f), (30f, -95.8f), (30f, -97.2f));
