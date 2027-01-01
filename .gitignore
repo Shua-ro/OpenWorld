@@ -121,3 +121,6 @@ ProjectSettings/Packages/com.unity.learn.iet-framework/Settings.json
 /Tools/Sounds/listen.html
 /Tools/Sounds/settings_mockup.png
 __pycache__/
+
+# Portrait styles that were not chosen, kept on this PC (README inside)
+/Tools/Redesign/Hero_Portraits/Backup_Portraits/

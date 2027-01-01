@@ -1,9 +1,0 @@
-{
-  "question": "Which new portrait style for the hero? (B recommended; first small face = today)",
-  "chat": "Hero portraits (card 89)",
-  "options": [
-    {"label": "A: head and shoulders", "file": "Tools/Redesign/Hero_Portraits/A_Bust.png"},
-    {"label": "B: close-up", "file": "Tools/Redesign/Hero_Portraits/B_Close.png"},
-    {"label": "C: like his small figure", "file": "Tools/Redesign/Hero_Portraits/C_Sprite.png"}
-  ]
-}
