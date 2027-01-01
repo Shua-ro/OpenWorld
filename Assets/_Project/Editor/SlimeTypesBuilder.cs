@@ -34,6 +34,9 @@ public static class SlimeTypesBuilder
                 spit.spit = Sprites(Art + "Slime_Spit_" + colour + ".png");
                 spit.danger = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/VFX/DangerZone.mat");
             } },
+        new Kind { name = "slime_dasher", sheet = "Dasher", columns = 4, life = 90, exp = 30, touch = 15, speed = 1.2f, script = typeof(SlimeDash),
+            note = "Card 79, script SlimeDash. Touch Damage: its touch; the dash hits with twice it.",
+            fill = (moves, colour) => ((SlimeDash)moves).danger = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/VFX/DangerZone.mat") },
     };
 
     [MenuItem("Tools/OpenWorld/Build Slime Types")]
