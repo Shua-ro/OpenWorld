@@ -24,6 +24,11 @@ Google Flow, shuaaroramirez account (the user's choice), project "Jan 01 - 23:53
 - armour_dry and armour_glare: the head is a little taller than in the other two, and a faint line is left in the hair over the forehead.
 - cold and sad differ less than in the close-ups: look at them in the game.
 
+## The hero changed (2027-01-02, from the cape chat, not approved yet)
+He now has his approved close-up faces unchanged on a wide body: 96x96 drawn pixels at 3 screen pixels (`../Hero_Cape/cut/approved/`, script `../Hero_Cape/approved_wide.py`). Elda is at 4, so the pixels no longer match; her head is about the same size as his. Side by side: `Beside_Hero.png`, made by `beside_hero.py`. `preview.py` and `cut.py` still show his old face.
+
+**Open question to the user:** (A) keep these 15 as they are, or (B) do the same for her: approved close-up faces unchanged, at 3 screen pixels, only hat top, hair and clothes new. For B nothing is drawn yet. It needs wide drawings of her at 48-pixel face size in 96x96 (now the face part is 40 of 82): hat front, hat side, hat low, back, armour front, armour side. The sheets here can be the guides.
+
 ## Still to do
 1. The user says yes or names the faces to change.
 2. Everyone else who talks is still close, so they look larger beside these two: not decided.
