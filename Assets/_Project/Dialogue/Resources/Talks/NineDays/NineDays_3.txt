@@ -21,6 +21,6 @@ Elda unimpressed: Do not grow used to it. Everything else has a price.
 Elda commanding: Buy something, or stop standing on my floor.
 You awkward: If you say so...
 You puzzled: (How do I open the shop?)
-You resolute: SHOP MENU!
+You deadpan: Shop menu.
 Narrator: Nothing happens. A long silence.
 Elda unimpressed: Did that slime strike you on the head?

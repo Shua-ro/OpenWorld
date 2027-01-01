@@ -47,7 +47,7 @@
 > **Elda:** Buy something, or stop standing on my floor.
 > **[Name]:** If you say so...
 > **[Name]:** (How do I open the shop?)
-> **[Name]:** SHOP MENU!
+> **[Name]:** Shop menu.
 > **Narrator:** Nothing happens. A long silence.
 > **Elda:** Did that slime strike you on the head?
 

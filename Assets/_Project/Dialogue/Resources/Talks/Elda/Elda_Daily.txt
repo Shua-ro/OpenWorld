@@ -4,7 +4,7 @@ time: The first talk of each day in the game, +10 affinity. They take turns; one
 
 == Day1
 Elda unimpressed: You again.
-You half_smile: Miss me?
+You half_smile: Me again.
 Elda unimpressed: I had only just finished enjoying the quiet.
 
 == Day2

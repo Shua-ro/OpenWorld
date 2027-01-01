@@ -30,7 +30,7 @@ Elda unimpressed: "Mara". Like everyone else.
 Elda determined: At first light I am going into that gate. You will come, and you will show me what else you know.
 You awkward: And if I say no?
 Elda polite_smile: The door has been locked since you sat down.
-You scared: (Whoa, whoa. Calm down, Elda.)
+You scared: (So I'm locked in.)
 @lit
 Elda polite_smile: Good night, then.
 You serious: (That message in the forest... "Answers wait at the end.")

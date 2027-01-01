@@ -185,7 +185,7 @@ Started 2026-12-23. It replaces `Ashford_Draft.md`, which was built on the dropp
 > **Elda:** At first light I am going into that gate. You will come, and you will show me what else you know.
 > **[Name]:** And if I say no?
 > **Elda:** The door has been locked since you sat down.
-> **[Name]:** (Whoa, whoa. Calm down, Elda.)
+> **[Name]:** (So I'm locked in.)
 > **Elda:** Good night, then.
 > **[Name]:** (That message in the forest... "Answers wait at the end.")
 > **[Name]:** (If it means the end of the game... I never got that far.)
