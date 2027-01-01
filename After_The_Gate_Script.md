@@ -17,8 +17,8 @@
 > **Tilly:** ...Because he's all bones.
 > **Elda:** Do not encourage him.
 > **Bram:** Good work, lad. Pell would have talked about this all through supper.
-> **[Name]:** ...Yeah?
-> **Bram:** He talked through every supper.
+> **[Name]:** ...Was he a talker?
+> **Bram:** Through every supper.
 
 *They step out of the gate. Elda looks back at its colour.*
 

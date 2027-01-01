@@ -14,5 +14,5 @@ You half_smile: He had no body to help him.
 Tilly calm: ...Because he's all bones.
 Elda armour_dry: Do not encourage him.
 Bram calm: Good work, lad. Pell would have talked about this all through supper.
-You uneasy: ...Yeah?
-Bram calm: He talked through every supper.
+You uneasy: ...Was he a talker?
+Bram calm: Through every supper.
