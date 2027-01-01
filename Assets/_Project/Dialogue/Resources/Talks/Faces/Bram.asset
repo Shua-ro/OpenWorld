@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: Bram
   m_EditorClassIdentifier: Assembly-CSharp::TalkFaces
   faces:
+  - {fileID: 1945487207, guid: 72d7b8ddec0ed0249b069761ce405d61, type: 3}
+  - {fileID: -669757197, guid: 72d7b8ddec0ed0249b069761ce405d61, type: 3}
+  - {fileID: 1132288482, guid: 72d7b8ddec0ed0249b069761ce405d61, type: 3}
+  - {fileID: -104722725, guid: 72d7b8ddec0ed0249b069761ce405d61, type: 3}
+  classic:
   - {fileID: 1075870733, guid: 445c4f05993d66b4eba3fe0ae052ca58, type: 3}
   - {fileID: 527591169, guid: 3f4b2f58e07715d4bb26ca6db9f804d5, type: 3}
   - {fileID: -1151655814, guid: b5c63308779b2724583942f0d78ff383, type: 3}
-  classic: []

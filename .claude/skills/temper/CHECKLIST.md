@@ -579,3 +579,11 @@ Checked in Play in Old Gulper's dungeon, notices started by code: portal tip, a 
 - [ ] A talk, the bag, an altar or dying in the middle of the notice: it goes on afterwards and is not lost
 - [ ] Affinity after Old Gulper still comes, after the banner
 - [ ] 1280x720 and 2560x1440: the key tip does not touch the small notice
+
+## Close-up portraits for the town (card 97, 2027-01-01)
+Checked: compiles, Console clean, Check Talks and 182 edit-mode tests; in Play at 1280x720 one line each of Bertram, Bram (as the guard), Tilly and the innkeeper with New, the innkeeper with Classic.
+- [ ] appraising, approving, fond, flat and happy in a talk box (no line uses them until cards 92 and 95); they show in Classic too
+- [ ] The other faces in their talks, and the fade from one to the next; is `puzzled` clear enough?
+- [ ] Classic for Bertram, Bram and Tilly on screen; switching in Settings in the middle of a game
+- [ ] Bertram's shop window still shows his old picture, in New and in Classic
+- [ ] 1920x1080 and 2560x1440 sharp; the evening look

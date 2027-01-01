@@ -13,5 +13,8 @@ MonoBehaviour:
   m_Name: Bertram
   m_EditorClassIdentifier: Assembly-CSharp::TalkFaces
   faces:
+  - {fileID: -445284179, guid: 4adaeec5fa84f334a8f30205476c66b1, type: 3}
+  - {fileID: 116634983, guid: 4adaeec5fa84f334a8f30205476c66b1, type: 3}
+  - {fileID: -2046219158, guid: 4adaeec5fa84f334a8f30205476c66b1, type: 3}
+  classic:
   - {fileID: -1419766984, guid: 5a6c2b28ebec7de438c0457584f2e0f1, type: 3}
-  classic: []

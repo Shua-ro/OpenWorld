@@ -13,7 +13,12 @@ MonoBehaviour:
   m_Name: Tilly
   m_EditorClassIdentifier: Assembly-CSharp::TalkFaces
   faces:
+  - {fileID: -1632901694, guid: a77e777de193166409e9ed474541a0cc, type: 3}
+  - {fileID: 1781708569, guid: a77e777de193166409e9ed474541a0cc, type: 3}
+  - {fileID: -1852045078, guid: a77e777de193166409e9ed474541a0cc, type: 3}
+  - {fileID: -1033325452, guid: a77e777de193166409e9ed474541a0cc, type: 3}
+  - {fileID: 1146857619, guid: a77e777de193166409e9ed474541a0cc, type: 3}
+  classic:
   - {fileID: 874707206, guid: e622d4dc9a86c5b42b46d2cd3121beba, type: 3}
   - {fileID: 1510338396, guid: 65a6f8acf283f0f4397450e3f55c7fb5, type: 3}
   - {fileID: 1405965203, guid: f2884d4572cce2a49806294cc08ba879, type: 3}
-  classic: []

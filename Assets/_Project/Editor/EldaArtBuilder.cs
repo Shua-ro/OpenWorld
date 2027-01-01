@@ -44,6 +44,16 @@ public static class EldaArtBuilder
     const string EldaCloseSource = "Tools/Redesign/Elda_Portraits/final/Elda_Close_Faces.png", EldaClosePath = Art + "Elda_Close_Faces.png";
     static readonly string[] EldaCloseFaces = { "polite_smile", "unimpressed", "commanding", "determined", "sad", "cold", "anxious", "sweet_smile",
                                                 "hidden_shadow", "hidden_tears", "hidden_back", "armour_quiet", "armour_dry", "armour_smile", "armour_glare" };
+    // The town's (card 97), the same cells. A name AllFaces lacks is a new face, drawn only as a close-up.
+    const string TownCloseSource = "Tools/Redesign/Town_Portraits/final/", TownClose = "Assets/_Project/Art/Npc/Close/";
+    static readonly (string person, string[] faces)[] TownCloseFaces =
+    {
+        ("Bertram", new[] { "calm", "appraising", "approving" }),
+        ("Bram", new[] { "calm", "firm", "puzzled", "fond" }),
+        ("Tilly", new[] { "calm", "surprised", "proud", "flat", "happy" }),
+        ("Innkeeper", new[] { "calm", "curious", "smile" }),
+    };
+    static string TownSheet(string folder, string person) => folder + person + "_Close_Faces.png";
     // In the sheet's order: four on top, four below.
     static readonly string[] HeroFaces = { "serious", "shocked", "confused", "awkward_laugh", "frozen_smile", "resolute", "soft_smile", "afraid" };
     // The 12 of the calm Elda and his (Tools/Redesign/rig/faces_12.py), six and six; the names go by the tables in Elda_Portrait_Handoff.md.
@@ -193,30 +203,43 @@ public static class EldaArtBuilder
         Debug.Log("[Faces] Hero faces installed.");
     }
 
-    [MenuItem("Tools/OpenWorld/Build Elda Close Faces")]
-    static void BuildEldaCloseFaces()
+    [MenuItem("Tools/OpenWorld/Build Close Faces")]
+    static void BuildCloseFaces()
     {
-        File.Copy(EldaCloseSource, EldaClosePath, true);
-        Slice(EldaClosePath, EldaCloseFaces.Select((f, i) => ("Elda_" + f, new Rect(i % 4 * 96, (3 - i / 4) * 96, 96, 96))).ToList(), SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+        CutClose(EldaCloseSource, EldaClosePath, "Elda", EldaCloseFaces);
+        Directory.CreateDirectory(TownClose);
+        foreach (var (person, faces) in TownCloseFaces)
+            CutClose(TownSheet(TownCloseSource, person), TownSheet(TownClose, person), person, faces);
         RefreshTalkFaces();
-        Debug.Log("[Faces] Elda's close-up faces installed.");
+        Debug.Log("[Faces] The close-up faces of Elda and the town are installed.");
+    }
+
+    // A sheet of 96 cells, four across, as many rows as the faces need.
+    static void CutClose(string source, string path, string person, string[] faces)
+    {
+        File.Copy(source, path, true);
+        int height = (faces.Length + 3) / 4 * 96;
+        Slice(path, faces.Select((f, i) => (person + "_" + f, new Rect(i % 4 * 96, height - 96 - i / 4 * 96, 96, 96))).ToList(), SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
     }
 
     /// <summary>One asset per person with all their faces, for the talks. New faces: cut them, add their picture to AllFaces, run this.
-    /// Elda's close-ups are the exception: they take the place of her old faces of the same name here only, and the old ones become her classic set.</summary>
+    /// Close-ups of Elda and the town are the exception: they take the place of the old faces of the same name here only, and the old ones become the classic set.
+    /// A close-up with no old face is added, and shows in Classic too.</summary>
     [MenuItem("Tools/OpenWorld/Refresh Talk Faces")]
     public static void RefreshTalkFaces()
     {
         Directory.CreateDirectory(TalkFacesFolder);
         AssetDatabase.Refresh();
         var classic = new[] { HeroPath, Hero12 }.Concat(HeroOnes.Select(HeroOne)).SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToArray();
-        var close = AssetDatabase.LoadAllAssetsAtPath(EldaClosePath).OfType<Sprite>().ToDictionary(s => s.name); // empty until they are cut
+        var close = TownCloseFaces.Select(t => TownSheet(TownClose, t.person)).Prepend(EldaClosePath)
+            .SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToDictionary(s => s.name); // empty until they are cut
         foreach (var person in AllFaces().Values.GroupBy(f => f.name.Split('_')[0]))
         {
             string path = TalkFacesFolder + person.Key + ".asset";
             var file = AssetDatabase.LoadAssetAtPath<TalkFaces>(path);
             if (file == null) { file = ScriptableObject.CreateInstance<TalkFaces>(); AssetDatabase.CreateAsset(file, path); }
-            file.faces = person.Select(f => close.TryGetValue(f.name, out var c) ? c : f).OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray();
+            var added = close.Values.Where(c => c.name.Split('_')[0] == person.Key && person.All(f => f.name != c.name));
+            file.faces = person.Select(f => close.TryGetValue(f.name, out var c) ? c : f).Concat(added).OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray();
             file.classic = classic.Where(f => f.name.Split('_')[0] == person.Key).Concat(person.Where(f => close.ContainsKey(f.name))).OrderBy(f => f.name, System.StringComparer.Ordinal).ToArray();
             EditorUtility.SetDirty(file);
         }
