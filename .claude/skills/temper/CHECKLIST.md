@@ -650,3 +650,18 @@ Checked: compiles, Console clean, all edit-mode tests pass. In Play on a test sa
 - [ ] Buying by click at Elda's, its tooltip there, the cheaper price with affinity
 - [ ] Gold frame and ribbon on the bar in WASD and Mouse mode and at other window sizes
 - [ ] Played: is it worth it on Whirlwind (10.4 s), is 8 silver right
+
+## Loot names as a list (card 101, `UI/LootNames`, 2027-01-01)
+
+Brief: `Tools/Redesign/Loot_Names/BRIEF.md`. Seen once: a pile like picture C in Mouse mode, the light under the pointer, and one click on "3x" took all three.
+
+- [ ] WASD: click a name from 5 tiles away; again and press a walking key halfway (he stops); click in reach while walking; no strike in any of them
+- [ ] WASD with a slime near: a click on a name strikes, the name does not light up
+- [ ] F on a line takes every item of it that he reaches; the key shows in front of the line
+- [ ] Bag with one free slot and two different lines, and five potions: one message, one sound, the rest stays
+- [ ] Mouse mode: click the item's picture instead of its name (the whole line goes)
+- [ ] A pile at the bottom edge (list above it) and at the side edges; two lists that meet; more than 10 lines ("+N more")
+- [ ] Taking one line: the list holds still and closes the gap, and is rebuilt after 0.6 s
+- [ ] A big pile after many kills, the boss's loot (Old Gulper, Necromancer), items thrown out of the bag, loot on both sides of a wall
+- [ ] A list partly behind the hotbar, night, other window sizes, a left button bound to something else in WASD
+- [ ] Rare and Unique plates and rays, skill tome plate, names in the dungeon's dark

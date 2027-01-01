@@ -104,7 +104,7 @@ public class Waypoint : MonoBehaviour, IClickable
         if (!near || GamePause.IsPaused) return;
         if (destination == null && !Locked && WorldPlaces.MarkFound(destinationScene))
             FloatingText.Show(Player.Instance.transform.position + new Vector3(0f, 1.1f), WorldPlaces.NameOf(destinationScene) + " found", new Color32(214, 250, 255, 255));
-        if (!GameInput.InteractPressed && !(!GameSettings.MouseMode && GameInput.ClickPressed && TakesClick)) return;
+        if (!GameInput.InteractPressed && !(!GameSettings.MouseMode && GameInput.ClickPressed && TakesClick && !LootNames.TakesClick)) return;
         var dialogue = DialogueSystem.Instance;
         if (dialogue != null && dialogue.ClosedFrame == Time.frameCount) return; // the F that closed it
         Use();

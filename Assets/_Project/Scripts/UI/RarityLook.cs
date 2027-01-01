@@ -12,8 +12,30 @@ public static class RarityLook
         r == Rarity.Rare ? new Color32(255, 214, 84, 255) :
         r == Rarity.Unique ? new Color32(255, 112, 72, 255) : Clear;
 
-    /// <summary>For names on the ground.</summary>
-    public static Color32 OnGround(Rarity r) => r == Rarity.Common ? new Color32(226, 222, 214, 255) : Bright(r);
+    /// <summary>A name on the ground: which comes first in a list, its plate, words and edge (clear = none).</summary>
+    public static (int order, Color32 plate, Color32 words, Color32 edge) Plate(Item item)
+    {
+        if (item.Rarity == Rarity.Unique) return Row(1, 196, 72, 36, 255, 240, 226, 255, 214, 190);
+        Grade? grade = ManaStones.GradeOf(item);
+        if (grade == Grade.S) return Row(2, 236, 226, 196, 52, 40, 30, 255, 255, 255);
+        if (grade == Grade.A) return Row(3, 150, 40, 62, 255, 228, 228, 244, 128, 140);
+        if (grade == Grade.B) return Row(4, 104, 56, 150, 240, 226, 255, 190, 138, 240);
+        if (grade == Grade.C) return Row(5, 38, 78, 156, 222, 234, 255, 120, 170, 255);
+        if (item.Rarity == Rarity.Rare) return Row(6, 126, 92, 20, 255, 236, 168, 255, 214, 84);
+        if (grade == Grade.D) return Row(7, 36, 104, 62, 218, 250, 220, 122, 214, 134);
+        if (item.Rarity == Rarity.Magic) return Row(8, 36, 50, 92, 176, 206, 255, 120, 170, 255);
+        if (item.isTome) return Row(9, 92, 66, 42, 250, 232, 206, 206, 164, 112);
+        if (grade == Grade.E) return Row(10, 52, 92, 84, 214, 246, 234, 128, 206, 184);
+        if (grade == Grade.F) return Row(11, 44, 58, 66, 206, 224, 230, 104, 132, 144);
+        if (item.itemName == "SlimeCore" || item.itemName == "SwallowedIron") return Row(12, 66, 50, 84, 232, 216, 246, 150, 118, 184);
+        return PlainPlate;
+    }
+
+    public static (int order, Color32 plate, Color32 words, Color32 edge) PlainPlate =>
+        (13, new Color32(28, 30, 38, 235), new Color32(226, 222, 214, 255), Clear);
+
+    static (int, Color32, Color32, Color32) Row(int order, byte r, byte g, byte b, byte wr, byte wg, byte wb, byte er, byte eg, byte eb) =>
+        (order, new Color32(r, g, b, 245), new Color32(wr, wg, wb, 255), new Color32(er, eg, eb, 255));
 
     /// <summary>For text on the light tooltip.</summary>
     public static Color32 OnPaper(Rarity r) =>

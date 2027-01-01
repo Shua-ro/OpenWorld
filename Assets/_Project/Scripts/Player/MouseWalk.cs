@@ -5,7 +5,7 @@ using UnityEngine;
 /// Walking with the mouse, like Path of Exile 2: a click walks there, held on he follows the pointer, and on a person, item, chest, stone or portal he
 /// walks to it and uses it. It never attacks. <see cref="PlayerMovement"/> asks for <see cref="Way"/> once a frame instead of the walking keys.
 /// He goes round walls (<see cref="PathFinder"/>); where there is no way he goes as near as he can and stands still.
-/// Player adds this itself; in WASD mode it does nothing.
+/// Player adds this itself; in WASD mode it only walks to a clicked loot name (<see cref="LootNames"/>).
 /// </summary>
 public class MouseWalk : MonoBehaviour
 {
@@ -25,6 +25,7 @@ public class MouseWalk : MonoBehaviour
     bool going, held, resting;       // resting: held on, but he has arrived
     IClickable target;
     Object targetAlive;              // the same, to see whether it is gone
+    List<ItemPickup> line;           // sent to a loot name: everything on that line
     bool wasInReach, ranAfter;       // ranAfter: only the dash key was down
     float lookAt, push;
     Vector2 stuckFrom;
@@ -51,6 +52,7 @@ public class MouseWalk : MonoBehaviour
         going = held = resting = false;
         target = null;
         targetAlive = null;
+        line = null;
         way.Clear();
     }
 
@@ -78,10 +80,25 @@ public class MouseWalk : MonoBehaviour
     /// <summary>Where to walk now, at most 1 long. <paramref name="running"/>: the dash key is held on, he runs after the pointer without a click too.</summary>
     public Vector2 Way(bool running)
     {
-        if (!GameSettings.MouseMode || Taken) { Stop(); return Vector2.zero; }
-
-        if (GameInput.WalkPressed) Click(Pointer);
-        else if (held && !GameInput.WalkHeld) held = false; // he goes on to where he let go
+        if (Taken) { Stop(); return Vector2.zero; }
+        bool mouse = GameSettings.MouseMode;
+        if (mouse)
+        {
+            if (GameInput.WalkPressed) Click(Pointer);
+            else if (held && !GameInput.WalkHeld) held = false; // he goes on to where he let go
+        }
+        else
+        {
+            if (StoryScene.HandsOff) Stop();
+            else if (GameInput.ClickPressed && !GamePause.JustEnded && LootNames.TakesClick) { Click(Pointer); held = false; }
+            running = false;
+            if (GameInput.Up || GameInput.Down || GameInput.Left || GameInput.Right)
+            {
+                if (going && target != null && target.CanClick && target.InReach) Reached(); // clicked in reach while walking
+                else Stop();
+                return Vector2.zero;
+            }
+        }
         bool follows = (held || running) && target == null;
         if (follows) Follow(Pointer);
         else if (resting || ranAfter && !held && target == null) Stop(); // let go of the dash key: he stands
@@ -90,7 +107,12 @@ public class MouseWalk : MonoBehaviour
 
         if (target != null)
         {
-            if (targetAlive == null || !target.CanClick) { Stop(); return Vector2.zero; } // gone, or picked up by walking over it
+            if (targetAlive == null || !target.CanClick) // gone, or picked up by walking over it
+            {
+                if (target is ItemPickup gone && (gone == null || gone.IsTaken)) PlayerInteractor.TakeLine(line);
+                Stop();
+                return Vector2.zero;
+            }
             if (target.InReach) { Reached(); return Vector2.zero; }
             if ((target.Spot - goal).sqrMagnitude > 0.01f && Time.time >= lookAt) { goal = target.Spot; Look(); } // a person who walks
         }
@@ -109,6 +131,7 @@ public class MouseWalk : MonoBehaviour
         if (under != null)
         {
             target = under;
+            if (under is ItemPickup item) line = LootNames.LineOf(item);
             targetAlive = under as Object;
             wasInReach = under.InReach;
             goal = under.Spot;
@@ -213,9 +236,12 @@ public class MouseWalk : MonoBehaviour
     void Reached()
     {
         var what = target;
+        var rest = line;
         bool picksItself = what is ItemPickup { NeedsKey: false } && !wasInReach; // walking up to it took it, or said why not
         Stop();
         if (!picksItself) what.Use();
+        // If it stayed, the bag said why already.
+        if (what is ItemPickup item && item.IsTaken) PlayerInteractor.TakeLine(rest);
     }
 }
 

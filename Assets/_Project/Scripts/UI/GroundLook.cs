@@ -1,36 +1,29 @@
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// How an item on the ground is shown: its name in the colour of its rarity, how many, a shadow, and light rays for Rare and
-/// Unique. Every ItemPickup makes its own; nothing to set up. It stays put while the item bobs.
-/// Plain things show their name only near the hero. Names never cover each other: the rarer, then the nearer one stays.
+/// How an item on the ground looks besides its name: a shadow, and light rays for Rare and Unique. Every ItemPickup makes
+/// its own; nothing to set up. It stays put while the item bobs. The names are <see cref="LootNames"/>.
 /// </summary>
 public class GroundLook : MonoBehaviour
 {
-    const float Near = 5.5f;
     const int PPU = 32;
-    const float PlateHeight = 13f / PPU, KeySize = 9f / PPU, KeySpace = 13f / PPU, Side = 5f / PPU;
     const float RiseTime = 0.35f;
-    static readonly Color32 PlateColor = new(28, 30, 38, 235), KeyColor = new(245, 236, 226, 255), KeyInk = new(38, 40, 52, 255);
     static readonly Color32 ShadowColor = new(16, 10, 24, 95), Hot = new(255, 205, 175, 255);
 
     static readonly List<GroundLook> all = new();
-    static int placedFrame = -1;
+    public static IReadOnlyList<GroundLook> All => all;
 
     ItemPickup pickup;
-    GameObject label;
-    SpriteRenderer plate, frame, key, rays;
-    TextMeshPro words, keyWords;
-    float below, width, lightAge = -1f;
-    string shown;
-    bool withKey, needsUpdate = true;
-    int keyVersion;  // of the player's keys
-    float keyWide = KeySize;
+    SpriteRenderer rays;
+    float lightAge = -1f;
+
+    public ItemPickup Pickup => pickup;
+    /// <summary>How far under the item its name has its own place.</summary>
+    public float Below { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetOnPlay() { all.Clear(); placedFrame = -1; plateSprite = frameSprite = shadowSprite = rareRays = uniqueRays = null; unlit = null; font = null; }
+    static void ResetOnPlay() { all.Clear(); shadowSprite = rareRays = uniqueRays = null; unlit = null; }
 
     public static GroundLook For(ItemPickup pickup)
     {
@@ -38,6 +31,7 @@ public class GroundLook : MonoBehaviour
         look.transform.position = pickup.Home;
         look.pickup = pickup;
         look.Build();
+        LootNames.Ensure();
         return look;
     }
 
@@ -48,7 +42,7 @@ public class GroundLook : MonoBehaviour
     {
         var picture = pickup.GetComponentInChildren<SpriteRenderer>();
         bool big = picture != null && picture.sprite != null && picture.sprite.bounds.size.y > 0.8f; // swords, potions
-        below = big ? 23.5f / PPU : 16.5f / PPU;
+        Below = big ? 23.5f / PPU : 16.5f / PPU;
 
         if (pickup.transform.Find("Ground") == null) // stones and materials bring their own shadow
         {
@@ -63,35 +57,13 @@ public class GroundLook : MonoBehaviour
             rays.transform.localPosition = Vector3.down * 8f / PPU;
             rays.enabled = false;
         }
-
-        label = new GameObject("Label");
-        label.transform.SetParent(transform, false);
-        plate = Part("Plate", PlateSprite(), 203, label.transform);
-        plate.color = PlateColor;
-        plate.drawMode = SpriteDrawMode.Sliced;
-        frame = Part("Frame", FrameSprite(), 204, label.transform);
-        frame.color = RarityLook.OnGround(rarity);
-        frame.drawMode = SpriteDrawMode.Sliced;
-        frame.enabled = rarity != Rarity.Common;
-        key = Part("Key", PlateSprite(), 204, label.transform);
-        key.color = KeyColor;
-        key.drawMode = SpriteDrawMode.Sliced;
-        key.size = Vector2.one * KeySize;
-        words = Words("Text", RarityLook.OnGround(rarity));
-        keyWords = Words("KeyText", KeyInk);
-        label.SetActive(false);
     }
-
-    /// <summary>Is this point on its name?</summary>
-    public bool IsUnder(Vector2 point) => label != null && label.activeSelf
-        && Mathf.Abs(point.x - label.transform.position.x) < width / 2f && Mathf.Abs(point.y - label.transform.position.y) < PlateHeight / 2f;
 
     /// <summary>The item has landed after dropping: the light shoots up.</summary>
     public void Reveal() => lightAge = 0f;
 
     void LateUpdate()
     {
-        if (placedFrame != Time.frameCount) { placedFrame = Time.frameCount; PlaceLabels(); }
         if (rays == null) return;
 
         rays.enabled = pickup.Landed;
@@ -107,82 +79,12 @@ public class GroundLook : MonoBehaviour
         rays.color = Color.white;
     }
 
-    // ------------------------------------------------------------ the names
-
-    static readonly List<GroundLook> wanted = new();
-    static readonly List<Rect> placed = new();
-
-    static void PlaceLabels()
-    {
-        Vector2 hero = Player.Instance != null ? (Vector2)Player.Instance.transform.position : Vector2.zero;
-        bool none = Player.Instance == null || GamePause.IsPaused || RespawnManager.IsDying;
-        ItemPickup withF = PlayerInteractor.KeyTarget;
-        wanted.Clear();
-        placed.Clear();
-        foreach (var look in all)
-        {
-            var p = look.pickup;
-            bool show = !none && p != null && p.Landed && !p.IsTaken
-                && (p.item.Rarity > Rarity.Common || IsPrecious(p.item) || ((Vector2)p.Home - hero).sqrMagnitude < Near * Near);
-            if (show) wanted.Add(look);
-            else look.label.SetActive(false);
-        }
-        wanted.Sort((a, b) =>
-        {
-            int order = (b.pickup == withF).CompareTo(a.pickup == withF);
-            if (order == 0) order = b.pickup.item.Rarity.CompareTo(a.pickup.item.Rarity);
-            if (order == 0) order = IsPrecious(b.pickup.item).CompareTo(IsPrecious(a.pickup.item));
-            return order != 0 ? order : ((Vector2)a.pickup.Home - hero).sqrMagnitude.CompareTo(((Vector2)b.pickup.Home - hero).sqrMagnitude);
-        });
-        foreach (var look in wanted)
-        {
-            Rect rect = look.Write(look.pickup == withF);
-            bool free = true;
-            foreach (var other in placed) if (other.Overlaps(rect)) { free = false; break; }
-            look.label.SetActive(free);
-            if (free) placed.Add(rect);
-        }
-    }
-
-    /// <summary>Mana stones of grade D and better: named from any distance, like coloured gear.</summary>
-    static bool IsPrecious(Item item) => ManaStones.GradeOf(item) >= Grade.D;
-
-    // Sets the words and returns where the plate is.
-    Rect Write(bool f)
-    {
-        string text = pickup.count > 1 ? $"{pickup.item.Label} x{pickup.count}" : pickup.item.Label;
-        if (text != shown || f != withKey || needsUpdate || keyVersion != KeyBinds.Version)
-        {
-            keyVersion = KeyBinds.Version;
-            keyWords.text = GameInput.ShortName(GameKey.Use);
-            keyWide = Mathf.Max(KeySize, Mathf.Ceil((keyWords.GetPreferredValues(keyWords.text).x + 4f / PPU) * PPU / 2f) * 2f / PPU);
-            key.size = new Vector2(keyWide, KeySize);
-            shown = text;
-            withKey = f;
-            needsUpdate = false;
-            words.text = text;
-            float space = f ? KeySpace + keyWide - KeySize : 0f, wide = words.GetPreferredValues(text).x;
-            width = Mathf.Ceil((wide + 2f * Side + space) * PPU / 2f) * 2f / PPU;
-            plate.size = frame.size = new Vector2(width, PlateHeight);
-            words.transform.localPosition = new Vector3(space / 2f, 0f);
-            key.enabled = keyWords.enabled = f;
-            key.transform.localPosition = keyWords.transform.localPosition = new Vector3(-width / 2f + 2f / PPU + keyWide / 2f, 0f);
-        }
-        // Under the item; above it when the hero stands on it. On whole pixels.
-        Vector3 at = pickup.Home + (f ? Vector3.up : Vector3.down * below);
-        at.x = Mathf.Round(at.x * PPU) / PPU;
-        at.y = (Mathf.Round(at.y * PPU) + 0.5f) / PPU;
-        label.transform.position = at;
-        return new Rect(at.x - width / 2f, at.y - PlateHeight / 2f, width, PlateHeight);
-    }
-
     // ------------------------------------------------------------ parts, drawn here
 
-    static TMP_FontAsset font;
     static Material unlit;
-    static Sprite plateSprite, frameSprite, shadowSprite, rareRays, uniqueRays;
+    static Sprite shadowSprite, rareRays, uniqueRays;
 
-    static SpriteRenderer Part(string name, Sprite sprite, int order, Transform parent)
+    public static SpriteRenderer Part(string name, Sprite sprite, int order, Transform parent)
     {
         var r = new GameObject(name).AddComponent<SpriteRenderer>();
         r.transform.SetParent(parent, false);
@@ -198,25 +100,6 @@ public class GroundLook : MonoBehaviour
         return r;
     }
 
-    TextMeshPro Words(string name, Color color)
-    {
-        if (font == null) font = Resources.Load<FloatingText>("FloatingText").text.font;
-        var go = new GameObject(name);
-        go.transform.SetParent(label.transform, false);
-        var text = go.AddComponent<TextMeshPro>();
-        text.font = font;
-        text.fontSize = 5f; // the font's own pixels
-        text.alignment = TextAlignmentOptions.Center;
-        text.textWrappingMode = TextWrappingModes.NoWrap;
-        text.rectTransform.sizeDelta = new Vector2(8f, 0.5625f);
-        text.color = color;
-        text.sortingLayerID = SortingLayer.NameToID("Players");
-        text.sortingOrder = 205;
-        return text;
-    }
-
-    static Sprite PlateSprite() => plateSprite != null ? plateSprite : plateSprite = Draw(3, 3, Vector2.one / 2f, 1, (x, y) => Color.white);
-    static Sprite FrameSprite() => frameSprite != null ? frameSprite : frameSprite = Draw(3, 3, Vector2.one / 2f, 1, (x, y) => x == 1 && y == 1 ? Color.clear : Color.white);
     static Sprite ShadowSprite() => shadowSprite != null ? shadowSprite : shadowSprite = Draw(26, 7, Vector2.one / 2f, 0, (x, y) => InOval(x, y, 13f, 3.5f, 13f, 3.5f) ? Color.white : Color.clear);
 
     static bool InOval(int x, int y, float cx, float cy, float rx, float ry)
@@ -253,7 +136,7 @@ public class GroundLook : MonoBehaviour
         });
     }
 
-    static Sprite Draw(int w, int h, Vector2 pivot, int border, System.Func<int, int, Color> pixel)
+    public static Sprite Draw(int w, int h, Vector2 pivot, int border, System.Func<int, int, Color> pixel)
     {
         var texture = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
         for (int x = 0; x < w; x++) for (int y = 0; y < h; y++) texture.SetPixel(x, y, pixel(x, y));

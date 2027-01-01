@@ -160,7 +160,7 @@ public static class ItemDropper
             && !Waypoint.Covers(at + Vector2.left * Room) && !Waypoint.Covers(at + Vector2.right * Room);
     }
 
-    static bool IsBlocked(Vector2 from, Vector2 to)
+    internal static bool IsBlocked(Vector2 from, Vector2 to)
     {
         foreach (var hit in Physics2D.LinecastAll(from, to))
             if (Zones.IsSolid(hit.collider)) return true;

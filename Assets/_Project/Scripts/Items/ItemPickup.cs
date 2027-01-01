@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Put on an item lying in the world (tag "Item"). PlayerInteractor picks it up
-/// and adds <see cref="item"/> to the bag, potions to the potion slots first. How it looks on the ground (name, light) is GroundLook.
+/// and adds <see cref="item"/> to the bag, potions to the potion slots first. How it looks on the ground is GroundLook (shadow, light) and LootNames.
 /// </summary>
 public class ItemPickup : MonoBehaviour, IClickable
 {
@@ -45,7 +45,7 @@ public class ItemPickup : MonoBehaviour, IClickable
     void OnDisable() => Clickables.Remove(this);
 
     bool IClickable.CanClick => Landed && !IsTaken && item != null;
-    bool IClickable.IsUnder(Vector2 point) => Vector2.Distance(point, Home) < 0.55f || look != null && look.IsUnder(point);
+    bool IClickable.IsUnder(Vector2 point) => Vector2.Distance(point, Home) < 0.55f; // its name: Clickables.At asks LootNames
     Vector2 IClickable.Spot => Home;
     bool IClickable.InReach => PlayerInteractor.Reaches(GetComponent<Collider2D>());
     void IClickable.Use() => PlayerInteractor.Take(this);

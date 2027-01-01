@@ -30,6 +30,8 @@ public static class Clickables
     /// <summary>What lies under the pointer, or null. Of several an item first (it is the smallest), then the nearest.</summary>
     public static IClickable At(Vector2 point)
     {
+        IClickable named = LootNames.ItemAt(point); // a name wins over what is behind it
+        if (named != null) return named;
         IClickable best = null;
         float nearest = float.MaxValue;
         foreach (var one in all)

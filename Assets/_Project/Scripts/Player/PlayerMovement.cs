@@ -239,7 +239,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (StoryScene.HandsOff) { strikesOn = false; return; }
 
-        bool strikes = GameInput.AttackPressed && !(GameInput.AttackIsClick && Waypoint.TakesClick);
+        bool strikes = GameInput.AttackPressed && !(GameInput.AttackIsClick && (Waypoint.TakesClick || LootNames.TakesClick));
         if (strikes) strikesOn = GameSettings.MouseMode;
         else if (!GameInput.IsHeld(GameKey.Attack)) strikesOn = false;
         if (strikes || strikesOn) attackBufferTimer = inputBufferTime;

@@ -17,6 +17,17 @@ public class PlayerInteractor : MonoBehaviour
     /// <summary>He was sent to it with the mouse.</summary>
     public static void Take(ItemPickup pickup) { if (instance != null && !pickup.IsTaken && HotbarManager.Instance != null) instance.PickUp(pickup); }
 
+    /// <summary>The others of a loot name's line, after its first: all but those behind a wall, until one is refused.</summary>
+    public static void TakeLine(List<ItemPickup> line)
+    {
+        if (instance == null || line == null || HotbarManager.Instance == null) return;
+        foreach (var pickup in line)
+        {
+            if (pickup == null || pickup.IsTaken || !pickup.Landed || ItemDropper.IsBlocked(instance.transform.position, pickup.Home)) continue;
+            if (!instance.PickUp(pickup, silent: true)) return;
+        }
+    }
+
     Collider2D area;
     Collider2D nearbyNpc;
     readonly List<ItemPickup> waiting = new(); // in reach, but they need F, or a scene plays
@@ -47,8 +58,8 @@ public class PlayerInteractor : MonoBehaviour
         else if (other.TryGetComponent(out ItemPickup pickup)) { waiting.Remove(pickup); pickup.PutDown = false; }
     }
 
-    // As many as fit; the rest stays on the ground.
-    void PickUp(ItemPickup pickup)
+    // As many as fit; the rest stays on the ground. True if all of it went.
+    bool PickUp(ItemPickup pickup, bool silent = false)
     {
         var hotbar = HotbarManager.Instance;
         string refused = null;
@@ -67,9 +78,11 @@ public class PlayerInteractor : MonoBehaviour
             pickup.Taken();
             waiting.Remove(pickup);
             Destroy(pickup.gameObject);
-            Sfx.Play(Sound.Pickup);
+            if (!silent) Sfx.Play(Sound.Pickup);
+            return true;
         }
-        else Refuse(refused);
+        Refuse(refused);
+        return false;
     }
 
     // It stays on the ground.
@@ -102,6 +115,10 @@ public class PlayerInteractor : MonoBehaviour
             float far = (pickup.Home - transform.position).sqrMagnitude;
             if (far < nearest) { nearest = far; KeyTarget = pickup; }
         }
-        if (KeyTarget != null && GameInput.InteractPressed) PickUp(KeyTarget);
+        if (KeyTarget == null || !GameInput.InteractPressed) return;
+        var line = LootNames.LineOf(KeyTarget);
+        if (!PickUp(KeyTarget)) return;
+        line.RemoveAll(p => p == null || !Reaches(p.GetComponent<Collider2D>()));
+        TakeLine(line);
     }
 }
