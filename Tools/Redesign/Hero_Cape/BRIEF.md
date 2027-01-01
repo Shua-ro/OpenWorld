@@ -1,6 +1,8 @@
 # The hero's armour and large cape (card 102): design, NOT READY TO BUILD
 
-**State 2027-01-01, about 23:15: three designs written, no picture made yet.** Google Flow refused twice: first "unusual activity", then "You've reached your usage limit. Please try again later". Nothing is picked or approved. Don't build from this yet.
+**State 2027-01-01: cape type B (wrapped cloak) PICKED by the user ("this type of cape"), picture `source/Flow_1_Cape_B.webp`. The armour in it is REFUSED ("but why isnt he wearing armour?"): it looks like normal clothes.** New armour prompts are below, no pictures of them yet. Don't build from this yet.
+
+The user makes the pictures in Flow directly: this chat's own tries were refused ("unusual activity", then a usage limit). Don't change Flow's page with scripts.
 
 Scene: `Armour_Promise_Script.md` (vest, trousers, cape from Elda).
 
@@ -37,8 +39,18 @@ Attach `../Swordsman_Hoodie_Full.png`. Put the cape text of A, B or C where it s
 - **B:** a very large, heavy, dark navy wool cloak that reaches his ankles, one side thrown across his chest and over the opposite shoulder in a few big soft folds, piled loosely around the neck, no hood, the hem a little worn, the other arm free.
 - **C:** a very large, heavy, black wool cape that falls from both shoulders to his ankles and spreads wide behind him in a few long clean folds, with a stiff high collar standing up to his jaw and open at the front, held by one small dull steel clasp, and a dark wine red lining that shows inside the collar and at the edges.
 
+## New armour prompts (attach `source/Flow_1_Cape_B.webp`)
+The script names three pieces, vest, trousers and cape, so the armour stays a vest and trousers: no helmet, gloves or arm guards.
+
+Start of both:
+
+> Edit the attached image. Keep the man, his face, his hair, his pose, both views, the dark navy wrapped cloak, the boots, the pixel art style and the flat green background exactly as they are. Change only the vest and the trousers, so that he clearly wears real armour. [ARMOUR] It must read as armour at first sight, well made and good looking, but not flashy: dull dark metal, no gold, no large shoulder plates, no gems, no glow, no emblem, no spikes. 3 to 4 flat tones per material, one small highlight on the metal.
+
+- **1. Plated leather:** The vest becomes a thick, stiff armoured vest of hardened black leather, covered with rows of overlapping dark steel plates held by small rivets, with a raised stiff collar, thick edges, and strong side straps with steel buckles. The trousers get hardened leather plates with steel rims strapped over the thighs and knees.
+- **2. Steel chest:** The vest becomes a fitted breastplate of dull dark steel in three smooth overlapping pieces, worn over a thick black leather vest whose edge shows at the neck, arms and waist, held by leather straps with steel buckles, with short overlapping steel strips over the hips. The trousers get smooth dark steel plates strapped over the thighs and knees.
+
 ## Next
-1. Make A, B and C when Flow works again. Show them together; put the pick on the dashboard.
+1. Armour 1 and 2 on cape B: show both, the user picks; put the choice on the dashboard.
 2. Small figure in the picked cape: attach `source/Guide_Small.png` (front, side, back from the game) and `../Art_Rule/Art_Rule_Samples.png`, then measure it as `../Art_Rule/README.md` says. The cape must stay clear of the sword arm.
 3. Portrait in the picked cape: attach `source/Guide_Face.png` (his `serious` face from the New set). No pixel cleanup on portraits.
 4. All 16 faces of a set need the new outfit. Two sets exist: New (`../Hero_Portraits/final_B/`) and Classic. Not answered: which one first.
