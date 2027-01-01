@@ -20,7 +20,7 @@ Build after card 86 (setup B). Today's colours stay. All numbers of both sets ar
    - The large slimes use the medium pictures at another scale: nothing extra to draw.
 2. **Hit** (`HitFeedback.cs`). Column 4 during the freeze and 0.04 s after, 5 for 0.08 s, 1 for 0.08 s, then the clip goes on. The Animator must not write over it: pause it meanwhile. Enemies without these pictures keep what they have.
    - **Flash:** today red is multiplied with the sprite, which turns a blue slime nearly black. Use `Flash(pale, solid: true)` with (255, 244, 214) for about 0.1 s. Crits stay gold.
-   - Star: `SkeletonFx` / `BossFx` already make sparks; on normal enemies there are none. Drops: `SlimeSplash.Show` with the slime's own colours (`SlimeColour`).
+   - Star: `BossFx` already makes sparks; on normal enemies there are none. Drops: `SlimeSplash.Show` with the slime's own colours (`SlimeColour`).
 3. **Plants** (`MapGround.cs`, tilemap `GroundDecor`, kinds Tuft and Flower). Make bent copies of the tiles: the top third moves 1 pixel (strong: 2), the middle 1, the foot stays. Give them to a `Tile` with its own `GetTileAnimationData`, starting later the further right the cell is, so the gust travels. For his feet: swap the few cells within 0.35 tiles while he stands there. No stretching or turning.
 4. **Step dust.** In `PlayerMovement` where the step sound plays. Colour a little lighter than the ground: grass (196, 203, 128), earth and stone need their own (`Zones.StepSound` already knows the ground). Pool it, as `AfterimageTrail` does.
 
