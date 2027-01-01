@@ -1,4 +1,4 @@
-# Wide portraits of Elda (card 102): all 15 faces, one head angle, NOT APPROVED YET
+# Wide portraits of Elda (card 102): all 15 faces, one head angle, APPROVED by the user 2027-01-02 ("it's good")
 
 The hero gets wide portraits so that his cape shows. The user picked "Both wide" (2027-01-01): Elda gets them too.
 
@@ -31,7 +31,7 @@ He now has his approved close-up faces unchanged on a wide body: 96x96 drawn pix
 Putting her close-up faces unchanged on a body, as for him, was offered; the user did not answer it, but they face two ways, which is what they refused. Open: her pixels are coarser than his (4 to 3). His faces turn three ways too, each with a body drawn for that direction.
 
 ## Still to do
-1. The user says yes or names the faces to change.
+1. Final art: ask the user for the downloads from Flow, then cut again.
 2. Everyone else who talks is still close, so they look larger beside these two: not decided.
 3. The hero's other wide faces: the cape chat.
 4. Build: as in "build" of `../Elda_Portraits/BRIEF.md`, with the 72x72 part above. Not written out yet.
