@@ -5,7 +5,7 @@ Picture: `B_Forge_Money.png` (made by `mock.py`).
 
 ## Decided by the user, 2027-01-01
 - Element on a sword: "B: the smith does it for money only". No shards.
-- What it does: "As today: nothing by itself, only its '+% fire damage' lines count". No weakness, no resistance.
+- What it does: "As today: nothing by itself, only its '+% fire damage' lines count". Enemies' resistance and weakness came later (card 84, `../Resistance/BRIEF.md`).
 - Iron Sword after Old Gulper: "Yes, for 6 silver". Replaces the decision of 2026-12-28.
 - The blacksmith: "Bertram", in his shop.
 - The price of forging: F Rank 100, E 250, D 600 bronze (1 silver; 2 silver 50 bronze; 6 silver). The user: "wait, higher price actually".

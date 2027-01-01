@@ -24,6 +24,7 @@ One run = 6 dungeon slimes + Old Gulper.
 | Outside at night (card 82, `NightRules`) | materials x2, stones F 82, E 16.5, D 1.5, nothing 6% |
 
 Lines in version 1: damage, attack speed, crit chance, life. One of each kind per item.
+Fire resistance line (card 84; armour, shield, amulet, ring): Weak 6 to 9%, Good 10 to 14%, Perfect 15 to 18%, at most 75% together. Ice, wind and lightning resistance wait for the first enemy that deals them.
 Damage line: Weak +6 to 9%, Good +10 to 13%, Perfect +14 to 15%.
 Potion materials: Slime Gel 25% (every slime), Healing Moss 8% (forest slimes only, until there are green ones). 3 Gel + 1 Moss = 1 potion.
 The first boss win still gives Sword Level 3. A win on the very first try always gives the Unique (user, 2026-12-25).
