@@ -1,24 +1,33 @@
-# Wide portrait of Elda beside the hero (card 102): PICKED, only one face drawn
+# Wide portraits of Elda (card 102): all 15 faces drawn, NOT APPROVED YET
 
-The hero gets wide portraits so that his cape shows. This shows Elda the same way, one calm face, before anything else is drawn. **The user picked "Both wide" (2027-01-01): Elda gets wide portraits too.** Not ready to build: all 15 faces the talks use are still to be drawn. This calm one is the guide for them; it is none of the 15 (nearest: `unimpressed`, which has half-closed lids).
+The hero gets wide portraits so that his cape shows. The user picked "Both wide" (2027-01-01): Elda gets them too. Then, on the way: **"You can use the position of the closeup, like just zoom them out you know"**: every wide face is her close-up, zoomed out, same head position and expression. Keep this for anyone else who gets wide portraits.
 
-- `Side_By_Side.png`: the talk box three times: both wide (she speaks, he speaks), and only he wide. `Both_Wide.png` and `Only_Hero_Wide.png` were the two choices.
-- `cut/Elda_wide_calm.png`: her cut picture, 96x96. `preview.py` makes all of these; run it with `py -3.14 -B`.
-- The hero beside her is `../Hero_Cape/cut/Wide_half_smile.png`, not changed.
+- `All_15_Wide.png`: each close-up with its wide version under it. `In_The_Box.png`: three of them in the talk box.
+- `cut/Elda_wide_<name>.png`: the 15 faces, 96x96, one drawn pixel = one pixel, standing on the lower edge. Names and looks: table in `../Elda_Portraits/BRIEF.md`. `Elda_wide_calm.png` is the first test, not one of the 15.
+- `cut.py` makes all of these from `source/screen/`. `preview.py` made the first test (`Side_By_Side.png`, `Both_Wide.png`, `Only_Hero_Wide.png`). Run with `py -3.14 -B`.
 
-## Size
-Elda is 64x78 drawn pixels, the hero about 72x82. Both are shown at 4 screen pixels per drawn pixel (at 1920x1080), and the box shows 72x72, so the lowest rows are cut off. Today's close-ups are 48 across, 6 screen pixels each: coarser. Her face is a little smaller than his.
+## Size and colours
+About 64x77 drawn pixels (armour 68). The box shows 72x72 of the 96x96: columns 12 to 83, rows 16 to 87, at 4 screen pixels each (1920x1080), same pixel size as the wide hero. The lowest 8 rows are not seen. The close-ups are 48 across at 6 screen pixels, so coarser.
+Colours: the 44 of her close-ups and two teals for the jacket. No pixel was painted by hand.
 
 ## How it was made
-Google Flow, academic account, own project "Jan 01 - 23:43", Nano Banana 2.1, first try, 0 credits. Nano Banana 3 was at its usage limit. Two pictures were attached: her portrait from `Npc/Elda/Elda_Expressions.png` (unimpressed) and the wide hero. The prompt is under the picture in Flow. It drew both people on one sheet so that they get the same size; the hero on it (`source/Flow_1_Hero_screen.png`, calm face) was only for that and is not used.
+Google Flow, shuaaroramirez account (the user's choice), project "Jan 01 - 23:53", Nano Banana 3, 1:1, 0 credits. Prompts are under the pictures in Flow.
+- **Side-facing ones:** four equal calm Eldas on one sheet (`Guide_Calm_x4.png`, `Guide_Armour_x4.png`), only the face changed. She stays at the same place and size.
+- **Front-facing ones** (unimpressed, commanding, determined, anxious, hidden_shadow): the close-up at 40 of 82 drawn pixels on green (`Guide_Front_Hat.png`, `Guide_Front_Rest.png`), Flow drew the rest around it.
+- **armour_dry, armour_glare:** Flow kept turning her head, so the close-up was set on the armour body first (`Guide_Front_Armour.png`) and Flow closed the gaps.
+- A picture gets into Flow without the Windows file window: show it in a local browser tab, take a screenshot, drop it on the page.
 
-**Next pictures: use the shuaaroramirez account in Flow** (user, 2027-01-01), the one the cape chat uses. This test was already drawn in the academic one.
+**Read from the screen**, 3.5 screen pixels per drawn pixel. For the final art, download the six sheets from Flow (ask the user first) and cut them again.
 
-**Read from the screen: a preview.** For final art download it from Flow (ask the user first) and cut it again; measure the grid again too.
+## Known
+- Her hat is rounder in the five front-facing ones than in the side-facing ones, and her head turns between lines, as in the close-ups.
+- armour_dry and armour_glare: the head is a little taller than in the other two, and a faint line is left in the hair over the forehead.
+- cold and sad differ less than in the close-ups: look at them in the game.
 
 ## Still to do
-- Her 15 faces, list in `../Elda_Portraits/BRIEF.md`. The ones in armour need their own wide guide.
-- Everyone else who talks is still close: decide them too, or they stand beside wide ones at another size.
-- Small faces read less well when wide; try `unimpressed` and `cold` first, they differ only in the eyes.
+1. The user says yes or names the faces to change.
+2. Everyone else who talks is still close, so they look larger beside these two: not decided.
+3. The hero's other wide faces: the cape chat.
+4. Build: as in "build" of `../Elda_Portraits/BRIEF.md`, with the 72x72 part above. Not written out yet.
 
 Not tested: Unity, the evening look, smaller screens.
