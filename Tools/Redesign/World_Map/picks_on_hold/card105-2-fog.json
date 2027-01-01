@@ -1,0 +1,14 @@
+{
+  "question": "World map: which fog over locked lands?",
+  "chat": "World map (card 105)",
+  "options": [
+    {
+      "label": "A  Pale mist",
+      "file": "Tools/Redesign/World_Map/2_Fog_A_Pale_Mist.png"
+    },
+    {
+      "label": "B  Dark cloud (suggested)",
+      "file": "Tools/Redesign/World_Map/2_Fog_B_Dark_Cloud.png"
+    }
+  ]
+}

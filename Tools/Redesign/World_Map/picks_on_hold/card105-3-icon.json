@@ -1,0 +1,18 @@
+{
+  "question": "World map: which gate icon?",
+  "chat": "World map (card 105)",
+  "options": [
+    {
+      "label": "A  Small gate (suggested)",
+      "file": "Tools/Redesign/World_Map/3_Icon_A_Small_Gate.png"
+    },
+    {
+      "label": "B  Guild pin",
+      "file": "Tools/Redesign/World_Map/3_Icon_B_Guild_Pin.png"
+    },
+    {
+      "label": "C  Tear",
+      "file": "Tools/Redesign/World_Map/3_Icon_C_Tear.png"
+    }
+  ]
+}

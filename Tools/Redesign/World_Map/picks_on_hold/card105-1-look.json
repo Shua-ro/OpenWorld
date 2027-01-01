@@ -1,0 +1,18 @@
+{
+  "question": "World map: which look?",
+  "chat": "World map (card 105)",
+  "options": [
+    {
+      "label": "A  Living colours (suggested)",
+      "file": "Tools/Redesign/World_Map/1_Look_A_Living.png"
+    },
+    {
+      "label": "B  Old paper",
+      "file": "Tools/Redesign/World_Map/1_Look_B_Old_Paper.png"
+    },
+    {
+      "label": "C  Night",
+      "file": "Tools/Redesign/World_Map/1_Look_C_Night.png"
+    }
+  ]
+}

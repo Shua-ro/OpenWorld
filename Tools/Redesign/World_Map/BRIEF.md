@@ -1,6 +1,6 @@
 # Card 105: the Guild map with gates (DRAFT, do not build yet)
 
-State 2027-01-02: pictures drawn, nothing picked yet. Becomes the build brief once the picks and questions below are answered.
+State 2027-01-02: ON HOLD. The system comes first (user: "finalize the system first"): `SYSTEM.md`. The pictures below are drawn but not picked; their dashboard files wait in `picks_on_hold/` and go back to `Tools/Dashboard/choices/` once the system is final.
 
 ## The wish
 
@@ -16,20 +16,12 @@ State 2027-01-02: pictures drawn, nothing picked yet. Becomes the build brief on
 
 Screens use the interface's 640x360 canvas, so the map is two screens wide. It opens at 640, 176 on the map, with Ashford in view. Boxes and text follow card 100.
 
-## To pick (also on the dashboard)
+## To pick, later
 
 1. Look: A living colours (suggested), B old paper, C night
 2. Fog: A pale mist, B dark cloud (suggested)
 3. Icon: A small gate (suggested), B guild pin, C tear
 4. Details: A guild sheet (suggested), B small card
-
-## To ask, one at a time
-
-1. Which gates are on the map at first
-2. Which details a gate shows
-3. What entering does (straight in, or a ride first), and what a cleared gate does
-4. Gates above his rank: locked, or allowed with a warning
-5. What lifts the fog
 
 ## Good to know
 

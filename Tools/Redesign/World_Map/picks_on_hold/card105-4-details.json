@@ -1,0 +1,14 @@
+{
+  "question": "World map: which gate details?",
+  "chat": "World map (card 105)",
+  "options": [
+    {
+      "label": "A  Guild sheet (suggested)",
+      "file": "Tools/Redesign/World_Map/4_Details_A_Sheet.png"
+    },
+    {
+      "label": "B  Small card",
+      "file": "Tools/Redesign/World_Map/4_Details_B_Card.png"
+    }
+  ]
+}
