@@ -639,3 +639,14 @@ Checked: compiles, Console clean, all edit-mode tests pass. In Play on a test sa
 - [ ] Loading a saved day; town portal out at night and back
 - [ ] The tip behind a talk, the bag, another tip
 - [ ] "Check the chances" in Give Item: the two night blocks
+
+## Support tomes (card 83, `Items/Support`, 2027-01-01)
+Checked: compiles, Console clean, all edit-mode tests pass. In Play on a test save, by code: Heavy goes in by click in the bag and the Basic attack spot; Whirlwind with it hits 32.3 against 23.0 and waits 10.4 s against 8; it stays after save and load; right click takes it out on the bar and the Basic attack spot, a full bag refuses; Elda sells it for 8 silver.
+- [ ] By hand: drag Heavy onto a tome in the bag, on the bar and in the Basic attack spot, also from a stack of two
+- [ ] Charged Slash and Crescent Wave hits with Heavy
+- [ ] The seconds and shade on the bar over a whole cooldown
+- [ ] A tome with Heavy dropped on the ground: pick up, save and load
+- [ ] Drops from Old Gulper and the Necromancer (10%)
+- [ ] Buying by click at Elda's, its tooltip there, the cheaper price with affinity
+- [ ] Gold frame and ribbon on the bar in WASD and Mouse mode and at other window sizes
+- [ ] Played: is it worth it on Whirlwind (10.4 s), is 8 silver right
