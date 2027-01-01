@@ -1,6 +1,6 @@
 # Build brief: music in the game (card 77)
 
-Status: **waits for the user's picks** (dashboard, `music-1-road` to `music-6-boss`). Do not build before the table below has them.
+Status: **ready to build**. The user picked all six on 2027-01-01.
 
 ## Decided by the user (2027-01-01)
 
@@ -10,26 +10,26 @@ Status: **waits for the user's picks** (dashboard, `music-1-road` to `music-6-bo
 
 ## Places and picks
 
-| Slot | Plays in | Takes | Pick |
-|---|---|---|---|
-| Road | title, `WorldMap` (clearing, Forest Road) | A Beyond These Walls, B Path Through The Mountains, C Memories Of Stone | open |
-| AshfordDay | `Village`, `AshfordGate`, `AshfordRide` while `DayClock.Dark` is below 0.5 | A Home Was You, B Amberlight, C Town Theme | open |
-| AshfordNight | the same scenes from 0.5 on | A The Long Way Home, B Moonlight, C There Is A Place | open |
-| Inside | `EldaShop`, `ArmourShop`, `Inn`, `InnUpstairs` | A A Small Fire Will Do, B Glow, C The Old Tower Inn | open |
-| Dungeon | `DGrade`, `ERankGate` | A Shadows And Dust, B Descent, C Dungeon Ambience | open |
-| Boss | every `BossRoom` fight | A Goliath, B Juggernaut, C The Summoning | open |
+| Slot | Plays in | Picked track and file |
+|---|---|---|
+| Road | title, `WorldMap` (clearing, Forest Road) | **Memories Of Stone**, `takes/Road_C_MemoriesOfStone.mp3` |
+| AshfordDay | `Village`, `AshfordGate`, `AshfordRide` while `DayClock.Dark` is below 0.5 | **Town Theme**, `takes/Day_C_TownTheme.mp3` |
+| AshfordNight | the same scenes from 0.5 on | **Moonlight**, `takes/Night_B_Moonlight.mp3` |
+| Inside | `EldaShop`, `ArmourShop`, `Inn`, `InnUpstairs` | **A Small Fire Will Do**, `takes/Inside_A_ASmallFireWillDo.wav` |
+| Dungeon | `DGrade`, `ERankGate` | **Shadows And Dust**, `takes/Dungeon_A_ShadowsAndDust.mp3` |
+| Boss | every `BossRoom` fight | **Goliath**, `takes/Boss_A_Goliath.mp3` |
 
 ## Sources and licences
 
-- Scott Buckley (all but the four below): `https://www.scottbuckley.com.au/library/`, CC-BY 4.0. Free in a sold game too; the credit is required: "[Track] by Scott Buckley, released under CC-BY 4.0. www.scottbuckley.com.au". Say "edited" if a track is cut to loop.
-- CC0, no conditions, from opengameart.org: Town Theme (cynicmusic), A Small Fire Will Do (Trex0n), The Old Tower Inn (RandomMind), Dungeon Ambience (yd).
-- Put the used ones in `Assets/_Project/Resources/Music/CREDITS.txt`, and show the credit somewhere the player can read it. There is no credits page yet: ask the user where it goes before building one.
+- Scott Buckley (Memories Of Stone, Moonlight, Shadows And Dust, Goliath): `https://www.scottbuckley.com.au/library/`, CC-BY 4.0. Free in a sold game too; the credit is required: "[Track] by Scott Buckley, released under CC-BY 4.0. www.scottbuckley.com.au". Say "edited" if a track is cut to loop.
+- CC0, no conditions, from opengameart.org: Town Theme (cynicmusic), A Small Fire Will Do (Trex0n). Name them on the credits page too.
+- **Credits page (user, 2027-01-01):** a small "Credits" entry in the title's main menu (`TitleScreen`, `GameMenuBuilder`) opens a page with the music names and the credit line above; Esc goes back. Also keep the same text in `Assets/_Project/Resources/Music/CREDITS.txt`.
 
 ## Files
 
 - Chosen takes go to `Assets/_Project/Resources/Music/<Slot>.ogg` (the slot names above), made with `imageio_ffmpeg` (`py`, Python 3.14 has it).
-- Level them all to -20 LUFS, so the volume in code is the same for all. Measured now: most about -14 to -16; Dungeon Ambience -39.5, A Small Fire Will Do -22. Use the original files, not the two `*_louder.mp3` listening copies.
-- Loop: these pieces have a beginning and an end. Don't cut them: play to the end, wait 20 to 40 s in silence, start again. The boss track has no pause: overlap its end and its start by 3 s.
+- Level them all to -20 LUFS, so the volume in code is the same for all. Measured now: most about -14 to -16; A Small Fire Will Do -22. Use its original `.wav`, not `Inside_A_louder.mp3`.
+- Loop: these pieces have a beginning and an end. Don't cut them: play to the end, wait 20 to 40 s in silence, start again. A Small Fire Will Do is made as a loop and only 1:04 long: play it twice before its pause. The boss track has no pause: overlap its end and its start by 3 s.
 - Import in Unity: Streaming, Vorbis, quality about 0.5, Load In Background.
 
 ## Code
@@ -53,5 +53,6 @@ Status: **waits for the user's picks** (dashboard, `music-1-road` to `music-6-bo
 
 - Each place plays its track; day to night fades; shop and back; boss start, win, die and try again.
 - Sound 0 with music on, music 0 with sound on; both kept after a restart.
+- The Credits page opens, reads well at 640x360 and closes.
 - Prologue and boss video without music under them. Talks and recorded lines easy to hear.
-- Also update: `ARCHITECTURE.md` (Music part), `Tools/Where/guide.txt`, and delete the `music-*.json` choices once picked.
+- Also update: `ARCHITECTURE.md` (Music part), `Tools/Where/guide.txt`.
