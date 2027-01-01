@@ -62,7 +62,7 @@ public class Necromancer : Boss
 
     static readonly Vector2 FireSize = new(0.7f, 0.45f);
     const float LaneHalf = 0.55f, HandsApart = 1.1f, HandsEvery = 0.07f, LaneStarts = 0.7f;
-    const float HeroFeetDown = 0.4f, SkeletonFeetDown = 0.4375f, RiseFrame = 0.14f, FadeTime = 0.35f, KeepAway = 4f, Rim = 1.2f;
+    const float HeroFeetDown = 0.65625f, SkeletonFeetDown = 0.65625f, RiseFrame = 0.14f, FadeTime = 0.35f, KeepAway = 4f, Rim = 1.2f;
 
     enum Attack { Fire, Hands }
 
@@ -108,7 +108,7 @@ public class Necromancer : Boss
     {
         hurtSince += amount;
         hurtInChant += amount;
-        Vector2 middle = Feet + Vector2.up * 0.9f;
+        Vector2 middle = Feet + Vector2.up * 1.35f;
         fx.Burst(from.HasValue ? Vector2.MoveTowards(from.Value, middle, 0.8f) : middle, 4, new Vector2(1f, 0.8f), 1f, Bone);
     }
 

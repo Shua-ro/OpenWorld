@@ -174,17 +174,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.0625}
+  m_Offset: {x: 0, y: -0.09375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.3125}
-    oldSize: {x: 3, y: 3}
+    oldSize: {x: 4.5, y: 4.5}
     newSize: {x: 3, y: 3}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.9, y: 0.75}
+  m_Size: {x: 1.35, y: 1.125}
   m_EdgeRadius: 0
 --- !u!114 &7623933929749216714
 MonoBehaviour:
@@ -225,7 +225,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5ba355861953c4a904053b06381ade, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SortAtFeet
-  feet: 0.4375
+  feet: 0.65625
 --- !u!114 &4888239688596382293
 MonoBehaviour:
   m_ObjectHideFlags: 0

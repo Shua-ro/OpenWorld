@@ -48,8 +48,8 @@ public static class NecromancerBuilder
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.sleepMode = RigidbodySleepMode2D.NeverSleep;
         var solid = root.AddComponent<CapsuleCollider2D>();
-        solid.size = new Vector2(0.9f, 1.5f);
-        solid.offset = new Vector2(0f, 0.75f);
+        solid.size = new Vector2(1.35f, 2.25f);
+        solid.offset = new Vector2(0f, 1.125f);
 
         root.AddComponent<Health>();
         root.AddComponent<Enemy>().data = Data();
@@ -60,7 +60,7 @@ public static class NecromancerBuilder
         var he = root.AddComponent<Necromancer>();
         he.body = picture;
         he.solid = solid;
-        he.frames = Cut("Boss/Necromancer", 8, 2, Cell, new Vector2(0.5f, FeetUp / (float)Cell), 48);
+        he.frames = Cut("Boss/Necromancer", 8, 2, Cell, new Vector2(0.5f, FeetUp / (float)Cell), 32);
         he.hands = Cut("Boss/BoneHands", 5, 1, 56, new Vector2(0.5f, 0.25f), 32);
         he.fire = Sprites("Skeleton/Skeleton_Burst"); // the mage's
         he.warrior = Load<GameObject>(Prefabs + "skeleton_warrior.prefab");

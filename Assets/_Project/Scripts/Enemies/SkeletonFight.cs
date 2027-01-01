@@ -35,7 +35,7 @@ public class SkeletonFight : MonoBehaviour
     [Tooltip("It stands guard: it only moves and strikes when he comes this near, and goes back to its place when he leaves. 0 = it hunts him.")]
     public float guards;
 
-    const float FeetDown = 0.4375f, HeroFeetDown = 0.4f, SwingHits = 1.3f, ArrowLocks = 0.25f, SlamAhead = 0.95f, LooksEvery = 0.2f, Remembers = 3f;
+    const float FeetDown = 0.65625f, HeroFeetDown = 0.65625f, SwingHits = 1.3f, ArrowLocks = 0.25f, SlamAhead = 0.95f, LooksEvery = 0.2f, Remembers = 3f;
     static readonly Vector2 Sees = new Vector2(8.5f, 5.5f); // inside the screen
     static readonly RaycastHit2D[] between = new RaycastHit2D[8];
     static ContactFilter2D solid;

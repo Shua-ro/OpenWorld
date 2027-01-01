@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>A skeleton archer's arrow: flies straight, hurts the hero once, ends at a wall. A dash goes through it.</summary>
 public class SkeletonArrow : MonoBehaviour
 {
-    const float Speed = 8f, Range = 10f, Hits = 0.34f, FloorDown = 0.4375f;
+    const float Speed = 8f, Range = 10f, Hits = 0.34f, FloorDown = 0.65625f;
 
     EnemyData data; // not the archer himself: he may be dead before it lands
     string archer;
