@@ -1,8 +1,8 @@
 # The hero's armour and large cape (card 102): design, NOT READY TO BUILD
 
-**State 2027-01-01: cape type B (wrapped cloak) PICKED by the user ("this type of cape"), picture `source/Flow_1_Cape_B.webp`. The armour in it is REFUSED ("but why isnt he wearing armour?"): it looks like normal clothes.** New armour prompts are below, no pictures of them yet. Don't build from this yet.
+**State 2027-01-01: cape type B (wrapped cloak) PICKED by the user ("this type of cape"), picture `source/Flow_1_Cape_B.webp`. The armour in it is REFUSED ("but why isnt he wearing armour?"): it looks like normal clothes.** Both new armours are drawn on the same man and cloak, waiting for the pick: `Armour_1_and_2.png` (1 plated leather, 2 steel chest). Don't build from this yet.
 
-The user makes the pictures in Flow directly: this chat's own tries were refused ("unusual activity", then a usage limit). Don't change Flow's page with scripts.
+Flow: made in the user's shuaaroramirez account, project "Jan 01 - 16:45" (the user chose it), 0 credits. The academic account was refused ("unusual activity", then a usage limit). Don't change Flow's page with scripts. Armour 1 is an edit of armour 2, so both are in one picture's history. The files in `source/` named `_screen` were read from the screen at small size: good for choosing, not for cutting sprites.
 
 Scene: `Armour_Promise_Script.md` (vest, trousers, cape from Elda).
 
