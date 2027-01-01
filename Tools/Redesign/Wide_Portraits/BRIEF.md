@@ -40,10 +40,23 @@ Google Flow, shuaaroramirez account (the user's choice), project "Jan 01 - 23:53
 
 Not tested: Unity, the evening look, smaller screens.
 
-## Bram, Tilly, Bertram and the innkeeper (sample, waiting for the user's yes)
-Asked by the user (2027-01-02, through the Orchestrator): "we need a tweak on those portraits like mc and elda which was closeup portraits zoomed out". **Only the sample is drawn: Bram, calm.** The other 14 faces wait for the yes.
-- `Town_Sample_Row.png` (hero, Elda, Bram side by side), `Town_Sample.png` (in the talk box; both lines are made up), `cut/town/Bram_calm.png` (96x96).
-- `town_wide.py` makes them, same way as Elda: close-up from `../Town_Portraits/faces/`, 0 changed pixels, on `source/body_town/<body>.png`, in the person's own 44 colours. The body is a screen read; for the final art download it from Flow (ask first), then set its grid again and colour strength 1.
-- Flow got two pictures: the close-up on green (`source/Guide_One_Bram_Side.png`) and his old chest-up portrait for the clothes (`source/Guide_Clothes_Bram.png`). The prompt is under the picture in Flow.
-- Bodies still to draw: Bram front (firm, fond), Tilly front (calm, flat, happy, and surprised if it fits) and side (proud), Bertram side to the right (calm, approving) and to the left (appraising), innkeeper side (calm, curious, smile). Bram puzzled goes on the sample's body. The clothes come from their old portraits in `Assets/_Project/Art/Npc`.
-- The pick is on the dashboard: `Tools/Dashboard/choices/wide-bram.json`; delete it after the answer.
+## Bram, Tilly, Bertram and the innkeeper (all 15 drawn, NOT approved yet)
+Asked by the user (2027-01-02, through the Orchestrator): "we need a tweak on those portraits like mc and elda which was closeup portraits zoomed out", then all at once.
+- `cut/town/<Person>_<face>.png`: 15 faces, 96x96, shown whole at 3 screen pixels. `Town_All_15.png`: all. `Town_In_The_Box.png`: one of each in the talk box (all lines are made up).
+- `town_wide.py` makes them, same way as Elda: close-up from `../Town_Portraits/faces/`, 0 changed pixels in all 15, on a body from `source/body_town/`.
+
+| Body | Faces |
+|---|---|
+| bram_side | calm, puzzled |
+| bram_front | firm, fond |
+| tilly_front | calm, flat, happy, surprised |
+| tilly_side | proud |
+| bertram_right | calm, approving |
+| bertram_left | appraising |
+| inn_side | calm, curious, smile |
+
+- Flow got two pictures per body: the close-up on green (`source/Guide_Town_*.png`, Bram's side `Guide_One_Bram_Side.png`) and the old chest-up portrait for the clothes. Prompts are under the pictures in Flow. A body drawn only for Tilly's surprised face came out in another style and is not used.
+- Colours: the person's 44; from the collar down also 20 from the old portrait (steel, leather, apron). A screenshot of Flow shows Display P3 colours; the script turns them back to sRGB.
+- Tilly's shield from the old portrait is left out, so that her armour shows. Bertram's wide shoulder touches the frame.
+- **The bodies are screen reads.** For the final art download the 7 from Flow (ask the user first), put the new grid in `BODY` and the screen read flag to False.
+- The question is on the dashboard: `Tools/Dashboard/choices/wide-town.json`; delete it after the answer.
