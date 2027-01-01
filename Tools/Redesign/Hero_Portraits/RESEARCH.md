@@ -1,6 +1,6 @@
 # The hero's portraits (card 89): research, 2027-01-01
 
-Question: are the portraits moving in the right direction, and should they become pixel art? Answer: **yes to pixel art. Keep his design, size and framing; replace the way he is coloured and posed.** The three directions are in `BRIEF.md`.
+Question: are the portraits moving in the right direction, and should they become pixel art? Answer: **yes to pixel art. Keep his design, size and framing; replace the way he is coloured and posed.** The user picked style C; see `BRIEF.md`.
 
 ## What is wrong now (measured, `0_Why_Not_Pixel.png`)
 1. Too many colours. One face, sampled to its 96x96 drawn pixels, has about 2,000 colours. His small sprite (standing, boots) has 20; Bertram's portrait has 47. Cheek, hair and eye are soft gradients, which reads as a shrunk painting.

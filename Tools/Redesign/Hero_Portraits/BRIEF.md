@@ -1,55 +1,43 @@
-# The hero's portraits in real pixel art (card 89): brief
+# The hero's portraits in real pixel art (card 89): build brief
 
-**Wait for the user's pick: A, B (recommended) or C.** Goal pictures: `A_Bust.png`, `B_Close.png`, `C_Sprite.png`. Why: `RESEARCH.md`. The choice is on the dashboard: `Tools/Dashboard/choices/hero-portraits.json`.
+**Style C, like his small figure: picked by the user on 2027-01-01.** All 16 faces the talks use are drawn. The user has not seen the 12 new ones yet: show `C_All_16.png` and wait for a yes before step 1. Goal pictures: `C_All_16.png`, `C_In_The_Box.png`. Why: `RESEARCH.md`. Read the memory note `unity-automation` first. One commit per step, no push.
 
-| | A: head and shoulders | B: close-up | C: like his small figure |
-|---|---|---|---|
-| Drawn pixels | 48x48 | 48x48 | 32x32 |
-| Screen pixels each at 1080p | 6 | 6 | 9 |
-| Colours per face | 11-12 | 11-13 | 12 |
-| Good | closest to today | moods are easiest to read, most personality | matches the small figure best |
-| Less good | eyes are only a few pixels | hoodie hardly shows | looks younger, little room for quiet moods |
+Styles A and B are kept in `Backup_Portraits/` (not in git; its README says how to switch).
 
-His look is unchanged: tired eyes, navy hair, gray hoodie. New: pale skin like the small figure, and his head and shoulders move with the mood. Every colour is one of his small figure's own (`Body_Boots.png`), because the user answered card 87 with "keep today's colours and light"; the new palette is not used. The pixels are larger than the world's 4 (pixel setup B) but whole steps of the interface's 3.
+## The pictures
+- `final/Swordsman_Pixel_Faces.png`: 384x384, 4 by 4 cells of 96x96, no gaps. The same faces also lie there one by one.
+- 32x32 drawn pixels per face, each 3x3 in the file, so 9 screen pixels at 1080p. Checked: no uneven block, no half-clear pixel.
+- Colours: those of his small figure. `scared` also has three ice blues, `frozen_smile` one pale skin.
+- The body stays in the same place from face to face; only the head and shoulders move.
 
-## How his personality shows (no new lines)
-- **Calm** is his normal face: half-closed eyes, flat mouth.
-- **Unimpressed:** head back, one eyebrow up, looks down his nose. For dry remarks.
-- **Half smile:** looks away when he smiles; he does not want to be caught at it.
-- **Determined:** chin down, straight at the player. Rare, so that it counts.
-- Strong comedic faces stay rare and in the quieter version.
+| Row | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| 1 (top) | serious | deadpan | half_smile | resolute |
+| 2 | puzzled | wonder | uneasy | sorrow |
+| 3 | shocked | awkward | tired | stunned |
+| 4 | confused | scared | proud | frozen_smile |
 
-## Step 1: draw the missing faces (no Unity)
-Four exist in `faces/`. The talks use 16 names, so 12 are missing. Install nothing before all 16 are there, or two styles mix.
+## Steps
+1. **Import.** In `Editor/EldaArtBuilder.cs`, `BuildHeroFaces`: copy the sheet to `Art/Character/Portraits/Swordsman_Pixel_Faces.png` and cut it with `Slice`, names `Swordsman_<face>`, cells of 96, `smooth: false`. That gives Point filter and no mipmaps; the old faces use `smooth: true`, do not copy that. Unity counts rows from the bottom: the top row has y = 288.
+2. **Use only the new sheet.** In `AllFaces` replace the old hero pictures (`HeroPath`, `Hero12`, the two `HeroOne`) with the new one. Two sprites of the same name would clash. Take the hero out of `BuildStoryFaces` too, or a rerun cuts the old sheet again. Keep the stars' part. Then Refresh Talk Faces.
+3. **The main menu** (`Art/UI/Title/HeroClasses.asset`) also points at `Swordsman_Faces`. Point it at the new `serious`, look at the card at its real size, and show it to the user.
+4. **Background behind him:** 2f497b in the pictures. Today's is darker and hides his hair. It is shared with the other people's faces, so show the user both.
+5. **Stars of `proud`:** the places in `FaceStars.cs` were made for the old picture. He is smaller now; look that none lies on his face. They matter more than before: without them `proud` looks much like `half_smile`.
+6. Leave the old pictures in Assets until the user has played it. Then ask before removing them.
 
-| Have | Name in the talks |
-|---|---|
-| calm / unimpressed / half_smile / determined | `serious` / `deadpan` / `half_smile` / `resolute` |
+`SpeakerFace` needs no change: it takes pictures 96 high. No talk file changes; they are the user's.
 
-Missing and used: `puzzled`, `wonder`, `uneasy`, `sorrow`, `shocked`, `awkward`, `tired`, `stunned`, `confused`, `scared`, `proud`, `frozen_smile`. Not used by any line today: `awkward_laugh`, `soft_smile`, `afraid`, `disgust`, `focus`, `smile`; draw them last.
-
-1. Google Flow, Nano Banana 3, 16:9, own project and tab. Nothing bought; if the credits are gone, tell the user at once.
-2. Attach `source/Guide_Face_And_Sprite.png` and the chosen sheet: A `Flow_1_Bust_Chunky`, B `Flow_6_Close_Chunky`, C `Flow_3_Sprite_a`. Four faces per picture, 2x2, flat green. Ask for the same pixel size, framing and pale skin, one short line per mood with the head's tilt. No sweat drops, no big grins.
-3. Show the picture at its real 1344x756 and read it from the screen. Measure the grid: it must be 7 screen pixels per drawn pixel (C: 14). Throw away any with a mixed grid; two of six had one.
-4. Add the sheet to `SETS` in `cut.py`, run it, then `preview.py`. Never repaint a face by hand; ask Flow again.
-5. Show all faces beside each other to the user and wait for the yes.
-
-## Step 2: install (Unity, after the yes)
-- Export each face at exactly 96x96 (A and B doubled, C tripled, nearest neighbour). `SpeakerFace.Fits` accepts 96 high or at least 256.
-- Import: **Point filter**, no compression, no mipmaps. Today's faces are Bilinear; do not copy that setting.
-- Keep every sprite name (`Swordsman_...`), so no talk file changes. The talk files are the user's.
-- `Build Hero Faces` copies `../Swordsman_Game/Portraits_Original.png` into Assets and would bring the old faces back: change its source first. Then Refresh Talk Faces.
-- Background behind him: 2f497b in the pictures. On today's darker blue his hair is harder to see; show the user both in the game.
-- The stars of `proud` have places made for the old framing: check them again.
-- Keep the old sheets outside Assets, so one step brings them back.
+## Six old names have no new face
+`awkward_laugh`, `soft_smile`, `afraid`, `disgust`, `focus`, `smile`. No line uses them. After step 2 they are gone, and Check Talks should report a line that asks for one. Check that it does. Draw one only when a line needs it.
 
 ## Done when
-Every line of his shows a new face, edges are sharp at 1280x720, 1920x1080 and 2560x1440, and one talk each in light and in `@dark` was played.
+- Check Talks is clean, and every face was seen once in the real box.
+- Pixels are even and sharp at 1280x720, 1920x1080 and 2560x1440.
+- One talk by day, one in `@dark`, one with Elda opposite, and the change from face to face (fades in 0.2 s) were looked at.
 
 ## Open
-- Elda, Bertram, the innkeeper, Bram and Tilly keep the old style until they get their own card. Beside him they will look different.
-- Not tested: anything in Unity; the evening look; two faces in one talk.
-- In B and C he sometimes turns the other way, so his parting changes sides. Ask Flow to keep one side if the user minds.
+- Elda, Bertram, the innkeeper, Bram and Tilly keep the old style, so he looks different beside them until they get their own card.
+- Not tested: anything in Unity, the evening, two faces in one talk.
 
 ## How it was made
-Flow drew six sheets. Two were dropped (`Flow_5` has pixels of 3.5; `Flow_2` had a mixed grid and was deleted). `Flow_4` gives only C's unimpressed face. `guides.py` makes the guide, `cut.py` takes one colour per drawn pixel and gives it the nearest colour of his small figure, `preview.py` puts the faces into the real box on card 86's picture of setup B. All with `py -3.14 -B`.
+Google Flow, Nano Banana 3, nothing bought. The picked sheet (`source/Flow_3_Sprite_a.png`) was attached and Flow drew four new moods per picture, two tries each. `cut.py` takes one colour per drawn pixel and gives it the nearest colour of the small figure; nothing was repainted by hand. `FACES` in it says which try each face comes from. Flow_7 to Flow_9 were read from the screen at half size, so 7 screen pixels are one drawn pixel; Flow_3 and Flow_4 have 14. `preview.py` makes the two goal pictures. All with `py -3.14 -B`.
