@@ -1,6 +1,6 @@
 # Card 81: how guild bounties and the ranks above C work
 
-State 2027-01-02: being settled, one question at a time. Questions 1 to 6 are answered. Points marked (s) were suggested along with an answer and not asked apart. No pictures and no build until the user calls the system final.
+State 2027-01-02: being settled, one question at a time. Questions 1 to 6 are answered, 7 in part. Points marked (s) were suggested along with an answer and not asked apart. No pictures and no build until the user calls the system final.
 
 Builds on card 105 (`Tools/Redesign/World_Map/SYSTEM.md`), which settles gates, the clerk's map and the way from D to C Rank. This card does not change any of that.
 
@@ -12,6 +12,8 @@ Builds on card 105 (`Tools/Redesign/World_Map/SYSTEM.md`), which settles gates, 
 - A bounty gives money and mana stones, by the rank on its poster; a handmade monster gives more of both (s). Paid at the desk (s). No drop is made just for a bounty. What the monster itself drops is the usual loot (s).
 - Bounties count toward his rank only above C. From D to C it stays ten points from gates (card 105); from C up he needs gates and bounties.
 - From C to B, and from B to A: ten gate points and three bounties, each counted from his last new card. A gate of his own rank is 2 points, one rank lower is 1, lower still 0 (s). Once both are full the clerk stamps the new card; there is no test.
+- When he is close to B Rank a story quest is issued, and in it he awakens. This belongs to B only. What awakening means is open (question 8).
+- The count stops at nine points until that quest is done; the quest gives the tenth, and with the three bounties done he is B Rank (s).
 - S Rank waits for the main quest (s).
 
 ## Questions, in order
@@ -22,7 +24,8 @@ Builds on card 105 (`Tools/Redesign/World_Map/SYSTEM.md`), which settles gates, 
 4. What a bounty gives. **Answered: money and mana stones.** A drop of its own for each handmade monster is out: it would need a new item every time.
 5. Whether bounties count toward his rank. **Answered: only above C.**
 6. How he gets from C to B and from B to A. **Answered: gates and bounties, no test.**
-7. What a higher rank gives him: harder gates and posters with better pay, that and people noticing (suggested), or that and a pay bonus. **Asked, open.**
+7. What a higher rank gives him. **Answered for B: he awakens, in a story quest.** Harder gates and posters with better pay come with every rank (s). Still open: whether people also notice, with a few new lines at each rank (suggested).
+8. What awakening is: a new power (suggested), a memory, or both. **Asked, open.**
 
 Later answers may drop or add questions.
 
@@ -36,6 +39,7 @@ Later answers may drop or add questions.
 - 2027-01-02, question 4, on special drops: "if we doo handmade drop then we'll get a hard time turning it a repeatable mechanics cause we need to create unique drop each time", then "Money and mana stones"
 - 2027-01-02, question 5: "Only above C"
 - 2027-01-02, question 6: "No test"
+- 2027-01-02, question 7: "he a story quets will be issued when he is close to climbing B, there  he will awaken"
 
 ## Already true in the game and the scripts
 
@@ -44,4 +48,6 @@ Later answers may drop or add questions.
 - Quests can already count kills and pay EXP, money and mana stones (`QuestData`).
 - Elites exist (`Enemies/Elite.cs`): a stronger version of a normal enemy. A named monster could build on them.
 - Outdoor enemies are harder at night and drop better things (`NightRules`).
+- "Awaken" is already the name of a crafting action (an F stone turns a Common item Magic). One of the two needs another word on screen.
+- `True_Ending.md` says hidden memories come back at the collapse: he was once a hero of another world. Whether that memory stays is still open there.
 - Mana stones above D do not drop yet.
