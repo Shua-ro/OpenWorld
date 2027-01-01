@@ -1,4 +1,5 @@
-"""Makes the before/after pictures of card 86 out of real 1920x1080 game screenshots. Usage: py mockup.py <name> | all"""
+"""Makes the before/after pictures of card 86 out of real 1920x1080 game screenshots. Usage: py mockup.py <name> | all | base
+"base" only writes the plain setup B views, 480x270, one pixel per art pixel."""
 import sys
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 G='Tools/Redesign/'; O=G+'Pixel_Setup/'
@@ -45,5 +46,10 @@ def make(name):
         z=v.crop(box).resize((960,960),0); d=ImageDraw.Draw(z); d.rectangle((0,0,d.textlength(t.split(':')[0],font=F)+24,50),fill=(20,20,24)); d.text((12,6),t.split(':')[0],font=F,fill='white')
         o.paste(z,(i%2*970,i//2*970))
     o.save(f'{O}{name}_closeup.png'); print(name,'done')
+def base(name):
+    p,hud,(cx,cy)=SHOTS[name]; small(Image.open(p).convert('RGB')).crop((cx,cy,cx+480,cy+270)).save(f'{O}base/{name}_480x270.png')
 if __name__=='__main__':
+    if sys.argv[1]=='base':
+        for n in SHOTS: base(n)
+        sys.exit()
     for n in (SHOTS if sys.argv[1]=='all' else sys.argv[1:]): make(n)
