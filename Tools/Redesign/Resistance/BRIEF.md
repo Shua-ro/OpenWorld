@@ -27,7 +27,7 @@ This replaces "No weakness, no resistance" in `../Sword_Forge/BRIEF.md`.
 
 ---
 # BUILD BRIEF for Sonnet
-Before starting: Unity free, and card 78 (the basic tome) not being built at the same time: both touch the hit code. No new art.
+Before starting: Unity free. Card 78 (the basic tome) is built after this one, not at the same time: both touch the hit code. No new art.
 
 ## 1. Numbers (`LootRules`)
 - `MaxResist = 75`, `EnemyResists = 40`, `EnemyWeak = 25` (percent).
@@ -61,9 +61,12 @@ Before starting: Unity free, and card 78 (the basic tome) not being built at the
 - Pass the element on: `EnemyTouch` (`enemy.TouchElement`), `SkeletonFight.Hurt` (`data.touchElement`), `Necromancer.Hurt` (new argument: Fire in `OneFire`, Physical for the hands). Skeletons he raises copy the data, so they keep it. `GiantSlime` stays as it is.
 - Damage numbers and `NightRules` do not change.
 
-## 4. The hero hits
-In `PlayerSkills.Hit`, inside `if (stats != null)`: `damage *= enemy's Takes(stats.HitElement(stats.Gear))`. That covers the swing, all tomes and Cutting Dash; `plain` (Riposte) stays out. Life steal follows by itself, it counts the life really lost.
-If card 78 is built first and its tome has an element of its own, use the element that hit really has, in both places (matching lines and `Takes`).
+## 4. The hero hits: `PlayerSkills.cs`, `PlayerStats.cs`
+Card 78 is built after this one and uses all of it (`../Basic_Tome/BRIEF.md`, section 1).
+- `Hit` and `SkillHit` get an optional `Element? element = null`. Null = `stats.HitElement(stats.Gear)`: the swing, today's three tomes and Cutting Dash.
+- `PlayerStats.DamageMultiplier` takes the element instead of asking `HitElement` itself. Add `DamageAs(Element)` and the same with boss damage. `Damage` and `DamageToBoss` stay, for the gear's element.
+- One method `NormalHit(Health enemy, float multiplier, Element? element)`: the damage of a hit without crit and burst, with Executioner, boss damage, Slipstream and the enemy's `Takes(element)`. `Hit` itself uses it, then adds crit and burst. Mind `NormalHitFactor` (All In): it counts only without a crit, so a crit must not get it.
+- `plain` (Riposte) stays out of all this. Life steal follows by itself, it counts the life really lost.
 
 ## 5. Shown
 - **Stats tab** (`CharacterStatsView`), made in code like `AddArmourRow`. Four signs 20x20 at page x 201, 243, 285, 327, y 243; number 21 to the right of each sign, on one line with it; Ink, or Soft at 0%. They end at x 369, the Undo button starts at 370: keep them clear. Sprites: take `ItemTooltip.elementIcons`, as `SlotGridView` does.
@@ -74,7 +77,7 @@ If card 78 is built first and its tome has an element of its own, use the elemen
 - Forge tab: no change.
 
 ## 6. Done when
-- Tests: 100 fire with 36% leaves 64; armour does not lower fire; resistance does not lower physical; 200% resistance still lets 25% through; a "-3% damage taken" line lowers both; `Takes` gives 0.6, 1.25, 1, and 1 for Physical; a red slime of each size deals fire and resists fire; a tome hit with a Fire sword on a red slime deals 60%, on a green one 125%; Riposte is not changed; no weapon can roll a resistance; armour and ring can roll only the fire one; the line survives save and load. `NothingGoesOverItsCap` also covers resistance.
+- Tests: 100 fire with 36% leaves 64; armour does not lower fire; resistance does not lower physical; 200% resistance still lets 25% through; a "-3% damage taken" line lowers both; `Takes` gives 0.6, 1.25, 1, and 1 for Physical; a red slime of each size deals fire and resists fire; a tome hit with a Fire sword on a red slime deals 60%, on a green one 125%; Riposte is not changed; an element passed to `Hit` makes only its own lines and the enemy's `Takes` for it count, whatever the sword is; null gives the sword's; `NormalHit` equals a real hit without crit, also with All In; no weapon can roll a resistance; armour and ring can roll only the fire one; the line survives save and load. `NothingGoesOverItsCap` also covers resistance.
 - `ContentCheck`: an enemy that is weak to what it resists is a mistake.
 - All tests pass. One short Play check: a vest with fire resistance, the Stats tab, a hit from a red slime and from a mage.
 - Updated: `Loot_Proposal.md` (lines), `ARCHITECTURE.md` (items, enemies, and "How to add" an enemy: choose its element), the "No weakness, no resistance" line in `../Sword_Forge/BRIEF.md`, `.claude/skills/temper/CHECKLIST.md`, card 84.
