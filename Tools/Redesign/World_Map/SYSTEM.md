@@ -8,6 +8,7 @@ From the card: the clerk opens the map near Ashford, fog covers locked regions, 
 
 1. **Both: new gates keep appearing, and now and then there is a handmade story gate** (user's pick, 2027-01-02). About three are open near Ashford at a time. A cleared one closes for good; a new one opens somewhere else a day or so later. Built from a few dungeon layouts with changing enemies, boss and rank. A story gate has its own place, name and boss.
 2. **A gate above his rank is shown but locked** (user, 2027-01-02: "Shown but locked"). As a D Rank he can enter F, E and D gates. Now and then a C gate shows with a lock, until he is C Rank.
+3. **Only D gates count towards the ten for C Rank**, from the day he registers (user, 2027-01-02: "Only D gates"). F and E gates still give loot and money. The two gates from before do not count.
 
 ## Already true in the game and the scripts
 
@@ -20,9 +21,11 @@ From the card: the clerk opens the map near Ashford, fog covers locked regions, 
 
 ## Questions, in this order
 
+Ask them in the chat only, not on the dashboard (user, 2027-01-02: "just write it here").
+
 1. Answered
 2. Answered
-3. Which cleared gates count towards the ten: any rank or only his own, and do the two from before he registered count
+3. Answered
 4. What a gate's details show, and whether the posted rank can be wrong
 5. What entering does, and what refusing does
 6. What clearing, dying and leaving early do to a gate
