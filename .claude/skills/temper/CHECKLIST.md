@@ -665,3 +665,14 @@ Brief: `Tools/Redesign/Loot_Names/BRIEF.md`. Seen once: a pile like picture C in
 - [ ] A big pile after many kills, the boss's loot (Old Gulper, Necromancer), items thrown out of the bag, loot on both sides of a wall
 - [ ] A list partly behind the hotbar, night, other window sizes, a left button bound to something else in WASD
 - [ ] Rare and Unique plates and rays, skill tome plate, names in the dungeon's dark
+
+## Elemental resistance (card 84, 2027-01-01)
+
+Brief: `Tools/Redesign/Resistance/BRIEF.md`. Seen once: the four signs with a 7% vest and the fire breakdown, a mage's fire cut by it, a red slime's touch hitting. Tests cover the two formulas, the enemies' elements and which gear rolls it.
+
+- [ ] Tooltip of a piece with fire resistance: "physical damage taken", the line, "If equipped" rows; the words fit on the Craft tab
+- [ ] Armour row breakdown ("Physical hits"); a ring with the line; four lines added up; the line after save and load
+- [ ] A sword's hit and a tome's hit on a red, green and blue slime with Fire, Ice and no element (numbers differ); a crit with All In; Riposte unchanged
+- [ ] Necromancer: Grave Fire is resisted, bone hands and his skeletons' arrows are not; a skeleton mage, also a raised one
+- [ ] No test yet: `NormalHit` equals a real hit, an element passed to `Hit`, a tome hit on an enemy, the line after save and load
+- [ ] Playtest: nothing shows that an enemy resists. Is it noticed that the sword's element matters?
