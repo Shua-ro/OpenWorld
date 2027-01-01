@@ -1,8 +1,9 @@
-"""How much of a real 1920x1080 or 1280x720 game screenshot sits on one pixel grid: share of 3x3 (2x2) blocks with one colour."""
+"""How much of a real 1920x1080 or 1280x720 game screenshot sits on one pixel grid: share of 3x3 (2x2) blocks with one colour.
+Usage: py grid_check.py [pixels per art pixel] pictures. Setup B is 4 at 1920x1080 and 2 at 1280x720; without a number it takes the old 640x360 view."""
 import sys
 from PIL import Image, ImageChops
-def check(p):
-    im=Image.open(p).convert('RGB'); w,h=im.size; n=w//640; best=None
+def check(p,n=0):
+    im=Image.open(p).convert('RGB'); w,h=im.size; n=n or w//640; best=None
     lo=hi=im
     for ox in range(n):
         for oy in range(n):
@@ -16,4 +17,5 @@ def check(p):
     c=im.getcolors(1<<24)
     print(f'{p[15:]}: grid {n}x, offset {best[3]}, flat blocks {best[0]:.0%}, nearly flat(<=8) {best[1]:.0%}, clearly broken(>24) {best[2]:.0%}, colours {len(c)}')
 if __name__=='__main__':
-    for p in sys.argv[1:]: check(p)
+    a=sys.argv[1:]; n=int(a.pop(0)) if a[0].isdigit() else 0
+    for p in a: check(p,n)

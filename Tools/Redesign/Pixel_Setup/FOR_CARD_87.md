@@ -27,6 +27,6 @@ The user picked setup B on 2027-01-01.
 
 - `base/*_480x270.png`: setup B views from real screenshots. The old smooth light is still baked in, and the edges hold bits of HUD (not in `shop`).
 - Better for new light: draw the town without light from `../Ashford_Town/town.py` (32 per tile) and paste the people 1 to 1.
-- Check: `grid_check.py` on the finished 1920x1080 picture without HUD. It is made for a grid of 3, so first test a version enlarged 3 times; it should show 100 percent flat blocks.
+- Check: `grid_check.py` on the finished 1920x1080 picture without HUD. Run `py grid_check.py 4 <picture>`; it should show 100 percent flat blocks.
 
 Not tested in Unity: whether the light can be drawn exactly like this. Step 5 of `BRIEF.md` has the two ways to try.

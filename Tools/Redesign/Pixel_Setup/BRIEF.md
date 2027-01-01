@@ -13,7 +13,7 @@ For a Sonnet chat. **The user picked setup B on 2027-01-01: "B: grid fixed, came
 | 2. The grid and the nearer view | **Now**, after the skeletons |
 | 3. Movement | **Now** |
 | 4. Camera moves in scenes | **Now** |
-| 5. Light in hard steps | **Wait for card 87** (number of steps, colours). Until then the light stays smooth inside each art pixel, but on the grid |
+| 5. Light in hard steps | **Wait for card 87** (number of steps, colours). Until then the light should sit on the grid (one colour per art pixel), but still fade softly |
 | 6. Compression | **Now** |
 | Check of rooms, story scenes and boss fights | **Now**, right after step 2 |
 
@@ -43,7 +43,7 @@ For a Sonnet chat. **The user picked setup B on 2027-01-01: "B: grid fixed, came
 
 ## Done when
 
-- `grid_check.py` on new 1920x1080 screenshots without HUD shows close to 100 percent flat blocks. Today: 60 to 63 percent in the town and at the gate.
+- `py grid_check.py 4 <picture>` on new 1920x1080 screenshots without HUD (4 = setup B; 2 at 1280x720) shows close to 100 percent flat blocks. Today: 60 to 63 percent in the town and at the gate.
 - Before/after pictures of the same spots, and a short film of the hero walking, shown to the user.
 - Also checked at 1280x720 and 2560x1440, and on Low graphics.
 
