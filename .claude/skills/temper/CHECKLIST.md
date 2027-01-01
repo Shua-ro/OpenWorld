@@ -701,3 +701,17 @@ Brief: `Tools/Redesign/Interface/BRIEF.md`. Seen once at 1920x1080: the play scr
 - [ ] Every line exactly 1 dot and sharp; no text touches or leaves its box; "EQUIPMENT" stands close over the head slot
 - [ ] Other window sizes (1280x720, 2560x1440)
 - [ ] Armour and the ring on the ground: armour is about 1.2 times as large as before; do name and light sit right?
+
+## Four special slimes (card 79, 2027-01-01)
+
+Brief: `Tools/Redesign/Slime_Types/BRIEF.md`. Seen once each in the dungeon on a test save, alone, with a level 1 hero: spit 21 and puddle 5 ("Slain by a spitting slime"), a hit during the puff removes the circle; lane, dash 30, dizzy 1 s that a hit does not end; split into two small ones that are safe at first; ring of slime, and a spot sets the slow (3.8 to 1.9 seen through `Slow`). A dungeon pack with its Spitter and Dasher seen. Compiles, 239 Edit Mode tests pass, Check Content clean.
+
+- [ ] Not seen: the glob in the air and its splash; the small ones walking and breathing; the clearing packs in play; all four together; walking out of a spot with real keys
+- [ ] Each one behind a wall, in a doorway, in a corner; a spit beside a wall; a dash that ends at a wall, among other slimes and on top of the hero
+- [ ] Killed while it puffs, while the glob flies, while it aims, in the middle of a dash; the zone left with puddles and slime on the floor; out by town portal and back (the dead stay away)
+- [ ] Two packs at once in one room; frame rate there with two Stickies
+- [ ] His dash through a landing, through a Dasher, out of a ring of slime; dying to each ("Slain by a dashing slime")
+- [ ] Whirlwind, Bolt Step and a heavy hit on a Splitter: both small ones are alive afterwards
+- [ ] At night outside: life x 2.5, hits x 2, also for the small ones
+- [ ] A red one of each against fire resistance
+- [ ] Playtest: are two special ones in a pack too much for levels 2 to 4? Is the Spitter noticed in time? Is the Sticky understood without a tip? Is the dungeon now too long?
