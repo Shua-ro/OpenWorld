@@ -123,15 +123,34 @@ def records():
                 with open(f, encoding='utf-8') as fh: yield json.load(fh)
             except (OSError, ValueError): continue
 
+def log_end(d):
+    """'answered' if the chat's log ends with a message to it, 'asking' if it ends with a question still open."""
+    for f in glob.glob(f'{LOGS}/*/{d.get("cliSessionId")}.jsonl'):
+        with open(f, 'rb') as fh:
+            fh.seek(max(os.path.getsize(f) - 200_000, 0))
+            lines = fh.read().decode('utf-8', 'replace').splitlines()
+        for line in reversed(lines):
+            try: x = json.loads(line)
+            except ValueError: continue
+            if not isinstance(x, dict) or x.get('type') not in ('user', 'assistant') or x.get('isSidechain') or x.get('isMeta'): continue
+            body = (x.get('message') or {}).get('content')
+            parts = [b for b in body if isinstance(b, dict)] if isinstance(body, list) else []
+            if x['type'] == 'user': return '' if any(b.get('type') == 'tool_result' for b in parts) else 'answered'
+            return 'asking' if any(b.get('name') in ('AskUserQuestion', 'ExitPlanMode') for b in parts) else ''
+    return ''
+
 def waiting_card(found=None):
-    """Open chats not yet read whose last reply left something for the user to do, as the app noted it."""
+    """Open chats waiting for the user: a question stays until it is answered, anything else until it is read."""
     rows = []
     for d in records() if found is None else found:
-        note = d.get('postTurnSummary') or {}
-        need = note.get('needs_action') or (note.get('status_detail') if note.get('status_category') in ('blocked', 'needs_input') else '')
-        # a note about an earlier reply is out of date
-        if d.get('isArchived') or not need or note.get('summarizes_uuid') != d.get('lastAssistantUuid'): continue
-        if d.get('lastFocusedAt', 0) > d.get('lastActivityAt', 0): continue  # opened since it replied: read
+        if d.get('isArchived'): continue
+        note, end = d.get('postTurnSummary') or {}, log_end(d)
+        if note.get('summarizes_uuid') != d.get('lastAssistantUuid'): note = {}  # about an earlier reply: out of date
+        blocked = note.get('status_category') in ('blocked', 'needs_input')
+        need = note.get('needs_action') or (note.get('status_detail') if blocked else '')
+        if end == 'asking': need = need or 'Asked you a question.'  # asked mid-turn, before the app writes a note
+        elif end == 'answered' or not need: continue
+        elif not blocked and d.get('lastFocusedAt', 0) > d.get('lastActivityAt', 0): continue  # opened since it replied: read
         rows.append((d.get('lastActivityAt', 0), d.get('title') or 'Untitled', need, d.get('sessionId', '')))
     body = ''.join(f'<li><a href="claude://claude.ai/epitaxy/{e(i)}">{e(title)}</a><span>{e(need)}</span></li>'
                    for _, title, need, i in sorted(rows, reverse=True))
@@ -284,7 +303,7 @@ def five_hour_ring():
         if now >= start + span: used, note = 0, 'No window running: it starts with your next message.'
         else: used, note = total * w.PCT_PER_UNIT, f'Resets about {(start + span).astimezone():%H:%M}.'
     except Exception: return ''  # no watch script here, or it changed: leave the card out
-    tip = f'5-hour limit: about {min(used, 100):.0f}% used. {note} An estimate from this PC\'s logs.'
+    tip = f'5-hour limit: about {min(used, 100):.0f}% used. {note} An estimate from this PC\'s logs: use elsewhere can move the reset time.'
     return (f'<div class="five{" high" if used >= 80 else ""}" style="--p:{min(used, 100):.0f}" tabindex="0" role="img" '
             f'title="{e(tip)}" aria-label="{e(tip)}"><div>{min(used, 100):.0f}%</div><span>5-hour</span></div>')
 

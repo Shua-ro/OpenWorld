@@ -20,4 +20,8 @@ To ask the user to pick, write one file per question: `Tools/Dashboard/choices/<
 - One question per file. Several spoken lines = several files.
 - The user picks, presses "Copy my picks" and pastes into the chat. Then that chat deletes its file.
 
+The 5-hour ring is an estimate from this PC's logs. If its reset time differs from the app's (use elsewhere starts a window unseen here), a chat sets the real one: `python ~/.claude/usage-watch/watch.py --real 17:00`.
+
+"Waiting for you" lists open chats: one blocked on a question stays until answered, other notes leave once the chat is opened.
+
 Two PCs: press **Export summary** on the Overview page of one, and drop that file onto `Import.cmd` on the other.
