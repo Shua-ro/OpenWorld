@@ -8,3 +8,7 @@
 - The gate needs a redraw at 32 (waits for card 87's colours, see `../BRIEF.md`). The tool may still fit big AI pictures with fake pixels; not tested.
 
 Files: `before_on_grid.png` (today, nearest x4/3), `raw_soft.png` (`ppa -w 12 -u 1 -t`), `raw_strong.png` (same with `-c 5`, ends up with 4 colours), both run on the frame padded to 144x114 and enlarged x16. `sheet.py` makes the sheet.
+
+## Trees (same day)
+
+`trees_before_after.png`, made by `trees.py`. The Ashford tree and the forest tree already sit on the grid (32 per tile). Soft looks the same as today; strong (5 colours) breaks them (brown leaves on the Ashford tree, flat holes in the forest tree). Does not help.
