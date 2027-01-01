@@ -630,3 +630,12 @@ Checked: compiles, Console clean. In Play on a test save, by code: Road on the t
 - [ ] Wave lesson: music goes down with the sounds
 - [ ] Settings with nine rows over the game and at other window sizes; click the Music pips
 - [ ] Music and Sound kept after a restart; Credits by mouse
+
+## Nights (card 82, `Enemies/NightRules`, 2027-01-01)
+Checked: compiles, Console clean, all edit-mode tests pass. In Play on a test save, by code: outside at night 250/875 life and hits 30 (a large slime's 60 read, not landed), by day 100/350 and 15; a hurt slime stays at dusk; dungeon at 21:00 and the first fight keep day numbers; the tip shows, not again after loading.
+- [ ] Played: packs of farm slimes at night at levels 2 to 4, large slimes
+- [ ] Drops from real kills at night; night against a dungeon run for D stones
+- [ ] The clock going into 20:30 and 5:30 by itself, with enemies in sight
+- [ ] Loading a saved day; town portal out at night and back
+- [ ] The tip behind a talk, the bag, another tip
+- [ ] "Check the chances" in Give Item: the two night blocks
