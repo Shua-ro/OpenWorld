@@ -596,3 +596,13 @@ Checked: compiles, Console clean, the trade tests pass; in Play at 1920x1080 wit
 - [ ] Long names of Rare gear in the middle box; 24 things in the offer; total with affinity prices; the heart under a better price
 - [ ] Tooltip in the offer, for a thing that is not bought, and none for a ware
 - [ ] Other window sizes; sounds by ear; dying or travelling with things in the offer
+
+## Swords bought, elements at the smith (card 92, 2027-01-01)
+Checked: compiles, Console clean, 189 tests, Check Content fine; in Play on a test save with buttons pressed by code: bought an Iron Sword, forged Fire on it, hit a slime.
+- [ ] Real mouse clicks at Bertram: buying the sword, the Forge tab, the sword place
+- [ ] Forging a worn sword
+- [ ] Gulper's Tooth refused on screen
+- [ ] A sword with element lines
+- [ ] Other window sizes; sounds by ear
+- [ ] Save and load in Play
+- [ ] Both boss fights without the dropped swords
