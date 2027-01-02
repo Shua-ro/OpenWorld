@@ -1,0 +1,120 @@
+# Made by plans.py (card 102). Kind, name, then the floor tiles: x and y of the lower left and the upper right one.
+room|Entrance|36 0 44 5
+room|Fork|54 3 61 8
+room|W1|18 0 26 6
+room|W2|0 2 7 7
+room|W3|-18 3 -9 9
+room|W4|-18 16 -11 22
+room|W5|0 19 8 24
+room|W6|18 17 26 22
+room|W7|36 16 43 21
+room|W8|36 35 44 41
+room|W9|18 32 25 37
+room|W10|0 34 9 40
+room|W11|-18 35 -11 41
+room|W12|-18 48 -10 53
+room|W13|0 51 8 56
+room|W14|18 49 25 54
+room|E1|72 0 80 6
+room|E2|90 3 97 8
+room|E3|108 0 117 6
+room|E4|108 18 115 24
+room|E5|90 19 98 24
+room|E6|72 16 80 21
+room|E7|54 19 61 24
+room|E8|54 33 62 39
+room|E9|72 32 79 37
+room|E10|90 35 99 41
+room|E11|108 32 115 38
+room|E12|108 50 116 55
+room|E13|90 51 98 56
+room|E14|72 48 79 53
+side|SW0|-35 2 -30 6
+side|SE0|127 3 133 7
+side|SW1|-35 16 -30 20
+side|SE1|127 19 132 24
+side|SW2|-35 33 -30 36
+side|SE2|127 32 134 37
+side|SW3|-35 51 -29 56
+side|SE3|127 48 132 52
+side|SW4|1 66 7 70
+side|SE4|91 67 96 71
+side|SW5|19 64 24 69
+side|SE5|73 67 78 70
+side|SW6|19 -15 26 -10
+side|SE6|73 -16 79 -11
+side|SW7|-17 -13 -12 -9
+side|SE7|109 -16 115 -12
+room|Safe|45 54 53 58
+room|BOSS|41 64 58 73
+way|Entrance > Fork|45 1 50 3
+way|Entrance > Fork|48 4 53 6
+way|Entrance > W1|27 2 35 4
+way|Fork > E1|62 4 71 6
+way|W1 > W2|8 3 17 5
+way|W2 > W3|-8 5 -1 7
+way|W3 > W4|-15 10 -13 15
+way|W4 > W5|-10 18 -5 20
+way|W4 > W5|-7 20 -1 22
+way|W5 > W6|9 20 17 22
+way|W6 > W7|27 18 35 20
+way|W7 > W8|38 22 40 34
+way|W8 > W9|26 33 31 35
+way|W8 > W9|29 36 31 36
+way|W8 > W9|29 37 35 39
+way|W9 > W10|10 36 14 38
+way|W9 > W10|12 33 17 35
+way|W10 > W11|-10 37 -1 39
+way|W11 > W12|-16 42 -14 47
+way|W12 > W13|-9 49 -4 51
+way|W12 > W13|-6 52 -1 54
+way|W13 > W14|9 52 17 54
+way|W14 > Safe|26 50 36 52
+way|W14 > Safe|34 53 36 54
+way|W14 > Safe|34 55 44 57
+way|E1 > E2|81 2 86 4
+way|E1 > E2|84 4 89 6
+way|E2 > E3|98 4 107 6
+way|E3 > E4|111 7 113 17
+way|E4 > E5|99 20 107 22
+way|E5 > E6|81 17 86 19
+way|E5 > E6|84 20 89 22
+way|E6 > E7|62 20 67 22
+way|E6 > E7|65 17 71 19
+way|E7 > E8|56 25 58 32
+way|E8 > E9|63 35 71 37
+way|E9 > E10|80 33 85 35
+way|E9 > E10|83 36 85 36
+way|E9 > E10|83 37 89 39
+way|E10 > E11|100 37 104 39
+way|E10 > E11|102 34 107 36
+way|E11 > E12|110 39 112 49
+way|E12 > E13|99 52 107 54
+way|E13 > E14|80 49 85 51
+way|E13 > E14|83 52 89 54
+way|E14 > Safe|54 55 63 57
+way|E14 > Safe|61 52 63 54
+way|E14 > Safe|61 49 71 51
+way|W3 > SW0|-29 3 -19 5
+way|E3 > SE0|118 2 123 4
+way|E3 > SE0|121 4 126 6
+way|W4 > SW1|-29 17 -19 19
+way|E4 > SE1|116 20 126 22
+way|W11 > SW2|-29 33 -23 35
+way|W11 > SW2|-25 36 -23 36
+way|W11 > SW2|-25 37 -19 39
+way|E11 > SE2|116 34 126 36
+way|W12 > SW3|-28 52 -23 54
+way|W12 > SW3|-25 49 -19 51
+way|E12 > SE3|117 51 122 53
+way|E12 > SE3|120 49 126 51
+way|W13 > SW4|3 57 5 65
+way|E13 > SE4|93 57 95 66
+way|W14 > SW5|20 55 22 63
+way|E14 > SE5|74 54 76 66
+way|W1 > SW6|21 -9 23 -1
+way|E1 > SE6|75 -10 77 -1
+way|W3 > SW7|-16 -8 -14 2
+way|E3 > SE7|111 -11 113 -1
+way|Safe > door|48 59 51 61
+door|Boss door|48 62 51 63

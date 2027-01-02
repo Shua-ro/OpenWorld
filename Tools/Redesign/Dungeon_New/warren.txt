@@ -1,0 +1,101 @@
+# Made by plans.py (card 102). Kind, name, then the floor tiles: x and y of the lower left and the upper right one.
+room|Entrance|0 0 8 5
+room|M1|0 19 7 24
+room|M2|18 16 26 22
+room|M3|18 2 25 7
+room|M4|36 3 45 9
+room|M5|54 0 61 6
+room|M6|54 19 62 24
+room|M7|36 17 44 22
+room|M8|36 32 43 37
+room|M9|18 35 26 41
+room|M10|0 32 7 37
+room|M11|0 50 9 56
+room|M12|18 51 25 57
+room|M13|36 48 44 53
+room|M14|54 51 62 56
+room|M15|54 33 61 38
+room|M16|72 32 80 38
+room|M17|90 35 97 40
+side|A1|-17 18 -12 22
+side|A2|-17 3 -11 7
+side|B1|19 -16 24 -12
+side|B2|1 -13 6 -8
+side|C1|73 1 78 4
+side|C2|91 0 98 5
+side|C3|91 -13 97 -8
+side|C4|73 -16 78 -12
+side|D1|73 18 79 22
+side|D2|91 19 96 23
+side|D3|109 16 114 21
+side|E1|-17 35 -12 38
+side|F1|-17 49 -10 54
+side|F2|-17 64 -11 69
+side|F3|1 67 6 71
+side|G1|19 64 25 68
+side|G2|19 82 24 86
+side|G3|1 83 6 88
+side|H1|37 64 42 67
+side|I1|109 35 116 40
+side|I2|109 49 115 54
+side|J1|55 -16 60 -12
+room|Safe|81 54 89 58
+room|BOSS|77 64 94 73
+way|Entrance > M1|3 6 5 18
+way|M1 > M2|8 20 17 22
+way|M2 > M3|20 8 22 15
+way|M3 > M4|26 3 35 5
+way|M4 > M5|46 5 50 7
+way|M4 > M5|48 2 53 4
+way|M5 > M6|56 7 58 18
+way|M6 > M7|45 18 50 20
+way|M6 > M7|48 20 53 22
+way|M7 > M8|39 23 41 31
+way|M8 > M9|27 37 32 39
+way|M8 > M9|30 36 32 36
+way|M8 > M9|30 33 35 35
+way|M9 > M10|8 33 13 35
+way|M9 > M10|11 36 13 36
+way|M9 > M10|11 37 17 39
+way|M10 > M11|2 38 4 49
+way|M11 > M12|10 52 17 54
+way|M12 > M13|26 53 31 55
+way|M12 > M13|29 52 31 52
+way|M12 > M13|29 49 35 51
+way|M13 > M14|45 49 50 51
+way|M13 > M14|48 52 53 54
+way|M14 > M15|56 39 58 50
+way|M15 > M16|62 34 71 36
+way|M16 > M17|81 34 86 36
+way|M16 > M17|84 36 89 38
+way|M17 > Safe|92 41 94 45
+way|M17 > Safe|84 46 94 48
+way|M17 > Safe|84 49 86 53
+way|M1 > A1|-11 19 -1 21
+way|A1 > A2|-15 8 -13 17
+way|M3 > B1|20 -11 22 1
+way|B1 > B2|7 -12 13 -10
+way|B1 > B2|11 -15 18 -13
+way|M5 > C1|62 2 72 4
+way|C1 > C2|79 1 90 3
+way|C2 > C3|93 -7 95 -1
+way|C3 > C4|79 -15 85 -13
+way|C3 > C4|83 -12 90 -10
+way|M6 > D1|63 20 72 22
+way|D1 > D2|80 19 90 21
+way|D2 > D3|97 20 103 22
+way|D2 > D3|101 17 108 19
+way|M10 > E1|-11 35 -1 37
+way|M11 > F1|-9 50 -1 52
+way|F1 > F2|-15 55 -13 63
+way|F2 > F3|-10 65 -4 67
+way|F2 > F3|-6 68 0 70
+way|M12 > G1|20 58 22 63
+way|G1 > G2|21 69 23 81
+way|G2 > G3|7 84 18 86
+way|M13 > H1|39 54 41 63
+way|M17 > I1|98 36 108 38
+way|I1 > I2|111 41 113 48
+way|M5 > J1|56 -11 58 -1
+way|Safe > door|84 59 87 61
+door|Boss door|84 62 87 63
