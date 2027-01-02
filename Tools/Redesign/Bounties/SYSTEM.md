@@ -1,6 +1,6 @@
 # Card 81: how guild bounties and the ranks above C work
 
-State 2027-01-02: every question is answered; waits for the user to call the whole system final. Until then no pictures and no build. Points marked (s) were suggested and not asked apart.
+State 2027-01-02: FINAL (user: "Final"). Next: pictures to pick from, then the build brief. Points marked (s) were suggested and not asked apart.
 
 Builds on card 105 (`Tools/Redesign/World_Map/SYSTEM.md`, final), which settles gates, the clerk's map and the way from D to C Rank. This card does not change any of that.
 
@@ -43,7 +43,7 @@ Builds on card 105 (`Tools/Redesign/World_Map/SYSTEM.md`, final), which settles 
 
 - **Story card:** the awakening: story, lines, dungeon and power.
 - **Not asked:** whether people say something new at each new rank. Belongs with the story.
-- **Build brief:** the pay per rank, the names and special powers, which places have bounties, how strong each rank is, and what the game saves.
+- **For the build brief:** the pay per rank, the names and special powers, which places have bounties, how strong each rank is, and what the game saves.
 
 ## The user's words
 
