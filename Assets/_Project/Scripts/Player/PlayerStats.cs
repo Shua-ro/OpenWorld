@@ -316,7 +316,7 @@ public class PlayerStats : MonoBehaviour
             FloatingText.Show(transform.position + new Vector3(0f, 1.1f), "Dodged", DodgeGrey);
             return 0f;
         }
-        return amount * LeftOfHit(gear, hit);
+        return amount * LeftOfHit(gear, hit) * GuildGates.DamageTimes(BossRoom.Fight != null ? BossRoom.Fight.BossRank : null);
     }
 
     /// <summary>Gold slash and enemy flash.</summary>

@@ -88,7 +88,7 @@ public class HotbarManager : MonoBehaviour
     void Update()
     {
         if (keyVersion != KeyBinds.Version) ShowKeys();
-        if (RespawnManager.IsDying || GameMenu.IsOpen || WorldMapScreen.IsOpen || Prologue.Playing || StoryScene.HandsOff) return;
+        if (RespawnManager.IsDying || GameMenu.IsOpen || WorldMapScreen.IsOpen || GuildMapScreen.IsOpen || Prologue.Playing || StoryScene.HandsOff) return;
 
         int pressed = GameInput.HotbarSlotPressed;
         if (pressed >= 0 && pressed < Slots.Count && pressed != currentSelected)

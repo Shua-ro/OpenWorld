@@ -1,0 +1,2550 @@
+fileFormatVersion: 2
+guid: a70eecc89eca95a48bc5f6fe957f2d48
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2788613434735905203
+    second: Portal_C_0
+  - first:
+      213: 5706587480665191315
+    second: Portal_C_1
+  - first:
+      213: 990710856229502617
+    second: Portal_C_2
+  - first:
+      213: -6151965888272934663
+    second: Portal_C_3
+  - first:
+      213: 2795203506221792944
+    second: Portal_C_4
+  - first:
+      213: 6225416843822311203
+    second: Portal_C_5
+  - first:
+      213: -7789636580346943970
+    second: Portal_C_6
+  - first:
+      213: -8176496830496376256
+    second: Portal_C_7
+  - first:
+      213: 7295091940957054804
+    second: Portal_C_8
+  - first:
+      213: 5242371845300509761
+    second: Portal_C_9
+  - first:
+      213: 285273105546088533
+    second: Portal_C_10
+  - first:
+      213: 4637885003035898023
+    second: Portal_C_11
+  - first:
+      213: -2120192406803346016
+    second: Portal_C_12
+  - first:
+      213: -2280654055415790950
+    second: Portal_C_13
+  - first:
+      213: -2780504260215396853
+    second: Portal_C_14
+  - first:
+      213: -1829004558705391114
+    second: Portal_C_15
+  - first:
+      213: 7077964298429080727
+    second: Portal_C_16
+  - first:
+      213: -301325166392362261
+    second: Portal_C_17
+  - first:
+      213: 8401004124998838008
+    second: Portal_C_18
+  - first:
+      213: -8422601653098171916
+    second: Portal_C_19
+  - first:
+      213: -7113511190359643728
+    second: Portal_C_20
+  - first:
+      213: -6203912940003182940
+    second: Portal_C_21
+  - first:
+      213: -8630211579363487658
+    second: Portal_C_22
+  - first:
+      213: -7395776896719254013
+    second: Portal_C_23
+  - first:
+      213: -7839826759396209907
+    second: Portal_C_24
+  - first:
+      213: -5882788784811987704
+    second: Portal_C_25
+  - first:
+      213: 3029970897058379605
+    second: Portal_C_26
+  - first:
+      213: 4615682719182817681
+    second: Portal_C_27
+  - first:
+      213: -175160918112854156
+    second: Portal_C_28
+  - first:
+      213: 3031647071728939268
+    second: Portal_C_29
+  - first:
+      213: 8739512980103210526
+    second: Portal_C_30
+  - first:
+      213: 6333495023900389797
+    second: Portal_C_31
+  - first:
+      213: -6503396600451457182
+    second: Portal_C_32
+  - first:
+      213: -356070131073491845
+    second: Portal_C_33
+  - first:
+      213: -36994046963318358
+    second: Portal_C_34
+  - first:
+      213: -4040294861388511243
+    second: Portal_C_35
+  - first:
+      213: 1425817909943985615
+    second: Portal_C_36
+  - first:
+      213: 5142856521624945573
+    second: Portal_C_37
+  - first:
+      213: 9105237120971705495
+    second: Portal_C_38
+  - first:
+      213: 8502381568385838459
+    second: Portal_C_39
+  - first:
+      213: -8395021996276640411
+    second: Portal_C_40
+  - first:
+      213: -9015959919147133307
+    second: Portal_C_41
+  - first:
+      213: 1980010558366999334
+    second: Portal_C_42
+  - first:
+      213: -7167142733690912290
+    second: Portal_C_43
+  - first:
+      213: 512259025848326826
+    second: Portal_C_44
+  - first:
+      213: -3002026642312721026
+    second: Portal_C_45
+  - first:
+      213: 6983329460083161857
+    second: Portal_C_46
+  - first:
+      213: -4695381438549261091
+    second: Portal_C_47
+  - first:
+      213: 9202524376908108252
+    second: Portal_C_48
+  - first:
+      213: -782048522279409118
+    second: Portal_C_49
+  - first:
+      213: -1223616629796525861
+    second: Portal_C_50
+  - first:
+      213: 6601687144384817857
+    second: Portal_C_51
+  - first:
+      213: -6008662519950179435
+    second: Portal_C_52
+  - first:
+      213: -4294024114848954523
+    second: Portal_C_53
+  - first:
+      213: 3748784784934213974
+    second: Portal_C_54
+  - first:
+      213: 8504399692904975559
+    second: Portal_C_55
+  - first:
+      213: -1603323796141765328
+    second: Portal_C_56
+  - first:
+      213: -3788507196568490227
+    second: Portal_C_57
+  - first:
+      213: -7931130110997332482
+    second: Portal_C_58
+  - first:
+      213: -3991961328258036653
+    second: Portal_C_59
+  - first:
+      213: -7919992634136715830
+    second: Portal_C_60
+  - first:
+      213: 5623416477197594815
+    second: Portal_C_61
+  - first:
+      213: 8074427530910390422
+    second: Portal_C_62
+  - first:
+      213: -4788885944086939224
+    second: Portal_C_63
+  - first:
+      213: -3680131162747750642
+    second: Portal_C_64
+  - first:
+      213: 488307589070335822
+    second: Portal_C_65
+  - first:
+      213: -4521873816862597239
+    second: Portal_C_66
+  - first:
+      213: -583745831377037318
+    second: Portal_C_67
+  - first:
+      213: -6454793588985941172
+    second: Portal_C_68
+  - first:
+      213: 5843510595972250964
+    second: Portal_C_69
+  - first:
+      213: -3575607639119113394
+    second: Portal_C_70
+  - first:
+      213: 4883822651131504691
+    second: Portal_C_71
+  - first:
+      213: -185692606416979851
+    second: Portal_C_72
+  - first:
+      213: 3876642606302447371
+    second: Portal_C_73
+  - first:
+      213: -2570348173409793461
+    second: Portal_C_74
+  - first:
+      213: 5530904475450755381
+    second: Portal_C_75
+  - first:
+      213: -2325239488211697115
+    second: Portal_C_76
+  - first:
+      213: -54721214263022185
+    second: Portal_C_77
+  - first:
+      213: 1214372184467026020
+    second: Portal_C_78
+  - first:
+      213: -5570505038783523472
+    second: Portal_C_79
+  - first:
+      213: 5305100579764868744
+    second: Portal_C_80
+  - first:
+      213: -2192016077092663598
+    second: Portal_C_81
+  - first:
+      213: -230768877951654913
+    second: Portal_C_82
+  - first:
+      213: 8554160867577839309
+    second: Portal_C_83
+  - first:
+      213: -6980905576820031978
+    second: Portal_C_84
+  - first:
+      213: -1547473412330839490
+    second: Portal_C_85
+  - first:
+      213: -8206575574814591280
+    second: Portal_C_86
+  - first:
+      213: 2795474943175935842
+    second: Portal_C_87
+  - first:
+      213: -5511857968720867094
+    second: Portal_C_88
+  - first:
+      213: 4216761264470126368
+    second: Portal_C_89
+  - first:
+      213: 8756361592180945888
+    second: Portal_C_90
+  - first:
+      213: -4799984892511933203
+    second: Portal_C_91
+  - first:
+      213: -4776956644805700976
+    second: Portal_C_92
+  - first:
+      213: 6665173844348235904
+    second: Portal_C_93
+  - first:
+      213: -4941523211010062367
+    second: Portal_C_94
+  - first:
+      213: -78119699931386338
+    second: Portal_C_95
+  - first:
+      213: -6670227604565593885
+    second: Portal_C_96
+  - first:
+      213: -6422230597727030258
+    second: Portal_C_97
+  - first:
+      213: -7665298009293337272
+    second: Portal_C_98
+  - first:
+      213: 3691720479368570025
+    second: Portal_C_99
+  - first:
+      213: -4384624130204059453
+    second: Portal_C_100
+  - first:
+      213: -8436812002056519568
+    second: Portal_C_101
+  - first:
+      213: -5539893352163837872
+    second: Portal_C_102
+  - first:
+      213: 8590063310830253816
+    second: Portal_C_103
+  - first:
+      213: -1854732619865442383
+    second: Portal_C_104
+  - first:
+      213: -5479915741528544074
+    second: Portal_C_105
+  - first:
+      213: -4933666263822083875
+    second: Portal_C_106
+  - first:
+      213: 1270378323539983331
+    second: Portal_C_107
+  - first:
+      213: -5157567123104327866
+    second: Portal_C_108
+  - first:
+      213: -6788214701383119754
+    second: Portal_C_109
+  - first:
+      213: -4283792153887959470
+    second: Portal_C_110
+  - first:
+      213: -797980786372080057
+    second: Portal_C_111
+  - first:
+      213: -3257272787434311003
+    second: Portal_C_112
+  - first:
+      213: -8234015807028478119
+    second: Portal_C_113
+  - first:
+      213: -110527923414019362
+    second: Portal_C_114
+  - first:
+      213: -2335739768499147462
+    second: Portal_C_115
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 24
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Portal_C_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 784
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5501c08c06e75f300800000000000000
+      internalID: 285273105546088533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_11
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 784
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a0f01376d31d5040800000000000000
+      internalID: 4637885003035898023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 784
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ad81014d309392e0800000000000000
+      internalID: -2120192406803346016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_13
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 784
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a924363583d7950e0800000000000000
+      internalID: -2280654055415790950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_14
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 784
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b06a6696b1aa969d0800000000000000
+      internalID: -2780504260215396853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_15
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 784
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f98bc95b021e96e0800000000000000
+      internalID: -1829004558705391114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_16
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 784
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79423cc570bf93260800000000000000
+      internalID: 7077964298429080727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_17
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 784
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bea3c4f8b5a71dbf0800000000000000
+      internalID: -301325166392362261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_18
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 784
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6a523cdbc569470800000000000000
+      internalID: 8401004124998838008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_19
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 784
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f1377edb68ec1b80800000000000000
+      internalID: -8422601653098171916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 672
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b9e8d8e24bb74d90800000000000000
+      internalID: -7113511190359643728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_21
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 672
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a639a10d0647e9a0800000000000000
+      internalID: -6203912940003182940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_22
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 672
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 650939b1b445b3880800000000000000
+      internalID: -8630211579363487658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_23
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 672
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30e0201d81cec5990800000000000000
+      internalID: -7395776896719254013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_24
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 672
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0b46997917533390800000000000000
+      internalID: -7839826759396209907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_25
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 672
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80d21a0c4c22c5ea0800000000000000
+      internalID: -5882788784811987704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_26
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 672
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 557bfe63a7e9c0a20800000000000000
+      internalID: 3029970897058379605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_27
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 672
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1990dc86af23e0040800000000000000
+      internalID: 4615682719182817681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_28
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 672
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47f1a51b214b19df0800000000000000
+      internalID: -175160918112854156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_29
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 672
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 401b1ca03f2921a20800000000000000
+      internalID: 3031647071728939268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 560
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e16a7f060ccf84970800000000000000
+      internalID: 8739512980103210526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_31
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 560
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a1794efa2815e750800000000000000
+      internalID: 6333495023900389797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_32
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 560
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f9b949f3b4fb5a0800000000000000
+      internalID: -6503396600451457182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_33
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 560
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7cdc323a1cfe0bf0800000000000000
+      internalID: -356070131073491845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_34
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 560
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa182fb3c129c7ff0800000000000000
+      internalID: -36994046963318358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_35
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 560
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f70a1fda3dfde7c0800000000000000
+      internalID: -4040294861388511243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_36
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 560
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc5e994b5d589c310800000000000000
+      internalID: 1425817909943985615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_37
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 560
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a3814622c81f5740800000000000000
+      internalID: 5142856521624945573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_38
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 560
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c083f7bec4c5e70800000000000000
+      internalID: 9105237120971705495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_39
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 560
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7d67782df68ef570800000000000000
+      internalID: 8502381568385838459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 565175e19f3ee7b80800000000000000
+      internalID: -8395021996276640411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_41
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 448
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 586531ed830e0e280800000000000000
+      internalID: -9015959919147133307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_42
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 448
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 623ecfebc196a7b10800000000000000
+      internalID: 1980010558366999334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_43
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 448
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed1c4d728a1398c90800000000000000
+      internalID: -7167142733690912290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_44
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 448
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaa5da4bed8eb1700800000000000000
+      internalID: 512259025848326826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_45
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 448
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7d01ba9ca8a656d0800000000000000
+      internalID: -3002026642312721026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_46
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 448
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10bf6c90525c9e060800000000000000
+      internalID: 6983329460083161857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_47
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 448
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd40f467577a6deb0800000000000000
+      internalID: -4695381438549261091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_48
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 448
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd11b7ae92fe5bf70800000000000000
+      internalID: 9202524376908108252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_49
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 448
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22aaa60330b9525f0800000000000000
+      internalID: -782048522279409118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd8a7bf7827d40fe0800000000000000
+      internalID: -1223616629796525861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_51
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 336
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cae1570b77ed9b50800000000000000
+      internalID: 6601687144384817857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_52
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 336
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5938a2bf541fc9ca0800000000000000
+      internalID: -6008662519950179435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_53
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 336
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 567877971df8864c0800000000000000
+      internalID: -4294024114848954523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_54
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 336
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659946566eb560430800000000000000
+      internalID: 3748784784934213974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_55
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 336
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ccca836672b50670800000000000000
+      internalID: 8504399692904975559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_56
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 336
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03d0a0f8089dfb9e0800000000000000
+      internalID: -1603323796141765328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_57
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 336
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0f268fe6c48c6bc0800000000000000
+      internalID: -3788507196568490227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_58
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 336
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd799a5f27fee190800000000000000
+      internalID: -7931130110997332482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_59
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 336
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35c45108254b998c0800000000000000
+      internalID: -3991961328258036653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acd129249a8861290800000000000000
+      internalID: -7919992634136715830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_61
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 224
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb0f07bed736a0e40800000000000000
+      internalID: 5623416477197594815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_62
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 224
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6985c882f012e0070800000000000000
+      internalID: 8074427530910390422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_63
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 224
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a936d04b957a8db0800000000000000
+      internalID: -4788885944086939224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_64
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 224
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e073395a43c8decc0800000000000000
+      internalID: -3680131162747750642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_65
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 224
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4f2aa34a21d6c600800000000000000
+      internalID: 488307589070335822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_66
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 224
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98fd3c2b8b31f31c0800000000000000
+      internalID: -4521873816862597239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_67
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 224
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af718a9524e16e7f0800000000000000
+      internalID: -583745831377037318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_68
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 224
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4336060e67fb66a0800000000000000
+      internalID: -6454793588985941172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_69
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 224
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d38224de1581150800000000000000
+      internalID: 5843510595972250964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_70
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e43d12eebc3e06ec0800000000000000
+      internalID: -3575607639119113394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_71
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 112
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33823ba53d2d6c340800000000000000
+      internalID: 4883822651131504691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_72
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 112
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 578791dee894c6df0800000000000000
+      internalID: -185692606416979851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_73
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 112
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b074dcd39e99cc530800000000000000
+      internalID: 3876642606302447371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_74
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 112
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4ac5de54f9445cd0800000000000000
+      internalID: -2570348173409793461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_75
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 112
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5394cd10158b1cc40800000000000000
+      internalID: 5530904475450755381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_76
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 112
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5224e6f41071bbfd0800000000000000
+      internalID: -2325239488211697115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_77
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 112
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79dac2678579d3ff0800000000000000
+      internalID: -54721214263022185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_78
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 112
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 460b54851115ad010800000000000000
+      internalID: 1214372184467026020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_79
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 112
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 075d8c75e2791b2b0800000000000000
+      internalID: -5570505038783523472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8869a92aed08f9940800000000000000
+      internalID: 5305100579764868744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_81
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2de42feddf46491e0800000000000000
+      internalID: -2192016077092663598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_82
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff3e97c9de42cccf0800000000000000
+      internalID: -230768877951654913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_83
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce3687bcfb76b670800000000000000
+      internalID: 8554160867577839309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_84
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e39134d57de1f90800000000000000
+      internalID: -6980905576820031978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_85
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e32a8ae5125468ae0800000000000000
+      internalID: -1547473412330839490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_86
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 0
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d677c8bef26c1e80800000000000000
+      internalID: -8206575574814591280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_87
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 0
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 267c18656a58bc620800000000000000
+      internalID: 2795474943175935842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_88
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae09cf96162f183b0800000000000000
+      internalID: -5511857968720867094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_89
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 0
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02f6e575702f48a30800000000000000
+      internalID: 4216761264470126368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af019955b2902074fb503de309f7815e
+      internalID: 1422182946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_01
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 896
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bc4c64f846693d478ff6f51028a7c78
+      internalID: 809519237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_02
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 896
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2537b2f9c305a94f8a6693710cef817
+      internalID: -396110233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_03
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 896
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b43e76777d05d5a4d8a68c3cab0efcd1
+      internalID: 821453451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_04
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 896
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87c89595276114f4e97c6cb82ae18914
+      internalID: -1977265298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_05
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 896
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3fb44375b5e1184588c41ed63923498
+      internalID: 637164025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_06
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 896
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 653cd7c33ef264c4b9a0d51747e14a16
+      internalID: 853117422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_07
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 896
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7001391ed875d2f48b1c137ffa69f7ce
+      internalID: -1212706559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_08
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 896
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32d33febe4b0d5545972f81cada165b3
+      internalID: 1259378746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portal_C_09
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 896
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdc6cbcfed31a304b914a1336471d971
+      internalID: -1472416488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 93d5b467b6f131541b90e976fc4ff3a7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Portal_C_00: 1422182946
+      Portal_C_01: 809519237
+      Portal_C_02: -396110233
+      Portal_C_03: 821453451
+      Portal_C_04: -1977265298
+      Portal_C_05: 637164025
+      Portal_C_06: 853117422
+      Portal_C_07: -1212706559
+      Portal_C_08: 1259378746
+      Portal_C_09: -1472416488
+      Portal_C_10: 285273105546088533
+      Portal_C_11: 4637885003035898023
+      Portal_C_12: -2120192406803346016
+      Portal_C_13: -2280654055415790950
+      Portal_C_14: -2780504260215396853
+      Portal_C_15: -1829004558705391114
+      Portal_C_16: 7077964298429080727
+      Portal_C_17: -301325166392362261
+      Portal_C_18: 8401004124998838008
+      Portal_C_19: -8422601653098171916
+      Portal_C_20: -7113511190359643728
+      Portal_C_21: -6203912940003182940
+      Portal_C_22: -8630211579363487658
+      Portal_C_23: -7395776896719254013
+      Portal_C_24: -7839826759396209907
+      Portal_C_25: -5882788784811987704
+      Portal_C_26: 3029970897058379605
+      Portal_C_27: 4615682719182817681
+      Portal_C_28: -175160918112854156
+      Portal_C_29: 3031647071728939268
+      Portal_C_30: 8739512980103210526
+      Portal_C_31: 6333495023900389797
+      Portal_C_32: -6503396600451457182
+      Portal_C_33: -356070131073491845
+      Portal_C_34: -36994046963318358
+      Portal_C_35: -4040294861388511243
+      Portal_C_36: 1425817909943985615
+      Portal_C_37: 5142856521624945573
+      Portal_C_38: 9105237120971705495
+      Portal_C_39: 8502381568385838459
+      Portal_C_40: -8395021996276640411
+      Portal_C_41: -9015959919147133307
+      Portal_C_42: 1980010558366999334
+      Portal_C_43: -7167142733690912290
+      Portal_C_44: 512259025848326826
+      Portal_C_45: -3002026642312721026
+      Portal_C_46: 6983329460083161857
+      Portal_C_47: -4695381438549261091
+      Portal_C_48: 9202524376908108252
+      Portal_C_49: -782048522279409118
+      Portal_C_50: -1223616629796525861
+      Portal_C_51: 6601687144384817857
+      Portal_C_52: -6008662519950179435
+      Portal_C_53: -4294024114848954523
+      Portal_C_54: 3748784784934213974
+      Portal_C_55: 8504399692904975559
+      Portal_C_56: -1603323796141765328
+      Portal_C_57: -3788507196568490227
+      Portal_C_58: -7931130110997332482
+      Portal_C_59: -3991961328258036653
+      Portal_C_60: -7919992634136715830
+      Portal_C_61: 5623416477197594815
+      Portal_C_62: 8074427530910390422
+      Portal_C_63: -4788885944086939224
+      Portal_C_64: -3680131162747750642
+      Portal_C_65: 488307589070335822
+      Portal_C_66: -4521873816862597239
+      Portal_C_67: -583745831377037318
+      Portal_C_68: -6454793588985941172
+      Portal_C_69: 5843510595972250964
+      Portal_C_70: -3575607639119113394
+      Portal_C_71: 4883822651131504691
+      Portal_C_72: -185692606416979851
+      Portal_C_73: 3876642606302447371
+      Portal_C_74: -2570348173409793461
+      Portal_C_75: 5530904475450755381
+      Portal_C_76: -2325239488211697115
+      Portal_C_77: -54721214263022185
+      Portal_C_78: 1214372184467026020
+      Portal_C_79: -5570505038783523472
+      Portal_C_80: 5305100579764868744
+      Portal_C_81: -2192016077092663598
+      Portal_C_82: -230768877951654913
+      Portal_C_83: 8554160867577839309
+      Portal_C_84: -6980905576820031978
+      Portal_C_85: -1547473412330839490
+      Portal_C_86: -8206575574814591280
+      Portal_C_87: 2795474943175935842
+      Portal_C_88: -5511857968720867094
+      Portal_C_89: 4216761264470126368
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

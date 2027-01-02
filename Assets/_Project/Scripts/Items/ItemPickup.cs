@@ -14,7 +14,7 @@ public class ItemPickup : MonoBehaviour, IClickable
 
     const float HopTime = 0.4f, HopHeight = 1.1f, FarAway = 2f;
 
-    string TakenFlag => "Taken_" + onceId;
+    string TakenFlag => "Taken_" + onceId + GuildGates.Mark(gameObject.scene.name);
 
     /// <summary>Where it lies; the picture itself bobs up and down.</summary>
     public Vector3 Home { get; private set; }

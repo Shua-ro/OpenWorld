@@ -33,7 +33,7 @@ public class Chest : MonoBehaviour, IClickable
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => nearFrame = -9;
 
-    string OpenedFlag => "Chest_" + onceId;
+    string OpenedFlag => "Chest_" + onceId + GuildGates.Mark(gameObject.scene.name);
 
     Item item;
     bool opened;

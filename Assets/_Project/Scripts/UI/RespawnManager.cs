@@ -109,6 +109,7 @@ public class RespawnManager : MonoBehaviour
         if (TradeWindow.Instance != null) TradeWindow.Instance.Close();
         if (SkillTreeScreen.Instance != null) SkillTreeScreen.Instance.Close();
         if (WorldMapScreen.Instance != null) WorldMapScreen.Instance.Close();
+        if (GuildMapScreen.Instance != null) GuildMapScreen.Instance.Close();
         if (DialogueSystem.Instance != null) DialogueSystem.Instance.CloseNow();
         Subtitle.Clear();
         foreach (var w in FindObjectsByType<Waypoint>(FindObjectsSortMode.None)) w.Cancel();

@@ -47,6 +47,7 @@ public class SaveData
     public float minute = DayClock.Morning; // of that day
     public int winsWithoutTooth;        // see SaveGame.WinsWithoutTooth
     public Vector2 bossFell;            // see BossRoom.Fell
+    public GuildBook guild = new();     // the Guild's gates and points: GuildGates
     public long gold;                   // all his money, in bronze: see Money
 }
 

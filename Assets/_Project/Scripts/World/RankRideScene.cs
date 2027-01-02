@@ -33,13 +33,23 @@ public class RankRideScene : StoryScene
     float[] roadAt, treesAt;
     bool playing;
 
+    /// <summary>He rides alone to one of the Guild's gates (<see cref="GuildGates"/>): short, no words.</summary>
+    bool alone;
+    /// <summary>He rode to the gate place just now: there he looks at the gate.</summary>
+    public static bool RodeThere;
+    const float AloneSeconds = 3f;
+
     static bool Due => Story.IsDue("RankUnconfirmed_Ride");
 
     void Awake()
     {
         roadAt = Array.ConvertAll(road, t => t.position.x);
         treesAt = Array.ConvertAll(trees, t => t.position.x);
+        alone = !Due && GuildGates.CanEnter(GuildGates.Chosen);
+        if (alone)
+            for (int i = 1; i < pairs.Length; i++) pairs[i].horse.transform.parent.gameObject.SetActive(false); // the first pair is his
         Show();
+        if (alone) { Running = playing = true; return; }
         if (!Due) return;
         Running = playing = true;
         Talks.Prepare("RankUnconfirmed_3");
@@ -49,9 +59,25 @@ public class RankRideScene : StoryScene
     {
         yield return Arrival(Hide);
         Hide();
-        if (playing) yield return Careful(Ride());
-        StoryFlags.Set(RankStory.Rode);
+        if (alone) yield return RideAlone();
+        else
+        {
+            if (playing) yield return Careful(Ride());
+            StoryFlags.Set(RankStory.Rode);
+        }
         if (!Zones.Travel("AshfordGate", hiddenHero: hidden)) GiveBack(); // else control comes back when this zone goes
+    }
+
+    // F, Space, Enter, Esc or a click ends it at once.
+    IEnumerator RideAlone()
+    {
+        for (float t = 0f; t < AloneSeconds; t += Time.unscaledDeltaTime)
+        {
+            if (t > 0.3f && (GameInput.AdvancePressed || GameInput.CancelPressed || GameInput.ClickPressed)) break;
+            yield return null;
+        }
+        yield return ScreenFade.To(1f, 0.3f);
+        RodeThere = true;
     }
 
     IEnumerator Ride()

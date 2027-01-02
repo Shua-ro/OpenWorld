@@ -105,6 +105,7 @@ public class Zones : MonoBehaviour
         HeroName.Set(null);
         Money.Set(0);
         TownPortal.Load(null);
+        GuildGates.Load(null);
         leftBehind.Clear();
         GamePause.ReleaseAll();
         GamePause.Request(Instance); // until the new scene is there
@@ -134,11 +135,13 @@ public class Zones : MonoBehaviour
         Travelling = true;
         Heading = zone;
         TownPortal.Leaving(zone);
+        GuildGates.Leaving(zone, TownPortal.Trip != null);
         // Anything open closes and gives back its own pause; what's left belongs to the zone we leave.
         if (InventoryManager.Instance != null && InventoryManager.Instance.IsOpen) InventoryManager.Instance.CloseInventory();
         if (TradeWindow.Instance != null) TradeWindow.Instance.Close();
         if (SkillTreeScreen.Instance != null) SkillTreeScreen.Instance.Close();
         if (WorldMapScreen.Instance != null) WorldMapScreen.Instance.Close();
+        if (GuildMapScreen.Instance != null) GuildMapScreen.Instance.Close();
         if (DialogueSystem.Instance != null) DialogueSystem.Instance.CloseNow();
         GamePause.Request(Instance);
         Instance.StartCoroutine(Instance.Go(zone, arriveAt, hiddenHero, at));
@@ -171,6 +174,7 @@ public class Zones : MonoBehaviour
         Current = zone;
         WorldPlaces.MarkFound(zone);
         TownPortal.Loaded(scene); // before anything has moved
+        GuildGateLook.Dress(scene);
         PutDropsBack(zone);
 
         Waypoint waypoint = string.IsNullOrEmpty(arriveAt) ? null

@@ -22,7 +22,7 @@ public class Enemy : MonoBehaviour
     bool Elite => Twist != Elites.Twist.None;
     bool Fast => Twist == Elites.Twist.Fast;
 
-    public float FullLife => data.life * (AtNight ? NightRules.Life : 1f) * (Elite ? Elites.Life : 1f);
+    public float FullLife => data.life * GuildGates.LifeTimes(data) * (AtNight ? NightRules.Life : 1f) * (Elite ? Elites.Life : 1f);
     public int Exp => data.exp * (Elite ? Elites.Exp : 1);
     public float WalkSpeed => data.walkSpeed * (Fast ? Elites.Speed : 1f);
     /// <summary>What every pause between two of its attacks is multiplied by.</summary>

@@ -54,6 +54,7 @@ public static class GameInput
     /// <summary>Without Space, which is often still down from a fight (the death screen).</summary>
     public static bool ConfirmPressed => Keys != null && Keys.fKey.wasPressedThisFrame || UseConfirms && Went(GameKey.Use);
     public static bool ClickPressed => MouseDevice != null && MouseDevice.leftButton.wasPressedThisFrame;
+    public static bool ClickHeld => MouseDevice != null && MouseDevice.leftButton.isPressed;
     public static bool CancelPressed => Keys != null && Keys.escapeKey.wasPressedThisFrame;
     /// <summary>Esc, while held (skipping the prologue).</summary>
     public static bool CancelHeld => Keys != null && Keys.escapeKey.isPressed;

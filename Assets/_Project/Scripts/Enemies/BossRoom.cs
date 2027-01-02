@@ -78,6 +78,9 @@ public class BossRoom : MonoBehaviour
     enum State { Sleeping, Fighting, Won }
     State state;
 
+    /// <summary>The rank the boss was made for.</summary>
+    public Grade BossRank => bossPrefab.GetComponent<Enemy>().data.rank;
+
     /// <summary>The boss is awake and he is in the room.</summary>
     public bool Fighting => state == State.Fighting;
 
@@ -275,6 +278,7 @@ public class BossRoom : MonoBehaviour
         }
         StartCoroutine(Burst(boss, boss.Leftover(transform), DropLoot()));
         Destroy(run);
+        GuildGates.BossIsDead();
         Beaten?.Invoke();
     }
 

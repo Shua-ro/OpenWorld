@@ -62,7 +62,7 @@ public class InventoryManager : MonoBehaviour
 
     void Update()
     {
-        if (RespawnManager.IsDying || Zones.Travelling || GameMenu.IsOpen || WorldMapScreen.IsOpen || StoryScene.HandsOff) return;
+        if (RespawnManager.IsDying || Zones.Travelling || GameMenu.IsOpen || WorldMapScreen.IsOpen || GuildMapScreen.IsOpen || StoryScene.HandsOff) return;
 
         bool talking = DialogueSystem.Instance != null && DialogueSystem.Instance.IsOpen;
         if (TradeWindow.IsOpen)

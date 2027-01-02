@@ -116,6 +116,9 @@ public class RankGatePlace : StoryScene
             Finish();
             yield break;
         }
+        bool rode = RankRideScene.RodeThere;
+        RankRideScene.RodeThere = false;
+        if (rode) { yield return Arrival(); Hero.Movement.Face(Vector2.up); yield break; }
         if (!RankStory.EldaAtGate) yield break;
         yield return Arrival();
         if (Story.IsDue("RankUnconfirmed_Ride")) { Zones.Travel("AshfordRide"); yield break; } // a game saved here before there was a ride

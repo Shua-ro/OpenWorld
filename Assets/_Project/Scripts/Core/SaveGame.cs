@@ -123,6 +123,7 @@ public class SaveGame : MonoBehaviour
             unknown = unknown,
             winsWithoutTooth = WinsWithoutTooth,
             bossFell = BossRoom.Fell,
+            guild = GuildGates.Book,
             gold = Money.Amount,
             day = DayClock.Today.Index,
             minute = DayClock.Minute,
@@ -142,6 +143,7 @@ public class SaveGame : MonoBehaviour
                 data.position = TownPortal.BesideStone;
                 data.drops.RemoveAll(d => d.zone == Zones.Current);
                 data.flags.Remove(BossRoom.FirstBoss + BossRoom.StillBeaten);
+                data.guild = GuildGates.AsIfHome();
             }
         }
 
@@ -183,6 +185,7 @@ public class SaveGame : MonoBehaviour
         WinsWithoutTooth = data.winsWithoutTooth;
         BossRoom.Fell = data.bossFell;
         Money.Set(data.gold);
+        GuildGates.Load(data.guild);
         DayClock.Set(new GameDate(data.day), data.minute);
 
         var player = Player.Instance;

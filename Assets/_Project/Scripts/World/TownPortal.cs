@@ -69,7 +69,13 @@ public class TownPortal : MonoBehaviour, IClickable
     /// <summary>A journey begins. Any way out of town but the portal gives the way back up.</summary>
     public static void Leaving(string zone)
     {
-        if (Trip == null || goingBack || IsTown(zone)) return;
+        if (!goingBack && !IsTown(zone)) EndTrip();
+    }
+
+    /// <summary>The way back closes: that visit is over.</summary>
+    public static void EndTrip()
+    {
+        if (Trip == null) return;
         foreach (string flag in Trip.flags) StoryFlags.Clear(flag);
         Trip = null;
     }
@@ -191,7 +197,7 @@ public class TownPortal : MonoBehaviour, IClickable
 
     void OnDestroy() { if (life != null) life.Damaged -= OnHit; }
 
-    static bool Free => !GamePause.IsPaused && !StoryScene.HandsOff && !GameMenu.IsOpen && !WorldMapScreen.IsOpen && !RespawnManager.IsDying && !Zones.Travelling
+    static bool Free => !GamePause.IsPaused && !StoryScene.HandsOff && !GameMenu.IsOpen && !WorldMapScreen.IsOpen && !GuildMapScreen.IsOpen && !RespawnManager.IsDying && !Zones.Travelling
         && (DialogueSystem.Instance == null || !DialogueSystem.Instance.IsOpen && DialogueSystem.Instance.ClosedFrame != Time.frameCount);
 
     void Arrive()

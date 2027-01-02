@@ -624,7 +624,7 @@ public static class TownBuilder
         EldaArtBuilder.Slice(Art + name + ".png", new() { (Path.GetFileName(name), new Rect(0, 0, w, h)) }, alignment, pivot, ppu: ppu);
     }
 
-    static void Grid(string name, int ppu, int cw, int ch, int count, Vector2 pivot)
+    internal static void Grid(string name, int ppu, int cw, int ch, int count, Vector2 pivot)
     {
         var (w, h) = Size(Art + name + ".png");
         int columns = w / cw;

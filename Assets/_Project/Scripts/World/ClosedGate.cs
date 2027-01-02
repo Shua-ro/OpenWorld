@@ -27,7 +27,10 @@ public class ClosedGate : MonoBehaviour, IClickable
     bool showing;
     float refusedUntil;
 
-    bool Free => (string.IsNullOrEmpty(opensWith) ? Story.IsDone("Ashford_Gate") : StoryFlags.Has(opensWith)) && !StoryScene.Running && !GamePause.IsPaused && !Zones.Travelling && !RespawnManager.IsDying;
+    // Once the Guild sends him, a gate only stands there if he has chosen one that is still open (GuildGates).
+    static bool GuildGone => Zones.Current == RankStory.GateZone && GuildGates.AtWork && !GuildGates.CanEnter(GuildGates.Chosen);
+
+    bool Free => !GuildGone && (string.IsNullOrEmpty(opensWith) ? Story.IsDone("Ashford_Gate") : StoryFlags.Has(opensWith)) && !StoryScene.Running && !GamePause.IsPaused && !Zones.Travelling && !RespawnManager.IsDying;
 
     void OnEnable() => Clickables.Add(this);
 
@@ -57,6 +60,13 @@ public class ClosedGate : MonoBehaviour, IClickable
         {
             refusedUntil = Time.unscaledTime + 2f;
             Sfx.Play(Sound.Refused);
+            return;
+        }
+        string guild = GuildGates.LeadsTo(Zones.Current);
+        if (guild != null)
+        {
+            GuildGates.GoThrough(Zones.Current);
+            if (Zones.Travel(guild)) Sfx.Play(Sound.Travel);
             return;
         }
         if (!Zones.Travel(zone, at: arriveSpot == Vector2.zero ? (Vector2?)null : arriveSpot)) return;
