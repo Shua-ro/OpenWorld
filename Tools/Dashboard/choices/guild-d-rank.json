@@ -1,0 +1,14 @@
+{
+  "question": "Card 107: how does D Rank show?",
+  "chat": "Card 107",
+  "options": [
+    {
+      "label": "A. Inside the stone",
+      "file": "Tools/Redesign/Guild_Scene/2_Rank_A_Inside_The_Stone.png"
+    },
+    {
+      "label": "B. Light on the floor",
+      "file": "Tools/Redesign/Guild_Scene/2_Rank_B_Light_On_The_Floor.png"
+    }
+  ]
+}
