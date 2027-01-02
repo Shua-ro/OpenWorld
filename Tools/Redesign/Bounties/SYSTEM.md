@@ -1,6 +1,6 @@
 # Card 81: how guild bounties and the ranks above C work
 
-State 2027-01-02: FINAL (user: "Final"). Next: pictures to pick from, then the build brief. Points marked (s) were suggested and not asked apart.
+State 2027-01-02: FINAL (user: "Final"). Pictures picked, build brief written: `BUILD_BRIEF.md`. Not built. Points marked (s) were suggested and not asked apart.
 
 Builds on card 105 (`Tools/Redesign/World_Map/SYSTEM.md`, final), which settles gates, the clerk's map and the way from D to C Rank. This card does not change any of that.
 
@@ -62,6 +62,8 @@ On 2027-01-02, in this design:
 
 Pictures, 2027-01-02:
 - The board: "A large posters" (`1_Board_A_Large_Posters.png`)
+- The monsters on them: "B colour" (`2_Poster_B_Colour.png`)
+- Added without asking: the stamps and the empty place (`3_States.png`)
 
 ## Already true in the game and the scripts
 
