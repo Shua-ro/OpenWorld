@@ -10,15 +10,17 @@ public static class Loot
     /// <summary>One kill, the best item first. <paramref name="uniqueNow"/>: this time the Unique is certain.
     /// <paramref name="stoneFind"/>: 0.1 = every chance of a mana stone is a tenth higher, so 50% becomes 55%.
     /// <paramref name="boss"/>: never comes out empty.
-    /// <paramref name="night"/>: the better drops of <see cref="NightRules"/>.</summary>
-    public static List<Found> Roll(LootTable table, string zone, bool uniqueNow = false, float stoneFind = 0f, bool boss = false, bool night = false)
+    /// <paramref name="night"/>: the better drops of <see cref="NightRules"/>.
+    /// <paramref name="stones"/>: which stone, when one drops, in a gate of the Guild (<see cref="GuildGates.Stones"/>). null = as everywhere.</summary>
+    public static List<Found> Roll(LootTable table, string zone, bool uniqueNow = false, float stoneFind = 0f, bool boss = false, bool night = false,
+        (Grade grade, float share)[] stones = null)
     {
         var found = new List<Found>();
         void Add(Item item, int count = 1) { if (item != null) found.Add(new Found { item = item, count = count }); }
 
         foreach (var drop in table.items)
             if (Chance(LootTable.ChanceOf(drop, zone, stoneFind, night))) Add(Find(drop.item), drop.count);
-        if (Chance(table.stone * (1f + stoneFind))) Add(Find(AnyStone(night)));
+        if (Chance(table.stone * (1f + stoneFind))) Add(Find(AnyStone(stones ?? (night ? NightRules.Stones : LootRules.Stones))));
 
         if (table.HasUnique && (uniqueNow || Chance(table.uniqueChance))) Add(Gear.Roll(Find(table.unique), Rarity.Unique));
 
@@ -51,9 +53,8 @@ public static class Loot
         return item;
     }
 
-    static string AnyStone(bool night)
+    static string AnyStone((Grade grade, float share)[] stones)
     {
-        var stones = night ? NightRules.Stones : LootRules.Stones;
         float roll = Random.value * stones.Sum(s => s.share);
         foreach (var (grade, share) in stones)
             if ((roll -= share) < 0f) return ManaStones.NameOf(grade);

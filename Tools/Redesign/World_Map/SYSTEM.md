@@ -18,7 +18,7 @@ FINAL, user 2027-01-02: "start build". Points marked (s) were suggested along wi
 - Now and then a C gate shows, locked until he is C Rank. After that he mostly gets D gates (s).
 
 **Details of a gate** (s)
-- Name, posted rank, state, enemies seen, last party, mana stones, what the Guild pays.
+- Name, posted rank, state, enemies seen, last party, odds for mana stones (always random; a higher gate only makes better ones likelier), what the Guild pays.
 - About one gate in ten is really one rank higher than posted. The details hold a hint, such as "Last party: 1 of 4 back" on an E gate. He learns the true rank inside.
 - The posted rank decides whether he may enter. The true rank decides what it counts as.
 

@@ -34,6 +34,20 @@ public static class GuildRules
     public static float Life(Grade gate, Grade made) => LifeOf(gate) / LifeOf(made);
     public static float Damage(Grade gate, Grade made) => DamageOf(gate) / DamageOf(made);
 
+    /// <summary>Which stone, when an enemy drops one, by the gate's true rank. Always by chance: a higher gate only makes better ones likelier.
+    /// An E gate is as everywhere (<see cref="LootRules.Stones"/>), a D gate as outside at night. How often a stone drops at all stays the same.</summary>
+    public static (Grade grade, float share)[] Stones(Grade rank) => rank switch
+    {
+        Grade.F => new[] { (Grade.F, 96f), (Grade.E, 3.8f), (Grade.D, 0.2f) },
+        Grade.E => LootRules.Stones,
+        Grade.D => NightRules.Stones,
+        Grade.C => new[] { (Grade.F, 68f), (Grade.E, 28f), (Grade.D, 4f) },
+        _ => new[] { (Grade.F, 52f), (Grade.E, 40f), (Grade.D, 8f) },
+    };
+
+    /// <summary>The same in words, for the map.</summary>
+    public static string StoneWords(Grade posted) => posted switch { Grade.F => "Poor odds", Grade.E => "Normal odds", Grade.D => "Better odds", Grade.C => "Great odds", _ => "Best odds" };
+
     /// <summary>A dungeon a gate can lead into: its scene, and what the Guild says was seen inside.</summary>
     public readonly struct Layout
     {

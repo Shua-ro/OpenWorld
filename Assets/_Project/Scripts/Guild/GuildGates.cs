@@ -188,6 +188,9 @@ public static class GuildGates
     /// <summary>What every hit on the hero is multiplied by here. boss = the rank of the boss he fights, or null.</summary>
     public static float DamageTimes(Grade? boss) => Inside != null ? GuildRules.Damage(Inside.real, boss ?? Grade.E) : 1f;
 
+    /// <summary>Which mana stones drop here. null = as everywhere.</summary>
+    public static (Grade grade, float share)[] Stones => Inside != null ? GuildRules.Stones(Inside.real) : null;
+
     /// <summary>The boss is dead: this gate is done. It closes once he is out and paid.</summary>
     public static void BossIsDead()
     {

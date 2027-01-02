@@ -84,7 +84,7 @@ public class Enemy : MonoBehaviour
     void OnDied(Health _)
     {
         if (data.dropsNothing || data.isBoss) return; // a boss: see BossRoom
-        var drops = Loot.Roll(data.loot, Zones.Current, stoneFind: PlayerStats.StoneFind, night: AtNight);
+        var drops = Loot.Roll(data.loot, Zones.Current, stoneFind: PlayerStats.StoneFind, night: AtNight, stones: GuildGates.Stones);
         if (Elite) drops.InsertRange(0, Loot.ForElite(PlayerStats.StoneFind));
         ItemDropper.Scatter(drops, transform.position, ItemDropper.Close);
     }

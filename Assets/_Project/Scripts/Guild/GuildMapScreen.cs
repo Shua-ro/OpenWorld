@@ -279,7 +279,7 @@ public class GuildMapScreen : MonoBehaviour
         seen.text = chosen.Layout.seen;
         party.text = chosen.lastParty;
         party.color = bad ? Red : Ink;
-        stones.text = Ranks.Name(chosen.posted);
+        stones.text = GuildRules.StoneWords(chosen.posted);
         pay.text = Money.Coins(GuildRules.Pay(chosen.posted));
         yourRank.text = "You are " + Ranks.Name(GuildGates.HisRank);
         enterText.text = GameInput.ConfirmKey + "  Enter";

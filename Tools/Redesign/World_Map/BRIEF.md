@@ -26,12 +26,12 @@ The rules in words: `SYSTEM.md`. This page: where each part is, the numbers chos
 - 10% are really one rank higher, and then the last party is "1 of 4 back" or "Nobody back".
 - Pay by true rank: F 40 bronze, E 1 silver, D 3 silver, C 8 silver. The sheet shows the pay of the posted rank.
 - Life and damage against an E gate: F 0.7 and 0.7, D 1.8 and 1.5, C 3 and 2.2. First guesses, not played.
+- Mana stones are always by chance; a higher gate (true rank) only makes better ones likelier (user, 2027-01-02). When one drops, F / E / D in percent: F gate 96 / 3.8 / 0.2, E gate 93 / 6.5 / 0.5 (as everywhere), D gate 82 / 16.5 / 1.5 (as at night), C gate 68 / 28 / 4, B gate 52 / 40 / 8. How often one drops, the stones a boss always leaves and what elites add stay the same. The sheet says it in words by the posted rank: poor, normal, better, great, best odds.
 - Two dungeons: Old Gulper's (slimes) and the Necromancer's (skeletons).
 
 ## Left
 
 - Handmade story gates: wait for their stories.
 - More dungeons, other enemies and bosses in the same dungeon.
-- Mana stones: the sheet names the posted rank, but enemies still drop by the one table in `LootRules` (mostly F). Needs the user's word, the odds are approved.
 - The pictures use the suggested looks (`1_Look_A`, `2_Fog_B`, `3_Icon_A`, `4_Details_A`); the user has not picked. Others: `LOOK`, `MIST`, `ICON` in `export.py`, then Build Guild Map.
 - C Rank comes as a line on the map; the clerk stamping the card is a scene for card 81 or 103.

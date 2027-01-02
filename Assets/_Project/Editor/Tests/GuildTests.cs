@@ -133,6 +133,31 @@ public class GuildTests
     }
 
     [Test]
+    public void AHigherGateOnlyMakesBetterStonesLikelier()
+    {
+        Assert.AreSame(LootRules.Stones, GuildRules.Stones(Grade.E), "the approved odds");
+        Assert.IsNull(GuildGates.Stones, "outside the gates nothing changes");
+        var table = new LootTable { stone = 100f };
+        float before = -1f;
+        for (Grade rank = Grade.F; rank <= Grade.B; rank++)
+        {
+            var odds = GuildRules.Stones(rank);
+            Assert.AreEqual(100f, odds.Sum(o => o.share), 0.01f, rank.ToString());
+            float better = 100f - odds.First(o => o.grade == Grade.F).share;
+            Assert.Greater(better, before);
+            before = better;
+
+            Book.gates.Clear();
+            Book.gates.Add(new GuildGate { id = 5, posted = Grade.E, real = rank });
+            Book.inside = 5;
+            const int Kills = 20000;
+            int good = 0;
+            for (int i = 0; i < Kills; i++) if (ManaStones.GradeOf(Loot.Roll(table, "DGrade", stones: GuildGates.Stones)[0].item) != Grade.F) good++;
+            Assert.AreEqual(better, 100f * good / Kills, 1.5f, "by the true rank: " + rank);
+        }
+    }
+
+    [Test]
     public void ASaveKeepsTheGates()
     {
         GuildGates.Refresh(100f, new Random(8));
