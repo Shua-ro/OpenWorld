@@ -60,6 +60,9 @@ On 2027-01-02, in this design:
 7. What a higher rank gives: "he a story quets will be issued when he is close to climbing B, there  he will awaken"
 8. What awakening is: "he will fall and die on hist last dungeon, and he will power up, but that lore comeslater so focus on the system"
 
+Pictures, 2027-01-02:
+- The board: "A large posters" (`1_Board_A_Large_Posters.png`)
+
 ## Already true in the game and the scripts
 
 - Ranks: F, E, D, C, B, A, S. He registers as D (card 103, locked script).
