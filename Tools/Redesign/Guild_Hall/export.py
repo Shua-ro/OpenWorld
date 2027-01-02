@@ -1,6 +1,6 @@
 # The Guild hall's pictures for the game, from pieces/ into final/ (GuildHallBuilder copies them). py -3.14 -B export.py
 import os
-from PIL import Image,ImageDraw,ImageFont
+from PIL import Image,ImageDraw
 import hall
 from hall import P,I,load,tile,put,bust,low,mirror,swap,person,WY,INK,H,T
 O=os.path.join(H,"final"); os.makedirs(O,exist_ok=True)
@@ -23,16 +23,51 @@ save("Crystal",even(P("Crystal").resize((11,27),0)))
 tb=P("Table"); bare=tb.copy(); strip=tb.crop((4,14,14,29))
 for x in range(12,102,10): bare.paste(strip,(x,14))
 save("Table",tb); save("Table_Bare",bare)
-for n,c in(("Man",bust("Man")),("Man_Left",mirror(bust("Man"))),("Woman",bust("Woman")),("Cloak_Red",low("Cloak")),("Cloak_Blue",swap(mirror(low("Cloak")))),
-           ("Mail",low("Mail")),("Mail_Left",mirror(low("Mail")))): save(n,even(c))
+# card 107: nobody seen from behind ends in a straight cut
+def hem(c,y=39,deep=5):
+    """the cape from row y on: it falls on over the bench and ends in a rounded, wavy hem with an outline"""
+    o=Image.new("RGBA",(c.width,y+deep+2)); o.paste(c.crop((0,0,c.width,y)),(0,0)); p=o.load()
+    row=[x for x in range(c.width) if p[x,y-1][3]]; l,r=row[0],row[-1]; ends={}
+    for x in range(l,r+1):
+        t=(x-l+.5)/(r-l+1)*2-1; ends[x]=y+round((deep-1)*(1-t*t)**.5+(1 if (x-l)%7 in(2,3,4) else 0))
+    for x in range(l+1,r):
+        q=p[x,y-2]
+        for v in range(y-1,ends[x]): k=.8 if v>=ends[x]-1 or (x-l)%7 in(0,6) else .92; p[x,v]=tuple(int(i*k) for i in q[:3])+(255,)
+    for x in range(l,r+1):
+        for v in range(y-1,o.height):
+            if x in(l,r): edge=v<=ends[x]
+            else: edge=v==ends[x] or (v<=ends[x] and (v>ends[x-1] or v>ends[x+1]))
+            if edge: p[x,v]=INK
+    return o
+def skirt(c,y=37):
+    """the mail shirt closed below the belt: two rows of mail where the stool was, and an outline"""
+    o=Image.new("RGBA",(c.width,y+4)); o.paste(c.crop((0,0,c.width,y)),(0,0)); p=o.load()
+    for n,(v,cut) in enumerate(((y,3),(y+1,4),(y+2,5))):
+        for x in range(cut,c.width-cut):
+            e=x in(cut,c.width-cut-1); k=(78,80,90) if (x+v)%3 else (104,106,116)
+            p[x,v]=INK if e or n==2 else k+(255,)
+    return o
+def other(c):
+    """the man at the second table: older, grey hair and a full beard, a green jerkin"""
+    o=c.copy(); p=o.load()
+    for x in range(o.width):
+        for y in range(o.height):
+            r,g,b,a=p[x,y]; v=(r+g+b)/3
+            if not a or v<34: continue
+            skin=r>175 and g>120
+            if skin and 17<=y<22 and 7<=x<=20:
+                if y==17 and 10<=x<=17: continue
+                p[x,y]=(146,98,82,a) if y==19 and 12<=x<=15 else (176,178,184,a) if y<20 or x<10 else (150,152,160,a); continue
+            if y<22 and not skin and r>g>=b and r-b>12: k=min(1,v/92); p[x,y]=(int(70+110*k),int(72+110*k),int(78+110*k),a)
+            elif y>=20 and not skin and r>b+8: k=min(1,v/110); p[x,y]=(int(36+50*k),int(44+58*k),int(40+40*k),a)
+    return o
+for n,c in(("Man",bust("Man")),("Man_Other",mirror(other(bust("Man")))),("Woman",bust("Woman")),("Cloak_Red",hem(P("Cloak"))),("Cloak_Blue",swap(mirror(hem(P("Cloak"))))),
+           ("Mail",skirt(P("Mail"))),("Mail_Left",mirror(skirt(P("Mail"))))): save(n,even(c))
 for n in("Door_Closed","Door_Open"): save(n,I(n))
-# the stone's light and its letters, white: the game colours them
+# the stone's light, white: the game colours it
 g=Image.new("RGBA",(44,44),(255,255,255,0))
 for r,a in((22,40),(15,86),(9,150)): ImageDraw.Draw(g).ellipse((22-r,22-r,21+r,21+r),fill=(255,255,255,a))
 save("Glow",g)
-font=ImageFont.truetype(os.path.join(H,"..","..","..","Assets","_Project","Fonts","Pixel","monogram.ttf"),48)
-for l in "ED":
-    c=Image.new("RGBA",(32,40)); d=ImageDraw.Draw(c); d.fontmode="1"; d.text((16,20),l,font=font,fill=(255,255,255,255),anchor="mm",stroke_width=2,stroke_fill=INK); save("Letter_"+l,c)
 # the card, without words and portrait
 c=Image.new("RGBA",(240,148),INK); d=ImageDraw.Draw(c); d.rectangle((3,3,236,144),fill=(226,212,176,255)); d.rectangle((7,7,232,140),outline=(150,48,44,255),width=2)
 d.rectangle((16,36,113,133),fill=(52,78,128,255),outline=INK); save("Rank_Card",c)

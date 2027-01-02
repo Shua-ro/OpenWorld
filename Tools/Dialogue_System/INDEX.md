@@ -109,7 +109,8 @@ Guild_1_Seen | Adventurer1, Adventurer2 | 2 |
 Guild_1_Desk | You, Clerk | 9 |
 Guild_1_Blank | You | 1 |
 Guild_1_Stone | Clerk | 1 |
-Guild_1_Rank | Adventurer1, Adventurer2, Clerk, You | 6 |
+Guild_1_Heard | Adventurer1, Adventurer2 | 3 |
+Guild_1_Rank | Clerk, You | 3 |
 Guild_1_Gates | You, Clerk | 6 |
 Guild_1_Name | Clerk | 1 |
 Guild_1_Welcome | Clerk | 1 |

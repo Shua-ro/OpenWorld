@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 0f6bf3a1b2706e84a96302d65f004997
+guid: e9d5affc89815184c96a0452d05a3b59
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1445455057739960435
-    second: Man_Left_0
+      213: 5798464593091179945
+    second: Speech_Tail_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Man_Left
+      name: Speech_Tail
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 28
-        height: 32
+        width: 12
+        height: 7
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cbcf6ac645287a64db451af17e2c35e7
-      internalID: 589680870
+      spriteID: 156c562efab36654e8d4fa7b989626b5
+      internalID: -1531715651
       vertices: []
       indices: 
       edges: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 005c6461d4093b0438df748c998738b5
+    spriteID: 7fc6db151f1d3214ba1546c4ef412886
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Man_Left: 589680870
+      Speech_Tail: -1531715651
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

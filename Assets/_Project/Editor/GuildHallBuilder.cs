@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Tools > OpenWorld > Ashford > Build Guild Hall (card 103): the zone GuildHall, its clerk and people, the registration (GuildHallScene), its quest, the faces
-/// and the Guild's door in town. Art: Tools/Redesign/Guild_Hall/final, made by export.py there. Safe to run again: it replaces everything in the scene.
+/// and the Guild's door in town. Art: Tools/Redesign/Guild_Hall/final, made by export.py there and by ../Guild_Scene/art.py (card 107). Safe to run again: it replaces everything in the scene.
 /// Positions are the room pixels of Tools/Redesign/Guild_Hall/hall.py (32 to a tile), x right and y DOWN, the foot of the piece. Made like <see cref="InnBuilder"/>.
 /// </summary>
 public static class GuildHallBuilder
@@ -22,11 +22,11 @@ public static class GuildHallBuilder
     internal static string[] Faces => Directory.Exists(Npc) ? Directory.GetFiles(Npc, "*.png").Select(p => p.Replace('\\', '/')).ToArray() : new string[0];
 
     static readonly (float x, float y)[] Bare = { (62, 196), (184, 196), (62, 262), (184, 262), (62, 328), (184, 328) };
-    // The two tables by the fire. Who sits behind is drawn over the far edge of the table, hands on it; who sits in front is over the bench.
+    // The two tables by the fire. Who sits behind is drawn over the far edge of the table, hands on it; who sits in front is over the bench, a cape falls on below it.
     static readonly (string name, float x, float y, (string who, float x, float y)[] people)[] Taken =
     {
-        ("Table_Upper", 540, 202, new[] { ("Man", 512f, 160f), ("Woman", 568f, 160f), ("Cloak_Red", 510f, 207f), ("Mail", 566f, 207f) }),
-        ("Table_Lower", 540, 290, new[] { ("Man_Left", 566f, 248f), ("Mail_Left", 512f, 295f), ("Cloak_Blue", 566f, 295f) }),
+        ("Table_Upper", 540, 202, new[] { ("Man", 512f, 160f), ("Woman", 568f, 160f), ("Cloak_Red", 510f, 214f), ("Mail", 566f, 208f) }),
+        ("Table_Lower", 540, 290, new[] { ("Man_Other", 566f, 248f), ("Mail_Left", 512f, 296f), ("Cloak_Blue", 566f, 302f) }),
     };
 
     static readonly (string name, float x, float y, float reach, float day, float evening)[] RoomLights =
@@ -64,7 +64,7 @@ public static class GuildHallBuilder
 
         var things = TownBuilder.Group(root, "Things");
         foreach (var (x, y) in Bare) TownBuilder.Stand(things, "Table", Load("Table_Bare"), At(x, y), new(-57f / 32f, -52f / 32f, 57f / 32f, 0f));
-        Transform man = null;
+        SpriteRenderer man = null, woman = null;
         foreach (var (name, x, y, people) in Taken)
         {
             var table = Sorted(things, name, x, y + 5, new(-57f / 32f, -60f / 32f, 57f / 32f, 0f));
@@ -72,7 +72,8 @@ public static class GuildHallBuilder
             foreach (var (who, px, py) in people)
             {
                 var one = Pic(table, who, At(px, py), Standing, py > y ? 2 : 1);
-                if (who == "Man") man = one.transform;
+                if (who == "Man") man = one;
+                if (who == "Woman") woman = one;
             }
         }
 
@@ -89,14 +90,14 @@ public static class GuildHallBuilder
         InnBuilder.Walls(root, (-2f, -2f, 22f, 2.9f), (-2f, 2.9f, 0f, 13f), (20f, 2.9f, 22f, 13f), (0f, 10.35f, 20f, 13f));
         InnBuilder.Lights(root, room, RoomLights, false);
 
-        Scene(root, room, counter, man);
+        Scene(root, room, counter, man, woman);
 
         Vector2 inside = InnBuilder.Root(10f, 9.6f);
         InnBuilder.Spawn(root, inside);
         InnBuilder.Way(root, "Door_Street", new Rect(EldaShopBuilder.At(9.5f, 10.45f), new Vector2(1f, 0.3f)), Vector2.down, "Village", "Door_" + Town.Guild, inside).room = room;
     }
 
-    static void Scene(Transform root, TownRoom room, Transform counter, Transform man)
+    static void Scene(Transform root, TownRoom room, Transform counter, SpriteRenderer man, SpriteRenderer woman)
     {
         var scene = TownBuilder.Group(root, "Story").gameObject.AddComponent<GuildHallScene>();
         scene.room = room;
@@ -104,15 +105,13 @@ public static class GuildHallBuilder
         scene.seen = InnBuilder.Root(10f, 7.4f); // over the talk box
         scene.atDesk = InnBuilder.Root(300f / 32f, 154f / 32f);
         scene.leaving = InnBuilder.Root(9.5f, 6.2f);
-        scene.man = man;
+        (scene.man, scene.woman) = (man, woman);
         scene.crystal = Pic(counter, "Crystal", At(324, 93), Standing, 2);
         scene.crystal.enabled = false;
         var unlit = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
         scene.glow = Pic(counter, "Glow", At(324, 99), Standing, 3); // its middle 77 down, on the stone
-        scene.letter = Pic(counter, "Letter_E", At(324, 67), Standing, 4);
-        scene.glow.sharedMaterial = scene.letter.sharedMaterial = unlit;
-        scene.glow.enabled = scene.letter.enabled = false;
-        (scene.letterE, scene.letterD) = (Load("Letter_E"), Load("Letter_D"));
+        scene.glow.sharedMaterial = unlit;
+        scene.glow.enabled = false;
         scene.shine = DungeonBuilder.NewLight(counter, "Shine", At(324, 77), Color.white, 0f, Light2D.LightType.Point);
         scene.shine.pointLightInnerRadius = 0f;
         scene.shine.pointLightOuterRadius = 4f;
@@ -120,33 +119,91 @@ public static class GuildHallBuilder
         DungeonBuilder.SetLayers(scene.shine, SortingLayer.layers);
         scene.shine.enabled = false;
         Card(root, scene);
+        Close(root, scene);
+        Bubble(root, scene);
     }
 
     // In 640x360 art pixels, as the Guild's map.
-    static void Card(Transform root, GuildHallScene scene)
+    static Canvas Screen(Transform root, string name, int order)
     {
-        var canvas = new GameObject("RankCard", typeof(RectTransform)) { layer = LayerMask.NameToLayer("UI") }.AddComponent<Canvas>();
+        var canvas = new GameObject(name, typeof(RectTransform)) { layer = LayerMask.NameToLayer("UI") }.AddComponent<Canvas>();
         canvas.transform.SetParent(root, false);
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 50;
+        canvas.sortingOrder = order;
         canvas.pixelPerfect = true;
         var scaler = canvas.gameObject.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(640f, 360f);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-        scene.card = canvas.gameObject.AddComponent<CanvasGroup>();
+        return canvas;
+    }
 
-        var dark = Image("Dark", canvas.transform, null, 0, 0, 0, 0);
-        (dark.rectTransform.anchorMin, dark.rectTransform.anchorMax) = (Vector2.zero, Vector2.one);
-        dark.color = new Color32(10, 8, 12, 153);
+    static T Whole<T>(T graphic, Color color) where T : Graphic
+    {
+        (graphic.rectTransform.anchorMin, graphic.rectTransform.anchorMax) = (Vector2.zero, Vector2.one);
+        graphic.color = color;
+        return graphic;
+    }
+
+    // The crystal close up (Tools/Redesign/Guild_Scene/art.py), twice as large as it is drawn.
+    static void Close(Transform root, GuildHallScene scene)
+    {
+        var canvas = Screen(root, "CrystalCloseUp", 45);
+        var scaler = canvas.GetComponent<CanvasScaler>(); // always filled from top to bottom; the pictures are wide enough for wide screens
+        (scaler.screenMatchMode, scaler.matchWidthOrHeight) = (CanvasScaler.ScreenMatchMode.MatchWidthOrHeight, 1f);
+        scene.close = canvas.gameObject.AddComponent<CanvasGroup>();
+        Whole(Image("Black", canvas.transform, null, 0, 0, 0, 0), new Color32(14, 10, 12, 255));
+        Image("Hall", canvas.transform, Load("Close_Back"), 0, 0, 856, 360);
+        scene.rays = Image("Rays", canvas.transform, Load("Close_Rays"), 0, 0, 856, 360);
+        scene.rings = Image("Rings", canvas.transform, Load("Close_Rings"), 0, 0, 856, 360);
+        scene.stone = Image("Stone", canvas.transform, Load("Stone_Pale"), 0, 0, 168, 360);
+        scene.letter = Image("Letter", scene.stone.transform, Load("Stone_E"), 0, 0, 168, 360);
+        scene.flash = Whole(Image("Flash", canvas.transform, null, 0, 0, 0, 0), Color.clear);
+        (scene.stonePale, scene.stoneBlue, scene.letterE, scene.letterD) = (Load("Stone_Pale"), Load("Stone_Blue"), Load("Stone_E"), Load("Stone_D"));
+        scene.breaking = Enumerable.Range(0, 4).Select(i => Load("Stone_Break_" + i)).ToArray();
+        canvas.gameObject.SetActive(false);
+    }
+
+    // What the two at the upper table say, over their heads.
+    static void Bubble(Transform root, GuildHallScene scene)
+    {
+        var canvas = Screen(root, "SpeechBubble", 45);
+        var bubble = scene.bubble = canvas.gameObject.AddComponent<SpeechBubble>();
+        bubble.group = canvas.gameObject.AddComponent<CanvasGroup>();
+        bubble.dark = Whole(Box("Dark", canvas.transform, 0, 0, 0, 0).gameObject.AddComponent<RawImage>(), new Color32(10, 6, 10, 112));
+        bubble.dark.raycastTarget = false;
+        var paper = Image("Paper", canvas.transform, Load("Speech"), 0, 0, 100, 22);
+        paper.type = UnityEngine.UI.Image.Type.Sliced;
+        paper.pixelsPerUnitMultiplier = 100f / 32f; // or its outline would be three pixels thick
+        bubble.paper = paper.rectTransform;
+        bubble.paper.anchorMin = bubble.paper.anchorMax = bubble.paper.pivot = Vector2.zero;
+        bubble.tail = Image("Tail", paper.transform, Load("Speech_Tail"), 0, 1, 12, 7).rectTransform;
+        (bubble.tail.anchorMin, bubble.tail.anchorMax, bubble.tail.pivot) = (Vector2.zero, Vector2.zero, new Vector2(0.5f, 1f));
+        bubble.words = Words("Words", paper.transform, "", 0, 1, 0, 16, new Color32(70, 50, 40, 255));
+        bubble.bright = TownBuilder.Group(root, "TalkersMiddle");
+        bubble.bright.position = At(540, 172);
+        bubble.shine = DungeonBuilder.NewLight(root, "TalkersLight", At(540, 168), new Color32(255, 214, 160, 255), 0f, Light2D.LightType.Point);
+        bubble.shine.pointLightInnerRadius = 1f;
+        bubble.shine.pointLightOuterRadius = 3.6f;
+        bubble.shine.falloffIntensity = 0.6f;
+        DungeonBuilder.SetLayers(bubble.shine, SortingLayer.layers);
+        bubble.shine.enabled = false;
+        canvas.gameObject.SetActive(false);
+    }
+
+    static void Card(Transform root, GuildHallScene scene)
+    {
+        var canvas = Screen(root, "RankCard", 50);
+        scene.card = canvas.gameObject.AddComponent<CanvasGroup>();
+        Whole(Image("Dark", canvas.transform, null, 0, 0, 0, 0), new Color32(10, 8, 12, 153));
         var paper = Image("Paper", canvas.transform, Load("Rank_Card"), 0, 0, 240, 148);
         scene.paper = paper.rectTransform;
         scene.portrait = Image("Portrait", paper.transform, null, -55, -11, 96, 96);
-        Color32 brown = new(78, 54, 45, 255), red = new(150, 48, 44, 255), ink = new(40, 30, 30, 255);
+        Color32 brown = new(78, 54, 45, 255), ink = new(40, 30, 30, 255);
         Words("Guild", paper.transform, "ADVENTURERS GUILD - ASHFORD", 0, 50, 220, 16, brown);
-        scene.heroName = Words("Name", paper.transform, "Name", 54, 20, 112, 32, ink);
-        scene.rank = Words("Rank", paper.transform, "D RANK", 54, -12, 112, 48, red);
-        Words("Gates", paper.transform, "Gates cleared: 0", 54, -44, 112, 16, brown);
+        scene.heroName = Words("Name", paper.transform, "Name", 53, 28, 112, 32, ink);
+        Words("Gates", paper.transform, "Gates cleared: 0", 53, 8, 112, 16, brown);
+        scene.stamp = Image("Stamp", paper.transform, Load("Stamp_D"), 53, -32, 112, 60);
         canvas.gameObject.SetActive(false);
     }
 
@@ -211,6 +268,7 @@ public static class GuildHallBuilder
     static void Import()
     {
         foreach (var folder in new[] { Art, Npc }) Directory.CreateDirectory(folder);
+        foreach (string gone in new[] { "Letter_E", "Letter_D", "Man_Left" }) AssetDatabase.DeleteAsset(Art + gone + ".png"); // replaced with card 107
         foreach (var source in Directory.GetFiles(From, "*.png"))
         {
             string name = Path.GetFileNameWithoutExtension(source);
@@ -225,6 +283,11 @@ public static class GuildHallBuilder
                 : whole ? (SpriteAlignment.TopLeft, new Vector2(0f, 1f)) : (SpriteAlignment.BottomCenter, new Vector2(0.5f, 0f));
             EldaArtBuilder.Slice(path, new() { (name, new Rect(0, 0, t.width, t.height)) }, alignment, pivot);
             Object.DestroyImmediate(t);
+            if (name != "Speech") continue; // stretched to the words
+            var ti = (TextureImporter)AssetImporter.GetAtPath(path);
+            ti.spriteImportMode = SpriteImportMode.Single;
+            ti.spriteBorder = Vector4.one * 4f;
+            ti.SaveAndReimport();
         }
     }
 }

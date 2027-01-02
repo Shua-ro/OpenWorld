@@ -772,3 +772,14 @@ Seen once: map, sheet, ride, green D gate, the skeleton dungeon, boss dead by a 
 - [ ] Die in a gate, at an enemy and at the boss; close the game on the death screen
 - [ ] Save and load on the way: in the ride, at the gate place, in the dungeon, after the boss
 - [ ] Ten points: the C Rank line; a locked gate that becomes his rank
+
+## The Guild scene (card 107, 2027-01-02)
+
+Seen: the whole scene with Enter, the first bubble talk by mouse click, Skip in the close-up and in the "D?" bubble; at 1920x1080 in the morning.
+
+- [ ] By ear: the stone cracking, the D, the thud of the stamp, the blips of the two in the bubbles
+- [ ] Other window sizes and shapes (16:10, very wide): the close-up fills the picture, the bubbles stay inside it
+- [ ] The hall in the evening: the light on the table and the darker rest while the two talk
+- [ ] Skip during the card; close the game in the middle: the scene starts again
+- [ ] F and Space in the bubbles; a hero name of 10 letters or more on the card, clear of the stamp
+- [ ] Playtest: is the E long enough, is the flash before the D too bright?

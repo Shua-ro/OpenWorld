@@ -7,7 +7,7 @@ using UnityEngine;
 /// <summary>He registers at the Adventurers Guild (card 103): the words are the locked ones, every face is there, and it comes after Elda's armour.</summary>
 public class GuildHallTests
 {
-    static readonly string[] Spoken = { "Seen", "Desk", "Blank", "Stone", "Rank", "Gates", "Name", "Welcome" };
+    static readonly string[] Spoken = { "Seen", "Desk", "Blank", "Stone", "Heard", "Rank", "Gates", "Name", "Welcome" };
 
     [TearDown]
     public void Forget() => StoryFlags.Load(null);
@@ -24,6 +24,13 @@ public class GuildHallTests
     public void EverybodyHasHisFace()
     {
         foreach (var line in Spoken.SelectMany(t => Talks.Get("Guild_1_" + t).lines)) Assert.IsNotNull(Talks.FaceOf(line), line.text);
+    }
+
+    [Test]
+    public void OnlyTheTwoAtTheTableTalkInBubbles()
+    {
+        foreach (var line in new[] { "Seen", "Heard" }.SelectMany(t => Talks.Get("Guild_1_" + t).lines))
+            Assert.IsTrue(line.person.id is "Adventurer1" or "Adventurer2" && line.choices.Count == 0 && !line.askName, line.text);
     }
 
     [Test]

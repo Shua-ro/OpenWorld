@@ -1,4 +1,4 @@
-# He registers, LOCKED: Guild_Registration_Script.md (GuildHallScene)
+# He registers, LOCKED: Guild_Registration_Script.md (GuildHallScene). Seen and Heard are in bubbles over their heads (SpeechBubble), not in the box: no choices there
 place: Adventurers Guild
 time: After Elda's armour
 
@@ -23,10 +23,12 @@ You sorrow: Leave it blank.
 == Stone
 Clerk calm: Hand on the stone.
 
-== Rank
+== Heard
 Adventurer1 curious: D?
 Adventurer2 surprised: Ask him to join.
 Adventurer1 calm: You ask him.
+
+== Rank
 Clerk surprised: D. Best in the room.
 You puzzled: Is that good?
 Clerk calm: Look at the room.

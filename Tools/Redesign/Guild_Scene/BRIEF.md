@@ -1,8 +1,16 @@
 # Guild scene: build brief (card 107)
 
-What changes in the registration scene, picked by the user on 2027-01-02. Nothing is built yet. Needs the Guild hall build (the local card 103) committed first. The words stay as locked in `Guild_Registration_Script.md`.
+**STATE 2027-01-02: BUILT, all four parts.** What changed in the registration scene, picked by the user on 2027-01-02. The words stay as locked in `Guild_Registration_Script.md`.
 
 Pictures: `python Tools/Redesign/Guild_Scene/mockups.py` draws them again from `src/`.
+
+Where it is: `SpeechBubble.cs` (the bubbles), `GuildHallScene.cs` (close-up, stamp), `GuildHallBuilder.cs`. Art: `art.py` here (stone, stamp, bubble) and `../Guild_Hall/export.py` (capes, mail, the other man); both write to `../Guild_Hall/final`, then run Build Guild Hall.
+
+Chosen while building, not confirmed:
+- "Who's that?" and "Lost, probably." are in bubbles too, as suggested below.
+- The man at the second table is older: grey hair and beard, green jerkin. Made from Adventurer 1.
+- The close-up is drawn on 320x180 and shown twice as large, like the talk faces. The light is in flat steps; only the hall behind it is blurred.
+- Times: E comes up in 0.6 s and holds 1.5 s, breaking about 0.5 s, D about 2 s. A key shortens the two holds to half.
 
 ## 1. The adventurers talk in bubbles (picked: C)
 
