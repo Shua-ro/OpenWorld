@@ -4,6 +4,12 @@ Solo Kanban: one card at a time. "Fix now" comes first, ideas wait in the Backlo
 Status: Backlog, To do, Doing (one card only), Check (fixed, not seen yet), Done (seen, and right).
 Board: https://github.com/users/Shua-ro/projects/1/views/1 (private). It shows each card's title and column; the full text stays here. Change both when a card moves.
 
+## Fix now: playtest of 2027-01-02
+
+| # | Card | Done when | Status |
+|---|---|---|---|
+| 106 | The hero stands in the cabbage beds south of the Guild (user, 2027-01-02, screenshot: "bug seen from build card 103") | He can't walk onto the two beds or squeeze in between them, and no bed is drawn over his legs. | Check: fixed 2027-01-02. The beds are solid up to the top of their picture, and the gap is too narrow for him; the flower bed by the canal got the same. Walked at both cabbage beds from every side in Play with the keys, and around them with a click |
+
 ## Fix now: playtest of 2027-01-01
 
 | # | Card | Done when | Status |

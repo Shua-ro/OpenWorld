@@ -67,8 +67,8 @@ public static class TownBuilder
         ("Signpost", new(-0.11f, -0.15f, 0.11f, 0), new[] { 11.4f, 14.75f, 27.4f, 9.5f, 4.75f, 25.75f }),
         ("Pillar", new(-0.38f, -0.38f, 0.38f, 0), new[] { 7.8f, 16.3f, 11.2f, 16.3f, 7.8f, 18.9f, 11.2f, 18.9f }),
         ("Shrub", new(-0.43f, -0.52f, 0.43f, 0), new[] { 10.72f, 2.5f, 10.72f, 3.3f, 10.72f, 4.1f, 10.72f, 4.9f, 10.72f, 5.7f, 14.88f, 2.5f, 14.88f, 3.3f, 14.88f, 4.1f, 14.88f, 4.9f, 14.88f, 5.7f, 3.2f, 23.35f, 16.75f, 23.35f, 22.6f, 28.9f }),
-        ("Flower_Bed", new(-0.94f, -0.38f, 0.94f, 0), new[] { 5.9f, 19.5f }),
-        ("Vegetable_Bed", new(-0.94f, -0.38f, 0.94f, 0), new[] { 21.4f, 26.9f, 23.6f, 26.9f }),
+        ("Flower_Bed", new(-0.94f, -0.66f, 0.94f, 0), new[] { 5.9f, 19.5f }),
+        ("Vegetable_Bed", new(-0.94f, -0.88f, 0.94f, 0), new[] { 21.4f, 26.9f, 23.6f, 26.9f }),
     };
 
     static readonly (float x, float y)[] Lamps = { (5.5f, 9.2f), (12.05f, 15.35f), (16.5f, 15.3f), (26.5f, 9.3f), (5.65f, 26.7f), (13.35f, 26.3f), (11.75f, 23.6f) }; // the first is the gate's
