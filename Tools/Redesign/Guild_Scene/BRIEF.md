@@ -25,9 +25,9 @@ Picture: `2_Rank_A_Inside_The_Stone.png`. The letter over the crystal goes.
 
 Times to start with, a guess to tune in Play: E 1.5 s, breaking 0.5 s, D 1.5 s. The close-up is a sketch: the final art follows the art rule page (card 99).
 
-## 3. The stamp on the card (B, to be confirmed)
+## 3. The stamp on the card (picked: B)
 
-Picture: `3_Card_Stamp.png`. The user wrote "card stamp 3"; read as the third picture, B, the box stamp "D RANK". Ask before building.
+Picture: `3_Card_Stamp.png`, the third one: the box stamp "D RANK".
 
 - First the card without a rank, then the stamp lands: red ink, slightly crooked, worn spots, with a thud.
 - "Gates cleared" moves up under the name, so the stamp covers nothing.
