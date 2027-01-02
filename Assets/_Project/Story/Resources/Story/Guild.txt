@@ -1,0 +1,9 @@
+# The Adventurers Guild (card 103): he registers and gets his rank. Words: Guild_Registration_Script.md. From then on the clerk opens the map with the gates (card 105)
+
+== Guild_Register: The crystal shows E, then D. He gets his card: D Rank. "How do I get to C?" "Clear ten gates."
+after: AsInEarned_Armour
+place: GuildHall 10 2.3
+from: Village 22.3 -2.7
+time: clock
+plays: GuildHallScene
+done: Guild_Registered

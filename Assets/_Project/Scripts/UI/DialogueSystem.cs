@@ -95,6 +95,9 @@ public class DialogueSystem : MonoBehaviour
 
     void ForgetFaces(Scene scene, LoadSceneMode mode) { other = null; otherPicture = heroPicture = null; closedAt = float.NegativeInfinity; worn.Clear(); }
 
+    /// <summary>In a scene, before a talk with somebody else: the last one to talk with him isn't beside him any more.</summary>
+    public void ForgetOther() { other = null; otherPicture = null; }
+
     bool SceneGoesOn => StoryScene.Running && Time.unscaledTime - closedAt < Pause;
 
     /// <summary>The portrait this one is wearing right now, or null: no talk, or no face.</summary>

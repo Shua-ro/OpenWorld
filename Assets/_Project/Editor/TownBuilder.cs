@@ -210,7 +210,7 @@ public static class TownBuilder
         Lamp(lights, "ArmourLight", At(17.62f, 8.35f), 2.6f, 0.55f);
         Lamp(lights, "EldaLight", At(23.62f, 9.15f), 2.5f, 0.5f);
 
-        // South: the guild keeps its door shut; the inn has a Door (ShopDoor).
+        // South: the inn and the guild have a Door (ShopDoor).
         foreach (var (name, x, y, lit) in South)
         {
             var thing = Stand(parent, name, Pic(name), At(x, y), default);
@@ -316,12 +316,14 @@ public static class TownBuilder
     }
 
     /// <summary>The ways into the shops: Elda's (<see cref="EldaShopBuilder"/>), shut until she has told him to come, and the armour shop
-    /// (<see cref="ArmourShopBuilder"/>), shut until Elda begins to trade too (<see cref="Trade.IsOpen"/>). And the inn (<see cref="InnBuilder"/>).</summary>
+    /// (<see cref="ArmourShopBuilder"/>), shut until Elda begins to trade too (<see cref="Trade.IsOpen"/>). And the inn (<see cref="InnBuilder"/>)
+    /// and the Adventurers Guild (<see cref="GuildHallBuilder"/>).</summary>
     internal static void ShopDoor(Transform root)
     {
         DoorTo(root, Town.Shop, 23.62f, 8.9f, AshfordScene.Met);
         DoorTo(root, Town.ArmourShop, 17.62f, 7.9f, Trade.OpensWith);
         DoorTo(root, Town.Inn, 14.45f, 23.1f, InnStay.Out); // locked until he looks for a place to stay (InnBuilder)
+        DoorTo(root, Town.Guild, 22.35f, 23.4f, RankStory.Earned); // locked until Elda has paid her promise
     }
 
     // x, y: the foot of the house, in the middle of its door.

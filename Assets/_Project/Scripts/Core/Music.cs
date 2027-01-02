@@ -135,7 +135,8 @@ public class Music : MonoBehaviour
             case "EldaShop":
             case "ArmourShop":
             case "Inn":
-            case "InnUpstairs": return Slot.Inside;
+            case "InnUpstairs":
+            case "GuildHall": return Slot.Inside;
             case "DGrade":
             case "ERankGate": return Slot.Dungeon;
             case null: return now.slot; // between two zones

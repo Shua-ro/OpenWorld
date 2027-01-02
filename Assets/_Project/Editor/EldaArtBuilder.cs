@@ -119,7 +119,7 @@ public static class EldaArtBuilder
 
     /// <summary>Every face for the conversation box: "Elda_scared", "Swordsman_shocked".</summary>
     internal static Dictionary<string, Sprite> AllFaces() =>
-        new[] { PortraitPath, ClosePath, Elda12, EldaHidden, ArmourShopBuilder.Face }.Concat(InnBuilder.Faces).Concat(RankBuilder.Faces).SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToDictionary(s => s.name);
+        new[] { PortraitPath, ClosePath, Elda12, EldaHidden, ArmourShopBuilder.Face }.Concat(InnBuilder.Faces).Concat(RankBuilder.Faces).Concat(GuildHallBuilder.Faces).SelectMany(AssetDatabase.LoadAllAssetsAtPath).OfType<Sprite>().ToDictionary(s => s.name);
 
     // Her small faces (Tools/Redesign/Elda_Chibi_Faces): the sheet is 3x3 blocks of 144x96, upper row front, lower row side.
     static readonly string[] Small = { "smile", "happy", "cold", "shocked", "sad", "shy", "upset", "shadow", "tears" };

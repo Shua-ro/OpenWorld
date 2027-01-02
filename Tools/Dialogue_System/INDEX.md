@@ -104,6 +104,17 @@ Elda_Daily_Day6 | Elda, You | 3 |
 Elda_Daily_Day7 | You, Elda | 3 |
 Elda_Daily_Day8 | You, Elda | 4 |
 
+## Guild_1: Adventurers Guild. After Elda's armour
+Guild_1_Seen | Adventurer1, Adventurer2 | 2 |
+Guild_1_Desk | You, Clerk | 9 |
+Guild_1_Blank | You | 1 |
+Guild_1_Stone | Clerk | 1 |
+Guild_1_Rank | Adventurer1, Adventurer2, Clerk, You | 6 |
+Guild_1_Gates | You, Clerk | 6 |
+Guild_1_Name | Clerk | 1 |
+Guild_1_Welcome | Clerk | 1 |
+Guild_1_Skip | Narrator | 1 | skip text
+
 ## NineDays_1: The boss room, where Old Gulper fell. After the fade of part 11
 NineDays_1_Cap | You | 1 |
 

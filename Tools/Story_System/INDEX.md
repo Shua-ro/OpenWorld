@@ -43,4 +43,7 @@ RankUnconfirmed_After | Elda, Bram and Tilly come into the boss room. Words: Aft
 RankUnconfirmed_Leave | Out of the gate. Bram and Tilly ride off, then Elda: "Come to the shop and find out" | AshfordGate, by the clock | RankGatePlace | - | RankUnconfirmed_Done | AsInEarned_Armour
 
 ## AsInEarned
-AsInEarned_Armour | Elda gives him a vest, trousers and a cape. "Why are you being this nice to me?" | EldaShop, by the clock | ArmourPromiseScene | - | AsInEarned_Met | (end)
+AsInEarned_Armour | Elda gives him a vest, trousers and a cape. "Why are you being this nice to me?" | EldaShop, by the clock | ArmourPromiseScene | - | AsInEarned_Met | Guild_Register
+
+## Guild
+Guild_Register | The crystal shows E, then D. He gets his card: D Rank. "How do I get to C?" "Clear ten gates." | GuildHall, by the clock | GuildHallScene | - | Guild_Registered | (end)

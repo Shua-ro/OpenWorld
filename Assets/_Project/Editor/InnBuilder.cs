@@ -44,8 +44,8 @@ public static class InnBuilder
     static Vector3 At(float x, float y) => EldaShopBuilder.At(x, y);
     static Vector3 At(Vector2 v) => At(v.x, v.y);
     /// <summary>Where his root is when his feet are here.</summary>
-    static Vector2 Root(float x, float y) => At(x, y - Feet);
-    static Rect Area(float left, float top, float right, float bottom) => Rect.MinMaxRect(left, H - bottom, right, H - top);
+    internal static Vector2 Root(float x, float y) => At(x, y - Feet);
+    internal static Rect Area(float left, float top, float right, float bottom) => Rect.MinMaxRect(left, H - bottom, right, H - top);
 
     [MenuItem("Tools/OpenWorld/Ashford/Build Inn")]
     static void Build()
@@ -61,7 +61,7 @@ public static class InnBuilder
         Debug.Log("[Ashford] The inn built.");
     }
 
-    static void Place(string zone, string label)
+    internal static void Place(string zone, string label)
     {
         string path = Places + zone + ".asset";
         var place = AssetDatabase.LoadAssetAtPath<PlaceData>(path);
@@ -72,7 +72,7 @@ public static class InnBuilder
         else EditorUtility.SetDirty(place);
     }
 
-    static void Zone(string name, System.Action<Transform> fill)
+    internal static void Zone(string name, System.Action<Transform> fill)
     {
         string path = Scenes + name + ".unity";
         if (!File.Exists(path))
@@ -223,14 +223,14 @@ public static class InnBuilder
     static Transform Thing(Transform parent, string name, float x, float y, Vector4 solid)
         => TownBuilder.Stand(parent, name, Load(name), At(x, y), FromFoot(solid, new Vector2(x, y)));
 
-    static void Target(Transform on, string id, Vector2 offset)
+    internal static void Target(Transform on, string id, Vector2 offset)
     {
         var t = on.gameObject.AddComponent<QuestTarget>();
         t.id = id;
         t.offset = offset;
     }
 
-    static void Walls(Transform root, params (float x0, float y0, float x1, float y1)[] boxes)
+    internal static void Walls(Transform root, params (float x0, float y0, float x1, float y1)[] boxes)
     {
         var walls = TownBuilder.Group(root, "Walls").gameObject;
         foreach (var (x0, y0, x1, y1) in boxes)
@@ -241,14 +241,14 @@ public static class InnBuilder
         }
     }
 
-    static void Spawn(Transform root, Vector2 at)
+    internal static void Spawn(Transform root, Vector2 at)
     {
         var spawn = TownBuilder.Group(root, "SpawnPoint");
         spawn.tag = "RespawnPoint";
         spawn.position = at;
     }
 
-    static Door Way(Transform root, string name, Rect step, Vector2 way, string zone, string arriveAt, Vector2 arriveSpot)
+    internal static Door Way(Transform root, string name, Rect step, Vector2 way, string zone, string arriveAt, Vector2 arriveSpot)
     {
         var door = TownBuilder.Group(root, name).gameObject.AddComponent<Door>();
         door.transform.position = step.center;
@@ -259,7 +259,7 @@ public static class InnBuilder
     static Vector3 Linear(Vector3 v) => new(Mathf.Pow(v.x, 2.2f), Mathf.Pow(v.y, 2.2f), Mathf.Pow(v.z, 2.2f));
     static Vector3 Added(Vector3 room, Vector3 colour, float strength) => Linear(room + colour * strength) - Linear(room);
 
-    static void Lights(Transform root, InnRoom room, (string name, float x, float y, float reach, float day, float evening)[] lights, bool sunny)
+    internal static void Lights(Transform root, InnRoom room, (string name, float x, float y, float reach, float day, float evening)[] lights, bool sunny)
     {
         var parent = TownBuilder.Group(root, "Lights");
         ArmourShop.Lamp Lamp(Light2D light, Vector3 day, Vector3 evening)
@@ -288,7 +288,7 @@ public static class InnBuilder
         room.lamps = all.ToArray();
     }
 
-    static Vector4 FromFoot(Vector4 solid, Vector2 foot) => new(solid.x - foot.x, solid.y - foot.y, solid.z - foot.x, solid.w - foot.y);
+    internal static Vector4 FromFoot(Vector4 solid, Vector2 foot) => new(solid.x - foot.x, solid.y - foot.y, solid.z - foot.x, solid.w - foot.y);
 
     static SpriteRenderer Pic(Transform parent, string name, Vector3 at, string layer, int order) => TownBuilder.Picture(parent, name, Load(name), at, layer, order);
 

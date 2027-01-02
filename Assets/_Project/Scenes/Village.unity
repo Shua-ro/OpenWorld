@@ -1128,6 +1128,7 @@ MonoBehaviour:
     height: 33.75
   lostThings: {x: 12.6, y: 12.4}
   heroSize: 1.5
+  view: {x: 0, y: 0}
 --- !u!114 &55606654
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1191,13 +1192,14 @@ Transform:
   - {fileID: 1832838308}
   - {fileID: 1312169874}
   - {fileID: 632546537}
-  - {fileID: 1023125367}
-  - {fileID: 696853985}
-  - {fileID: 1683948008}
   - {fileID: 1425650965}
   - {fileID: 1716138758}
   - {fileID: 809235748}
   - {fileID: 1258547798}
+  - {fileID: 1867043696}
+  - {fileID: 100792561}
+  - {fileID: 700532870}
+  - {fileID: 892293203}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &69463025
@@ -1979,6 +1981,63 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
   m_BlendShapeWeights: []
+--- !u!1 &100792560
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 100792561}
+  - component: {fileID: 100792562}
+  m_Layer: 0
+  m_Name: Door_ArmourShop
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &100792561
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100792560}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 17.62, y: 14.1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 55606655}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &100792562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100792560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfa084088dfc95e49a617f54f8a0d1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door
+  zone: ArmourShop
+  arriveAt: Door_Street
+  step:
+    serializedVersion: 2
+    x: 17.220001
+    y: 13.05
+    width: 0.8
+    height: 1.05
+  way: {x: 0, y: 1}
+  arriveSpot: {x: 17.62, y: 13.55625}
+  opensWith: NineDays_BootsOn
+  room: {fileID: 0}
+  quiet: 0
 --- !u!1 &111820568
 GameObject:
   m_ObjectHideFlags: 0
@@ -10553,7 +10612,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
   m_BlendShapeWeights: []
---- !u!1 &696853984
+--- !u!1 &700532869
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -10561,53 +10620,53 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 696853985}
-  - component: {fileID: 696853986}
+  - component: {fileID: 700532870}
+  - component: {fileID: 700532871}
   m_Layer: 0
-  m_Name: Door_ArmourShop
+  m_Name: Door_Inn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &696853985
+--- !u!4 &700532870
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 696853984}
+  m_GameObject: {fileID: 700532869}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17.62, y: 14.1, z: 0}
+  m_LocalPosition: {x: 14.45, y: -1.1000004, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 55606655}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &696853986
+--- !u!114 &700532871
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 696853984}
+  m_GameObject: {fileID: 700532869}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cfa084088dfc95e49a617f54f8a0d1a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
-  zone: ArmourShop
+  zone: Inn
   arriveAt: Door_Street
   step:
     serializedVersion: 2
-    x: 17.220001
-    y: 13.05
+    x: 14.05
+    y: -2.1499996
     width: 0.8
     height: 1.05
   way: {x: 0, y: 1}
-  arriveSpot: {x: 17.62, y: 13.55625}
-  opensWith: NineDays_BootsOn
+  arriveSpot: {x: 14.45, y: -1.6437511}
+  opensWith: PlaceToStay_Out
   room: {fileID: 0}
   quiet: 0
 --- !u!1 &701826913
@@ -13455,6 +13514,63 @@ SortingGroup:
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!1 &892293202
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 892293203}
+  - component: {fileID: 892293204}
+  m_Layer: 0
+  m_Name: Door_GuildHall
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &892293203
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 892293202}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 22.35, y: -1.3999996, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 55606655}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &892293204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 892293202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfa084088dfc95e49a617f54f8a0d1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door
+  zone: GuildHall
+  arriveAt: Door_Street
+  step:
+    serializedVersion: 2
+    x: 21.95
+    y: -2.4499989
+    width: 0.8
+    height: 1.05
+  way: {x: 0, y: 1}
+  arriveSpot: {x: 22.35, y: -1.9437504}
+  opensWith: AsInEarned_Met
+  room: {fileID: 0}
+  quiet: 0
 --- !u!1 &895767732
 GameObject:
   m_ObjectHideFlags: 0
@@ -16725,63 +16841,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
   m_BlendShapeWeights: []
---- !u!1 &1023125366
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1023125367}
-  - component: {fileID: 1023125368}
-  m_Layer: 0
-  m_Name: Door_EldaShop
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1023125367
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1023125366}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 23.62, y: 13.1, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 55606655}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1023125368
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1023125366}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfa084088dfc95e49a617f54f8a0d1a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Door
-  zone: EldaShop
-  arriveAt: Door_Street
-  step:
-    serializedVersion: 2
-    x: 23.220001
-    y: 12.05
-    width: 0.8
-    height: 1.05
-  way: {x: 0, y: 1}
-  arriveSpot: {x: 23.62, y: 12.556251}
-  opensWith: Ashford_MetElda
-  room: {fileID: 0}
-  quiet: 0
 --- !u!1 &1027349198
 GameObject:
   m_ObjectHideFlags: 0
@@ -29419,63 +29478,6 @@ SortingGroup:
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
---- !u!1 &1683948007
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1683948008}
-  - component: {fileID: 1683948009}
-  m_Layer: 0
-  m_Name: Door_Inn
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1683948008
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1683948007}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14.45, y: -1.1000004, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 55606655}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1683948009
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1683948007}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfa084088dfc95e49a617f54f8a0d1a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Door
-  zone: Inn
-  arriveAt: Door_Street
-  step:
-    serializedVersion: 2
-    x: 14.05
-    y: -2.1499996
-    width: 0.8
-    height: 1.05
-  way: {x: 0, y: 1}
-  arriveSpot: {x: 14.45, y: -1.6437511}
-  opensWith: PlaceToStay_Out
-  room: {fileID: 0}
-  quiet: 0
 --- !u!1 &1687231300
 GameObject:
   m_ObjectHideFlags: 0
@@ -32187,6 +32189,63 @@ SortingGroup:
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!1 &1867043695
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1867043696}
+  - component: {fileID: 1867043697}
+  m_Layer: 0
+  m_Name: Door_EldaShop
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1867043696
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1867043695}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 23.62, y: 13.1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 55606655}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1867043697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1867043695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfa084088dfc95e49a617f54f8a0d1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door
+  zone: EldaShop
+  arriveAt: Door_Street
+  step:
+    serializedVersion: 2
+    x: 23.220001
+    y: 12.05
+    width: 0.8
+    height: 1.05
+  way: {x: 0, y: 1}
+  arriveSpot: {x: 23.62, y: 12.556251}
+  opensWith: Ashford_MetElda
+  room: {fileID: 0}
+  quiet: 0
 --- !u!1 &1867928361
 GameObject:
   m_ObjectHideFlags: 0

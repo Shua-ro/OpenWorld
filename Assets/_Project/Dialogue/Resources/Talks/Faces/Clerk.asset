@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7581d1b104ea58742bdff2f83f8d84fa, type: 3}
+  m_Name: Clerk
+  m_EditorClassIdentifier: Assembly-CSharp::TalkFaces
+  faces:
+  - {fileID: 972032497, guid: d6bbe0873aa3639439b52d70d15b7b8d, type: 3}
+  - {fileID: -1820398433, guid: 78374957c63f01c49a8baea2c7f5e1ba, type: 3}
+  - {fileID: -929771219, guid: 0643e943200be344bbec841717f3313e, type: 3}
+  classic: []
+  wide: []
+  wideSince: 
+  wideBefore: []

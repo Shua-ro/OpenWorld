@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// The edges of a zone that is one closed picture (a town): the camera stops there, and nothing outside counts as a free spot.
@@ -15,7 +16,12 @@ public class ZoneLimits : MonoBehaviour
     [Tooltip("How big the hero is here. 0 = as everywhere else.")]
     public float heroSize;
 
+    [Tooltip("How many art pixels the screen shows here, for a room seen whole. 0 = as everywhere else.")]
+    public Vector2Int view;
+
     Vector3 usualSize;
+    PixelPerfectCamera lens;
+    Vector2Int usualView;
     float usualFeet;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -25,6 +31,11 @@ public class ZoneLimits : MonoBehaviour
     void Awake()
     {
         Current = this;
+        if (view.x > 0 && Camera.main != null && Camera.main.TryGetComponent(out lens))
+        {
+            usualView = new Vector2Int(lens.refResolutionX, lens.refResolutionY);
+            (lens.refResolutionX, lens.refResolutionY) = (view.x, view.y);
+        }
         if (heroSize <= 0f || Player.Instance == null) return;
         usualSize = Player.Instance.transform.localScale;
         Player.Instance.transform.localScale = new Vector3(heroSize, heroSize, usualSize.z);
@@ -36,6 +47,7 @@ public class ZoneLimits : MonoBehaviour
     void OnDestroy()
     {
         if (Current == this) Current = null;
+        if (lens != null) (lens.refResolutionX, lens.refResolutionY) = (usualView.x, usualView.y);
         if (usualSize == Vector3.zero || Player.Instance == null) return;
         Player.Instance.transform.localScale = usualSize;
         if (usualFeet > 0f && Player.Instance.TryGetComponent(out SortAtFeet sorting)) sorting.feet = usualFeet;

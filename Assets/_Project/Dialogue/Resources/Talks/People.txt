@@ -8,6 +8,9 @@ Innkeeper | faces Innkeeper | sound Other | colour C9B49A
 BramGuard | shows Guard | faces Bram | sound Other | colour A99BD0
 Bram | faces Bram | sound Other | colour A99BD0
 Tilly | faces Tilly | sound Other | colour B8D690
+Clerk | faces Clerk | sound Other | colour A8BCD8
+Adventurer1 | shows Adventurer 1 | faces Adventurer1 | sound Other | colour C8A07C
+Adventurer2 | shows Adventurer 2 | faces Adventurer2 | sound Other | colour 9CB88C
 Guard
 Stone | silent
 Narrator | shows nothing | silent

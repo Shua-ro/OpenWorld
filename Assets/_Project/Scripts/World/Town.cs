@@ -17,6 +17,8 @@ public class Town : MonoBehaviour
     public const string ArmourShop = "ArmourShop";
     /// <summary>The two floors of the inn (<see cref="InnRoom"/>).</summary>
     public const string Inn = "Inn", InnUpstairs = "InnUpstairs";
+    /// <summary>The hall of the Adventurers Guild (<see cref="GuildHallScene"/>).</summary>
+    public const string Guild = "GuildHall";
     const string Found = "Place_Village";
 
     public Light2D sky;
@@ -63,6 +65,6 @@ public class Town : MonoBehaviour
         // On the way to another zone. Going back to the title clears Current first, so that doesn't count.
         arrived |= !Zones.Travelling;
         if (!storyNight) Show(DayClock.Dark);
-        else if (arrived && Zones.Travelling && Zones.Current == gameObject.scene.name && Zones.Heading != Shop && Zones.Heading != ArmourShop && Zones.Heading != Inn) StoryFlags.Set(Day);
+        else if (arrived && Zones.Travelling && Zones.Current == gameObject.scene.name && Zones.Heading != Shop && Zones.Heading != ArmourShop && Zones.Heading != Inn && Zones.Heading != Guild) StoryFlags.Set(Day);
     }
 }

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>A floor of the inn: its lamps by day and in the evening, the window, and the candle by his bed. Built by Tools > OpenWorld > Ashford > Build Inn.</summary>
+/// <summary>A floor of the inn: its lamps by day and in the evening, the window, and the candle by his bed. Built by Tools > OpenWorld > Ashford > Build Inn. The Guild hall is lit by it too.</summary>
 public class InnRoom : TownRoom
 {
     public ArmourShop.Lamp[] lamps;

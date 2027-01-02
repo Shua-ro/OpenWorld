@@ -1,0 +1,50 @@
+# He registers, LOCKED: Guild_Registration_Script.md (GuildHallScene)
+place: Adventurers Guild
+time: After Elda's armour
+
+== Seen
+Adventurer1 curious: Who's that?
+Adventurer2 calm: Lost, probably.
+
+== Desk
+You serious: Registering.
+Clerk surprised: ...To be an adventurer? Here?
+You deadpan: Is there another counter?
+Clerk calm: There are five. They're shut.
+Clerk calm: Name?
+You serious: {name}.
+Clerk calm: Party?
+You serious: None.
+Clerk calm: Someone to tell if you don't come back?
+
+== Blank
+You sorrow: Leave it blank.
+
+== Stone
+Clerk calm: Hand on the stone.
+
+== Rank
+Adventurer1 curious: D?
+Adventurer2 surprised: Ask him to join.
+Adventurer1 calm: You ask him.
+Clerk surprised: D. Best in the room.
+You puzzled: Is that good?
+Clerk calm: Look at the room.
+
+== Gates
+You serious: How do I get to C?
+Clerk calm: Clear ten gates.
+You puzzled: That's it?
+Clerk calm: Most people stop at three.
+You puzzled: Why?
+Clerk calm: They die.
+
+== Name
+Clerk calm: {name}.
+
+== Welcome
+Clerk smile: Welcome to the Adventurers Guild.
+
+== Skip
+@summary
+Narrator: You register at the Adventurers Guild. The crystal shows E, then turns D, and the clerk gives you your card: D Rank. To get to C you have to clear ten gates.

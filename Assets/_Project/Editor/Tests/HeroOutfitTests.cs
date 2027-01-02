@@ -63,11 +63,11 @@ public class HeroOutfitTests
     [Test]
     public void SocksBeforeTheBootsAndBootsAfter()
     {
-        Sprite plain = List.plain[0], boots = List.outfits.First(o => o.name == "Boots").pictures[0];
+        Sprite plain = List.plain[0], boots = List.outfits.First(o => o.name == "Boots").pictures[0], armour = List.outfits.First(o => o.name == "Armour").pictures[0];
         foreach (var part in Story.Parts)
         {
             StoryFlags.Load(StoryStart.SaveBefore(part).flags);
-            Assert.AreEqual(StoryFlags.Has(BootsScene.BootsOn) ? boots : plain, HeroOutfits.Dress(plain), "before " + part.id);
+            Assert.AreEqual(StoryFlags.Has(ArmourPromiseScene.Dressed) ? armour : StoryFlags.Has(BootsScene.BootsOn) ? boots : plain, HeroOutfits.Dress(plain), "before " + part.id);
         }
         StoryFlags.Load(null);
         Assert.AreEqual(plain, HeroOutfits.Dress(plain));
