@@ -758,3 +758,17 @@ Brief: `Tools/Redesign/Hero_Cape/BRIEF.md`, `DECISIONS.md`; portraits: `Tools/Re
 - [ ] By ear: the bell, the buckle, the door; the dream at other window sizes
 - [ ] The Inventory UI built again from nothing: the cape's slot is there and not over the basic attack
 - [ ] Playtest: is the heart at "...Thanks." too much, is the silence after his question too long, is the dream clear?
+
+## The Guild's map and gates (card 105, 2027-01-02)
+
+Seen once: map, sheet, ride, green D gate, the skeleton dungeon, boss dead by a test hit, empty gate place, pay, the C Rank map.
+
+- [ ] Mouse: click a gate, drag the map, Enter, Not now and the X; WASD with the sheet open; the C Rank map down to the border
+- [ ] Skip the ride with each key and a click
+- [ ] Old Gulper's dungeon to the end, with a real fight; are F, E, D and a wrong D (really C) fair for him alone?
+- [ ] Town portal out of a gate and back: same visit, chests stay open; with the portal open choose another gate
+- [ ] Clear a gate, leave by town portal, get paid, go back in and walk out
+- [ ] Leave a gate early: enemies are back, opened chests stay open. A new gate with the same dungeon: chests are full
+- [ ] Die in a gate, at an enemy and at the boss; close the game on the death screen
+- [ ] Save and load on the way: in the ride, at the gate place, in the dungeon, after the boss
+- [ ] Ten points: the C Rank line; a locked gate that becomes his rank

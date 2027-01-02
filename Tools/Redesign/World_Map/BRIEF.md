@@ -1,32 +1,37 @@
-# Card 105: the Guild map with gates (DRAFT, do not build yet)
+# World map with gates at the Guild clerk (card 105): what is built
 
-State 2027-01-02: ON HOLD. The system comes first (user: "finalize the system first"): `SYSTEM.md`. The pictures below are drawn but not picked; their dashboard files wait in `picks_on_hold/` and go back to `Tools/Dashboard/choices/` once the system is final.
+The rules in words: `SYSTEM.md`. This page: where each part is, the numbers chosen while building, and what is left.
 
-## The wish
+## Parts
 
-"we could redraw that first layout and places stays but the artstyle matches ours. Then when we talk to the clerk it opens that map in with the area near Ashford, fog covers other locked regions. then we will see icons of gates over the map, player can click through those see details and wether to enter or not"
-
-## Files
-
-| File | What |
+| Part | File |
 |---|---|
-| `World_Map_Draft_2026-12-28.jpg` | The layout to keep |
-| `world_map.py` | Redraws it at 1280x960, three looks: `map_land.png`, `map_paper.png`, `map_night.png` (no names, fog or gates on them) |
-| `screens.py` | Makes the numbered pictures: 1 look, 2 fog, 3 icon, 4 details |
+| Every number, place and dungeon | `Assets/_Project/Scripts/Guild/GuildRules.cs` |
+| Which gates are open, the way in and out, points and pay, what is saved (`SaveData.guild`) | `Scripts/Guild/GuildGates.cs` |
+| The map screen | `Scripts/Guild/GuildMapScreen.cs`, built by **Tools > OpenWorld > Build Guild Map** (`Editor/GuildMapBuilder.cs`) |
+| How a gate of each rank looks | `Resources/GuildGates`, `Scripts/Guild/GuildGateLook.cs` |
+| The pictures | `python Tools/Redesign/World_Map/export.py` makes `Art/UI/GuildMap` from `world_map.py` and `screens.py` |
+| Tests | `Editor/Tests/GuildTests.cs` |
 
-Screens use the interface's 640x360 canvas, so the map is two screens wide. It opens at 640, 176 on the map, with Ashford in view. Boxes and text follow card 100.
+## For card 103 (registration, the clerk)
 
-## To pick, later
+- When he gets his card: `StoryFlags.Set(GuildGates.Registered)`. From then on the gate place outside Ashford only shows a gate he chose on the map.
+- At the desk: `GuildMapScreen.Instance.Show()`. It pays what he cleared and opens the map.
+- Until then: **Tools > OpenWorld > Test > Guild** in Play mode.
 
-1. Look: A living colours (suggested), B old paper, C night
-2. Fog: A pale mist, B dark cloud (suggested)
-3. Icon: A small gate (suggested), B guild pin, C tear
-4. Details: A guild sheet (suggested), B small card
+## Numbers chosen while building (all in `GuildRules.cs`, easy to change)
 
-## Good to know
+- Three gates open; a new one 18 to 30 hours after one is cleared. 13 places around Ashford, 6 more in the empire at C Rank.
+- As D Rank: about 72% E, 15% F, 13% D, never two F or two D at once. With 25% of the new ones a C gate shows too, for 3 days; once he is C Rank it stays.
+- 10% are really one rank higher, and then the last party is "1 of 4 back" or "Nobody back".
+- Pay by true rank: F 40 bronze, E 1 silver, D 3 silver, C 8 silver. The sheet shows the pay of the posted rank.
+- Life and damage against an E gate: F 0.7 and 0.7, D 1.8 and 1.5, C 3 and 2.2. First guesses, not played.
+- Two dungeons: Old Gulper's (slimes) and the Necromancer's (skeletons).
 
-- Gate colours by rank are the approved ones from `Tools/Redesign/Portals`. The large gate on the sheet is `Portals/sprites/Portal_D.png`.
-- The gates, names, enemies and rewards in the pictures are examples, not canon.
-- The crossed swords of the draft are left out: they would look like gate icons. Its small cave mouths are left out too, except the dwarves' mine; they could be gate places.
-- The game already has a map, opened by an altar (`WorldMapScreen`, built by `WorldMapBuilder`), for travel between found places. This one is a second screen.
-- Needs card 103 (the clerk) first. Ranks and bounties: card 81.
+## Left
+
+- Handmade story gates: wait for their stories.
+- More dungeons, other enemies and bosses in the same dungeon.
+- Mana stones: the sheet names the posted rank, but enemies still drop by the one table in `LootRules` (mostly F). Needs the user's word, the odds are approved.
+- The pictures use the suggested looks (`1_Look_A`, `2_Fog_B`, `3_Icon_A`, `4_Details_A`); the user has not picked. Others: `LOOK`, `MIST`, `ICON` in `export.py`, then Build Guild Map.
+- C Rank comes as a line on the map; the clerk stamping the card is a scene for card 81 or 103.

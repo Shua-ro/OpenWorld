@@ -82,3 +82,4 @@ armour promise, As in Earned, vest, trousers, cape, dream > Assets/_Project/Scri
 ride to the gate, riding, trot, horses, arrival, roles, gate place > Assets/_Project/Scripts/World/RankRideScene.cs; Assets/_Project/Scripts/World/RankGatePlace.cs; Ride_To_The_Gate_Script.md; Tools/Redesign/Ride/ART.md
 E Rank dungeon, second gate, floor plan > Assets/_Project/Editor/RankDungeonBuilder.cs; Tools/Redesign/Dungeon2/plan.py
 E Rank dungeon voices, gate lines, subtitles while clearing, Bram, Tilly, Pell > Assets/_Project/Scripts/World/RankGateTalk.cs; Assets/_Project/Dialogue/Resources/Talks/RankUnconfirmed/RankUnconfirmed_Gate.txt; Tools/Voice/GATE_LINES.md
+guild map, guild gates, gate spots, gate ranks, clerk map, points for C Rank > Assets/_Project/Scripts/Guild/GuildRules.cs; Assets/_Project/Scripts/Guild/GuildGates.cs; Assets/_Project/Scripts/Guild/GuildMapScreen.cs; Tools/Redesign/World_Map/SYSTEM.md; Tools/Redesign/World_Map/BRIEF.md

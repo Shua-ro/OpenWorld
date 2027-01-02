@@ -393,6 +393,11 @@ Built by **Tools > OpenWorld > Ashford > Build Rank Unconfirmed** (`Editor/RankB
 - The next part begins `after: RankUnconfirmed_Arrive` and sets `RankUnconfirmed_Entered`, the quest's last step.
 - **Room:** `World/InnRoom.cs` (lamps by day and evening, night window, candle), `World/InnRoomDoor.cs` (his door opens as he comes). The bed's creak has no sound yet.
 
+### The Guild's gates and map (`Guild/`)
+The Guild's map (card 105), a second map beside the altars': `GuildMapScreen.Instance.Show()` at a clerk's desk, once the flag `GuildGates.Registered` is set. `GuildGates` keeps the open gates, his points and the gate he is in (`SaveData.guild`); all numbers, places and dungeons are in `GuildRules`. Enter plays `AshfordRide` alone, then `AshfordGate` stands in for every place: `ClosedGate` asks `GuildGates.LeadsTo`, `GuildGateLook.Dress` gives the gate its rank's colour or takes it away. In the dungeon `GuildGates` changes life and damage by the true rank and gives chests and placed items a name per gate. `BossRoom` reports the win; the map pays it the next time it opens.
+- **A new dungeon:** add a line at the end of `GuildRules.Layouts`. Its scene needs a `BossRoom`, a `ClosedGate` as the way out and a `SpawnPoint`.
+- **A new place:** add a line at the end of `GuildRules.Spots`, then look at it with `python Tools/Redesign/World_Map/export.py spots`.
+
 ### Map look and draw order
 - **Draw order** is y + z of a thing's root, so what stands lower on the screen is in front. A root that isn't at the feet carries the difference as z: `SortAtFeet` on characters, `Editor/MapSorting.cs` for trees and props. Pebbles lie flat under everybody.
 - **Solid stones:** stones from about knee height up have a base about 70% as deep as they look. Pebbles are walkable.
